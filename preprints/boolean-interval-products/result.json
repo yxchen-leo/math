@@ -1,0 +1,24 @@
+{
+  "slug": "boolean-interval-products",
+  "title": "Products of atom indices in Boolean intervals",
+  "short_title": "Products of atom indices in Boolean intervals",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The reductions give a product lower bound for atomic indices, a sharp rank bound and equality conditions. Two further statements remain open.",
+  "summary_zh": "给出高秩化归、原子指数的乘积下界、最优秩下界和相应的等号条件，并研究多个单群的坐标分解。",
+  "coverage": "化归后尚有两个命题。独立乘积下界没有证明对偶欧拉函数总非零。",
+  "references": {
+    "problem": "MO 239974",
+    "pull_requests": [
+      317907
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/boolean-interval-products/notes/01.md",
+    "materials": "preprints/boolean-interval-products/materials.json"
+  }
+}

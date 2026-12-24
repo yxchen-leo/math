@@ -1,0 +1,122 @@
+{
+  "exhaustive": [
+    {
+      "groups": 8,
+      "k": 2,
+      "rows": 8,
+      "size_histogram": {
+        "1": 8
+      }
+    },
+    {
+      "groups": 16,
+      "k": 3,
+      "rows": 16,
+      "size_histogram": {
+        "1": 16
+      }
+    },
+    {
+      "groups": 24,
+      "k": 4,
+      "rows": 32,
+      "size_histogram": {
+        "1": 16,
+        "2": 8
+      }
+    },
+    {
+      "groups": 64,
+      "k": 5,
+      "rows": 64,
+      "size_histogram": {
+        "1": 64
+      }
+    },
+    {
+      "groups": 80,
+      "k": 6,
+      "rows": 128,
+      "size_histogram": {
+        "1": 32,
+        "2": 48
+      }
+    },
+    {
+      "groups": 192,
+      "k": 7,
+      "rows": 256,
+      "size_histogram": {
+        "1": 128,
+        "2": 64
+      }
+    },
+    {
+      "groups": 320,
+      "k": 8,
+      "rows": 512,
+      "size_histogram": {
+        "1": 128,
+        "2": 192
+      }
+    },
+    {
+      "groups": 512,
+      "k": 9,
+      "rows": 1024,
+      "size_histogram": {
+        "2": 512
+      }
+    },
+    {
+      "groups": 1024,
+      "k": 10,
+      "rows": 2048,
+      "size_histogram": {
+        "2": 1024
+      }
+    },
+    {
+      "groups": 2048,
+      "k": 11,
+      "rows": 4096,
+      "size_histogram": {
+        "2": 2048
+      }
+    },
+    {
+      "groups": 3072,
+      "k": 12,
+      "rows": 8192,
+      "size_histogram": {
+        "2": 2048,
+        "4": 1024
+      }
+    },
+    {
+      "groups": 8192,
+      "k": 13,
+      "rows": 16384,
+      "size_histogram": {
+        "2": 8192
+      }
+    },
+    {
+      "groups": 10240,
+      "k": 14,
+      "rows": 32768,
+      "size_histogram": {
+        "2": 4096,
+        "4": 6144
+      }
+    }
+  ],
+  "sample_rows": 653,
+  "seed": 463904,
+  "walsh_orders": [
+    1,
+    2,
+    4,
+    8
+  ]
+}

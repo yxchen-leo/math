@@ -1,0 +1,25 @@
+{
+  "slug": "hofstadter-fixed-energies",
+  "title": "固定能量截面与有理带边",
+  "short_title": "Fixed energies and rational band edges",
+  "area": "Analysis",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For each real E strictly between −4 and 4, every interval (0, ε) with ε positive contains a Cantor set of transcendental frequencies for which E is a two-sided accumulation point of the critical almost Mathieu spectrum.",
+  "summary_zh": "固定 −4 < E < 4 和 ε > 0，在 (0, ε) 内构造超越频率的 Cantor 集，使 E 对每个所取频率都是临界几乎 Mathieu 算子谱的双侧聚点。另分类有理带边。",
+  "coverage": "原题反证已有 bdilouya 的工作。这里区分该反证和固定能量截面、带边的推广。局部 Lean 结果的假设见文中说明。",
+  "references": {
+    "problem": "MO 390971"
+  },
+  "byline": "unlisted",
+  "credit": "OpenAI Codex · 研究工作稿",
+  "source": {
+    "local_paper": "preprints/hofstadter-fixed-energies/paper.pdf",
+    "local_source": "preprints/hofstadter-fixed-energies/tex/Flux.tex",
+    "pages": 7,
+    "paper_sha256": "06d925cc5203b9d842f81631a41bc2c1c25bf7bbd76a9ec67917a399cbfcb74e",
+    "materials": "preprints/hofstadter-fixed-energies/materials.json"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "pollock-octahedral-conjecture",
+  "title": "A finite covering proof of Pollock's octahedral number conjecture",
+  "short_title": "Pollock’s octahedral numbers",
+  "area": "NumberTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Computer-assisted proof",
+  "scope": "hybrid",
+  "summary": "A computer-assisted proof of the seven-octahedral-number conjecture and the sharp positive cutoff 251. Lean verifies the finite range through 1475643280855662681412611. The all-integer Lean statements assume regularity of 95 forms and the finite cover.",
+  "references": {
+    "problem": "OEIS A282349 · OEIS A131280",
+    "pull_requests": [
+      303241,
+      314558
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/oeis-a282349/"
+  },
+  "source": {
+    "repository": "yxchen-leo/pollock-octahedral-conjecture",
+    "revision": "9cbdc3c8b7e37a598b0781738d781fd8463dad94",
+    "release": "v1.1.0",
+    "release_revision": "3e3d1a1db08844c5d444a242d2ad0de3a2324fcc",
+    "paper": "output/pdf/PollockOctahedral.pdf",
+    "paper_sha256": "863f88745e008bcf57c90a604971eac97fc9df890e24d3ec51b4ae4f43d1e550",
+    "toolchain": "v4.33.1",
+    "theorems": [
+      "Octahedral.pollock_positive",
+      "Octahedral.pollock",
+      "Octahedral.a131280",
+      "Octahedral.positive_exceptions",
+      "Octahedral.shifted_five",
+      "Octahedral.nonnegative_five",
+      "Octahedral.finite_checked",
+      "Octahedral.obstructions",
+      "Octahedral.exact_small_exceptions"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/pollock-octahedral-conjecture/blob/9cbdc3c8b7e37a598b0781738d781fd8463dad94/output/pdf/PollockOctahedral.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "bc0adc14ae1768f75ff8700c2b5972daae5935569157d00c5f968a6496165bb2",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/pollock-octahedral-conjecture/paper.pdf",
+    "local_source": "preprints/pollock-octahedral-conjecture/tex/main.tex",
+    "pages": 15,
+    "rights": "preprints/pollock-octahedral-conjecture/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "765180965af5075a27b0a331f5959cd8332ee2e023e0e57159c73ebff392f61b"
+    }
+  },
+  "summary_zh": "衔接有限验证和无限尾部，给出七个正项的最优起点 251。",
+  "coverage": "原工程的 finite_checked 覆盖 0 ≤ n ≤ 1475643280855662681412611，在此范围内 n ≥ 251 时可取七个正项。全范围 Lean 结论以 95 个型的正则性 JonesPall 和有限覆盖 H3 为前提。"
+}

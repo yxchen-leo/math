@@ -1,0 +1,80 @@
+\section{Separation by propagation and deposition speeds}\label{sec:speedcomparison}
+
+\subsection{Graphical process and dual paths}\label{sec:speedcomparison:1}
+
+For each site of $\mathbb Z^d$ take an independent rate-one Poisson clock. At a ring at $x$ change only
+\[
+ h(x)\ \longleftarrow\ \max\big(h(x)+1,\ \max_{y\sim x}h(y)\big).
+\]
+Heights are integers and $y\sim x$ means a nearest neighbor in the lattice. Subtract the height at the origin to obtain the pinned process. A common additive shift commutes with the dynamics, so the pinned transition operators form a semigroup.
+
+For an observation at a fixed site, trace paths in reverse chronological order over an interval of length $t$. At a clock of the current site one can stay and earn one, or jump to any neighbor and earn zero. The observed height is the maximum of the initial height at the endpoint plus the sum of rewards. This follows by expanding the update in a finite box. For any specified sequence of $m$ successive choices the expected number of temporally ordered clock tuples is at most $t^m/m!$, by the Poisson factorial moment formula, including for repeated sites. Thus the probability of a path with at least $m$ events is bounded by $((2d+1)t)^m/m!$ per initial observation site. This proves almost sure finiteness of the paths determining finitely many observations, uniformly in the initial heights. In fact the event used in the bound allows all ordered tuples over the entire interval. Thus the same bound applies to the existence of a determining path of that length from any observation time in $[0,t]$ at the given site. Intersect over integer horizons and sites to obtain simultaneous stabilization. The resulting process is measurable by finite approximation. Each coordinate is right-continuous with left limits, as it changes only at its own clock. For each fixed finite horizon the maximum path length has exponential moments of every order. Its expectation is $O(1+t)$ by splitting the sum at $2e(2d+1)t$ and using $m!\ge(m/e)^m$.
+
+The finite-box approximation ignores clocks outside $[-R,R]^d$ and still reads exterior heights. With $N=(2R+1)^d$, a specified word of length $m$ in the box has probability $e^{-Nt}t^m/m!$. This is exactly the factor in \texttt{finiteBoxProbability}. The probability of any discrepancy on a finite cylinder tends to zero, since the determining paths from the cylinder and from the origin eventually lie in the box. This argument includes $t=0$. For each fixed time, almost every clock realization gives continuity in the product of discrete topologies, coordinate by coordinate. Dominated convergence proves the Feller property. In particular, any invariant pinned probability measure for this semigroup satisfies \texttt{IsInvariant} of the stated problem.
+
+Starting the backwards paths at the origin, write $r_\gamma$ for reward and $X_\gamma$ for endpoint. Reverse the Poisson time coordinate, so the searches now run forward. The best endpoint score $Y_t(x)$ starts at zero at the origin and $-\infty$ elsewhere. At a clock of $x$, each neighbor takes the maximum of its score and the old score at $x$, then $x$ increases its score by one. Write
+\[
+ U_t=\max_\gamma r_\gamma,\qquad
+ D_t=\max_\gamma (X_\gamma)_1,\qquad
+ V_t=\max_\gamma(r_\gamma+(X_\gamma)_1).
+\]
+Write $u_d,c_d,v_d$ for the limits of the respective expectations divided by $t$. Existence follows in each case from superadditivity. Choose an optimizer at time $s$ with a deterministic tie rule and continue from it using the independent clocks over the next $t$ units. The second segment adds the same expected optimum by spatial homogeneity. The three expectations are nonnegative, locally bounded, and at most linear at infinity. For any fixed $s>0$ the quotient at large $t$ is bounded below by $\lfloor t/s\rfloor/t$ times the expectation at $s$, proving the assertion. Also $U_t$ and $V_t$ have the respective distributions of the origin heights with flat and unit-slope initial data.
+
+\subsection{How loss of mean slope constrains the speeds}\label{sec:speedcomparison:2}
+
+Start the unpinned system with $h_0(x)=a x_1$ for $a=0,1$. Write $f_a(t)=\mathbb E h_t(0)$. The centered field $h_t(x)-a x_1$ is translation stationary for each $t$. Average the laws of the pinned process on $[0,T]$. The compensator for the positive increments at the origin yields for each neighboring vector $e$
+\[
+ \int_0^T\mathbb E (h_s(e)-h_s(0))_+\,ds\le f_a(T).
+\]
+The mean difference is $a e_1$. Hence the average absolute differences are uniformly bounded for $T\ge1$. By stationarity of differences and telescoping this holds for each fixed pinned coordinate. The occupation laws are tight on the countable product, by choosing a finite range for each coordinate with summably small exceptional probabilities. By Prokhorov's theorem these laws have weakly convergent subsequences as $T\to\infty$, since the product space is Polish. The limit is pinned because the pinning constraint is closed, and has finite first moments by testing truncated absolute values. They are invariant, since translating the averaging interval by any fixed time changes bounded expectations by $O(1/T)$ and the semigroup is Feller.
+
+Let $\mu$ be such a limit from the flat state and $\nu$ one from the tilted state. The flat limit has stationary increments and reflection symmetry, by continuity of spatial translation followed by pinning and of reflection. Consequently $\mathbb E_\mu w(x)=0$ for every site. Indeed stationarity of increments gives opposite means for $x$ and $-x$ and reflection identifies them. This argument does not require uniform integrability of the approximating laws.
+
+Suppose $\nu=\mu$. Take fresh clocks for time $s>0$ and choose a reachable site $z$ with $z_1=D_s$, independently of the heights, using a fixed tie rule. For pinned heights $w$ set
+\[
+ L(w)=\max_\gamma(w(X_\gamma)+r_\gamma)-w(z)\ \ge 0.
+\]
+For almost every fixed clock realization this is a continuous cylinder function. Fatou's lemma applied after truncation and independence of the clocks show
+\[
+ \mathbb E U_s\ \le \mathbb E_{\mu,\mathrm{clocks}}L
+ \ \le\ \liminf_{T\to\infty}\left[
+ T^{-1}\int_0^T(f_1(t+s)-f_1(t))\,dt-\mathbb E D_s\right]
+ =s v_d-\mathbb E D_s
+\]
+along the tilted subsequence. The first bound follows by choosing a path of largest reward, conditional on the clocks. Its endpoint and $z$ are then deterministic and both pinned coordinates have mean zero. More explicitly, for any $M>0$, the integral of $\min(L,M)$ against the pinned law is continuous under weak convergence for almost every clock realization and bounded by $M$. Integrate over those clocks and pass to the limit, then let $M$ increase to infinity. For the second bound the tilted pinned mean at the independently chosen site $z$ is $z_1$ at every time, and the maximum gives the future increment at the origin. The bounds apply to the time integrals as well. For instance the mean absolute pinned height at a deterministic site $x$ at time $t$ is bounded by $\|x\|_1$ times the largest nearest-neighbor absolute first moment, which is bounded on compact time intervals by the path estimate. The independent random site $z$ has finite first moment. The maximum term is the future increment and is integrable by the same path estimate. For the last equality subtract the integrals on $[0,s]$ and $[T,T+s]$ and use $f_1(t)/t\to v_d$.
+
+Thus equality of the measures forces $u_d+c_d\le v_d$. It suffices to prove strict inequality in the other direction. No assertion that the tilted limit preserves its mean slope is needed.
+
+\subsection{Two lower bounds}\label{sec:speedcomparison:3}
+
+\textbf{Projection.} For $d\ge2$,
+\[
+ c_d\ \ge\ u_{d-1}.
+\]
+In the reachable set ignore all but one representative over each transverse location $x'\in\mathbb Z^{d-1}$. Its first coordinate is a score. Start with the origin. At the representative's ring retain the forward neighbor in that fiber, and offer the old first coordinate to each transverse neighbor. Replace a transverse representative only for strict improvement, including arrival at an empty fiber. All retained positions are reachable, since paths can always stay. Distinct live representatives have independent rate-one clocks until the next retained event. The Poisson independent increments property at that stopping time gives the same rule after every change, including when a previously discarded site is reused. The number of active fibers increases by a bounded number per event, so there is no explosion. This is exactly the dual score process in dimension $d-1$. In dimension one simply move right at each available ring, giving $c_1\ge1$.
+
+\textbf{Neighborhoods.} Put $n=2d$. Every nonempty set $A$ of $k$ sites has closed nearest-neighbor neighborhood of size at least
+\[
+ n k-\binom{k}{2}+1.
+\]
+Induct on dimension starting with the single point in dimension zero. Slice by the last coordinate and list the nonempty slice sizes $k_1,\ldots,k_l$ in order. The neighborhoods within their own slices are disjoint, and the two outside layers contribute at least $k_1+k_l$ further points. The desired inequality reduces to
+\[
+ \sum_{i<j} k_i k_j +l-1\ \ge\ 2\sum_i k_i-k_1-k_l.
+\]
+For one slice there is equality. For two the difference is $(k_1-1)(k_2-1)$. For three or more the difference is nondecreasing in each size, and at all ones is nonnegative. Applying the result also to subsets, the exterior boundary has size at least
+\[
+ b(k)=\max\{0,nj-\tbinom j2+1-k\},\qquad j=\min(k,n).
+\]
+
+\textbf{A stage of growth.} After a site first attains a new height $h\ge1$ in the dual, it has broadcast at least $h-1$ to all its neighbors. Mark this site. At all times of the following construction the marked sites have score at least $h$ and their neighbors have score at least $h-1$. At a ring of a marked site declare success at level $h+1$. It has just broadcast at least $h$ to its neighbors. At a ring on the exterior boundary mark that site, since it increases its own score to at least $h$ and broadcasts at least $h-1$. Ignore all other clocks. This works even if the full process is further ahead.
+
+With $k$ marks we may keep only $b(k)$ exterior clocks chosen afresh from the current boundary. At some finite cutoff $K$ ignore further births and wait for a marked ring. The conditional expected time for this stage starting with one mark is $W(1)$, where
+\[
+ W(K)=1/K,\qquad W(k)=\frac{1+b(k)W(k+1)}{k+b(k)}.
+\]
+Equivalently each stage uses independent exponential waiting and competing clocks with these deterministic counts. Restarting at the site of success makes the stage durations independent with this common law, after the first ring of the origin. The renewal law of large numbers and Fatou give $u_d\ge1/W(1)$. In particular one may instead retain $k(n+1-k)$ boundary clocks up to $K=n+1$, since for $k\le n$ the difference in the bounds is $(k-1)(k-2)/2\ge0$. In this case
+\[
+ W(1)=\sum_{k=1}^{n+1}\frac{n+2-k}{n+1}\frac1{k(n+2-k)}
+ =\frac{H_{n+1}}{n+1},
+\]
+where $H_m=\sum_{i=1}^m1/i$. In all recursions the last waiting time is included.

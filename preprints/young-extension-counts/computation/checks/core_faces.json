@@ -1,0 +1,7 @@
+{
+  "through": 24,
+  "partitions": 7338,
+  "prime_comparisons": 58563,
+  "core_comparisons": 114071,
+  "sloping_segments": 50326
+}

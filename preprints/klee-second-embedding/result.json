@@ -1,0 +1,24 @@
+{
+  "slug": "klee-second-embedding",
+  "title": "The second embedding in Klee's trick",
+  "short_title": "The second embedding in Klee's trick",
+  "area": "Topology",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Allowing every second topological embedding rules out a space in three dimensions whose least ambient uniqueness dimension is five. For the standard inclusion and even for smooth second embeddings, the circle times a theta graph realizes five.",
+  "summary_zh": "允许任意第二次拓扑嵌入时，不存在题中要求的最小维数为五的例子。限定为标准包含或光滑第二嵌入时，圆与 θ 图的乘积给出五维例子。",
+  "coverage": "两种结论的量词不同。拓扑部分有书面论证，相关 Lean 归约仍含拓扑输入。",
+  "references": {
+    "problem": "MO 181158"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/klee-second-embedding/paper.pdf",
+    "local_source": "preprints/klee-second-embedding/tex/KleeTrick.tex",
+    "pages": 5,
+    "paper_sha256": "e6ab0b8f3beb9783bb62399b2ccce1c8e1364c5d89180c14dd41b8c7fd7e638d",
+    "materials": "preprints/klee-second-embedding/materials.json"
+  }
+}

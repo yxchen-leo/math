@@ -1,0 +1,21 @@
+{
+  "slug": "maxwell-equilibria",
+  "title": "Counting electrostatic equilibria",
+  "short_title": "Counting electrostatic equilibria",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Research in progress",
+  "scope": "progress",
+  "summary": "The notes count equilibria in special charge configurations and test proposed bounds through splitting, coalescence and flattening. Several auxiliary estimates fail.",
+  "summary_zh": "研究电荷配置的平衡点数。笔记涵盖共线与多圈配置、弱荷分裂、删除与合并、电荷尺度、临界曲线及展平路径，并给出具体计数和辅助估计的反例。",
+  "coverage": "各篇分别说明电荷符号、维数和非退化条件。特定配置的计数界尚未给出一般情形的多项式上界。",
+  "references": {
+    "problem": "Maxwell · equilibrium points"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/maxwell-equilibria/notes/01.md",
+    "materials": "preprints/maxwell-equilibria/materials.json"
+  }
+}

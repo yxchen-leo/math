@@ -1,0 +1,88 @@
+\section{Two obstructions in one degree}
+
+After Lemma~\ref{lem:low} we have
+\begin{equation}\label{eq:diff}
+ \LL(T-z)=c(1-a)P^2+O_{2k+1},\qquad
+ T=z\circ\phi+\beta(z\circ\phi)^2+O_{3k}.
+\end{equation}
+The first identity follows by subtracting \eqref{eq:PDE} from
+\eqref{eq:TPDE}. In particular, a first nonzero term of $T-z$
+below degree $2k+2$ must be harmonic. If $T-z=O_{2k+2}$, its term
+of degree $2k+2$ has Laplacian $c(1-a)P^2$.
+
+\begin{lemma}\label{lem:flow}
+For $3\le d\le23$, any component of $F_d$ in $\ker L_d$
+can be subtracted by a change of $\phi$ preserving $u\circ\phi$
+and all Taylor terms of $\phi$ of degrees less than $d$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:ranks} the field to subtract is $B\nabla P$ with
+$B$ skew-symmetric and homogeneous of degree $d-k+1$. We may assume
+$d\ge k-1$, since otherwise the field is zero.
+Use the flow of $X=-B\nabla z$. It fixes the origin and preserves
+$z$, as $\nabla z\cdot X=0$. On a small enough neighborhood it exists
+up to time one. Its time-one map is
+$\id-B\nabla P+O_{d+1}$. Indeed $X=-B\nabla P+O_{d+1}$ and a displacement
+of order $d$ in $X$ contributes an error of order at least $2d-1$
+in the integral equation. Postcompose $\phi$ by this map, recalling
+that $d\phi_0=I$.
+\end{proof}
+
+Suppose that $5\le d\le k$ and the terms $F_2,\ldots,F_{d-1}$ have
+already been set to zero. Then $T-z=O_{k+d-1}$ with homogeneous
+term $J_d F_d$ in that degree, since $k+d-1<2k$. By \eqref{eq:diff}
+this term is harmonic. Thus $L_d F_d=0$, and Lemma~\ref{lem:flow}
+allows us to put $F_d=0$ as well. Induction gives $\phi=\id+F$
+with $F=O_{k+1}$. Consequently
+\begin{equation}\label{eq:linear}
+ T-z=\nabla z\cdot F+\beta z^2+O_{3k}.
+\end{equation}
+For example the second-order Taylor error for $z\circ\phi$ has
+order at least $(k-2)+2(k+1)=3k$, and the change in $z^2$ has that
+same lower bound.
+
+\subsection{The last two harmonic terms}
+At degree $2k$ the right hand side of \eqref{eq:linear} is
+$J_{k+1}F_{k+1}+\beta P^2$. It must be harmonic. A particular
+solution even makes it zero, by Euler's identity. The difference
+between any two solutions lies in $\ker L_{k+1}$, so we may take
+\[
+                 F_{k+1}=-\frac{\beta}{k}xP .
+\]
+The term of degree $2k+1$ is now
+\[
+ J_{k+2}F_{k+2}-\beta\frac{k+1}{k}PQ+2\beta PQ .
+\]
+It too is harmonic. We may use the same argument to arrange
+\[
+                 F_{k+2}=-\frac{\beta(k-1)}{k^2}xQ .
+\]
+
+\subsection{The nonharmonic comparison}
+We have achieved $T-z=O_{2k+2}$. In degree $2k+2$ we get
+\begin{align*}
+ (T-z)_{2k+2}
+ &= J_{k+3}F_{k+3}+\nabla Q\cdot F_{k+2}
+       +\nabla R\cdot F_{k+1}+\beta(Q^2+2PR)\\
+ &= J_{k+3}F_{k+3}+\frac{\beta}{k^2}Q^2
+                     +\frac{\beta(k-2)}k PR .
+\end{align*}
+Now $PR=J_{k+3}(xR/k)$. Applying $\Delta$ and using
+\eqref{eq:diff} yields the necessary condition
+\begin{equation}\label{eq:obstruction}
+             c(1-a)P^2-\frac{\beta}{k^2}\Delta(Q^2)\in\im L_{23}.
+\end{equation}
+By the last independence test of Lemma~\ref{lem:ranks} this is
+possible only for $a=1$ and $\beta=0$. This proves necessity when
+$f'(1)\ne0$. For $1/t$ the two coefficients in \eqref{eq:obstruction}
+are $15$ and $1/400$.
+
+\begin{remark}
+The first possible obstruction really occurs at order forty of the
+equation for these nonzero slopes. For arbitrary $a\ne0,\beta$ with
+$f(1)=1$, use just $\phi=\id+F_{k+1}+F_{k+2}$ with the two explicit
+fields above. Then $(v-1)/a-z=O_{2k+2}$, so $\EE(v)=O_{2k}$.
+Conversely the derivation of \eqref{eq:obstruction} uses only
+$\EE(v)=O_{2k+1}$. Thus failure of either scalar condition already
+prevents matching the equation through degree forty.
+\end{remark}

@@ -1,0 +1,325 @@
+\section{Three exact integer optimizations}\label{sec:integers}
+The second part of Theorem~\ref{th:degree} concerns all positive
+integers, including exponents far beyond the ones in
+Table~\ref{tab:integer}. We give two proofs. The first uses one
+abscissa to exclude a whole interval of exponents. The second
+extends the exponent to real values. Strict concavity then
+reduces the hardest comparisons to the two adjacent integers.
+
+Write $\lambda=A^{-2}$, $p_n=p_{A,n}$ and
+$J_n=\int_{-1}^1 p_n(x)\dd x$. Let $C$ be the displayed lower
+bound in the row marked ``yes'' for the chosen $A$. We will
+exhibit a triangle with ratio above $C$ and prove that every
+other exponent gives a ratio below $C$.
+
+\begin{table}[htb]
+\centering
+\caption{Each ratio exceeds the displayed value by less than
+$10^{-20}$. Optimality follows from Sections~\ref{sec:onepoint}--\ref{sec:far}.}\label{tab:integer}
+\begin{tabular}{rrlc}
+\toprule
+$A$&$n$&$R_{A,n}$ truncated&Optimal\\
+\midrule
+10&188&0.89538227583272901025&yes\\
+100&18800&0.89552946578697193316&no\\
+100&18803&0.89552946621230877425&yes\\
+1000&1880001&0.89553093605199455666&no\\
+1000&1880215&0.89553093635929799262&yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+For $A=1000$, the trial $n=1880001$ in~\cite{problem} yields a
+ratio below $0.89553105$. Even the global supremum is smaller,
+by Theorem~\ref{th:main}. The fitted coefficient $1.880001$ in
+the question differs from $D$, although the proposed value
+$0.895531$ is correct to six decimal places.
+
+\subsection{Testing a single abscissa}\label{sec:onepoint}
+Choose $0<x\le1$ satisfying
+\[
+               3x^2+2n\lambda x^2(1-x^2)\ge1.
+\]
+Then $yp_n(y)\le xp_n(x)$ for $x\le y\le1$. In fact Bernoulli's
+inequality gives
+\[
+ \frac{(1-\lambda x^2)^n}{(1-\lambda y^2)^n}
+ \ge1+n\lambda(y^2-x^2).
+\]
+Multiplying this lower bound by $x(1-x^2)$ and subtracting
+$y(1-y^2)$ gives
+\[
+ (y-x)\bigl[x^2+xy+y^2-1+
+                 n\lambda x(1-x^2)(x+y)\bigr]\ge0 .
+\]
+Every feasible centered triangle therefore satisfies
+\begin{equation}\label{eq:trial}
+                  wH(1-p_n(x))\le x .
+\end{equation}
+Indeed, put $c=p_n(x)$ and $y=(1-c)w$. If $y\le x$ use $H\le1$.
+Otherwise $x<1$, so $c>0$, and $cH\le p_n(y)$ gives
+$cyH\le yp_n(y)\le cx$. Thus $x<CJ_n(1-p_n(x))$ suffices to
+exclude $n$.
+
+For a lower bound choose $0<t<1$ and write
+\[
+ r=(1-\lambda t^2)^n,\qquad \beta=\frac{n\lambda}{1-\lambda t^2},
+ \qquad m=2tr(1+\beta(1-t^2)).
+\]
+We verify four inequalities at this point, with $a=3/8$,
+\[
+ m\ge1,\quad m\ge(1+n\lambda)a,\quad
+ p_n(t)+mt\ge1,\quad \beta(a^2+2ta+2t^2-1)\ge1 .
+\]
+They imply $p_n(x)\ge1-mx$ on $[0,1]$. For $0\le x\le a$,
+Bernoulli's inequality gives $p_n(x)\ge1-(1+n\lambda)x^2$.
+For $a\le x\le1$ apply it about $t$ to obtain
+\begin{align*}
+ p_n(x)&\ge r(1-x^2)(1+\beta(t^2-x^2))\\
+       &=p_n(t)+m(t-x)+r(x-t)^2\bigl[\beta(x^2+2tx+2t^2-1)-1\bigr].
+\end{align*}
+Hence a centered triangle of height one and half-width $1/m$
+is feasible. Checking $CJ_nm<1$ gives the required lower bound.
+
+For each row and its two neighbors the proof supplies a separate
+test point $t$ with denominator $10^{30}$ and a separate interval
+of length $10^{-20}$. It uses the lower endpoint in the lower test
+and the upper endpoint in the upper test, with $x=t$. Both
+inequalities are strict. No assumption about how closely $t$
+approximates the point of contact enters the proof.
+
+\subsection{One pair of tests per interval}\label{sec:cells}
+For integers $l\le n\le u$, write $n=(1-\theta)l+\theta u$ with
+$0\le\theta\le1$. Fix one $x$ satisfying the first test in
+Section~\ref{sec:onepoint} at $l$, hence also at $n$.
+Convexity of the exponential gives
+\[
+ 1-p_n(x)\ge(1-\theta)(1-p_l(x))+\theta(1-p_u(x)).
+\]
+Bernoulli's inequality gives
+$p_n(y)\ge p_l(y)(1-(n-l)\lambda y^2)$ for $\abs{y}\le1$.
+Choose a lower bound $L_0$ for $J_l$ and an upper bound $M$ for
+$\int_{-1}^1 y^2p_l(y)\dd y$. Then
+\[
+ J_n\ge (1-\theta)L_0+\theta L_1,\qquad L_1=L_0-(u-l)\lambda M.
+\]
+Check $L_1>0$ and the two inequalities
+\[
+                   x<CL_0(1-p_l(x)),\qquad x<CL_1(1-p_u(x)).
+\]
+These suffice. The product of our two nonnegative affine lower
+bounds is concave in $\theta$, since the first factor increases
+and the second decreases. Its minimum occurs at an endpoint.
+
+The lists in \tx{Finite.lean} cover $1\le n<4A^2$ except for the
+proposed maximizer. They use $25$, $52$ and $87$ intervals at
+$A=10$, $100$ and $1000$, respectively. Each pair records the
+last index of the interval and the trial point in units of
+$10^{-16}$. The next interval starts at the following integer.
+The proof checks coverage as well as the inequalities.
+
+All the integral bounds here use
+$P_{n,k}(v)=\sum_{i=0}^k\binom ni(-v)^i$, with $\binom ni=0$ for $i>n$.
+For $0\le v\le1$,
+\[
+             P_{n,43}(v)\le(1-v)^n\le P_{n,44}(v).
+\]
+Indeed $(-1)^k(P_{n,k}(v)-(1-v)^n)\ge0$.
+Use induction on $n$, starting with equality at $n=0$. At $k=0$
+use $(1-v)^n\le1$ and at $k>0$ use
+$P_{n+1,k}=P_{n,k}-vP_{n,k-1}$. Integration now requires only
+$\int_{-1}^1 y^{2i}\dd y=2/(2i+1)$.
+
+\subsection{A bound for the infinite tail}\label{sec:far}
+For $A\ge10$ and $n\ge4A^2$, put $s=\sqrt n/A$ and
+$\theta=4/s^2$. Test at $x=X/s$ with $X=1.058$.
+The condition in Section~\ref{sec:onepoint} holds since
+$3x^2+2X^2(1-x^2)\ge1$. Also
+\[
+ 1-p_n(x)\ge (1-\theta)(1-\ee^{-X^2})
+       +\theta\bigl(1-(1-X^2/4)\ee^{-X^2}\bigr).
+\]
+Restrict the integral defining $J_n$ to $[-2/s,2/s]$ and put
+$x=2y/s$. As $n\ge400$, concavity of the logarithm gives
+$(1-4y^2/n)^n\ge(1-y^2/100)^{400}$. Thus
+\[
+ sJ_n\ge(1-\theta)H_0+\theta H_1,\qquad
+ H_i=2\int_{-1}^1 (1-iy^2)P_{400,43}(y^2/100)\dd y .
+\]
+Here $0<H_1<H_0$. The same endpoint argument as before applies.
+Direct evaluation gives
+\[
+  X<0.895H_0(1-\ee^{-X^2}),\qquad
+  X<0.895H_1\bigl(1-(1-X^2/4)\ee^{-X^2}\bigr).
+\]
+Equation~\eqref{eq:trial} therefore gives $R_{A,n}<0.895$.
+This completes the proof of the three integer maxima.
+
+\subsection{A second proof using the contact point}
+For $A=1000$, the ratios at $1880215$ and $1880216$ agree through
+the first fourteen decimal places. This suggests separating two
+tasks. We first compare the three neighboring exponents at high
+precision. We then prove a uniform curvature bound that propagates
+the two strict inequalities across the remaining interval.
+
+Write $\lambda=A^{-2}$, $u=x^2$ and $p=p_{A,n}$. Define
+$B_{n,\lambda}(u)$ by
+\[
+ B_{n,\lambda}(u)=p-1-xp'=\left(1+u+\frac{2n\lambda u(1-u)}{1-\lambda u}\right)
+                       (1-\lambda u)^n-1 .
+\]
+Its derivative with respect to $u$ is $-p''(x)/2$. The quotient
+$p''(x)/(2(1-\lambda u)^{n-2})$ is
+\[
+ -(1-\lambda u)(1+n\lambda-(n+1)\lambda u)
+       +2un\lambda(2+(n-1)\lambda-(n+1)\lambda u).
+\]
+For this contact calculation assume $n>1$, $4n\lambda>1-\lambda$
+and $2(1-\lambda)^n<1$. These hold on the two interior ranges
+$1<n\lambda<4$ for $A=10$ and $7/4\le n\lambda\le2$ for $A\ge100$,
+since $(1-\lambda)^n\le\ee^{-n\lambda}$. We treat the tails separately.
+The quadratic is concave, negative at zero and positive at one.
+It changes sign exactly once in $(0,1)$. The derivative of
+$B_{n,\lambda}$ has the opposite sign. Thus the test starts at
+zero, rises, then falls to $2(1-\lambda)^n-1<0$. Its unique
+interior zero is simple.
+
+Since $-xp'/p=2u/(1-u)+2n\lambda u/(1-\lambda u)\ge-2\log p$,
+the logarithmic slope exceeds one at half height. At that point
+$B_{n,\lambda}>0$, so the minimizing abscissa in \eqref{eq:w} lies
+farther to the right. The slope increases, hence $xp(x)$ decreases
+from that abscissa to one. Lemma~\ref{lem:height} gives maximum
+area $w_p$. This argument applies to real exponents as well.
+
+For the values in Table~\ref{tab:integer} and their immediate neighbors,
+the program \tx{family\_exact.py} supplies an evaluation routine
+using the degree 91 and 92 partial sums of the binomial expansion.
+The absolute term ratio after index $i\ge2$ is at most $2/(i+1)$
+since $n\lambda\le2$ there. Integrals use the same weights as
+$J/2$ in Section~\ref{sec:precision}. Start with $[1/2,1]$ in $x$.
+The routine verifies opposite signs of $B_{n,\lambda}(x^2)$ at the
+ends, positive on the left. At each of 122 midpoint tests it replaces
+the end with the same sign, requiring the whole computed interval
+to lie strictly on that side of zero. For the final bracket $[l,r]$,
+the contact lies between two successive multiples of $2^{-123}$.
+Since $p$ decreases, the width lies between $l/(1-p(r))$ and
+$r/(1-p(l))$. Together with the mass bounds this determines the
+first 25 decimal places of all 15 ratios. Lean checks the final signs
+by repeated squaring and uses the two binomial sums for the mass.
+
+\subsection{Excluding the two tails}\label{sec:tails}
+For any $0<x\le1$, equation~\eqref{eq:w} gives
+$\Rg(d)\le x/((1-K_d(x))J(d))$. For $d=1,4,7/4,2$ use the trial points
+$0.87,0.505,0.70,0.667$, respectively. Upper bounds in order are
+\[
+                0.880942,\quad 0.889315,\quad 0.895407,\quad 0.895446.
+\]
+The Python checks here and below use the odd and even partial sums
+of degrees 39 and 40. The arguments have absolute value at most four,
+so the terms decrease in magnitude from index four onwards. For the
+integrals Lean uses the degree 39 sum and bounds the exponential
+error by $2\cdot 4^{40}/40!<10^{-21}$.
+Use Proposition~\ref{prop:unique} on each side of $D$ and
+\eqref{eq:uniform}. At $A=10$ this excludes $d\le1$ and $d\ge4$ by
+comparison with $n=188$. For each of the 298 remaining competitors
+$101\le n\le399$, $n\ne188$, the program \tx{integer\_opt.py} uses
+22 bisections from $[0,1]$ to select a trial point for \eqref{eq:w}.
+At the midpoint $x$ replace the left end if $B_{n,\lambda}(x^2)>0$,
+the right end otherwise. Use the last tested midpoint as the trial.
+Any trial in $(0,1]$ gives an upper bound, so we need no root
+enclosure. The exact denominator is
+\[
+      \sum_{i=0}^n\frac{4\binom ni}{(-100)^i(2i+1)(2i+3)} .
+\]
+The largest of these 298 upper bounds is below $0.895382200659438$.
+Using the degree 43 lower bound for the denominator also suffices.
+At $A=100,1000$ the
+same tail argument excludes $d\le7/4$ and $d\ge2$, since the bounds
+after division by $\sqrt{1-10^{-4}}$ are less than $0.8955294$.
+
+\subsection{Uniform strict concavity on the remaining interval}\label{sec:concavity}
+Fix $0<\lambda\le10^{-4}$ and allow $d=n\lambda$ to vary continuously
+on $[7/4,2]$. Set
+\[
+ \phi(u)=-\lambda^{-1}\log(1-\lambda u),\quad
+ p(u,d)=(1-u)\ee^{-d\phi(u)},\quad
+ L(u,d)=\tfrac12\log u-\log(1-p(u,d)).
+\]
+The positive zero $u=u(d)$ of $B_{d/\lambda,\lambda}$ is simple,
+with negative derivative in $u$. Since $L_u$ has numerator
+$-B_{d/\lambda,\lambda}$ and denominator $2u(1-p)$, we have
+$L_u=0$ and $L_{uu}>0$ there. In particular the contact equation
+defines a differentiable function $u(d)$. Put
+\[
+ I(d)=2\int_0^1 p(x^2,d)\dd x,\qquad
+ K_*(d)=L(u(d),d)-\log I(d).
+\]
+Two terms lower the curvature of $K_*$. The first comes from moving
+the contact. Differentiating $L_u(u(d),d)=0$ gives
+$u'=-L_{ud}/L_{uu}$. Hence the first derivative of the logarithm of
+the optimal width is $L_d$ and the second is
+$L_{dd}-L_{ud}^2/L_{uu}$. The other term comes from normalization.
+For $x$ with density $2p(x^2,d)/I(d)$ on $[0,1]$ we have
+\[
+ -I'/I=\Ex\phi(x^2),\qquad I''/I=\Ex[\phi(x^2)^2].
+\]
+Thus $(\log I)''=\Var(\phi(x^2))$. Differentiation under the integral
+is valid because the integrands and their first two parameter
+derivatives are continuous on each compact parameter interval times
+$[0,1]$.
+
+Write $s=p/(1-p)$ at the contact. Using $p_u=-(1-p)/(2u)$ gives
+\begin{align*}
+ s&=\frac1{2u(1/(1-u)+d\phi')},\qquad L_{dd}=\phi^2s(1+s),\\
+ L_{ud}&=\frac{\phi}{2u}(1+s)-\phi's,\\
+ L_{uu}&=s\left(\frac{2d\phi'}{1-u}+d(d-\lambda)(\phi')^2\right)
+                                               -\frac1{4u^2},\\
+ K_*''&=L_{dd}-L_{ud}^2/L_{uu}-\Var(\phi(x^2)).
+\end{align*}
+
+Divide $[7/4,2]$ into 128 equal closed cells. On a cell $[a,c]$ put
+$\beta=0.9999$. Then $u\le\phi\le u/\beta$ and $1\le\phi'\le1/\beta$.
+The routine \tx{contact} in \tx{integer\_opt.py} runs two searches
+in $u$, each with 16 bisections from $[1/4,3/4]$, to produce
+$0<l<r<1$ satisfying
+\[
+ (1+l+2al(1-l))\ee^{-cl/\beta}>1,\qquad
+ (1+r+2cr(1-r)/\beta)\ee^{-ar}<1.
+\]
+The first search keeps a left endpoint passing its test. The
+second keeps a right endpoint passing the other test. Replace the
+designated endpoint by the midpoint when it passes, and replace
+the other endpoint otherwise. Both final inequalities are checked
+again, independently of the search.
+Since $a\le d\le c$ and $1-\lambda u\ge\beta$, they give
+$l<u(d)<r$ throughout the cell. With
+\begin{align*}
+ S&=\frac1{2l(1/(1-l)+a)},\qquad U=\tfrac12-(1/\beta-1/2)S,\\
+ V&=S\left(\frac{2c}{\beta(1-r)}+\frac{c^2}{\beta^2}\right)-\frac1{4r^2},
+\end{align*}
+we have $s\le S$, $L_{ud}\ge U$ and $0<L_{uu}\le V$. For example,
+$\phi/(2u)\ge1/2$ gives $L_{ud}\ge1/2-(1/\beta-1/2)s$.
+Define $M_j(v)=\int_0^1x^{2j}(1-x^2)\exp(-vx^2)\dd x$. The bounds
+on $\phi$ give, for $j=0,1,2$,
+\[
+ M_j(c/\beta)\le\int_0^1 \phi(x^2)^j p(x^2,d)\dd x
+                  \le M_j(a)/\beta^j .
+\]
+Use a lower bound for the second moment and an upper bound for the
+square of the mean. The tests give $U,V>0$ on every cell and
+\[
+ K_*''\le (r/\beta)^2S(1+S)-\frac{U^2}{V}
+          -\frac{M_2(c/\beta)}{M_0(a)}
+          +\left(\frac{M_1(a)}{\beta M_0(c/\beta)}\right)^2
+        \le-0.009526 .
+\]
+Hence successive differences of $K_*$ on the grid $n/A^2$ decrease
+strictly. Rational evaluation gives
+\begin{align*}
+ R_{100,18803}&>\max\{R_{100,18802},R_{100,18804}\},\\
+ R_{1000,1880215}&>\max\{R_{1000,1880214},R_{1000,1880216}\}.
+\end{align*}
+For either candidate the difference immediately to its left is
+positive and the difference to its right is negative. All earlier
+differences in the interval are therefore positive and all later
+ones negative. The tail estimates in Section~\ref{sec:tails} complete
+the second proof of the integer maxima in Theorem~\ref{th:degree}.

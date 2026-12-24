@@ -1,0 +1,118 @@
+\section{Operators modulo weakly compact operators}\label{sec:ops}
+
+For Banach spaces $Y,Z$ denote by $\cL(Y,Z)$ the bounded linear
+operators, by $\cW(Y,Z)$ the weakly compact ones, and by $\cU(Y,Z)$
+the unconditionally converging ones. We use the standard inclusion
+$\cW\subset\cU$. Indeed, partial sums of any subseries of a weakly
+unconditionally Cauchy series are bounded by uniform boundedness.
+Their images by a weakly compact operator have a weak cluster point
+and converge weakly to it by absolute scalar summability.
+The Orlicz--Pettis theorem gives unconditional norm convergence.
+The two operator ideals are norm closed. For $\cU$ this follows
+by bounding the finite sums of the series uniformly and applying the
+unconditional Cauchy criterion. For $\cW$ one can use Gantmacher's
+criterion that the second adjoint take its values in the canonical
+copy of the target.
+
+\begin{lemma}\label{lem:extend}
+Let $p:L\to K$ be a continuous surjection of compact Hausdorff
+spaces, $Jg=g\circ p$, and $A\in\cW(C(K),Z)$. There exists
+$B\in\cW(C(L),Z)$ with $BJ=A$ and $\norm B=\norm A$.
+\end{lemma}
+\begin{proof}
+Given a finite set $G\subset C(K)$ and $\eps>0$, take a finite
+open cover $(O_j)$ of $K$ by nonempty sets on each of which all
+functions in $G$ have oscillation less than $\eps$. Choose a
+partition of unity $(a_j)$ subordinate to the cover and $u_j\in L$
+with $p(u_j)\in O_j$. The contraction
+\[
+ P_{G,\eps}f=\sum_j f(u_j)a_j
+\]
+satisfies $\norm{P_{G,\eps}Jg-g}\le\eps$ for $g\in G$.
+Direct the pairs by increasing $G$ and decreasing $\eps$.
+Write $W$ for the weak closure of $A(B_{C(K)})$. The set $W$ is
+weakly compact and is contained in the closed ball of radius
+$\norm A$. By compactness of the product of the sets $\norm f W$
+over $f\in C(L)$, there is a subnet of $AP_{G,\eps}$ converging
+pointwise weakly to a map $B$. Weak limits preserve linear relations,
+so $B$ is linear. It maps $B_{C(L)}$ into $W$. Norm convergence of
+$P_{G,\eps}Jg$ to $g$ gives $BJ=A$, and the norm assertion follows.
+\end{proof}
+
+\begin{theorem}\label{thm:ideal}
+For every Banach space $Z$, composition with $q$ induces an
+isomorphism
+\begin{equation}\label{eq:ideal}
+ \frac{\cL(X,Z)}{\cW(X,Z)}
+ \ \longrightarrow\
+ \frac{\cU(E_X,Z)}{\cW(E_X,Z)},\qquad [R]\longmapsto[Rq].
+\end{equation}
+The quotient norms satisfy
+$\tfrac12\norm{[R]}\le\norm{[Rq]}\le\norm{[R]}$.
+\end{theorem}
+\begin{proof}
+Composition preserves weak compactness, and $Rq$ is
+unconditionally converging by Proposition~\ref{prop:escape} and the
+argument following it. The upper bound follows from $\norm q\le1$.
+If $Rq$ is weakly compact, so is $R$ because $q(B_{E_X})=B_X$.
+
+For surjectivity fix $T\in\cU(E_X,Z)$. Then $TJ$ is unconditionally
+converging, so Pe{\l}czy\'nski's theorem for $C(K)$
+\cite{P,Kr} makes it weakly compact. By Lemma~\ref{lem:extend}
+there is a weakly compact operator $B$ on $E_X$ with $BJ=TJ$ and
+$\norm B=\norm{TJ}$. Thus $T-B$ annihilates $\ker q$, and
+$T-B=Rq$ for a bounded operator $R$ on $X$ with values in $Z$.
+
+For the lower estimate let $H\in\cW(E_X,Z)$. Apply the same extension
+lemma to $HJ$ to get $B$ on $E_X$ with
+\[
+ \norm B=\norm{HJ}=\norm{(H-Rq)J}\le\norm{H-Rq}.
+\]
+Now $H-B=R'q$ with $R'$ weakly compact by the unit ball identity.
+It follows that
+\[
+ \norm{[R]}\le\norm{R-R'}=\norm{Rq-H+B}\le2\norm{Rq-H}.
+\]
+Take the infimum over $H$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+By \eqref{eq:ideal} with $Z=c_0$, property $\VO$ of $E_X$ is
+equivalent to weak compactness of all operators from $X$ into $c_0$.
+This characterizes Grothendieck spaces
+\cite[Theorem 3.1.1]{GK}. In fact, when it holds, all
+unconditionally converging operators on $E_X$ with separable range
+are weakly compact, by the same characterization applied to the
+closed span of the range.
+
+Taking all $Z$ in \eqref{eq:ideal} shows that $\VP$ of $E_X$ is
+equivalent to weak compactness of all operators on $X$, hence to
+reflexivity by testing the identity. Finally $\ell^\infty$ is
+Grothendieck \cite{GK} and contains a closed copy of $c_0$, so is
+nonreflexive. Its quotient map $q$ itself witnesses failure of
+$\VP$ with the exact target $\ell^\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:ps}
+For $X=\ell^\infty$, let $\delta_n$ be evaluation at $n$. The
+sequence $(q^*\delta_n)$ in the dual unit ball of $E_X$ is
+isometrically equivalent to the $\ell^1$ basis, has no weak-star
+convergent subsequence, and satisfies $q^*\delta_n(z_n)\to0$ for
+every weakly unconditionally Cauchy series $\sum_n z_n$ in $E_X$.
+\end{corollary}
+\begin{proof}
+The adjoint $q^*$ is isometric by the metric quotient identity,
+and finite linear combinations of evaluations on $\ell^\infty$
+have norm equal to the sum of the absolute coefficients. For any
+subsequence lift a single bounded scalar sequence alternating
+between $1$ and $-1$ on its indices. Finally,
+$|q^*\delta_n(z_n)|\le\norm{qz_n}\to0$ by complete continuity.
+\end{proof}
+
+The space $E_X$ itself is never Grothendieck in this construction.
+Indeed the coordinate $s=0\in B_X$ is unchanged by all dual
+increments. The map $g\mapsto[u\mapsto g(\operatorname{Re}u(0))]$
+embeds $C([-1,1])$ isometrically into $\ker q$. Restriction to the
+axis $u(0)=t,\ u(s)=0$ for $s\ne0$ gives a contractive left inverse.
+Thus $E_X$ has a separable nonreflexive quotient. This also explains
+why no nonreflexive Grothendieck space without $c_0$ is needed here.

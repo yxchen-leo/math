@@ -1,0 +1,21 @@
+{
+  "slug": "tensor-support-notes",
+  "title": "Support, flattenings and tensor squares",
+  "short_title": "Support, flattenings and tensor squares",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Five notes study binary four-factor supports, positive semidefinite flattenings, heights in invertible networks, tensor squares of odd-cycle matrix spaces and spectra of finite groups.",
+  "summary_zh": "五份短文分别讨论二元四因子支撑、半正定展平、可逆网络的算术高度、奇环矩阵空间的张量平方和有限群的谱。",
+  "coverage": "每份短文限定各自的等价关系、底域和网络模型。不能将特殊构造推广为任意张量的分类。",
+  "references": {
+    "problem": "Tensor networks"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/tensor-support-notes/notes/01.md",
+    "materials": "preprints/tensor-support-notes/materials.json"
+  }
+}

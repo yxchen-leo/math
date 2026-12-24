@@ -1,0 +1,126 @@
+\section{Removing duplicates under scaling}\label{sec:overlaps}
+
+For $n\ge2$ let $D$ be the relevant primitive set just computed.
+All elements lie in $(1/6,1]$, so
+\[
+         \Ovl=\{d\in D:2d\in D\ \text{or}\ 4d\in D\}
+\]
+accounts for every duplication under division by powers of two.
+Each orbit under multiplication by powers of two has one maximal
+member of $D$ whenever it meets $D$. These maximal members are
+precisely $D\setminus\Ovl$. In ranks at least three every primitive
+measure has odd numerator, giving the unrestricted series
+\begin{equation}\label{eq:scale}
+                    \frac{\GF D-\GF\Ovl}{1-t}.
+\end{equation}
+
+For $D_2$ the only exception is $2/3$, whose first halving still
+has height zero. This adds one to \eqref{eq:scale}. If $d<3/16$,
+neither $(1/3,3/8)$ nor $(2/3,3/4)$ meets $D_2$, so $d$ cannot
+belong to $\Ovl$. Since $R^3(1/2)=11/64$, we only need the starting
+values and two iterates. This gives
+$\Ovl=\{1/2,1/4,3/8,3/16,7/32\}$, one value at each height
+from one to five.
+
+\subsection{Rank three}
+Let $J=\{1,5/6,3/4\}$. We claim that
+\begin{equation}\label{eq:dup3}
+\begin{aligned}
+ \Ovl={}& S(J)\sqcup R(\B\setminus\{5/6\})\sqcup R(S(J))\\
+ &{}\sqcup R^2(\B\setminus C)\sqcup R^3(\{1,5/6\})
+       \sqcup\bigsqcup_{i\ge2}\{R^i(1/2)\}.
+\end{aligned}
+\end{equation}
+For the comparisons note that the elements of $D_3$ above $3/4$
+are exactly $1,15/16,11/12,7/8,5/6$. In $(2/3,3/4]$ they are
+$3/4,17/24,23/32$ and $e_j,f_j$ for even $j\ge4$.
+
+For $d=S(x)$, $x\in\mP$, the condition $2d=G(x)\in D_3$
+is equivalent to $x\in J$. For $d=R(x)$, $x\in\B$, we have
+$2d=L(x)$. This sends $1,7/8$ to $3/4,11/16$ and increments the
+indices on the two infinite families. Only $5/6$ fails, as
+$L(5/6)=2/3$. In both cases $4d>1$.
+
+For $d=R(S(x))$, $x\in\mP$, doubling gives $S(G(x))$, which
+occurs for $x=1,5/6$. Quadrupling gives $G(G(x))>7/8$,
+which occurs for $x=1,3/4$. For $d=R^2(y)$ with $y\in\B$,
+doubling gives $S(L(y))$, which occurs for $y=1,7/8$ and
+the $\beta_j$. Quadrupling gives $U(y)>3/4$, which occurs for
+$y=1,5/6$. These claims follow by taking inverse images of the
+displayed high values and using Proposition~\ref{prop:three}.
+
+Finally take $d=R^2(y)$ with $y\in\mQ$ and $y\le1/2$. Then
+$2d=R(3/4+y/2)$ belongs to $D_3$ exactly when $3/4+y/2\in\B$,
+giving $y\in\{1/2,3/8,1/3,1/4\}$. Also $4d=U(y)\in(2/3,3/4]$.
+The inverse images of $3/4,17/24,23/32$ are $1/2,1/3,3/8$,
+respectively. Those of $e_j,f_j$ are
+$R^{j/2-1}(1/2),R^{j/2-2}(5/12)$. The latter family never
+belongs to $\mQ$, since $5/12=S(2/3)$ is absent and $R$ can
+be inverted uniquely on its part of $\mQ$. Thus the remaining
+$y$ are $R(1), R(5/6)$ and $R^k(1/2)$ for $k\ge0$.
+
+This proves \eqref{eq:dup3}, with disjointness from the unique
+starting layer in Proposition~\ref{prop:three}. In the same order
+the six parts give
+\begin{align*}
+ \GF\Ovl={}&(t+t^3+t^4)
+ +(t^3+t^5+(t^4+t^6)/(1-t))+(t^2+t^5+t^6)\\
+ &+(t^5+t^3+t^7+t^6/(1-t))+(t^7+t^5)+t^4/g.
+\end{align*}
+
+\subsection{Rank four and higher}
+Write $K_0=\{V^k(1):k\ge0\}$ and now let $J=T\cup K_0$.
+Here we have
+\begin{equation}\label{eq:dup4}
+\begin{aligned}
+ \Ovl={}& S(J)\sqcup R(\A)\sqcup R(S(J))\sqcup R^2(\A)\\
+        &{}\sqcup R^3(T)\sqcup\bigsqcup_{i\ge0}R^{i+2}(T/2).
+\end{aligned}
+\end{equation}
+From the description in Section~\ref{sec:four} and $LG=V$,
+\[
+ \begin{aligned}
+  \mP^+\cap(3/4,1]&=T\cup G(T),\\
+  \mP^+\cap(2/3,3/4]&=V(T)\cup\bigcup_{i\ge1} V^iG(T).
+ \end{aligned}
+\]
+The first line also holds with $\A$ in place of $\mP^+$.
+Since $G^{-1}(T_k)=V^k(1)$, for $x\in\mP^+$ the condition
+$G(x)\in\mP^+$ says exactly that $x\in J$. Also $L(\A)\subseteq\mP^+$
+by $L(T_k)=V^{k+1}(1)$.
+
+For $d=S(x)$, $x\in\mP^+$, doubling therefore works exactly for
+$x\in J$. For $d=R(x)$ with $x\in\A$ it always works. In both
+cases quadrupling exceeds one. For $d=R(S(x))$ doubling works
+for $x\in J$. If $4d=G(G(x))>7/8$ occurs, it belongs to $G(T)$,
+so $G(x)\in T$ and doubling already works. For $d=R^2(y)$
+with $y\in\A$, doubling gives $S(L(y))\in D_4$.
+
+It remains to take $d=R^2(y)$ with $y\in\mQ^+$ and $y\le1/2$.
+Then $2d=R(3/4+y/2)$ occurs if and only if
+$3/4+y/2\in\A$. Since this number exceeds $5/6$, it must be
+in $T\cup G(T)$. The inverse images are $R^k(1/2)$ and $T_k-1/2$
+for $k\ge0$. We have $T_0-1/2=1/2$ and $T_{k+1}-1/2=R(T_k)$.
+Next $4d=U(y)=V(y+1/2)\in(2/3,3/4]$ occurs precisely if
+\[
+             y\in (T-1/2)\ \cup\ \bigcup_{i\ge0}R^i(T/2),
+\]
+by the second line above and $V(z)-1/2=R(z-1/2)$. This includes
+all the doubling cases. Every such value of $y$ belongs to $\mQ^+$
+since $T/2=S(K_0)$ and $T\subset\A$. This proves \eqref{eq:dup4}.
+The initial set and the number of iterations of $R$ are unique as
+in Proposition~\ref{prop:four}, proving disjointness.
+
+The sets $T,K_0$ meet only at one. Away from one their heights
+run through the odd integers from three and the even integers
+from two, respectively, once each. The six terms in \eqref{eq:dup4}
+therefore give, with $a=\GF\A$,
+\begin{align*}
+ \GF\Ovl={}&t+t^4/(1-t)+t^3+t^2(a-1)+t^2+t^6/(1-t)\\
+          &+t^5+t^4(a-1)+t^7+t^9/g+t^4/g+t^8/g^2.
+\end{align*}
+Here $R^2(1/2)=3/16$ has height four. Substitution into
+\eqref{eq:scale} in each rank gives the unrestricted column
+of Table~\ref{tab:measures}. Expanding the primitive series by
+the binomial theorem gives the coefficients stated in
+Theorem~\ref{thm:measures}, completing its proof.

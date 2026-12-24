@@ -1,0 +1,41 @@
+{
+ "bulk": [
+  17008,
+  23430,
+  430,
+  839
+ ],
+ "degrees_1_to_63": {
+  "Bernstein depth 0": 4,
+  "Bernstein depth 1": 3,
+  "Bernstein depth 2": 5,
+  "Bernstein depth 3": 6,
+  "Bernstein depth 4": 3,
+  "Bernstein depth 5": 3,
+  "Bernstein depth 6": 1,
+  "positive": 2777,
+  "prefix": 4791,
+  "quadratic and prefix": 534
+ },
+ "edges": {
+  "discriminants": [
+   0,
+   1
+  ],
+  "high": [
+   11862,
+   13419
+  ],
+  "low": 27573
+ },
+ "result": "PASS",
+ "at": "2026-12-24T04:25:22+00:00",
+ "python": "3.13.13",
+ "elapsed_s": 140.148,
+ "sha256": {
+  "verify.py": "3211be49648d3d30d57fadaf77907088f92ac968217ba0a2dbdcfb9bfb4c6c89",
+  "code/finite.py": "a7ed2bc1f8e468f1fb9122775cf2d0eddde1b9a3d84535050e55cf90dbea6855",
+  "code/infinite.py": "37be91acfe84ca33ed1868ae314af763e1c4af6cefc55925bb1082b41a26aa29",
+  "code/sparse.py": "47f0505bc5d02a4a752d727e7daec9699cb36ae1de04e49db737fb12357d974e"
+ }
+}

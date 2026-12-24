@@ -1,0 +1,58 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "为什么多出的一种延长方式就足以推翻猜想",
+      "bytes": 10652,
+      "sha256": "b96897284f665750eb5e0ecd4529a4813925499cd9fb888a3a3c5159ae16d9e7"
+    }
+  ],
+  "index": "2da426dd515362b4af5c125f5c6fd2d0beb651543f7f27f04e83ed9ba74d6bc8",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "b3545c0d84b8e290326fbd65cadfd0d23ce0b9b33c00309850e08704c4617da1",
+    "lean": 15,
+    "module_headers": 14,
+    "bytes": 66591,
+    "imports": [
+      "OMAStatements.S_commutative_equivalence_maximal_codes"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "1e5eaf61924f54ad90b633ad21327cfe737d963151778ea536120b4893480fea",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "ORIGINAL-NOTICE.txt": "06b56d053ea8b07d6f706dfe5df39f0a6df6e03028eb162b9214202154846e83",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/extended/Math/Combinatorics/MaximalCodes/Factors.lean": "32008851bcbb9443c9330ccfd8d178f15d723d7b3c1138125310cf01516197e2",
+      "lean/extended/Math/Combinatorics/MaximalCodes/Iteration.lean": "9ded6fd5efd7893968e141c0c082044d69a543116aaeeda732e47a0689d9e991",
+      "lean/extended/Math/Combinatorics/MaximalCodes/LargeAlphabets.lean": "0fc99cded078f57f57c1d196bc27d90ca7ead96fef9e3e52e038023aaa01de5e",
+      "lean/extended/Math/Combinatorics/MaximalCodes/Subcodes.lean": "2f51a6a59f46e610b9125ff0e30e1fa103a0c523c9740a6afa5d86f703f6f54c",
+      "lean/extended/Math/Library/Algebra/PackedCoefficients.lean": "0e5a303708bae91eb2f5d46a5c3f83b494df9c4c7aa9a9133852bbfbc2d467c3",
+      "lean/extended/Math/Library/Algebra/WordPolynomial.lean": "218be1965d69fefa99484f9fdf6f6ab5fa9ca2a9e64c9df82aa32082af1873ce",
+      "lean/extended/Math/Library/Algebra/WordSeries.lean": "a9c766f831fbf639f220828a8333c267ce51f114d1d58f9c3e8dc02daca385e1",
+      "lean/extended/Math/Library/Combinatorics/AlphabetLift.lean": "c7f7215aa64996eaedab76ed21d5944366c243863cff4f0703aed6f57290b038",
+      "lean/extended/Math/Library/Combinatorics/BinaryCodes.lean": "12601abd29ab6dd8768f968dfaabb0e498d981fe6dd3fa60e13e73b452167a48",
+      "lean/extended/Math/Library/Combinatorics/CodeCover.lean": "ea5335f03f058d299a41cfc3a6044fdf76ad7adfd82f0b790f7489960e0ca0bd",
+      "lean/extended/Math/Library/Combinatorics/CodeSubstitution.lean": "b9a9c99583f41bf2f138e5bff1b01fff92403c0b229a8a652f6f6884d8e3fc5a",
+      "lean/extended/Math/Library/Combinatorics/PrefixCriterion.lean": "5c5c6443198b0b70b7663cf5ae06c209b83819b216cc3627646298d38dc7332a",
+      "lean/extended/Math/Library/Combinatorics/PrefixRealization.lean": "6c0df6e828d5dae1c81cee28c4f531a6bd884570e9517ab3c6af0e48dc1a6971",
+      "lean/extended/Math/Library/Combinatorics/SignedFactorization.lean": "6d52ffae687fa36a1471bee6e6766535e276bc8352c37db0f7bd6a831e76e487",
+      "lean/proofs/commutative-equivalence-maximal-codes.lean": "04567f77014e72782ed96482a53dd3f6f45723d3f94f4ac0eec9a07da4855cf7"
+    }
+  },
+  "computation": {
+    "files": {
+      "check.py": "24187aecac577feb770ac3be949cb414f51e5a84666441d2ba7e398a4bb05dcb",
+      "code324.json": "86ca8c4b585fbda8ca903aa6b1337ff0d9c55c729c5479f400b05b0aa4b0d609",
+      "iteration.py": "c930619a26fcb6d6c67683b198f0bbda4c515c6846a8ef0d6d5feb1b3d73e612",
+      "polynomials.txt": "5e211bf437a80c843ed477e9fc48d8d9d1e892ff13698c678e76764fc688e071",
+      "subcodes.py": "3cf8ef4c55d38830a7586f164d5547387976a0afb2618e69845ac43108b06920",
+      "verify324.py": "d25f5ffda2e0a2e5165e4f7bb82e5d23d67031af172dae7e24a4dea7f5c8c084"
+    },
+    "packed": {}
+  },
+  "guide": "e472ab950ef5c0503c9ee4e8f0ad285db26d8f234bb848e9ca80d238137338be"
+}

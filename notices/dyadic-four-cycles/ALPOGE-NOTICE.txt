@@ -1,0 +1,19 @@
+Alpöge–Anonymous–Claude Lean proofs: readable edition
+
+Original source (the archives in original/, the Lean code derived from them in projects/, and the published
+statements in statements/):
+Copyright 2026 Levent Alpöge
+
+Readable edition (renaming, edits, directory layout, tools), the explorer (explorer/), and the standalone statements
+and bridges in further/ (whose definitions are copied from the original source; the bridges in
+further/formal-conjectures/ also contain statements copied from Formal Conjectures,
+https://github.com/google-deepmind/formal-conjectures, Apache License 2.0):
+Copyright 2026 Andrew V. Sutherland
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). You may not use these files except in compliance
+with the License. Unless required by applicable law or agreed to in writing, software distributed under the
+License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+implied. See the License for the specific language governing permissions and limitations under the License.
+
+The projects depend on Mathlib (https://github.com/leanprover-community/mathlib4), which is not included and is
+licensed separately under the Apache License 2.0.

@@ -1,0 +1,209 @@
+\section{A sharp moment condition for uniform passage times}\label{sec:moment}
+
+The proof of Theorem~\ref{thm:main} ignored the cost near a destination.
+A uniform passage-time theorem must also control that cost. We give
+the criterion in general dimension. The density is fixed throughout
+this appendix.
+
+Let $H$ be the unique infinite component of the unrooted Poisson graph
+of intensity $\rho$ in $\R^d$ with connection range one, $d\ge2$, in
+the supercritical regime. Give the edges independent copies of a finite
+nonnegative delay $\tau$, independently of the points. Let $T_H$ be the
+infimum of the total delay over paths in $H$. Write $D_H$ for graph
+distance in $H$ and $p(z)$ for a nearest vertex of $H$ to a location
+$z$, breaking ties lexicographically. Write $\kappa_d$ for the volume
+of the Euclidean unit ball.
+
+\begin{theorem}\label{thm:moment}
+If $\E\tau^d<\infty$, there is a finite deterministic $\mu\ge0$ such
+that almost surely for every $y\in H$,
+\begin{equation}\label{eq:uniform_time}
+              \lim_{\substack{x\in H\\ |x|\to\infty}}
+                   \frac{T_H(y,x)}{|x|}=\mu .
+\end{equation}
+The same limit holds with $x$ replaced in the numerator by $p(x)$
+and $x$ ranging over $\R^d$. If
+$\rho\kappa_d\Prob(\tau=0)<1$, then $\mu>0$.
+If $\E\tau^d=\infty$, then almost surely the limsup in
+\eqref{eq:uniform_time} is infinite for every $y\in H$.
+\end{theorem}
+
+For positive delays this gives the exact moment condition for a
+Euclidean limiting shape. When $\mu>0$ the set of locations $x$
+with $T_H(p(0),p(x))\le t$ contains the ball of radius
+$(1-\varepsilon)t/\mu$ and is contained in the ball of radius
+$(1+\varepsilon)t/\mu$ for all sufficiently large $t$.
+Indeed \eqref{eq:uniform_time} in its projected form gives the
+inclusions outside a bounded set, and bounded sets project to
+finitely many vertices. Theorem~1.1 of \cite{shape} gives these
+inclusions under the same restriction on $\Prob(\tau=0)$ and a
+moment of order greater than $2d+2$.
+
+\subsection{Geometry and the directional limit}
+We use the uniqueness statement in Section~2 of \cite{shape} and
+two estimates from \cite[Lemmas 2.2 and 2.3]{shape}. For deterministic
+$z,z'\in\R^d$, there are positive constants $C,c,B$ depending only on
+the graph parameters such that
+\begin{equation}\label{eq:tails}
+ \begin{aligned}
+ \Prob(|p(z)-z|>t)&\le C\ee^{-ct^{d-1}} && (t>0),\\
+ \Prob(D_H(p(z),p(z'))>t)&\le C\ee^{-ct}
+                    && (t>B|z-z'|).
+ \end{aligned}
+\end{equation}
+The unit-intensity formulation there applies by dilating space by
+$\rho^{1/d}$, which changes the range to $\rho^{1/d}$. Using open
+balls leaves the graph unchanged almost surely since no pair of
+Poisson points is at distance exactly one.
+
+Suppose $\E\tau^d<\infty$ and put $m=\E\tau$. For a fixed unit
+direction $u$ consider $X_{i,j}=T_H(p(iu),p(ju))$ for integers
+$0\le i<j$. This array is subadditive, nonnegative and stationary
+under shifts of both indices. Each positive power of the shift is
+ergodic by the bounded-window independence argument of
+Section~\ref{sec:rectangle}, also valid in $\R^d$. Conditional on
+the points, a shortest path in number of edges chosen independently
+of the delays has expected delay $m$ times its length. By
+\eqref{eq:tails}, $\E X_{0,1}<\infty$. The subadditive ergodic
+theorem \cite[Theorem 6.4.1]{PTE} for such arrays gives
+\begin{equation}\label{eq:king}
+        X_{0,n}/n\longrightarrow
+        \inf_{j\ge1}\E X_{0,j}/j=\mu \qquad\text{almost surely}.
+\end{equation}
+Isotropy gives the same constant for every $u$, since for any fixed
+location the nearest vertex is unique almost surely. For the stated
+positivity condition, apply \cite[Theorem 1.1]{shape} to the bounded
+delays $\min(\tau,1)$. Its outer ball inclusion at integer times gives
+a positive lower bound on the limiting rate in \eqref{eq:king} by
+monotonicity of passage times.
+
+\subsection{Uniform control between nearby vertices}
+We next deduce from \eqref{eq:tails} a bound on a family of paths
+chosen using only the point process. For dyadic $R=2^j$ cover
+$[-2R,2R]^d$ by the grid of mesh $1/(4\sqrt d)$, including one extra
+layer of grid points. Denote this finite set by $G_R$.
+There are $O(R^d)$ grid points. By \eqref{eq:tails}, the union bound
+and Borel--Cantelli, almost surely for all sufficiently large dyadic
+$R$ we have, simultaneously for $z,z'\in G_R$,
+\begin{equation}\label{eq:grid_chem}
+ |p(z)-z|\le a_R,\qquad
+ D_H(p(z),p(z'))\le B|z-z'|+a_R,\qquad a_R=(\log R)^2.
+\end{equation}
+For each such pair select a simple path of minimum edge count using
+only the locations. One may break ties in lexicographic order.
+All selected paths have length at most $C_1R$ and lie in a ball
+of radius $C_2R$ for fixed constants $C_1,C_2$.
+
+The largest edge delay in this ball is $o(R)$ almost surely.
+Indeed, by the Poisson factorial moment formula the expected number
+of edges is at most $C_3 R^d$, and for every $b>0$,
+\begin{equation}\label{eq:dyadic}
+    \sum_{j\ge1} 2^{jd}\Prob(\tau>b2^j)
+       =\E\sum_{j\ge1:\, b2^j<\tau}2^{jd}
+       \le C_d b^{-d}\E\tau^d<\infty .
+\end{equation}
+Apply the union bound and Borel--Cantelli for $b=1,1/2,\ldots$.
+
+For the sum along each selected path choose $1/d<\alpha<1$ and fix
+an integer $K$ with $K(d\alpha-1)>2d$. Conditional on a configuration
+satisfying \eqref{eq:grid_chem}, the probability that some chosen
+path has at least $K$ delays exceeding $R^\alpha$ is at most
+\[
+   C R^{2d}\big(C_1R\,\Prob(\tau>R^\alpha)\big)^K
+       = O\big(R^{2d-K(d\alpha-1)}\big).
+\]
+This is summable over dyadic $R$. We have used independence on each
+simple path and the union bound over paths. Thus, by
+\eqref{eq:dyadic}, the contribution from these delays is $o(R)$
+uniformly on the paths.
+
+For the remaining delays use $\tau\ind_{\{\tau\le R^\alpha\}}$.
+The sum of variances along a path of length $l$ is at most
+$C_1R\E\tau^2$. For any fixed $\varepsilon>0$, Bernstein's inequality
+bounds the conditional probability that its truncated sum exceeds
+$ml+\varepsilon R$ by
+\[
+ \exp\left(-\frac{\varepsilon^2 R^2}
+ {2C_1R\E\tau^2+2\varepsilon R^{1+\alpha}/3}\right)
+           \le\exp(-c_\varepsilon R^{1-\alpha}).
+\]
+Again the union bound over $O(R^{2d})$ pairs is summable.
+These conditional bounds apply on the geometric event in
+\eqref{eq:grid_chem}, whose complements are summable. Taking
+$\varepsilon$ through a sequence decreasing to zero proves
+\[
+        T_H(p(z),p(z'))\le m B|z-z'|+o(R)
+                    \qquad (z,z'\in G_R)
+\]
+uniformly almost surely. If $x\in H$ lies in the ball of radius $2R$
+and $z$ is a nearest grid point to $x$, then
+$|x-p(z)|\le2|x-z|<1$. Hence one edge or none suffices to reach
+$p(z)$. By \eqref{eq:dyadic}, increasing $C_2$ if necessary, we obtain
+\begin{equation}\label{eq:local_time}
+    T_H(x,x')\le mB|x-x'|+o(R)
+       \qquad (x,x'\in H,\ |x|,|x'|\le 2R).
+\end{equation}
+Also $|p(z)-z|=o(R)$ uniformly for real $z$ in the ball of radius
+$2R$, by approximating $z$ with a grid point in \eqref{eq:grid_chem}.
+
+Now take a finite $\delta$-net of directions from a countable dense
+set on which \eqref{eq:king} holds simultaneously. For $x\in H$,
+$R/2\le|x|\le R$, choose $u$ in the net within $\delta$ of $x/|x|$
+and an integer $n$ nearest to $|x|$. We have
+$|x-p(nu)|\le\delta R+o(R)$. By \eqref{eq:local_time},
+\[
+ \big|T_H(p(0),x)-\mu |x|\big|
+      \le m B\delta R+o(R).
+\]
+Letting $\delta$ decrease proves \eqref{eq:uniform_time} for $p(0)$.
+All other starting points follow by the triangle inequality. Since
+$|p(z)-z|=o(|z|)$, this also gives the assertion for all locations.
+
+\subsection{An obstruction at vertices of degree one}
+Suppose $\E\tau^d=\infty$. We first verify that with positive
+probability $H$ has a degree-one vertex in the ball of radius $1/10$
+about zero. With positive probability $H$ meets the ball of radius
+four about zero, by stationarity and a countable cover.
+An infinite simple path from that ball has a last exit, since the
+graph is locally finite and bounded sets contain finitely many points.
+Consequently, with positive probability the configuration outside the
+ball alone has an infinite component containing a vertex $w$ with
+$4<|w|<5$. The null event of points on the boundary may be omitted.
+
+For every such location $w$, place a chain of centers inside the ball
+on the ray from zero to $w$. Start with radii $0,\,3/4,\,3/2$ and
+continue with gaps less than one to a final radius less than four
+within distance one of $w$. All these strict inequalities hold when
+each center and $w$ are varied in sufficiently small disjoint balls.
+We take the first ball inside the ball of radius $1/10$ and keep
+every center after the second at distance greater than one from the
+first. By a countable subcover of the possible locations $w$, some
+fixed choice has positive probability of an exterior connection.
+Independently request one point in each of its interior balls and
+none elsewhere inside radius four. Then the first point is in $H$
+and has exactly one neighbor.
+
+For $z\in12\Z^d$ let $I_z$ indicate such a degree-one vertex in
+$B_{1/10}(z)$, selecting one by position if necessary. All the
+indicators have the same positive expectation $b_0$. For a fixed
+integer $a>0$ write $w_z=\Prob(\tau>a(1+|z|))$. We have
+$\sum_z w_z=\infty$, since the number of $z$ with $a(1+|z|)<t$
+is bounded below by a positive multiple of $t^d$ for large $t$.
+The averages
+\[
+      \frac{\sum_{|z|\le R} w_z I_z}{\sum_{|z|\le R}w_z}
+\]
+lie in $[0,1]$ and have mean $b_0$. Thus with positive probability
+$\sum_z w_z I_z=\infty$, since otherwise dominated convergence
+would give mean tending to zero.
+
+Conditional on such a configuration the selected incident edges are
+distinct and their delays independent. By the second Borel--Cantelli
+lemma infinitely many have delay greater than $a(1+|z|)$. Every path
+to the corresponding vertex from another vertex must use that edge.
+Thus with positive probability the limsup in \eqref{eq:uniform_time}
+is at least $a$ simultaneously for every start in $H$. This event
+is invariant under translations, because translating by a fixed
+vector changes distances to the origin by a bounded amount.
+Ergodicity gives probability one. Taking all positive integers $a$
+proves the last assertion of Theorem~\ref{thm:moment}.

@@ -1,0 +1,187 @@
+\section{Even cycles with a different graph in each term}
+For a finite bound we allow the local arrays to be connected in
+more than one way. The estimate \eqref{eq:sum} applies to all the
+graphs at once if we keep the output sites fixed. Restricting the
+range of the outputs will reduce the error norm at the cost of a
+smaller target value.
+
+\begin{defn}\label{def:graph}
+Let $m,N,r$ be integers with $m\ge2$, $N\ge1$ and $1\le r\le m$.
+We number the sites cyclically from $0$ to $2m-1$. Each $x_i$
+is an $N$-bit string and $Y$ is the indicator of the $m$ equalities
+$x_i=x_{i+m}$ for $0\le i<m$. Write $M=mN$.
+
+Each term may use a different graph on these sites. We allow
+isolated vertices and parallel edges. An edge $e$ joining sites $i,l$
+has circular step $\min\{|i-l|,2m-|i-l|\}\le r$. In term $j$ its
+index $i_e$ has $d_{j,e}$ possible values. The alphabet sizes may
+be arbitrary positive integers. We require
+\begin{equation}\label{eq:size}
+ \sum_e\log d_{j,e}\le M,\qquad
+ T_j(x)=\sum_{(i_e)_e}\prod_{\nu=0}^{2m-1}
+     A_{j,\nu}(x_\nu,(i_e)_{e\ni\nu}).
+\end{equation}
+In \eqref{eq:size} the contraction is unweighted. For sign arrays we
+also allow a scalar $2^{-h_j}$ with $h_j\in\N$. From now on $T_j$
+includes the scalar when present.
+\end{defn}
+
+For such a sum we ask for the entrywise estimate
+\begin{equation}\label{eq:goal}
+ \left|2^{-q}Y-\sum_{j=1}^J T_j\right|\le2^{-q-a}\bmod1,
+ \qquad q\in\N,\quad q\ge1,\quad a>0 .
+\end{equation}
+At an entry with $Y=1$ the distance from $2^{-q}$ to the nearest
+integer is $2^{-q}$. Thus $J\ge1$.
+
+We place the sites at $p_0,\ldots,p_{2m-1}$ in Euclidean space.
+The demand segments join $p_i$ to $p_{i+m}$ for $0\le i<m$.
+We require them to have a common point and assume that
+$\Delta=\Delta(\{p_i\})>0$. Some sites may coincide. Set
+\[
+ D=\sum_{i=0}^{m-1}\|p_i-p_{i+m}\|,\qquad
+ c=\max_{\operatorname{step}(i,j)\le r}\|p_i-p_j\|.
+\]
+The diameter is at most $\Delta$ by monotonicity of Gaussian width.
+We will retain only $2^{N-k}$ possible outputs at each site,
+while keeping every internal alphabet unchanged. This reduces the
+total target value from $ND$ to $(N-k)D$. The integer $k$ allows
+us to meet the error condition below.
+
+\begin{thm}[Truncation and placement]\label{th:general}
+For a sum satisfying \eqref{eq:goal}, choose $B$ as follows.
+\begin{enumerate}
+\item For sign terms with scalars as above take $B=3M$.
+\item For real local entries bounded in absolute value by $2^b$,
+$b\in\N$, take
+\[
+ H=q+3M+(2m-1)b+\ceil{\log(2m)},\qquad B=2mH-q .
+\]
+\end{enumerate}
+Let $t=q/(B+q)$. If there is an integer $0\le k<N$ with
+\begin{equation}\label{eq:condition}
+  6\cdot2^{m(N-k)/2}(2^{-a}+2^{-M})\le t/2 ,
+\end{equation}
+then
+\begin{equation}\label{eq:bound}
+ \log J>\frac{(N-k)D-cM}{\Delta}-R(t).
+\end{equation}
+With exact equality modulo one, arbitrary real entries, and no
+precision or height hypotheses, $\log J\ge (ND-cM)/\Delta$.
+\end{thm}
+\begin{proof}
+We first put the two types of sums on a grid, then apply the estimates
+to the restricted outputs. If $J>2^M$, we already have
+$\log J>M\ge ND/\Delta$, which suffices for both conclusions.
+Otherwise multiply \eqref{eq:goal} by $2^q$. We construct a sum
+$Z$ on the indicated grid with
+$|Z-2^q\sum_j T_j|\le 2^{-M}$ entrywise.
+
+\noindent(1) For sign arrays we discard all terms with $h_j>q+3M$.
+At most $2^M$ terms, each with
+at most $2^M$ assignments, contribute at most
+$2^{2M}2^{-3M}$ in total. The retained terms lie on the required
+grid.
+
+\noindent(2) For real arrays we truncate each entry toward zero at $H$ binary
+fractional places. The product error is at most
+$2m\,2^{(2m-1)b-H}$ by telescoping. The scaled total is at most
+$2^{q+2M}2m\,2^{(2m-1)b-H}\le 2^{-M}$. A product has $2m$ factors,
+so $B$ suffices. Both operations preserve the permitted graphs.
+
+For either choice, we now restrict each output to the same
+$2^{N-k}$ letters. The target has $2^{2m(N-k)}$ entries, of
+which $2^{m(N-k)}$ equal one. If a demand segment is a singleton,
+we also restrict to the diagonal there as in Section~2. This
+preserves the ones and can only decrease the Frobenius error.
+In \eqref{eq:data} the scaled integral
+ambiguity gives $G$ and the remaining error has
+$\eps\le 2^{m(N-k)/2}(2^{-a}+2^{-M})$. Thus
+$\alpha\le (3/\ln 2)\eps\le 6\eps\le t/2$. The target costs $(N-k)D$
+and each term costs at most $c\sum_e \log d_{j,e}\le cM$.
+By \eqref{eq:atg}, \eqref{eq:sum} and Lemma~\ref{lem:h},
+\[
+ (N-k)D-\Delta R(t)<\cP(Z)\le cM+\Delta\log J .
+\]
+This proves \eqref{eq:bound}.
+
+For exact representation the array $Z=2^q\sum_jT_j$ is already
+integral because $Z-Y$ is divisible by $2^q$ entrywise. We use
+the original arrays with $k=B=\alpha=0$ and obtain
+$ND\le cM+\Delta\log J$.
+\end{proof}
+
+For a finer comparison with $J\le 2^M$ retain the individual costs
+$d_j^*=\sum_{e=vw}\|p_v-p_w\|\log d_{j,e}$ in \eqref{eq:sum}.
+Then $\sum_j 2^{d_j^*/\Delta}>2^{(N-k)D/\Delta-R(t)}$.
+The exact version replaces $>$ by $\ge$ and drops $k$ and $R(t)$.
+
+\subsection{Regular polygons}
+For a concrete estimate in \eqref{eq:bound} we place the sites
+in order on the unit circle and put
+$s=\sin(\pi/(2m))$, $s_r=\sin(r\pi/(2m))$. Each opposite pair
+has distance two, so $D=2m$. A chord of step $j\le r\le m$ has
+length $2\sin(j\pi/(2m))$, increasing with $j$. Thus $c=2s_r$.
+
+To compute the Gaussian width, write $p_j$ for the vertices in cyclic
+order and $e_j=p_j-p_{j+1}$. For every vector $g$,
+\[
+ \max_j\langle p_j,g\rangle
+   =\tfrac12\sum_{j=0}^{m-1}|\langle e_j,g\rangle|.
+\]
+Indeed, the projection decreases from its maximum to its minimum
+on one boundary arc and increases on the other. The minimum is
+the negative of the maximum. The total variation is therefore four
+times the maximum, and opposite edges contribute equally.
+For standard Gaussian $g$ we have
+$\sqrt{2\pi}\,\mathbb E|\langle e_j,g\rangle|=2\|e_j\|$.
+Summing the $m$ lengths $2s$ gives $\Delta=2ms$. Thus
+\begin{equation}\label{eq:poly}
+ \log J>\frac{1-s_r}{s}N-\frac{k}{s}-R(t).
+\end{equation}
+For instance, with sign terms, $r=1$, $q,a\ge M/2$ and $N\ge9$,
+take $k=8$. Then $t\ge1/7$, and the left side of
+\eqref{eq:condition} is at most $12\cdot2^{-4m}<1/14$.
+Since $R(t)\le 2\log 7+5<11$, we have
+$\log J>(1/s-1)N-8/s-11$.
+
+On the square we compare two scales at the same absolute error.
+For $2^{-N}Y$ we will reduce the alphabet, while for $Y/2$ we
+can use every output.
+
+\begin{cor}[Two explicit four-cycle tests]\label{cor:200}
+Let $N\ge200$. On the square, each term may use arbitrary side
+alphabets of product at most $2^{2N}$ and real local entries in
+$[-1,1]$. Approximating either $2^{-N}Y$ or $Y/2$ modulo one to
+error $2^{-2N}$ requires $J>2^{N/4}$.
+\end{cor}
+\begin{proof}
+In Theorem~\ref{th:general}(2) take $m=2$, $r=1$ and $b=0$,
+so $H=q+6N+2$.
+
+\noindent\emph{Target $2^{-N}Y$.} For $q=N$ and $a=N$,
+$t=N/(28N+8)\ge1/32$. With $k=10$ the left side of
+\eqref{eq:condition} is at most $12/1024<1/64$. Formula
+\eqref{eq:poly} gives
+\[
+ \log J>(\gap)N-10\sqrt2-15\ge (2/5)N-30\ge N/4 .
+\]
+\noindent\emph{Target $Y/2$.} For $q=1$ and $a=2N-1$ we have
+$t=1/(24N+12)$. With $k=0$ the left side of
+\eqref{eq:condition} is $18\cdot2^{-N}$. We have
+$36(24N+12)\le2^N$ at $N=200$ and thereafter by induction. Hence
+\[
+ \log J>(\gap)N-2\log(24N+12)-5>N/4 .
+\]
+For the last step at $200$ use $\sqrt2>7/5$ and $4812^2<2^{25}$.
+Thereafter the logarithmic term increases by at most
+$2/(N\ln 2)<3/N<3/20$ per step.
+\end{proof}
+
+The original sign tables are covered by incorporating their scalar
+into the first local array. In particular the first test gives
+$(\delta,C)=(1/4,1)$ in \eqref{eq:dyadic}. The second concerns a
+fixed target scale as the required accuracy improves. It gives
+$(\delta,C)=(1/4,2)$ for the distinct predicate
+\texttt{FilterAtTopCondition\_5} in \cite[lines 32--34]{ACL},
+where $Y/2$ is fixed and the error is $2^{-CN}$.

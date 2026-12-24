@@ -1,0 +1,142 @@
+\section{Frequencies of boundary words}\label{sec:words}
+
+The bound on $P$ in \eqref{eq:stability} controls counts in all
+subintervals of a short word. To recover the order of its steps,
+we compare the integer counts of its prefixes. This gives a joint
+estimate for all words of a given length.
+
+\begin{definition}\label{def:word}
+Represent an up step by $1$ and a down step by $0$.
+For $q\ge1$ let $V_i$ denote the binary word of length $q$ starting
+at $i$. For $0\le p_0\le1$, let $\mu_{q,p_0}$ be the law of the word
+\[
+ \left(\lfloor jp_0+U_0\rfloor-\lfloor(j-1)p_0+U_0\rfloor
+                 \right)_{1\le j\le q},
+ \qquad U_0\ \text{uniform on }[0,1).
+\]
+We write $\delta_v$ for unit mass at $v$ and $\|\cdot\|_1$ for the sum
+of absolute values of the masses.
+\end{definition}
+
+For a fixed length, the approximation below has an error of order
+$N^{1/4}$ even when the interval of starting positions varies with the
+diagram.
+
+\begin{theorem}\label{thm:words}
+Under the hypotheses of Corollary~\ref{cor:stable}, for every
+integer $q\ge1$ and integers $u<v$,
+\begin{equation}\label{eq:wordbound}
+ \left\|\sum_{i=u}^{v-1}\delta_{V_i}
+       -\int_u^v\mu_{q,p(x)}\dd x\right\|_1
+   \ll_{A,t} q^3\sqrt L+q^5 L^{1/4}\sqrt{\log(2N)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first recover the mass of a word from its integer prefix errors.
+We then sum these errors over starting positions and compare the
+result to the law in Definition~\ref{def:word}.
+
+\par\noindent\textbf{Step 1. Prefix counts at one position.}
+Fix $i$. For $0\le j\le q$ write
+\[
+ m_j=m_{ij},\quad X_j=X_{ij},\quad
+ n_j=\lfloor m_j\rfloor,\quad \alpha_j=m_j-n_j,\quad Y_j=X_j-n_j
+\]
+with $m_0=X_0=0$. Order the indices as
+$j_0=0,j_1,\ldots,j_q$ by increasing $\alpha_j$, breaking ties by
+increasing $j$. For each $r=0,\ldots,q$ let $W_r$ be the word of
+successive differences of the prefix values
+\[
+ n_{j_a}+\mathbf1_{\{a>r\}}\quad(0\le a\le q),
+\]
+where differences are taken in the original index order $0,1,\ldots,q$.
+We allow integer words at this intermediate step, since a cut inside
+a tie need not give a binary word.
+
+For an integer vector $Y$ as above, form the signed measure
+\begin{equation}\label{eq:signed}
+ \nu_i(Y)=\sum_{r=0}^{q-1}(Y_{j_{r+1}}-Y_{j_r})\delta_{W_r}
+                         +(1-Y_{j_q})\delta_{W_q}.
+\end{equation}
+Its total mass is one. If the coefficients are nonnegative,
+one equals one and the others vanish. Then the prefixes of $V_i$
+are those of the selected $W_r$, so $\nu_i(Y)=\delta_{V_i}$.
+
+For $0\le a<b\le q$ put
+$\rho_{ab}=\rho(X_b-X_a,m_b-m_a)$.
+We have
+\[
+ \dist\big(Y_b-Y_a,\{\lfloor\alpha_b-\alpha_a\rfloor,
+                              \lceil\alpha_b-\alpha_a\rceil\}\big)
+     =\rho_{ab}.
+\]
+The distance is unchanged on interchanging $a,b$ and negating
+the differences. Hence the negative part of each difference
+coefficient in \eqref{eq:signed} is at most the corresponding
+$\rho_{ab}$, since the sorted fractional difference lies in $[0,1)$.
+The last coefficient has negative part at most $\rho_{0,j_q}$.
+If the total negative mass of the coefficients is $R>0$ then
+$R\ge1$ by integrality and $\|\nu_i(Y)\|_1\le1+2R$.
+Thus in all cases
+\begin{equation}\label{eq:wordcost}
+ \|\delta_{V_i}-\nu_i(Y)\|_1
+    \le 8\sum_{0\le a<b\le q}\rho_{ab}^2 .
+\end{equation}
+Summing the right side over $i$ costs at most
+$8\sum_{k=1}^q(q+1-k)\sum_i\rho(X_{ik},m_{ik})^2\ll q^3 P$
+because $c_k\ge k^{-2}$.
+
+\par\noindent\textbf{Step 2. Summation over $i$.}
+Use the same expression \eqref{eq:signed} for the real vector
+$\alpha=(\alpha_j)$. The measure $\nu_i(\alpha)$ is the law of
+the successive differences of $\lfloor m_j+U_0\rfloor$.
+In fact the coefficients are the gaps between successive thresholds
+for the common rounding, with zero mass for cuts inside ties.
+Each difference is zero or one since $0\le m_j-m_{j-1}\le1$.
+
+As $i$ varies we can divide $[u,v)\cap\Z$ into $O(q^3)$ intervals
+on which all $n_j$ and the order $j_0,\ldots,j_q$ are fixed.
+For each $a<b$, the quantity $m_b-m_a=m_{i+a,b-a}$ increases
+weakly from $0$ to $b-a$. Its relation to each integer in this
+range changes at most twice, counting equality separately.
+These comparisons for all $a,b$, including $a=0$, determine the
+floors and the order.
+
+On each such interval the measures $\delta_{W_r}$ are fixed.
+For $j\ge1$ the coefficient measure of $Y_j-\alpha_j=h_{ij}$
+in $\nu_i(Y)-\nu_i(\alpha)$ has norm at most two, by
+\eqref{eq:signed}. The sum of $h_{ij}$ over the interval is
+at most $2j\sup_l|a_l|$ in absolute value by telescoping.
+It follows that
+\[
+ \left\|\sum_{i=u}^{v-1}\big(\nu_i(Y)-\nu_i(\alpha)\big)\right\|_1
+    \ll q^5\sup_l|a_l| .
+\]
+
+\par\noindent\textbf{Step 3. Constant slope within a word.}
+For $i\le x<i+1$ couple the rounding at $m_j$ to that at $jp(x)$
+by using the same $U_0$. The probability of different floors is
+at most $|m_j-jp(x)|$, by monotonicity and the mean of the rounded
+difference. The distance in $\ell^1$ between the two word laws
+is bounded by twice the sum of these probabilities over $j$.
+As in \eqref{eq:riemann},
+\[
+ \sum_{i=u}^{v-1}\int_i^{i+1}|m_{ij}-jp(x)|\dd x\le j^2 .
+\]
+This costs $O(q^3)$ in total. Combining the three estimates with
+\eqref{eq:stability} proves \eqref{eq:wordbound}.
+\end{proof}
+
+For example, a corner of the form $10$ occurs with probability
+$\min(p_0,1-p_0)$ in $\mu_{2,p_0}$. Taking an interval containing
+all steps of the diagram that differ from those of $|x|$, with an
+extra step at each end and containing $[-2L,2L]$, gives
+\[
+ \#\{i: V_i=10\}
+   =2L\int_0^1 \pi\sin(\pi u)\min(u,1-u)\dd u+O_{A,t}(\sqrt L)
+   =\frac{4L}{\pi}+O_{A,t}(\sqrt L).
+\]
+More generally, on intervals of length comparable to $L$ the error
+in the normalized word distribution tends to zero even for
+$q=o(L^{3/20}(\log(2N))^{-1/10})$.

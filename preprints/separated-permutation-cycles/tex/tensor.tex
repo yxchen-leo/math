@@ -1,0 +1,202 @@
+\section{An integral tensor for insertion records}\label{sec:tensor}
+The recurrence of Theorem~\ref{thm:insert} sums over all choices of
+predecessor. A different question is how much linear information suffices
+to test \emph{each} record separately. Our estimates hold simultaneously
+over the integers and every
+field. We use the placed-wire and restriction viewpoint of arithmetic
+tensor geometry~\cite{atg,adelic}. All maps here are exact, and only
+flattening ranks and integral changes of basis are needed.
+
+At site $j=1,\ldots,N$ a symbol in $\{0,\ldots,j-1\}$ either starts a
+new singleton ($0$) or inserts $j$ immediately after its indicated
+predecessor. This is a bijective coding of permutations by deletion in
+decreasing order. Let $D_{N,d}$ be the $0,1$ tensor indexed by these
+symbols which is one just for admissible records. A flattening at $i$
+places prefixes on the rows and suffixes of length $t=N-i$ on the
+columns. Write $r_i(k)$ for its rank over a field $k$ and
+$r_i(\mathbb Z)=r_i(\mathbb Q)$.
+
+\begin{theorem}\label{thm:rank}
+Suppose $d\ge2$.
+\begin{enumerate}
+\item If $d\le i<N$ and $t\ge di$, then $r_i(k)=B_{i-d+1}$ for every
+field. The integral flattening has that many unit Smith factors and no
+other nonzero factors.
+\item For fixed $d$, uniformly over $1\le i<N$ and all fields,
+with $u=\min(i,N-i)$, one has
+\[
+ \log r_i(k)=u(\log N-\log\log N)+O_d(N).
+\]
+\item Place the sites at successive integers on a line. Charge a wire of
+dimension $q$ between $a,b$ the cost $|a-b|\log_2 q$. The minimum total
+cost to produce the tensor by local linear maps on a product of wires is
+\[
+ \sum_{i=1}^{N-1}\log_2 r_i(k)
+  =\left\lfloor\frac{N^2}4\right\rfloor
+    \big(\log_2 N-\log_2\log N\big)+O_d(N^2).
+\]
+The same assertions hold with integral coefficients. An optimal integral
+construction reduces to a valid construction in every characteristic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each new letter joins exactly one already existing cycle or starts a
+fresh one. Two old cycles can never merge. An invalid prefix has a zero
+row. For a valid prefix only its partition $\rho$ into cycles matters.
+Each suffix letter can be traced back by predecessors either to an old
+label, called its anchor, or to a new cycle started in the suffix. All
+subsequent tests depend only on equality of the corresponding cycle
+identities. Thus the number of distinct nonzero rows is at most
+$|\dreg_{i,d}|$. Every allowed partition can be realized.
+
+Here is the basic integral lower bound. For $a,b\le i$ let
+$\delta_{ab}(\rho)$ indicate that $a,b$ are in the same block. On the
+poset of allowed partitions ordered by refinement, the functions
+\[
+ e_\pi(\rho)=\ind_{\{\pi\ \mathrm{refines}\ \rho\}}
+\]
+form an integral basis of the integer-valued functions because their
+evaluation matrix is unit triangular in a linear extension. A forest with components
+the blocks of $\pi$ gives the monomial $e_\pi=\prod_{ab}\delta_{ab}$
+over its edges. Thus the product $\prod_{ab}(1-\delta_{ab})$ has
+coefficient $(-1)^{i-|\pi|}$ at $e_\pi$, and all other terms correspond
+to strict refinements.
+
+To realize this last product as a column, choose a path through each
+nonsingleton block. Precede each block by $d-1$ new singletons and insert
+one suffix letter anchored at each listed vertex, with $d-2$ new
+singletons between successive letters of the block. Only neighbouring
+anchors within a path are close enough to be compared. A block of size
+$b$ costs $d+(b-1)(d-1)\le db$ letters, and padding with fresh singletons
+is harmless. This gives one column for each $\pi$ when $t\ge di$.
+Together with one row per $\rho$ it gives a determinant $\pm1$ by the
+two triangular changes of basis. This proves part 1, including the
+Smith assertion.
+
+For general $t$, each column uses at most $t$ distinct anchors and the
+last at most $d-1$ old labels that can interact directly with a suffix
+letter. For a fixed anchor set it is a function of the restricted
+partition on at most $t+d-1$ labels. Hence
+\begin{equation}\label{eq:rankup}
+ r_i(k)\le\min\{B_i,\ 2^i B_{t+d-1}\}.
+\end{equation}
+The elementary bound $\log B_v\le v(\log v-\log\log v)+O(v)$ for $v\ge3$
+follows from $\sum B_v x^v/v!=\exp(e^x-1)$ evaluated at $x=\log v$.
+This proves the upper estimate in part 2.
+
+For the lower estimate it is important that comparisons within a large
+clique of anchors can produce coefficients divisible by small primes.
+We instead interleave several paths so that all leading coefficients
+remain units. Set $p=d(d-1)$. For large $u$ put
+\[
+ l=\lceil\log u\rceil,\qquad
+ b=\left\lfloor\frac{u-p}{p(l+1)}\right\rfloor,\qquad v=pbl .
+\]
+Use the first $v$ prefix labels, split into $p$ classes modulo $p$.
+Restrict the rows to arbitrary partitions within each class, keeping
+different classes separate and all unused labels singleton. These rows
+are admissible because $p\ge d$. Each class has $bl$ labels. Independently
+in each class choose a partition into $b$ blocks of size $l$.
+
+Group the classes into $d$ batches of $d-1$ classes each. Start each
+batch with $d-1$ fresh singletons. In each class list the anchors one
+block at a time, appending one fresh singleton after each block. Interleave
+the $d-1$ lists of the batch in round-robin order, one entry per list per
+round. The total cost is $p+pb(l+1)\le u$. Within one list neighbouring
+entries occur at distance $d-1$ and non-neighbours at distance at least
+$d$. Distinct lists cannot cause a failed comparison on the restricted
+rows. Thus the column realizes exactly a product of path tests as above.
+
+On the full product of the within-class partition posets, take the
+integral basis $e_\pi$. The selected columns have different highest
+monomials, each with coefficient $\pm1$, and all other monomials are
+strict refinements. The leading partitions have equal numbers of blocks,
+so they are incomparable. Projecting to these coordinates gives an
+integral left inverse up to signs, proving in every characteristic
+\[
+ r_i(k)\ge
+ \left(\frac{(bl)!}{(l!)^b b!}\right)^p .
+\]
+In particular the log of the rank is at least
+$v\log b-pb\log b-O(v)=u(\log u-\log\log u)-O_d(u)$,
+using $v=u-O_d(u/\log u)$ for large $u$. Replacing $u$ by $N$ inside
+the logs costs at most $O(N)$, since $u\log(N/u)\le N/e$ and the
+subtracted log-log term only helps. Bounded $u$ causes no difficulty.
+This proves part 2.
+
+For part 3 a wire is the tensor $\sum_{a=1}^q e_a\otimes e_a$.
+Its rank at a cut is $q$ when it crosses the cut and one otherwise.
+Rank multiplies on products and cannot increase under local maps.
+Summing the log lower bounds over cuts charges each wire exactly its
+cost. This lower bound over $\mathbb Q$ also holds for integral maps.
+
+For attainment, take at cut $i$ a basis for the span of all residual
+suffix functions after fixing a prefix. Over $\Z$ use a basis of the
+submodule \emph{generated} by these functions, which is free as a
+submodule of a finite free module over a principal ideal domain. Its
+rank equals the rational dimension. Restricting a basis function to
+the next letter always lands in the next module by linearity. Its
+coordinates there give the entries of a local tensor with two
+neighbouring indices and one physical index. Start with $D_{N,d}$ and
+end at the scalar basis $1$, using the all-singleton record to see that
+the final module is the entire coefficient ring. Contracting these
+neighbouring indices reproduces every entry. This realizes the cut
+ranks simultaneously. Finally $\sum_{i=1}^{N-1}\min(i,N-i)=\lfloor
+N^2/4\rfloor$.
+\end{proof}
+
+The large ranks here concern a tensor distinguishing full records. The
+contraction with all-ones vectors, which gives a single count, admits
+the multiset aggregation of Theorem~\ref{thm:insert}. This explains how
+the two complexity estimates can coexist.
+\subsection{An application of simultaneous adelic comparison}
+The next consequence uses the comparison theorem of~\cite{adelic},
+subsection ``The simultaneous comparison'', as an external input.
+The preceding enumeration, asymptotics
+and rank proofs do not require it. Use natural logs for the functionals.
+In the notation of that theorem let $H$ be the geometric functional
+and $P_{\lambda,p}$ the local functional at prime $p$ and scale $\lambda>0$.
+We spell out the distinction between placing the legs at two points and
+placing each leg separately.
+
+For a cut after $i$, co-locate the prefix legs at one point and the
+suffix legs at a second point at distance $L>0$. Let $M$ be this placed
+tensor, and let $s_1,\ldots,s_R$ be the positive Smith factors of its
+matrix. Writing $v_p$ for the ordinary exponent of $p$, one obtains
+\begin{equation}\label{eq:ss}
+ H(M)=L\log R,\qquad
+ P_{\lambda,p}(M)=L\log\left(\sum_{j=1}^R
+                 p^{-\lambda v_p(s_j)/L}\right).
+\end{equation}
+Indeed the two unimodular basis changes and their inverses are integral
+at all primes. Removing zero rows and columns is also reversible by
+integral maps on the given tensor. On a pair of points the direct sum
+rule of~\cite{adelic} is $(a_j)_j\mapsto L\log\sum_j e^{a_j/L}$, and
+a nonzero integer scalar $s$ has geometric value zero and local value
+$-\lambda v_p(s)\log p$. These give \eqref{eq:ss} directly. Thus, when
+$d\le i$ and $N-i\ge di$, the loss at \emph{every} prime and
+\emph{every} scale is exactly zero. At an arbitrary cut and prime the
+loss is bounded by
+\[
+ 0\le H(M)-P_{\lambda,p}(M)
+ \le L\log\frac{r_i(\mathbb Q)}{r_i(\mathbb F_p)}=O_d(LN)
+\]
+by Theorem~\ref{thm:rank}. In particular, for cuts with both parts of
+linear size this bound is lower order than the geometric value.
+
+For the original tensor with its legs placed at any points in the
+plane, use the simultaneous inequality of~\cite{adelic}. There is
+one choice of geometric functional and laws for all $N,d$ and scales,
+with
+\begin{align*}
+ 0\le \sum_p \E\big[H(D_{N,d})-P_{\lambda,p}(D_{N,d})\big]
+ &\le \tfrac{\lambda}{2}\log A(N,d)\\
+ &=\tfrac{\lambda}{2}\big(\log N!-
+       (1+o(1))\sqrt{2(d-1)N\log N}\big)
+\end{align*}
+for fixed $d\ge2$. In fact the comparison bound is $\lambda$ times
+the log Frobenius norm over $\mathbb Q$, and its square norm here is
+exactly the count by the coding bijection. The last line follows from
+Corollary~\ref{cor:main}. This is a bound on a sum of local losses,
+distinct from the exact wire-cost statement of Theorem~\ref{thm:rank}.

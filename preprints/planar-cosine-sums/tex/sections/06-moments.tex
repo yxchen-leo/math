@@ -1,0 +1,62 @@
+\section{The moment contradiction}\label{s:moment}
+We return to the spatial mean $\E$ over expanding squares to
+estimate $\mathcal M$ in~\eqref{eq:force}. For each positive-mass
+class, write $a\ge b\ge c$ for its normalized weights from
+Section~\ref{s:lattice}. Set $\ell=abc$ and $P=(a^4+b^4+c^4)/9$.
+We now know $0<x<4/5$ for every such class.
+
+\subsection*{Third and fourth moments}
+Only frequency zero survives the spatial mean. Three unit vectors
+with zero sum form an equilateral configuration since each pair has
+inner product $-1/2$. Four unit vectors with zero sum pair into
+opposites. Indeed, unless two are already opposite, their nonzero
+midpoint determines their chord, and the negated remaining pair has
+the same midpoint. Expanding the powers now gives
+\[
+ \E f^3=\tfrac49\sum_{\rm classes}x^3\ell\cos\Big(\sum_j\eta_j\Big),
+ \qquad \E f^4=\tfrac43-\tfrac23\sum_{\rm classes}x^4P .
+\]
+For the cubic, each equilateral triple with three distinct terms gives six permutations and two orientations. For the fourth moment, $\E\cos^4=3/8$ for each phase and the product of two squared cosines on different lines has mean $1/4$. Thus
+\[
+ \mathcal M\le\sum_{\rm classes}x^2\left(\tfrac23 x^2P+\tfrac{28}{27}x\ell\right).
+\]
+Since $a^2+b^2+c^2=3$, the inequality
+$(a^2b^2+b^2c^2+c^2a^2)^2\ge3a^2b^2c^2(a^2+b^2+c^2)$ gives
+$P\le1-2\ell/3$. The factor multiplying $x^2$ in the upper bound
+for $\mathcal M$ is therefore at most
+\[
+ J=\tfrac23x^2+\tfrac49 x(7/3-x)\ell.
+\]
+
+\subsection*{A uniform estimate below the required threshold}
+The arithmetic-geometric mean inequality gives $\ell\le1$.
+For any fixed $\ell\in[0,1]$ the expression $J$ increases in $x$
+on $[0,0.8]$, since $x(7/3-x)$ does. It is also nondecreasing in
+$\ell$ there. Thus for $x\le2/3$, setting $x=2/3$ and $\ell=1$
+gives $J\le64/81$.
+
+Now let $2/3\le x\le0.8$. Applying the arithmetic-geometric mean
+inequality to $ab,bc,ca$ gives
+\[
+ \ell\le\left(\frac{3w^2-1}{2}\right)^{3/2}\le\max(2/3,4w-3).
+\]
+The function $w\mapsto((3w^2-1)/2)^{3/2}$ increases on
+$[1/\sq,1]$ and is less than $2/3$ at $11/12$. It is convex on
+$[11/12,1]$, so the line through $(11/12,2/3)$ and $(1,1)$
+bounds it above there.
+
+If $\ell\le2/3$, the bound at $x=0.8$, $\ell=2/3$ again gives
+$J\le64/81$. Otherwise $x\ell\le4p-3x$. Let $L(x)=0.33+0.505x$,
+the line through $(2/3,2/3)$ and $(0.8,0.734)$. The quadratic
+\[
+ (1-L)(1-0.965L)-13(1-x^2)/60
+\]
+is convex and negative at both endpoints. By \eqref{eq:mass} and monotonicity in $p$, this gives $p<L(x)$. Therefore
+\[
+ J\le\tfrac23x^2+\tfrac49(7/3-x)(4L(x)-3x)<0.795 .
+\]
+The quadratic majorant for $J$ is convex and its values at
+$2/3$ and $0.8$ are both below $0.795$. Since $\sum x^2=1$, we have
+$\mathcal M<0.795$, contradicting \eqref{eq:force}. There must be a
+point $z$ with $f(z)\le-1$. This proves \eqref{eq:point} and completes
+the proof of Theorem~\ref{t:opt}.

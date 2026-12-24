@@ -1,0 +1,1025 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Torsion in algebraic tensor products of completed group rings
+  description: The algebraic tensor square of a completed group ring over a dense subgroup ring can have additive
+    torsion. We determine the torsion in the p-adic plane and give examples of all prescribed prime-power orders.
+    Lean proves the negative answer and a rank-six example at two.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Torsion in algebraic tensor products of completed group rings
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/completed-group-ring-torsion/blob/cf579e4a84c028cb15285ac6f66f562e30757a5a/output/pdf/GroupRingTorsion.pdf
+  type: paper
+  relationship: formalizes
+  location: Sections 1 and 7, Theorem 1.1 for p = 2 and e = 1, and integral identities and independence in Section
+    2.2.
+  note: The manuscript has a separate copyright. The companion proof uses zero-based grid indices and the opposite
+    sign for the vertical parameters.
+- title: Torsion in a tensor product over a group ring
+  authors:
+  - Andrei Jaikin
+  id: https://mathoverflow.net/questions/300445
+  type: web discussion
+  relationship: adapts
+  note: For noncommuting groups the right action is in the first factor. The balanced quotient has the universal property
+    for maps into arbitrary abelian groups.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/141155
+  relationship: adapts
+  note: The statement by romechenko is expressed as Target, with the same quantifiers. The original tensor assertion
+    is Original.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/254589
+  relationship: other
+  note: The reduction mo-300445.R1 by para1lel assumes injectivity on the unbalanced tensor and lifting of relations
+    among balancing generators modulo p.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/307328
+  relationship: adapts
+  note: Merged proof of the negation on 19 December 2026. The witness proof is ported to Lean 4.35.0. The new comparison,
+    grid and rank calculation are separate.
+- id: https://github.com/yxchen-leo/completed-group-ring-torsion/tree/cf579e4a84c028cb15285ac6f66f562e30757a5a
+  relationship: builds-on
+  note: The standalone development supplies these Lean proofs. The local copy reorganizes imports and records changes
+    and credits in notices/sources.json.
+classification:
+  arxiv:
+  - math.RA
+  - math.AC
+  - math.GR
+  msc2020:
+  - 16S34
+  - 13D45
+  - 20E18
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    - GPT-6
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex (GPT-6). AI
+    assistance was extensive in research, proof development, computation, writing and verification. See https://github.com/yxchen-leo/completed-group-ring-torsion/blob/cf579e4a84c028cb15285ac6f66f562e30757a5a/docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification. Earlier credits
+    refer to the corresponding editions. OpenAI Codex (gpt-6.3-astra) assisted with integrating the modules and preparing
+    this local index.
+status:
+  scope: Lean proves the negative answer to MathOverflow 300445. It proves equivalence of the two torsion tests without
+    assuming commutativity, a rank-six example with a countable direct sum of groups of order two in the algebraic
+    tensor over the subgroup ring, and the integral grid identities and conditional independence argument. The independent
+    statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: GroupRingTorsionClaim.counterexample
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.balance_span
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.torsion_criterion
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.comparison
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.binary_family
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.direct_sum
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.catalogue_iff_original
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.original_false
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: GroupRingTorsionClaim.actual_torsion
+    file: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: TensorBalance.ring_presentation
+    file: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: TensorBalance.relation_space
+    file: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: TensorBalance.prime_test
+    file: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: IntegralGrid.binomial_remainder
+    file: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: IntegralGrid.entry_identities
+    file: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: IntegralGrid.annihilation
+    file: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: IntegralGrid.direct_sum
+    file: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: The catalogue tests saturation of the span of balancing relations. The original statement tests additive
+    torsion in the algebraic tensor. These are equivalent for arbitrary groups. The specific witness has p = 2 and
+    e = 1. In the general grid lemma the shift identities, annihilation and exact order of the corner after reduction
+    are hypotheses. The other prime powers, classification and minimum numbers of generators require the written proofs.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise snapshot
+    and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/GroupRingTorsion.lean
+  solution: lean/Math/Algebra/GroupRingTorsion/Main.lean
+  comparator: lean/ComparatorChallenges/GroupRingTorsion.json
+  statements:
+  - source: Section 7. Negation of the catalogue assertion, by the pro-2 plane
+    lean: GroupRingTorsionClaim.counterexample
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Section 7. The subgroup and its ordinary group ring generate the same balancing submodule
+    lean: GroupRingTorsionClaim.balance_span
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Section 7. Saturation by positive integers is equivalent to additive torsion-freeness of the quotient
+    lean: GroupRingTorsionClaim.torsion_criterion
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Section 7. For commutative groups the comparison to the tensor over the subgroup ring is onto with the
+      required kernel
+    lean: GroupRingTorsionClaim.comparison
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Sections 2 and 7. Rank-six binary family, independent even modulo two
+    lean: GroupRingTorsionClaim.binary_family
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Theorem 1.1 for p = 2 and e = 1. Embedding of the countable direct sum remaining injective modulo two
+    lean: GroupRingTorsionClaim.direct_sum
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Sections 1 and 7. Equivalence of the two universal positive assertions without assuming commutativity
+    lean: GroupRingTorsionClaim.catalogue_iff_original
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: MathOverflow 300445. Negation in the presentation with the universal property over the subgroup ring
+    lean: GroupRingTorsionClaim.original_false
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: MathOverflow 300445. Rank-six counterexample in the tensor over the commutative subgroup ring
+    lean: GroupRingTorsionClaim.actual_torsion
+    module: lean/Math/Algebra/GroupRingTorsion/Main.lean
+    status: proved
+  - source: Section 7. Universal property for additive maps in two arguments balanced by every element of the group
+      ring
+    lean: TensorBalance.ring_presentation
+    module: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    status: proved
+  - source: Section 7. The defining submodule of that presentation equals the span used by the catalogue
+    lean: TensorBalance.relation_space
+    module: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    status: proved
+  - source: Section 1. For modules over the p-adic integers it suffices to test multiplication by p
+    lean: TensorBalance.prime_test
+    module: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    status: proved
+  - source: Section 2.2. Remainder after removing the constant and linear terms of a binomial power
+    lean: IntegralGrid.binomial_remainder
+    module: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    status: proved
+  - source: Section 2.2. The three identities for one entry given q Bᵢ = v Cᵢ
+    lean: IntegralGrid.entry_identities
+    module: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    status: proved
+  - source: Section 2.2. Annihilation by both coordinate powers and by m under the two additional relations
+    lean: IntegralGrid.annihilation
+    module: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    status: proved
+  - source: Section 2.2. Direct sum and independence modulo any m greater than one under the power and corner hypotheses
+    lean: IntegralGrid.direct_sum
+    module: lean/Math/Algebra/GroupRingTorsion/IntegralGrid.lean
+    status: proved
+  - source: Section 2.2, integral independence and rank of the subgroup. word_injective
+    lean: PadicBalance.word_injective
+    module: lean/Math/Algebra/GroupRingTorsion/RankSix.lean
+    status: proved
+  - source: Section 2.2, integral independence and rank of the subgroup. word_range
+    lean: PadicBalance.word_range
+    module: lean/Math/Algebra/GroupRingTorsion/RankSix.lean
+    status: proved
+  - source: Section 2.2, integral independence and rank of the subgroup. gamma_rank
+    lean: PadicBalance.gamma_rank
+    module: lean/Math/Algebra/GroupRingTorsion/RankSix.lean
+    status: proved
+  - source: Section 7, comparison with the commutative tensor over a larger ring. pair_balance
+    lean: TensorBalance.pair_balance
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, comparison with the commutative tensor over a larger ring. project_tmul
+    lean: TensorBalance.project_tmul
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, comparison with the commutative tensor over a larger ring. from_project
+    lean: TensorBalance.from_project
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, comparison with the commutative tensor over a larger ring. ker_project
+    lean: TensorBalance.ker_project
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, comparison with the commutative tensor over a larger ring. onto_project
+    lean: TensorBalance.onto_project
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, saturation, balancing and change of scalars. quotient_torsion
+    lean: TensorBalance.quotient_torsion
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, saturation, balancing and change of scalars. balance_span
+    lean: TensorBalance.balance_span
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, saturation, balancing and change of scalars. kernel
+    lean: TensorBalance.kernel
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, saturation, balancing and change of scalars. onto
+    lean: TensorBalance.onto
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, saturation, balancing and change of scalars. comparison
+    lean: TensorBalance.comparison
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Sections 2 and 7, binary direct sum, embedding and transport to the quotient. cyclic_nonzero
+    lean: BinaryGrid.cyclic_nonzero
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Sections 2 and 7, binary direct sum, embedding and transport to the quotient. embedding
+    lean: BinaryGrid.embedding
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Sections 2 and 7, binary direct sum, embedding and transport to the quotient. transport
+    lean: BinaryGrid.transport
+    module: lean/Math/Algebra/GroupRingTorsion/TensorBridge.lean
+    status: proved
+  - source: Section 7, factorization of balanced biadditive maps. lift_unique
+    lean: TensorBalance.lift_unique
+    module: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    status: proved
+  - source: Section 7, factorization of balanced biadditive maps. presentation
+    lean: TensorBalance.presentation
+    module: lean/Math/Algebra/GroupRingTorsion/TensorUniversal.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. jet_nat
+    lean: PadicBalance.jet_nat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. jet_coord
+    lean: PadicBalance.jet_coord
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. jet_cont
+    lean: PadicBalance.jet_cont
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. jet_closed
+    lean: PadicBalance.jet_closed
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. has_jet
+    lean: PadicBalance.has_jet
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. jets_hor
+    lean: PadicBalance.jets_hor
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.1, finite Taylor coefficients and compactness. jets_ver
+    lean: PadicBalance.jets_ver
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Sections 2.1 and 2.3, agreement after evaluation. jet_agreement
+    lean: PadicBalance.jet_agreement
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Sections 2.1 and 2.3, agreement after evaluation. eval_jet
+    lean: PadicBalance.eval_jet
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Sections 2.1 and 2.3, agreement after evaluation. eval_jet_map
+    lean: PadicBalance.eval_jet_map
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.2, coordinate powers annihilating binary entries. grid_zero
+    lean: PadicBalance.grid_zero
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.2, coordinate powers annihilating binary entries. grid_vanish
+    lean: PadicBalance.grid_vanish
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.3, reduction of the corner modulo two. grid_factor
+    lean: PadicBalance.grid_factor
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.3, reduction of the corner modulo two. grid_survives
+    lean: PadicBalance.grid_survives
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.2, shift and maximal-index argument. grid_shift
+    lean: PadicBalance.grid_shift
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.2, shift and maximal-index argument. grid_independent
+    lean: PadicBalance.grid_independent
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Theorem 1.1 at order two, construction of the family. remove_even
+    lean: PadicBalance.remove_even
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Theorem 1.1 at order two, construction of the family. rank_six_grid
+    lean: PadicBalance.rank_six_grid
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Theorem 1.1 at order two, construction of the family. infinite_binary_torsion
+    lean: PadicBalance.infinite_binary_torsion
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionGrid.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_mem
+    lean: PadicBalance.aug_mem
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_le
+    lean: PadicBalance.aug_le
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. le_aug
+    lean: PadicBalance.le_aug
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_swap
+    lean: PadicBalance.aug_swap
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_split
+    lean: PadicBalance.aug_split
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_join
+    lean: PadicBalance.aug_join
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. canc_swap
+    lean: PadicBalance.canc_swap
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_eq
+    lean: PadicBalance.aug_eq
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. canc_eq
+    lean: PadicBalance.canc_eq
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. aug_mul_unit
+    lean: PadicBalance.aug_mul_unit
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. canc_mul_unit
+    lean: PadicBalance.canc_mul_unit
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. longer
+    lean: PadicBalance.longer
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. cut2
+    lean: PadicBalance.cut2
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, cancellation and adjoining a relation. cut3
+    lean: PadicBalance.cut3
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. basic_trio
+    lean: PadicBalance.basic_trio
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. step1
+    lean: PadicBalance.step1
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. extract
+    lean: PadicBalance.extract
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. residue_axis
+    lean: PadicBalance.residue_axis
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. residue_off
+    lean: PadicBalance.residue_off
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. residue_gap
+    lean: PadicBalance.residue_gap
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, elimination and the coefficient obstruction. balance_nonzero
+    lean: PadicBalance.balance_nonzero
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, annihilation by two. balance_two
+    lean: PadicBalance.balance_two
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, finite spanning sets and eigenvalues. finite_span
+    lean: PadicBalance.finite_span
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, finite spanning sets and eigenvalues. finite_eigen
+    lean: PadicBalance.finite_eigen
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.4 and 7, transport of finite linear relations. relay
+    lean: PadicBalance.relay
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.4 and 7, transport of finite linear relations. delta_mul
+    lean: PadicBalance.delta_mul
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.4 and 7, transport of finite linear relations. small_bot
+    lean: PadicBalance.small_bot
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.4 and 7, transport of finite linear relations. small_aug
+    lean: PadicBalance.small_aug
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.4 and 7, transport of finite linear relations. relay_delta
+    lean: PadicBalance.relay_delta
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, exceptional sets. block_finite
+    lean: PadicBalance.block_finite
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, exceptional sets. exceptional_countable
+    lean: PadicBalance.exceptional_countable
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. both
+    lean: PadicBalance.both
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. every
+    lean: PadicBalance.every
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. present
+    lean: PadicBalance.present
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. vary_entry
+    lean: PadicBalance.vary_entry
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. entry_left
+    lean: PadicBalance.entry_left
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. comap_aug
+    lean: PadicBalance.comap_aug
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. ready_aug
+    lean: PadicBalance.ready_aug
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. canc_image
+    lean: PadicBalance.canc_image
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. vary_canc
+    lean: PadicBalance.vary_canc
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. axis_canc
+    lean: PadicBalance.axis_canc
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. axes_canc
+    lean: PadicBalance.axes_canc
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, simultaneous choices and cancellation in quotients. axis_transport
+    lean: PadicBalance.axis_transport
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, parameter choices and rational independence. find_picks
+    lean: PadicBalance.find_picks
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, parameter choices and rational independence. use_picks
+    lean: PadicBalance.use_picks
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, parameter choices and rational independence. usual_avoid
+    lean: PadicBalance.usual_avoid
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.4, parameter choices and rational independence. no_relation
+    lean: PadicBalance.no_relation
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, coefficient obstruction in characteristic two. series_gap
+    lean: PadicBalance.series_gap
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. many_pads
+    lean: PadicBalance.many_pads
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. power_unit
+    lean: PadicBalance.power_unit
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. power_mul
+    lean: PadicBalance.power_mul
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. power_nat
+    lean: PadicBalance.power_nat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. power_comap
+    lean: PadicBalance.power_comap
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. power_diff
+    lean: PadicBalance.power_diff
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. odd_div
+    lean: PadicBalance.odd_div
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. cp_series
+    lean: PadicBalance.cp_series
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. step_dvd
+    lean: PadicBalance.step_dvd
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, distinct characters on an axis. series_sep
+    lean: PadicBalance.series_sep
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. power_inv
+    lean: PadicBalance.power_inv
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. power_ratio
+    lean: PadicBalance.power_ratio
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. dip_delta
+    lean: PadicBalance.dip_delta
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. dip_mixed
+    lean: PadicBalance.dip_mixed
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. dip_double
+    lean: PadicBalance.dip_double
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. power_flat
+    lean: PadicBalance.power_flat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. dip_flat
+    lean: PadicBalance.dip_flat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. map_delta
+    lean: PadicBalance.map_delta
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. axis_apart
+    lean: PadicBalance.axis_apart
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. axis_vary
+    lean: PadicBalance.axis_vary
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. neg_vary
+    lean: PadicBalance.neg_vary
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. cp_map
+    lean: PadicBalance.cp_map
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. square_vary
+    lean: PadicBalance.square_vary
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 2.4, ratios and variation on the charts. mixed_vary
+    lean: PadicBalance.mixed_vary
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. qready
+    lean: PadicBalance.qready
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. agree
+    lean: PadicBalance.agree
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. mult2_left
+    lean: PadicBalance.mult2_left
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. mult2_right
+    lean: PadicBalance.mult2_right
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. mult2_kernel
+    lean: PadicBalance.mult2_kernel
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. mu_left
+    lean: PadicBalance.mu_left
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. mu_right
+    lean: PadicBalance.mu_right
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. mu_dip
+    lean: PadicBalance.mu_dip
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. dip_divides
+    lean: PadicBalance.dip_divides
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. dip_all
+    lean: PadicBalance.dip_all
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.3, balanced tensors of power series modulo two. exists_parameters
+    lean: PadicBalance.exists_parameters
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. tensor_map_exists
+    lean: PadicBalance.tensor_map_exists
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. agree_base
+    lean: PadicBalance.agree_base
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. eval_bar
+    lean: PadicBalance.eval_bar
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. eval_bar_map
+    lean: PadicBalance.eval_bar_map
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. universal_two
+    lean: PadicBalance.universal_two
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. dip_zero_eq
+    lean: PadicBalance.dip_zero_eq
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. dip_mixed_eq
+    lean: PadicBalance.dip_mixed_eq
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. core_binds
+    lean: PadicBalance.core_binds
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. reduce_axis
+    lean: PadicBalance.reduce_axis
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, integral tensor expression and reduction at two. core_survives
+    lean: PadicBalance.core_survives
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. hor_add
+    lean: PadicBalance.hor_add
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. ver_add
+    lean: PadicBalance.ver_add
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. tdisc
+    lean: PadicBalance.tdisc
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. contractD
+    lean: PadicBalance.contractD
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. contractG
+    lean: PadicBalance.contractG
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. pro_two
+    lean: PadicBalance.pro_two
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. gamma_fg
+    lean: PadicBalance.gamma_fg
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. hor_nat
+    lean: PadicBalance.hor_nat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. ver_nat
+    lean: PadicBalance.ver_nat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.2, pro-2 group and dense abstract subgroup. gamma_dense
+    lean: PadicBalance.gamma_dense
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. ge_hor
+    lean: PadicBalance.ge_hor
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. ge_ver
+    lean: PadicBalance.ge_ver
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. continuous_coord_map
+    lean: PadicBalance.continuous_coord_map
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. continuous_ge
+    lean: PadicBalance.continuous_ge
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. closed_range_mult
+    lean: PadicBalance.closed_range_mult
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. integral_axis
+    lean: PadicBalance.integral_axis
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. int_hor
+    lean: PadicBalance.int_hor
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compactness for integral divisibility. int_ver
+    lean: PadicBalance.int_ver
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. open_vec
+    lean: PadicBalance.open_vec
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. vec_mono
+    lean: PadicBalance.vec_mono
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. grid_mono
+    lean: PadicBalance.grid_mono
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. xt_period
+    lean: PadicBalance.xt_period
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. appr_mod
+    lean: PadicBalance.appr_mod
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. appr_mem
+    lean: PadicBalance.appr_mem
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. px_eval
+    lean: PadicBalance.px_eval
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. px_trivial
+    lean: PadicBalance.px_trivial
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. px_law
+    lean: PadicBalance.px_law
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. grid_le_ker
+    lean: PadicBalance.grid_le_ker
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. px_step
+    lean: PadicBalance.px_step
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. pair_step
+    lean: PadicBalance.pair_step
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. pair_hor
+    lean: PadicBalance.pair_hor
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. pair_ver
+    lean: PadicBalance.pair_ver
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. evScalar
+    lean: PadicBalance.evScalar
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. evGroup
+    lean: PadicBalance.evGroup
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 2.1 and 7, compatible maps to truncated power series. evStep
+    lean: PadicBalance.evStep
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.1, evaluation in power series. ev_compat
+    lean: PadicBalance.ev_compat
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.1, evaluation in power series. baseComplete
+    lean: PadicBalance.baseComplete
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.1, evaluation in power series. rho_eval
+    lean: PadicBalance.rho_eval
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.1, evaluation in power series. rho_hor
+    lean: PadicBalance.rho_hor
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Section 2.1, evaluation in power series. rho_ver
+    lean: PadicBalance.rho_ver
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. inside_le
+    lean: PadicBalance.inside_le
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. balanced_mul
+    lean: PadicBalance.balanced_mul
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. inside_delta
+    lean: PadicBalance.inside_delta
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. inside_binds
+    lean: PadicBalance.inside_binds
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. same_inv
+    lean: PadicBalance.same_inv
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. same_gamma
+    lean: PadicBalance.same_gamma
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. tensor_factors
+    lean: PadicBalance.tensor_factors
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. vanish_bal
+    lean: PadicBalance.vanish_bal
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. two_inside
+    lean: PadicBalance.two_inside
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. witness
+    lean: PadicBalance.witness
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 7, balancing and the order-two witness. disproof
+    lean: OMA.disproof
+    module: lean/Math/Algebra/GroupRingTorsion/TorsionPlane.lean
+    status: proved
+  - source: Sections 1 and 2, general existence in Theorem 1.1
+    status: not-formalized
+    note: The arbitrary-prime and arbitrary-exponent parameter choices and corner test are paper proofs. The unconditional
+      formal example has p = 2 and e = 1.
+  - source: Section 2.4, Lemma 2.1
+    status: not-formalized
+    note: The general filtered-colimit argument is on paper. The binary formal proof uses finite linear relations
+      in its own countability argument.
+  - source: Section 3, Theorem 3.1 and Lemmas 3.2 and 3.3
+    status: not-formalized
+    note: Exterior-square description, homology with support and descending-field argument are paper proofs.
+  - source: Section 4, Lemmas 4.1 and 4.2 and conclusion of Theorem 3.1
+    status: not-formalized
+    note: Localization at lines, boundaries, integral lifting and the classification are proved on paper.
+  - source: Section 5, Corollary 5.1 and examples
+    status: not-formalized
+    note: The minimal planar rank, explicit algebraic parameters and elementary divisors are proved on paper. The
+      finite tests check sample lattice calculations.
+  - source: Section 5.3, Lemma 5.2 and Proposition 5.3
+    status: not-formalized
+    note: The open-subgroup decomposition and the one-dimensional case are on paper.
+  - source: Section 6, Theorem 6.1
+    status: not-formalized
+    note: Transfer, index bounds, torsion-free ambient group with two generators and minimality are on paper. The
+      finite checks concern eight inputs.
+  - source: Section 7, finite tests
+    status: not-formalized
+    note: The grid, lattice and cyclotomic calculations use exact arithmetic in Python.
+acknowledgements: Andrei Jaikin posed the problem. The statement was formalized by romechenko. Earlier reductions
+  by isaiahadams7 and para1lel and a descending-field idea of Piotr Kowalski are credited separately.

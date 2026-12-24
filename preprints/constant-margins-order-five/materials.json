@@ -1,0 +1,123 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "固定行列和矩阵不等式的五阶情形",
+      "bytes": 20122,
+      "sha256": "bcbb758539cab3d568fd4fdfed86aefe73350cc5fe1c1ea4a0cae997b5fe7abd"
+    },
+    {
+      "file": "02.md",
+      "title": "MO198423 的既有解答、Lean 转换和等号条件",
+      "bytes": 5083,
+      "sha256": "29e57805250731e11a52dfa54719e836e654d7873472a41ecd3c2895c8b8ec57"
+    },
+    {
+      "file": "03.md",
+      "title": "MO 198423 的三阶情形及按生成树计算的下界",
+      "bytes": 11089,
+      "sha256": "bdf7a6e86d26a0206456181a9ca0ad87ae738a16d0d0829a593292ffbd35c911"
+    },
+    {
+      "file": "04.md",
+      "title": "MO 198423 的四阶情形",
+      "bytes": 9742,
+      "sha256": "742e643857cc1f2beff55b76a69ea9a13e0200064758cce857aa010b9eba4dde"
+    },
+    {
+      "file": "05.md",
+      "title": "任意阶数的显式充分条件",
+      "bytes": 7100,
+      "sha256": "b28a11dfe2deb644301c1f4f05477bd0c87b8a7fcf8f0f5338f439f26574fabb"
+    },
+    {
+      "file": "06.md",
+      "title": "Prior work on the coefficient inequality for permutation lifts",
+      "bytes": 3521,
+      "sha256": "1e80c2906f6a00955691209baa1d31fa386041b95714caedbdb6c5f07c6289e0"
+    },
+    {
+      "file": "07.md",
+      "title": "用循环置换判定任意阶的等号并比较分组权重",
+      "bytes": 6138,
+      "sha256": "62120a47083afcfd7e0e7408d91a0ea530b32b5a293256e20f94d9090570e360"
+    },
+    {
+      "file": "08.md",
+      "title": "MO198423 与已有逐系数定理的对应",
+      "bytes": 3978,
+      "sha256": "c6e3239f4a5ee98ab4ad0c29774a763b10e7ae9365799ba8ad4ac196c9948915"
+    },
+    {
+      "file": "09.md",
+      "title": "用稳定多项式处理大容量边成森林的矩阵",
+      "bytes": 10909,
+      "sha256": "a7293b15ffecc956ec3ce85560e9717de6fde3fc73a83164e28d61541fae20e4"
+    },
+    {
+      "file": "10.md",
+      "title": "两种加强为何不能直接用于任意阶",
+      "bytes": 2385,
+      "sha256": "68f478031dcae50536f768e025d9590dd99d561cd14ac27a37db2570bad17af7"
+    },
+    {
+      "file": "11.md",
+      "title": "MO 198423 的源题和 Lean 边界",
+      "bytes": 3928,
+      "sha256": "4c1d212e4b570fa272d74ee7be7267bd8c563c39ea19ebbef831c0ffe67d5ade"
+    }
+  ],
+  "index": "634938117c283625e0c59002f8726ff154e3f427e5e82a1cf8878c9a5811d7a8",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "d9feb1593806ab42183761831f8e20f0735c6d93ca07d224552750025cb08748",
+    "lean": 10,
+    "module_headers": 0,
+    "bytes": 20441,
+    "imports": [
+      "HKV28.Conjecture28",
+      "HKV28.Edge"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "ATTRIBUTION.txt": "4486d8a9b5cba2cbba0d7695b6b28acdd4de703a49f6d8000ab0b054da3092e2",
+      "INDEX.txt": "6ff5cc7d4cc9537d9f6b2587b1a3d74b8f587acbbd7324633b41f10520310c3e",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/MatrixStatement.lean": "2a86bff9815ee18d40a05be65c332872f36045d5fc70c6df562c794cdc5fb803",
+      "二元容量/AuditSlot.lean": "34af12b28c70f46cba0e3c2b7f625f0adfd604debead82114ed8fbef5acd9486",
+      "二元容量/MatchingSlot.lean": "8c324f37a9605561dbd6f0403a0ba183844d73bb12bd6fe8693b372bdc9fcda0",
+      "已有证明对照/HKVAnswer.lean": "5eccb49fddb672ab24cbbc55b68794987908ef1fe273231080732728cb2567b5",
+      "已有证明对照/HKVBridge.lean": "bdfc891cc282729d93bff4ae6de0f8dbde183648bc263fc4782425f36fe83c1a",
+      "已有证明对照/StarApply.lean": "bc4b798c060d2f414535846263a22dc2774e0e5a0c4ac675e2062c867f71852c",
+      "已有证明对照/StarCore.lean": "d54090c351df751ea530605e19a0d8c5e991761c3ef3017d8ca75e7461d2b98f",
+      "已有证明对照/StarLift.lean": "9db4da0c3c23c6cd2a20ab040ed2e3b1c9dfd745c4e31690997e5fc96f89f6cc",
+      "已有证明对照/StarRigid.lean": "413a04683edfc5c64f4f9cbcc8948e525d472a660010b210ee8b004cb951521b",
+      "已有证明对照/StarStrict.lean": "7007f3cc81b3bc802b1498ef9fd1227c576967a7745b16691b78b0f4511f19eb"
+    }
+  },
+  "computation": {
+    "files": {
+      "audit_four.py": "c5f55f6281e1d5ef3bf717ad520a9aa1507acd31776af6f8cf63af1f16b7d3bf",
+      "check_forest.py": "f3ad21b1315fc46cf4b2f9423ead9a9603187884cc91b188e3cf43230b831c5c",
+      "check_four.py": "fb59038de9f5aaebe66f5d79ca976ea7e484fa84d335230e24f06cfa04a959c6",
+      "check_recursions.py": "7a3904c81966126851a3ec089b0c6c7e5052b9750fab3135ae905aa8f7ab738c",
+      "check_three.py": "8766a593d737098f2a70555c7faea33a6f18d9b737f92b408c8fe6aa9810dc65",
+      "五阶/audit_five.py": "8ace1e04189d30f2cda8dfc955888125bd1de70baf2500e218914bea2de2d610",
+      "五阶/check_five.py": "e422638ec95523bb47e2e966b7f29f006a6089ff54296443c98f8903b9dc8bf5",
+      "三阶独立核验.json": "1d9cba925752ece1af9ef98c0e20f56f689d5ec6aa6503c92514c8e9c3368257",
+      "四阶交叉核验.json": "e312012f922652e5a42618b5c485db3d79f0c65bbca85970f0565354b8791dfe",
+      "四阶有限证明数据.json": "4d10b5764d40adb6af7a4ad01dc27d5c0143df8f9e7771dbab94c36421db0d9c",
+      "森林情形枚举.json": "473805a775ddcc588b6d37c58b6324de233d41f9efc313c9c7aab2161f32a850",
+      "递推反例核验.json": "fa5e2e0cdeced6be4a2b16538057e887f3f863c18ce9cd9de9e780ab9edeba5c",
+      "五阶/audit_five.json": "38adf30613a1ce7c6c4530f7bf86c7cf7dde117a159dc44397167d903524f72f",
+      "五阶/check_five.json": "708ab16959a579b39c8ff22eb703f7d55fdeaf5dd19382d81a0e59920d2ee0a8",
+      "五阶/交叉核验.json": "ea538a398eea071af2dfaeea5e329199cd9507a4596ee1ce9152b0d69d320ae5"
+    },
+    "packed": {}
+  },
+  "guide": "16f29fe0ab3b3e855716bc883833e746c645b2bf298140532f762be1194ce1ae"
+}

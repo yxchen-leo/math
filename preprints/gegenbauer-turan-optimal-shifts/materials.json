@@ -1,0 +1,48 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Coefficientwise positivity of the shifted Gegenbauer Turán polynomial",
+      "bytes": 13801,
+      "sha256": "105c485a46e5277b0683e9d1b0a9a5893b6c390d6c2b3d8ded7ca6c8ae27c00b"
+    },
+    {
+      "file": "02.md",
+      "title": "一个具有最优平移常数的逐系数下界",
+      "bytes": 5906,
+      "sha256": "749c08c15e6b66136b66444161ffdbdcaa1893438b26b8953d244414b1b59a83"
+    }
+  ],
+  "index": "a3a8fe8c36f9941152905d5587bcf144d4b52dccc148f8739ca539d1d435205b",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "516ec14da7e1b2cf0c25b8fc9a02354af8faec896576fc176bdae23753fc488a",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 44926,
+    "imports": [
+      "OMAStatements.S_gegenbauer_turan_shifted_parameter_coefficient_positivity"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "0b13571a8ad1db6a0f44c3267ce89d850c4dfa6deafb64fb58d0668ab7fe65e0",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/ReadyGegenbauer.lean": "9533be470d8ed7a71fd344acf8eeb1d4e8a9aeeeaa029dee9cd40ce460f5de71",
+      "lean/Sharp.lean": "a56a02f5ee4b7aa69f209adedad247e8db289d36c3146ffb7ce0a8a1a9d5dfa3",
+      "lean/SharpAudit.lean": "f792d3c4493999fab8ae0a130f25a849aa733e8e6008a3b353f1c4a0e85b6aee"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/coefficients.py": "fc9a265c46fbc6780ce0d185cf7a28dd6297efc7250aeaa3d3b19ebe4c54ed97",
+      "checks/crosscheck.py": "a4d38b45e4f82bd3563931255e8f81d3f431a1f314f0987d6208d16d909239f4",
+      "checks/sharp.py": "edcfe34fb3f78fc18d613bee09a6ee3ef871422ea404f4b8132b0c5196765281"
+    },
+    "packed": {}
+  },
+  "guide": "d7bcef3ae86bf2695cd4aba57e106b458574c56b0ffbdf9816f410b86404ddcc"
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "smooth-renyi-grouping",
+  "title": "Sharp constants for grouping smooth Rényi entropy",
+  "short_title": "Grouping smooth Rényi entropy",
+  "area": "InformationTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Sharp extension and counterexamples",
+  "scope": "full",
+  "summary": "For a finite nonincreasing probability vector and fixed smoothing level, the paper determines the optimal grouping coefficient for exponentiated smooth Rényi entropy, describes near equality and studies the leading loss under an alphabet bound. Smoothing retains mass without renormalizing.",
+  "references": {
+    "problem": "arXiv 2510.09015 · Eq. (86)",
+    "pull_requests": []
+  },
+  "source": {
+    "repository": "yxchen-leo/smooth-renyi-grouping",
+    "revision": "cfa890068b687441dd914c19ae1efab235557db4",
+    "release": "v1.2.0",
+    "release_revision": "cfa890068b687441dd914c19ae1efab235557db4",
+    "paper": "output/pdf/SmoothGrouping.pdf",
+    "paper_sha256": "a4aadeb1e8005b58d877e3f35438f23ae05f29d28d9932a360f1121d5e102a1b",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "SmoothGroupingClaim.optimum",
+      "SmoothGroupingClaim.criterion86",
+      "SmoothGroupingClaim.nonattainment",
+      "SmoothGroupingClaim.thresholdOne",
+      "SmoothGroupingClaim.fourLetters",
+      "SmoothGroupingClaim.extremizing",
+      "SmoothGroupingClaim.finiteTail",
+      "SmoothGroupingClaim.exampleFit",
+      "SmoothGroupingClaim.conditional",
+      "EntropyGrouping.slack_decomposition",
+      "EntropyGrouping.loss_decomposition",
+      "EntropyGrouping.endGain_strict",
+      "EntropyGrouping.singleton_max",
+      "EntropyGrouping.FourLetterTable.example_constants",
+      "EntropyGrouping.FourLetterTable.zero_100",
+      "EntropyGrouping.FourLetterTable.zero_10000",
+      "EntropyGrouping.FourLetterTable.zero_1000000",
+      "EntropyGrouping.FourLetterTable.zero_100000000",
+      "EntropyGrouping.FourLetterTable.quarter_100",
+      "EntropyGrouping.FourLetterTable.quarter_10000",
+      "EntropyGrouping.FourLetterTable.quarter_1000000",
+      "EntropyGrouping.FourLetterTable.quarter_100000000",
+      "EntropyGrouping.FiniteCap.optimum_attained",
+      "EntropyGrouping.FiniteCap.finite_alphabet_asymptotic",
+      "EntropyGrouping.FiniteCap.power_law",
+      "EntropyGrouping.FiniteCap.four_letter_limit"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/smooth-renyi-grouping/blob/cfa890068b687441dd914c19ae1efab235557db4/output/pdf/SmoothGrouping.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "a1a3aa29103bd94b9034c38cad343e448e36c6c4587374e4f4e7c12d480cba5a",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "registration": {
+      "id": "PALOMAR-2026-12-24-000015",
+      "version": 1,
+      "commit": "8364c52c7c70218e5920bebe275ec8dd3ff6556d",
+      "targets": [
+        "SmoothGroupingClaim.optimum",
+        "SmoothGroupingClaim.criterion86",
+        "SmoothGroupingClaim.nonattainment",
+        "SmoothGroupingClaim.thresholdOne",
+        "SmoothGroupingClaim.fourLetters",
+        "SmoothGroupingClaim.extremizing",
+        "SmoothGroupingClaim.finiteTail",
+        "SmoothGroupingClaim.exampleFit",
+        "SmoothGroupingClaim.conditional",
+        "EntropyGrouping.slack_decomposition",
+        "EntropyGrouping.loss_decomposition",
+        "EntropyGrouping.endGain_strict",
+        "EntropyGrouping.singleton_max",
+        "EntropyGrouping.FourLetterTable.example_constants",
+        "EntropyGrouping.FourLetterTable.zero_100",
+        "EntropyGrouping.FourLetterTable.zero_10000",
+        "EntropyGrouping.FourLetterTable.zero_1000000",
+        "EntropyGrouping.FourLetterTable.zero_100000000",
+        "EntropyGrouping.FourLetterTable.quarter_100",
+        "EntropyGrouping.FourLetterTable.quarter_10000",
+        "EntropyGrouping.FourLetterTable.quarter_1000000",
+        "EntropyGrouping.FourLetterTable.quarter_100000000",
+        "EntropyGrouping.FiniteCap.optimum_attained",
+        "EntropyGrouping.FiniteCap.finite_alphabet_asymptotic",
+        "EntropyGrouping.FiniteCap.power_law",
+        "EntropyGrouping.FiniteCap.four_letter_limit"
+      ]
+    },
+    "local_paper": "preprints/smooth-renyi-grouping/paper.pdf",
+    "local_source": "preprints/smooth-renyi-grouping/tex/main.tex",
+    "pages": 8,
+    "rights": "preprints/smooth-renyi-grouping/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "0625c289b2e429c6507c8a376181e46ee60435e01f63b6b11aaf22c2c364d66d"
+    }
+  },
+  "summary_zh": "在保留质量且不重新归一化的平滑约定下，确定分组不等式的最优系数，刻画近等号情形，并研究字母表受限时的渐近损失。",
+  "coverage": "26 项独立对照覆盖尖锐系数、适用阈值、稳定性、边信息、有限字母表下不同误差水平的首项及单元素块的零误差公式。例 3.2 的 8 个表值经有理数界核查，表中所用分布未主张对每个 N 最优。",
+  "lean": {
+    "config": "lean/ComparatorChallenges/SmoothGrouping.json",
+    "metadata": "lean/Palomar/SmoothGrouping/formalization.yaml",
+    "project": "lean",
+    "support_module": "Math.InformationTheory.SmoothGrouping.PaperChecks"
+  }
+}

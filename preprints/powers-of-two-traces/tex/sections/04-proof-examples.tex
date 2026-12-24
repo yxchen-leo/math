@@ -1,0 +1,178 @@
+\section{Proof of the criterion}\label{sec:criterion-proof}
+
+We return to multiplicative notation. For finite $U$, each compatible
+$\eta$ is an automorphism of $\mathcal G$, and every element is a
+word in the finite definable set of Lemma~\ref{lem:orbit}. Thus both
+conclusions of Proposition~\ref{prop:acl} hold in this case as well.
+
+In fact for finite tuples from $H$, having the same parameter-free
+type in $\mathcal G$ is equivalent to being related by a compatible
+pair. For the converse to Proposition~\ref{prop:acl}, express the
+tuple as words in the generators $B$ from Lemma~\ref{lem:orbit}.
+Evaluating the words on the first list of each pair in the joint
+orbit of Lemma~\ref{lem:orbit} gives precisely the possible images of
+the tuple. The image set is finite and definable without parameters.
+Any tuple of the same type must belong to that set.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The set of compatible pairs is finite by Lemma~\ref{lem:orbit}.
+For the equivalence, fix nonzero rational coefficients $a_i$ on
+a finite index set $I$ with at least two elements. Call $\sum_{i\in I}a_i g_i=0$
+with $g_i\in G$ \emph{minimal} if
+$\sum_{i\in F}a_i g_i\ne0$ for every nonempty proper subset $F$ of $I$.
+
+\head{Necessity}
+Suppose $\mathcal C(D)$ holds. Fix $j\in I$. In a minimal relation
+the normalized tuple $(g_i/g_j)_{i\ne j}$ belongs to $R_{I,j}$
+of~\eqref{eq:list}. The set $R_{I,j}$ is finite by the consequence
+of \cite[Theorem~1.1]{ESS} stated in Section~\ref{sec:ratios}.
+It is parameter-free ambient definable because $G$ is, and the
+coefficients in \eqref{eq:list} are rational. By the interpretation
+in Section~\ref{sec:ratios} it is therefore definable without
+parameters in $\mathcal G$. Its coordinate projections are finite,
+so Proposition~\ref{prop:acl} gives
+\begin{equation}\label{eq:coset}
+ \sum_{i\in I} a_i g_i=0\ \text{minimal}
+ \quad\Longrightarrow\quad g_i/g_j\in H\quad(i,j\in I).
+\end{equation}
+
+\noindent\textbf{(1)} If the $t_i$ were algebraically dependent over $\Q(H)$, clearing
+denominators and collecting exponents would give
+\[
+ \sum_\nu c_\nu t^\nu=0,\qquad
+ 0\ne c_\nu\in\operatorname{span}_{\Q} H .
+\]
+Here the span is a subring since $H$ is a group. Expand each coefficient
+as a rational linear combination of elements of $H$. Distinct
+exponents give distinct cosets modulo $H$. A decomposition of the
+expanded sum into minimal zero subsums and \eqref{eq:coset} would
+give $c_\nu t^\nu=0$ for every exponent, a contradiction.
+
+\noindent\textbf{(2)} By $\mathcal C(D)$ and the interpretation
+in Section~\ref{sec:ratios}, the zero set in $G^n$ of every rational
+polynomial is parameter-free definable in $\mathcal G$.
+Hence Proposition~\ref{prop:acl} implies that $\eta$ preserves
+all rational polynomial equalities on $H$ in both directions.
+As explained after Theorem~\ref{th:main}, $\eta$ preserves the
+presentation ideal and extends to a field automorphism of $\Q(H)$.
+
+\head{Sufficiency}
+Assume (1) and (2). Every element of $G$ has a unique expression
+$ht^\nu$ with $h\in H$ and $\nu\in\Z^l$.
+
+\noindent\textbf{(1)} Algebraic independence implies that a finite
+Laurent sum in the $t_i$ with coefficients in $\Q(H)$ vanishes
+only if every coefficient is zero. In a minimal rational relation,
+terms with a common exponent therefore form a zero subsum.
+Minimality leaves just one exponent, proving~\eqref{eq:coset}.
+Every tuple in $R_{I,j}$ gives a minimal relation by taking $g_j=1$
+and $g_i=y_i$ for $i\ne j$. Indeed, a proper zero subsum containing $j$
+would have a zero complementary sum, contrary to~\eqref{eq:list}.
+Thus $R_{I,j}\subseteq H^{I\setminus\{j\}}$.
+
+\noindent\textbf{(2)} For a compatible pair, the extension of
+$\eta$ to $\Q(H)$ preserves both the equation and every subsum
+inequality in~\eqref{eq:list}. Thus $\eta$ permutes the full list
+$R_{I,j}$. The argument following Lemma~\ref{lem:orbit} removes
+the constants from the ratio tests in Lemma~\ref{lem:ratios}.
+We have now defined the traces of rational polynomial equalities
+without parameters. Lemma~\ref{lem:bounded} reduces ambient formulas
+to these equalities with quantifiers over $D$. Translating back
+from $\mathcal G$ to $D_{\rm gr}$ proves $\mathcal C(D)$.
+\end{proof}
+
+\section{Examples and limits of the automorphism test}\label{sec:examples}
+
+The first two examples use Theorem~\ref{th:finite} to compare
+graph automorphisms with field automorphisms. We then vary the
+independence assumption and examine whether compatible pairs lift
+to the fraction group.
+
+\begin{exmp}[One generator]
+If $\lambda$ has infinite multiplicative order, then
+$\{\lambda^n:n\ge0\}$ has trivial units and one irreducible nonunit.
+Every graph automorphism fixes this generator, so $\mathcal C(D)$ holds. If
+$\lambda$ has finite order, the monoid is a cyclic group of roots
+of unity. Every group automorphism extends to the corresponding
+cyclotomic field, so again $\mathcal C(D)$ holds.
+\end{exmp}
+
+\begin{exmp}[Two integer generators]
+In the monoid generated by $2,3$, the element $1$ is definable,
+$1+1=2$ defines $2$, and $1+2=3$ defines $3$.
+Thus $D_{\rm gr}$ has only the identity automorphism and $\mathcal C(D)$ holds.
+In the monoid generated by $3,5$ the addition graph
+is empty by parity. By unique factorization, interchanging the
+generators gives a graph automorphism. It moves $3$, yet $\{3\}$ is defined without
+parameters in the ambient field. Thus $\mathcal C(D)$ fails.
+\end{exmp}
+
+\begin{exmp}[Independent generators]
+For algebraically independent $\lambda_1,\ldots,\lambda_s$,
+every permutation extends to the rational function field.
+By Theorem~\ref{th:finite}, $\mathcal C(D)$ holds for
+$D=\{\prod_i\lambda_i^{m_i}: \mathbf m\in\N^s\}$.
+Allowing all $\mathbf m\in\Z^s$ gives a group. For $s>0$ it has
+infinitely many units and $S$ is empty by independence of the Laurent
+monomials. Hence $H=\{1\}$ by~\eqref{eq:H}. The generators lift a
+basis of $G/H$, and the identity of $H$ extends to $\Q$.
+Theorem~\ref{th:main} now gives $\mathcal C(D)$ also for this group.
+For $s=0$ both constructions give $\{1\}$.
+\end{exmp}
+
+\begin{exmp}[Invariance under all actual automorphisms is insufficient]\label{ex:cyclic}
+Let $\lambda=(3+\sqrt5)/2$ and $D=\lambda^\Z$. Since $\lambda>2$,
+two elements below $1$ sum to at most $2/\lambda<1$, and all
+elements are positive. Thus $S$ is empty and $H=\{1\}$.
+The identity and inversion are the only automorphisms. Inversion
+agrees on $D$ with quadratic conjugation, so both preserve every
+rational polynomial equality. Yet the finite set
+\[
+ \{x\in D:x^2-3x+1=0\}=\{\lambda,\lambda^{-1}\}
+\]
+cannot be defined internally without parameters, by
+Proposition~\ref{prop:acl}.
+Here $\lambda$ lifts a basis of $G/H$ but is algebraic over $\Q$,
+so condition (1) of Theorem~\ref{th:main} fails.
+\end{exmp}
+
+\begin{exmp}[Units and nonunits together]\label{ex:mixed}
+Take $D=\{2^m t^n:m\ge0,\ n\in\Z\}$ for transcendental $t$.
+Comparing Laurent coefficients reduces $x+y=1$ in $G$ to
+$2^a+2^b=1$ for $a,b\in\Z$. Both exponents must be negative, so each power is at most $1/2$.
+Equality requires $a=b=-1$. Thus $S=\{(1/2,1/2)\}$ and $H=2^\Z$.
+The class of $t$ is a basis of $G/H$, and $t$ is transcendental
+over $\Q(H)=\Q$. Each compatible $\eta$ fixes $1/2$ and hence
+is the identity on $H$. Theorem~\ref{th:main} gives $\mathcal C(D)$.
+\end{exmp}
+
+\begin{exmp}[A compatible pair without a common lift]\label{ex:nolift}
+Keep $t$ transcendental and take the monoid generated by
+$t^{5},t^{-5}$ and the five elements $2t^i$ for $0\le i<5$.
+In exponent coordinates on $G=\langle 2,t\rangle\simeq\Z^2$, this is
+\[
+ D=\{(m,j):m>0\}\cup(\{0\}\times5\Z).
+\]
+Indeed at each positive $m$ we may realize every residue of $j$
+with the first of the $m$ factors, then adjust by units.
+As in Example~\ref{ex:mixed}, the fraction group is
+$\langle 2,t\rangle$, $S=\{(1/2,1/2)\}$ and $H=\langle 2\rangle$.
+Now $U=\{0\}\times5\Z$ in exponent coordinates, so
+\[
+ P=\Z\times(\Z/5\Z),\qquad
+ P_+=\{0\}\cup(\Z_{>0}\times\Z/5\Z).
+\]
+The identity on $H$ is compatible with
+$\beta(m,\bar j)=(m,2\bar j)$. Indeed, multiplication by $3$
+inverts multiplication by $2$ modulo $5$, and $\beta$ preserves
+$P_+$ and fixes $\pi(H)$ pointwise. A common lifting automorphism
+would fix the first standard vector and map the second to $(0,k)$
+with $k\equiv2\bmod5$. Its determinant $k$ could not be $\pm1$.
+
+For each $n\ge1$, choose a positive $k\equiv2\bmod5$ that is
+$1$ modulo every other prime dividing $n!$. Then
+$(m,j)\mapsto(m,kj)$ fixes $H$, induces $\beta$, and has image
+$\Z\times k\Z$ of index $k$ coprime to $n!$. This is the construction
+in Proposition~\ref{prop:acl} for the given pair. The resulting
+sequence meets the hypotheses of Lemma~\ref{lem:pure}.
+\end{exmp}

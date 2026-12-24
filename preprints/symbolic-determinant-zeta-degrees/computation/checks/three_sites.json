@@ -1,0 +1,106 @@
+{
+  "multiplication": [
+    {
+      "m": 2,
+      "w": 2,
+      "u": 1,
+      "k": 8,
+      "retained": 256,
+      "total": 256
+    },
+    {
+      "m": 3,
+      "w": 4,
+      "u": 1,
+      "k": 4,
+      "retained": 256,
+      "total": 256
+    },
+    {
+      "m": 4,
+      "w": 3,
+      "u": 2,
+      "k": 3,
+      "retained": 81,
+      "total": 216
+    },
+    {
+      "m": 5,
+      "w": 4,
+      "u": 2,
+      "k": 3,
+      "retained": 432,
+      "total": 1000
+    },
+    {
+      "m": 6,
+      "w": 3,
+      "u": 3,
+      "k": 3,
+      "retained": 324,
+      "total": 1000
+    }
+  ],
+  "permutation": [
+    {
+      "m": 3,
+      "t": 1,
+      "k": 1,
+      "modulus": 13,
+      "law": "exact",
+      "trials": 28561,
+      "best": 2,
+      "edges": 6
+    },
+    {
+      "m": 3,
+      "t": 1,
+      "k": 2,
+      "modulus": 25,
+      "law": "sample",
+      "trials": 120,
+      "best": 2,
+      "edges": 36
+    },
+    {
+      "m": 3,
+      "t": 1,
+      "k": 4,
+      "modulus": 97,
+      "law": "sample",
+      "trials": 120,
+      "best": 6,
+      "edges": 1296
+    },
+    {
+      "m": 4,
+      "t": 1,
+      "k": 3,
+      "modulus": 163,
+      "law": "sample",
+      "trials": 120,
+      "best": 4,
+      "edges": 1728
+    },
+    {
+      "m": 6,
+      "t": 2,
+      "k": 1,
+      "modulus": 37,
+      "law": "sample",
+      "trials": 120,
+      "best": 3,
+      "edges": 90
+    },
+    {
+      "m": 6,
+      "t": 2,
+      "k": 2,
+      "modulus": 217,
+      "law": "sample",
+      "trials": 120,
+      "best": 8,
+      "edges": 8100
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+\section{From the cover to seven summands}\label{sec:reduction}
+
+\begin{prop}\label{prop:large}
+Subject to Lemma~\ref{lem:cover}, each $n\ge 2^{80}$ is a sum
+of seven positive octahedral numbers.
+\end{prop}
+\begin{proof}
+Choose the unique power of two $S$ with
+\[
+           4S^3\le n<32S^3.
+\]
+The successive intervals meet since $4(2S)^3=32S^3$. We have
+$S\ge2^{26}$, so $S=Rs$ with $s=2^k$ for some $k\ge1$. Put
+\[
+ Y=\left(\frac{3n}{2S^3}\right)^{1/3}.
+\]
+Then $29/16<Y<117/32$, by cubing and comparing with $6$ and $48$.
+The function $P$ permutes the residues modulo $8S$. Indeed,
+\[
+ 3(P(x)-P(x'))=(x-x')\bigl(1+2(x^2+xx'+x'^2)\bigr),
+\]
+and both $3$ and the second factor are odd. There is a unique
+integer $x$ with
+\[
+       YS\le x<(Y+8)S,\qquad P(x)\equiv n\pmod{8S}.
+\]
+In particular $P(x)\ge n$. Write $P(x)=n+8Se$ and $Z=x/S-Y$,
+so $0\le Z<8$. Use the grid coordinates
+\begin{equation}\label{eq:round}
+          y=\lceil RY\rceil-1,\qquad z=\lfloor RZ\rfloor .
+\end{equation}
+We have $y<RY\le y+1$ and $z\le RZ<z+1$. In particular
+\eqref{eq:inputs} holds after reducing $s,x,e$.
+
+Take a witness to Lemma~\ref{lem:cover} and set
+\[
+       t=ws,\qquad u=x-Js,\qquad V=J/R-Z,\qquad \alpha=w/R.
+\]
+By \eqref{eq:limits},
+\[
+     0\le (J-z-1)/R\le V\le (J-z)/R\le y/R<Y .
+\]
+Thus $u=S(Y-V)>0$. The function
+\[
+       F(Y,V)=Y^3-(Y-V)^3-2D\alpha^3
+\]
+is nondecreasing in each argument on $0\le V\le Y$. It follows
+from \eqref{eq:lower} and \eqref{eq:upper} that
+\begin{equation}\label{eq:delta}
+       2^{-46}\le F(Y,V)\le6a^3\alpha^3.
+\end{equation}
+Indeed, at the lower corner $Y=y/R$, $V=(J-z-1)/R$, the
+difference $Y-V$ is $(c+1)/R$. It has the same value at the
+upper corner $Y=(y+1)/R$, $V=(J-z)/R$. Also $2^{29}/R^3=2^{-46}$.
+
+Write $N=n-P(u)-2\sum_i P(f_it)$. On expanding $P$, we obtain
+\begin{equation}\label{eq:normalized}
+ \frac{3N}{2S^3}=F(Y,V)-\frac{Y-V+2U\alpha}{2S^2}.
+\end{equation}
+The term subtracted is positive and less than $28/2^{53}<2^{-46}$,
+since $Y<4$ and each $f_i\alpha<4$. Consequently
+\[
+                      0<N<4a^3t^3.
+\]
+On the other hand, the exact relation $P(x)=n+8Se$ gives
+\begin{equation}\label{eq:exact}
+ 3N=s\bigl(J(6x^2+1)+2J^3s^2-24Re-6xJ^2s-4Dw^3s^2-2Uw\bigr).
+\end{equation}
+By \eqref{eq:congruence} we have $3N\equiv12wsr\bmod 12wsB$.
+Hence $M=N/(4t)$ is an integer, $M\equiv r\bmod B$ and
+$0<M<a^3t^2$. Corollary~\ref{cor:local} represents $M$ by
+$F_f$, and \eqref{eq:pair} gives all seven positive indices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Lemma~\ref{lem:cover}]
+Use Lemma~\ref{lem:small} up to $250$ and Propositions~\ref{prop:small}
+and~\ref{prop:large} above $250$. The obstruction at $250$ is
+$243\notin7Q$. The integer $17$ gives sharpness for the number
+of summands as shown in Section~1.
+\end{proof}
+
+The asymmetric rounding in \eqref{eq:round} ensures strict positivity
+even at grid boundaries. It has a purely integer formulation. If
+$A_0$ is the integer with $2A_0^3<3n\le2(A_0+1)^3$, then
+$A_0+1=\lceil YS\rceil$, and
+\[
+      y=\floor{A_0/s},\qquad z=\floor{(x-A_0-1)/s}.
+\]
+For $y$ use $A_0<YS\le A_0+1$. For $z$ use the integrality of
+$x$ and $s$ to take the floor of $x-YS$ before division by $s$.
+These are the coordinates used in the Lean calculation.
+
+\begin{exmp}\label{ex:cutoff}
+At the lower endpoint $n=2^{80}$ take $S=2^{26}$, $x=8S$,
+$J=7R$, $w=R/4$ and $f=(3,3,4)$. Here $u=S$ and $t=2^{24}$.
+The value in \eqref{eq:M} is
+\[
+  3940649673949182
+   =3\cdot32034901^2+3\cdot16950369^2+4\cdot18^2.
+\]
+Thus the seven indices can be taken to be
+\[
+ \begin{array}{rrrr}
+ 67108864,& 18296747,&82366549,&33381279,\\
+ 67282017,&67108846,&67108882.&
+ \end{array}
+\]
+One can verify this example by substitution alone. The equality is
+also checked directly in \file{OctahedralSharp.lean}.
+\end{exmp}

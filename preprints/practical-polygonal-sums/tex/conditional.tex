@@ -1,0 +1,57 @@
+\section{A necessary condition at the edge of the critical strip}
+\label{sec:edge}
+
+The sparse-prime argument also gives a short conditional route to the
+finiteness problem. It does not require the root distribution result
+of Section~\ref{sec:pair}.
+
+\begin{prop}\label{prop:edge}
+For every fixed admissible $s$, as $n\in\exc$ tends to infinity,
+$m\to\infty$ and
+\[
+                  L(1,\chi_m)\ll_s (\log n)^{-1}.
+\]
+\end{prop}
+\begin{proof}
+For bounded $m$ the prime number theorem for arithmetic progressions
+contradicts Lemma~\ref{lem:fewsplit}. Hence we may suppose $m>1$.
+Write $R=1*\chi_m$ and put $\theta$ as in that lemma.
+Since $R$ is nonnegative, for $Z=n^4$ we have
+\[
+ \sum_{j\le Z}\frac{R(j)}j
+ \le\prod_{p\le Z}\left(1-\frac1p\right)^{-1}
+                      \left(1-\frac{\chi_m(p)}p\right)^{-1}
+ \ll_s 1.
+\]
+Indeed inert primes contribute a bounded product.
+For all other primes through $n^\theta$, the reciprocal sum is
+bounded by Lemmas~\ref{lem:ram} and~\ref{lem:fewsplit}.
+Above $n^\theta$ even the sum over all primes up to $Z$ is bounded.
+
+For $n^3\le z\le n^4$ sum $\chi_m(a)$ over $ab\le z$.
+The part $a\le n^2$ is $zL(1,\chi_m)+O_s(n^2+z/n)$, by the floor
+error and the trivial periodic bound $O_s(n)$ on character sums.
+For $a>n^2$ sum first over $a$ for each $b\le z/n^2$, at cost
+$O_s(z/n)$. Thus $\sum_{j\le z}R(j)=zL(1,\chi_m)+O_s(z/n)$.
+Partial summation on this interval gives
+$L(1,\chi_m)\log n+O_s((\log n)/n)\ll_s1$, as claimed.
+\end{proof}
+
+\begin{cor}\label{cor:cond}
+If $L(1,\chi)\log q\to\infty$ along the real primitive characters
+of positive fundamental discriminant $q\to\infty$, then
+Conjecture~13 of Somu and Tran holds for every admissible $s$.
+In particular GRH for these characters suffices.
+\end{cor}
+\begin{proof}
+The conductor of $\chi_m$ tends to infinity and is $O_s(n)$
+on a putative infinite exceptional sequence, contradicting the
+hypothesis by Proposition~\ref{prop:edge}. For the last assertion
+use the conditional bound $L(1,\chi)\gg1/\log\log q$
+of Littlewood, for instance in \cite[Theorem 1.5]{LLS}.
+\end{proof}
+
+This condition concerns the whole family of positive fundamental
+discriminants. Siegel's unconditional lower bound used in
+Section~\ref{sec:split} does not supply it. No claim about the
+last exception for any given order follows from this corollary.

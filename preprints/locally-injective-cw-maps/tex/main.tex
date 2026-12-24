@@ -1,0 +1,487 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={A single possible multiple value for locally injective maps of countable CW complexes},pdfsubject={A sharp dimension bound and a construction for arbitrary attaching maps}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\raggedbottom
+\begin{document}
+\title[A single multiple value for CW complexes]{A single possible multiple value for locally injective maps of countable CW complexes}
+\date{Proof manuscript for independent review, 21 December 2026}
+
+\begin{abstract}
+For any countable CW complex of finite dimension $n$, we
+construct a continuous map to $\R^{2n}$ whose only possible
+identifications are among the centers of the top cells, all
+of which have the same image. The map is locally injective.
+The dimension bound is optimal even for finite polyhedra.
+The attaching maps need only be continuous. In dimensions
+at least three we apply Melikhov's continuous realizability
+theorem to finite unions of attaching spheres. For dimension
+two we give a perturbation of loops on a graph and move the
+resulting curves by ambient isotopies obtained from Lipschitz
+velocity fields.
+\end{abstract}
+\maketitle
+
+\section{The assertion and the construction}
+
+Throughout, a countable CW complex has at most countably many
+cells. We impose no local finiteness condition. We use the weak
+topology, so that continuity can be checked on characteristic
+balls. Write $X^k$ for the $k$-skeleton of $X$.
+
+\begin{theorem}\label{main}
+Let $X$ be a nonempty countable CW complex of finite dimension
+$n$. Choose a point in the interior of each $n$-cell and write
+$C$ for the set of chosen points. There is a continuous map
+$F:X\to\R^{2n}$ and a point $v$ such that
+\[
+               F^{-1}(v)=C,\qquad
+            F|_{X\setminus C}\ \text{is injective}.
+\]
+In particular, there is a continuous locally injective map
+$X\to\R^{2n}$.
+\end{theorem}
+
+Indeed, every subset of $C$ is closed by the weak topology,
+so we have an injective open neighborhood at every point.
+The finite case answers \cite{mo,lts}. There, the map is a local
+embedding by restricting first to compact neighborhoods. In the
+general countable case we assert local injectivity. For example,
+a CW wedge of countably infinitely many circles is not first
+countable at the wedge point. For a global embedding theorem
+in $\R^{2n+1}$ under local compactness see \cite[Theorem A]{fp}.
+
+Every finite simplicial $n$-complex already has a locally injective
+map to $\R^{2n}$ by general position on its vertex stars. In a CW
+complex, an attaching map can oscillate indefinitely along the
+lower skeleton. Replacing the attaching maps up to homotopy would
+change the problem. We work instead with families which start
+at the given maps.
+
+\subsection{Induction}
+Take the constant map for $n=0$. Whenever the theorem holds in
+dimension $d$, it gives a continuous injection of any such
+$d$-complex into $\R^{2d+1}$. Append a scalar coordinate
+separating the points of $C$. Explicitly, give them distinct
+numbers and on each closed characteristic ball multiply the
+assigned number by one minus the radius, taking zero on the
+lower skeleton. We choose all the indicated interior points as
+centers, by reparameterizing the balls by homeomorphisms fixed
+on the boundary. Coning the boundary from the chosen point gives
+such a parameterization. For $d=0$ use the assigned numbers.
+
+Now let $n\ge 1$, $A=X^{n-1}$ and let
+\[
+      \alpha:P=\coprod_i S^{n-1}_i\longrightarrow A
+\]
+be the disjoint union of the top attaching maps. By induction
+we can choose a continuous injection $j:A\to\R^{2n-1}$, padding
+with zeros if necessary. For $n=2$ we will specify the choice of
+$j$ directly. The required input is a continuous map
+\begin{equation}\label{family}
+ b:P\times [0,1]\longrightarrow\R^{2n-1},\qquad
+ b_0=j\alpha,\qquad b_t\ \text{injective for }0<t\le 1 .
+\end{equation}
+Continuity on a disjoint union is componentwise. Injectivity at
+positive time is required on the entire union at once.
+
+Set $F(x)=(j(x),0)$ on $A$. A noncentral point of a characteristic
+ball has coordinates $\rho u$ with $0<\rho\le1$ and $u$ on the
+corresponding sphere. Put $s=2(1-\rho)$ and define
+\begin{equation}\label{cone}
+ F(\rho u)=
+ \begin{cases}
+   (b_s(u),s) & 0\le s\le1,\\
+   ((2-s)b_1(u),s) & 1\le s<2.
+ \end{cases}
+\end{equation}
+All centers go to $v=(0,2)$. These formulas agree at $s=1$
+and match $j\alpha$ at $s=0$ in the horizontal coordinates.
+They extend continuously at the center of each ball because
+$b_1$ is bounded on its sphere. No common bound is necessary.
+The weak topology gives continuity. Each level $0<s<2$ is
+injective by \eqref{family}, and level zero is injective by
+the choice of $j$. This proves the assertion assuming
+\eqref{family}.
+
+For $n=1$, $P$ is countable discrete. Give it a total order
+refining the order of the values of $b_0$, breaking ties
+arbitrarily. Choose an order embedding $h:P\to(0,1)$ by enumerating
+$P$ and inserting each next value between the earlier bounds.
+Take $b_t=(1-t)b_0+t h$. In the remaining dimensions we first
+separate finite collections of spheres, and then arrange consistency
+for the whole sequence.
+
+\section{A countable extension argument}
+
+We will use the following procedure twice. Write $P_m$ for the
+first $m$ components of $P$. A family of embeddings $e_t$ for
+$0<t\le1$ is \emph{carried by ambient homeomorphisms} on a compact
+interval $[a,b]$ if $e_t=H_t e_a$, where $H_a$ is the identity
+and the homeomorphisms $H_t$ of the Euclidean target and their
+inverses vary continuously. Transport from any other starting
+time in the interval is then possible as well.
+
+\begin{lemma}\label{limit}
+Let $P$ be a countably infinite disjoint union of compact spaces,
+and let $f:P\to\R^N$ be continuous. Suppose there are continuous
+families $e^m_t$ on $P_m$ for $0\le t\le1$ with $e^m_0=f|_{P_m}$,
+embedded at positive times. Suppose that for
+$1>a_2>a_3>\cdots>0$ tending to zero,
+\begin{align*}
+ e^m_t|_{P_{m-1}}&=e^{m-1}_t
+           &&(a_m\le t\le1,\ m\ge2),\\
+ \sup_{u\in P_m}\norm{e^m_t(u)-f(u)}&\le 2^{-m}
+           &&(0\le t\le a_m,\ m\ge2).
+\end{align*}
+Then there is a continuous family starting at $f$ and injective
+on $P$ at every positive time.
+\end{lemma}
+\begin{proof}
+At any fixed positive time, use eventual agreement on each finite
+collection of components. This works on a whole compact time
+interval away from zero. Any two distinct points eventually belong
+to a common finite stage where the map is injective. On a fixed
+component and for $a_{m+1}\le t\le a_m$ with $m$ large enough, the
+resulting family is exactly the stage $m$ family. The second bound
+gives continuity down to time zero there.
+\end{proof}
+
+For a finite union only the finite constructions below are needed.
+
+\section{Attaching spheres of dimension at least two}
+
+Let $k=n-1\ge2$ and put $N=2k+1$. The following argument works
+for every continuous $f:P\to\R^N$ with $P$ a disjoint union of
+compact $k$-polyhedra. In the application $f=j\alpha$.
+
+We use Melikhov's continuous realizability theorem
+\cite[Corollary 1.8(a)]{mel}, with the definition on p.~4 of the
+preprint. For a compact $k$-polyhedron $Q$ and any continuous
+$f_Q:Q\to\R^{2k+1}$, given $\varepsilon>0$, there is
+$\delta>0$ such that every embedding $g$ within $\delta$ of $f_Q$
+is taken to $f_Q$ by an ambient $\varepsilon$-pseudo-isotopy.
+This is a continuous family $H_s$ starting at the identity,
+consisting of homeomorphisms for $s<1$, with $H_1g=f_Q$ and
+tracks bounded by $\varepsilon$. On closed time intervals before
+$1$ the inverses are jointly continuous, also by invariance of
+domain on space times time, after extending the family constantly
+at an endpoint if necessary.
+
+For a finite union take a sufficiently close PL embedding, possible
+by general position, and run this pseudo-isotopy backwards. This
+gives \eqref{family}. Here the polyhedron is the source of the
+attaching maps, irrespective of the topology of their image.
+
+\subsection{Keeping successive stages compatible}
+For infinitely many components use this construction for $P_1$
+and set $a_1=1$. Inductively we keep every positive slice
+of the finite family ambiently homeomorphic to a PL embedding
+and the family carried by ambient homeomorphisms on compact
+intervals away from zero. Both hold at the first stage.
+
+For $P_m$, $m\ge2$, apply the theorem with
+$\varepsilon=2^{-m-2}$ and take $\delta\le\varepsilon$.
+Choose $0<a_m<a_{m-1}/2$ so small that
+$e^{m-1}_{a_m}$ is within $\delta/2$ of $f$ on $P_{m-1}$.
+This uses compactness at the preceding finite stage. Extend that
+slice to an embedding $g$ of $P_m$ within $\delta$ of $f$, again
+ambiently homeomorphic to a PL embedding. To see this, carry the
+old slice by a homeomorphism to a PL embedding and transform the
+new component's desired map by the same homeomorphism. Approximate
+that map by a PL embedding missing the old finite polyhedron.
+Both dimensions are at most $k$ and $2k<N$, so simultaneous
+general position with the fixed simplices suffices. Applying the
+inverse homeomorphism preserves the desired approximation if the
+PL error is small enough, by compactness.
+
+On $[a_m,1]$ transport the whole $g$ by the preceding ambient
+homeomorphisms starting at $a_m$. On $[0,a_m]$ use $H_{1-t/a_m}g$
+from the new pseudo-isotopy. These agree at $a_m$. The construction
+maintains both induction properties, using concatenation across
+$a_m$, and the lower time interval has error at most
+$\delta+\varepsilon<2^{-m}$. Lemma~\ref{limit} proves
+\eqref{family} in these dimensions.
+
+\section{Continuous loops on a graph}
+
+Here $n=2$. The dimension restriction in Melikhov's result
+excludes $k=1$. In our setting we can exploit the graph through
+which the attaching maps factor.
+
+Subdivide loops and parallel edges in $A$ to get a simplicial
+graph. Assign distinct points $(s,s^2,s^3)$ to its vertices and
+map edges to straight segments. Four distinct such points are
+affinely independent by the Vandermonde determinant. Thus this
+gives a continuous injection $j:A\to\R^3$. We use the projection
+$\R^3=\R^2\times\R\to\R^2$ to the first two coordinates.
+On every finite subgraph this projection is locally injective
+on the embedded graph, and the last coordinate is locally a
+Lipschitz function of the projected point on each such patch.
+Indeed the projected edges incident to a vertex have pairwise
+distinct lines, since no three projected vertices are collinear.
+On each ray the height is affine. For two different rays the
+sum of distances to the vertex is bounded by a fixed multiple
+of the projected distance between the points, by the positive
+angle. Finitely many rays suffice on each patch considered here.
+
+Write $f=j\alpha=(p,z)$. The image in $A$ of each finite family
+of circles lies in a finite subgraph by closure finiteness, or by
+\cite[Proposition A.1]{hat}. All local estimates below are on
+such finite subgraphs.
+
+\subsection{One perturbation formula}
+Give each circle $C$ a bounded open interval $I_C\subset(0,1)$
+with the closures pairwise disjoint. For each edge $e$ choose
+a unit planar normal $\nu_e$ to its projected line.
+
+If $f|_C$ is nonconstant, choose a nondegenerate proper closed
+arc $J_C$ in $C$ with image in the interior of a single edge
+$e$. This is possible by connectedness and continuity, since
+the image cannot be contained in the finite vertex set of the
+subgraph in question. Choose an embedding
+\[
+        (h_C,q_C):C\longrightarrow I_C\times [0,1]
+\]
+onto a triangle boundary, mapping $C\setminus\operatorname{int}J_C$
+onto its horizontal base at height zero and $J_C$ onto the
+other two sides. Thus $q_C$ vanishes off the interior of $J_C$.
+Define
+\begin{equation}\label{pert}
+      B_t(u)=\big(p(u)+tq_C(u)\nu_e,\ z(u)+t h_C(u)\big)
+          \qquad(u\in C).
+\end{equation}
+If $f|_C$ is constant with value $(p_C,z_C)$, choose $d_C\in I_C$
+and a homeomorphism $\xi_C:C\to S^1\subset\R^2$. In this case set
+\begin{equation}\label{const}
+      B_t(u)=\big(p_C+t^2\xi_C(u),\ z_C+t d_C\big).
+\end{equation}
+The formulas are fixed once for all the components, regardless
+of the number of constant images.
+
+\begin{lemma}\label{small}
+On every finite union of the circles, $B_t$ is an embedding for
+all sufficiently small $t>0$.
+\end{lemma}
+\begin{proof}
+Otherwise take collisions of distinct parameters along a sequence
+$t\to0$ and pass to a subsequence fixing the two components and
+with both parameters converging. Both limiting graph points must
+be the same. Work in the finite embedded graph containing these
+components' unperturbed images.
+
+First consider two nonconstant components, allowing them to be
+the same. If one normal displacement is nonzero along a subsequence,
+fix that side. Its limiting graph point lies in the image of the
+closed arc $J_C$, in the interior of the chosen edge. Both original
+points eventually lie on that edge. Any other nonzero normal
+displacement uses the same normal. Taking the planar coordinate
+along the edge gives equality of the original graph points. If
+instead both displacements vanish, local injectivity of the planar
+projection at the common limit gives the same conclusion.
+Equality of the last coordinates now forces equality of the two
+$h$ values and hence of the component labels. Equality of the planar
+coordinates forces equality of the two $q$ values. The triangle
+embedding then gives the same parameter, a contradiction.
+
+Suppose exactly one component is constant. With zero normal
+displacement on the other side the original projections differ
+by $t^2$, hence the original heights differ by $O(t^2)$ by the
+local Lipschitz estimate. With nonzero displacement along a
+subsequence, the limit is interior to the chosen edge as before.
+Project onto its planar direction. The normal displacement drops
+out, so the two original coordinates along the edge differ by
+at most $t^2$, and the original heights again differ by $O(t^2)$.
+In either case the added heights differ by at least a positive
+constant times $t$ because the two interval closures are disjoint.
+This precludes a collision for small $t$.
+
+Finally for two constant components the original values must
+coincide. Different components are separated by their added
+heights. On a single component the small planar circle is
+injective. This rules out the sequence in every case.
+\end{proof}
+
+This already completes the case of a finite complex by a
+constant rescaling of time. In the countable case the thresholds
+in Lemma~\ref{small} need not have a positive infimum.
+
+\subsection{Ambient transport on positive time intervals}
+
+\begin{lemma}\label{ambient}
+On any fixed finite family of circles and any compact interval
+$[a,b]\subset(0,1]$ on which all the $B_t$ in this family are
+embeddings, they are carried by ambient homeomorphisms.
+\end{lemma}
+\begin{proof}
+Consider the compact set of tracks $(B_t(u),t)$ in
+$\R^3\times[a,b]$. The indicated parameterization is a continuous
+injection of a compact space, hence a homeomorphism onto the set.
+The velocity
+\[
+                  V(B_t(u),t)=\partial_t B_t(u)
+\]
+exists and is Lipschitz there, even though no regularity in $u$
+beyond continuity was assumed. Here are explicit local formulas.
+Write a spatial point on the track as $(y,w)\in\R^2\times\R$.
+
+On a nonconstant circle near a parameter in $J_C$ the underlying
+graph lies in a single straight edge. Orthogonal projection of
+$y$ onto the projected line recovers $p(u)$ and hence the affine
+height $z(u)$. Consequently
+\[
+              V=\big((y-p(u))/t,\ (w-z(u))/t\big)
+\]
+is Lipschitz on that patch. Outside $J_C$ the planar coordinate
+is just $p(u)$ in a neighborhood, so the height is recovered on
+a local projection patch by the Lipschitz property proved above.
+The same formula applies. On constant circles one has
+$V=(2(y-p_C)/t,d_C)$. These local computations work on the track
+itself because its parameterization is a homeomorphism. Compactness
+and a Lebesgue number give the global Lipschitz estimate, using
+boundedness for pairs farther apart.
+
+Extend each scalar velocity coordinate from the compact track
+to $\R^3\times[a,b]$ with its Lipschitz constant $L$, for instance
+by the infimum of $V_i(q)+L\|p-q\|$ over track points $q$ at any
+argument $p$. Clamp each extension to its original range bounds.
+The resulting bounded time-dependent field is uniformly Lipschitz
+in space and continuous in time. Existence, uniqueness and
+continuous dependence for ordinary differential equations, both
+forward and backward, give ambient homeomorphisms carrying each
+initial slice along the prescribed tracks.
+\end{proof}
+
+Choose $a_1>0$ small enough for the first circle. On $[0,a_1]$
+use $B_t$ for the first stage, and keep it fixed up to time one.
+For $m\ge2$ choose $a_m<a_{m-1}/2$ positive and small enough for
+Lemma~\ref{small} on $P_m$ and for the error bound of
+Lemma~\ref{limit}. Use $B_t$ on $P_m$ up to time $a_m$. It agrees
+on $P_{m-1}$ at $a_m$ with the preceding stage. From $a_m$ to
+one carry this enlarged slice by the preceding stage's ambient
+homeomorphisms. These exist by Lemma~\ref{ambient} on any compact
+initial portion away from zero, followed by the already constructed
+transport. Concatenation maintains the same property for the next
+stage. Lemma~\ref{limit} supplies \eqref{family}, completing the
+proof of Theorem~\ref{main}.
+
+\subsection{Local embeddings in the countable case}
+
+\begin{corollary}
+A countable $n$-dimensional CW complex admits a local topological
+embedding into $\R^{2n}$ if and only if it is locally finite.
+In the locally finite case the map of Theorem~\ref{main} also
+extends by one new coordinate to a proper embedding into
+$\R^{2n+1}$.
+\end{corollary}
+\begin{proof}
+Local finiteness gives compact neighborhoods, so a locally
+injective continuous map to a Hausdorff space restricts to
+embeddings on sufficiently small compact neighborhoods.
+Conversely, a local embedding implies first countability at each
+point $x$. If every neighborhood of $x$ met infinitely many open
+cells, one could choose a sequence $y_i\ne x$ in distinct open
+cells from a decreasing countable neighborhood base, so $y_i\to x$.
+Yet $\{y_i:i\ge1\}$ meets every closed cell in a finite set
+by closure finiteness. It is therefore closed, a contradiction.
+
+For the last assertion take a nonnegative proper continuous
+function on the locally compact, $\sigma$-compact Hausdorff
+complex. Such a function can be obtained by summing cutoffs
+vanishing on successive compact sets of an exhaustion and equal
+to one outside the next ones, with each compact set in the
+interior of its successor. Correct its values at the centers
+by numbers in $(0,1)$, chosen successively to avoid coincidences.
+The radial construction at the start of the proof extends the
+correction continuously with values in $[0,1]$. The corrected
+function remains proper. Appending it to $F$ gives a proper
+continuous injection, hence a closed embedding.
+\end{proof}
+
+\section{Sharpness and a consequence}
+
+\begin{proposition}
+For each $n\ge1$ there is a finite $n$-dimensional polyhedron
+admitting no continuous locally injective map into $\R^{2n-1}$.
+\end{proposition}
+\begin{proof}
+We use the classical product of triods obstruction, as in
+\cite[proof of Example 2.1.b]{sko}. Let $T$ be the tree with
+center $o$ and three arms of length one ending at $A,B,C$.
+Every neighborhood of $(o,\dots,o)$ in $T^n$ contains a scaled
+copy of $T^n$.
+
+There is a continuous map $p:S^1\to T$ separating antipodes.
+To construct it, trace a hexagon in the space of ordered pairs
+of distinct points of $T$, with vertices in the order
+\[
+ (A,B),\ (A,C),\ (B,C),\ (B,A),\ (C,A),\ (C,B).
+\]
+Along each side move the changing coordinate at constant speed
+through $o$ while fixing the other leaf. The half-turn exchanges
+coordinates, so take the first coordinate for $p$. Extend over
+$D^2$ by scaling along the arms, denoting the extension by $P$.
+On the boundary of $(D^2)^n$ at least one coordinate is a unit
+vector. Thus $P^n$ separates antipodes there. This boundary is
+equivariantly homeomorphic by radial projection to $S^{2n-1}$.
+A continuous injection of this scaled copy into $\R^{2n-1}$ would contradict Borsuk--Ulam when composed with $P^n$
+and the scaling. This rules out local injectivity at the center.
+\end{proof}
+
+For a finite complex, identifying the chosen centers to a single
+point gives a quotient which embeds in $\R^{2n}$ by compactness
+and \eqref{cone}. In particular a finite CW complex with a single
+top cell embeds in twice its dimension. The exceptional value in
+Theorem~\ref{main} cannot always be removed. For example, the
+van Kampen--Flores theorem applies to the $n$-skeleton of the
+$(2n+2)$-simplex. Taking $m$ disjoint copies of this example
+shows that if only one multiple value is allowed, its fiber may
+be forced to have at least $2m$ points.
+
+\begin{thebibliography}{9}
+\bibitem{mo} piper1967,
+\href{https://mathoverflow.net/questions/413326}
+{Dimension changes from global to local immersion},
+MathOverflow, 2022.
+\bibitem{lts} Left to Solve,
+\href{https://lefttosolve.com/p/mo-413326}{mo-413326},
+\href{https://lefttosolve.com/p/mo-413326.R1.H2}{subproblem H2}.
+The \href{https://github.com/yxchen-leo/open-math-agents/tree/7de46ea4f8b6e1fc7386a8cfc8b680ce86acc695/research/mo-413326}
+{finite proof record} addresses the original quantifiers.
+\bibitem{fp} R.~Fritsch and R.~Piccinini,
+\href{https://epub.ub.uni-muenchen.de/4524/1/4524.pdf#page=6}
+{CW-complexes and Euclidean spaces}, 1990, Theorem~A.
+\bibitem{hat} A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}
+{Algebraic Topology}, Cambridge University Press, 2002, Appendix~A.
+\bibitem{mel} S.~A.~Melikhov,
+\href{https://arxiv.org/pdf/math/0101047#page=8}
+{On maps with unstable singularities}, Topology Appl.
+\textbf{120} (2002), 105--156.
+\bibitem{sko} A.~Skopenkov,
+\href{https://arxiv.org/pdf/math/0604045#page=30}
+{Embedding and knotting of manifolds in Euclidean spaces},
+survey, arXiv:math/0604045.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "slug": "diagonal-sign-free-energy",
+  "title": "Positive edge expansions and free energy",
+  "short_title": "Positive edge expansions and free energy",
+  "area": "Analysis",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Positivity for every even sign pattern leads to existence of the leading free-energy density, computable error bounds and a randomized additive approximation.",
+  "summary_zh": "对每个偶符号模式给出正性证明，建立主阶自由能密度的存在性及可计算的误差界，并导出随机加法近似。",
+  "coverage": "没有达到按精度比特数计的多项式复杂度要求，附加第二问也未解决。",
+  "references": {
+    "problem": "MO 460013"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/diagonal-sign-free-energy/notes/01.md",
+    "materials": "preprints/diagonal-sign-free-energy/materials.json"
+  }
+}

@@ -1,0 +1,83 @@
+\section{If the Riemann hypothesis fails}\label{reverse}
+We use Robin's bounds \cite[Theorem~1 and Section~4, Proposition~1]{Robin}
+in the form stated by Lagarias \cite[Propositions~3.1 and~3.2]{Lagarias}.
+If RH holds, then
+\begin{equation}\label{robin}
+ \frac{\sigma(k)}{k}\le K\log s_k\qquad(k>5040).
+\end{equation}
+This is the weak form of Robin's strict inequality. If RH fails, there
+exist \(c>0\) and \(0<\beta<1/2\) such that infinitely many integers \(k\)
+satisfy
+\begin{equation}\label{osc}
+ \frac{\sigma(k)}{k}\ge K\log s_k+
+                  c\,\frac{\log s_k}{s_k^\beta}.
+\end{equation}
+The integers supplied by \eqref{osc} need not be assumed to belong to
+\(\CA\). We first bound the possible error in replacing \(B(k)/k\) by
+the main term in \eqref{robin}.
+
+\begin{lemma}\label{Bupper}
+For \(s=\log k\ge10\) one has
+\(B(k)/k\le K(\log s+2/s)\).
+\end{lemma}
+\begin{proof}
+The sequences \(H_k-\log k\) and \(H_k-\log(k+1)\) decrease and increase,
+respectively, to \(\gamma\). This follows by integrating \(1/t\) over
+successive unit intervals. Thus
+\begin{equation}\label{rho}
+ H_k=s+\gamma+\rho_k,\qquad
+ 0\le\rho_k\le\log(1+1/k)\le e^{-s}.
+\end{equation}
+Since \(H_k\le s+1\), we have \(\log H_k\le\log s+1/s\).
+Also \(e^{\rho_k}\le1+e^{-s}\), by the middle bound in \eqref{rho}.
+Using \(K\ge1\) gives
+\[
+ \frac{B(k)}{k}
+ \le K\left[\log s+\frac1s+
+ e^{-s}\left(s+1+\log s+\frac1s\right)\right]
+ \le K\left(\log s+\frac2s\right).
+\]
+For the last step use \(s+1+\log s+1/s\le 4s\) and \(e^s\ge s^4/24\ge4s^2\).
+\end{proof}
+
+\begin{proposition}\label{bad}
+If RH fails, there are \(b>0\) and \(0<\beta<1/2\) such that
+\[
+ D(n)<-b\,n\,\frac{\log\log n}{(\log n)^\beta}
+ \qquad\text{for infinitely many } n\in\CA .
+\]
+\end{proposition}
+\begin{proof}
+Take \(c,\beta\) from \eqref{osc} and put
+\(q(s)=K\log s+(c/2)s^{-\beta}\log s\). This function is eventually
+strictly concave, since
+\[
+ s^2 q''(s)=-K+\frac{c}{2s^\beta}
+   \bigl(\beta(\beta+1)\log s-2\beta-1\bigr)\longrightarrow -K.
+\]
+Suppose that \(\sigma(n)/n\le q(s_n)\) for every sufficiently large
+\(n\in\CA\). Choose \(c_j\) beyond this threshold with \(s_{c_j}\) in
+the range of concavity. Every integer \(k\ge c_j\) lies between two
+successive members of \(\CA\) in this range. Lemma~\ref{transfer}
+would give \(\sigma(k)/k\le q(s_k)\), contradicting \eqref{osc}.
+Thus \(\sigma(n)/n>q(s_n)\) for infinitely many \(n\in\CA\).
+At these points Lemma~\ref{Bupper} gives
+\[
+ \frac{D(n)}{n}<
+ \frac{2K}{s_n}-\frac{c}{2}\frac{\log s_n}{s_n^\beta}
+ \le -\frac{c}{4}\frac{\log s_n}{s_n^\beta}
+\]
+for all sufficiently large \(n\), because \(s^{1-\beta}\log s\to\infty\).
+Take \(b=c/4\).
+\end{proof}
+This proves \(\mathrm{(iv)}\Rightarrow\mathrm{(i)}\) of Theorem~\ref{main}.
+
+\begin{corollary}\label{hthree}
+The non-strict bound \eqref{robin} for every integer \(k>5040\)
+is equivalent to RH.
+\end{corollary}
+\begin{proof}
+Robin's bound gives \eqref{robin} under RH. If RH fails,
+take \(k>5040\) in \eqref{osc}. The extra summand is positive, which
+contradicts \eqref{robin}.
+\end{proof}

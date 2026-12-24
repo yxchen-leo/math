@@ -1,0 +1,31 @@
+{
+  "slug": "small-fibres-and-embeddings",
+  "title": "Small fibers and embeddings of manifolds with boundary in equal dimension",
+  "short_title": "Small fibres in equal dimension",
+  "area": "Topology",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For a fixed compact smooth manifold, possibly with boundary, every map with sufficiently small fibres into a boundaryless manifold of the same dimension is homotopic to a topological embedding. The threshold is independent of the target.",
+  "summary_zh": "给定带相容度量的紧光滑流形，允许有边界。到任意同维无边界光滑流形的连续映射若各纤维直径充分小，就同伦于拓扑嵌入。阈值与目标无关。",
+  "coverage": "原问题所需的是存在嵌入。稿件还控制同伦后的点像，分别处理四维及其他维数。",
+  "references": {
+    "problem": "MO 483864",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "85f9fa19742f6e764be0bbd4463264f4c66b6400",
+        "branch": "codex/research-mo-483864"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/small-fibres-and-embeddings/paper.pdf",
+    "local_source": "preprints/small-fibres-and-embeddings/tex/main.tex",
+    "pages": 7,
+    "paper_sha256": "a5ac276cb07e65ac498dff1cd34283c514b3b53ad0fe38ccbadea7d97f5c3f3c",
+    "materials": "preprints/small-fibres-and-embeddings/materials.json"
+  }
+}

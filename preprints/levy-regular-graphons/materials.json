@@ -1,0 +1,48 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "An entropy bound for regular induced subgraphs in Lipschitz graphons",
+      "bytes": 22169,
+      "sha256": "520c57e9abacaeb57b0c6fb79977cfe069511907ead19623267f308c3b289ff5"
+    },
+    {
+      "file": "02.md",
+      "title": "随机图中诱导正则子图的大小",
+      "bytes": 3375,
+      "sha256": "aa237237c588aac1265d26cddfa6c6bd0f37c026be76df523ccc84e285ce1f2d"
+    },
+    {
+      "file": "03.md",
+      "title": "The sharp constant under a condition on regular measures",
+      "bytes": 8888,
+      "sha256": "a7c914c5319561b78de704889115fd269698f5d778982e67fe71a44e00ef944c"
+    }
+  ],
+  "index": "88b419a6ad1c02d94353b9659a88b0a2b993359b6e75a9881470c26ca43fcb63",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "ddc8d21bfde533186b62262df2a536e078d0bb5ba3c859823bf94ed5fe74fadc",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 8076,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "3fddc4bff70d74c056feca5b0b7ecef8d15bfa857bd3caac82452c99638570ec",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/VariancePath.lean": "f4fc9fc2c6a98f0c78c9aeb41d31aacf35ca15ad7664601289272fd7d297ca90"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/exact.py": "2fbc8b5e13c58513ec2bac05aa1aa173e1047337146d76a447493598665747d6"
+    },
+    "packed": {}
+  },
+  "guide": "bd55904eb203ee221f8b90a0cbcf54ce6d42d5e3ce9fb2b36b4c638a4f3d3d73"
+}

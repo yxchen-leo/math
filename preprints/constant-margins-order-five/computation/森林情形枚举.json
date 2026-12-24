@@ -1,0 +1,544 @@
+{
+ "tested_orbits_with_m": {
+  "forest": 491,
+  "one_vertex": 883,
+  "outside": 163
+ },
+ "all_labeled_with_complement": {
+  "forest": 159031,
+  "one_vertex": 76902,
+  "outside": 6955
+ },
+ "terms_checked_before_examples": 16603,
+ "examples": [
+  {
+   "M": 1,
+   "B": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "kind": "forest",
+   "full": "81/32",
+   "after_omission": "81/32",
+   "terms": 6,
+   "omitted_groups": []
+  },
+  {
+   "M": 3,
+   "B": [
+    [
+     5,
+     1,
+     1
+    ],
+    [
+     1,
+     5,
+     1
+    ],
+    [
+     1,
+     1,
+     5
+    ]
+   ],
+   "kind": "forest",
+   "full": "1203587/373248",
+   "after_omission": "1203587/373248",
+   "terms": 10,
+   "omitted_groups": []
+  },
+  {
+   "M": 3,
+   "B": [
+    [
+     4,
+     2,
+     1
+    ],
+    [
+     2,
+     4,
+     1
+    ],
+    [
+     1,
+     1,
+     5
+    ]
+   ],
+   "kind": "one_vertex",
+   "full": "1035517/291600",
+   "after_omission": "9191/8100",
+   "terms": 16,
+   "omitted_groups": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "M": 3,
+   "B": [
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ],
+    [
+     3,
+     3,
+     3
+    ]
+   ],
+   "kind": "outside",
+   "full": "253038303/62500000",
+   "after_omission": "253038303/62500000",
+   "terms": 55,
+   "omitted_groups": []
+  },
+  {
+   "M": 3,
+   "B": [
+    [
+     1,
+     3,
+     3,
+     0
+    ],
+    [
+     3,
+     0,
+     1,
+     3
+    ],
+    [
+     3,
+     1,
+     0,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     1
+    ]
+   ],
+   "kind": "outside",
+   "full": "106981357/21233664",
+   "after_omission": "106981357/21233664",
+   "terms": 61,
+   "omitted_groups": []
+  },
+  {
+   "M": 3,
+   "B": [
+    [
+     5,
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     4,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     5,
+     1
+    ],
+    [
+     0,
+     0,
+     1,
+     6
+    ]
+   ],
+   "kind": "one_vertex",
+   "full": "392/81",
+   "after_omission": "140/81",
+   "terms": 12,
+   "omitted_groups": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "M": 4,
+   "B": [
+    [
+     4,
+     4,
+     1,
+     0,
+     0
+    ],
+    [
+     4,
+     4,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     0,
+     1,
+     0,
+     8,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     0,
+     5
+    ]
+   ],
+   "kind": "outside",
+   "full": "7195959/781250",
+   "after_omission": "7195959/781250",
+   "terms": 77,
+   "omitted_groups": []
+  },
+  {
+   "M": 3,
+   "B": [
+    [
+     4,
+     3,
+     0,
+     0
+    ],
+    [
+     3,
+     4,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     4,
+     3
+    ],
+    [
+     0,
+     0,
+     3,
+     4
+    ]
+   ],
+   "kind": "one_vertex",
+   "full": "16",
+   "after_omission": "1",
+   "terms": 16,
+   "omitted_groups": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "M": 4,
+   "B": [
+    [
+     6,
+     3,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     5,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     7,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     5,
+     3
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     6
+    ]
+   ],
+   "kind": "outside",
+   "full": "125631/10240",
+   "after_omission": "125631/10240",
+   "terms": 64,
+   "omitted_groups": []
+  }
+ ],
+ "orbit_counts": [
+  {
+   "k": 1,
+   "n": 2,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 3,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 4,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 5,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 6,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 7,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 8,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 9,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 1,
+   "n": 10,
+   "labeled": 1,
+   "orbits": 1
+  },
+  {
+   "k": 2,
+   "n": 2,
+   "labeled": 3,
+   "orbits": 2
+  },
+  {
+   "k": 2,
+   "n": 3,
+   "labeled": 4,
+   "orbits": 2
+  },
+  {
+   "k": 2,
+   "n": 4,
+   "labeled": 5,
+   "orbits": 3
+  },
+  {
+   "k": 2,
+   "n": 5,
+   "labeled": 6,
+   "orbits": 3
+  },
+  {
+   "k": 2,
+   "n": 6,
+   "labeled": 7,
+   "orbits": 4
+  },
+  {
+   "k": 2,
+   "n": 7,
+   "labeled": 8,
+   "orbits": 4
+  },
+  {
+   "k": 2,
+   "n": 8,
+   "labeled": 9,
+   "orbits": 5
+  },
+  {
+   "k": 2,
+   "n": 9,
+   "labeled": 10,
+   "orbits": 5
+  },
+  {
+   "k": 2,
+   "n": 10,
+   "labeled": 11,
+   "orbits": 6
+  },
+  {
+   "k": 2,
+   "n": 11,
+   "labeled": 12,
+   "orbits": 6
+  },
+  {
+   "k": 3,
+   "n": 2,
+   "labeled": 21,
+   "orbits": 3
+  },
+  {
+   "k": 3,
+   "n": 3,
+   "labeled": 55,
+   "orbits": 5
+  },
+  {
+   "k": 3,
+   "n": 4,
+   "labeled": 120,
+   "orbits": 9
+  },
+  {
+   "k": 3,
+   "n": 5,
+   "labeled": 231,
+   "orbits": 13
+  },
+  {
+   "k": 3,
+   "n": 6,
+   "labeled": 406,
+   "orbits": 22
+  },
+  {
+   "k": 3,
+   "n": 7,
+   "labeled": 666,
+   "orbits": 30
+  },
+  {
+   "k": 3,
+   "n": 8,
+   "labeled": 1035,
+   "orbits": 45
+  },
+  {
+   "k": 3,
+   "n": 9,
+   "labeled": 1540,
+   "orbits": 61
+  },
+  {
+   "k": 3,
+   "n": 10,
+   "labeled": 2211,
+   "orbits": 85
+  },
+  {
+   "k": 4,
+   "n": 2,
+   "labeled": 282,
+   "orbits": 5
+  },
+  {
+   "k": 4,
+   "n": 3,
+   "labeled": 2008,
+   "orbits": 12
+  },
+  {
+   "k": 4,
+   "n": 4,
+   "labeled": 10147,
+   "orbits": 43
+  },
+  {
+   "k": 4,
+   "n": 5,
+   "labeled": 40176,
+   "orbits": 106
+  }
+ ]
+}

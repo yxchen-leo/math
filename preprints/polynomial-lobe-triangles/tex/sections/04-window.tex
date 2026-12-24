@@ -1,0 +1,93 @@
+\section{From a lobe to a logarithmic inequality}\label{sec:window}
+We now compare an arbitrary lobe with $K$. A change of scale
+confines the triangle to a bounded range of positions. The real
+roots then allow us to test each logarithmic factor separately.
+\subsection{An inner interval}
+Reflect vertically if needed so that the polynomial is positive inside
+the lobe. If the apex projects outside the base, extend the base to this
+projection. The part added lies below an edge of the old triangle
+because the vertical sections of the region extend down to the axis.
+This only increases the area to be bounded. Translate and scale the two
+axes independently so the base becomes $[-1,1]$, the apex has height
+one, and $p$ denotes the transformed polynomial. The area ratio is
+unchanged by this affine normalization. The resulting triangle has
+area one and the lobe has area $\int_L^U p$ by vertical slicing.
+
+In fact the normalization preserves the set of attainable ratios.
+If extending the base increases the ratio from $r$ to $v$, multiply
+the transformed polynomial by $v/r$. Its roots are unchanged, the
+unit-area triangle still fits and the lobe area becomes $1/r$.
+Conversely every normalized example is admissible in the plane.
+To check containment it suffices to bound the two sloping sides
+and the apex. At a vertical side only the apex bound is needed.
+
+Choose $h\in[1,5/4]$ so that
+\[
+ 2h=2+\min(-1-L,h/5)+\min(U-1,h/5).
+\]
+The right side minus $2h$ is continuous in $h$, nonnegative at
+$1$ and nonpositive at $5/4$. Add the two lengths given by the minima
+to the corresponding ends of $[-1,1]$.
+Write the resulting interval as $[c_0-h,c_0+h]$ and put
+$g(x)=p(c_0+hx)$. In these coordinates let $s,t$ be the base endpoints
+and $y$ the abscissa of the apex. Reflecting horizontally if necessary,
+we have
+\begin{equation}\label{eq:frame}
+ -1\le s\le-4/5,\qquad 4/5\le t\le1,\qquad 0\le y\le t,\qquad h(t-s)=2.
+\end{equation}
+If an endpoint of this interval is not a root, the corresponding
+extension must have length $h/5$. Thus
+\[
+ g(-1)\ne0\ \Longrightarrow\ s=-4/5,\qquad
+ g(1)\ne0\ \Longrightarrow\ t=4/5.
+\]
+
+As all roots are real and outside $(-1,1)$ in the new coordinates,
+\begin{equation}\label{eq:factor}
+ F(x):=\log g(x)=F(0)+\sum_j\ell_{\alpha_j}(x),\quad
+ \ell_\alpha(x)=\log(1+\alpha x),\qquad \abs{\alpha_j}\le1 .
+\end{equation}
+Indeed $\alpha_j$ is minus the reciprocal of a root of $g$, counted
+with multiplicity. These logarithms are integrable even at an endpoint
+zero. We call sign $+1$ present if $g(-1)=0$ and sign $-1$ present if
+$g(1)=0$. We can remove one summand of each present sign, leaving a
+constant plus terms of the same kind.
+
+\subsection{A cubic test}
+Write $\Ex f=J^{-1}\int_{-1}^1K(x)f(x)\dd x$. For a real polynomial
+$P$ of degree at most three, with $P\ge-1$ on $[-1,1]$, put
+\[
+ M(f)=\Ex[P^2 f],\qquad m_j=M(x^j),\qquad
+ C=\Ex[2P-2P^3/3-4/3].
+\]
+The choice of $P$ may depend on the triangle. Our sufficient inequality
+is
+\begin{equation}\label{eq:gain}
+ G=C+Dm_2+m_0\log\frac{2W}{t-s}+M(F-\ell_1-\ell_{-1})\ \ge\ 0.
+\end{equation}
+\begin{lemma}\label{lem:strict}
+If \eqref{eq:gain} holds for some such $P$, then the original triangle
+has area ratio strictly less than $W/J$.
+\end{lemma}
+\begin{proof}
+For $v\ge-1$ and $z>0$ we have
+\begin{equation}\label{eq:entropy}
+                  1+2v-2v^3/3-4/3+v^2\log z\le z .
+\end{equation}
+For $v\ne0$ the gap is minimized over $z$ at $v^2$. At $-1\le v<0$
+the left side there is negative. For $v>0$ the minimum gap as a
+function of $v$ vanishes with its first derivative at $1$ and has
+second derivative $4(v-1-\log v)\ge0$. The case $v=0$ is immediate.
+In particular equality requires $z=v^2$.
+
+Take $v=P(x)$ and $z=2Wg(x)/((t-s)K(x))$. Integrating
+\eqref{eq:entropy} against $K/J$ gives
+\[
+             1\le1+G\le\frac{2W}{(t-s)J}\int_{-1}^1g(x)\dd x .
+\]
+Equality in the second inequality would force equality everywhere in
+$(-1,1)$ by continuity. Thus $a=b\ee^{-Dx^2}$ there with nonzero
+polynomials $a=2Wg/(t-s)$ and $b=P^2(1-x^2)$. Differentiating yields
+$ab'-a'b=2Dx ab$, impossible by degrees. As
+$h\int_{-1}^1g\le\int_L^U p$ and $h=2/(t-s)$, the result follows.
+\end{proof}

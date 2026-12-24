@@ -1,0 +1,98 @@
+\section{The Frobenius product and a comparison of pairs}\label{sec:proof}
+
+We need the dependence of $f^\lambda$ on the difference between
+arm and leg lengths. We first derive the required form of the
+Frobenius product from the ordinary hook lengths, keeping the
+contribution of the diagonal square explicit.
+
+Two strictly decreasing lists of $r$ nonnegative integers specify
+a unique diagram by \eqref{eq:ab}. Indeed $a_i,b_i\ge r-i$, so
+the hooks fill the $r$ by $r$ square. The lengths $a_i+i$ and
+$b_i+i$ decrease weakly, giving a diagram when the hooks are
+extended to the right and downwards. Consecutive $h_i$ differ by
+at least two, so both lists in \eqref{eq:balanced} decrease strictly.
+
+For $i<j$ set $R_{ij}=(a_i-a_j)(b_i-b_j)>0$. The formula below
+shows why improving different hooks simultaneously is possible.
+
+\begin{lemma}\label{lem:prod}
+For the coordinates \eqref{eq:ab},
+\begin{equation}\label{eq:prod}
+ \frac{f^\lambda}{n!}
+  =\prod_{i=1}^r\frac1{h_i a_i!b_i!}
+      \prod_{1\le i<j\le r}\frac{R_{ij}}{R_{ij}+h_i h_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the hook-length formula \cite[(2.2)]{AE},
+$n!/f^\lambda$ is the product of
+$\lambda_i-j+\lambda'_j-i+1$ over all boxes $(i,j)$.
+In the diagonal square this gives $\prod_{i,j\le r}(a_i+b_j+1)$.
+
+For a fixed $i\le r$, the boxes to the right of the square have
+$j>r$ and hook lengths $a_i-p_j$ with $p_j=j-1-\lambda'_j$.
+The $p_j$ in this row increase strictly, and $0\le p_j<a_i$.
+None equals an $a_k$. In fact
+\[
+ a_k-p_j=(\lambda_k-j)+(\lambda'_j-k)+1
+\]
+is positive if $(k,j)$ is a box and negative otherwise.
+Of the integers in $[0,a_i)$ precisely $r-i$ are arm lengths.
+There are $\lambda_i-r=a_i-(r-i)$ boxes in this part of the row.
+Thus its hook product is
+$a_i!/\prod_{k>i}(a_i-a_k)$. Transposition gives the contribution
+$b_i!/\prod_{k>i}(b_i-b_k)$ below the square in column $i$.
+Combining these products, we use
+\[
+ (a_i+b_j+1)(a_j+b_i+1)=h_i h_j+(a_i-a_j)(b_i-b_j)
+\]
+for each pair of off-diagonal boxes in the square.
+This proves \eqref{eq:prod}.
+\end{proof}
+
+For fixed $h_i$ the two arguments of each factorial product have
+fixed sum. Likewise the factors in $R_{ij}$ have sum $h_i-h_j$.
+The same rounding attains all the corresponding optima.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bal}]
+If $u\ge v+2$ are nonnegative integers, then
+\[
+ \frac{u!v!}{(u-1)!(v+1)!}=\frac{u}{v+1}>1 .
+\]
+At fixed $a_i+b_i$ the minimum of $a_i!b_i!$ is therefore attained
+exactly when $|a_i-b_i|\le1$.
+
+For $i<j$, the difference of the two factors of $R_{ij}$ is
+$(a_i-b_i)-(a_j-b_j)$. Thus
+\begin{equation}\label{eq:pair}
+ 4R_{ij}=(h_i-h_j)^2-\big((a_i-b_i)-(a_j-b_j)\big)^2.
+\end{equation}
+The product of two integers of fixed sum is maximized precisely
+when they differ by at most one. Under \eqref{eq:balanced}, every
+$a_i^\ast-b_i^\ast$ is zero or one, so \eqref{eq:pair} attains
+this maximum for every $i<j$. Since $x/(x+h_i h_j)$ increases
+strictly for $x>0$, every factor on the right of \eqref{eq:prod}
+is at least as large for $\bal$ as for $\lambda$.
+
+If equality holds, all the positive factors attain their maxima.
+Each $a_i-b_i$ belongs to $\{-1,0,1\}$, and the values $-1$ and
+$1$ cannot both occur by \eqref{eq:pair}. Hence \eqref{eq:balanced}
+holds either for $\lambda$ or for $\lambda'$. Conversely, transposing
+the diagram preserves the hook product.
+\end{proof}
+
+The contribution from the factorials also gives a quantitative
+bound on the cost of imbalance. Write $d_i=|a_i-b_i|$.
+At a step with longer length $u$ and shorter length $v$,
+\[
+ \log\frac{u}{v+1}\ge \frac{u-v-1}{u}\ge\frac{u-v-1}{h_i}.
+\]
+Summing over differences $d_i,d_i-2,\ldots$ greater than one,
+and using the nonnegative gain from the pair factors, gives
+\[
+ \log\frac{f^{\bal}}{f^\lambda}
+ \ge\sum_{i=1}^r\frac{\lfloor d_i^2/4\rfloor}{h_i}.
+\]
+Here the intermediate changes are used only to compare factorials.
+The comparison of diagrams is simultaneous.

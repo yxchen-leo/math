@@ -1,0 +1,107 @@
+\section{Sparse boxes and nearly full boxes}\label{sec:endpoints}
+The preceding limit formula uses a spin glass free energy at positive fixed proportions.
+When all sizes are equal and the selected fraction tends to zero or one, we can instead compare the array with independent linear fields on its axes.
+These estimates use no spin glass limit theorem.
+
+\subsection{Linear comparison}
+Put $k_j=k$ and write $T_{n,k}$ for the sum of the $k$ largest of $n$ independent standard normals.
+For two boxes set $z_j=1-|I_j\cap J_j|/k$.
+We use both estimates
+\begin{align}
+ \frac1d\sum_j z_j
+ &\le 1-\prod_j(1-z_j)\le\sum_j z_j,\label{eq:linear}\\
+ 1-\prod_j(1-z_j)
+ &\ge \Big(1-\frac{d(n-k)}{2k}\Big)\sum_j z_j .\label{eq:linear2}
+\end{align}
+The left inequality in \eqref{eq:linear} follows by taking the largest $z_j$.
+For the others apply the first two inclusion-exclusion bounds to independent events of probabilities $z_j$ and use $z_j\le(n-k)/k$.
+
+For independent standard normals $Z_{ji}$ the process
+\[
+ L_I=k^{(d-1)/2}\sum_{j=1}^d\sum_{i\in I_j}Z_{ji}
+\]
+has squared increment norm $2k^d\sum_j z_j$.
+The corresponding quantity for the unnormalized Gaussian box sums is $2k^d(1-\prod_j(1-z_j))$.
+Since maximization of $L_I$ separates across axes, \eqref{eq:sf} yields
+\begin{equation}\label{eq:comparison}
+ d k^{(d-1)/2}\E T_{n,k}
+ \sqrt{\max\left\{\frac1d,1-\frac{d(n-k)}{2k}\right\}}
+ \le\E M_n\le d k^{(d-1)/2}\E T_{n,k}.
+\end{equation}
+
+If $1\le r=o(n)$, the order statistic estimate we need is
+\begin{equation}\label{eq:top}
+ \E T_{n,r}\sim r\sqrt{2\log(n/r)}.
+\end{equation}
+The upper bound follows from the Gaussian exponential moment estimate for $\binom nr$ sums of variance $r$ and $\binom nr\le(en/r)^r$.
+For a lower bound choose one maximum in each of $r$ disjoint groups of size $m=\lfloor n/r\rfloor$.
+The expected maximum in a group is asymptotic to $\sqrt{2\log m}$.
+Indeed for $0<\epsilon<1$ and $u=(1-\epsilon)\sqrt{2\log m}$, integration of the normal density on $[u,u+1/u]$ gives $m\Prob(Z>u)\to\infty$.
+Thus the group maximum exceeds $u$ with probability tending to one, and the expectation of its negative part is bounded by $\E|Z|$.
+The matching upper bound follows by the exponential moment estimate.
+This proves \eqref{eq:top}.
+
+\subsection{The sparse limit}
+For small selected fractions the weaker of the two lower estimates in \eqref{eq:comparison} already matches the upper bound from counting all boxes.
+In particular the first-order estimate holds at every fixed order, as suggested in \cite[p.~6, footnote~2]{HK}.
+
+\begin{theorem}\label{thm:sparse}
+Suppose $1\le k=o(n)$ and all $k_j=k$.
+For independent standard Gaussian entries,
+\[
+ \frac{M_n}{k^{(d+1)/2}\sqrt{2d\log(n/k)}}\ \xrightarrow{L^2}\ 1.
+\]
+This Gaussian assertion holds for arbitrary integer sequences $d=d(n)\ge2$.
+For fixed $d\ge2$ it also holds for the entry laws in Proposition~\ref{prop:occupancy} if $\log(n/k)=o(k^{d-1})$.
+\end{theorem}
+\begin{proof}
+For Gaussian entries use the factor $1/\sqrt d$ in \eqref{eq:comparison} and \eqref{eq:top} for the lower bound.
+The upper bound is
+$\E M_n\le\sqrt{2k^d d\log\binom nk}$.
+The ratios to the asserted normalizer converge to one uniformly in $d$.
+The squared Lipschitz constant of $M_n$ is at most $k^d$.
+By the rotation argument giving \eqref{eq:tail}, its variance is $O(k^d)$.
+
+For the second assertion set $K=\big(\binom nk\big)^d$, $m=k^d$ and $|D|=n^d$.
+Then $\log K\sim dk\log(n/k)=o(m)$, using $(n/k)^k\le\binom nk\le(en/k)^k$.
+Apply Proposition~\ref{prop:occupancy} for the mean, and note that
+$\log n=o(k\log(n/k))$ since $k\to\infty$ and $n/k\to\infty$.
+The variance is therefore $o(m\log K)$.
+\end{proof}
+
+The finite variance hypothesis of Theorem~\ref{thm:dense} alone does not suffice in Theorem~\ref{thm:sparse}.
+For example take $k=\lceil(\log n)^2\rceil$ and center and standardize a Pareto variable $Y$ with $\Prob(Y>u)=u^{-3}$ for $u\ge1$.
+With probability tending to one, some entry before standardization exceeds $n^{d/4}$, since $(1-n^{-3d/4})^{n^d}\to0$.
+Choose a box containing this entry. All standardized entries are bounded below, so $M_n$ exceeds $c n^{d/4}-Ck^d$ on this event.
+For fixed $d$ the ratio in Theorem~\ref{thm:sparse} tends to infinity in probability.
+
+\subsection{Deleting a vanishing proportion}
+When $k$ is close to $n$, the random sum over the full array can exceed the gain from optimization.
+For Gaussian entries put
+\[
+ Z_n=n^{-d/2}\sum_{\boldsymbol i\in[n]^d}G_{\boldsymbol i}.
+\]
+This is standard normal. The following expansion holds even when just one index is removed per axis.
+
+\begin{theorem}\label{thm:nearfull}
+Let $d\ge2$ be fixed, $1\le r=n-k=o(n)$ and all $k_j=k$.
+For standard Gaussian entries,
+\[
+ \frac{M_n/n^{d/2}-(k/n)^d Z_n}
+      {d\,r\sqrt{2\log(n/r)/n}}\ \xrightarrow{L^2}\ 1.
+\]
+Consequently, if $r/\sqrt{n/\log n}\to b\in[0,\infty)$, then
+$M_n/n^{d/2}$ converges in distribution to a normal variable of mean $db$ and variance one.
+\end{theorem}
+\begin{proof}
+By symmetry $\E T_{n,n-r}=\E T_{n,r}$.
+Now both bounds in \eqref{eq:comparison} are asymptotic to $d\,n^{(d-1)/2}r\sqrt{2\log(n/r)}$ by \eqref{eq:top}.
+Subtract from each normalized box sum its projection onto $Z_n$, which is $(k/n)^dZ_n$.
+The squared norm of each remaining coefficient vector is $v(1-v)$ with $v=(k/n)^d$.
+Thus the maximum of the residuals has variance $O(v(1-v))=O_d(r/n)$ by the rotation bound.
+After division by the square of the denominator in the theorem, the variance is $O_d(1/(r\log(n/r)))=o(1)$.
+
+For $b>0$ one has $\log(n/r)\sim(\log n)/2$.
+For $b=0$ use $\log(n/r)\le\log n$.
+In either case the denominator tends to $db$ and $(k/n)^d\to1$, which proves the distributional claim.
+\end{proof}

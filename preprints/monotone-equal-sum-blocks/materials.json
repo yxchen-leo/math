@@ -1,0 +1,33 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "单调整数重数的等长等和分块",
+      "bytes": 2808,
+      "sha256": "4ac37e6ea9fd203d7616da820af6f28dfdf1752b1da5ed3bed0bf09415c3f5cc"
+    },
+    {
+      "file": "02.md",
+      "title": "单调计数向量分块的有限归约",
+      "bytes": 7304,
+      "sha256": "d4f530a1eedc61105c95f294aced838f53ce8a1a884b672bdd1f673746c79a68"
+    },
+    {
+      "file": "03.md",
+      "title": "有限枚举的覆盖性与复算",
+      "bytes": 6078,
+      "sha256": "1adfadb7b17e6cc1b29f013d26fbab7432b52749395a9b90c592edc91a49b9d1"
+    }
+  ],
+  "index": "d05f3da40498c75fad67b9c1e23ba4d42acd2df5ff1f03a0b1e070bb34028cdb",
+  "computation": {
+    "files": {
+      "checks/mxenum.c": "7092f744bd1c7704c21b9cc8b5819cb0182746d1dc6419cf7cfd67806c21ac9e",
+      "checks/mxwitness.c": "b35aefa478995606f3b473501e4b0be57078b5d51f28343c2f4eb70917661c83",
+      "checks/results.json": "f02f26cbf3563ca68f8888710d388c375ca1004406d3f7f7031eb96e4a391238",
+      "checks/verify.py": "46c4976fcd5d8d62c195693aed1f30b2f80bb95ab54610a7cda688258ebbf9cc"
+    },
+    "packed": {}
+  },
+  "guide": "e9a828b855ddfe113eef9e63f5165af71f13bd5564398561b16c6ed4b15c3d0e"
+}

@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdftitle={Separation within cycles of permutations},
+ pdfsubject={Research draft for MO 168885}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathbb N}
+\newcommand{\V}{\mathcal V}
+\newcommand{\vphi}{\varphi}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Pois}{Poisson}
+\newcommand{\dreg}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\oo}{\mathrm{o}}
+\newcommand{\rr}{\mathrm r}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\title[Separation within cycles]{Separation within cycles of permutations}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+We count permutations of $[n]$ in which any two distinct members of one
+cycle differ by at least $d$. A positive recurrence uses a multiset of cycle
+sizes and an ordered list of at most $d-1$ sizes. In the range $2d\le n\le
+3d$ a finite linear combination of Bell numbers gives the answer. We
+identify a Poisson transition for the number of three-cycles near $n=2d$.
+For fixed $d\ge2$, the logarithm of the probability is asymptotic to
+$-\sqrt{2(d-1)n\log n}$. We prove a relative asymptotic and a central
+limit theorem for the cycle count for every sequence of forbidden graphs
+of uniformly bounded degree with a growing number of edges.
+\end{abstract}
+\maketitle
+
+\section{Exact enumeration}
+
+Write $A(n,d)$ for the number asked for in MathOverflow question
+168885~\cite{mo}, with $n\ge0$ and $d\ge1$. The condition applies to
+\emph{every} pair within a cycle. In particular, a transposition $(1\,3)$
+is allowed for $d=2$ and a three-cycle $(1\,3\,2)$ is forbidden. Write
+$A(n,d;u)$ for the enumerator with weight $u$ for each cycle, including
+singletons. Thus $A(n,d)=A(n,d;1)$. The empty permutation has weight one.
+For $d=1$ the enumerator is $\prod_{j=0}^{n-1}(u+j)$, and for $d\ge n$
+it is $u^n$.
+
+A partition of the labels into cycles forgets their cyclic orders. This
+gives the starting identity
+\begin{equation}\label{eq:blocks}
+ A(n,d;u)=\sum_{\pi\in\dreg_{n,d}} u^{|\pi|}
+                  \prod_{C\in\pi} (|C|-1)! ,
+\end{equation}
+where $\dreg_{n,d}$ consists of the set partitions obeying the same separation
+condition in each block. The first rows and a program in the case $d=2$
+are known~\cite{mo,oeis}. The earlier proposals~\cite{subset,mobius}
+use an entire-cycle recursion and a sum over partition refinements,
+respectively. Our recurrence below aggregates partial permutations without
+retaining labels or a partition of a labelled subset.
+
+\begin{theorem}[Insertion recurrence]\label{thm:insert}
+Use states $(M,L)$ where $M$ is a multiset of positive integers and $L$ is
+a list of at most $d-1$ positive integers. Start the empty state with weight
+one. At a step, carry out each of the following alternatives, summing
+weights of coincident states.
+\begin{enumerate}
+\item Append $1$ to $L$ and multiply the weight by $u$.
+\item For each distinct $s\in M$, remove one copy of $s$, append $s+1$
+to $L$, and multiply the weight by $s$ times the multiplicity of $s$ in $M$
+before removal.
+\end{enumerate}
+In either case, if the list reaches length $d$, move its first entry to
+the multiset. The sum of weights after $n$ steps is $A(n,d;u)$. For fixed
+$d$ the algorithm takes $\exp(O_d(\sqrt n))$ integer operations, including
+when retaining all coefficients in $u$.
+\end{theorem}
+
+\begin{proof}
+After $i$ insertions, the last $\min(i,d-1)$ labels belong to pairwise
+different cycles. Record the sizes of these cycles in increasing order
+of their recent labels in $L$. The sizes of all other cycles constitute $M$.
+The next label may start a cycle or be inserted immediately after any
+member of any cycle recorded in $M$. Every such insertion is legal.
+Deletion of $i+1$ uniquely reverses the operation, including the choice
+of predecessor for a nonsingleton, so all multiplicities are exact.
+The update restores the invariant even if $d=1$.
+
+The entries have total $i$. There are at most $(i+1)^{d-1}$ possible lists,
+and for a fixed list the number of multisets is bounded by the partition
+number $p(i)$. For $i\ge1$ and $t=i^{-1/2}$,
+\[
+ \log p(i)\le it+\sum_{k\ge1}\frac{1}{k(e^{kt}-1)}
+ \le \sqrt i\,(1+\pi^2/6).
+\]
+The remaining work per state and the bit lengths of the coefficients
+are polynomial in $n$.
+\end{proof}
+
+For example, the first values beyond $n=7$ are
+\[
+\begin{array}{c|rrrrrr}
+ &d=2&3&4&5&6&7\\\midrule
+8 &1907&255&52&15&5&2\\
+9 &12321&1304&218&52&15&5\\
+10&89289&7624&1060&203&52&15
+\end{array}
+\]
+For $1\le d<n$, subtract the column at $d+1$ to count permutations with
+minimum separation exactly $d$. The identity is put in column $n$ in the
+convention of~\cite{oeis}.
+
+\subsection{A polynomial algorithm for \texorpdfstring{$d=2$}{d=2}}
+Inclusion-exclusion over forbidden adjacencies gives a smaller algorithm
+for this particular value of $d$. Put $D_{0,0}=1$ and $D_{n,k}=0$
+outside $1\le k\le n$, except at $(0,0)$. Compute
+\begin{equation}\label{eq:runs}
+ D_{n,k}=u\sum_{h=1}^k \binom{k-1}{h-1}
+       \sum_{a=h}^{n-k+h}\binom{a-1}{h-1}(a-1)!\,D_{n-a,k-h}.
+\end{equation}
+Then for $n\ge1$,
+\[
+ A(n,2;u)=\sum_{k=1}^n(-1)^{n-k}D_{n,k}.
+\]
+For distance on the circle, the corresponding enumerator at $n\ge2$ is
+\[
+ A^\circ(n,2;u)=(-1)^n u(n-1)!+
+       \sum_{k=1}^n(-1)^{n-k}\frac nk D_{n,k}.
+\]
+At each fixed integer $u$ this takes $O(n^4)$ integer operations including
+exact divisions and $O(n^2)$ storage for the tables.
+
+Indeed, select edges of the path and require the two ends of each
+selected edge to lie in the same cycle. The $k$ runs, including isolated
+vertices, correspond to a composition of $n$ into $k$ parts. For each
+composition the cycles are unions of whole runs, with free cyclic orders
+of their labels. Let $D_{n,k}$ sum these weights over all compositions.
+Choose the $h-1$ other runs in the cycle of the first run. If the cycle
+has $a$ labels, the $h$ selected lengths have $\binom{a-1}{h-1}$
+possibilities, independently of the remaining composition. This proves
+\eqref{eq:runs}. The number of selected edges is $n-k$. For a circle,
+unless all edges are selected, mark an unselected edge as the starting
+cut. There are $n$ choices and each configuration with $k$ runs is
+counted $k$ times, giving the factor $n/k$. The all-selected case forces
+one cycle. For $n=2$ the two directed adjacencies around the circle
+give identical forbidden events, which is harmless in inclusion-exclusion.
+
+\input{boundary}
+\input{graphs}
+\input{limits}
+\input{tensor}
+\input{references}
+\end{document}

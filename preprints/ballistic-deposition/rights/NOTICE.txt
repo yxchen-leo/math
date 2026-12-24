@@ -1,0 +1,12 @@
+Nonuniqueness of stationary laws for pinned ballistic deposition
+Copyright 2026 Chen Yanxi
+
+Code in computations/ and scripts/ is licensed under the Apache License,
+Version 2.0. See LICENSE for its full terms.
+
+The manuscript, its sources, expository documentation and the PDF are
+copyright 2026 Chen Yanxi. All rights reserved. They are excluded from
+the software license. Other materials carry no additional grant here.
+Pre-existing terms for material posted at Left to Solve are unaffected.
+Third-party works are credited in the text and docs/Sources.md.
+The software license does not extend to those works.

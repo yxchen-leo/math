@@ -1,0 +1,24 @@
+{
+  "slug": "affine-lattice-primes",
+  "title": "Prime elements in affine lattices and finite tests for unit classes",
+  "short_title": "Prime elements in affine lattices",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Mitsui's theorem reduces prime existence in a lattice translate to a unit-class test. Over the Gaussian integers four coefficient pairs suffice at primes dividing the index and five suffice at arbitrary primes. Both bounds are sharp.",
+  "summary_zh": "用 Mitsui 定理把平移格中的素元存在性化为单位类检验。对高斯整数，在整除指数的素数处四组系数足够，任意素数处五组足够，两个界均最优。",
+  "coverage": "独立 Lean 结果覆盖双向归约与有限清单的最优性。素元存在性明确依赖所引定理。",
+  "references": {
+    "problem": "MO 467188"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/affine-lattice-primes/paper.pdf",
+    "local_source": "preprints/affine-lattice-primes/tex/GaussianLattices.tex",
+    "pages": 14,
+    "paper_sha256": "6821900afd9471180fe525a7750335da768752474a748be3da409ca3851d04d5",
+    "materials": "preprints/affine-lattice-primes/materials.json"
+  }
+}

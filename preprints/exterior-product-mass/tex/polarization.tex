@@ -1,0 +1,130 @@
+\section{Polarization and complementary subsets}\label{sec:polar}
+A diagonal copy of a simple $n$-vector in two spaces has components of many bidegrees.
+We want only bidegree $(p,q)$, with $p+q=n$.
+To separate it by averages of isometries, we first distribute the two factors among $p$ and $q$ orthogonal copies of their original spaces.
+
+\subsection{A mass isometry}
+Let $E$ be Euclidean and $1\le k\le\dim E$.
+We use the orthogonal direct sum $E^{\oplus k}$ and denote the $j$th coordinate of $x$ by $x[j]\in E$.
+The following two maps will also be used on degrees other than $k$.
+
+\begin{construction}\label{con:lift}
+For $\delta\in\{-1,1\}^k$ let $R_\delta$ multiply copy $j$ by $\delta_j$.
+Define
+\[
+ j_k x=\frac1{\sqrt{k}}(x,\ldots,x),\qquad
+ P_k=2^{-k}\sum_{\delta\in\{-1,1\}^k}
+       \left(\prod_{i=1}^k\delta_i\right)R_\delta.
+\]
+Here $j_k$ is defined on $E$, and the sum defining $P_k$ is taken on the exterior algebra of $E^{\oplus k}$.
+On $\Lam^k E$ put $L_k=P_k j_k$.
+\end{construction}
+
+On a wedge of multidegree $(d_1,\ldots,d_k)$ the multiplier of $P_k$ is
+$\prod_i \tfrac12(1+(-1)^{1+d_i})$.
+Thus $P_k$ is zero in degrees below $k$ and in degree $k$ it retains exactly the part of degree one in each copy.
+The triangle inequality gives $\M(P_k Z)\le \M(Z)$.
+The reverse estimate on the image of the diagonal in degree $k$ follows by lifting forms.
+
+\begin{lemma}\label{lem:isometry}
+For every $Z\in\Lam^k E$,
+\[
+   \M(L_k Z)=\M(Z).
+\]
+In an orthonormal basis the vectors $L_k e_I$, $|I|=k$, are mutually orthogonal and
+$|L_k e_I|^2=k!/k^k$.
+\end{lemma}
+
+\begin{proof}
+Let $\phi$ be any $k$-form on $E$ with $\Co(\phi)\le1$.
+On $E^{\oplus k}$ define
+\begin{equation}\label{eq:permanent}
+ A(x_1,\ldots,x_k)
+ =\frac{k^{k/2}}{k!}\sum_{\pi\in\mathfrak S_k}
+     \phi(x_1[\pi(1)],\ldots,x_k[\pi(k)]) .
+\end{equation}
+Reindexing the sum in \eqref{eq:permanent} under a permutation of the arguments shows that $A$ is alternating.
+Every summand uses each copy once, so $A P_k=A$ on degree $k$.
+Substituting $x_i=j_k y_i$ gives $j_k^*A=\phi$.
+
+On unit vectors $x_i$ put $b_{ij}=|x_i[j]|$.
+Hadamard's determinant inequality gives
+$|\phi(y_1,\ldots,y_k)|\le\prod_i |y_i|$.
+By \cite[Theorem~1.1]{CLL}, applied to the transpose of the matrix $b$,
+\[
+ |A(x_1,\ldots,x_k)|
+ \le\frac{k^{k/2}}{k!}\per b
+ \le\prod_{i=1}^k\left(\sum_{j=1}^k b_{ij}^2\right)^{1/2}=1 .
+\]
+In particular $\Co(A)\le1$ and
+$\M(L_k Z)\ge A(L_k Z)=\phi(Z)$.
+Taking the supremum over $\phi$ gives one inequality. The other follows from the isometry $j_k$ and the contraction $P_k$.
+
+In $L_k e_I$ each bijection of the $k$ indices to the $k$ copies contributes a different coordinate wedge with coefficient of absolute value $k^{-k/2}$.
+Different $I$ give disjoint supports.
+\end{proof}
+
+\subsection{A criterion for strict inequality}
+We next use the two degree restrictions in Construction~\ref{con:lift} simultaneously.
+The remaining selection of coordinates comes from elementary character orthogonality.
+Let $E=\R^n$, $1\le p<n$ and $q=n-p$. We use $\Dlt$ from \eqref{eq:price}.
+For an affine subspace $b+C$ of $\F^n$, with $C$ linear, let
+\[
+   B=\{I\subset[n]: |I|=p,\ I\in b+C\},\qquad N=|B|.
+\]
+Use $S=E^{\oplus p}$ and $T=E^{\oplus q}$ as orthogonal summands and write $u_I=L_p e_I$ in $S$ and $v_J=L_q e_J$ in $T$ for $|I|=p$, $|J|=q$.
+
+\begin{proposition}\label{prop:criterion}
+Suppose $\Co(\phi)\le1$ for a $p$-form $\phi$ on $E$, and $a_I=\phi(e_I)\in\{-1,1\}$ for $I\in B$.
+Then
+\begin{equation}\label{eq:pair}
+   X=\sum_{I\in B}a_I u_I,\qquad
+   Y=\sum_{I\in B}\sigma_I a_I v_{I^c}
+\end{equation}
+have mass $N$ and satisfy
+\begin{equation}\label{eq:crude}
+    \M(X\wedge Y)\le N^2-N+\Dlt .
+\end{equation}
+In particular, $N>\Dlt$ gives strict inequality in \eqref{eq:submult} for two nonsimple factors.
+\end{proposition}
+
+\begin{proof}
+The forms $\phi$ and $*\phi$ have equal comass since taking oriented orthogonal complements interchanges the unit simple vectors in the two degrees.
+They attain $N$ on the sums in \eqref{eq:pair} before applying $L_p$ and $L_q$, respectively.
+These sums have mass at most $N$ by their coordinate decompositions.
+Lemma~\ref{lem:isometry} gives the claimed masses and
+\[
+ |X|^2=N p!/p^p,\qquad |Y|^2=N q!/q^q .
+\]
+For $N>1$ both Euclidean norms are strictly below $N$, which excludes simplicity.
+
+Write $j_p$ and $j_q$ for the diagonal isometries into the two summands, and consider
+\[
+  D=\bigwedge_{i=1}^n\left(\sqrt{p/n}\,j_p e_i+\sqrt{q/n}\,j_q e_i\right).
+\]
+Its factors are orthonormal, so $\M(D)=1$.
+On $\Lam^n(S\oplus T)$ apply $P_p$ on the $S$ copies and $P_q$ on the $T$ copies, extending each constituent isometry by the identity on the other summand.
+A nonzero term must have degree at least $p$ in $S$ and at least $q$ in $T$.
+Since $p+q=n$, the result is exactly
+\begin{equation}\label{eq:bidegree}
+  \Dlt^{-1} \sum_{|I|=p}\sigma_I u_I\wedge v_{I^c}.
+\end{equation}
+Indeed, selecting the first summand of the $i$th factor for $i\in I$ and moving these factors to the front gives $\sigma_I$. The coefficient in absolute value is $(p/n)^{p/2}(q/n)^{q/2}$.
+
+For $h\in C^\perp$ let $Q_h$ multiply coordinate $i$ in every $S$ copy by $(-1)^{h_i}$ and fix $T$.
+On the term indexed by $I$ in \eqref{eq:bidegree} the operator
+\[
+  |C^\perp|^{-1}\sum_{h\in C^\perp}(-1)^{h\cdot b} Q_h
+\]
+acts by the average of $(-1)^{h\cdot(I+b)}$.
+This is $1$ for $I\in b+C$ and $0$ otherwise, by translation by any $h_0\in C^\perp$ with $h_0\cdot(I+b)=1$ in the latter case.
+Each of the three averages used on $D$ contracts mass.
+Consequently
+\begin{equation}\label{eq:diag}
+    H=\sum_{I\in B}\sigma_I u_I\wedge v_{I^c}
+    \quad\text{satisfies}\quad \M(H)\le\Dlt .
+\end{equation}
+By $a_I^2=1$, $H$ is exactly the sum of the terms of $X\wedge Y$ with equal indexing sets in \eqref{eq:pair}.
+Each of the other $N^2-N$ terms has mass at most one by \eqref{eq:submult} and Lemma~\ref{lem:isometry}.
+This proves \eqref{eq:crude}.
+\end{proof}

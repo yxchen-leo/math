@@ -1,0 +1,88 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "The sharp area of a triangle in a real-rooted polynomial lobe",
+      "bytes": 30631,
+      "sha256": "eb680e148be299379d8dc1379e8b6f279008e3509ca4f7e4eae7d80eb4a70c26"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 441947　实根多项式下方三角形的最大面积比",
+      "bytes": 8328,
+      "sha256": "3c7db14d36ef410a7278b3c9ee924b3124052d7fcb5b41caeb18db2fe1f5949d"
+    },
+    {
+      "file": "03.md",
+      "title": "MO 441947 的 Lean 证明导读",
+      "bytes": 12061,
+      "sha256": "415248f3d477c30415449cab001ec9d219f7ea41d684fa197d166151e1cf022a"
+    },
+    {
+      "file": "04.md",
+      "title": "从原图到 MO441947 的标准题面",
+      "bytes": 4272,
+      "sha256": "34f39c7b9f46c1927faf18911df7490586f7a6cde9405c0c25a5c61f81740fe1"
+    },
+    {
+      "file": "05.md",
+      "title": "MO441947 的上确界不能取到",
+      "bytes": 3499,
+      "sha256": "09e874153a0300b5fb1310edba01129e1b6a48d30b0c066628025fff7d280270"
+    },
+    {
+      "file": "06.md",
+      "title": "上确界的33位小数",
+      "bytes": 2787,
+      "sha256": "e9bf073acfad997f0602e13cd3d1a61138ae415172cade2f9e9623081b19a63f"
+    },
+    {
+      "file": "07.md",
+      "title": "固定外根后最优次数的存在性",
+      "bytes": 5532,
+      "sha256": "3a21ce7de897f7e54eaf3c98d4ea52e43b5714199921a6993a9ffc1f79514486"
+    }
+  ],
+  "index": "6c5f072d80edd8b84743c4f0e4c63d5cc0bf95b4753a55618870711fd60d9324",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "d329bd2b3d022c791649fb2a56891983e6e72afd6659953740e62c2cfc2eb461",
+    "lean": 9,
+    "module_headers": 0,
+    "bytes": 314164,
+    "imports": [
+      "OMAStatements.S_mo_441947"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "para1lel",
+      "yxchen-leo"
+    ],
+    "files": {
+      "Center.lean": "c4cb5ccc40054ce86023b140c16b7b3e56007d0bdc56a63a76ee1ede6b7b9e63",
+      "FixedExponent.lean": "5ea4f2a90949f4e45fc5150c35bb650dc99ceb82b632c0d12f6e9cebc381e4f2",
+      "Geometry.lean": "a5e876490269b7867fc353ab5545c4fcb12783e1ebfe82d36d32a44d2bfa957e",
+      "INDEX.txt": "d66a690a19a77a92111ebdfbc243e330aa1d178e2639c24a23795d698a8d35cf",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MO441947.lean": "7aa74fb90f0b6b0bdef8ff13ad75fdd200c63c601b1e2905d6d493c607772a75",
+      "Nonattainment.lean": "d30115dae7d630713e47654cf413af3fd233f06cea49bb704c4af730aa627694",
+      "Partial.lean": "697d13cf48958bb36ffc578109bef9908e82597b41966c777c0d9a6ee868325d",
+      "PlaneArea.lean": "e2e14642b0bc3230c552e52b83633dfbdc30b88559f8d11370bdc22973fb4bc2",
+      "Precision.lean": "e3071e80bfcd0ed8018b17f4c7402653ced8a1554e2984b73275e6d2ed8b9128",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "mo-441947.lean": "6d034c43c0d20955063f042262980170dd09927d2a3d61e3e980d2b909721125"
+    }
+  },
+  "computation": {
+    "files": {
+      "audit_cover.py": "01ea9a7c3a5683b417b486793ea451b95c99db172618e53a95325b2e76deb34e",
+      "centre.py": "dd49d40c1dadb1efe32693f2330f0202bc28e94304071964bff26ebe19b853ba",
+      "regression.py": "bd0a0f4d3f7770ef0fc906cea153ced1a6650326dd4d8f72dde5bc992631070f",
+      "verify_exact.py": "bcdbb5ee4f8bd2a069541995375eb610b77443546baae1601405647405c05aa9"
+    },
+    "packed": {}
+  },
+  "guide": "845c442c7b15c39727615e3f6bdd75514e4ddcf8fcf4031715da03bd067c2f95"
+}

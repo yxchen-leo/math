@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "外切球条件下的总平均曲率不等式",
+      "bytes": 3965,
+      "sha256": "b7937da7176e06ee86dafdc5ac8afb499c53bc058d59ffb0d8c7074f4155f48b"
+    }
+  ],
+  "index": "bf1b9abe9927445f2fd5e24faa2f31884538ad798087bfc91281fee166f099d8",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "d06abd163222c0ebdd4e4a5e3071fa482108d45cad56642fa106a9fff0f60312",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 16562,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "deepqntm"
+    ],
+    "files": {
+      "INDEX.txt": "5b5683f4b69ab9230cc78e73c3e5a7a1195866a6d21d533a399085bf0e0aa084",
+      "lean/CurvatureBridge.lean": "e08dc57a41b9e8c5f4892988272d4b8783045bac40bc26e5056200fffe45c281",
+      "lean/ExteriorBall.lean": "9797f4d7dc194d40ee7f92dfacdddbe918d0f68aa05799c7ee2a5561b30b55b1",
+      "lean/LICENSE-upstream.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lean/NOTICE-upstream.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/ShadowComparison.lean": "2de73d37c422ebe64646f41961ef18a66117a2a746892f22351b98ce99ee226c"
+    }
+  },
+  "guide": "f02db0d12ed2df960707585a8cd0339b3739b21ea9d6b33b282f1782c0fddf42"
+}

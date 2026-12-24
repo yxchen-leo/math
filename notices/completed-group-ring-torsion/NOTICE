@@ -1,0 +1,24 @@
+Torsion in algebraic tensor products of completed group rings
+Version 1.1.0
+
+Copyright 2026 Chen Yanxi for the new material.
+
+The original Lean code, Python programs, build and verification scripts,
+and workflow are licensed under the Apache License, Version 2.0. See LICENSE.
+The manuscript, including its TeX sources, any figures and the PDF, is
+excluded from the software license. Copyright 2026 Chen Yanxi.
+All rights reserved for the manuscript.
+
+The paper checks build on the author's earlier software in
+planar-cosine-sums. Version 1.1.0 adapts the checking and packaging
+tools from the author's record-lattice-triangles v1.1.0. The margin
+checker follows A279609-RH. Source locations are in docs/contributions.md.
+This edition updates the Lean modules for 4.35.0, adds the group-ring
+comparison and the integral grid, and extends the arithmetic checks.
+Mathlib is a separately licensed external dependency and is not bundled.
+
+This project adapts source code from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The upstream notice is reproduced in lean/UPSTREAM-NOTICE.txt and describes
+the original distribution. Contributor credits and changes are given in
+the Lean modules and docs/contributions.md.

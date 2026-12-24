@@ -1,0 +1,28 @@
+{
+  "slug": "projective-product-coincidences",
+  "title": "Prescribed-distance coincidences on projective products",
+  "short_title": "Prescribed-distance coincidences on projective products",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "On a product of real projective spaces indexed by the binary digits of n, every continuous map to Euclidean dimension D < 2n − α(n) identifies two points at each distance 0 < r ≤ π/2. Here α(n) counts the ones in the binary expansion.",
+  "summary_zh": "按 n 的二进制位取实射影空间乘积。若 D < 2n−α(n)，则每个到 D 维欧氏空间的连续映射在每个指定距离 0 < r ≤ π/2 上都有等值点对，α(n) 为二进制中一的个数。",
+  "coverage": "完整给出下界。任意拓扑流形的上界不在本证明中。",
+  "references": {
+    "problem": "MO 499295",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "3e57767838d17f02f950ec4371b801f5e8b5820d",
+        "branch": "codex/research-mo-499295"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/projective-product-coincidences/notes/01.md",
+    "materials": "preprints/projective-product-coincidences/materials.json"
+  }
+}

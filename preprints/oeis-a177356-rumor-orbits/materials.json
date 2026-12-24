@@ -1,0 +1,282 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A177356 与 R1.H1 阶段成果总览",
+      "bytes": 9763,
+      "sha256": "17811b1b700e6319a1b55ba16a3d48c70fd126a21ff6581a58c32fa6578c996d"
+    },
+    {
+      "file": "02.md",
+      "title": "A177356 · 二进制传闻序列的初值合并",
+      "bytes": 200053,
+      "sha256": "feea25d66ddb0e1dbce0c553ff3005662df79b5d932979c29e5dd643ec07bf4e"
+    },
+    {
+      "file": "03.md",
+      "title": "A177356-三阶矩与同余分离",
+      "bytes": 19684,
+      "sha256": "9be8a80ebddaf915abd9019d3e7f917940e4ac377099a7e31c91c8c081511804"
+    },
+    {
+      "file": "04.md",
+      "title": "临界整除条件的傅里叶衰减、泊松分布和逐点限制",
+      "bytes": 15024,
+      "sha256": "ae7b36c590d0aba5d32c8006d0ea8ab03d1092865665c3dab231750424112796"
+    },
+    {
+      "file": "05.md",
+      "title": "五列进位的有限四分之一界",
+      "bytes": 4593,
+      "sha256": "b2403d328e668a7602fc82af864100e08ee44add13eb0c559209ab5f22f9c6ec"
+    },
+    {
+      "file": "06.md",
+      "title": "两次分岔的位置与三阶矩的主项",
+      "bytes": 16256,
+      "sha256": "d05befb775c5d7c3a8035f2ff95f06878b7c13d30812ed9fdef00247bada5953"
+    },
+    {
+      "file": "07.md",
+      "title": "同一目标的碰撞主项与宽窗口中的表示数",
+      "bytes": 15922,
+      "sha256": "5a315b5bcee04364eebfb67b7b1ffc0da39c53754d685bee90aa4986cfbed098"
+    },
+    {
+      "file": "08.md",
+      "title": "四列二进制进位给出每条轨道的正窗口",
+      "bytes": 5745,
+      "sha256": "5f44c1115b8db70a9ab255557bfd47ce17436d4f2ede1ceef233b6496bb45116"
+    },
+    {
+      "file": "09.md",
+      "title": "四次正贡献的下界",
+      "bytes": 11843,
+      "sha256": "432f11511bf97d543cb8ecc5ea9377dc7cbac11b11fe3d6754cadfc4a4c4515a"
+    },
+    {
+      "file": "10.md",
+      "title": "对数时间内逐级下降的指数条件",
+      "bytes": 14822,
+      "sha256": "73af52f95eab2c2909fd87a41246323f58bedb87c3d2403e34f36797f2f3ee55"
+    },
+    {
+      "file": "11.md",
+      "title": "固定起点的带权系数直接恢复方向",
+      "bytes": 7333,
+      "sha256": "1ce4d17ccb5bac01c770a8a7425111004b731cc29d2bafa20aeb292a97e9a1f3"
+    },
+    {
+      "file": "12.md",
+      "title": "允许宽度随同余位数增长的分离定理",
+      "bytes": 14934,
+      "sha256": "b57a41ad6b0d10fe20dc0ca2196018c6303c9346f025d4f2ae35b63daa6e626f"
+    },
+    {
+      "file": "13.md",
+      "title": "幂次正窗口在每条轨道上的稀疏性",
+      "bytes": 13796,
+      "sha256": "154fb0b71b2ab01ae70bfe0eb99a8bfd1672c6d8fce1a348de29e9f16fc67937"
+    },
+    {
+      "file": "14.md",
+      "title": "把原轨道的单点归零变成大尺度两段内的严格下降",
+      "bytes": 8044,
+      "sha256": "28092d450c4e78bd53583c64af0a08cd2425b6b1599e97263b0829c659ff5b48"
+    },
+    {
+      "file": "15.md",
+      "title": "任意指定位段的逐轨道数字分布",
+      "bytes": 10488,
+      "sha256": "560d1313cb53cd9f86ae6beb6fac7bd8be327d8adf2a6febf7dc611dd803aaa8"
+    },
+    {
+      "file": "16.md",
+      "title": "整数区间中大量可实现的单点判别",
+      "bytes": 11777,
+      "sha256": "c26dc3b907a0c589e478ad020273972fe62ef9fa646bfc866bd9411392f405e2"
+    },
+    {
+      "file": "17.md",
+      "title": "有理中心与小正值的临界间隔",
+      "bytes": 15179,
+      "sha256": "9542e19271a4b24d81ea13b56fefdb6844f604290ff4647d6e821256ef85803f"
+    },
+    {
+      "file": "18.md",
+      "title": "传闻序列的不同末端值在二进同余中的分离",
+      "bytes": 16045,
+      "sha256": "55f4a7d299db46045a8538f909b2da05a8ed47c3ea9a30c5951eebb44f03526c"
+    },
+    {
+      "file": "19.md",
+      "title": "正位移之间的二进制位数约束",
+      "bytes": 11131,
+      "sha256": "1aaef53c5f279b02b5d795f12928fbceabf3cf3f5f8d3b2b0afc8e01cd102ed0"
+    },
+    {
+      "file": "20.md",
+      "title": "相邻正位移的下降长度",
+      "bytes": 11014,
+      "sha256": "d2e52a9564f023ecba7dbec0b9dafea30bdb4d89b39d62ee30772dc877aef5f7"
+    },
+    {
+      "file": "21.md",
+      "title": "线性宽度的单点判别",
+      "bytes": 10615,
+      "sha256": "baf43dfa147f0490391b79649b6132a08b77984af8eda35ef015c9e8bbab28b5"
+    },
+    {
+      "file": "22.md",
+      "title": "跨段的圆弧限制与两级下降时间",
+      "bytes": 13202,
+      "sha256": "f65b89146788a6000eec870737a93b35a79b2c9b3bcc5e3aa2a61bc7f5c245d6"
+    },
+    {
+      "file": "23.md",
+      "title": "二次幂附近的逐段定位与正贡献",
+      "bytes": 9712,
+      "sha256": "e659d8ff36c0bbfe6f8a23606f515bb179e62e5ab1709c2f76bc04aca23289a4"
+    },
+    {
+      "file": "24.md",
+      "title": "逐点倒推与短历史判别的平方根障碍",
+      "bytes": 9717,
+      "sha256": "daa7255df10f9a57a55142a1888c3efce1f6456aae605dd404eecd73a657374a"
+    },
+    {
+      "file": "25.md",
+      "title": "首次长串与二次对数时间内的逐点限制",
+      "bytes": 13913,
+      "sha256": "1a2c6ce432e87349b2203978833bf8c462032d28b3a1f4fa06392f98437d9162"
+    },
+    {
+      "file": "26.md",
+      "title": "高低位傅里叶估计、跨四段的间隔与指定时间的正命中",
+      "bytes": 21956,
+      "sha256": "5f62a3b788957fea6ccb4c9cf75bc310c6a7db90aedd3775509858abd8964634"
+    },
+    {
+      "file": "27.md",
+      "title": "A177356　传闻序列的终止与商数字块的数目",
+      "bytes": 27598,
+      "sha256": "f4d0678c78a4af15a664a1db529210102fc8adad22470d78ecb45d7ac3f001c0"
+    }
+  ],
+  "index": "62ad9921334dd87b1aced68bc5fb71f1cbbc0e902806d1ebb42f13d93da7935e",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "4d8bfa93967231d565e65e40df80b7dacaf49cc5ef527950495ba7829bdee4d4",
+    "lean": 62,
+    "module_headers": 0,
+    "bytes": 182806,
+    "imports": [
+      "OMAReductions.R_oeis_a177356_R1",
+      "OMAStatements.S_oeis_a177356"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A177356Align.lean": "d1546867c201b45815f11ae13817d8b933622ad00901ddb8022a972a4532f9f7",
+      "A177356BinaryFinite.lean": "ce8d851c4c30f8656d67ed245ad8a043b17d6aba033caa8ec1cd17696881d2d7",
+      "A177356BinaryMerge.lean": "1ee8d3d083f2b1693250a18a96ab5c61468d4cb523264e39acddb4ad7fb33ede",
+      "A177356BinarySeries.lean": "bc1258ec7a6a30149cde23b65fdcfe8795e37f9aa7fc9b44a138ec8717907c69",
+      "A177356Bits.lean": "40624e473cb7a97672fd57ac3da6de8b9575d14b9e8ddac1cf3cdb51f70d2ed8",
+      "A177356BitsOrbit.lean": "ff8b3feaf8d6be7ebf8cdd2efd02ccd4737c5d17bd42a18e87a4d5ba40005b8d",
+      "A177356Center.lean": "7749b958a1af62d37404bcf583e374a2c6a80383a55a6734593f764798998de5",
+      "A177356Collision.lean": "c0e47e6a2b6538b9a77dae6ecc918f7413e31851b097f61e65bd92aec8ea1506",
+      "A177356Common.lean": "9a80f14be987abfec81f1c4923a9ac41d6828b994eba0d48abfeda9cb9a034b9",
+      "A177356Complexity.lean": "aceb3ac08cd13e20c4f28eb3d48114056801948c313768ca5de963ea117bdcb3",
+      "A177356Cycle.lean": "7443ae22546bb248ff7eada402815e0c7c2e6604683a5bd6a9c85d325af6280d",
+      "A177356Decode.lean": "ead0bc42116c66eeef1d7fb602401e4114ace0ca1d97890bab49fb071faee830",
+      "A177356Delay.lean": "0cbd5e3f33221a4e5ccb3827516b4df8bb123ea746c12d359ee1dc7ab05de3f4",
+      "A177356Descent.lean": "ee073bdaa55bc905039a23cd2210f96d694b733e0a8c4b65ed01a83e89f412e9",
+      "A177356Diagonal.lean": "9348d268697d00a0ed502b7a99bd40ba316eda4be6428dc609584a3b68fa0ba3",
+      "A177356Double.lean": "b14b29288dac95ccae8c51bc40cae92c48ac24670e30b449769a7cceb53116c3",
+      "A177356DyadicFinite.lean": "3f915595865f6f8f9d527a88d75ff214fb675f08da572095d0357725c014a1d1",
+      "A177356DyadicImage.lean": "b4112817765f4e98e81d1ba5870488224012e892b483e9a6a3b3a87fe5b62d85",
+      "A177356DyadicOverlap.lean": "e6e945a6f2de87887496a21a0623464c5be180bed04463fc6548b32c8e651841",
+      "A177356DyadicPair.lean": "7534046d9375bb629c2ff855890017b9c5b458293cab7e6c7e727b07af335c09",
+      "A177356Endpoint.lean": "b020c5833b1c0c20867c5ea37f83b008e0afb1abf899ca6fc8771d47933fe496",
+      "A177356FixedSeed.lean": "06005dca8b05029dcb30c5432b8f99088fd0281100183d26314cd642f161dcd0",
+      "A177356FourColumns.lean": "3ab86064898793972075f954e52d704b85a9f3bffcec7d21d55a99be04d27f66",
+      "A177356Frequency.lean": "784aaf0e35b2b228766d61532680b75923a767cc1718af36af80282ed10d9e24",
+      "A177356HitSieve.lean": "f1463c89410bbfe649c4dc57377fbb605560898d72c8023282a22b4a1f5ffbbc",
+      "A177356Isolation.lean": "b811ee41048ccb85b6cf8f94ae910019b778d90ac5dd45d144eb71bab9756696",
+      "A177356Itinerary.lean": "eeaab1e9ce0323491471b7b024a8bfc864687c432e3dc0da3574d7604fa24d14",
+      "A177356Lift.lean": "10e5d0d2e2d2e5669be052eddaf782413904ae4088b58f11075af2080523702e",
+      "A177356LocalTest.lean": "7fd8f64dff0bb436c5ad85996a2c239ff2f954bff1618504b4f230d69baeb010",
+      "A177356Mass.lean": "fe2efd8d298b3740b4b8479423671bd8c0fe72767c424d374d1ccb0281c75a3b",
+      "A177356Mesh.lean": "3aae620cde745fe573764f1c57b96814906c3b65ce334d71b87a6e13002604ff",
+      "A177356MeshBound.lean": "0d78e2ff84197f13e7af398b848c2189b4845fffdb11efb64b994bc228956b23",
+      "A177356Mixed.lean": "64182abfb3635a16968aaec8c014a7e845db94cafdda5020523c3007a99ef816",
+      "A177356Moment.lean": "6e6bd081be55b5f0a087773ecd5d919cff9ef76a2d2e93e82d87246a99eaf731",
+      "A177356Normalize.lean": "10883c5661cd05156ee5ccab8ba4780d6a3cdadff006f1b3d310d98ca3367023",
+      "A177356Octet.lean": "d1be86b29cfa62c88509fdd5a4d7b5c3222b821bd69c2b2d295a87227428b3b2",
+      "A177356Odd.lean": "6a1888ad98cd9419f6e225db51f2029713393849b1564bef3741ec271075ffb1",
+      "A177356Pair.lean": "f389600c6111343121173c9bc309718a7ab81d05601f56bb059737ae4f1ce0a1",
+      "A177356PairBridge.lean": "6b3844579dc7db7448587e44825bc31544cc9bf15ced1ce782016e57112ec8dd",
+      "A177356Phase.lean": "393a032b5e264e6085abd74059deafdfe0ae283361bd851e94ad853099ad9532",
+      "A177356Phases.lean": "32ab11d3dfbcf72bca187f61ce4690c21f821270b668d369b90377a7c6dc403d",
+      "A177356Positive.lean": "1834bd684a300142b30e5d1f9eb24591f4742ada81dba5504a534e5ebe0b52d4",
+      "A177356Quad.lean": "e31a96bb0581b76999711e1308fdf8a0753b51cd89ffe0c458df991b5a45d0f9",
+      "A177356QuadBlock.lean": "3500db3e3a5fd59b733ecc198ef509ca6e4a69b828742d1ba7844609f307c333",
+      "A177356RationalRay.lean": "2587543848767f0974e9902d0712eb29efcfeb454b0dc8ed0760a3878139f30c",
+      "A177356Realize.lean": "a1508901c0cb47addda2d831c5beead7299d1775532fd16452c6d92c3717b4ca",
+      "A177356Repeat.lean": "dfe399617c7d08cc17c3f893950a9020455cd598787ae9c93efdc8ca97f742fd",
+      "A177356Returns.lean": "efec04b07d2625e2196a327d32bac810af13dffb9721eefeb6875d02c3b7f4d9",
+      "A177356RootFilter.lean": "739adbb33c4dc09122e8cd220facc551643c734558d65992314f9b0a139c99c9",
+      "A177356RunScale.lean": "f0e07bf84d4e500be5f0f4b95686f324cc345e082f775f93d53ac92667fdb774",
+      "A177356Sandwich.lean": "b0a0f977d3749c82ea3f96b886bf86d4ec0f9017a402c342f9d60b595357a35d",
+      "A177356Series.lean": "d3ce28a43c9dc19c998be4ee0d99a4bff0a1f9543f7fed2415822104c9ad2b4d",
+      "A177356Sharp.lean": "0c3727a2d312aff93042a564a7fe901cc4f01e73f61bdb6f548e12c03e817016",
+      "A177356Sparse.lean": "b6975ab671e618397b052ae860518b31483343c869e2f654c9a9d3c3e8b8930f",
+      "A177356Strip.lean": "fba2b1e1a300846b611eff8b515411cd923a601b137471f4725945c30abcfe86",
+      "A177356Suffix.lean": "cda5297a9433b6a49c76b9e85e3a5db21639edad60eee0435b227de08a52e5b3",
+      "A177356Transfer.lean": "3288cbc086ae53af3f14e94b29ffca57fdcf2e42dbae624239a6e8ac4912ecfa",
+      "A177356TwoBlock.lean": "726f9c99f0284387ae4068376940fd80026a4b8a514e6f45cf729393b6a5d788",
+      "A177356Upper.lean": "8c57bb9010b623aba1eabf185dbd32dffa373fc79c44049b1943a10329daac3c",
+      "A177356UpperFinite.lean": "e86fefd4dfae143cb1a42534cf013ba6fe3bcbc946a7f550b761e667de0664fe",
+      "A177356Window.lean": "220d667241f5eb4894e2a112bc84067a988dd9ceee3eafa8ce6b0d34a602b260",
+      "A177356Words.lean": "0f6617cd7a51278ac817ef4898661d5c523e8549ff55a19e4874dd0d8088cb8f",
+      "INDEX.txt": "4e9c354406d3b11cc73fe128425fcc181c0a406638180acd670212bef67400c0",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "explore_columns.py": "1e4d56327098c146aaf033b6ad0fa629316b8c58c2a10e971ee82507cff5ab07",
+      "verify_alignment.py": "b59af0c23cc442609438ed94b76839d8333a08f83cfcda7b900bf82b0ae48d8a",
+      "verify_arcs.py": "0a1b881091d6e15df181469bc854e191265b01b44f6ea8a1215208c16d1e13d4",
+      "verify_bits.py": "9edff4a1332495d0191264105a956bec809724dea53684965999a1e6e232a92f",
+      "verify_center.py": "6bd7f2d35cd5de7481320c6dcfd749cf2cddc7af5dc848fc7d91b5b88b12a549",
+      "verify_descent.py": "b63088b8c67fd496f8c8daae1eca7f9c496bdec2fd167077eb545c2ace69ae8d",
+      "verify_digits.py": "c565a6380ca75a6b53b3d16fb8ffd257579394a04293949ed7fa39b29bdbe6dc",
+      "verify_endpoints.py": "6a1cd0a8c43ac2c1b0876037918cb0574c01a581d9a4fa03e1687bb741be4371",
+      "verify_firstrun.py": "82a3a923d08e0a2425aa34c773567c3eee0ee549716ed60d7fdee3e8d7a4a743",
+      "verify_four.py": "d7fcd8038cdd6e9b291b38487b0bbd7cce78616d74367eeb13aca5dada972d4b",
+      "verify_fourier.py": "1b2b77368a95a49354ff2d755151b5af19a47b22a6b219428e8d387bd6c66d1d",
+      "verify_fourier_blocks.py": "dc8bc2af2e2dcdacd1a78e0980100f50006d8601dc73ce0469e8dea99d3dd277",
+      "verify_isolation.py": "658119daee1aa0bd5797b1361b596d1a442f06a5d529cd78b8ea157168dded34",
+      "verify_lift.py": "7e864bb9f29994b77075b1b3bc10cacb466d13d91ec4fc348a9395d7b150ff12",
+      "verify_mass.py": "edb85423892074aef88ac4603b6c90f338b4fae897aa84bedc5dde083c3891b4",
+      "verify_moments.py": "67a4ce5655c55f7f1628772d58942eb0dc55434bdb94b7eb69e4f01be36c987b",
+      "verify_obstruction.py": "4ef15c7512e877a4313a338f7e5ab2222777e242824092fb887346aaaf92be61",
+      "verify_pair.py": "39720d15c2242ce789caa0a44da37d91b69717272d53c2a5d78b753aa9b438ff",
+      "verify_phases.py": "982eff977edef9b7874b16b2482c583c203f8a17d961d3d3b61e1883c8a3e649",
+      "verify_poisson.py": "cfa6a6b63bfcdf5217eb0954e9746d093394f5c9ab7c9d6b68f3663b5bd96d70",
+      "verify_quad.py": "411793d1e890847ae67069062cfee71a0f4020e8c529916d16c3a56d84fc8a94",
+      "verify_runscale.py": "50452574bbd64e3dbd3bdc6ca19329016767752d717a5551a7a0e8169d692ea4",
+      "verify_spacing.py": "f19b06b8971cca13b7b26e0e7d3470d6909cfe3c4fca28a49c4ffb4b672c83ad",
+      "verify_sparse.py": "ff0c70cec7404c914e4385f5ea298e1fac4ac5249054453f2732564906dedf38",
+      "verify_subset.py": "5a28e10bc686db5715df57b5d97acef93a732a4936e421af9974067b01abd7af",
+      "verify_tower.py": "18ef585965f87a131810ffad1ac3f068ac059a808826e98dc4fb2af06da2a158",
+      "verify_triple.py": "8e787b8d5acd055ae54e28aa9fc16603c6808a94b362a6453c51fc6f697a02e5"
+    },
+    "packed": {}
+  },
+  "guide": "5cc71fe8f1368c1bb1b9650ead8ad73a83c5169cd9285298618565d657bc6638"
+}

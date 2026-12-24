@@ -1,0 +1,68 @@
+\section{A binary example}\label{sec:binary}
+
+For the real target $\ell^\infty$ one can replace the whole cube by
+a product of two-point spaces. This also replaces the separation
+argument of Lemma~\ref{lem:escape} by a finite partition.
+
+Let $S=\mathcal P(\N)$, $L_b=\{-1,1\}^S$, and
+$r_i(s)=2\one_{\{i\in s\}}-1$. Put
+\[
+ q_b f(i)=\tfrac12\bigl(f(r_i)-f(-r_i)\bigr),\qquad f\in C(L_b,\R).
+\]
+This defines a contraction to $\ell^\infty$. Let $E_b$ be the
+closed linear subspace specified by all the conditions
+\begin{equation}\label{eq:bin}
+  f(v)-f(u)=q_b f(i)-q_b f(j)
+  \quad\text{if }u,v\in L_b,\quad v-u=r_i-r_j.
+\end{equation}
+Write $q_b$ also for the restriction to $E_b$.
+
+\begin{proposition}\label{prop:binary}
+The map $q_b$ is a completely continuous metric quotient with
+kernel an isometric $C(K_b)$ space. Thus $E_b$ has $\VO$ and fails
+$\VP$.
+\end{proposition}
+
+\begin{proof}
+Every coordinate function $f_s(u)=u(s)$ belongs to $E_b$ and
+satisfies $q_bf_s(i)=r_i(s)$. Given $x\in B_{\ell^\infty}$, let
+$x_0=x$ and define, for $k\ge1$,
+\[
+ s_k=\{i:x_{k-1}(i)\ge0\},\qquad
+ x_k=x_{k-1}-2^{-k} q_b f_{s_k}.
+\]
+Induction gives $\norm{x_k}\le 2^{-k}$. Hence
+$\sum_{k\ge1}2^{-k} f_{s_k}$ lifts $x$ in the closed unit ball.
+
+The kernel consists exactly of functions constant on each of the
+pairs $(r_i,-r_i)$ and on all pairs $(u,v)$ in \eqref{eq:bin}.
+Intersect all closed equivalence relations containing these pairs
+and take $K_b$ to be the compact Hausdorff quotient. A continuous
+function constant on each given pair is constant on the resulting
+classes, since equality of its values defines one of the closed
+equivalence relations in the intersection. This proves the assertion
+about the kernel.
+
+Let $f_n\wto0$ in $E_b$. If $\norm{q_b f_n}>d>0$ on a subsequence,
+relabel it and choose $i_n$ with $|q_b f_n(i_n)|>d$. For a basic
+cylinder restricting a finite $D\subset S$, classify the indices $i$
+by the signs $r_i|_D$. Choose one representative of each nonempty
+class. There are at most $2^{|D|}$ representatives, so for all large
+$n$ the representative $j_n$ of $i_n$ satisfies
+$|q_b f_n(j_n)|<d/2$. Within the cylinder choose $v,u$ to agree on
+$D$ and equal $r_{i_n},r_{j_n}$ respectively off $D$. Then
+$v-u=r_{i_n}-r_{j_n}$. By \eqref{eq:bin}, one of $|f_n(v)|$ and
+$|f_n(u)|$ exceeds $d/4$. The same Baire argument as in
+Proposition~\ref{prop:escape} contradicts pointwise convergence.
+The conclusion follows by Lemma~\ref{lem:extend} and the proof of
+Theorem~\ref{thm:ideal}.
+\end{proof}
+
+Both real examples have density character exactly $2^{\aleph_0}$.
+The lower bound follows by surjectivity onto $\ell^\infty$,
+whose indicator sequences are mutually separated. For the upper
+bound, the coordinate functions together with constants separate
+points of the corresponding cube, with at most $2^{\aleph_0}$
+generators. Stone--Weierstrass gives a dense set of at most that
+cardinality by taking polynomials with rational coefficients.
+Density is hereditary as an upper bound for metric spaces.

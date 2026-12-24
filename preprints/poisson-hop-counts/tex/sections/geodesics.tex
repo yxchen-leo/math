@@ -1,0 +1,112 @@
+\section{Geodesics to arbitrary destinations}\label{sec:finish}
+
+We now compare a geodesic to a route from Proposition~\ref{prop:ray}
+only until the geodesic meets a crossing near its endpoint. This is
+where we avoid any moment assumption on the upper tail of the delay.
+
+\begin{proposition}\label{prop:prefix}
+For every $v>\CC$ and all sufficiently large $\rho$, root survival has
+positive probability. Almost surely on survival, for every geodesic
+to a sufficiently distant $x$ there is a vertex $x'$ of that geodesic
+such that its prefix ending at $x'$ has cost at most $v|x'|$. The
+suffix after $x'$ has $O_\rho(|x|^{2/3})$ hops, all at distance
+$O(|x|^{1/3})$ from $x$. These bounds are uniform over the destinations
+and the choice of geodesic.
+\end{proposition}
+
+\begin{proof}
+Choose $\CC<v_1<v$. Take $\rho$ large enough for
+Proposition~\ref{prop:ray} and Lemma~\ref{lem:mesh}.
+The oriented percolation construction in
+Proposition~\ref{prop:ray}, starting at the inserted origin itself,
+has positive survival probability. This proves the first assertion.
+
+For the rest of the proof fix $\rho$. Use a countable dense set of
+directions in Proposition~\ref{prop:ray}. On root survival each of
+the starting vertices is reachable from the origin by the last
+paragraph of Section~\ref{sec:mesh}. For a finite $\delta$-net chosen
+from these directions, the costs of reaching the finitely many starts
+are bounded by a random finite constant.
+
+Let $R=\lceil |x|\rceil$ and $s=\lceil R^{1/3}\rceil$. Choose a
+direction $u$ of the net within $\delta$ of $x/|x|$ and an integer
+$i$ nearest to $|x|/D$. By \eqref{eq:ray} we can reach $y_i$ at cost
+at most $v_1|x|+O(1)$ and
+\begin{equation}\label{eq:approx}
+          |y_i-x|\le\delta|x|+o(|x|).
+\end{equation}
+The errors are uniform since the net is finite.
+
+Use the crossings \eqref{eq:fence} near $x$ and near $y_i$.
+Starting at $x$ and going backwards along the geodesic, take the first
+intersection with the four crossings around $x$ and a nearer endpoint
+$x'$ of the intersecting edge. The suffix from $x'$ lies inside the
+box about $x$ used in Section~\ref{sec:mesh}, enlarged by one unit.
+Since a geodesic is simple, Lemma~\ref{lem:mesh} bounds its number
+of remaining hops by $C_\rho s^2$.
+
+The route to $y_i$ also meets a crossing around $y_i$. From the
+nearer endpoint of the intersecting edge, connect to a representative,
+travel along the lattice crossings, and join $x'$. By
+\eqref{eq:link} and \eqref{eq:approx}, this gives a route to $x'$
+of cost at most
+\[
+           v_1|x|+O(1)+C'_\rho\big(\delta |x|+o(|x|)+s\big).
+\]
+The constant $C'_\rho$ depends only on the mesh cost bound and the
+cell size. In particular it is independent of the size of the net.
+Take $\delta$ so that $C'_\rho\delta<(v-v_1)/2$. Since
+$|x'|\ge |x|-O(s)$, the displayed bound is at most $v|x'|$ for
+all sufficiently distant $x$. The prefix is minimizing, hence has at
+most this cost.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and \ref{thm:emp}]
+Take $0<\eta<\min\{1,\CC,\varepsilon/3\}$ in
+Proposition~\ref{prop:gap}. Apply Proposition~\ref{prop:prefix} at
+the resulting $v$. Geodesic existence follows from
+Section~\ref{sec:tilt}. Let $k'$ be the length of the prefix from
+Proposition~\ref{prop:prefix}. Then
+\[
+    |x'|=|x|+O(|x|^{1/3}),\qquad
+    k-k'=O_\rho(|x|^{2/3}),\qquad
+    |k'/|x'|-\HH|<\eta .
+\]
+This proves the hop count estimate. For $0\le j\le k'$,
+\[
+ \left|\frac{j}{k'}x'-\frac{j}{k}x\right|
+      \le |x'-x|+\frac{k-k'}{k}|x|=o(|x|).
+\]
+The prefix satisfies \eqref{eq:main} with tolerance $\eta$, and for
+$j>k'$ both $x_j$ and $(j/k)x$ are within $o(|x|)$ of $x$.
+
+For the empirical law, the two directions $x/|x|$ and $x'/|x'|$
+differ by $o(1)$. Since each displacement is bounded, changing
+the rotation in a window changes its test value by $o(1)$.
+The proportion of windows outside the prefix is $o(1)$ and $g$ is
+bounded. Applying \eqref{eq:emp} to the prefix proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:time}]
+At sufficiently high intensities the graph without the root is
+supercritical, by the construction of Proposition~\ref{prop:ray}
+at a smaller intensity and monotone coupling. By Theorem~\ref{thm:moment} with $d=2$, applied
+to the unrooted graph, the unscaled passage time from any vertex of
+its unique infinite component divided by the distance tends uniformly
+at remote vertices to a deterministic constant $\mu_\rho>0$.
+
+The inserted root has finitely many neighbors. On survival at least
+one belongs to the infinite component, and neighbors in finite
+components contribute only finitely many reachable vertices.
+A simple path from the root to a distant vertex must enter the
+infinite component at the first step. Thus minimizing over the
+finitely many possible first neighbors preserves the limit.
+
+Proposition~\ref{prop:gap} gives $b_\rho\mu_\rho\ge\CC-\eta$ for all
+sufficiently large $\rho$. For the upper bound we use the arbitrarily
+distant destinations in \eqref{eq:ray}, entering the corresponding
+route at a finite cost. Hence $b_\rho\mu_\rho\le v_1$ for every
+$v_1>\CC$ once $\rho$ is sufficiently large. Letting $\eta\downarrow0$
+and $v_1\downarrow\CC$ gives the limit. If $F(t)\sim f_0 t$, the
+quantile satisfies $a_\rho\sim1/(\pi\rho f_0)$, as required.
+\end{proof}

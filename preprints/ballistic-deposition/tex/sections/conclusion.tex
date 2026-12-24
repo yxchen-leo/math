@@ -1,0 +1,20 @@
+\section{Conclusion and verification}\label{sec:scope}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $d$ be an arbitrary positive integer. Section~\ref{sec:speedcomparison} gives tightness of each family for $T\ge1$ and invariance of all limit points. Choose any one limit from each family, allowing the two sequences of averaging times to be unrelated. If the limits agree, the comparison in Section~\ref{sec:speedcomparison:2} gives $u_d+c_d\le v_d$. For $d=1$ and for $d\ge170$, Section~\ref{sec:speedbounds} proves \eqref{eq:gap}. For $31\le d\le169$ and $8\le d\le30$ use Sections~\ref{sec:twolayers} and~\ref{sec:threelayers}, respectively. Sections~\ref{sec:refinedlayers} and~\ref{sec:crossedges} supply the comparison for $d=6,7$ and $d=5$. For $d=2,4$ it is proved in Section~\ref{sec:fourlevels}, and for $d=3$ in Section~\ref{sec:dimensionthree}. These ranges exhaust the possibilities. In each case equality of the two limits is impossible.
+\end{proof}
+
+\subsection{The finite-box formulation}
+
+The problem recorded by Left to Solve \cite{Problem} formulates invariance by convergence of finite-box probabilities for every finite cylinder. At fixed $t\ge0$ start from any pinned law and include the origin in the finite set of observations. Almost surely, once the box is large enough it contains all sites determining those observations, independently of the initial heights. Section~\ref{sec:speedcomparison:1} gives the probability of each ordered word of clocks, with the original heights retained outside the box. At $t=0$ only the empty word has positive probability. Bounded convergence over the clocks and initial law identifies the cylinder limits with the pinned transition probabilities. Conversely the cylinders generate the Borel sigma field, so their probabilities determine the law. The two formulations therefore have exactly the same invariant pinned probabilities. This also fixes the domain of the assertion at dimension one and at time zero.
+
+\subsection{Reproducibility and scope}
+
+The companion files in \texttt{computations/} implement the finite recurrences and row tests. Run the following command at the repository root with assertions enabled, using Python~3 and Clang with a signed 128-bit integer type.
+\begin{verbatim}
+python -B computations/verify_all.py --cc clang
+\end{verbatim}
+For the Windows compiler bundled with Lean, append \texttt{--lean-bundled}. The checked numerical margins, source hashes and execution records are in \texttt{verification/}. The computations verify finite inequalities only. The measure-theoretic steps, validity of the comparisons and the argument for $d\ge1024$ are mathematical arguments in the text. The theorem has not been verified in Lean in this project.
+
+\subsection*{Contributions and disclosure}
+Chen Yanxi directed the project and authorized publication of the proof and accompanying computations. OpenAI Codex (\texttt{gpt-6.3-astra}) was used extensively to develop the argument, write the manuscript and programs, and conduct the local checks. The source of the conjecture is \cite{Chatterjee}. The two reductions \cite{ReductionOne,ReductionTwo} informed the strategy. This research manuscript is released for scrutiny. No claim of independent peer review or priority is made.

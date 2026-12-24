@@ -1,0 +1,112 @@
+{
+  "slug": "constant-margin-matrix-inequality",
+  "title": "A coefficient inequality for finite-cover Bethe permanents",
+  "short_title": "Bethe permanents and finite covers",
+  "area": "LinearAlgebra",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "All-order bound via prior work and new equality cases in restricted ranges",
+  "scope": "partial",
+  "summary": "An earlier Lean theorem by yukiiqwq245 gives the non-strict coefficient bound in every order. A separate translation applies it to the exact rational sum in the question. This paper gives a different argument and equality criteria through order four, with a sufficient condition in higher orders.",
+  "references": {
+    "problem": "MO 198423 · HKV 28",
+    "pull_requests": [],
+    "left_to_solve": "https://lefttosolve.com/p/mo-198423/"
+  },
+  "source": {
+    "repository": "yxchen-leo/constant-margin-matrix-inequality",
+    "revision": "236b3531a4f0ab61c671c681ef1fe0ce85e42ba5",
+    "release": "v1.2.0",
+    "release_revision": "236b3531a4f0ab61c671c681ef1fe0ce85e42ba5",
+    "paper": "output/pdf/ConstantMarginInequality.pdf",
+    "paper_sha256": "e842a9ba92259641ccbd697a5c35c1e488e1ff89fe109f2887db75bde22a988c",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "MatchingSlot.contract",
+      "ForestCharge.component",
+      "ForestCharge.residual",
+      "ForestCharge.four_rows",
+      "ForestCharge.curvature",
+      "CoverMass.profile",
+      "TailLimit.log_limit",
+      "Margin.positiveDenom",
+      "Margin.symmetric",
+      "Margin.profileSum",
+      "Margin.comparison",
+      "Margin.unique_matrix",
+      "Margin.expansion",
+      "Margin.pointwise",
+      "Margin.perm_equality",
+      "Margin.totalTwo",
+      "Margin.orderTwo",
+      "Margin.smallOrders",
+      "Margin.numericalSmall",
+      "Margin.decompose",
+      "Margin.zero_eval",
+      "Margin.evaluated_sharp",
+      "Margin.sharpSmall",
+      "Margin.evaluated_small",
+      "Margin.scaled_coeff",
+      "Margin.matching_bound",
+      "Margin.positive_iff",
+      "Margin.from_coefficients",
+      "Margin.limit_small",
+      "Margin.from_limsup",
+      "Margin.Tilt.product_ceiling",
+      "Margin.Tilt.complement_product",
+      "Margin.Tilt.one_exception",
+      "Margin.Tilt.one_column",
+      "Margin.Tilt.numerical",
+      "Margin.Tilt.limit",
+      "Margin.Cross.cell_values",
+      "Margin.Cross.loss_exact",
+      "Margin.Cross.normalized_gap",
+      "Margin.Cross.gap_of_double",
+      "Margin.Cross.equality_of_double",
+      "Margin.Cross.evaluation_of_double"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5/output/pdf/ConstantMarginInequality.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "b12ec9a62081636b16b6d1d59923bd251b905734c820ac3cf7c17095e77f2a31",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "registration": {
+      "id": "PALOMAR-2026-12-24-000085",
+      "version": 1,
+      "commit": "c9205899b12961491e904380543428fc7a7de4fc",
+      "targets": [
+        "Margin.Tilt.product_ceiling",
+        "Margin.Tilt.one_exception",
+        "Margin.Tilt.numerical",
+        "Margin.Cross.loss_exact",
+        "Margin.Cross.normalized_gap"
+      ]
+    },
+    "local_paper": "preprints/constant-margin-matrix-inequality/paper.pdf",
+    "local_source": "preprints/constant-margin-matrix-inequality/tex/main.tex",
+    "pages": 22,
+    "rights": "preprints/constant-margin-matrix-inequality/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "41ef5151256d36cf07216933ba793f3b85cfc807106159cba973bae68b3a9e2d"
+    }
+  },
+  "summary_zh": "全阶非严格不等式已有 yukiiqwq245 的证明。另附对题中有理和式的转换。本文给出至四阶的另一条证明与等号条件，并给出更高阶的充分条件。",
+  "coverage": "Lean 4.35 证明二项式乘积的严格界、至多一行或一列支撑不受限且其余支撑大小至多为二时的不等式与等号条件，以及一般混合格的交换损失。一般阶数的间隙定理仍假定倍阶的非严格比较。另有基于在先定理的 Lean 4.33.1 核查。",
+  "lean": {
+    "config": "lean/ComparatorChallenges/ConstantMargins.json",
+    "metadata": "lean/Palomar/ConstantMargins/formalization.yaml",
+    "project": "lean",
+    "support_module": "Math.LinearAlgebra.ConstantMargins.PaperChecks"
+  },
+  "related": [
+    "constant-margins-order-five"
+  ]
+}

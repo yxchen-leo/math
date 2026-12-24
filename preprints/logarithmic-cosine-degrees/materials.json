@@ -1,0 +1,36 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO514686　余弦对数积分零点的代数次数",
+      "bytes": 4318,
+      "sha256": "36fc18ec0ab77cedda4eeba26d5e628614f50be3d5da4a52843f205c84bcf5ca"
+    },
+    {
+      "file": "02.md",
+      "title": "MO514686　题意与命题核对",
+      "bytes": 2580,
+      "sha256": "3576ab9b17a9f6804007ab67a9d9926629f848b4e17ab1169915072917e10ca8"
+    }
+  ],
+  "index": "d101083bd912320b4850fd51c090af2c7301b7f69650075d291ecab85e95cca9",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "5c5b2d69f5a259c78e97f76a2dda88d65f0d3535b51eb0ea0b996d66343f9da5",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 6234,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "CosDegree.lean": "ca3b5714c17bf637cf10d78443735ca059793734721af3cfceaec8172946b3f1",
+      "INDEX.txt": "5dba46fdf2cf7ee06174a23a7e9ded2d7e10b8b4864b3413511c2bf0e12372b6",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "5163852f94878da1194e068ce0a5f3b57308cbfca02ccfab69b207f12fc59dc7"
+}

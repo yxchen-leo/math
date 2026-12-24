@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A local frame for permutation polygons",
+      "bytes": 1516,
+      "sha256": "a723cec3231fee0cc2565e1bf9420a92f915a694e92be3a19fd1c80792be0524"
+    }
+  ],
+  "index": "1e59c5626defe5db667765d04ad3425d80715e2c1343a8b33b3646efb396b543",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "922d9dd480ff649dbc73c7dd9a171f71470b4dfc716d9326eec147a4f2fc29b2",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 8840,
+    "imports": [
+      "OMAReductions.R_oeis_a288249_R1_H2_R1_H1_R1"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "6b7e0392d739e011a6db7bd20b1223b51305fc3c2a036d3e85950efa21d6f71e",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "frame/proofs/oeis-a288249.R1.H2.R1.H1.R1.H2.lean": "228e143184a1d58f56342c92f341ee198faf3b8ff1159ee81010cabb5202994d"
+    }
+  },
+  "guide": "026e94a433af35ee020d108549ab0425b1bfe1943ca54ef65da626efc53b53da"
+}

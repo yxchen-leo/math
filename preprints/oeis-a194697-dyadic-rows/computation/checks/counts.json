@@ -1,0 +1,162 @@
+{
+  "prefix_terms": 182,
+  "simulator_layers": 480,
+  "max_stairs": 96,
+  "staircase": {
+    "layers": 6496,
+    "cases_at_plus_eleven": [
+      [
+        4,
+        9,
+        15,
+        13
+      ],
+      [
+        7,
+        13,
+        24,
+        22
+      ],
+      [
+        10,
+        17,
+        23,
+        21
+      ],
+      [
+        19,
+        29,
+        52,
+        50
+      ],
+      [
+        22,
+        33,
+        39,
+        37
+      ],
+      [
+        43,
+        61,
+        112,
+        110
+      ],
+      [
+        46,
+        65,
+        71,
+        69
+      ],
+      [
+        91,
+        125,
+        232,
+        230
+      ],
+      [
+        94,
+        129,
+        135,
+        133
+      ]
+    ]
+  },
+  "dyadic": [
+    {
+      "k": 2,
+      "N": 4,
+      "width": 2,
+      "edges_at_N": 11,
+      "edges_in_window": 8,
+      "next_narrow": 7,
+      "next_corner": 4,
+      "difference": -1,
+      "shared": 1,
+      "absent": 0
+    },
+    {
+      "k": 3,
+      "N": 8,
+      "width": 4,
+      "edges_at_N": 34,
+      "edges_in_window": 28,
+      "next_narrow": 8,
+      "next_corner": 8,
+      "difference": -8,
+      "shared": 2,
+      "absent": 6
+    },
+    {
+      "k": 4,
+      "N": 16,
+      "width": 6,
+      "edges_at_N": 107,
+      "edges_in_window": 60,
+      "next_narrow": 20,
+      "next_corner": 11,
+      "difference": -2,
+      "shared": 2,
+      "absent": 0
+    },
+    {
+      "k": 5,
+      "N": 32,
+      "width": 12,
+      "edges_at_N": 364,
+      "edges_in_window": 224,
+      "next_narrow": 32,
+      "next_corner": 22,
+      "difference": -12,
+      "shared": 3,
+      "absent": 9
+    },
+    {
+      "k": 6,
+      "N": 64,
+      "width": 22,
+      "edges_at_N": 1320,
+      "edges_in_window": 714,
+      "next_narrow": 74,
+      "next_corner": 39,
+      "difference": -4,
+      "shared": 4,
+      "absent": 0
+    },
+    {
+      "k": 7,
+      "N": 128,
+      "width": 44,
+      "edges_at_N": 5005,
+      "edges_in_window": 2770,
+      "next_narrow": 148,
+      "next_corner": 86,
+      "difference": -24,
+      "shared": 6,
+      "absent": 18
+    },
+    {
+      "k": 8,
+      "N": 256,
+      "width": 86,
+      "edges_at_N": 19529,
+      "edges_in_window": 10292,
+      "next_narrow": 348,
+      "next_corner": 178,
+      "difference": -8,
+      "shared": 8,
+      "absent": 0
+    },
+    {
+      "k": 9,
+      "N": 512,
+      "width": 172,
+      "edges_at_N": 77165,
+      "edges_in_window": 40912,
+      "next_narrow": 708,
+      "next_corner": 378,
+      "difference": -48,
+      "shared": 12,
+      "absent": 36
+    }
+  ]
+}

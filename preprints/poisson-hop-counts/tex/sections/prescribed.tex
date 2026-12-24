@@ -1,0 +1,226 @@
+\section{Two prescribed endpoints}\label{sec:two}
+
+For Theorem~\ref{thm:prescribed} it matters that the last vertex of
+the path is prescribed. In the count of paths this costs one factor
+of $\lambda$. In the construction we recover that factor by approaching
+the midpoint from both ends, keeping the edges between the two
+populations untested.
+
+\subsection{The cost of specifying the last vertex}
+Rotate so that $x_\rho=r_\rho\one$. In this section let
+$A=A_\rho$, $\theta=\theta_q$, $s_0=s_q$ and $h=h_q$. As in
+\eqref{eq:first}, tilt the displacements by $\theta$ in direction
+$\one$ and the costs by $s>0$. Write $\sigma_{\rho,s}$ for the
+product of these two tilted probability laws. For $k\ge1$ the expected
+number of simple $k$-edge paths to $x_\rho$ with cost at most $vA$ and
+first $k-1$ step pairs in an event $B$ is bounded by
+\begin{equation}\label{eq:point}
+ \frac{\ee^{\theta-\theta r_\rho+s vA}}{\lambda M(\theta)}
+       \big(M(\theta)L_\rho(s)\big)^k\,\sigma_{\rho,s}^{\otimes(k-1)}(B).
+\end{equation}
+Indeed we integrate only $k-1$ Poisson points. The last step, if
+available, contributes a spatial tilt at most $\ee^\theta$ and a cost
+transform $L_\rho(s)/\lambda$. This also proves existence of geodesics
+on connection by the finite-budget argument at spatial parameter zero.
+
+Write $J=1-q+q\theta$. In \eqref{eq:point}, the logarithm of the
+prefactor divided by $A$ tends to $-J+s v$. At $v=c_q$, $s=s_0$,
+both this limit and the limiting logarithm of the geometric ratio
+are zero. At any $v<c_q$, taking $s>s_0$ sufficiently close to $s_0$
+gives a summable geometric series with sum exponentially small in $A$.
+For $0<\eta<h$ the exponents per unit $A$ at the cutoffs
+$k=(h\pm\eta)A$ tend, at $v=c_q$, to
+\[
+             -J+s c_q+(h\pm\eta)\log(M(\theta)s^{-\gamma}).
+\]
+Their derivatives at $s_0$ are $\mp\gamma\eta/s_0$. As in
+\eqref{eq:gap}, with probability tending to one all paths of cost
+at most $vA$ satisfy $|k/A-h|<\eta$, for some $v>c_q$.
+
+On this range the concentration argument of
+Proposition~\ref{prop:gap} applies to the first $k-1$ steps in
+\eqref{eq:point} at $s=s_0$. The mean displacement is
+$(q/h)\one$ by \eqref{eq:paramq}. If all partial displacements
+through $k-1$ differ by at most $\eta' A$ from their means, the
+discrepancy at $k$ is at most $\eta' A+2$, since the last displacement
+is bounded by one. Subtracting the corresponding fraction of the
+final discrepancy gives a bound of $2\eta' A+2$ from the linear
+interpolation. One window contains the last step, and its contribution
+to the bounded test average is $O(1/k)$. For any desired accuracy
+the failure probabilities under the product law decrease exponentially
+in $A$. After decreasing $v-c_q>0$ if necessary, the union bound in
+\eqref{eq:point} still tends to zero. It remains to construct a path
+of cost at most $vA$ with high probability for each $v>c_q$.
+
+\subsection{Growth at distances of logarithmic order or less}
+Suppose $q<1$. We give the construction also for a terminal connection in a fresh
+half-plane. In that version the source is any point in
+$[-r_0,0]\times[-r_0,r_0]$, the destination is $r_\rho\one$ with
+$r_\rho/\log\lambda\to1$, and only Poisson points in the open
+right half-plane may be used. This slight change will allow us to
+treat $q=1$. In this version $A=r_\rho+\log\lambda$ and $q=1/2$.
+The source may be fixed by observations on the left, provided the
+points and the required marks on the right are independent of them.
+
+The mean growth needed per step on each side of the midpoint is
+determined by
+\begin{equation}\label{eq:growth}
+       u=q/h,\qquad \gamma-\theta u=(1-q)/h=:g_0>0 .
+\end{equation}
+Choose $b>\gamma/s_0$ with $h b<v$. We use groups of $n$ steps from
+one disk of radius $\sqrt n$ to another, as in
+Lemma~\ref{lem:reproduction}. The disk centers will move by
+$n u'\one$ or $-n u'\one$ with $u'\to u$, and the budget per group
+will be $nb$ in the ideal costs in \eqref{eq:branch}.
+
+For some $\xi>0$ and sufficiently large fixed $n$, the expected
+number of descendants passing this test exceeds
+$\exp(n(g_0+3\xi))$, uniformly over the starting disk and all
+$|u'-u|\le1/\sqrt n$. Indeed, tilt by $\theta$ in the corresponding
+direction. The tilted mean displacement in that direction is $u$.
+The possible normalized target centers now lie in the disk of radius
+two, so the same central limit argument gives a positive lower bound.
+In \eqref{eq:reproduction} replace $M(\TT)$ by $M(\theta)$ and
+the exponential factor by $\exp(-n\theta u-3\theta\sqrt n)$.
+The logarithm of the resulting lower bound divided by $n$ tends to
+\[
+       \gamma\log(b s_0/\gamma)+\gamma-\theta u>g_0 .
+\]
+
+A fixed cap on the number of vertices examined per group preserves
+a mean greater than $\exp(n(g_0+2\xi))$. To implement the cap, sample
+the potential offspring of cost at most $nb$ at each expanded parent.
+If the cap would be exceeded, discard the group. The lost expectation
+is bounded by the expectation of the full truncated tree size on
+its upper tail, uniformly in the starting point and centers.
+We can further thin the ideal offspring intensity by a fixed factor
+$p_\ast<1$ sufficiently close to one while keeping this lower bound
+on the mean, by taking a little slack in the choice of cap.
+Indeed, deleting each edge independently with probability $1-p_\ast$
+preserves the tree below the fixed cap with probability tending to
+one as $p_\ast\uparrow1$. Take $p_\ast\ge1/2$.
+
+Set
+\begin{equation}\label{eq:cohort}
+  \ell=\left\lfloor\frac{h A}{2n}\right\rfloor,\qquad
+  \frac12<\beta<\min\left\{1,\frac{h(g_0+\xi)}{2(1-q)}\right\},
+  \qquad P_\rho=\lceil\lambda^\beta\rceil .
+\end{equation}
+The interval for $\beta$ is nonempty by \eqref{eq:growth}. Use $\ell$
+groups from each endpoint with centers equally spaced from that
+endpoint to $x_\rho/2$. Thus $u'=r_\rho/(2n\ell)\to u$. We begin
+with $N$ particles near each endpoint and retain at most $P_\rho$
+particles per generation of groups. At each new group, conditional on
+$p$ retained starting particles, the offspring counts are independent,
+bounded by a fixed constant, and have the uniform mean bound. By
+Hoeffding's inequality the probability of producing fewer than
+\[
+               \min\{P_\rho,\ p\exp(n(g_0+\xi))\}
+\]
+is at most $\exp(-c p)$ with $c>0$ fixed. Before the cap is reached
+the sum of these failure bounds is at most
+$\sum_{j\ge0}\exp(-cN\exp(jn(g_0+\xi)))$. After reaching it the
+remaining bound is $\ell\exp(-cP_\rho)$. By \eqref{eq:cohort} we have
+$N\exp(\ell n(g_0+\xi))>P_\rho$ eventually. Hence both populations
+reach the cap at the midpoint with probability arbitrarily close to
+one by first taking $N$ large and then increasing $\rho$.
+
+\subsection{A common pool of unused points}
+We now justify the independent offspring used in the growth calculation.
+At each end we can obtain the initial $N$ particles in the first disk
+at bounded ideal cost, with probability as close to one as desired.
+Indeed a ball of radius $r_0/8$ around the endpoint is inside its
+unit neighborhood, and the thinned Poisson mean there tends to infinity
+as the cost cutoff increases. For the half-plane variant take the
+first center on the left at $(4n,0)$ and move it in $\ell$ equal increments
+to $x_\rho/2$. The resulting speed still tends to $u$. Supply the
+initial particles there using the entrance chains of
+Lemma~\ref{lem:treebox}. All tested groups stay in the half-plane,
+since the centers have first coordinate at least $4n$ for large
+$\rho$ and each group stays within $n+\sqrt n$ of its starting center.
+
+From each final particle attempt a chain into the disk of radius
+$r_0$ about $x_\rho/2$, using at least one new edge. Interpolation as
+in Lemma~\ref{lem:treebox} takes a bounded number of steps since the
+initial distance is at most $\sqrt n$. With a sufficiently large
+fixed cutoff, each chain succeeds with probability at least $3/4$.
+They use fresh offspring. With probability tending to one conditional
+on reaching the cap, we obtain at least $P_\rho/2$ terminal particles
+on each side.
+
+These tests in the thinned tree involve only bounded marks $t\le D_1$,
+where $D_1$ is fixed before taking $\rho$ large. There are at most
+$B_\rho=O(P_\rho\log\lambda)=o(\lambda)$ parent expansions because
+of the two caps. Use a single undiscovered Poisson pool throughout,
+with the source and destination excluded. As in \eqref{eq:pool},
+remove every discovered point, even if a test will discard it.
+The intensity factor of the pool is at least
+\[
+                  (1-D_1/\lambda)^{B_\rho}\longrightarrow1.
+\]
+It therefore exceeds $p_\ast$ at every expansion for large $\rho$.
+Independently thin each discovery at location $y$ with retention
+probability $p_\ast/g(y)$ in the notation of \eqref{eq:pool}. The
+resulting conditional law of the selected offspring is precisely the
+one used in the growth calculation. This remains true for each
+successive expansion since the remaining pool is independent of the
+discovered points given the previous history. In particular the tests
+for different particles use independent relative offspring variables,
+even when the disks overlap. An expansion at which a vertex cap is exceeded
+still removes every discovered point. Only the number of expansions
+enters the lower bound on the remaining intensity.
+
+The terminal particles have never been expanded. Every cross pair
+between the two terminal populations is a graph edge, and all its
+marks remain independent and unexamined. The probability that none
+has $t\le1$ is at most
+\[
+                  (1-1/\lambda)^{P_\rho^2/4}=o(1).
+\]
+By \eqref{eq:quantile} this final edge costs $O(1)$. Joining the two
+ancestral lines gives a path with total scaled cost at most
+\[
+                 2\ell n b+O(1)+o(A)\le h A b+o(A)< vA .
+\]
+Here the uniform quantile error per step is $o(1)$ and the number
+of steps is $O(A)$. Since the prescribed error probability for the
+entrances and the population growth was arbitrary, this proves the
+upper bound for $q<1$, including the stated half-plane version.
+
+\subsection{Longer distances}
+Suppose $q=1$, so $r_\rho/\log\lambda\to\infty$.
+A connection to the particular final vertex now costs a negligible
+fraction of the proposed budget. We must reach its vicinity with
+probability tending to one.
+
+Fix $\CC<v_1<v$. Use the columns of
+Proposition~\ref{prop:ray}, with first axis along $x_\rho$ and the
+root as initial seed. Take the independent bond parameter $p$ so
+close to one that the survival probability is arbitrarily close to
+one. This follows, for example, from the contour bound for sites
+with both outgoing bonds open in \cite[Section 10, (1)]{Durrett},
+applied from one site. We also take $\alpha(p)>0$, as holds in the
+supercritical regime \cite[Section 3]{Durrett}.
+
+For an even integer $j$ tending to infinity, the probability of an
+open path from $(0,0)$ to $(j,0)$ can be made arbitrarily close to
+one with this choice of $p$. Indeed with probability at least the
+survival probability minus $o(1)$, paths from $(0,0)$ reach both
+sides of zero at column $j$, by the two edge speeds. With probability
+at least the survival probability there is a backward open path from
+$(j,0)$ to column zero. Whichever side it reaches at column zero,
+it intersects one of the forward paths, since in this oriented lattice
+two paths cannot reverse order without sharing a vertex. A union
+bound suffices.
+
+Take the largest even $j$ with $jL\le r_\rho-\log\lambda$. The
+prescribed destination can be ignored during these $j$ columns.
+On reaching $(j,0)$ there is a seed just to the left of the vertical
+line at $jL$ accessible at cost at most $j L v_1$. The half-plane to
+its right is fresh and $r_\rho-jL=\log\lambda+O(1)$.
+The half-plane construction yields the last connection with cost
+$O(\log\lambda)$ and probability tending to one uniformly in the
+seed. Thus the total cost is at most $v A$ eventually. We may choose
+the error probability first and then take $\rho$ large, so this proves
+the upper bound at $q=1$. Together with \eqref{eq:point} and its
+consequences this proves Theorem~\ref{thm:prescribed}.

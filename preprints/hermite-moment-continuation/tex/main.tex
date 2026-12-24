@@ -1,0 +1,22 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Strict positivity of the continuation of a Hermite moment series},
+  pdfsubject={Computer-assisted proof for MathOverflow 507347}}
+\title[Positivity of a Hermite moment series]{Strict positivity of the continuation\\ of a Hermite moment series}
+\author{Research note for Chen Yanxi}
+\date{December 20, 2026\quad\textperiodcentered\quad Local review draft}
+\begin{document}
+\begin{abstract}
+Let $Y$ be the normalized probabilists' Hermite polynomial of order $2k$ evaluated at a standard Gaussian. We prove that a signed exponential series formed from its moments has a strictly positive real-analytic continuation along the nonnegative axis for every $k\ge3$. This answers MathOverflow question 507347. We rotate selected exponential terms in a differentiated series. One real exponential on the outermost negative interval supplies a lower bound that dominates the other terms. A comparison for a first-order differential equation reduces the sign on the whole half-line to explicit inequalities. Uniform estimates apply for $k\ge1024$. For the remaining $1{,}021$ orders, a supplied program verifies the inequalities by Sturm counts and interval arithmetic.
+\end{abstract}
+\maketitle
+
+\input{sections/problem}
+\input{sections/continuation}
+\input{sections/comparison}
+\input{sections/modes}
+\input{sections/vertical}
+\input{sections/uniform}
+\input{sections/finite}
+\input{sections/notes}
+\end{document}

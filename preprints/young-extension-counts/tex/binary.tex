@@ -1,0 +1,116 @@
+\section{The binary faces and the staircase factors}
+\label{sec:binary}
+At the prime two the leading coefficients on each face retain
+information beyond the horizontal length. We describe this information
+using polynomials over $\mathbb F_2$.
+
+For $q=2^j$, $j\ge0$, let $I_j$ be the set of exponents $k$ at which
+\[
+ v_2(d_k/k!)+(1-1/q)k
+\]
+attains its minimum. Take the $q$ runner partitions
+$\lambda^{[a]}$ of Section~\ref{sec:cores}, and let
+$\gamma_a$ be their respective $2$-cores. These are staircases
+$\delta_m=(m,m-1,\ldots,1)$, allowing $\delta_0=\varnothing$.
+Indeed, if a nonempty packed diagram has $m$ positive rows, use
+exactly $m$ sites. Zero is vacant, so only the odd sites can be
+occupied, and they must be $1,3,\ldots,2m-1$. Adding or deleting
+a zero row preserves packing since it shifts all sites and inserts
+or removes the lowest site. Write $m_a$ for the height of $\gamma_a$.
+Set
+\[
+ P^{\rm st}_m(t)=T_{\delta_m}(t)\bmod 2.
+\]
+This is well defined since a packed diagram has odd hook product
+and the valuation bound of Section~\ref{sec:cores} applies to all
+its deletion coefficients.
+
+\begin{theorem}\label{thm:faces}
+The difference $k-K(2q)$ is a nonnegative multiple of $q$ for
+each $k\in I_j$, and
+\begin{equation}\label{eq:faceprod}
+ \sum_{k\in I_j}t^{(k-K(2q))/q}
+     =\prod_{a=0}^{q-1}P^{\rm st}_{m_a}(t)
+           \quad\text{in }\mathbb F_2[t].
+\end{equation}
+In particular, the census determines the multiset of the $q$
+staircase heights at every level.
+\end{theorem}
+
+\begin{proof}[Proof of the factorization]
+Work first at weight zero for any $F_b$ of~\eqref{eq:artin}.
+Only the intermediate shape $\kappa_2$ can contribute at minimum
+valuation. After division by the power of two corresponding to
+this minimum, its scalar is a unit, hence one in the residue field.
+On the packed row the remaining factor $E(uz)$ agrees with
+$\exp(uz)$ in every column by the same residue-count argument used
+for the empty column. The scale factor $u$ reduces to one.
+Therefore the polynomial recording the exponents at minimum
+valuation is $t^{n-|\kappa_2|}T_{\kappa_2}(t)\bmod 2$.
+Here and below the residue at a given degree is the parity of the
+number of surviving unit terms. Even sums cancel in the residue
+field, raising the valuation. At least the constant term of
+$T_{\kappa_2}$ survives.
+
+For positive weight $1-2^{-j}$ the last factor in~\eqref{eq:artin}
+must act diagonally to attain the minimum. Splitting the runners
+then replaces $j$ by $j-1$. After $j$ steps the weight is zero and
+every drop of one site on a runner corresponds to a drop of $q$
+in the original diagram. There is a bijection between tuples of
+runner endpoints and endpoints with the prescribed residue counts.
+The signs in~\eqref{eq:blockminor} disappear over $\mathbb F_2$.
+The resulting polynomial is a product of the weight-zero
+polynomials evaluated at $t^q$ before removing their common shift
+and rescaling exponents. The shift is
+$q\sum_a(|\lambda^{[a]}|-|\gamma_a|)=K(2q)$ by successive packing.
+The product is nonzero. Taking $F_b=\exp$ now gives~\eqref{eq:faceprod}.
+\end{proof}
+
+\subsection{An explicit Toeplitz determinant}
+Let $S$ be the $m$ by $m$ matrix with ones on the first subdiagonal
+and zeros elsewhere, using indices $0,\ldots,m-1$. Put
+\[
+ F(z)=1+\sum_{i\ge0} z^{2^i},\qquad
+ G(z)=\sum_{i\ge0} z^{2^i-1}=1/F(z)
+ \qquad\text{over }\mathbb F_2 .
+\]
+The last equality follows from $F^2+F=z$.
+
+\begin{lemma}\label{lem:toeplitz}
+For $m>0$ one has
+\[
+  P^{\rm st}_m(t)=\det\big(F(t^2 S)+tG(S^{\mathsf T})\big).
+\]
+\end{lemma}
+\begin{proof}
+For the staircase, the occupied sites are all odd.
+In the integral symmetric polynomial in~\eqref{eq:fact} they can
+all be specialized to $1$ modulo two. To evaluate the quotient,
+use coefficients of degrees $0,\ldots,m-1$ in $X-1$ for the
+evaluation rows. Indeed, for separate indeterminates $X_i-1$ the
+lowest alternating degree is $m(m-1)/2$. At that degree the
+evaluation determinant is the Vandermonde times the determinant
+of these coefficients. A zero coefficient determinant also gives
+the correct specialization. We may use $y=X(X-1)$ in place of
+$X-1$, since the change is triangular with unit diagonal.
+Then $X=F(y)$ in the formal neighborhood of $1$ over $\mathbb F_2$.
+The falling powers of orders $2k,2k+1$ become $y^k,y^k F(y)$,
+respectively. Thus the even columns are the identity and the odd
+columns form $F(S)$. Terms of order at least $2m$ vanish.
+
+Let $V$ interlace these two sets of columns in increasing order.
+For a choice $J$ of $m$ column indices the corresponding shape has
+size $\sum_{j\in J}j-m(m-1)/2$. Since the hook product is odd,
+reversing $B_{\delta_m}$ gives $P^{\rm st}_m$ modulo two.
+The minor formula and $\det(V_J)^2=\det(V_J)$ yield
+\[
+ P^{\rm st}_m(t)=t^{m^2}\det\left(
+     V\operatorname{diag}(t^{-j})_{0\le j<2m} V^{\mathsf T}\right).
+\]
+Multiply row $i$ inside by $t^{2i+1}$ to absorb the prefactor.
+The even columns contribute $tI$ and the odd ones
+$F(t^2 S)F(S^{\mathsf T})$. Right multiplication by the unit
+upper triangular matrix $G(S^{\mathsf T})$ gives the claim.
+\end{proof}
+
+\input{independence}

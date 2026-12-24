@@ -1,0 +1,31 @@
+{
+  "slug": "spherical-conformal-factors",
+  "title": "Reparametrizing spherical conformal factors at a degenerate critical point",
+  "short_title": "Reciprocal conformal factors",
+  "area": "Geometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A positive analytic conformal factor on a ball in the unit three-sphere gives scalar curvature six. Its reciprocal cannot give the same curvature after a local change of coordinates fixing the center.",
+  "summary_zh": "在单位三维球面的一个球内构造正解析共形因子，使相应度量的标量曲率为六。其倒数即使经过固定中心的局部换元也不能保持该曲率。",
+  "coverage": "反例及函数芽分类针对文中构造的退化临界点。",
+  "references": {
+    "problem": "MO 488270",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "0605d1b5d3b61080b090959ffc4ab5166bcef8e3",
+        "branch": "codex/research-mo-488270"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/spherical-conformal-factors/paper.pdf",
+    "local_source": "preprints/spherical-conformal-factors/tex/main.tex",
+    "pages": 8,
+    "paper_sha256": "68f02bca98ed432625d3817c1f2e21e47b017b22a5b96b8d485e7ce916d8ab40",
+    "materials": "preprints/spherical-conformal-factors/materials.json"
+  }
+}

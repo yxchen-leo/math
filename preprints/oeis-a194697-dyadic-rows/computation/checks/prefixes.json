@@ -1,0 +1,27 @@
+{
+  "A194442": {
+    "offset": 0,
+    "terms": 56,
+    "sha256": "a40073609d224aa117ee3c0188451a8c23bee5028f38e4cd96bc619665da94ff"
+  },
+  "A194443": {
+    "offset": 0,
+    "terms": 68,
+    "sha256": "af1d52ea0fcae0e7e434af1d02681ec9cda885bb5eb26c00204358bf5e5f39f7"
+  },
+  "A194694": {
+    "offset": 0,
+    "terms": 20,
+    "sha256": "6482fbb804bb057e7fab77a7e0c7ec43c01b7cf979d12cf0394f435690ab7751"
+  },
+  "A194695": {
+    "offset": 1,
+    "terms": 19,
+    "sha256": "3b20a62ec249b73e9aabe63ee96fbc20b61d17f92b6edb791139c55e38bea19f"
+  },
+  "A194697": {
+    "offset": 1,
+    "terms": 19,
+    "sha256": "69c9c1af93d80eb60b2033970c4fcbfc94a5b027b2c8e1d46d26fc2f8fd13841"
+  }
+}

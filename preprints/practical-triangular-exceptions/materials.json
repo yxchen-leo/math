@@ -1,0 +1,55 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A373443 中判别式含平方因子的分支",
+      "bytes": 9937,
+      "sha256": "7b533a906c1bccead3b2a478b71f2519d27f192aec12886a6aca9178a9545728"
+    },
+    {
+      "file": "02.md",
+      "title": "A373443　实用数与六边形数",
+      "bytes": 2315,
+      "sha256": "3ec32c8897cd7ada8a3759109f6b89eebda2cfb0bd2c0eea4977d05f6e552261"
+    },
+    {
+      "file": "03.md",
+      "title": "A373443 的三个无限族",
+      "bytes": 4832,
+      "sha256": "825a960fc9ff0c3cfd9ef8f6fb594f66be6ed0216f9c2e983902c64ec1c26936"
+    }
+  ],
+  "index": "de330e9050d2e7ce38396e35b921315bf4c19646ea951a5f53558dc240516804",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "107f6b1f73ea8a55053dca981f7972fb8f20843c47a03a04f25244d4c5fab052",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 12923,
+    "imports": [
+      "OMAReductions.R_oeis_a373443_R1_H2_R1_H1_R1"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "0e41c8243b5b6a388165c2bc440e22c2fd5969032d1c2439dad0a0dcf752d0e5",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "oeis-a373443.R1.H2.R1.H1.R1.H2.R1.lean": "964b8c8922ce2c1b7383cd2872317f5d2f068066279850768109e77c2e212189"
+    }
+  },
+  "computation": {
+    "files": {
+      "fixed_kernels.py": "eed78d7ed10e0f8ed27abfc8c65bec94e33af2b731b9b4b5380c59daf9b8189f",
+      "kernel_audit.c": "8c9f8ff5243cf04633b24d743ac5aa81d78b89b8c8a436bd38a264248270405d",
+      "kernel_cover.c": "d489baf4c1bba8c99c9588945d1a141f7d52548bb2e89b03964b06cf1cebb7a0",
+      "kernel_finish.c": "f59a5a8faba646fd1cefbf603d455bc37c0e5f5aa69b17e12cc172605956d1a2",
+      "kernel-verification.json": "5bb73cade82684ba920ba8e3c34752ad14c141db06453e50b579e4bb9d41eaa2",
+      "replay_kernels.py": "99a3494babb98568fdc25d89195f8ce1b1231463e48c17d248fbb57c603a5b34"
+    },
+    "packed": {}
+  },
+  "guide": "1e17cc0a1d3d366291897978bf607b0f22f9125e1cbe92de03abf5eed3f22ad5"
+}

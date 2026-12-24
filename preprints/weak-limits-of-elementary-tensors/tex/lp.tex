@@ -1,0 +1,119 @@
+\section{Subspaces of \texorpdfstring{$\ell_p$}{lp}}\label{sec:lp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lp}, sequential closedness]
+A weakly converging sequence of rank at most $r$ in $Y^*\pt Z$
+is bounded. As in the proof
+of Theorem~\ref{thm:preview}, choose bounded decompositions and
+pass to weak limits of their factors along a subsequence. Subtract
+these limits in the factors. The mixed terms with one fixed factor
+converge weakly to zero. It suffices to prove that whenever
+\[
+ v_n=\sum_{i=1}^r g_{ni}\otimes u_{ni}\wto v,
+ \qquad g_{ni}\wto0\text{ in }Y^*,\quad u_{ni}\wto0\text{ in }Z
+ \quad(1\le i\le r),
+\]
+the limit $v$ is zero.
+
+The tests are all operators $T:Z\to Y$ by reflexivity. For $q>p$
+they carry weakly null sequences to norm-null sequences. Indeed if
+$u_n\wto0$ but $\norm{Tu_n}\ge\delta>0$ on a subsequence, approximate
+both $u_n$ and $Tu_n$ on a further subsequence by successive disjoint
+coordinate blocks with errors at most $2^{-n}$, as detailed below.
+The sum of the first $N$ vectors has norm $O(N^{1/q})$, whereas the
+sum of their images has norm at least $(\delta/2) N^{1/p}-1$ after
+discarding finitely many terms. This contradicts boundedness.
+Thus in this case all tests have limit zero.
+
+Let $q\le p$ and suppose $v\ne0$. Then $\norm{v_n}_\pi$ is eventually
+bounded below by weak lower semicontinuity. By Lemma~\ref{lem:lift}
+the operators $A_n=c_{Y^*,Z}(v_n):Y\to Z$ have norms bounded
+below. Choose unit vectors $y_n$ with $\norm{A_n y_n}\ge\eta>0$.
+Pass to a subsequence $y_n\wto y$. Since $A_n y\to0$ in norm by
+the formula for $v_n$, the vectors $b_n=y_n-y$ satisfy
+\[
+ b_n\wto0,\qquad \norm{A_n b_n}\ge\eta/2
+\]
+after discarding finitely many terms.
+
+A further simultaneous subsequence admits disjoint successive finite
+coordinate intervals $I_n$ with
+\[
+ \norm{b_n-P_{I_n}b_n}_p\le 2^{-n},
+ \qquad \norm{u_{ni}-P_{I_n}u_{ni}}_q\le2^{-n}
+ \quad(1\le i\le r).
+\]
+Here $P_I$ is ambient coordinate restriction. At each step weak
+convergence makes the initial segment small in all $r+1$ vectors,
+after which one takes their tails small. We never require
+that coordinate projections preserve either subspace. Since
+$A_n b_n$ is a combination of the $u_{ni}$
+with bounded coefficients, its truncation has norm at least
+$\eta/4$ eventually. Choose norm-one functionals $h_n$ supported on
+$I_n$ with $h_n(A_n b_n)\ge\eta/4$ real.
+
+Define a bounded operator from $\ell_q$ to $Y$ by
+\[
+ Sx=\sum_{n\ {\rm even}} h_n(x)b_n .
+\]
+Indeed the coefficient sequence has $\ell_p$ norm at most its
+$\ell_q$ norm, which is at most $\norm x_q$ by disjointness.
+Synthesis against the truncated $b_n$
+is bounded by disjointness and bounded norms, and the errors are
+summable. Each partial sum belongs to $Y$, which is closed. For each
+$i$, $S u_{ni}$ differs by $o(1)$ from $S P_{I_n}u_{ni}$, which is
+$h_n(u_{ni})b_n$ for even $n$ and zero for odd $n$. Consequently
+\[
+ \pair{v_n}{S|_Z}=
+ \begin{cases}
+ h_n(A_n b_n)+o(1),&n\text{ even},\\
+ o(1),&n\text{ odd}.
+ \end{cases}
+\]
+This contradicts convergence on the single bounded test $S|_Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lp}, unit nets]
+Use the space $Y$, tensor $z_p$ and norming pairs
+$a_{ki},b_{ki}$ from Proposition~\ref{prop:words}.
+
+Fix finitely many tests $T_1,\ldots,T_d\in\cL(Y)$, $\eps>0$ and a
+starting block $k_0$. Choose $M$ so large that
+$9\sum_j\norm{T_j}^2/(M\eps^2)<1$.
+Choose $M$ layers $k_s>k_0$ with disjoint pairs of supporting blocks.
+We require
+\[
+ |\pair{z_{k_s}-z_p}{T_j}|<\eps/3,\qquad
+ |a_{k_s i}(T_j b_{k_t l})|<\eps/(3M)\quad(s\ne t)
+\]
+for every available pair of columns and every test. This is possible
+successively by the norm convergence of the averages and the uniform
+weak convergence to zero in both factors. At each step only finitely
+many previous columns occur.
+
+Choose $i_s$ independently and uniformly in the $s$-th chosen layer.
+For each $j$ the diagonal mean
+$M^{-1}\sum_s a_{k_s i_s}(T_j b_{k_s i_s})$ has expectation
+$M^{-1}\sum_s\pair{z_{k_s}}{T_j}$ and variance at most
+$\norm{T_j}^2/M$, using squared modulus for complex scalars.
+Chebyshev's inequality and the choice of $M$ give a simultaneous
+choice within $\eps/3$ of all the expectations. Let $p'=p/(p-1)$
+and put
+\[
+ f=M^{-1/p'}\sum_s a_{k_s i_s},\qquad
+ x=M^{-1/p}\sum_s b_{k_s i_s}.
+\]
+The disjoint ambient representatives give $\norm f\le1$,
+$\norm x=1$ and $f(x)=1$, hence $\norm f=1$. The off-diagonal
+terms in $f(T_j x)$ contribute less than $\eps/3$ in absolute value,
+so $|\pair{f\otimes x-z_p}{T_j}|<\eps$ for every $j$.
+
+Direct these choices by enlarging the finite set of tests, decreasing
+$\eps$ and increasing $k_0$. The tensors converge weakly to $z_p$,
+and each factor tends weakly to zero by the tail support of the
+ambient representatives in $\ell_p,\ell_{p'}$, Hahn--Banach and
+reflexivity. Since $z_p$ annihilates finite-rank operators, its
+canonical operator is zero, yet $\pair{z_p}{I}=1$. Thus it has no
+finite algebraic rank by Lemma~\ref{lem:lift}. The sequential
+closedness already proved rules out a sequence with any uniform
+rank bound.
+\end{proof}

@@ -1,0 +1,71 @@
+\section{A gradient estimate forces a moment inequality}\label{s:grad}
+Suppose \eqref{eq:point} fails for $U$. Then
+\[
+ f=2U/\sq,\qquad f(z)>-1\quad\text{for every }z\in\R^2.
+\]
+The infimum may still equal $-1$. For a nonconstant character,
+integration along a coordinate with nonzero frequency gives spatial
+mean zero. Since the signed frequencies are distinct and have unit length,
+\[
+ \E f=0,\qquad \E f^2=2/3,\qquad \Delta f=-f.
+\]
+The comparison function $G$ below will bound the squared gradient.
+The sign of $D$ excludes a first contact at a noncritical point.
+The multiplier $h$, its primitive $H$ and the polynomial $A$ will then
+convert the gradient bound into a moment inequality. We list
+coefficients of polynomials in ascending order and put
+\[
+\begin{aligned}
+ q&=10^{-6}[671655,29803,-11489,5400,-1818,267],\\
+ G(t)&=(1+t)(5/2-t)q(t),\\
+ h&=10^{-5}[31358,-113085,104787,-5574,1205],\qquad H(t)=\int_0^t h(s)\,ds,\\
+ A(t)&=(535-1558t+2t^2)/1000+7t^3/3-t^4,\\
+ D(t)&=(t+G'(t))(2t+G'(t))-(2+G''(t))G(t).
+\end{aligned}
+\]
+Section~\ref{s:arith} verifies that $q,D,h,A-Gh+tH$ are positive on
+$[-1,5/2]$. It also proves the upper bound on $G$ in~\eqref{eq:defect}
+and the endpoint estimate $-5/2<G'(5/2)<0$.
+
+\emph{First contact below unit scale.} We claim $f\le5/2$ and $\abs{\grad f}^2\le G(f)$. The closure of the phase tuples of all translates of $f$ is a compact translation-invariant subset of a finite torus. Every associated sum $v$ satisfies $v\ge-1$ by passage to the limit. Fix $0<\rho<1$. For $0\le r\le\rho$ all $u=rv$ satisfy $u\ge-\rho>-1$.
+
+For each $r$ maximize $\abs{\grad u(0)}^2-G(u(0))$ over the compact
+family. The maximum varies continuously with $r$ and starts negative.
+If it reaches zero, take the first such $r$ and a maximizing $u$.
+For every $z$, the translate $v(\,\cdot+z)$ belongs to the same
+family. Applying maximality at the origin to this translate gives
+$\abs{\grad u(z)}^2-G(u(z))\le0$, with equality at $z=0$.
+At a smaller scale no value can reach $5/2$ since $G(5/2)=0$.
+Continuity in the scale now gives $-1<u(0)\le5/2$.
+
+The function $u$ still satisfies $\Delta u=-u$. When $\grad u(0)\ne0$, stationarity gives the Hessian eigenvalue $G'(u)/2$ along $\grad u$. The other eigenvalue is $-u-G'(u)/2$. Differentiating $\Delta u=-u$ once gives $\Delta(\abs{\grad u}^2)=2\|\nabla^2u\|_F^2-2\abs{\grad u}^2$. Hence, at the maximum,
+\[
+ 0\ge \Delta(\abs{\grad u}^2-G(u))
+ =2\|\nabla^2u\|_F^2-(2+G''(u))G(u)+uG'(u)=D(u)>0.
+\]
+If $\grad u(0)=0$, the contact equation and positivity of $q$ imply
+$u(0)=5/2$. Along each unit Hessian eigenvector, the second derivative
+test gives $2\lambda^2-G'(5/2)\lambda\le0$. Since $G'(5/2)<0$,
+each eigenvalue lies in $[G'(5/2)/2,0]$. Their sum is at least
+$G'(5/2)>-5/2$, contradicting $\Delta u(0)=-5/2$.
+Both cases exclude contact.
+
+\emph{Passage to unit scale.} In particular $\rho f(z)<5/2$ and $\rho^2\abs{\grad f(z)}^2\le G(\rho f(z))$ for every $z$. Letting $\rho\uparrow1$ gives both claimed weak inequalities by continuity. This step avoids assuming a uniform gap above $-1$ for the original wave.
+
+\emph{Averaging.} The bound on $G$ in Section~\ref{s:arith} now gives
+\begin{equation}\label{eq:defect}
+ \abs{\grad f}^2\le G(f)\le \tfrac94(1+f)-\tfrac{11}{20}(1+f)^2.
+\end{equation}
+The divergence of $H(f)\grad f$ has mean zero since each derivative
+has zero constant coefficient. Thus
+$\E[h(f)\abs{\grad f}^2-fH(f)]=0$.
+Let $\varepsilon>0$ be the minimum of $A-Gh+tH$ on $[-1,5/2]$.
+By $h>0$ and~\eqref{eq:defect},
+\[
+ A(f)\ge\varepsilon+h(f)G(f)-fH(f)
+ \ge\varepsilon+h(f)\abs{\grad f}^2-fH(f).
+\]
+Hence $\E A(f)>0$. Inserting the first two moments gives
+\begin{equation}\label{eq:force}
+ \mathcal M:=\tfrac43-\E f^4+\tfrac73\E f^3>797/1000.
+\end{equation}

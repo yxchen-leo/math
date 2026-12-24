@@ -1,0 +1,139 @@
+\section{One comparison scale for all rectangles}\label{sec:width}
+We need more than two-sided growth bounds. We compare expected scores
+at every area between zero and $N$ to a common Gaussian width. This
+section gives a quantitative version of the comparison principle in
+\cite{PR}, using a Brownian embedding instead of normal quantiles.
+
+\begin{lemma}\label{lem:brownian}
+For every $\lambda\ge0$ the difference $\xi$ of independent
+$\Pois(\lambda)$ variables can be coupled with a standard normal $Z$
+such that for $u\ge1$,
+\[
+ \Pp\{|\xi-\sqrt{2\lambda}\,Z|>C(1+\lambda^{1/4})u\}
+ \le C e^{-u}.
+\]
+In particular the error is centered and has an exponential moment on
+scale $C(1+\lambda^{1/4})$.
+\end{lemma}
+\begin{proof}
+The zero case is immediate. Independently of a standard Brownian
+motion $B$ take $M\sim\Pois(2\lambda)$. Starting from zero, stop
+successively when $B$ has moved one unit from its preceding stop.
+The increments at the stops are independent fair signs. Thus at
+the $M$-th stop $T$, $B(T)$ has law $\xi$. Use
+$Z=B(2\lambda)/\sqrt{2\lambda}$. The successive waiting times are
+independent copies of the exit time $\tau$ from $(-1,1)$. It has
+an exponential tail, since in any unit of time the probability of
+a displacement exceeding two is bounded below. Stopping $B(t)^2-t$
+at $\tau\wedge k$ gives $\E\tau=1$ by passage to the limit. Hence
+\[
+ \log\E e^{z(T-2\lambda)}
+ =2\lambda(\E e^{z\tau}-1-z)\le C\lambda z^2
+ \quad (|z|\le c).
+\]
+Except with probability $2e^{-u}$, $|T-2\lambda|\le
+R=C(\sqrt{\lambda u}+u)$. The two Brownian maximal inequalities
+to the left and right of deterministic time $2\lambda$, cutting the
+left interval at zero if necessary, bound the displacement on this
+window by $C\sqrt{Ru}$ except with probability $C e^{-u}$. This
+argument does not condition on $T$. Now $\sqrt{Ru}\le
+C(\lambda^{1/4}u^{3/4}+u)$.
+\end{proof}
+
+\begin{lemma}\label{lem:width}
+For all large $N$ there is a number $c_N$ with
+$c(\log N)^{3/4}\le c_N\le C\log N$ such that, uniformly for
+$0\le s\le N$ and for $m\le N$, $0\le x\le1$,
+\begin{align}
+ |F(s)-c_N\sqrt s|&\le C\sqrt N\log\log N,\label{eq:ratio}\\
+ |\cm_m(x)-c_N\sqrt{mx}|&\le C\sqrt N\log\log N .\label{eq:slots}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose a power of two $h\asymp\sqrt N/(\log N)^3$ and use the same
+$h$ at all intensities. Let $W_h$ denote the expected maximum sum of
+independent standard normals over monotone sets of cells of the
+$h$-by-$h$ grid. Put $c_N=\sqrt2 W_h/h$ and $\lambda=s/h^2$.
+
+\emph{Whole cells.} Couple the signed cell counts to independent normals
+as in Lemma~\ref{lem:brownian}, independently from cell to cell. For
+any family of independent centered errors with the stated tails, the
+expected supremum of absolute sums over monotone sets of cells is at
+most
+\[
+ C(1+\lambda^{1/4}) h\log(2h).
+\]
+Indeed at refinement to a grid of side count $l\le h$ in the dyadic
+argument of Lemma~\ref{lem:growth}, each of at most $\exp(C l)$ possible
+increments uses at most $C h^2/l$ fine cells. The centered exponential
+moment bound gives the Bernstein threshold
+$C(1+\lambda^{1/4})(h\sqrt{u/l}+u)$ at tail probability $2e^{-u}$.
+To see this directly, expand the individual moment generating functions
+to second order for arguments of magnitude at most
+$c/(1+\lambda^{1/4})$, multiply the bounds and optimize there.
+Union and integration cost $O((1+\lambda^{1/4})h)$ per level. Hence
+the expected whole-cell optimum differs from $c_N\sqrt s$ by
+$O(\sqrt N)$, since $\lambda=O((\log N)^6)$.
+
+\emph{Partial cells.} The gain beyond full cells is bounded by the
+sum of the local optima on a possible set of at most $2h$ boundary
+cells. A fixed group of $j$ such cells has total optimum $Y$ with
+mean $jF(\lambda)$ and
+\begin{equation}\label{eq:tail}
+ \Pp\{Y-jF(\lambda)>C(\sqrt{j\lambda u}+u)\}\le C e^{-u}
+ \qquad(u\ge1).
+\end{equation}
+For clarity, condition on the total $M\sim\Pois(2j\lambda)$ of
+marks in those cells, including their independent fair signs in the
+sampling. Replacing one marked point changes the sum by at most two.
+The conditional mean as a function of $M$ changes by at most one per
+additional point, so it differs from the unconditional mean by at
+most $|M-2j\lambda|+\sqrt{2j\lambda}$. Use the Poisson exponential
+tail at $C(\sqrt{j\lambda u}+u)$, followed by the bounded differences
+inequality conditionally at $C\sqrt{Mu}$, with the zero case immediate.
+This proves~\eqref{eq:tail}. There are at most $16^h$ boundary patterns.
+A union bound followed by integration gives an expected extra cost
+at most
+\[
+ 2h F(\lambda)+C h(\sqrt\lambda+1)=O(\sqrt N\log\log N)
+\]
+by Lemma~\ref{lem:growth}. This proves~\eqref{eq:ratio}. At $s=N$
+the growth estimates give both asserted bounds on $c_N$.
+
+\emph{Deterministic slots.} We show $|\cm_m(x)-F(mx)|\le C\sqrt m$,
+which will be enough even when $x$ is small. Use $m$ independent
+uniform-square points per color, then restrict heights to $[0,x]$.
+Adding or removing points independently of their positions to replace
+each sample size by a $\Pois(m)$ count costs at most $2\sqrt m$ in
+expected score. The resulting restricted model has mean $F(mx)$ by
+spatial scaling.
+
+For the fixed-size samples, sort the times within each color and
+move the $i$-th time to $i/m$. The heights in these orders are still
+independent uniforms. Let $H$ be the greatest displacement.
+Then $\E H\le C/\sqrt m$. Indeed the empirical distribution supremum
+has this expectation bound by symmetrization with a second sample,
+random sign exchange of the paired observations, and the maximal
+inequality for a simple random walk after sorting each sample.
+At an order statistic the empirical distribution equals its assigned
+slot, which gives the claimed displacement estimate for both colors.
+
+The estimate must hold for the optimizing cut too. Condition on the
+times. Divide height into $l=\lceil\sqrt m\rceil$ equal strips. For a
+nondecreasing cut each horizontal slice is a suffix in time. In a
+strip, the possible starting times range over an interval. Take starting
+time one for an empty suffix and zero for a full suffix. The sum of
+these interval lengths is at most one by monotonicity. A changed
+membership requires a slot in that interval expanded at both ends by
+$H$. Round outward to the $1/l$ grid and clip to the unit interval.
+The two lists of endpoints are monotone, giving at most $16^l$ pairs
+of lists. The total rounded length is at most $3+2lH$.
+For a fixed list the number of points falling in the indicated strips
+and time ranges is a sum of independent indicators (one per mark,
+allowing any of its eligible strips) of conditional mean at most
+$2(m(3+2lH)+2l)/l$. Exponential moments at parameter one and a union
+bound give conditional expected maximum $O(l+mH)$. Averaging gives
+the required $O(\sqrt m)$ bound uniformly over cuts. A cut on the
+slots extends to a monotone step function, so the comparison works
+in both directions. This proves~\eqref{eq:slots}.
+\end{proof}

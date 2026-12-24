@@ -1,0 +1,169 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=29mm,right=29mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathcal Q}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\title{Divisibility and subset sums in moving windows of distinct partition numbers}
+\author{}\date{}\maketitle
+Write $q(n)$ for the number of partitions of $n$ into distinct positive
+parts and $\Q(X,R)=\{q(n):X\le q(n)\le RX\}$. All logarithms are natural.
+The first A000009 conjecture of Zhi-Wei Sun asks whether every positive
+integer is a sum of distinct, pairwise nondividing members of the sequence.
+The results below concern the pool of permissible summands and its subset
+sums in residue classes.
+
+\begin{theorem}
+For all sufficiently large $X$ and $2\le R\le X$, the number of pairs
+$u<v$ in $\Q(X,R)$ for which $u\mid v$ is $O(R(1+\log R))$, with an
+absolute implied constant.
+\end{theorem}
+
+\begin{proof}
+Put $a=\pi/\sqrt3$. The asymptotic expansion of $q$ gives
+\[
+ \log q(n)=a\sqrt n-\tfrac34\log n+C+O(n^{-1/2}).
+\]
+For example, use Theorem 1.1 in \cite{expansion} with zero shift.
+The sequence is eventually strictly increasing. Dong and Ji
+\cite{logconcave} prove strict log concavity for all sufficiently large
+indices. Hence $q(n+d)/q(n)$ is strictly decreasing in $n$ for each
+fixed positive $d$, by writing the ratio as a product of $d$ successive
+ratios.
+
+Fix an integer $k$ between 2 and $R$, and put $t=\log k$. If
+$q(n+d)=kq(n)$, put $u=\sqrt n$ and $y=\sqrt{n+d}-u$. Then
+\[
+ t=ay-\tfrac32\log(1+y/u)+O(1/u).
+\]
+Because $\log(1+y/u)\le y/u$, we have $y=O(1+t)$ and then
+$y=t/a+O((1+t)/u)$. Also $u\asymp\log X$ when both $q(n)$ and
+$q(n+d)$ are in the window, since $R\le X$. In particular $t=O(u)$.
+The equation $d=2uy+y^2$ now gives
+\[
+ d=2ut/a+t^2/a^2+O(1+t).
+\]
+The permissible $u$ have diameter $O(1+\log(R/k))$. Indeed the
+corresponding $q(n)$ lie in $[X,RX/k]$, and the function
+$au-\tfrac32\log u$ has derivative at least $a/2$ there.
+It follows that there are at most
+$O(1+t(1+\log(R/k)))$ integer choices for $d$. Each admits at most one
+$n$ by strict log concavity. Summing over $k$ proves the theorem, using
+$\sum_{k\le R}\log(R/k)=O(R)$ by integral comparison.
+\end{proof}
+
+\begin{corollary}
+Fix $0<\delta\le1$. For $R=(\log X)^\delta$ the set $\Q(X,R)$ contains
+a divisibility antichain of size $(1-o(1))|\Q(X,R)|$. This conclusion
+also holds for $R=(\log X)^{1+o(1)}$. When $\delta>1$ is fixed and
+$R=(\log X)^\delta$, it gives at least
+$(1/\delta-o(1))|\Q(X,R)|$.
+\end{corollary}
+
+\begin{proof}
+To count the indices, let $u_0$ be the positive large solution of
+$au_0-\tfrac32\log u_0+C=\log X$. The asymptotic expansion implies
+$u_0=(\log X+O(\log\log X))/a$. The analogous endpoint $u_1$ for
+$RX$ satisfies $u_1-u_0=(\log R)/a+O((\log R)/u_0)$ by the derivative
+estimate. Rounding the index endpoints $u_0^2,u_1^2$ and allowing
+for the $O(n^{-1/2})$ expansion error affects the count by $O(1)$.
+Consequently, uniformly for $2\le R\le(\log X)^D$ with fixed $D$,
+\[
+ |\Q(X,R)|=(2/a^2+o(1))\log X\log R.
+\]
+Deleting one endpoint of each divisibility pair suffices.
+When $R=o(\log X)$ the first theorem gives the conclusion directly.
+For the critical and supercritical cases apply this result in the
+subwindow of ratio $\min(R,\log X/\log\log X)$. Counting its indices
+gives the asserted fractions.
+\end{proof}
+
+\begin{proposition}
+For each fixed positive integer $b$, the antichains in the preceding
+corollary can be chosen so that their subset sums attain every residue
+class modulo $2^b$.
+\end{proposition}
+\begin{proof}
+Euler's pentagonal number theorem modulo two (see \cite{parity}) shows that the odd $q(n)$
+occur precisely at indices $n=j(3j\pm1)/2$, with $j\ge1$, apart from
+$n=0$. Set $c=\pi/(3\sqrt2)$. Along the increasingly ordered odd
+values, the two successive logarithmic gaps tend alternately to $c$
+and $2c$. Indeed the square roots of the two pentagonal arguments
+equal $\sqrt{3/2}\,j\pm1/(2\sqrt6)+O(1/j)$, and the logarithmic
+prefactors in the asymptotic for $q$ cancel in each difference.
+Thus $h=2^b-1$ odd values nearest the top of the subwindow used in
+the corollary all lie within a factor $C_h$ of the upper endpoint,
+for all sufficiently large $X$. The ratios among these $h$ values
+approach one of the finite list of numbers $e^{mc}$, $1\le m\le 2h$.
+By Gelfond--Schneider, $e^{mc}$ is transcendental: use the value
+$(-1)^{-im/(3\sqrt2)}$ obtained from $\log(-1)=i\pi$. In particular
+none is an integer, so eventually these $h$ values form an antichain.
+
+Protect these $h$ members. Delete all their proper multiples and all
+their proper divisors from the subwindow. There are $O_h(1)$ larger
+multiples since each protected value lies near the upper endpoint.
+A divisor of an odd number must be odd. The total number of odd members
+of the subwindow is $O(1+\log R)$ from the logarithmic gaps, so these
+deletions also cost $o(|\Q(X,R)|)$. Delete an endpoint from every
+remaining divisibility pair as before. For the resulting antichain,
+the subset sums of the protected values already attain every class
+modulo $2^b$: translation by any odd residue generates this cyclic
+group. Therefore each successive odd summand enlarges the reachable
+set by at least one element until it fills the group.
+\end{proof}
+
+\begin{proposition}
+Fix $1<R<\exp(\pi^2/(6\log2))$. The positive integers admitting a
+representation by a subset of strict partition numbers with largest
+to smallest summand ratio at most $R$ have natural density zero,
+even without imposing pairwise nondivisibility. More precisely, for
+every $\epsilon>0$ their counting function up to $X$ is
+$O_{R,\epsilon}(X^{(6/\pi^2)\log R\log2+\epsilon})$.
+\end{proposition}
+
+\begin{proof}
+Choose $s>1$ arbitrarily close to 1. Group representations by the
+smallest summand, placing it in $[s^j,s^{j+1})$. All their summands
+belong to $[s^j,Rs^{j+1}]$. There are only $O_s(\log X)$ such groups
+for sums at most $X$. The index count from the corollary, valid by the
+same argument for any fixed ratio greater than 1, bounds the number
+of distinct candidate summands in each group by
+$(2a^{-2}\log(Rs)+o(1))\log X$ uniformly, with finitely many small
+$j$ absorbed into a constant. Each subset gives at most one sum.
+Take $s$ sufficiently close to 1 and absorb the logarithmic factor
+into $X^\epsilon$.
+\end{proof}
+
+For $R=2$ the exponent in this last bound is approximately $0.2920804$.
+In particular, a single dyadic window has too few subset sums to give
+a universal representation theorem. For windows of polylogarithmic
+ratio this counting obstruction disappears, but the antichain and
+residue conclusions still leave open how to obtain sums with a
+prescribed exact value.
+
+There is also an obstruction to using a bounded number of summands,
+even across unrestricted scales. For every fixed $0<\epsilon<1$,
+the number of integers at most $X$ representable with at most
+$K=\lfloor(1-\epsilon)\log X/\log\log X\rfloor$ summands is
+$X^{1-\epsilon+o(1)}$ at most. Indeed the expansion gives
+$M=O((\log X)^2)$ available distinct values up to $X$. The number
+of choices is bounded by $(K+1)(eM/K)^K$ for large $X$, whose
+logarithm is at most $(1-\epsilon+o(1))\log X$.
+
+\begin{thebibliography}{9}
+\bibitem{expansion} G. Mukherjee, H. W. J. Zhang and Y. Zhong,
+\emph{Asymptotics and inequalities for the distinct partition function},
+Theorem 1.1, \url{https://arxiv.org/html/2512.21205v1}.
+\bibitem{logconcave} J. J. W. Dong and K. Q. Ji,
+\emph{Higher Order Turan Inequalities for the Distinct Partition Function},
+\url{https://arxiv.org/abs/2303.05243}.
+\bibitem{parity} S. Ahlgren and J. Lovejoy,
+\emph{The arithmetic of partitions into distinct parts}, Introduction,
+\url{https://lovejoy.perso.math.cnrs.fr/Qofn2.pdf}.
+\end{thebibliography}
+\end{document}

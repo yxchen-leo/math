@@ -1,0 +1,53 @@
+\section{Two points constrain the mass of each class}\label{s:pair}
+The estimate \eqref{eq:class} constrains the minimum of $g$.
+We next use \eqref{eq:pair} to relate the class mass $x^2$ directly
+to $p=xw$. We claim
+\begin{equation}\label{eq:mass}
+ \tfrac{13}{60}(1-x^2)\le(1-p)(1-0.965p).
+\end{equation}
+For instance, two classes of equal mass with three equal weights in each would have $x=p=1/\sqrt2$. Substitution gives $(1-p)(1-0.965p)<13/120$, contradicting \eqref{eq:mass}. This is the balanced pair raised in \notes{2499060}{note 2499061}.
+
+We will average \eqref{eq:pair} over three displacements.
+A uniform bound on the exterior cosines gives a lower bound on the
+averaged right-hand side. We choose the phases at the first point
+so that the averaged product on the left has a matching upper bound.
+
+\subsection*{Three displacements}
+Take $R=19/5$. For every unit vector $u$,
+\begin{equation}\label{eq:dir}
+ \frac13\sum_{j=1}^3\cos(Ru\cdot e_j)\le-\frac{13}{40}.
+\end{equation}
+Indeed, $t_j=(u\cdot e_j)^2$ obey $\sum t_j=3/2$ and $\sum t_j^2=9/8$. This follows by expanding $\cos^2$ and $\cos^4$ in double and quadruple angles. For $t\in[0,1]$ the alternating tail of the cosine series gives the following bound, since successive absolute terms decrease from index $k=2$ onwards.
+\[
+ \cos(R\sqrt{t})\le T(t)=\sum_{k=0}^6\frac{(-1)^kR^{2k}t^k}{(2k)!}.
+\]
+Put $s_0=3/4$. The quadratic $Q$ with $Q(0)=T(0)$, $Q(s_0)=T(s_0)$ and $Q'(s_0)=T'(s_0)$ satisfies $T\le Q$ by Section~\ref{s:arith}. The triples $(t_1,t_2,t_3)$ and $(0,s_0,s_0)$ have the same first two moments. Thus the left side of \eqref{eq:dir} is at most $(1+2T(s_0))/3<-13/40$.
+
+\subsection*{Aligning the phases}
+Reverse the three vectors and their phases together if necessary, so $\sum_j\eta_j=3d$ modulo $2\pi$ with $0\le d\le\pi/3$. Choose $z$ so all three arguments in $g$ are $2\pi/3+d$ modulo $2\pi$. Two can be prescribed independently and their sum fixes the third. Write $c=\cos d$, $s=\sin d$, and
+\[
+ B+iC=-\tfrac23e^{2\pi i/3}(e^{-iR}+2e^{iR/2}).
+\]
+Since the off-diagonal dot products of $e_j$ equal $-1/2$, expanding the cosines gives
+\[
+ g(z)=-p(c+\sq s),\qquad
+ \tfrac13\sum_{j=1}^3g(z-R e_j)=-p(Bc-Cs).
+\]
+Averaging \eqref{eq:pair} with $v=-R e_j$ and using \eqref{eq:dir} now gives
+\[
+ \tfrac{13}{60}(1-x^2)\le(1-p(c+\sq s))(1-p(Bc-Cs)).
+\]
+Both factors are nonnegative by lattice averaging of $1+f$.
+For $p\le0.4$ the right side of \eqref{eq:mass} is at least
+$0.6^2>13/60$. For $p>0.4$, subtract $(1-p)(1-Bp)$ from the
+product involving $c,s$ and divide by $p$. This gives
+\[
+ (1+B)(1-c)-p(B+\sq C)s^2+s\big[C-\sq+pc(\sq B-C)\big].
+\]
+Section~\ref{s:arith} gives $0.965<B<1$ and $1.66<C<\sq$.
+The coefficient of $s$ in brackets is the convex combination of
+$C-\sq$ and $\sq(B-1)$ with weights $1-pc$ and $pc$.
+It is negative. Also $1-c=s^2/(1+c)\le2s^2/3$ and
+$p(B+\sq C)>4/3$. Thus the normalized difference is nonpositive.
+The original product is at most $(1-p)(1-Bp)\le(1-p)(1-0.965p)$,
+as required in~\eqref{eq:mass}.

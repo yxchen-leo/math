@@ -1,0 +1,92 @@
+{
+  "slug": "planar-cosine-sums",
+  "title": "The optimal infimum of a planar cosine sum",
+  "short_title": "Planar cosine sums",
+  "area": "Analysis",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Sharp extremum and attainment",
+  "scope": "full",
+  "summary": "For any N ≥ 3 distinct unoriented unit directions, arbitrary phases and real weights with sum of squares one, the cosine sum takes a value at most −√3/2. The hexagonal triple, padded with zero weights, is optimal. Every optimizer attains its minimum, although some other sums do not.",
+  "references": {
+    "problem": "MO 209236",
+    "pull_requests": [
+      292928
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/mo-209236/",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "344f1035f5f452ac63df7271c663255e13bd86f4",
+        "branch": "codex/mo-209236-original-20261214"
+      }
+    ]
+  },
+  "source": {
+    "repository": "yxchen-leo/planar-cosine-sums",
+    "revision": "0e9431de23ba65028102552ed44c67ac06bf0908",
+    "release": "v1.2.0",
+    "release_revision": "0e9431de23ba65028102552ed44c67ac06bf0908",
+    "paper": "output/pdf/PlanarCosineSums.pdf",
+    "paper_sha256": "195860c2c180458e21dacec3472617f175444c7d35f59abfa394aab01999b8fa",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "PlanarCosineSumsClaim.optimum",
+      "PlanarCosineSumsClaim.hexagon",
+      "PlanarCosineSumsClaim.second_moment",
+      "PlanarCosineSumsClaim.no_minimum",
+      "PlanarCosineSumsClaim.pointwise",
+      "PlanarCosineSumsClaim.attainment",
+      "PlanarCosineSumsClaim.comparison",
+      "PlanarCosineSumsClaim.max_of_minima",
+      "PlanarCosineSumsClaim.max_guarantee",
+      "PlanarCosineSumsClaim.fourier_share"
+    ],
+    "registration": {
+      "id": "PALOMAR-2026-12-19-000034",
+      "version": 2,
+      "commit": "dd49e9ccb1340bb855366490bc9fb0c9cfb0f6c5",
+      "targets": [
+        "PlanarCosineSumsClaim.optimum",
+        "PlanarCosineSumsClaim.hexagon",
+        "PlanarCosineSumsClaim.second_moment",
+        "PlanarCosineSumsClaim.no_minimum",
+        "PlanarCosineSumsClaim.pointwise",
+        "PlanarCosineSumsClaim.attainment",
+        "PlanarCosineSumsClaim.comparison",
+        "PlanarCosineSumsClaim.max_of_minima",
+        "PlanarCosineSumsClaim.max_guarantee",
+        "PlanarCosineSumsClaim.fourier_share"
+      ]
+    },
+    "paper_url": "https://github.com/yxchen-leo/planar-cosine-sums/blob/0e9431de23ba65028102552ed44c67ac06bf0908/output/pdf/PlanarCosineSums.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "410f320eda264c61c921206c58bf629d43d1dc4fe0727f999701bc2125f2d402",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/planar-cosine-sums/paper.pdf",
+    "local_source": "preprints/planar-cosine-sums/tex/main.tex",
+    "pages": 11,
+    "materials": "preprints/planar-cosine-sums/materials.json",
+    "rights": "preprints/planar-cosine-sums/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "6bca79b78648f4db06f8e341d3dba82d1d11b2dd6b8170b724cde0238b80ddf2"
+    }
+  },
+  "lean": {
+    "config": "lean/ComparatorChallenges/PlanarCosineSums.json",
+    "metadata": "lean/Palomar/PlanarCosineSums/formalization.yaml",
+    "project": "lean",
+    "support_module": "Math.Analysis.PlanarCosineSums.PaperChecks"
+  },
+  "summary_zh": "在 N ≥ 3、允许零权重的原题条件下，最大下确界与最大可达最小值均为 −√3/2。每个最优配置都能取到最小值，一般配置可能取不到。",
+  "coverage": "Lean 覆盖主要定理、反例和两个推论。10 个独立目标之外，原库有 285 项辅助声明，另外 28 项计算引理可通过 PaperChecks 导入。Palomar v2 只独立对照了登记中的 10 个目标。"
+}

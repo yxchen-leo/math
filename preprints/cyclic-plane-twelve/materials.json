@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A cyclic obstruction in order twelve",
+      "bytes": 5468,
+      "sha256": "0143a0312d46857ea501c874ba26b00034098a0189305ad8862292e53e3db4b8"
+    }
+  ],
+  "index": "a2c3442ee466020205ff3494dbb0c0b50f45494460874c5bbcd95a5fb1b9c095",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "062dfc7adcd7b5fe34e2fab7e527b089fc912d9c2d8371ebfbdf369bcfd0960a",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 7497,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "Erdos723Cyclic.lean": "f5e44bdb0d0eeb0d7210cb57cdd411526d726f7b78e89fd7fac6e5ee9967631e",
+      "INDEX.txt": "83956445bbd7769c41c72ace5b26c62449f1e48057942e6d42ddb390f80316df",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "62635d4c2b2cb44d9142938154cf4b59a6a59d087f612478baa442d337b4da54"
+}

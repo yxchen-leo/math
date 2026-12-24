@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A counterexample to square Laurent factorization",
+      "bytes": 3606,
+      "sha256": "c945fe2ae78e9cfb55f751fcd335960181649bed6e54cd6ef6929c6e313acefc"
+    }
+  ],
+  "index": "8f1f1ff6765000157871b0fb737a76af940ff45f996b332a42822434f6c24059",
+  "computation": {
+    "files": {
+      "negative/example.py": "6b4e01d71f49aa310981b996df464fb053bc105d3175404dea1908d637855961"
+    },
+    "packed": {}
+  },
+  "guide": "c5967587b19c03a87e5a68341c3180bd858b324fe49be6cd9c1af516298d00df"
+}

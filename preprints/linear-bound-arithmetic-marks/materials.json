@@ -1,0 +1,28 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "递推中不同算术标记的线性下界",
+      "bytes": 2468,
+      "sha256": "b5a557ae7ee2991aa656ca4e2ca09cc39b50ea90a764b3fa8aaf236940e6b98c"
+    }
+  ],
+  "index": "0f2c1cf328f100fb1799d5d58838e32e9de9adfe7082986b5e1f2d86f0c9b38a",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3eda38c1d4c87a8453300d2b5026390f0aad93c2723f703bc64974a7b2970345",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 5177,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "4d645426e826dd14f8ae122e0441895b0e0319708bdabbd919c73e1f5d881c19",
+      "LinearMarks.lean": "6b009afc5f207f0b4b025f4710cc436c76384817b47a873646bd6f06edc4a525"
+    }
+  },
+  "guide": "250c4762b1a530a2bd57a3cbdb4171a76e71c794ea4dcfba02ac99fbd73cd8a1"
+}

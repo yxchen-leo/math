@@ -1,0 +1,93 @@
+\section{The leading harmonic tensors}
+
+Let $H_j$ be the space of all homogeneous polynomials of degree $j$
+in three real variables. Put $m_j=\dim H_j=\binom{j+2}2$ for $j\ge0$
+and $H_j=0$, $m_j=0$ for $j<0$. Write $\HH_j=\ker(\Delta|_{H_j})$.
+The identification between $H_n$ and symmetric tensors of order $n$
+is given by
+\begin{equation}\label{eq:tensor}
+ P_{n,b}=\sum_{i+j+l=n}\frac{n!}{i!j!l!}\,a_{ijl}\,x_1^ix_2^jx_3^l .
+\end{equation}
+The Laplacian contracts two slots and multiplies by $n(n-1)$.
+For a specific trace-free tensor give the coefficients with zero
+or one index in the third direction, then use the trace to define
+all remaining components. We use the integers
+\begin{equation}\label{eq:recurrence}
+ a_{ijl}=
+ \begin{cases}
+  (b+(n+1)l+i)!,&l=0,1,\\
+  -a_{i+2,j,l-2}-a_{i,j+2,l-2},&l\ge2 .
+ \end{cases}
+\end{equation}
+In particular $P_{n,b}\in\HH_n$. Throughout,
+\[
+ k=20,\qquad P=P_{20,0},\qquad Q=P_{21,41}.
+\]
+
+Write $P_i=\partial_i P$. The effect of a coordinate variation $F$
+on $P$ is $\nabla P\cdot F$. We need the trace of this variation,
+and sometimes the variation itself. Accordingly put
+\[
+ J_d:H_d^3\longrightarrow H_{k+d-1},\quad J_d F=\nabla P\cdot F,
+ \qquad L_d=\Delta J_d:H_d^3\longrightarrow H_{k+d-3}.
+\]
+
+\begin{lemma}\label{lem:ranks}
+For the pair $(P,Q)$ above the following assertions hold.
+\begin{enumerate}
+\item The Hessian entries $P_{ij}$, $i\le j$, have only the trace
+relation, up to scalar multiples.
+\item The kernel of $L_2$ consists of the fields
+\[
+ B_a=r^2a-\theta(a\cdot x)x,\qquad
+ \theta=2+1/k,\qquad a\in\R^3 .
+\]
+\item For $3\le d\le23$, the kernel of $L_d$ consists precisely
+of $B\nabla P$ with $B$ skew-symmetric and its entries in $H_{d-k+1}$.
+The parameter $B$ is unique.
+\item The three first partials of $Q$ are independent modulo
+$\im L_3$, and $Q\notin\im L_4$. The two polynomials $P^2$ and
+$\Delta(Q^2)$ are independent modulo $\im L_{23}$.
+\item $J_{36}$ maps onto $H_{55}$.
+\end{enumerate}
+\end{lemma}
+
+We give the finite proof in Section~\ref{sec:compute}. All five
+assertions persist on a nonempty Zariski open subset of
+$\HH_{20}\times\HH_{21}$. Indeed, as shown there, it suffices
+that finitely many specified minors be nonzero. Their entries are
+polynomials in the tensor components. The first four assertions
+alone will suffice for the reciprocal.
+
+\subsection{Realizing the tensors}
+Take the value and normal derivative of $1+P+Q$ on $x_3=0$
+as Cauchy data for \eqref{eq:yam}. The equation can be solved for
+$\partial_3^2u$ with an analytic right hand side involving only
+derivatives of order at most two and with fewer than two indices
+in the third direction. The Cauchy--Kovalevskaya theorem \cite{CK}
+gives an analytic solution on a neighborhood of zero. Since $u(0)=1$,
+it is positive on a sufficiently small open ball.
+
+Write $z=u-1$. Use subscripts for homogeneous Taylor terms and
+$O_j$ for a smooth germ vanishing to order at least $j$.
+Define
+\[
+ \LL=\Delta-\tfrac12\Omega D+3\Omega^2,\qquad
+ b_j=j/2-3,\qquad c=15/2.
+\]
+Then
+\begin{align}
+ z&=P+Q+R+S+O_{k+4},
+          & R&=z_{k+2},\quad S=z_{k+3},\label{eq:jets}\\
+ \LL z&=-c\Omega^2z^2+O_{3k},
+          &\Delta R&=b_k P,\quad\Delta S=b_{k+1}Q.\label{eq:PDE}
+\end{align}
+To see this, first expand
+$\LL z=-\frac34\Omega^2(10z^2+10z^3+5z^4+z^5)$.
+A first nonzero term below degree $k$ would be harmonic and
+have zero polynomial Cauchy data, which is impossible by the
+trace recurrence. At degrees $k,k+1$ the terms are harmonic
+with the data of $P,Q$. Finally, $\Omega-1=O_2$ yields the two
+equations for $R,S$. In particular the proof below applies equally
+to any smooth solution with the same two leading terms. No special
+choice of higher Cauchy data will be needed.

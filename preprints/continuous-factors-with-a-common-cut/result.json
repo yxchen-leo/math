@@ -1,0 +1,31 @@
+{
+  "slug": "continuous-factors-with-a-common-cut",
+  "title": "Continuous factors for an integral operator with a common cut",
+  "short_title": "Continuous factors with a common cut",
+  "area": "Analysis",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A restricted projective tensor norm on strips approaching the terminal edge characterizes the continuous real kernels that factor through two integrations with the same moving cut. The construction controls the factorization cost from both sides.",
+  "summary_zh": "在趋近末端边界的条带上，用受限投射张量范数刻画可经两次具有同一移动截点的积分分解的连续实核，并给出代价的双边估计。",
+  "coverage": "内层积分上限采用提问者确认的 x。正文另给出远离末端边界时的模连续性判据。",
+  "references": {
+    "problem": "MO 88611",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "a9e82ade6da60e222164738997ba8908ec39c624",
+        "branch": "codex/research-mo-88611"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/continuous-factors-with-a-common-cut/paper.pdf",
+    "local_source": "preprints/continuous-factors-with-a-common-cut/tex/main.tex",
+    "pages": 9,
+    "paper_sha256": "7eb2f395bbe5c343a40dffcaf74b6e6db292a31b7313d1913698a066f9c07d84",
+    "materials": "preprints/continuous-factors-with-a-common-cut/materials.json"
+  }
+}

@@ -1,0 +1,126 @@
+\section{Finite verification of the tensor conditions}\label{sec:compute}
+
+We prove Lemma~\ref{lem:ranks}. This part is computer-assisted.
+All entries are integers. For each required lower bound we give a
+minor that is nonzero modulo $127$. A minor detected in this way is
+nonzero over $\R$. All upper bounds will be over $\R$.
+
+\subsection{Matrices and ordering}
+Use monomial bases ordered by increasing lexicographic order on
+exponent triples $(i,j,l)$. Start with the following two matrices.
+\begin{enumerate}
+\item The Hessian matrix has the six columns $P_{ij}$ for ordered
+pairs $1\le i\le j\le3$, in lexicographic order.
+\item The quartic test has the thirty columns $x^\alpha P_i$ for
+$i=1,2$ and $|\alpha|=4$, ordered by $i$ first and then by $\alpha$.
+\end{enumerate}
+For $2\le d\le23$ use the $3m_d$ columns
+$\Delta(x^\alpha P_i)$ with $i=1,2,3$ and $|\alpha|=d$, again
+ordered first by $i$. Append in order the three first partials of
+$Q$ for $d=3$, the single column $Q$ for $d=4$ and the pair
+$P^2,\Delta(Q^2)$ for $d=23$. Denote these possibly augmented matrices
+by $M_d$. Finally for $J_{36}$ take the $2109$ columns $x^\alpha P_i$
+for $i=1,2,3$ and $|\alpha|=36$, with the same ordering.
+
+\subsection{Elimination rule}
+The following deterministic rule specifies the minor for each
+matrix without a long list of row and column indices. Compute entries
+from \eqref{eq:tensor}--\eqref{eq:recurrence} and ordinary polynomial
+differentiation and multiplication over $\FF_{127}$. Start with no
+stored pivot columns, $r=0$, $b=1$. For each column $v$ in the given
+order, repeat the following steps until advancing to the next column.
+\begin{enumerate}
+\item If $v=0$, advance to the next column.
+\item Otherwise let $j$ be its first nonzero row and put $a=v_j$.
+If the normalized pivot $w_j$ is already stored, replace $v$ by
+$v-a w_j$ and repeat.
+\item If there is no pivot at $j$, set $w_j=a^{-1}v$, replace
+$(r,b)$ by $(r+1,ab)$ and advance to the next column.
+\end{enumerate}
+In the second step the first nonzero index strictly increases
+unless the column vanishes. The successful columns and their pivot
+rows, both listed in order of discovery, specify a square minor
+of size $r$ with determinant $b$. Indeed, subtraction uses only
+previous successful columns, and every new pivot column vanishes
+on earlier pivot rows of smaller index. If a previously used row of
+larger index has a nonzero entry in the new column, the pivot
+submatrix need not be triangular in order of discovery. Permute the
+reduced columns and their corresponding rows by the same permutation
+to order the pivots numerically. This gives a triangular matrix with
+the original pivot entries on the diagonal and preserves the
+determinant.
+
+For a direct implementation no rational division is needed.
+At a nonzero pivot $a$ one may use $a^{125}$ for the inverse
+in $\FF_{127}$. Derivatives multiply a coefficient by its exponent
+and decrease that exponent by one. Products use addition of exponent
+triples and convolution of the corresponding coefficients. Thus all
+operations can be performed on residues between $0$ and $126$.
+The table reports the row count, the size of the chosen minor and
+its nonzero residue.
+
+\begin{center}
+\begin{tabular}{lrrr@{\hspace{2.5em}}lrrr}
+\hline
+Test & Rows & $r$ & $b$ & Test & Rows & $r$ & $b$\\
+\hline
+Hessian &190&5&34 & $M_{13}$ &496&315&84\\
+Quartics&300&30&94 & $M_{14}$ &528&360&31\\
+$M_2$ &210&15&5 & $M_{15}$ &561&408&106\\
+$M_3$ &231&33&118 & $M_{16}$ &595&459&113\\
+$M_4$ &253&46&123 & $M_{17}$ &630&513&122\\
+$M_5$ &276&63&39 & $M_{18}$ &666&570&111\\
+$M_6$ &300&84&57 & $M_{19}$ &703&627&25\\
+$M_7$ &325&108&66 & $M_{20}$ &741&684&28\\
+$M_8$ &351&135&15 & $M_{21}$ &780&741&43\\
+$M_9$ &378&165&118 & $M_{22}$ &820&798&99\\
+$M_{10}$ &406&198&23 & $M_{23}$ &861&857&124\\
+$M_{11}$ &435&234&105 & $J_{36}$ &1596&1596&47\\
+$M_{12}$ &465&273&21 & & & &\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Real upper bounds}
+The Hessian columns have a trace relation, so their rank is five.
+For $L_2$ Euler's formula gives
+\[
+ J_2B_a=r^2\partial_aP-\theta k(a\cdot x)P,\qquad
+ L_2B_a=(4k+2-2\theta k)\partial_aP=0 .
+\]
+The map $a\mapsto B_a$ is injective, as seen by evaluating at
+nonzero $x\perp a$. This yields the bound $18-3=15$ on the rank,
+attained by the table.
+
+For $3\le d\le23$ all fields $B\nabla P$ in the third assertion
+of Lemma~\ref{lem:ranks} are killed even by $J_d$. To see that
+$B\mapsto B\nabla P$ is injective, note $d-k+1\le4$. The quartic
+test excludes any nonzero relation $uP_1+vP_2=0$ with $u,v$ of
+equal degree at most four, by multiplying up to degree four.
+The third component of $B\nabla P=0$ therefore gives
+$B_{31}=B_{32}=0$. Skew-symmetry and $P_1\ne0$ give $B_{12}=0$.
+This proves
+\[
+                        \operatorname{rank} L_d\le 3m_d-3m_{d-k+1}.
+\]
+The entries $r$ in the table equal this bound plus the number of
+appended columns at every such $d$. Hence each upper bound is
+attained, and all the claimed quotient classes are independent.
+Full row rank for $J_{36}$ proves the last assertion.
+
+\subsection{Reproduction and a separate check}
+From the root of the accompanying directory run
+\texttt{python record/verify.py --plain} for the first twenty-four
+tests and \texttt{python checks/extension.py --plain} for $J_{36}$.
+Both commands use integer lists and the standard library of Python
+3.9 or later. Omitting the option selects a faster implementation
+with the same pivots. A separate NumPy implementation in
+\texttt{checks/independent.py} uses the prime $1009$. It constructs
+the coefficients directly by
+\[
+ a_{ij,2u+r}=(-1)^u \sum_{v=0}^u\binom uv
+                   (b+(n+1)r+i+2v)!,\qquad r=0,1,
+\]
+uses different monomial and column orders, and eliminates by rows.
+It recovers the same twenty-five ranks. Only the first field is
+needed for the proof.

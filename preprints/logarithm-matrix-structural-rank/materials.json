@@ -1,0 +1,67 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "对数矩阵的结构秩与有理零块",
+      "bytes": 8326,
+      "sha256": "8e11480b53aa1a4ca56bc8a72e87050be5f2006956d7d17f7c16b0cbfc37383c"
+    },
+    {
+      "file": "02.md",
+      "title": "奇异矩阵空间的共同零系数",
+      "bytes": 1449,
+      "sha256": "c2f83bcf239660562de7c9b0bd07ae3c4971470df88ffb081f367e33c31bb743"
+    },
+    {
+      "file": "03.md",
+      "title": "Rational zero blocks in logarithm matrices",
+      "bytes": 3082,
+      "sha256": "26a860465ae8207a163cea769c38a1a422c93d36fafa8cc3a0c3f2630500b7b9"
+    }
+  ],
+  "index": "bbffdacf566229e03bb40d0f8abca5fd0e737e38f74e6c850442e704277c15b7",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "7b3b0effd7dcd32822fa3a472b6cb07d268fb6725f0287a98930d5ce3d461322",
+    "lean": 13,
+    "module_headers": 0,
+    "bytes": 30176,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.PadicLogarithms.Log.Basic",
+      "OAI.NumberTheory.Transcendence.PadicLogarithms.Theorems",
+      "OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence",
+      "OAI.NumberTheory.Transcendence.Shared.Logs",
+      "OMAReductions.R_arxiv_2408_08178_R1",
+      "OMAReductions.R_arxiv_2408_08178_R1_H1_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "GenericLogRank.lean": "fd1b10018498f78d22a08c842fd6cc25b9492acdf6102546d29b2bc20fa852b5",
+      "H2/arxiv-2408.08178.R1.H1.R1.H2.lean": "d4de0e5c7b1640e43fe1ab668a8660d1f0648089c2dcc17d6fb7221c9d0c3f33",
+      "INDEX.txt": "93e656fbbcf9839117f059dc8faa7b6bfbcbc6071003fd1061b5e23126d877e2",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LogMatrixResults.lean": "733a85917465b6cb03915787ce1792fdce07791ad5c5011b3449755679df771c",
+      "LogStructuralRank.lean": "7880640d39f136d4818e807d5a223094e1cef37096af26ea3d11e0442a49f470",
+      "LogZeroBlock.lean": "99190bc68bbfa04d0c9d11628fb15f0de815267b5af7e1962ac7cace61490c1f",
+      "MatrixSpecialization.lean": "bd47caebf19d81dd4832f3514207b93ef3e6db9d96ea83b3480d2d3d4b118508",
+      "RankByMinors.lean": "bab7665da5d69a20574148c5adf24de9723d5ec09442c72430c57063b5963db9",
+      "RankTransfer.lean": "75b2021ffc86623d91ee9e0448df9234cc4295c6051a7b2342990a8105d6e5bb",
+      "SingularSpace.lean": "b0d52f673940842724b05b73ea31a47a04061d4f856dd13f04f83e29b0082f96",
+      "TangentMinor.lean": "c6be7bcd5b7a7a4eda52484638cd311e84c3b8e6021544dae2046607f95f71a6",
+      "TangentSpace.lean": "7b39a53d56f863796e19545fa9863037b5ea7fe54ab61d8231bae0e2ce5d0d8b",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "核验/Results.lean": "e335e7e95ec056ae569b3bf112357b389cc79a0547885bd67ba8407241acbb43",
+      "正式证明/MatrixCoefficient.lean": "4384c81635d8ab8a2356c2b7b59f07872aaf03f62899deb8e76b8a01cf8e2f7c"
+    }
+  },
+  "computation": {
+    "files": {
+      "核验/example.py": "51dc292e0ae7ed7b018a8efbfc63e59b54b046e7676e71426c0068097b8752e7"
+    },
+    "packed": {}
+  },
+  "guide": "8c7d65c3d64ba5fc3829e2c8bfb53352652a19cf48190a6f664ffa637fd44f74"
+}

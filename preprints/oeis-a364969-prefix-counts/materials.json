@@ -1,0 +1,36 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A364969 的前缀频次",
+      "bytes": 3405,
+      "sha256": "429dae1040dce98ebd857a96bab7aa14edd736b29f865600f9122452d9165a6f"
+    }
+  ],
+  "index": "350637972a6865ebdca399b3a5794d4396557d0d3cc4520fc3a59eb32a77fd23",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f93385ca9c5c17b76d4e18a6ab3c4876fbe2ef7fa77f926e7467e0b006fd51e2",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 8169,
+    "imports": [
+      "OMAReductions.R_oeis_a364969_R1_H2_R1_H1_R2"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "64bb98529c4ea97ca261a7bef97b52da19f089a8fabd84adf13b75a4b57c1773",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "VisitTwo.lean": "5e87a5ccc37871755fdc0c8a4d6382bde1e3d335a7aec998beea878598cf0ab1"
+    }
+  },
+  "computation": {
+    "files": {
+      "simulate.py": "b06e66b7c56315a506c12474a2386c94bd0415cdc3f150edfe925ee81a335506"
+    },
+    "packed": {}
+  },
+  "guide": "6a1e0442b526d156f18fdf3f75de487ce5caeb3e45a0b9ae56e12e61396f2e1a"
+}

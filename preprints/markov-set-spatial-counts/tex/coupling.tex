@@ -1,0 +1,138 @@
+\section{A single Gaussian field and the passage off the grid}
+For a function $f:[0,N]\to[0,1]$ set
+\[
+ H_N(f)=\sum_{i=1}^N\big(\ind_{\{U_i\le f(i)\}}-
+             \ind_{\{V_i\le f(i)\}}\big),\qquad
+ J_N(f)=\sqrt2\int_{(0,N]\times[0,1]}
+     (\ind_{\{u\le f(s)\}}-f(s))\, W(\dd s,\dd u).
+\]
+For $f(s)=xs/m$ up to $m$ and zero afterwards these are $Z_m(x)$ and
+$G(m,x)$. We use zero throughout for $m=0$.
+
+\begin{lemma}\label{lem:joint}
+There is one coupling for all dyadic $N$ such that, for every
+deterministic $f:[0,N]\to[0,1]$ of total variation at most two,
+\[
+ \E |H_N(f)-J_N(f)|\le C N^{9/20}.
+\]
+The constant is uniform in $f$. The expectation here is taken for a
+fixed function, before any maximization.
+\end{lemma}
+\begin{proof}
+Partition the half-line into $(0,1]$ and $(M,2M]$ for
+$M=1,2,4,\ldots$. In each such block of length $M$ take
+$d=2^{\lfloor(\log_2 M)/10\rfloor}$, $q=M/d$. Make $d$ time
+intervals of length $q$, each with $q$ integer slots, and $d$
+spatial bins of width $1/d$.
+
+For each time interval and color, independently extend the sequence
+of $q$ marks by infinitely many uniforms and take a fresh independent
+count of law $\Pois(q)$. Use the first that many entries for the
+Poissonized array. Over all bins and times the resulting signed cell
+counts $\xi$ are independent differences of $\Pois(\lambda)$ variables,
+$\lambda=q/d$. Couple each to a standard normal by
+Lemma~\ref{lem:brownian}, independently given the cell counts.
+This is implemented by the conditional law of the normal given the
+integer $\xi$ in that lemma. For each cell assign its white-noise
+integral to be $\sqrt\lambda$ times that normal. Complete the white
+noise by independent Gaussian coordinates orthogonal to constants
+inside the cells. As the cell normals are unconditionally independent,
+this gives the required marginal white noise. Nothing depends on the
+test function or the final horizon.
+
+On each time interval replace $f$ by its right-endpoint value rounded
+down to the nearest bin endpoint. Call the result $f_0$. On this block
+the sum of absolute changes on the slots and the integral of absolute
+changes are each at most $3M/d$, by total variation. The two original
+centered functionals, restricted to this block, therefore incur
+expected absolute errors $O(\sqrt{M/d})$ each. This follows by
+independent variances for the marks, and the Gaussian isometry for the
+integral. No independence between the functionals is needed.
+
+For the step function subtract the threshold from each indicator
+separately, which leaves the two-color difference unchanged in
+the fixed array. In switching to a Poisson count $P$ of mean $q$ the
+expected absolute change per color and time interval is at most
+$\E\sqrt{|P-q|}\le q^{1/4}$ by conditioning on $P$. In the Poissonized
+difference, a bin below the threshold $z$ carries coefficient $1-z$
+and a bin above it coefficient $-z$. The same coefficients multiply
+the Gaussian cell masses in $J_N(f_0)$. The expected absolute error
+over this block is thus bounded by
+\[
+ C\left(\sqrt{M/d}+d q^{1/4}
+          +d^2(1+\lambda^{1/4})\right)\le C' M^{9/20}
+\]
+by the cell coupling. The unit interval is treated as a block of
+length one. Summing the geometric bound over complete blocks proves
+the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:mod}
+The centered Gaussian field in~\eqref{eq:G} has a continuous version.
+The field $G(Nt,x)/\sqrt N$ on the unit square has the same law as
+$G(t,x)$. For $0<\delta\le1/2$ the latter satisfies
+\[
+ \E\sup_{\|p-q\|_\infty\le\delta}|G(p)-G(q)|
+       \le C\sqrt{\delta\log(2/\delta)}.
+\]
+\end{lemma}
+\begin{proof}
+Scaling follows from the control measure. The squared increment
+distance between $(t,x)$ and $(s,y)$ is bounded by
+$C(|t-s|+|x-y|)$ by integrating the absolute difference of the two
+ramp functions, extended by zero. Indeed a height change costs at
+most $|x-y|$, and for $s\le t$ the common part of a time change costs
+at most $(t-s)/2$ with tail length $t-s$. At mesh $2^{-j}$ the maximum
+over neighboring grid increments has expectation
+$O(\sqrt{(j+1)2^{-j}})$ by the Gaussian tail and the $O(4^j)$ pairs.
+Include diagonals among neighbors. Approximate each point by nested
+grid roundings and sum from the level comparable to $\delta$ to
+infinity, using a bounded number of neighboring edges at the first
+level. The finite sum of expectations also gives almost sure uniform
+continuity on the dyadic points, hence the continuous version.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+Take dyadic $N$, $L=\log N$, $D=\lceil L^6\rceil$ and the mesh
+$m_j=\lfloor Nj/D\rfloor$, $x_k=k/D$ for $0\le j,k\le D$. On this
+mesh, Lemma~\ref{lem:residual} and a union bound give almost surely
+for all sufficiently large dyadic $N$
+\[
+ \max_{j,k}|\K_{m_j}(x_k)-\cm_{m_j}(x_k)-Z_{m_j}(x_k)|
+       \le C\sqrt N L^{-a}.
+\]
+Indeed $O(L^{12})\exp(-cL^\gamma)$ is summable over these $N$.
+Lemma~\ref{lem:joint} and Markov's inequality give the same assertion
+for replacing $Z$ by $G$ since $O(L^{12+a}N^{-1/20})$ is summable.
+Lemma~\ref{lem:mod} and Markov's inequality show that differences of
+$G$ between mesh neighbors and any point of their cell are also
+$O(\sqrt N L^{-a})$ almost surely. The corresponding probabilities
+are $O(L^{a-3}\sqrt{\log L})$, again summable.
+
+We detail the interpolation of the random count, since counts in a
+proper spatial prefix can decrease in time. For
+$m_j\le m\le m_{j+1}$, $x_k\le x\le x_{k+1}$,
+\eqref{eq:timeinc}--\eqref{eq:spaceinc} give
+\begin{align*}
+ \K_m(x)&\ge\K_{m_j}(x_k)+S_{(m_j,m]}(x_k),\\
+ \K_m(x)&\le\K_{m_j}(x_{k+1})+\K_{(m_j,m_{j+1}]}([0,1]).
+\end{align*}
+Uniformly over all these blocks and mesh heights the absolute signed
+partial sums are $O(\sqrt N L^{-a})$ almost surely for large dyadic
+$N$, by the exponential maximal inequality for bounded independent
+centered increments, with block length at most $2N/D$. The upper
+block counts satisfy the same bound. Indeed their expectations are
+$O(\sqrt{N/D}\log N)$ by Lemma~\ref{lem:growth}, and bounded differences
+controls the upper tails. In both estimates the union probabilities
+are $O(D^2\exp(-cL^{6-2a}))$. The two bracketing means differ from
+$\cm_m(x)$ by $O(\sqrt{N/D}\log N)$ by taking expectations in
+\eqref{eq:timeinc}--\eqref{eq:spaceinc} and applying the same growth
+bound to the thin spatial strips. The estimates at the corners and
+the Gaussian modulus now give the desired bound on the full rectangle.
+
+The error in switching from the auxiliary to the original centered
+process is bounded by two. For arbitrary $n$ use the next dyadic $N$
+and the same modulus estimate for changes of time by at most one.
+All estimates hold simultaneously for a countable sequence of
+exponents approaching $3/16$ from below, proving the stated range.
+\end{proof}

@@ -1,0 +1,50 @@
+\section{Exact arithmetic for the analytic estimates}\label{s:arith}
+All computations in this section reduce to rational arithmetic. They are small enough to reproduce with the accompanying file \texttt{polynomials.py}. The file \texttt{scalar\_checks.py} also checks the endpoint estimates in Sections~\ref{s:pair}--\ref{s:moment}.
+
+\subsection*{Positivity on a compact interval}
+For a polynomial $P$ of degree $d$, write
+$P(-1+7(j+z)/128)=\sum_i c_{j,i}z^i$ for $j=0,\ldots,63$ and
+$0\le z\le1$. The 64 subintervals cover $[-1,5/2]$. Put
+\[
+ B_{j,k}=\sum_{i=0}^k c_{j,i}\frac{\binom{k}{i}}{\binom{d}{i}}\qquad(0\le k\le d).
+\]
+The binomial theorem gives
+\[
+ \sum_i c_{j,i}z^i=\sum_k B_{j,k}\binom{d}{k}z^k(1-z)^{d-k}.
+\]
+The basis functions on the right are nonnegative on $[0,1]$ and sum
+to one. The table gives $\lfloor10^6\min_{j,k}B_{j,k}\rfloor$ for
+each polynomial.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Polynomial & Lower bound in millionths\\ \midrule
+$q$ & $622878$\\
+$D$ & $3930$\\
+$h$ & $72$\\
+$A-Gh+tH$ & $6306$\\
+$9/4-11(1+t)/20-(5/2-t)q$ & $12687$\\ \bottomrule
+\end{tabular*}
+\end{center}
+Multiplying the fifth polynomial by $1+t\ge0$ gives the upper bound
+on $G$ in~\eqref{eq:defect}. Direct substitution in
+$G'(5/2)=-(7/2)q(5/2)$ gives $-5/2<G'(5/2)<0$, as used in the
+critical-point case of Section~\ref{s:grad}.
+
+\subsection*{The three-displacement comparison}
+For $T$ and $s_0$ of Section~\ref{s:pair}, set
+\[
+ Q(t)=T(s_0)+T'(s_0)(t-s_0)
+       +\frac{1-T(s_0)+s_0T'(s_0)}{s_0^2}(t-s_0)^2.
+\]
+Exact division of $Q-T$ by $t(t-s_0)^2$ gives a cubic with zero remainder. In its Bernstein representation on $[0,1]$ the smallest coefficient is at least $2099342/10^6$. Thus $Q\ge T$, and direct substitution yields $(1+2T(s_0))/3<-13/40$.
+
+\subsection*{Trigonometric bounds}
+Using adjacent Taylor sums of degrees $10,12$ for cosine and $11,13$ for sine, whose tails alternate with decreasing magnitudes at $1.9$, gives
+\[
+ -0.32330<\cos(1.9)<-0.32328,\qquad
+ 0.94629<\sin(1.9)<0.94631 .
+\]
+Write $X=\cos R+2\cos(R/2)$ and $Y=2\sin(R/2)-\sin R$. Double angles give $-1.4376<X<-1.4374$ and $2.5044<Y<2.5047$. Since $B=(X+\sq Y)/3$, $C=(Y-\sq X)/3$ and $1.73205<\sq<1.73206$, this proves the bounds on $B,C$ used in Section~\ref{s:pair}.

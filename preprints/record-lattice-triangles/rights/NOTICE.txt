@@ -1,0 +1,47 @@
+Record indices for congruence classes of lattice triangles
+Copyright 2026 Chen Yanxi
+
+Original software, including the Lean files, scripts and computation code,
+is licensed under the Apache License, Version 2.0 (LICENSE). The numeric
+outputs in computations/ were recomputed with the accompanying programs.
+To the extent rights attach to the original computation outputs, they are
+also offered under the Apache License, Version 2.0.
+
+The manuscript, figures, TeX sources in paper/ and typeset PDF in output/pdf/
+are copyright 2026 Chen Yanxi. All rights reserved. The software license
+does not extend to the paper or the paper-source archive.
+
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+https://github.com/lefttosolve2/open-math-agents
+The original Lean contributions are available under Apache-2.0. AlfredMelson
+contributed the problem statement (PR 111678). The reduction by para1lel
+(PR 297652) supplies the ray parametrization, table and record argument.
+GridSpec, GridToRay, RayData, AssembleRecords and Challenge contain
+adaptations. Sequence and RecordResults add proofs about the sequence
+and the strict comparison. The
+standalone development changes imports, splits definitions and arguments,
+exposes intermediate results and removes the original problem placeholder.
+The finite proof in PR 311866 was contributed by yxchen-leo and is adapted
+in RayCount and RayTable. The second reduction in PR 312541 by the
+same contributor is adapted in RangeSpec and RangeBridge. See
+verification/provenance.json for source links.
+The upstream NOTICE is reproduced in lean/UPSTREAM-NOTICE.txt.
+
+The original conjectures and numerical sequences are due to Felix Huber.
+https://oeis.org/A372915
+https://oeis.org/A372915/b372915.txt
+https://oeis.org/A372916
+OEIS materials, where used, remain credited to the OEIS Foundation Inc.
+and the respective contributors under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+The formal definitions and expository formulations are adapted to this
+manuscript. No OEIS b-file is distributed here.
+
+Verification and build tools include code reused or adapted from
+Chen Yanxi, powers-of-two-traces and planar-cosine-sums, Apache-2.0.
+https://github.com/yxchen-leo/powers-of-two-traces
+https://github.com/yxchen-leo/planar-cosine-sums
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0
+The computation driver, Lean configuration and TeX packaging target this
+project. The external dependencies retain their respective licenses.

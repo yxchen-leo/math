@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A trace inequality for three positive semidefinite matrices",
+      "bytes": 4584,
+      "sha256": "ae2bb76d6e1b9f3450cbce8735a86359317f9190e8b18fc5c88a6b90c00e10af"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 431996　非交换半正定矩阵的迹不等式",
+      "bytes": 6281,
+      "sha256": "c06d93438f79474420bc9dc547497be6f4ef41a0b24e94b37f449a4e1c6990ca"
+    },
+    {
+      "file": "03.md",
+      "title": "The sharp constant in MathOverflow 431996",
+      "bytes": 9981,
+      "sha256": "fdb0dede2d6366273394c8e28dab3375353a15a7e6febd588430d5fd3c75d679"
+    }
+  ],
+  "index": "24e7c09b09beeabc6c8d57840d1545c898d48416be391e1d1f4512b981152728",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "9cd97b6000bba5fd62f4c87c93537c20c98b355bb4534d10f0c5154a1a87be5d",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 13155,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "24dc08eb47e6bd4fcc6e6884c32751cdf24b950f9594f68fca2f678dec9f70f4",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MO431996.lean": "120c1d47832bb91275f1d591a61f47c044a3c78df1c6f2bdbdbf1619f259d63f",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "132ca1346d8514c1d59e07d2137e96d9b24b22fd331e0d3ae5fde9de4f477aa4"
+}

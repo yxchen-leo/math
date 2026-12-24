@@ -1,0 +1,99 @@
+\section{What changes at the terminal edge}\label{sec:edge}
+
+Let $G$ satisfy the two vanishing conditions in
+Theorem~\ref{thm:criterion}. A necessary condition visible in the
+supremum norm is the existence of $a\in C(I)$ with $a(1)=0$ such that
+\begin{equation}\label{eq:weak}
+ \lim_{x\uparrow1}\ \sup_{v\le x}|H(x,v)-a(v)|=0 .
+\end{equation}
+Here is the sharp regularity threshold for upgrading this test.
+
+\begin{theorem}\label{thm:edge}
+If $G$ is Lipschitz in $x$ uniformly in $v$, then
+\eqref{eq:weak} is sufficient for continuous factors.
+For every modulus $\omega$ as in Section~\ref{sec:mod} with
+$\omega(t)/t$ unbounded, there exists a kernel of joint modulus
+$O(\omega)$ satisfying the vanishing conditions and~\eqref{eq:weak}
+with $a=0$, but admitting no continuous factors. One may further
+require $\sup_n p_n(H)<\infty$, and that $G$ be a uniform limit
+of kernels with uniformly bounded factorization cost.
+\end{theorem}
+
+\begin{proof}
+Suppose first the Lipschitz constant is $D$. Extend $H$ above the
+diagonal by the same formula $G(x,v)/(1-x)$ for $x<1$, so it vanishes
+there. The equality $G(1,v)=0$ gives $|H|\le D$. Since $a(1)=0$,
+condition~\eqref{eq:weak} implies
+$M_n=\|H-a\|_{\infty,I_n\times I}\to0$, where the extra
+subscript indicates restriction to the rectangle.
+For $x,y\in I_n$ the identity
+\[
+ H(x,v)-H(y,v)
+ =\frac{G(x,v)-G(y,v)+(x-y)H(y,v)}{1-x}
+\]
+bounds the Lipschitz constant on that strip by $4D/h_n$.
+Its first interval has length at most $2h_n$.
+Lemma~\ref{lem:interp} now gives
+\[
+ p_n(H-a)\le 2M_n+
+ K_0\sum_{r\ge0}2^{r/2}\min(2M_n,8D2^{-r}).
+\]
+The bound is finite for each $n$ and tends to zero by dominated
+convergence. This proves sufficiency.
+
+For the converse take $q_k=2^k$, $k\ge1$. Choose dyadic
+$h_{n_k}$, denoted by $h$ in the $k$th construction, with
+$n_1\ge3$, $n_{k+1}\ge n_k+4$ and
+\[
+ \sqrt{q_k}\le\omega(h)/h.
+\]
+Such scales exist by~\eqref{eq:subadd} and the unbounded ratio.
+In the rectangle
+\[
+ [1-h,1-3h/4]\times [1/8,1/4]
+\]
+divide each interval into $q=q_k$ equal parts and on each part use
+a triangular hat of height one with zero endpoint values. Denote
+the columns of hats by $a_k,b_k$, extended by zero everywhere else.
+Set
+\[
+ G_k(x,v)=\frac{h}{\sqrt q}\,
+             a_k(x)^{\mathsf T}W_q b_k(v),\qquad
+ G=\sum_{k\ge1}G_k .
+\]
+The rectangles are disjoint in $x$. Each summand has norm at most
+$h/\sqrt q$ and Lipschitz constant at most $24\sqrt q$ in the
+maximum metric. For the latter bound, the slopes in $x$ and $v$
+are at most $8\sqrt q$ and $16h\sqrt q$ respectively, using at
+most one nonzero hat in the other variable. For a distance
+$\delta\le h$ the Lipschitz estimate and~\eqref{eq:subadd} give
+an increment of at most $48\omega(\delta)$. For $\delta>h$ use
+$2h/\sqrt q\le2\omega(h)$. At most two summands matter for each
+pair of points. Thus $G$ has the asserted joint modulus. It is zero
+above the diagonal and at the terminal edge, and satisfies
+\eqref{eq:weak} with $a=0$ since $|G_k|/(1-x)\le4/(3\sqrt q)$
+on its support.
+
+The peak table in $D_{n_k}$ for $H$ is $W_q/\sqrt q$ with its rows
+multiplied by $h/(1-x_i)\ge1$. The dual test of
+Section~\ref{sec:tables} gives $p_{n_k}(H)\ge1$. Thus
+\eqref{eq:tail} fails. Yet each strip meets at most one rectangle,
+by the separation of the scales. On the full square the corresponding
+normalized term has a Hilbert pairing with factors
+\[
+ \frac{h\,a_k(x)}{1-x},\qquad W_q b_k(v)/\sqrt q
+\]
+of norms at most $4/3$ and one, with the first vector zero at $x=1$.
+Lemma~\ref{lem:hilbert} bounds $p_n(H)$ by $4K_0/3$ on every strip.
+Finite partial sums satisfy~\eqref{eq:tail} because they vanish on
+all sufficiently late strips. Their factorization costs are uniformly
+bounded by~\eqref{eq:cost}, and they converge uniformly to $G$.
+\end{proof}
+
+Thus control of finite tables and loss of control near the terminal
+edge give distinct obstructions. Proposition~\ref{prop:gaps} has
+infinite projective norm on one fixed strip. The construction in
+Theorem~\ref{thm:edge} keeps all these norms bounded, but the
+normalized tail fails to vanish in them. For instance one can take
+$\omega(t)=t\log(\ee/t)$, whose example has every joint H\"older
+exponent strictly below one.

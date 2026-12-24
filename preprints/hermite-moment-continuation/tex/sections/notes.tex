@@ -1,0 +1,79 @@
+\clearpage
+\section*{Verification and provenance}
+
+\paragraph{Reproduction.}
+The main computation uses Python 3.13 and \textcode{python-flint}~0.9.0.
+Run the script \textcode{verify.py} in the \textcode{computations} directory with assertions enabled.
+The function \textcode{initial} implements Lemma~\ref{lem:init},
+\textcode{check\_budget} implements Proposition~\ref{prop:comparison},
+and \textcode{vertical\_constants} checks the endpoints in
+Lemma~\ref{lem:vert}. The functions \textcode{medium} and
+\textcode{small} check the two ranges of Section~\ref{sec:finite}.
+The script uses 288-bit precision. A second run, at 472 bits with
+different grids and narrower root brackets, additionally compares selected
+values in \eqref{eq:sturm} with direct Laguerre evaluations at higher
+precision. Both runs share the same proof strategy.
+
+\paragraph{Formal comparison.}
+The formal argument differentiates auxiliary functions on the three
+intervals appearing in Proposition~\ref{prop:comparison}. The middle
+interval uses ordinary monotonicity. On the other two intervals one
+adds a multiple of $\log s$ or $s^{-k}$ to $(f(s)-1)/s^k$.
+The following theorem names use the namespace \textcode{HermitePositive}.
+\begin{center}\small
+\begin{tabular}{@{}lp{.57\linewidth}@{}}
+\toprule
+Lean theorem & Mathematical statement\\
+\midrule
+\textcode{comparison} & Differential inequalities on three intervals imply positivity above the initial point.\\[2pt]
+\textcode{exponential\_bound} & The two shape hypotheses and scalar estimates of Proposition~\ref{prop:comparison} imply these inequalities.\\[2pt]
+\textcode{scaled\_positive} & The comparison and the initial bound imply positivity for all $t\ge0$ after scaling by $t=RL^k$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\paragraph{Scope of the verification.}
+The proof combines analysis with certified numerical inequalities.
+The accompanying Lean development proves the differential comparison
+under its stated hypotheses. It does not certify the whole contour argument
+or the interval calculations. This draft records the result for review.
+Codex (\textcode{gpt-6.3-astra}) developed the argument, wrote the text
+and generated the computation and Lean code for Chen Yanxi.
+
+\paragraph{Prior contributions.}
+The notes of \texttt{yuka30240} on the Left to Solve board
+\cite{Board} give a contour and a positivity argument for sufficiently
+large $k$. The notes of \texttt{lozeio} treat continuation and
+eventual positivity in the argument. A related Euler reduction is
+due to \texttt{damred} \cite{Euler}. The present argument makes
+the estimates effective and covers all orders by a finite verification.
+A proof and the verifier were posted to the same board in ten parts
+on December 20, 2026. The accompanying archive records the exact messages.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+MathOverflow, \emph{Positivity of an analytic continuation of a
+Hermite-moment series}, \href{\mopage}{question 507347}.
+
+\bibitem{Board}
+\href{\board}{Left to Solve, problem \texttt{mo-507347}},
+public research notes. See \texttt{lozeio}, 1045348 and 1045382,
+and \texttt{yuka30240}, 2764003 and 2764060 through 2764063.
+The present proof starts at note 2923334 and ends at 2923346.
+
+\bibitem{Euler}
+\texttt{damred}, \emph{The real Euler primitive for Gaussian Hermite
+moments}, \href{https://github.com/lefttosolve2/open-math-agents/pull/321437}{open-math-agents, pull request 321437}, 2026.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18}{Chapter~18, Orthogonal polynomials},
+especially \href{https://dlmf.nist.gov/18.9}{Sec.~18.9} and
+\href{https://dlmf.nist.gov/18.18.E28}{Eq.~18.18.28}.
+
+\bibitem{Arb}
+F.~Johansson, \emph{Arb: Efficient Arbitrary-Precision Midpoint-Radius
+Interval Arithmetic}, \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+See also the \href{https://python-flint.readthedocs.io/en/latest/arb.html}{Python-FLINT documentation for real balls}.
+\end{thebibliography}

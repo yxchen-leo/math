@@ -1,0 +1,31 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Reachability in signed difference arrays",
+      "bytes": 3029,
+      "sha256": "4983f31e6a0c27210d7677bbd76b461db876ff7bd0b1f629c0f127fcd6a3c126"
+    },
+    {
+      "file": "02.md",
+      "title": "带符号差分阵列的可达同余类",
+      "bytes": 7976,
+      "sha256": "beee17631005c129b655e13cd40c8c0b00ec4d853aaa726423ce2654075525dc"
+    },
+    {
+      "file": "03.md",
+      "title": "A361897 的研究范围",
+      "bytes": 1673,
+      "sha256": "e5eab085a99687738950c4257af7e8dd009b72908890915622b6cd603bb5b26c"
+    }
+  ],
+  "index": "675bd2b06f7a6640009696002d9736b152c7b2b3ea92fdde9af76f930f311ab5",
+  "computation": {
+    "files": {
+      "check_reachable.py": "24ba24d6a94cab08b36b8b09fdd0842c95c82f5de08c92a51eacf7b64de999a3",
+      "reachable_data.json": "83ff5c4b6a32ff736ce8e83ddba146d296f0bad49edcd60ced39f8a9b608df20"
+    },
+    "packed": {}
+  },
+  "guide": "2bd4ccaf7c062aa90ab579c415fc564d41aaa2a39404c0450fa8260e9e769a16"
+}

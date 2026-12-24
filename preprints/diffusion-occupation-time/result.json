@@ -1,0 +1,21 @@
+{
+  "slug": "diffusion-occupation-time",
+  "title": "An explicit diffusion occupation estimate",
+  "short_title": "An explicit diffusion occupation estimate",
+  "area": "Probability",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Under the specified linear growth and uniform ellipticity assumptions, expected occupation time in a Borel set before T is bounded by an explicit constant times the d-th root of its volume.",
+  "summary_zh": "在给定线性增长和一致椭圆条件下，证明固定 T 之前在任一 Borel 集 U 中的期望占用时间至多为显式常数乘以体积的 1/d 次幂。",
+  "coverage": "常数依赖 T 和维数。独立推导的 Krylov 型估计，已有其他整题证明提交。",
+  "references": {
+    "problem": "MO 417846"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/diffusion-occupation-time/notes/01.md",
+    "materials": "preprints/diffusion-occupation-time/materials.json"
+  }
+}

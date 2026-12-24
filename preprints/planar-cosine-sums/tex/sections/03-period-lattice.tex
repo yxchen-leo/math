@@ -1,0 +1,57 @@
+\section{One class of frequencies and its period lattice}\label{s:lattice}
+We now bound the contribution of one angular class to the moments.
+Averaging~\eqref{eq:defect} over the periods of that class will
+control its minimum. Applying the same average to a product at two
+points will also constrain its coefficients.
+
+Group the lines by angle modulo $\pi/3$ and discard classes of zero
+mass. Fix one of the remaining classes and write
+$x=(\sum_{\text{class}}a_i^2)^{1/2}>0$. Complete the class to three
+lines by inserting zero coefficients as needed. Orient them so that
+$e_1+e_2+e_3=0$. With signs absorbed into the phases and the three
+absolute weights multiplied by $\sq/x$, the contribution to $f$ is
+\[
+ g(z)=\frac{2x}{3}\sum_{j=1}^3 b_j\cos(e_j\cdot z+\eta_j),
+ \qquad b_j\ge0,\qquad \sum_{j=1}^3 b_j^2=3.
+\]
+Put $w=(b_1+b_2+b_3)/3$, $p=xw$ and $V=2(1-x^2)/3$. Then $1/\sq\le w\le 1$.
+
+\subsection*{Separation on the circle}
+Let $L=\Z e_1+\Z e_2$ and $\Lambda=\{v:e_j\cdot v\in2\pi\Z,\ j=1,2\}$. Choose a basis $v_1,v_2$ of $\Lambda$ with $e_i\cdot v_j=2\pi\delta_{ij}$. For fixed $z$, average over translates by $m v_1+n v_2$ with $|m|,|n|\le K$, $m,n\in\Z$. Each character average factors into two normalized geometric sums. As $K\to\infty$ it vanishes unless both frequency coordinates in the basis $e_1,e_2$ are integers. Thus precisely the frequencies in $L$ survive.
+
+The signed frequencies outside the class have distinct nonzero cosets modulo $L$. Indeed, $\abs{m e_1+n e_2}^2=m^2-mn+n^2$. The only nonzero vectors of $L$ of length at most two are rotations through multiples of $\pi/3$ of $e_1,e_1-e_2,2e_1$. This follows by listing $\abs n\le2$ in $(m-n/2)^2+3n^2/4\le4$. See Figure~\ref{fig:chords}.
+For these three differences, possible endpoint pairs are $(-e_2,e_3)$, $(e_1,e_2)$ and $(e_1,-e_1)$. A fixed nonzero difference determines a chord up to negating and reversing its endpoints. Thus any such pair lies entirely in the selected class. A unit vector belonging to $L$ itself is one of the six signed directions by the same enumeration.
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\orbitpic{\color{rays}
+ \qbezier(0,0)(14,0)(28,0)
+ \qbezier(0,0)(-7,12.125)(-14,24.249)
+ \qbezier(0,0)(-7,-12.125)(-14,-24.249)
+ \put(13,7){\makebox(0,0){$e_1$}}
+ \put(-24,24){\makebox(0,0){$e_2$}}
+ \put(-24,-24){\makebox(0,0){$e_3$}}
+}{One class}\quad
+\orbitpic{\qbezier(28,0)(21,12.125)(14,24.249)}{$|v|^2=1$}\quad
+\orbitpic{\qbezier(28,0)(7,12.125)(-14,24.249)}{$|v|^2=3$}\quad
+\orbitpic{\qbezier(28,0)(0,0)(-28,0)}{$|v|^2=4$}
+\caption{The six signed directions and the three possible lengths of a nonzero lattice chord $v$ on the unit circle.}\label{fig:chords}
+\end{figure}
+
+\subsection*{What the average preserves}
+Under this lattice average the exterior sum $f-g$ and its gradient
+have mean zero. In their squared norms only opposite frequencies
+survive. Their means are therefore both $V$, since every direction
+has norm one. Averaging \eqref{eq:defect} at the translates of $z$
+gives
+\[
+ V+\abs{\grad g(z)}^2\le\tfrac94(1+g(z))-\tfrac{11}{20}\big((1+g(z))^2+V\big).
+\]
+For $x<1$ this gives $1+g\ge(31/45)V=(62/135)(1-x^2)>(9/20)(1-x^2)$. For $x=1$ we have $g=f>-1$. Since $g$ attains its minimum on a compact period cell, in either case
+\begin{equation}\label{eq:class}
+ -\min g<1-\tfrac9{20}(1-x^2).
+\end{equation}
+For any $v$, average $(1+f(z))(1+f(z+v))\ge0$ over the same lattice translations of $z$. Each exterior pair contributes a cosine, giving
+\begin{equation}\label{eq:pair}
+ (1+g(z))(1+g(z+v))\ge-\tfrac23\sum_{i\ \mathrm{outside}}a_i^2\cos(u_i\cdot v).
+\end{equation}

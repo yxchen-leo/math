@@ -1,0 +1,23 @@
+{
+  "slug": "hopf-trajectory-lifts",
+  "title": "Four lifts of every projected trajectory",
+  "short_title": "Four lifts of each trajectory",
+  "area": "Dynamics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "If the Hopf map is injective on every orbit of a real analytic flow on the three-sphere, each projected trajectory has exactly four orbit lifts. The cyclic successor reverses time in projected arclength and has order four.",
+  "summary_zh": "假设三维球面上的实解析流在每条轨道上经 Hopf 映射单射，则每条投影轨道恰有四个轨道提升。以投影弧长计时，循环后继是四阶时间反演。",
+  "coverage": "这些是必要条件，满足假设的流是否存在仍无结论。",
+  "references": {
+    "problem": "MO 514683"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/hopf-trajectory-lifts/paper.pdf",
+    "local_source": "preprints/hopf-trajectory-lifts/tex/main.tex",
+    "pages": 8,
+    "paper_sha256": "4b808fbc0e5815422e2074a38a5a5249e64f3949356a00fa5857095bbfbba4cc"
+  }
+}

@@ -1,0 +1,173 @@
+\section{The coefficient inequality and its equality cases}\label{sec:main}
+
+For positive integers $k,n$, let $\cD_{k,n}$ be the set of
+nonnegative integer $k$-by-$k$ matrices whose row and column sums
+all equal $n$. We call $n$ the margin. Fix integers $0<M<N$,
+let $B=(b_{ij})\in\cD_{k,N}$ and put $C=\binom NM$.
+Navin K.~\cite{MO} asked whether the sum below, before multiplication
+by $C^{k^2-2k}$, is at least $C^{2k-k^2}$. Equivalently, is
+\begin{equation}\label{eq:Z}
+ Z(B,M)\defeq C^{k^2-2k}
+ \sum_{\substack{A\in\cD_{k,M}\\A\le B}}
+ \ \prod_{i,j=1}^k
+ \frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}
+ \ \ge\ 1 \,?
+\end{equation}
+Here $A\le B$ means $a_{ij}\le b_{ij}$ for every $i,j$. Summing
+over the other entries of row $i$ gives $0\le M-a_{ij}\le N-b_{ij}$,
+so every denominator is positive. The bijection $A\mapsto B-A$
+exchanges $M$ and $N-M$ and preserves each quotient by symmetry of
+the binomial coefficients. Put $m=\min(M,N-M)$.
+
+An earlier Lean proof by \texttt{yukiiqwq245}~\cite{Prior} implies
+\eqref{eq:Z} in every order. We use it to obtain an explicit strict
+gap in Theorem~\ref{thm:gap}. We first state what follows from our
+independent argument by real stability.
+
+\begin{samepage}
+\begin{thm}\label{thm:main}
+Inequality~\eqref{eq:Z} holds in each of the following ranges.
+\begin{enumerate}
+\item $1\le k\le4$, for all $M,N$.
+\item $k\ge4$ and $m\ge\max\{3,k/2,T(k,D)\}$, where $3\le D\le k$
+is a real number such that each row of $B$ has at most $D$
+positive entries, and
+\begin{equation}\label{eq:threshold}
+ T(k,D)=\frac{k^2}{\pi(k-1)}
+   \left(\frac{D}{D-1}\right)^{(k-1)(D-1)^2/D}.
+\end{equation}
+\end{enumerate}
+In these ranges, $Z(B,M)=1$ if and only if $B$ is $N$ times a
+permutation matrix.
+\end{thm}
+\end{samepage}
+
+For example, the second part with $D=k$ gives thresholds $12,35,103$
+at orders $4,5,6$, respectively. When at most three entries in each
+row are positive these become $9,18,35$. The first part removes the
+threshold for order four. No cutoff on $N$ is imposed in either part.
+
+To compare \eqref{eq:Z} with the result in~\cite{Prior}, let
+$X=(X_{ij})$ be a $k$-by-$k$ matrix of indeterminates. Write
+$X^{D'}=\prod_{i,j}X_{ij}^{d_{ij}}$ for $D'=(d_{ij})\in\cD_{k,n}$.
+The two quantities we need are
+\begin{equation}\label{eq:coeff}
+ c(D')=(n!)^{2k-k^2}\prod_{i,j=1}^k\frac{(n-d_{ij})!}{d_{ij}!},
+ \qquad
+ P_n(X)=\sum_{D'\in\cD_{k,n}}c(D')X^{D'}.
+\end{equation}
+Each decomposition $B=A+D'$ with margins $M,N-M$ corresponds
+to one $A\in\cD_{k,M}$ with $A\le B$. In the quotient
+$c(A)c(B-A)/c(B)$ the factors involving the margins give
+$C^{k^2-2k}$. At each position the remaining factor is
+\[
+ \frac{(M-a_{ij})!(N-M-b_{ij}+a_{ij})!}{(N-b_{ij})!}
+ \frac{b_{ij}!}{a_{ij}!(b_{ij}-a_{ij})!}
+ =\frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}.
+\]
+Since $c(B)>0$, summing gives
+\begin{equation}\label{eq:profile}
+ Z(B,M)=\frac{\sum_{A\le B}c(A)c(B-A)}{c(B)}
+       =\frac{[X^B]P_M(X)P_{N-M}(X)}{[X^B]P_N(X)} ,
+\end{equation}
+where $A$ has margin $M$. The theorem
+\texttt{HKV.coefficientwise} in~\cite{Prior} states that
+$c(B)\le\sum_{A\le B}c(A)c(B-A)$ for arbitrary margins and order.
+Thus \eqref{eq:profile} gives the answer to~\cite{MO} directly.
+An inequality between evaluations at nonnegative $X$ alone would
+not imply the coefficient comparison.
+
+For a nonnegative real matrix $X$, $P_n(X)$ is the expected
+permanent of an $n$-fold permutation lift, as we verify in
+Section~\ref{sec:cover}. Its $n$-th root $\Bpern{n}(X)$ is the
+degree-$n$ Bethe permanent~\cite[Definition~38]{Vontobel},
+\cite[Definition~12]{HKV}. The ordinary Bethe permanent is
+given by~\cite[Definition~11 and (16)]{HKV}
+\begin{equation}\label{eq:objective}
+ \Bper(X)=\max_Y \prod_{i,j}
+ (X_{ij}/y_{ij})^{y_{ij}}(1-y_{ij})^{1-y_{ij}} .
+\end{equation}
+The maximum is over doubly stochastic $Y=(y_{ij})$ with
+$y_{ij}=0$ whenever $X_{ij}=0$. A factor with zero exponent
+is 1, including at $X_{ij}=y_{ij}=0$. We set $\Bper(X)=0$ if
+there is no such $Y$.
+
+By \eqref{eq:profile}, Theorem~\ref{thm:main} implies the product
+inequality $P_N(X)\le P_M(X)P_{N-M}(X)$ in its stated ranges.
+This is the comparison in~\cite[Conjecture~28]{HKV} when $P_N(X)>0$.
+Even the eventual comparison has a consequence for the limit.
+
+\begin{samepage}
+\begin{cor}\label{cor:lim}
+For every nonnegative square matrix $X$, the sequence
+$P_n(X)^{1/n}=\Bpern{n}(X)$ converges to $\Bper(X)$. Its limit is
+the infimum of every tail, including the entire sequence.
+\end{cor}
+\end{samepage}
+
+Section~\ref{sec:cover} explains both the consequence of eventual
+subadditivity and the short argument from known bounds that yields
+this corollary independently.
+
+\begin{samepage}
+\begin{thm}\label{thm:gap}
+Let $k\ge1$ and $0<M<N$ be integers and $B\in\cD_{k,N}$.
+If $B$ is $N$ times a permutation matrix, then $Z(B,M)=1$.
+In every other case,
+\begin{equation}\label{eq:gap}
+ Z(B,M)^2\ge 1+\frac{2}{\binom{N}{M}^{2k}}.
+\end{equation}
+\end{thm}
+\end{samepage}
+
+The proof of Theorem~\ref{thm:gap} uses the non-strict inequality
+of~\cite{Prior} at a single matrix of order $2k$. Its main step
+is the unconditional comparison~\eqref{eq:switch}, which bounds
+the weight lost when we exchange one entry between two copies.
+Together with the argument for Corollary~\ref{cor:point}, this
+shows that equality in $P_{u+v}(X)\le P_u(X)P_v(X)$ holds for
+a nonnegative $X$ exactly when the support has at most one perfect
+matching, in any order. Section~\ref{sec:row} gives an independent
+proof of the strict comparison for a class defined by the support
+alone. No threshold on either margin is needed for that class.
+
+\subsection*{Method and context}
+We sample $m$ of $N$ labelled positions at each row and column.
+An entry of size $b$ corresponds to a group of $b$ positions at
+each endpoint of an edge. We express $Z(B,m)$ as the expected
+weight of configurations in which the two counts agree on each edge.
+On a forest we can match whole groups at a time while preserving
+real stability. At each new vertex we identify variables, shift an
+exponent and polarize. An edge that closes a cycle has no new
+endpoint. We then match individual positions and bound the change
+in weight. If we set aside one edge or one row, conservation of
+the total count gives a better bound on its contribution.
+
+Straszak and Vishnoi~\cite[Theorem~3.2]{SV} use real stability
+to bound partition functions of binary graphical models.
+The normalization and the contraction of a pair of positions
+also appear in the Left to Solve discussion~\cite{board}.
+We give the attributions by case in Section~\ref{sec:cover}.
+
+\noindent\textbf{Organization.}
+Sections~\ref{sec:stable} and~\ref{sec:costs} give the two matching
+operations and the estimates for a reserved edge or row.
+In Section~\ref{sec:large} we prove Theorem~\ref{thm:main}(2)
+by choosing a forest with a bound on the total cost outside it.
+Section~\ref{sec:three} treats orders one to three.
+For order four, Section~\ref{sec:four} reduces the comparison to
+bounds on individual rows. In Section~\ref{sec:finite} we verify
+the finite bounds and enumerate the remaining matrices for six
+exceptional pairs. Section~\ref{sec:cover} returns to lifts, proves
+the two corollaries and examines a proposed comparison under doubling.
+Section~\ref{sec:row} proves a sharp binomial product bound
+and treats an unrestricted row. Section~\ref{sec:switch}
+uses the row estimate to prove Theorem~\ref{thm:gap}.
+
+\noindent\textbf{Conventions and notation.}
+In Sections~\ref{sec:stable} to~\ref{sec:finite} we take
+$M=m\le N/2$, $p=m/N$, $q=1-p$, $C=\binom Nm$ and $g=Cp^mq^{N-m}$.
+The support graph has one vertex for each row and each column and an
+edge $e=ij$ of size $b_e=b_{ij}$ for each positive entry.
+We also allow edges of size zero when specified. Write
+$x_e=x_{ij}=b_{ij}/N$. All logarithms are natural.

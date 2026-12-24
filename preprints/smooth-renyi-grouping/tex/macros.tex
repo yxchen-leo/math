@@ -1,0 +1,36 @@
+\usepackage[letterpaper,textwidth=6.23in,top=1.0in,bottom=1.0in,
+  includeheadfoot,headheight=14pt,headsep=17pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{13,66,101}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exmp}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}

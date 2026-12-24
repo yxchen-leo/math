@@ -1,0 +1,177 @@
+\section{The inverse question}\label{sec:intro}
+
+Let $F$ be a nondegenerate ternary quadratic form in $\Z[x,y,z]$.
+There is no restriction on the mixed coefficients or the real
+signature. Write $D_F=F(\Z^3)\setminus\{0\}$. For a positive
+definite form, put
+\[
+  \delta(F)=\lim_{X\to\infty}\frac{\#(D_F\cap[1,X])}{X}.
+\]
+For a negative definite form take $\delta(-F)$, and for an indefinite
+form count in $[-X,X]$ and divide by $2X$. Each nonzero value counts
+once, irrespective of the number of its representations.
+
+Clark, Pollack, Rouse and Thompson \cite{CPRT} prove that these densities
+are rational and dense in the real interval $[0,1]$ for each signature.
+They also show that the densities of locally ADC ternary forms have
+density zero among rationals ordered by height. Immediately after their
+Theorem~1.14 they ask whether every rational in $(0,1)$ occurs when the
+local ADC condition is dropped. The following restriction answers that
+question. Our theorem numbers for \cite{CPRT} refer to the arXiv version.
+
+\begin{thm}\label{thm:parity}
+If $\delta(F)>2/3$, then the reduced numerator of $\delta(F)$
+is odd. The threshold $2/3$ is optimal.
+\end{thm}
+
+In particular, neither $4/5$ nor $16/17$ occurs. Section~\ref{sec:odd}
+gives an exact parametrization for odd denominators above this threshold.
+We prove Theorem~\ref{thm:parity} first, independently of the more
+detailed dyadic results below. The proof uses the local square-class
+method of \cite[\S2]{CPRT}. The key observation is that a large global
+density forces a nondegenerate binary block at every odd prime.
+Section~\ref{sec:bounds} determines a sharp bound for each possible
+number of anisotropic finite places and each lower bound on
+$\val(\delta(F))$. Section~\ref{sec:inverse} treats the dyadic inverse
+problem posed at the end of \cite[\S2.1]{CPRT}. The arguments do not
+rely on computer calculations.
+
+\subsection{Local measures}
+For a prime $p$ let
+\[
+   d_p(F)=\mu_p(F(\Z_p^3)),\qquad \mu_p(\Z_p)=1,
+\]
+where $\mu_p$ is additive Haar measure. The density Hasse principle
+\cite[Theorems 1.20 and 1.21, Corollary 1.22]{CPRT} gives
+\begin{equation}\label{eq:hasse}
+    \delta(F)=\prod_p d_p(F).
+\end{equation}
+Only finitely many factors differ from $1$ in the ternary case. The
+identity holds even when some locally represented integers have no
+global representation. We write $d_p$ when the form is clear.
+
+For any finite rank over $\Zt$, index the eight square classes of
+$\Qt^\times$ by $(\epsilon,u)$ with $\epsilon\in\{0,1\}$ and
+$u\in\{1,3,5,7\}$. A number of order $v$ belongs to this class
+when $v\equiv\epsilon\bmod 2$ and its unit part is $u\bmod 8$.
+The \emph{representation table} records the minimum order $T_{\epsilon,u}$
+attained in each class, with $\infty$ for a missing class. We order the
+rows by $\epsilon$, then by $u$.
+
+A unit congruent to $1\bmod8$ is a square in $\Zt$. This follows, for
+example, by lifting odd square roots one digit at a time, adding
+$2^{m-1}$ to toggle the digit at $2^m$ for $m\ge3$. Thus homogeneity
+fills the entire layer at the minimum order, and multiplying the
+coordinates by $2$ fills every second layer above it. A class with
+finite minimum $v$ contributes
+$\sum_{i\ge0}2^{-v-2i-3}=2^{-v}/6$. In particular,
+\begin{equation}\label{eq:dyadic}
+        d_2=\frac16\sum_{T_{\epsilon,u}<\infty}2^{-T_{\epsilon,u}} .
+\end{equation}
+This is the case of $\Qt$ in \cite[Theorem 2.2]{CPRT}. The reduced
+denominator divides $3\cdot2^N$ for some $N\ge0$.
+
+\subsection{The high-rank residue cases at odd primes}\label{sec:oddprime}
+Let $p$ be odd. If the rank modulo $p$ is at most one, reduction
+gives at most $(p+1)/2$ residues. Hence
+\begin{equation}\label{eq:rank}
+                 d_p\le \frac{p+1}{2p}\le\frac23 .
+\end{equation}
+Otherwise we can split off a unimodular binary block over $\Z_p$,
+since $2$ is a unit. The result has the form
+\begin{equation}\label{eq:block}
+              B(x,y)+p^b c z^2,\qquad b\ge0,\quad c\in\Z_p^\times .
+\end{equation}
+Every nondegenerate binary form over $\F_p$ represents every residue.
+Indeed, after diagonalization, the two sets of values of
+$\alpha x^2$ and $r-\beta y^2$ have cardinalities summing to $p+1$.
+Nonzero targets have nonsingular representations. If $b=0$ we can
+represent zero nonsingularly by setting $z=1$ and solving for $x,y$.
+If $B$ is split modulo $p$, a nonsingular zero already exists in the
+binary block. In either case Hensel lifting gives $d_p=1$.
+
+Assume $b\ge1$ and $B$ anisotropic modulo $p$. The binary block
+represents exactly zero and all elements of even order. In fact its
+primitive vectors take unit values, and every unit is represented by
+lifting. These values have total measure $p/(p+1)$.
+
+When $b$ is even, no odd order below $b$ occurs. Replacing $x,y$ by
+$p^{b/2}x,p^{b/2}y$ and dividing by $p^b$ gives a unimodular ternary
+form. All orders at least $b$ therefore occur with all unit parts, and
+\begin{equation}\label{eq:even}
+           d_p=\frac{p+p^{-b}}{p+1}
+              =\frac{p^b-p^{b-1}+\cdots-p+1}{p^b}.
+\end{equation}
+The numerator is odd. This form is isotropic over $\Q_p$.
+
+When $b$ is odd the two nonzero summands in \eqref{eq:block}
+have orders of opposite parity. The odd orders attained are exactly
+$b+2i$, $i\ge0$, with unit part in the square class of $c$. Necessity
+follows from the leading summand, and setting $x=y=0$ gives sufficiency.
+The form is anisotropic and
+\begin{equation}\label{eq:odd}
+        d_p=\frac{p}{p+1}+\frac{p^{1-b}}{2(p+1)}
+           =\frac{2p^b+1}{2(p+1)p^{b-1}} .
+\end{equation}
+These computations recover precisely the cases of the odd-prime
+tables in \cite[\S2.2]{CPRT} that we need at high density.
+
+\begin{proof}[Proof of Theorem~\ref{thm:parity}]
+Each factor in \eqref{eq:hasse} is at most one. Thus each is greater
+than $2/3$. By \eqref{eq:rank}--\eqref{eq:odd}, the odd-prime factors
+all have odd reduced numerator. If the reduced numerator of $d_2$ were
+even, its denominator would be odd and would divide $3$ by
+\eqref{eq:dyadic}. The only such rational in $(2/3,1]$ is $1$, a
+contradiction. Multiplication and cancellation preserve the asserted
+parity. Finally $x^2+3yz$ represents precisely the integers congruent
+to $0$ or $1$ modulo $3$, as one sees by taking $y=1$. Its density is
+$2/3$.
+\end{proof}
+
+\subsection{Odd denominators and an excluded proportion}\label{sec:odd}
+
+\begin{cor}\label{cor:oddden}
+Let $2/3<r\le1$ have odd reduced denominator. Then $r$ occurs as a
+ternary density if and only if there exist a finite set $S$ of odd
+primes and integers $a_p\ge1$ such that
+\begin{equation}\label{eq:parameter}
+           r=\prod_{p\in S}\frac{p^{2a_p+1}+1}{(p+1)p^{2a_p}} .
+\end{equation}
+Each such product is realized by a rationally isotropic integral form.
+\end{cor}
+
+\begin{proof}
+No even denominator of a local factor can cancel, by the proof of
+Theorem~\ref{thm:parity}. Thus $d_2=1$, and \eqref{eq:odd} is
+excluded. The remaining factors are exactly \eqref{eq:even}.
+
+Conversely, put $M=\prod_{p\in S}p^{a_p}$. Use the Chinese remainder
+theorem to choose $c\in\Z$ that is a nonsquare unit modulo every
+$p\in S$. The form
+\[
+                         x^2-cy^2+Myz
+\]
+is nondegenerate and vanishes at $(0,0,1)$. At primes outside $S$
+take $x=0,y=1$ to obtain every local integer. For $p\in S$ use
+\[
+           x^2-c\left(y-\frac M{2c}z\right)^2+\frac{M^2}{4c}z^2 .
+\]
+This is \eqref{eq:block} with anisotropic binary reduction and
+$b=2a_p$. The empty product is allowed.
+\end{proof}
+
+For example $x^2-2y^2+3yz$ has density $7/9$, whereas $8/9$ is
+excluded. The product description alone gives no terminating test
+for membership of a given rational in \eqref{eq:parameter}.
+
+Theorem~\ref{thm:parity} already excludes a set of asymptotic
+proportion $1/9$ of the rationals in $(0,1)$ ordered by height.
+Indeed, the number of reduced fractions $a/b$ with $0<a<b\le X$
+is $3X^2/\pi^2+O(X\log X)$. In the triangle $2b/3<a<b\le X$
+of area $X^2/6$, an even numerator and an odd denominator give a
+factor $1/4$, and removing odd common divisors gives
+$\prod_{p>2}(1-p^{-2})=8/\pi^2$. Both estimates follow by
+M\"obius inversion with boundary error $O(X/d+1)$ at divisor $d$.
+A stronger exclusion follows from the valuation bounds below.
+The question in \cite[\S6.8]{CPRT} concerning zero proportion for
+all ternary densities remains separate.

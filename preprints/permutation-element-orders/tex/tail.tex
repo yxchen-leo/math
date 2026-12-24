@@ -1,0 +1,118 @@
+\section{A uniform bound from degree 5184}\label{sec:tail}
+
+In this section only $u=0$ is needed. We use two elementary
+estimates. The first bounds a decreasing sum by telescoping.
+
+\begin{lem}\label{lem:weight}
+For $F(v)=\log(1+\ee^{-v})$, $h>0$ and every integer $M\ge0$,
+\[
+              \sum_{j=0}^{M} F(hj)\le \log 2+\frac{67}{81h}.
+\]
+\end{lem}
+\begin{proof}
+Set
+\[
+ P(z)=z-\tfrac49z^2+\tfrac4{27}z^3,\qquad
+ Q(z)=z-\tfrac29z^2+\tfrac4{81}z^3.
+\]
+The function $P(z)-\log(1+z)$ vanishes at zero and has derivative
+$z(2z-1)^2/(9(1+z))$ for $z\ge0$. Thus $F(v)\le P(\ee^{-v})$.
+The derivative of $Q(\ee^{-v})$ is $-P(\ee^{-v})$. By the mean
+value theorem, for $a<b$ there is a $w\in(a,b)$ such that
+\[
+ Q(\ee^{-a})-Q(\ee^{-b})=(b-a)P(\ee^{-w})
+                      \ge (b-a)F(b),
+\]
+since $F$ decreases. Sum this over the intervals
+$[h(j-1),hj]$, $1\le j\le M$. Now $Q(1)=67/81$ and $Q(z)\ge0$
+for $0\le z\le1$, so adding $F(0)$ proves the claim.
+\end{proof}
+
+\begin{lem}\label{lem:coprime}
+For an integer $r\ge0$ let $C(r)$ count the positive integers
+at most $r$ coprime to $210$. Then
+\[
+                        35C(r)\le 8r+70 .
+\]
+Consequently, if $1<b_0<\cdots<b_{L-1}$ are integers coprime
+to $210$, then $b_j\ge35j/8$ for $0\le j<L$.
+\end{lem}
+\begin{proof}
+There are $48$ reduced residues modulo $210$, so
+$35C(r)-8r$ has period $210$. For ease of checking, the following
+table gives the maxima of this difference over consecutive blocks.
+\[
+\begin{array}{c|rrrrrrr}
+\toprule
+\text{Block start}&0&30&60&90&120&150&180\\
+\text{Maximum}&27&44&46&41&12&17&53\\
+\bottomrule
+\end{array}
+\]
+Each block consists of $30$ consecutive integer arguments. Start
+with $C(0)=0$ and add one at $r>0$ exactly when $\gcd(r,210)=1$.
+The overall maximum is $53$. For the second assertion, $C(b_j)$
+counts $1$ and at least the $j+1$ displayed terms through $b_j$.
+Therefore $35(j+2)\le8b_j+70$.
+\end{proof}
+
+\begin{prop}\label{prop:large}
+For every integer $n\ge5184$,
+\begin{equation}\label{eq:tail}
+           d_n\le c_n\le
+         \frac7{16}+\frac{8}{35}\frac{67}{81}\frac{16}{7}
+                             +\frac{23}{216}<0.9765.
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $x=\sqrt n\ge72$ and $t=7/(16x)$. For each prime $p\le n$ use
+\[
+                 W_p=1+\sum_{\substack{j\ge1\\p^j\le n}}\ee^{-tp^j}.
+\]
+Every selection with cost at most $n$ contributes at least
+$\ee^{-tn}$ to the product of these factors. Thus
+\begin{equation}\label{eq:upperprod}
+          \log s(n)\le tn+\sum_{p\le n}\log W_p .
+\end{equation}
+
+For $p>7$, expanding the product of $1+\ee^{-tp^j}$ over $j$
+shows that it majorizes $W_p$. The prime powers in all these
+rows are distinct, greater than $1$, and coprime to $210$.
+Order them as in Lemma~\ref{lem:coprime}. Since $F$ is decreasing,
+Lemma~\ref{lem:weight} yields
+\begin{equation}\label{eq:bigp}
+ \sum_{7<p\le n}\log W_p
+     \le\sum_{j=0}^{L-1}F(tb_j)
+     \le \log 2+\frac{8}{35t}\frac{67}{81}.
+\end{equation}
+
+For any integer $k\ge1$, the constant term and the powers with
+exponents below $k$ contribute at most $k$ to $W_p$. Bounding
+$\ee^{-y}$ by $1/y$ for $y>0$ gives
+\begin{equation}\label{eq:smallp}
+       W_p\le k+\frac{1}{t p^{k-1}(p-1)}
+                \le\left(k+\frac{72\cdot16}{7p^{k-1}(p-1)}\right)
+                         \frac{x}{72}.
+\end{equation}
+The first inequality follows by a geometric sum and the second
+uses $x\ge72$. The following choices give $W_p\le B_p x/72$.
+\[
+\begin{array}{c|rrrr}
+\toprule
+p & 2 & 3 & 5 & 7\\
+k & 8 & 5 & 4 & 3\\
+B_p &10 & 25/4 & 9/2 & 18/5\\
+\bottomrule
+\end{array}
+\]
+Their product satisfies $2B_2B_3B_5B_7=2025$.
+Since $\ee>27/10$ and $2025^3<(27/10)^{23}$, we obtain
+\[
+ \log 2+\sum_{p\le7}\log W_p
+ \le \log 2025+4\log(x/72)
+ \le \frac{23}3+4\left(\frac{x}{72}-1\right)
+ \le \frac{23}3\frac{x}{72}.
+\]
+Insert this and \eqref{eq:bigp} into \eqref{eq:upperprod}, and
+divide by $x$. This gives \eqref{eq:tail}, as $A_n\le S_n$.
+\end{proof}

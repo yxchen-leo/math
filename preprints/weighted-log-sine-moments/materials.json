@@ -1,0 +1,102 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "什么时候一个多项式加权的对数正弦积分等于零",
+      "bytes": 11545,
+      "sha256": "94a0dea5da2bd6393589cb7efac2feb0a44e66c0452bb9336e6d33f36029a600"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 147238 的三个积分公式",
+      "bytes": 2344,
+      "sha256": "5a05086935ebeb6bb3148b22e14f47c228e2e9a4ee2e989cbd51a64a3d68874d"
+    },
+    {
+      "file": "03.md",
+      "title": "When a weighted log-sine integral vanishes",
+      "bytes": 3089,
+      "sha256": "4d85b51b7ea9c94a1281e76e73a6cf27f1ec0dfdc05b882fa682a4acaf55aa3d"
+    },
+    {
+      "file": "04.md",
+      "title": "对数正弦矩的幂、乘积与有理函数",
+      "bytes": 7021,
+      "sha256": "65c026906717a7d7ff648b4249f201e055ca8e035e80a6de897e68069470f7a8"
+    },
+    {
+      "file": "05.md",
+      "title": "对数正弦矩与正整数对数的混合乘积",
+      "bytes": 3856,
+      "sha256": "2c2c3bc37855b68dbca598f13c227b072de64f8a63b384e256396b793c539224"
+    }
+  ],
+  "index": "bc5bf666c8474e60d8a61c3aff4c609714bf4abda6e36e0747139e0453006114",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "66bf6c9b7f01f233c99cfd03440140a1fdc22a839e7ac1736c6d6684730d2b85",
+    "lean": 37,
+    "module_headers": 35,
+    "bytes": 74053,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.Fields.Core",
+      "OAI.NumberTheory.Transcendence.MixedTate.CombinedInput",
+      "OAI.NumberTheory.Transcendence.Proofs.CommonPeriodFields",
+      "OAI.NumberTheory.Transcendence.Proofs.EulerPi",
+      "OMAReductions.R_mo_147238_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "FormsBaseChange.lean": "74503f169e3a6c9d8db31d205792d12074736734ca61ad1fd5dfe6d6491d4b43",
+      "H1/mo-147238.R1.H1.lean": "2037a4967243b0539b207d6db97a1b3ac676d06d4dc327546bd056d7fc7a7a28",
+      "INDEX.txt": "6197393dec02fec31ac2f0ae12acb03172d03cb7c0e48ffb4b63caf4bb250aba",
+      "IndependentForms.lean": "bf5fe5d9c1346f5a7e465b047ae58aad8314c36694823cd67e445a26b007fe9d",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LogSineAbel.lean": "b809812b68da3d734455a3c5ae1787c31cd5619a303aa7fc348aabc5747a39b2",
+      "LogSineApplications.lean": "942020e715488f5638d0c9093ae8c8d3b42cd896d467dc68fb380a5f4be72aec",
+      "LogSineBasis.lean": "03514a67a84bfdbb5f86020320fee307b61c900e36e345fef305e9acde96c4c2",
+      "LogSineCount.lean": "e4a2a9c7c883693b91171ed2305c0a3135c38228b81c5f8421c840b3dfb7bb84",
+      "LogSineExtension.lean": "1440173a58ee86020ddb19a3aa78ab65916d08bf103497df08e088453b6191e3",
+      "LogSineGeneral.lean": "2af0a3582a78a121a8648cff6bbfbd626b8b8c5dc03ddc5ff57aa76170aefab7",
+      "LogSineGenerators.lean": "f38a3bf5be4b08428fd4765e14a9b450fd6502dbf85c7c2a83ba77b37b37a0f3",
+      "LogSineIdeal.lean": "7b5988d59743e4cd2ddb926cc951bae05c66a60197cce6cbde47ef9a0dc4f1e1",
+      "LogSineIndependence.lean": "242ff5f70c825d3665bb54952227dfbfae67253995df034c6feeae4009670f8e",
+      "LogSineInput.lean": "cdadff08977ed39e0fa427d6bbef6d32758c786e50607bc7940186b15693f58b",
+      "LogSineKernel.lean": "b1449d4e3c99335cb0e4a354edf8570d676b19d5a73eb448b7e14b39870a835a",
+      "LogSineLayers.lean": "faf685da3262d3e2acdf5f24ffa89c062c197bf83d2071b700184b3e506514f5",
+      "LogSineMoments.lean": "ade72f691448bb029c2dd2f85eea03a87a4413afcb9dbcd0b5eb344f16baeb30",
+      "LogSinePolynomial.lean": "bf7d6a1d02b81bc257e2fa901485e1395577239d1cadc753823259383e62d078",
+      "LogSinePowers.lean": "88fd163d1bae5a012db191722742f211b0ebb968240199e903780c5832e350a1",
+      "LogSineProducts.lean": "6c8822f4efa793c8fbb7f17503b143a9db02a52a31615ca01fdcb99fdf356f38",
+      "LogSineRank.lean": "26d298a4811c416dac8bba4dcd613fb4929a5dc426f94bebe8c1afeb1930a103",
+      "LogSineReflection.lean": "8c2526b05b7339b38e42f031c685afffcfe13f51d4bf1ed24b9b07b94a229290",
+      "LogSineSelection.lean": "9e6f30377eca1d9448743e691f602023ddeea854b499ea99855709266d4dc730",
+      "LogSineSymmetry.lean": "d793a167381c4a607b2170e8c1b05380752cfb490167b90869737fbc976ac28c",
+      "LogSineTail.lean": "e2f970dd0ba406b9dc15ef2ac8d950bc40d7af7ffe51e5c127f9492ec8b676df",
+      "LogSineTheorems.lean": "a9d9c98bffd93e222d6ae7f2749c65eb2a6f473eefd376e0a6315c9cd63b3816",
+      "LogSineTransform.lean": "2a29bd86b72db7ded1125304fac3fa1ade8a43b4763844b2ffb80d3424f38fbd",
+      "MO147238.lean": "ec8d97f8ae870c58b45af12c102e173093998905c513d9fd29ce6aa05d0b2344",
+      "MixedLogTheorems.lean": "bba2958a7caacb91b6465d4470b08676cb187e1dec4169b1bfb02f240fb3f0e4",
+      "MixedLogs.lean": "50590075f3e9800c952da12c6ef12f678f3b2c92884006b5ce6cf47f2c8b55d4",
+      "ProductsOfForms.lean": "b7958421185290ade86df8aee35f67f4881573561a22e0028586b6da5c39d928",
+      "RelationsOfForms.lean": "4e7a6f6f112af238846528f94ec3374cd4c4244cbd9b62ab1bdfe9826e214421",
+      "SeparatedPowers.lean": "27b0ac9ea56c05262a0d86691c06a9f77977e6718d373b5cd6c19478da1a93ad",
+      "SparseRolle.lean": "f52652470743f05f9ff1003a9c0ff1c4d4e2008b3f650e0d3c9fac69dd0a716e",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/LogProductRatios.lean": "00722cbf64dc8f3459b454ddc075fae5f0292b8ef1242b7c3031abc58ba4b94e",
+      "inputs/PrimeLogPowers.lean": "4623f635524c55b9b4519a3ab29e73f98676ed4eb465ddc80b73bca1f44990d2",
+      "inputs/PrimitiveLogs.lean": "0f4a9b3aa9216c9f74231ac3de52c86e2039923a9a1fc373d037dacdde18d4ad",
+      "正式证明/LogSineProof.lean": "8eb6bd4592967c52cdb0473959b0e4362cff4dee135ebab0034d4569c796fbfd"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "fde00afe1e6f63be3101a503e4053adf64d1988461bd0a5d805034e6f30f6935"
+    },
+    "packed": {}
+  },
+  "guide": "ce32385718d3fffd959a8661df809d5ea56b8aa0bc42fedbd2c0617ad3590e7b"
+}

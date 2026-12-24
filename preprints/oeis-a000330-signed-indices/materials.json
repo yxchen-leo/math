@@ -1,0 +1,51 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A000330 的两个有限子题",
+      "bytes": 5146,
+      "sha256": "5257132d6f9c4b0f7a7db3ef5e6f1cf278b4cd23aaa9f20cfb6178c1d334b7d8"
+    }
+  ],
+  "index": "51febf3d85f195c37261e306558a82248016d992e4509225fa8625c39991b5af",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "7188997dd52727493704eb9d5c06eedbe00cd04cfda04832c527ab8f0eba3bf4",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 6203,
+    "imports": [
+      "OMAStatements.S_oeis_a000330"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "a3141fe6ea5127cabd4d1c011d48ad1d4d17450c79c31bc65574c21a95681ed1",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "R3H1R2H2/KnownTargets.lean": "530511c0c76ad8e02971cc1804cd937663fb3ecbbb823d155c3f9650494b6e41",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "R3H1R2H2/report.py": "527b6d8d8a8cb1016a40384189f51a1a6552f3d79d251685a763ada251fc29ed",
+      "R3H1R2H2/run_plan.py": "c9c61ef5eeac0906eac5822d3f6aaba58dd66e26b8361e639d49940096f7508a",
+      "R3H1R2H2/scan.py": "3e45319f3327e46a3a0cf3b1d1d2f7725c994e3ea38832c06aef023170ca5b41",
+      "R3H1R2H2/test_large.py": "14b431eb124f5c9ad14e865492e6b9d83a90695d9cf1f77b809129e8e94bfaa8",
+      "R3H1R2H2/large.c": "0580dc32f1b69b2670a86e9a549bb19ebf41be2333eb09d51039ec0531e78c3b",
+      "R3H1R2H2/pyramid.c": "5ad86c7b5e86108953ccc5921f88ab75d83979f63ccd0d42e777ddcbe757258f",
+      "R3H1R2H2/extend-both.txt": "83969bb39858269a610e1292f8a3d22f817032c1d99954748db2511422cdcc3a",
+      "R3H1R2H2/far-both.txt": "0ba14b43d82483f7407066b270832bb69265e0c1e57b750e7a415a9e975f9049",
+      "R3H1R2H2/far-large-both.txt": "dffa4405602ec0954fa980fdffe1899414b3c3d5a8558c7efb1e85eae93e577f",
+      "R3H1R2H2/forward-8782.txt": "2ac8f532cf0ba760e51391ad2e5e6e3220bff4d5e2beb267aa2446252999f571",
+      "R3H1R2H2/front-8782.txt": "bb427f42dfdf74124c2b13f23a0365d21bc98a0f0ec84e1d9a4ebb6aecfa7abf",
+      "R3H1R2H2/further-5323.txt": "c1cc9c3b3411aa8201465735329eedee69edb332a6d6c39f1c92dba07b34769a",
+      "R3H1R2H2/gaps-5323.txt": "85682966c7032e19088e3145f12acc3a64acd42886b5e6fb9d96cce1158c6fa6",
+      "R3H1R2H2/large-5323-a.txt": "8fe50d3cad104b0b3a68d8f0a635d8777bfe58b4389d51a3f72f3bf6aa6e58a0",
+      "R3H1R2H2/medium-5323-a.txt": "50b2640028f733af18ffde3b0584203681caf4203972293b38d128022688aac7",
+      "R3H1R2H2/smooth-5323-a.txt": "5b506f7b653f6bd365227f4d5566bcae9a4b6c0f7e96269c7c05168d099170df"
+    },
+    "packed": {}
+  },
+  "guide": "514ea0168d47c0cf8281a3417e4f7f202a0962134e96fa8da3cc192deffcdff8"
+}

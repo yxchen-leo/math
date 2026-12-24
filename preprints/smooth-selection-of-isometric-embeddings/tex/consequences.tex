@@ -1,0 +1,86 @@
+\section{Consequences and conventions}
+
+\begin{corollary}[Retaining prescribed coordinates]
+Fix $q\ge1$ and $\epsilon>0$. On the open set of pairs
+$(g,u)\in\Met(M)\times\C(M,\R^q)$ with $P(u)<g$ there is a smooth
+choice of free isometric embeddings into $\R^{q+n}$ with first $q$
+coordinates equal to $u$ and remaining coordinates of Euclidean norm
+less than $\epsilon$ at every point.
+\end{corollary}
+\begin{proof}
+Apply the small-image choice of Theorem~\ref{th:main} with radius
+$\epsilon$ to $g-P(u)$ and append the resulting map to $u$.
+\end{proof}
+
+\begin{corollary}[Spherical targets]
+For each $R>0$ there is a smooth choice, for all $g\in\Met(M)$, of
+smooth isometric embeddings into the round $(2n-1)$-sphere of radius
+$R$.
+\end{corollary}
+\begin{proof}
+Put $s=R/\sqrt n$. The map
+\[
+ \Phi(z)=s\bigl(\cos(z_i/s),\sin(z_i/s)\bigr)_{1\le i\le n}
+\]
+takes values in the sphere, preserves the Euclidean metric and is
+injective on $(-\pi s,\pi s)^n$. Choose $\rho(g)=s$ in the theorem
+and compose with $\Phi$. The resulting smooth injective immersion is
+an embedding by compactness.
+\end{proof}
+
+\paragraph{The convergence formulation.}
+In~\cite{formal} a metric is tested by pairing the images of the
+coordinate basis vectors under the inverse chart differential.
+These pairings are precisely the smooth coordinate coefficients of
+the metric. Uniform convergence of each derivative order on compact
+chart subsets implies convergence in the section space by a finite
+cover by smaller compact chart neighborhoods. Conversely, changes
+of coordinates and the chain rule give this uniform convergence
+in every chart. The same reasoning applies to Euclidean maps.
+Thus our section preserves the sequences in the stated problem.
+For the empty manifold there is a unique map to any fixed Euclidean
+target. A compact zero-dimensional manifold is finite and discrete,
+with only the zero tangent metric, so a fixed injection into $\R$
+suffices for the original question.
+
+\paragraph{The systole.}
+For completeness, the first question of~\cite{mo} has the length
+comparison argument noted there by user44143. If $g$ and $h$ obey
+$(1-\epsilon)^2g\le h\le(1+\epsilon)^2g$, $0<\epsilon<1$, every
+piecewise smooth loop has length in $h$ between $1-\epsilon$ and
+$1+\epsilon$ times its length in $g$. Taking infima over
+noncontractible loops gives the same comparison for the systoles.
+These metric inequalities hold on a neighborhood of $g$ by
+compactness.
+
+\begin{thebibliography}{9}
+\bibitem{mo} Linda,
+\href{https://mathoverflow.net/questions/368355}{Continuity of
+embeddings and systole as you vary a metric}, MathOverflow question
+368355 (2020).
+
+\bibitem{formal} \texttt{samuelmichelich} with Codex,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/9e22f8bb332549a1c689496971a8d20463d775b0/statements/mo-368355.lean}{Continuous selection of smooth isometric embeddings},
+Open Math Agents, statement \texttt{mo-368355} (2026).
+
+\bibitem{nash} J.~Nash, The imbedding problem for Riemannian manifolds,
+\emph{Ann. of Math.} (2) \textbf{63} (1956), 20--63.
+
+\bibitem{hamilton} R.~S.~Hamilton,
+\href{https://doi.org/10.1090/S0273-0979-1982-15004-2}{The inverse
+function theorem of Nash and Moser},
+\emph{Bull. Amer. Math. Soc.} (N.S.) \textbf{7} (1982), 65--222.
+
+\bibitem{haller} S.~Haller and J.~Teichmann,
+\href{https://people.math.ethz.ch/~jteichma/nashmoser310702.pdf}{Smooth
+perfectness through decomposition of diffeomorphisms into fiber
+preserving ones}, Theorem 2, p.~2.
+
+\bibitem{petrunin} A.~Petrunin,
+\href{https://anton-petrunin.github.io/530/tex/the-nash.pdf}{Nash's
+theorem via G\"unther's trick}, Claim 1.10.
+
+\bibitem{zergange} N.~Zerg\"ange,
+\href{https://arxiv.org/abs/1712.02766}{Stability analysis of
+isometric embeddings}, arXiv:1712.02766 (2017).
+\end{thebibliography}

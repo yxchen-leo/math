@@ -1,0 +1,70 @@
+\section{Two estimates for the Euler equation}\label{sec:comp}
+
+We need a lower bound at $L=1$ with an error that remains small after
+multiplication by $L^k$. Beyond $1$, the forcing term $B(s)-1$ in
+\eqref{eq:euler} can be estimated using a single growing exponential.
+
+\begin{lemma}[Initial estimate]\label{lem:init}
+Choose an even integer $M\ge2$ with $A<(M+1)k$. Put
+$C_2=3/\sqrt8$ and $C_M=1/\sqrt{M-2}$ for $M\ge4$. Define $D_M$ by
+\begin{equation}\label{eq:initial}
+ \frac{D_M}{2k}=
+ \frac{q A^{k(M-1)}}{M ((M+1)k)!\left(1-(A/((M+1)k))^k\right)}
+ +\frac{\ee^{-\mu} C_M}{\sqrt{\pi k}}.
+\end{equation}
+Form the list of coefficients of $L^{km}$ in \eqref{eq:f} for
+$2\le m\le M$ and append $-D_M$. Let $-\varepsilon$ be the minimum of
+the partial sums of this list, including the empty sum. Then
+$f(L)\ge1-\varepsilon$ on $[0,1]$. For $M=2$ we may instead take
+$\varepsilon=D_2$.
+\end{lemma}
+\begin{proof}
+Only odd indices above $M$ can make a negative contribution.
+On $[0,b]$ bound the integral of $U^{km}$ against $\rho$ by
+$q A^{k(m-2)}$, then use the geometric series starting at $m=M+1$
+and bounding the ratio by $(A/((M+1)k))^k$. On the outer interval
+use \eqref{eq:outerint} and
+\[
+ \sum_{\substack{m>M\\m\ \mathrm{odd}}}\frac1{(m-1)\sqrt m}
+ \le\sum_{j\ge M/2}(2j)^{-3/2}\le C_M,
+\]
+where the last estimate follows by integral comparison, treating
+$j=1$ separately if necessary. The total loss is at most
+$D_M L^{k(M+1)}$. For $u=L^k\in[0,1]$ the weights $u^m$ decrease, so
+partial summation proves the claim.
+\end{proof}
+
+\begin{proposition}[Comparison on the half-line]\label{prop:comparison}
+Let $1\le T\le S$. Suppose $G(s)=g\ee^{\lambda s}$ with $g,\lambda>0$
+and $E(s)\ge0$ satisfy, for some $\delta\ge0$,
+\begin{equation}\label{eq:forcing}
+ B(s)-1\ge (1-\delta)G(s)-E(s)\qquad (s\ge1).
+\end{equation}
+Suppose $E(s)/s^k$ is convex on $[1,T]$ and $E(s)/G(s)$ is nonincreasing
+on $[T,\infty)$. Set
+\begin{align}
+ j&=\frac{E(T)}{G(T)},& H&=1-\delta-j,\notag\\[-2pt]
+ \eta&=\varepsilon S^k+2k^2\log T\,
+ \max\{E(1)S^k,E(T)(S/T)^k\}.\label{eq:eta}
+\end{align}
+If $H>0$ and $\eta<\min\{1,2kHG(S)\}$, then $f(L)>0$ for all $L\ge0$.
+\end{proposition}
+\begin{proof}
+For $s\ge T$ we have $B(s)-1\ge HG(s)>0$. For $1\le s\le T$ we
+can discard the nonnegative term $(1-\delta)G(s)$ and bound
+$E(s)/s^k$ by its endpoint maximum. On using Lemma~\ref{lem:init}
+and \eqref{eq:prim}, this gives $f(L)\ge1-\eta(L/S)^k$ on $[1,S]$.
+For $L\ge S$ the integral over $[S,L]$ gives the refinement
+\[
+ f(L)\ge1-\eta+
+ \bigl(2kHG(S)-\eta\bigr)\bigl((L/S)^k-1\bigr)>0.
+\]
+Finally $\varepsilon\le\eta<1$ gives positivity on $[0,1]$.
+\end{proof}
+
+The two shape conditions in Proposition~\ref{prop:comparison} hold for
+each nonnegative multiple of $\ee^{vs}$ with $v\le\lambda$.
+Indeed $\exp(vs-k\log s)$ is convex on $s>0$ and
+$\exp((v-\lambda)s)$ is nonincreasing. A term proportional to $s^k$
+is also allowed if $k\le\lambda T$. Nonnegative sums, integrals, and
+pointwise maxima of such terms preserve both conditions whenever finite.

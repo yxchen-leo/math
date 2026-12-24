@@ -1,0 +1,160 @@
+[
+ {
+  "characteristic": 2,
+  "factors": [
+   2,
+   2
+  ],
+  "field_size": 4,
+  "modulus_low_coeffs": [
+   1,
+   1
+  ],
+  "through_origin": {
+   "3": 3,
+   "4": 1
+  },
+  "unpointed": {
+   "3": 16,
+   "4": 4
+  },
+  "visited": 8
+ },
+ {
+  "characteristic": 2,
+  "factors": [
+   2,
+   2
+  ],
+  "field_size": 8,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0
+  ],
+  "through_origin": {},
+  "unpointed": {
+   "3": 0,
+   "4": 0
+  },
+  "visited": 8
+ },
+ {
+  "characteristic": 2,
+  "factors": [
+   2,
+   2,
+   2
+  ],
+  "field_size": 8,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0
+  ],
+  "through_origin": {
+   "7": 98,
+   "8": 14
+  },
+  "unpointed": {
+   "7": 7168,
+   "8": 896
+  },
+  "visited": 834
+ },
+ {
+  "characteristic": 2,
+  "factors": [
+   2,
+   4
+  ],
+  "field_size": 8,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0
+  ],
+  "through_origin": {
+   "7": 7,
+   "8": 1
+  },
+  "unpointed": {
+   "7": 64,
+   "8": 8
+  },
+  "visited": 64
+ },
+ {
+  "characteristic": 3,
+  "factors": [
+   3,
+   3
+  ],
+  "field_size": 9,
+  "modulus_low_coeffs": [
+   1,
+   0
+  ],
+  "through_origin": {
+   "7": 56,
+   "8": 16,
+   "9": 2
+  },
+  "unpointed": {
+   "7": 648,
+   "8": 162,
+   "9": 18
+  },
+  "visited": 325
+ },
+ {
+  "characteristic": 2,
+  "factors": [
+   2,
+   2
+  ],
+  "field_size": 16,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "through_origin": {
+   "3": 15,
+   "4": 5
+  },
+  "unpointed": {
+   "3": 1280,
+   "4": 320
+  },
+  "visited": 36
+ },
+ {
+  "characteristic": 2,
+  "factors": [
+   4,
+   4
+  ],
+  "field_size": 16,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "through_origin": {
+   "13": 1365,
+   "14": 315,
+   "15": 45,
+   "16": 3
+  },
+  "unpointed": {
+   "13": 26880,
+   "14": 5760,
+   "15": 768,
+   "16": 48
+  },
+  "visited": 14854
+ }
+]

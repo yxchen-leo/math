@@ -1,0 +1,189 @@
+\section{Deterministic point sets of high density}\label{sec:grid}
+
+The role of the Poisson input can be separated from that of the edge
+delays. For the upper estimates on the number of paths we replace
+integration by sums over vertices. For the construction of paths the
+marks alone will supply the independent Poisson variables.
+
+Let $V_\rho\subset\R^2$ be locally finite deterministic sets such that
+for every $a>0$,
+\begin{equation}\label{eq:uniform}
+   \sup_{x\in\R^2}\left|
+    \rho^{-1}\#\big(V_\rho\cap (x+[0,a)^2)\big)-a^2\right|
+                            \longrightarrow0 \quad(\rho\to\infty).
+\end{equation}
+The square lattice $\rho^{-1/2}\Z^2$ satisfies \eqref{eq:uniform},
+since a translated interval of length $a$ contains $a\sqrt\rho+O(1)$
+lattice coordinates. The convergence also holds for bounded
+perturbations of the lattice in units of its mesh, provided points
+remain distinct. Indeed the counts are bracketed by those for squares
+with side lengths $a\pm O(\rho^{-1/2})$.
+
+\begin{theorem}\label{thm:grid}
+Under \eqref{eq:uniform} and \eqref{eq:rv}, Theorems~\ref{thm:main},
+\ref{thm:emp} and~\ref{thm:prescribed} hold with $\Rho$ replaced by
+$V_\rho$. Include each prescribed location just once. At sufficiently
+high densities the graph is connected, and probability refers only
+to the independent edge delays.
+\end{theorem}
+
+\subsection{First moments without translation invariance}
+We may discard the at most two prescribed locations from $V_\rho$
+before adjoining them, since this preserves \eqref{eq:uniform}.
+Taking $a=1/10$ shows that every such cell has a point and adjacent
+cells communicate. It also gives a uniform finite upper bound on
+the degree for each sufficiently large $\rho$. Thus at each such
+density the finite-budget argument following \eqref{eq:first}
+applies with this degree bound and the single-edge Laplace
+transform, proving existence of geodesics.
+
+For $x\in\R^2$ and any rotation $Q$ put
+\[
+      U_{\rho,x,Q}=\frac{1}{\pi\rho}
+          \sum_{\substack{y\in V_\rho\\0<|y-x|<1}}\delta_{Q(y-x)} .
+\]
+These measures converge to $U$ uniformly in $x,Q$ when tested against
+functions with bounded supremum norm and Lipschitz constant at most
+one. Indeed, using a grid of fixed small mesh $a$, cells meeting
+the circle have total area $O(a)$, and on each other cell the
+oscillation is at most $\sqrt2a$. First let $\rho$ tend to infinity
+using \eqref{eq:uniform} on the $O(a^{-2})$ cells, then let $a$
+decrease. The omitted mass at $x$ is at most $1/(\pi\rho)$.
+
+For a fixed tilt $t\ge0$ define
+\[
+ M^+_\rho(t)=\sup_{x,Q}\int \ee^{t z_1}U_{\rho,x,Q}(\dd z)
+                              \longrightarrow M(t).
+\]
+The normalized tilted measures converge uniformly in the same sense to
+$\ee^{t z_1}U(\dd z)/M(t)$. Use them as transition probabilities,
+updating the location by $Q^{-1}z$ each time, and sample independent
+costs from the damped law in Lemma~\ref{lem:marks}. In the sum over
+simple paths, integrate their independent edge costs first. We may
+then drop the restriction on repeated vertices in the sum of
+nonnegative terms, using independent step costs in this enlarged
+sum. Bounding each spatial normalizing factor by $M^+_\rho(t)$
+proves the upper bound in \eqref{eq:union} with $M^+_\rho(\TT)$ in
+the geometric ratio and the new process law on $A$. In
+\eqref{eq:point} use $M^+_\rho(\theta)$ in both places, with the
+new law for the first $k-1$ steps. Thus the strict exponent gaps persist.
+
+For concentration, conditional mean displacements differ by $o(1)$
+from the limiting mean uniformly in the past. The conditional mean
+of $g$ on each next window of $d$ steps differs uniformly by $o(1)$
+from its limiting integral. To see this, replace the last step by
+its limiting law, working backwards one step at a time. Integrating
+against a fixed limiting law preserves the bound and Lipschitz
+constant in the remaining variables. The cost law converges in
+bounded Lipschitz distance by Lemma~\ref{lem:marks}. Subtract the
+conditional means for each coordinate, and separately for the
+successive disjoint windows in each residue class. The resulting
+bounded martingale differences give the same exponential deviation
+bounds by the Azuma--Hoeffding inequality.
+
+\subsection{Realizing finite trees by independent edge marks}
+We give one coupling for both Lemma~\ref{lem:box} and the growth from
+two endpoints in Section~\ref{sec:two}. In the first application we
+need only a bounded number of parent expansions. In the second we
+use $O(P_\rho\log\lambda)=o(\lambda)$ expansions. In both cases
+we can bound the number of selected vertices by the same orders.
+In a test with a cap, discard excess children before assigning any of
+them to the next generation. All parents are used at most once.
+
+Fix a small $\sigma>0$. We carry out the ideal tests of the preceding
+sections with ideal positions, associating to each selected particle
+a distinct actual vertex within distance $\sigma$. Take the ideal
+and actual positions of initial seeds equal. Retain only ideal jumps
+of length less than $1-3\sigma$, and only children whose positions
+have distance greater than $\sigma$ from the complement of the
+allowed region. Use the ideal intensity multiplied by a fixed
+$p_\ast<1$ close to one. All marks lie below a fixed cutoff $D_1$ in
+the coordinate $t=w^\gamma/\Gamma(\gamma+1)$.
+
+These changes preserve the two estimates with any required strict
+slack. For Lemma~\ref{lem:box} start with a smaller error probability.
+The probability of a deletion by thinning or jump length among
+$K_0$ expansions is at most
+\[
+         K_0 D_1\big(1-p_\ast+1-(1-3\sigma)^2\big).
+\]
+The entrance chains, intermediate groups and exit chains used in
+Lemma~\ref{lem:treebox} have fixed positive margins inside the rectangle.
+The final disks lie strictly inside the exit regions. Thus sufficiently
+small $\sigma$ also keeps the actual endpoints in those exits.
+
+For Section~\ref{sec:two}, first choose the cap and $p_\ast$ with
+strict slack in the mean bound. In a group with a fixed cap the chance
+of losing any jump to the length restriction is $O(\sigma)$, and
+the number of retained descendants is bounded. This gives arbitrarily
+small loss in the mean per group, uniformly over starting offsets.
+The entrance and terminal chains have uniformly short jumps and
+fixed margins wherever the half-plane restriction applies. Their
+success probabilities and the concentration bounds therefore hold
+with the choices of Section~\ref{sec:two}, taking the chain cutoffs
+large enough. The final actual particles on opposite sides have
+distance at most $2r_0+2\sigma<1$.
+
+To implement an expansion, partition the plane into half-open
+axis-parallel squares of fixed side $a<\sigma/\sqrt2$. By
+\eqref{eq:uniform}, each square contains at least
+$p_\ast\rho a^2$ available vertices for all sufficiently large
+$\rho$, even after $o(\lambda)$ selections. Consider those squares
+meeting the allowed region for an ideal child. All vertices in any
+such square lie in the allowed physical region and within one unit
+of the actual parent. This follows from the two location errors
+and the jump restriction.
+
+For each available vertex in these squares, use an independent
+Poisson process of times of rate $1/\lambda$ for its edge from the
+parent. If $T$ is the first arrival, then
+\begin{equation}\label{eq:couple}
+     \lambda(1-\ee^{-T/\lambda})
+                   \text{ is uniform on }(0,\lambda).
+\end{equation}
+Use this mark in the quantile rule for the actual cost.
+Give each arrival an independent position uniform in its square.
+In a square with $N$ available vertices the resulting space-time
+intensity is $N/(\lambda a^2)\ge p_\ast/\pi$. Thin to $p_\ast/\pi$,
+restrict to the allowed positions and times, and use the resulting
+process for the ideal children. Its conditional law is exactly the
+specified ideal law. All pairs used are fresh, since a previously
+expanded parent cannot be an available vertex. Unselected candidates
+may still be used by later parents via different edges.
+
+The probability at one expansion that any candidate produces two
+or more arrivals up to $D_1$ is $O(\lambda^{-1})$ by the Poisson
+law and the uniform $O(\lambda)$ bound on candidates. Declare failure
+in that event. Across $o(\lambda)$ expansions the total loss is $o(1)$,
+by coupling to the ideal exploration until the first failure.
+Otherwise each selected child has a distinct actual vertex in the
+same square. Its actual mark in \eqref{eq:couple} is at most its
+ideal arrival time. Thus \eqref{eq:quantile} bounds its scaled cost
+by its ideal cost plus $o(1)$ uniformly. The terminal cross pairs
+remain untested. This gives both required constructions.
+
+\subsection{Reaching distant destinations}
+Disjoint interiors and independent edge marks give the same independent
+oriented bonds as in Proposition~\ref{prop:ray}, since the rectangle
+bound is uniform in location and orientation. This suffices directly
+for the last construction in Section~\ref{sec:two}. For an infinite
+route we replace the stationarity argument as follows.
+
+Fix a direction $u$. The event in \eqref{eq:ray} with some starting
+point and the fixed $D$ from the rotated construction has conditional
+probability bounded below by the bond survival probability, given
+all edge marks in any bounded window. Indeed we may start beyond
+that window with all rectangles in a disjoint half-plane, using
+\eqref{eq:uniform} for the initial entrance. A fixed translation of
+the construction contributes only $O(1)$ to the position error in
+\eqref{eq:ray}. By martingale convergence for increasing windows
+the event has probability one.
+
+Finally, the cell counts used in Section~\ref{sec:mesh} are bounded
+above deterministically at fixed large $\rho$ and are positive.
+The probability of any cell being bad can be made uniformly small
+by choosing $K$ large, because the number of tested edges is uniformly
+bounded. Events in one residue class of sites are still independent.
+The proof of Lemma~\ref{lem:mesh} therefore applies, including its
+count bound, and Section~\ref{sec:finish} gives the two assertions
+for remote vertices. This proves Theorem~\ref{thm:grid}.

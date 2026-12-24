@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a177356-rumor-orbits",
+  "title": "Binary rumor orbits",
+  "short_title": "Binary rumor orbits",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For the recurrence starting at x and doubling modulo n+k+1 at step k, the notes study collisions and visits to zero. They cover finite ranges and certain infinite families.",
+  "summary_zh": "在 z₀ = x、zₖ₊₁ = 2zₖ mod (n+k+1) 下，研究初值合并、零点命中、有限范围及若干无穷族。后续笔记讨论进位、同余和相关性。",
+  "coverage": "尚未证明对每个 n 及每个 1 ≤ x ≤ n 都出现零项。文中明确标出的试探性估计仍作草稿。",
+  "references": {
+    "problem": "OEIS A177356"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a177356-rumor-orbits/notes/01.md",
+    "materials": "preprints/oeis-a177356-rumor-orbits/materials.json"
+  }
+}

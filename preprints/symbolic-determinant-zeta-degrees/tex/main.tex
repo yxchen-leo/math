@@ -1,0 +1,63 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.06in,vmargin=1.10in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Zeta degrees for symbolic determinants and the volume of a matching polytope},
+ pdfsubject={Research draft for MathOverflow 263760}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\de}{\mathrm{deg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\mathsf T}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\title[Zeta degrees for symbolic determinants]{Zeta degrees for symbolic determinants\\
+and the volume of a matching polytope}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+For the projective closure of homogeneous symbolic determinants of size $m$
+over any finite field, the sum of the numerator and denominator degrees of
+the zeta function is at most $2^{(m+1)^9}$. The proof uses projection over
+the algebraic closure and a Betti number estimate of Wan and Zhang. We
+then normalize a generic determinant and identify the joint Newton polytope
+of its coefficients with a perfect matching polytope with parallel edges.
+Fourier inversion gives its normalized volume through the first relative
+correction. We also give a secant variety bound that allows dimension
+defect, compute the integral flattenings of the coefficient tensor, and
+show that counting only determinants realizable over the ground field
+would already give a nonrational series in size two.
+\end{abstract}
+\maketitle
+\input{problem}
+\input{geometric}
+\input{quadrics}
+\input{slice}
+\input{volume}
+\input{tensors}
+\input{references}
+\end{document}

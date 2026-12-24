@@ -1,0 +1,31 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "The bounded-height decision problem for zeros of the Riemann zeta function",
+      "bytes": 6738,
+      "sha256": "97610e3ba2fe2f61cc5ed229e497a649031f760fbfe3ca69397ed97faef3cf64"
+    }
+  ],
+  "index": "69747ac3fcb00946b4624d2a760c80e104b31d2c9204988a10af78d65e8c8324",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "8327f3840c671bd938c69fe2cd9f994e31e11be1c3bafe5e1ba3a862170679ed",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 15234,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "2b333f4ff91942fa5548abfa985e710155e1076dcbae57e4ad9d293de9d92791",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/CutInterp.lean": "737f8d8cdc8188f567b61959c2745552832471d4e1b38c19510e087667dd7b16",
+      "lean/CutMachine.lean": "b69ba3b80906751d82cbb824dbec52c6c0de76a72924bc697b17ee3661fa265e"
+    }
+  },
+  "guide": "ead51cd227abc8e0e8abbacb05373497259603c5a963599de2058aa753e821f7"
+}

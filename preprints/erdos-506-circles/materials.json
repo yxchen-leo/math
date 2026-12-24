@@ -1,0 +1,43 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Erdős 506 的小规模问题",
+      "bytes": 16023,
+      "sha256": "02d6b14346bff9186c8a51f17d155b835fb9d13f867663e1e9b301eb8553bf70"
+    },
+    {
+      "file": "02.md",
+      "title": "九至十二点的球面计数与几何排除",
+      "bytes": 14911,
+      "sha256": "51393fe307545c3726dab436e620c9bba47f7cbcb6bcf55f98caa2b130a59850"
+    }
+  ],
+  "index": "6f1dbee0d6d67ab40cd20aea3267f486b3f5ea705dc9ff96cadcb1a8e6fd7fee",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "80d5ae2318a332ced5994369955eebf6261c0b863040db027eb56ea9379403f8",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 8442,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "a577fff9cd4e3d5ca3c3474ed3865720fcd10c2d8d8919df171680426f266196",
+      "Incidence.lean": "2332170445c8cc4b3e514a49d8f7cb77396c723027a1cfdeb0c5d2a92f8dfc26",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "check.py": "bf01cd342687a7784d6e57baca06d869d55641274ab12017c2ee0e4b442d28d6",
+      "spherical.py": "a739649a37bc39a1bc203e773e7e71da2c918ec83e1b5d71930353d29be6c6b4"
+    },
+    "packed": {}
+  },
+  "guide": "9adefbebedbeb922da46edb3facfdeee9c5b3b4177a51e38eb398c075c8142ba"
+}

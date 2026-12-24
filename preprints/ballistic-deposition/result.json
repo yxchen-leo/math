@@ -1,0 +1,34 @@
+{
+  "slug": "ballistic-deposition",
+  "title": "Nonuniqueness of stationary laws for pinned ballistic deposition",
+  "short_title": "Pinned ballistic deposition",
+  "area": "Probability",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "preprint",
+  "kind": "Computer-assisted",
+  "scope": "hybrid",
+  "summary": "In every positive dimension, the pinned process has at least two invariant probability measures. Time averages from a flat surface and a unit slope have nonempty, disjoint sets of weak limit points.",
+  "summary_zh": "在每个正整数维数，固定原点高度的弹道沉积过程都有至少两个平稳概率测度。平面初值和第一坐标方向单位斜率初值的时间平均律，各自的弱极限点集非空且互不相交。",
+  "coverage": "分维数的书面论证调用九组有限计算。独立仓库提供程序和复算步骤，本文没有整题 Lean 证明。",
+  "references": {
+    "problem": "arXiv 2110.10294 · Conjecture 1.4"
+  },
+  "source": {
+    "repository": "yxchen-leo/ballistic-deposition",
+    "revision": "a6aed9290b5c8215230da6a13ca3b8c918929c4b",
+    "paper": "output/ballistic-deposition.pdf",
+    "paper_url": "https://github.com/yxchen-leo/ballistic-deposition/blob/a6aed9290b5c8215230da6a13ca3b8c918929c4b/output/ballistic-deposition.pdf",
+    "paper_sha256": "d1975b53be3705167260320badce598b4d74cbae096d53ed9f7f0bd898942b1a",
+    "local_paper": "preprints/ballistic-deposition/paper.pdf",
+    "local_source": "preprints/ballistic-deposition/tex/main.tex",
+    "pages": 33,
+    "materials": "preprints/ballistic-deposition/materials.json",
+    "rights": "preprints/ballistic-deposition/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "00e8f542d9684f3146b70237cec894cfaef9f1f14232303482af99dfec51cb24"
+    }
+  }
+}

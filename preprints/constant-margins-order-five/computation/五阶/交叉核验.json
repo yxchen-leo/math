@@ -1,0 +1,75 @@
+{
+ "utc": "2026-12-18T19:57:38+00:00",
+ "python": "3.13.13",
+ "files": {
+  "audit_five.json": "38adf30613a1ce7c6c4530f7bf86c7cf7dde117a159dc44397167d903524f72f",
+  "audit_five.py": "8ace1e04189d30f2cda8dfc955888125bd1de70baf2500e218914bea2de2d610",
+  "check_five.json": "708ab16959a579b39c8ff22eb703f7d55fdeaf5dd19382d81a0e59920d2ee0a8",
+  "check_five.py": "e422638ec95523bb47e2e966b7f29f006a6089ff54296443c98f8903b9dc8bf5"
+ },
+ "first": {
+  "small_m_cells": 1840,
+  "large_m_rows": 8780,
+  "pairs": 1866,
+  "stages": {
+   "one": 1723,
+   "row_sets": 33,
+   "two": 110
+  },
+  "groups": 4001,
+  "matrices": 10769,
+  "outside_forest": 91,
+  "exact": 52
+ },
+ "second": {
+  "pairs": 1866,
+  "detail": 33,
+  "exact": 52,
+  "matrices": 24867,
+  "groups": 4001
+ },
+ "identical_groups_per_pair": true,
+ "identical_matrices_and_values": true,
+ "least_among_direct_sums": {
+  "n": 6,
+  "m": 3,
+  "B": [
+   [
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   [
+    0,
+    2,
+    0,
+    2,
+    2
+   ],
+   [
+    2,
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    2,
+    2,
+    0,
+    2,
+    0
+   ],
+   [
+    2,
+    2,
+    2,
+    0,
+    0
+   ]
+  ],
+  "Z": "15186828125/3673320192"
+ }
+}

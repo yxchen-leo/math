@@ -1,0 +1,163 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "同侧与异侧分别最优时的常数项",
+      "bytes": 32587,
+      "sha256": "9668dbf52f0eb97c76cc8157c3155d47a5fca75e2cddf19f19dec47015cedc0e"
+    },
+    {
+      "file": "02.md",
+      "title": "分母受限时，固定相对误差仍保持一阶熵率",
+      "bytes": 7088,
+      "sha256": "694928df94d5ae7eb63289bd00bc046e80a7704414db542238889cefab851702"
+    },
+    {
+      "file": "03.md",
+      "title": "从固定误差到指数衰减，信息方差与中偏差前因子",
+      "bytes": 12657,
+      "sha256": "f288fc857c7a4bfd3527ac75b166c6ed6bf0578e50d47e1aaa89d3acc7c12080"
+    },
+    {
+      "file": "04.md",
+      "title": "分组后的平滑 Rényi 熵能增加多少",
+      "bytes": 9047,
+      "sha256": "203870f42f390c993fc8cf91fdda1566fe785b2a29dd4bd8dd83e0ed1a889ffd"
+    },
+    {
+      "file": "05.md",
+      "title": "多个逐层输出的平面谱值，直至对数项",
+      "bytes": 5595,
+      "sha256": "140aed62ab511548396426bf3f1dd6d5d289fc6cc0bfaa0ec9ebb1db41c5f149"
+    },
+    {
+      "file": "06.md",
+      "title": "多个输出下的固定误差、两侧指数与中偏差",
+      "bytes": 17683,
+      "sha256": "956cdfc917efff8caa6e36394e9bf1eb7b6ee6267fb01378792a607246dc3e15"
+    },
+    {
+      "file": "07.md",
+      "title": "有边信息时的平滑 Rényi 熵和软猜测矩",
+      "bytes": 13362,
+      "sha256": "775543767a22afd2bdc5139dc63494f00e288e3ad557d3146c1d27ebc2a6ed29"
+    },
+    {
+      "file": "08.md",
+      "title": "两枚独立偏置硬币，阈值集合的谱差常数",
+      "bytes": 10227,
+      "sha256": "5df57035f1d29585eb7648d08a1497ef81504df0aab4e91c87ac2040f94688bb"
+    },
+    {
+      "file": "09.md",
+      "title": "直线上任意相关的输出，及其模二稳定性",
+      "bytes": 14992,
+      "sha256": "98d09075bbab9da7018461b31b1fd5cf1fd6467cf375d38e1713469b78d6768a"
+    },
+    {
+      "file": "10.md",
+      "title": "移动一个接收点，可以量出互信息和条件互信息",
+      "bytes": 8323,
+      "sha256": "13f04b9a03ddc0d7c68893432307efe2bc89b7ff2dc2dfdfdb99eac6d6ccb6af"
+    },
+    {
+      "file": "11.md",
+      "title": "固定分母位数只损失常数个比特",
+      "bytes": 7608,
+      "sha256": "a6d7e4eadd45a52a064c0022d68b253e961a6bf74bd86e514cf5eb0db8b73aa7"
+    },
+    {
+      "file": "12.md",
+      "title": "给定预算时的精确对数修正，包括并列最优的情形",
+      "bytes": 17735,
+      "sha256": "74bd8baa7990735716d808c4d152b60f740f661f3ca946e405b597f5d8327cd5"
+    },
+    {
+      "file": "13.md",
+      "title": "谱位置趋于零时，哪些输出仍在影响曲率",
+      "bytes": 23333,
+      "sha256": "77ceab3ef54fa6123d588f1ae393d4dfff55c24cf539f5ca1a3a10b827da6c4d"
+    },
+    {
+      "file": "14.md",
+      "title": "从 Strassen 渐近谱读出熵，加入算术误差后还能读出什么",
+      "bytes": 10964,
+      "sha256": "686486fbe604fbd238e23285ca7c05eb69ca575ac78308512b53f1802144e7c6"
+    },
+    {
+      "file": "15.md",
+      "title": "预算给定后，最多能保留多少质量",
+      "bytes": 13705,
+      "sha256": "0db32c0d038742f1613fc3a8f99d47cbfd14d327fb1d1b792fef7c0c6c7bcdee"
+    },
+    {
+      "file": "16.md",
+      "title": "熵如何进入张量的渐近谱",
+      "bytes": 87374,
+      "sha256": "ebff6ddfedd86c56228974500f815276e50c44a151045e7088ad3daa64888134"
+    }
+  ],
+  "images": {
+    "figures/01.png": "4c39b291cd413c1e3d612a8c74c3ac18ea1c5fb475721c7b8fdb3dbbf0eae8f0",
+    "figures/02.png": "f7be762be953d1d462699fb680bb64755b74393ba54284ae77fa567c01cce084",
+    "figures/03.png": "f2b5bfc1d29c43c153af018174e0571135ecd532b564693c8099dfe1a2300be3",
+    "figures/04.png": "afa613ecde945383049b60162574c14788b56bc02d85523a0b5054beab22df5a",
+    "figures/05.png": "d4d72e537c0fbfb4858c06ae73cd385b2ee6aa7a4e3d8c1baafffbaf935d0c7a",
+    "figures/06.png": "2a1be46904c207e917a62d7e65e95cab99bb0d9908b7826c0c5f1eab2ce63d07",
+    "figures/07.png": "e92bce5545397a67000b7609662afc7622d8ad4636b604aef1d7bad7732ffb6e",
+    "figures/08.png": "6ffee7a06b41d6862ccb3d1ed07de4d8bcf1475919a5872140a5f6d20b90171a",
+    "figures/09.png": "4f5db22243e54bc79f8811751a33b4c72b13bc909ea2ecb46328a005fcb0cb76"
+  },
+  "index": "ed4150c3a273c7e62edac48d7fc781d69a0b96c58d1b97c6e55158c8c380945b",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "366b52a5662fbb4a2a78018ce29957e0f4d9e10c52cee884d0ce2d312613f85b",
+    "lean": 13,
+    "module_headers": 0,
+    "bytes": 42616,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "59d65b08e6c3cbf476dd1ade17089f80c16823c3b1d3c663d3834faa8c6a1fbb",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/CoinBlocks.lean": "f216c8cd8c538f655f89cfe4142575842badfd94b9f244fe85374c274182ee22",
+      "lean/CoinEnvelope.lean": "e86202901a133f1f47e7fff1cb73a86458101880b70e6837a6af74a1d86795e2",
+      "lean/Grouping.lean": "0759ce7c23bd78e25636a1bcb56c0995acf87291026abf31ecf61aa9698723c3",
+      "lean/GroupingBound.lean": "87c6c273a87d23a82a8dda270ef856d75eb2f9bbf0f531fe301c4a32ccb25597",
+      "lean/GroupingEntropy.lean": "8b48580f2f7dde09fdd478e87309ab8f0e5a075dd7eca7027ef43e7efe9de8d4",
+      "lean/GroupingFixed.lean": "b94650ae187a490b70d1d362dc60c4a7b1c5b2d47ba0f2db91f98930b83a5ac2",
+      "lean/GroupingSharp.lean": "118875f014e48bdf7f4d05bd1f5066a6c472aa48c15a24bcca11dce06c176fe4",
+      "lean/GroupingSmooth.lean": "3bd80fd65f7c1015f97ad86132ba1df912151aaac5f728e7b75f11c08606e1ee",
+      "lean/LocalCoding.lean": "9eefa7f13d2a2cd3f90f0d500e89d96ea9edd1781e30a4c96f7488fc99a528a9",
+      "lean/SparseArithmetic.lean": "c579360deaebc2e4bb3cf9a8072ad605dd3e301a80b7d21b915ae2c62d122e6a",
+      "lean/SparseSelection.lean": "94d4a8f2084e26fd7a0988f9c13ed2ffdb7b145f0891fc3058385cd91d4301df",
+      "lean/StarPacking.lean": "3ac63375aedf5fa5750948bbcf2d3664837bab55b95274adb23c7d49b35101dd",
+      "lean/TreeBudget.lean": "d42aaa2daba9e7f2ba2e26e90b4449e558522817380eba20f4ce7b94ab0e5ff9"
+    }
+  },
+  "computation": {
+    "files": {
+      "audit.py": "a56319d3dc51ed86eba5d5c7d09670fc46749c7faf61d01ecfd7c3b003c40ee8",
+      "audit_boundary.py": "eda8099c2e9828b06de02ec292e707320d102a4dc021fd39079bde2158610a37",
+      "audit_budget.py": "7d2b46fdfc03bcd6d5860b4dc2889fcbd2cc99884ab054bec73c9e1f71a1ef26",
+      "audit_coin.py": "5288f90f8935643bdc15d3a7f280695c65a7da5c97111c117d386dbe2a103380",
+      "audit_line.py": "fc447bff5fbd2f0b89873e391cf8fb91c705ffd24a773ab7e9d1bc81bfae2248",
+      "audit_phase.py": "5b09da3bcb3ef65e04c39286dd6a2b495ac9539e7a518ba49e0282bcfd33ab00",
+      "audit_pressure.py": "c316bb604cb6c014e95ac6f8a8055be7fd844a13ae233b7cf6329f7d412f7b93",
+      "audit_sparse.py": "c35eef957c80a83417bf868bd10b58dc1ca4841720c6619c2b99475965e05e66",
+      "data/audit_boundary.json": "b9791714280cfbde61c87caf6533421d14c06fa9a18a5cfe0017f79c0c88e2cd",
+      "data/budget.json": "43b42582246a418cf95873f3a823c79886c74ca208cdb72e460678095c367b3b",
+      "data/coin.json": "a7a3ae333eec758a5056f4f8a6ab7f975756cf1eb72eaedc7169d11f35405a89",
+      "data/line.json": "001b741b385a7dcd89a51239f4ba87bb089bede8e56811e95b839ff53e987e33",
+      "data/phase.json": "ff8ef29f732ea227b71413ea1daff6704c0bb111932ee5f4e0311ef39427c0d5",
+      "data/pressure.json": "fc01c0949039f38417fd1934a2d6ca5097f7cbbdcdb6a90727559e3f58bedcb4",
+      "data/sparse.json": "2498c49d8f329d9a90126c9c207cab4c7280907ce159c0e0f7271fd9fe53f82e"
+    },
+    "packed": {}
+  },
+  "guide": "6fcff5b39c5950fce140c343b84411342f9c1c74de8479bcc9f0a59b6428cdea"
+}

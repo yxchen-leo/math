@@ -1,0 +1,173 @@
+\section{Two crossing tests}\label{sec:tests}
+Two sites at opposite corners of a square each receive a string.
+We want to test whether the strings agree and do the same for the
+other two corners.
+The four sites can share indices along the sides. How many terms
+do we need if each term combines the four local arrays by summing
+over the shared indices?
+
+Let $N\ge1$ be an integer and let each site receive an $N$-bit string.
+The target $Y$ is the indicator that both comparisons succeed.
+A side of width $u$ carries an index with $2^u$ possible values.
+In the simplest model the two horizontal sides have width $u$ and
+the two vertical sides have width $v$, where $u,v$ are nonnegative
+integers with $u+v=N$. We call $(u,v)$ the split. In this model each
+external alphabet has size $2^{u+v}$. Section~5 also allows its size
+to vary independently of the two internal widths.
+
+Consider the target $Y/2$ modulo one for even $N$ and $u=v=N/2$.
+For exact equality we prove that the least number of terms is $2^N$.
+A matrix rank argument gives the lower bound. If we allow an error
+of $2^{-2N}$ at each entry, we can use just one term with local
+entries of absolute value at most
+\[
+ 2^b,\qquad b=2N(2^N-1).
+\]
+For a general bound $2^b$, the minimum has logarithm
+$\max\{0,N-\log_2(1+b)\}+O(\log N)$ in this example.
+We encode the strings by exponents of a large even integer.
+For unequal exponents the resulting term is either integral or
+very close to zero.
+
+When each term can choose its own split, a cut giving a good rank
+bound for one term can give a weak bound for another. We use the
+modular approximation theorem of \cite{ATG} to compare all terms
+at a common Euclidean placement. For the same target and error as
+in the example, local entries bounded by one require at least
+$2^{(\sqrt2-1)N-O(\log N)}$ terms, even with varying splits.
+For more general networks on a cycle we allow the graph itself
+to vary. With one fixed graph we can instead choose a common cut
+and, under divisibility hypotheses, attain the resulting exact bound.
+For varying graphs the geometry of the terminal positions matters.
+With edges only between neighbors, a square gives a better leading
+coefficient than any line. At $18$ sites a line takes the lead.
+We find the transition for every bound on the edge step.
+
+Two formal treatments of Diophantine problems already use a lower
+bound for this square \cite{ACL,Patch}. Their quantifiers on precision,
+width and coefficient size differ. We give conversions in both
+directions. This identifies one assertion shared by the two approaches
+in the question of Wojowu \cite{MO}. The comparison of the complete
+Diophantine arguments remains open here.
+
+\noindent\textbf{Organization.}
+We first convert the two approximation problems by truncation and
+signed binary expansion. In Section~2 we use a square placement to
+deduce three asymptotic bounds. Section~3 gives finite estimates by
+restricting the output alphabet on a cycle. In Section~4 we optimize
+over arbitrary placements of four sites and over line placements
+of a cycle. We then compare the best line with the regular polygon.
+In Section~5 we compare the lower bounds with constructions at
+fixed widths. Section~6 describes the formal proofs.
+
+\noindent\textbf{Conventions and notation.}
+We include zero in $\N$ and put $[d]=\{0,\ldots,d-1\}$.
+All logarithms are to base two unless written $\ln$. A sign array
+has entries in $\{-1,0,1\}$.
+
+For real arrays on the same set, $|F-G|\le\eta\bmod M$ means
+$|F-G-MU|\le\eta$ at every entry for some integer array $U$.
+There is no size bound on $U$.
+
+\subsection{Contractions and the two approximation problems}
+We first specify the four indices that each summand may use.
+
+\begin{defn}\label{def:square}
+Let $N,u,v\in\N$. The outputs $x_i$ belong to $[2^N]$, and
+\[
+ Y(x_0,x_1,x_2,x_3)={\bf1}_{x_0=x_2}{\bf1}_{x_1=x_3}.
+\]
+A contraction with split $(u,v)$ is a sum over the internal
+indices on $01,23$ of size $2^u$ and on $12,30$ of size $2^v$,
+\begin{equation}\label{eq:cycle}
+ W(x)=\sum_{a,c\in[2^u]}\ \sum_{b,d\in[2^v]}
+ A_0(x_0,a,d) A_1(x_1,a,b) A_2(x_2,c,b) A_3(x_3,c,d).
+\end{equation}
+\end{defn}
+In a sum of contractions we allow a different split and different
+arrays in each term unless the split is fixed. In
+Figure~\ref{fig:network} the crossing at the center of the target
+has no local array.
+\begin{figure}[ht]
+\centering
+\input{figures/network}
+\caption{Internal indices on the sides and target equalities across the
+diagonals.}\label{fig:network}
+\end{figure}
+
+The first problem asks how well a sum with sign arrays can approximate
+a scaled target. The second allows general integer arrays and varies
+the modulus.
+
+\begin{defn}[{\cite{ACL,Patch}}]\label{def:pred}
+Write $J\in\N$ for the number of terms and $W_j$ for the contraction
+in \eqref{eq:cycle} with split $(u_j,v_j)$.
+
+\noindent\textbf{The dyadic lower bound $\mathsf L$ \cite{ACL}.}
+There are $\delta>0$ and $C\in\N$ such that for infinitely many $N$
+there is no representation
+\begin{equation}\label{eq:dyadic}
+ \left|2^{-CN}Y-\sum_{j=1}^{J}2^{-h_j} W_j\right|
+       \le 2^{-2CN}\bmod 1,\qquad J\le 2^{\delta N},
+\end{equation}
+where $u_j+v_j=N$, the arrays have entries in $\{-1,0,1\}$, and
+$h_j\in\N$ are unrestricted.
+
+\noindent\textbf{The crossing rule $\mathsf X$ \cite{Patch}.}
+For every $A\in\N$ and positive integer $D$ there is $K\in\N$ such
+that for all sufficiently large $N$ there is a representation
+\begin{equation}\label{eq:cross}
+ \left|Y-\sum_{j=1}^{J}2^{e_j} W_j\right|
+       \le 2^{-AN}\bmod 2^{AN},\qquad J\le 2^{\floor{N/D}},
+\end{equation}
+with $u_j+v_j\le N$, integer arrays of absolute value at most
+$2^{KN}$ and integer exponents $|e_j|\le KN$.
+\end{defn}
+
+\subsection{Conversion between the two tests}
+The assertion \texttt{NoCrossing} in \cite{Patch} is $\neg\mathsf X$.
+We can convert the approximations in either direction without
+using any obstruction theorem.
+
+\begin{thm}[Conversion]\label{th:iff}
+$\mathsf L$ is equivalent to $\neg\mathsf X$.
+\end{thm}
+\begin{proof}
+\noindent$\mathsf L\Rightarrow\neg\mathsf X$.
+Suppose $\mathsf X$ holds. For any $\delta>0$ and $C\in\N$, take
+$A=C$ and choose $D\ge1$ with $1/D<\delta/2$. Let $K$ be the height
+rate in \eqref{eq:cross}. We pad unused indices with zeros so that
+$u_j+v_j=N$. Each integer entry is a sum of $KN+1$ signed binary
+digits times their place values. For instance, we may multiply each
+binary digit of the absolute value by the sign of the entry. On expanding the four arrays, we
+obtain at most $(KN+1)^4$ sign contractions per original term.
+
+After division by $2^{CN}$, the term with digit positions
+$\ell_0,\ldots,\ell_3\in\{0,\ldots,KN\}$ has weight $2^s$, where
+\[
+ s=e_j+\ell_0+\ell_1+\ell_2+\ell_3-CN .
+\]
+If $s\ge0$ the entire term is integral, so we absorb it into the
+integer array. If $s<0$ we take $h=-s$ in \eqref{eq:dyadic}.
+The error is at most $2^{-2CN}$ and for all sufficiently large $N$,
+\[
+ 2^{\floor{N/D}}(KN+1)^4\le 2^{\delta N}.
+\]
+Thus $\mathsf L$ fails.
+
+\noindent$\neg\mathsf X\Rightarrow\mathsf L$.
+Suppose $\mathsf L$ fails. Given $A,D\in\N$ with $D>0$, put
+$C=A+1$, $\delta=1/(2D)$ and $M=CN$. For all sufficiently large $N$
+there is an approximation \eqref{eq:dyadic}. After multiplication
+by $2^M$ the ambiguity is a multiple of $2^{AN}$ and the error
+is at most $2^{-M}$. Each unweighted sign contraction has absolute
+value at most $2^{2N}$ by the number of internal assignments.
+
+We discard all terms with $h_j>2M+3N$. Since $J\le2^N$, their
+scaled contribution has absolute value at most
+$2^N 2^{2N}2^{-M-3N}=2^{-M}$. The combined error is at most
+$2^{-AN}$ for $N\ge1$. The remaining exponents $M-h_j$ and the
+sign arrays satisfy the bounds in \eqref{eq:cross} with $K=2C+3$.
+For $N\ge2D$ we have $N/(2D)\le\floor{N/D}$. We have therefore
+proved $\mathsf X$.
+\end{proof}

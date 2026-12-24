@@ -1,0 +1,172 @@
+\section{A finite Bell expansion}\label{sec:bell}
+Let $B_j$ denote the $j$th Bell number. In a block of a set partition,
+draw arcs between consecutive elements in \emph{increasing label order}.
+Every vertex has at most one incoming and one outgoing arc. In
+$\dreg_{n,d}$ all arcs $(a,b)$ have $b-a\ge d$. Replace them by
+$(a,b-d+1)$. For $n\ge d$ these are exactly the possible arc diagrams on
+$[m]$, where $m=n-d+1$. Indeed, indegrees and outdegrees remain bounded
+by one, the arrows increase, and adding $d-1$ back to each right endpoint
+is the inverse. Isolated vertices are included on both sides. This is the
+classical reduction for separated partitions~\cite{kas}. For $d\le n\le
+2d$ each original block has at most two vertices, so \eqref{eq:blocks}
+immediately gives $A(n,d)=B_m$.
+
+For $2d\le n\le 3d$ write $r=n-2d$. For $S\subseteq[r]$ define
+\[
+ S^*=\{r+1-j:j\in S\},\qquad
+ f_S(x)=\sum_{D\subseteq S}(-1)^{|D|}
+    \prod_{i=1}^r \big(1-|D\cap[i,r]|x\big),
+\]
+where $[i,r]$ consists of the integers between $i$ and $r$ inclusive.
+Define the polynomial
+\begin{equation}\label{eq:poly}
+ C_r(x;v)=\sum_{S\subseteq[r]} (v-1)^{|S|} f_S(x)f_{S^*}(x).
+\end{equation}
+
+\begin{theorem}\label{thm:strip}
+For $0\le r\le d$ and $m=d+r+1$, if $c_j=[x^j] C_r(x;2)$, then
+\begin{equation}\label{eq:bell}
+ A(2d+r,d)=\sum_{j=0}^{2r} c_j B_{m-j}.
+\end{equation}
+Replacing $2$ by $v$ in this formula enumerates separated set partitions
+with a weight $v$ for each block of size three. Replacing $2$ by $2v$
+enumerates separated permutations with a weight $v$ for each three-cycle.
+\end{theorem}
+
+\begin{proof}
+A three-element block in the original diagram has middle label $d+j$,
+$1\le j\le r$. It corresponds exactly to an incoming arc at $j+1$
+and an outgoing arc at $d+j$ in the reduced diagram. These conditions say
+that $j+1$ is not the first occurrence of its block from the left and
+$d+j$ is not the first occurrence of its block from the right. There
+are no larger blocks. In particular the number $C$ of such simultaneous
+events counts each triple once.
+
+Colour the $m$ positions independently and uniformly from $q\ge1$ colours
+and take colour classes as blocks. In the first $r+1$ positions, the
+probability that each $j+1$ for $j\in S$ repeats an earlier colour is
+$f_S(1/q)$. To see this, use inclusion-exclusion on the positions that
+must be new. Requiring that $j+1$ be new for every $j\in D$ can be
+implemented backwards. At position $i$ one avoids the distinct colours
+of all the later required new positions, of which there are
+$|D\cap[i,r]|$. If the requirements are infeasible the product has
+a zero factor.
+
+Reading from the other end replaces $S$ by $S^*$. The two windows are
+disjoint for $d>r$. For $d=r$ they share a single position. Conditional
+on its colour the two events are independent and their probabilities do
+not depend on that colour, by symmetry. Thus the expected value of $v^C$
+is \eqref{eq:poly} at $x=1/q$, by expanding the product of the $r$
+factors $1+(v-1)\ind_{\{\text{event at }j\}}$.
+
+A fixed partition with $b$ blocks arises from exactly
+$q(q-1)\cdots(q-b+1)$ colourings. Summing these counts with weights
+$e^{-1}/q!$ over $q\ge1$ gives one since $b\ge1$. Equivalently,
+$B_a=e^{-1}\sum_{q\ge1}q^a/q!$ for $a\ge1$. Multiply the expectation by
+$q^m$ and sum with these weights. Every exponent $m-j$ is at least one.
+Finally a triple carries exactly two cyclic orders, proving all three
+claims.
+\end{proof}
+
+For example, the first four values of $C_r(x;2)$ are
+\[
+\begin{array}{c|l}
+r & C_r(x;2)\\\midrule
+0&1\\
+1&1+x^2\\
+2&1+4x^2-2x^3+x^4\\
+3&1+10x^2-10x^3+15x^4-10x^5+2x^6 .
+\end{array}
+\]
+In particular $A(2d+1,d)=B_{d+2}+B_d$. More generally,
+\[
+ C_r(x;2)=1+\binom{r+2}{3}x^2-2\binom{r+2}{4}x^3+O_r(x^4).
+\]
+Indeed $f_S(x)=O_r(x^{|S|})$ near zero, since the repeat probability at
+step $j+1$ is at most $j/q$. For a singleton it is exactly
+$1-(1-x)^j$. The quadratic coefficient is $\sum_j j(r+1-j)$ and
+the cubic coefficient is $-(r-1)/2$ times that sum. The subset sums for
+all $f_S$ can be computed simultaneously by the subset zeta transform,
+so $O((r+1)^2 2^r)$ integer operations suffice for the coefficients.
+
+\subsection{A transition at the first possible three-cycles}
+
+Let $a>1$ solve $a\log a=m$ and write $\lambda_r=\binom{r+2}{3}/a^2$.
+The scale $a^{2/3}$ has a probabilistic meaning.
+
+\begin{theorem}\label{thm:transition}
+Suppose $d\to\infty$ and $1\le r=o(a)$. Then
+\[
+ \log \frac{A(2d+r,d)}{B_m}\ \sim\ \lambda_r.
+\]
+If $r/a^{2/3}\to c\in[0,\infty)$, the number of triples in a uniformly
+chosen separated set partition converges in law to $\Pois(c^3/6)$. The
+number of three-cycles of a uniformly chosen separated permutation
+converges to $\Pois(c^3/3)$.
+\end{theorem}
+
+\begin{proof}
+In the colouring construction, choose the number $Q$ of colours with
+probabilities proportional to $q^m/q!$ for $q\ge1$. This yields a
+uniform reduced partition, as in Stam's urn model~\cite{stam}. For
+each fixed $0<\eps<1/2$,
+\begin{equation}\label{eq:qconc}
+ \Prob(|Q/a-1|>\eps)\le e^{-c_\eps m}
+\end{equation}
+for all sufficiently large $m$ and some $c_\eps>0$. Indeed the log ratio
+of successive weights is $m\log(1+1/q)-\log(q+1)$, a decreasing function
+of $q$. Beyond $(1+\eps/2)a$ it is at most $-c'_\eps\log a$ and below
+$(1-\eps/2)a$ it is at least $c'_\eps\log a$. Comparing with an inner
+weight and summing geometric tails proves \eqref{eq:qconc}. In particular
+any fixed exponential in $r$ times this tail is negligible even relative
+to $a^{-2}$.
+
+Conditional on $Q=q$, put $w_j=j(r+1-j)/q^2$ and
+$\lambda(q)=\sum_j w_j$. For $z>0$ let $H_q(z)=\E[(1+z)^C\mid Q=q]$.
+The repeat bound gives
+\begin{equation}\label{eq:up}
+ H_q(z)\le\prod_{j=1}^r(1+zw_j)\le e^{z\lambda(q)}.
+\end{equation}
+We prove that $\log H_q(z)\sim z\lambda(q)$ uniformly for
+$a/2\le q\le 2a$, for each fixed $z>0$. When $\lambda(q)\to0$, the
+singleton terms already give the matching lower bound
+$H_q(z)\ge 1+z\lambda(q)(1-O(r/q))$, by the singleton formula above.
+
+It remains to consider $\lambda(q)$ bounded away from zero, so $r\to
+\infty$. Fix $0<\eta<1/4$ and retain only indices with
+$\min(j,r+1-j)\ge\eta r$. For any $S$ of these indices with
+$|S|\le\eta^2r/2$, expose colours forwards, forcing a repeat at each
+required position by choosing uniformly from the distinct colours
+already seen. If $D_j$ is the number of distinct colours in the first
+$j$ draws of this modified process, then
+\[
+ f_S(1/q)=\E_{\rm forced}\prod_{j\in S}D_j/q.
+\]
+This follows by multiplying the conditional probabilities of the forced
+events along each path. At unforced positions, the expected total number
+of repeats is at most $r(r+1)/(2q)=o(r)$. With probability $1-o(1)$,
+uniformly in $S$, these repeats number at most $\eta^2r/2$. Then
+$D_j\ge j-\eta^2r\ge(1-\eta)j$ for the retained indices. The reversed
+window has the same bound. Hence the term for $S$ is at least
+$(1-o(1))\prod_{j\in S}z(1-\eta)^2w_j$.
+
+Summing these lower bounds gives a factor $1-o(1)$ times the product
+of $1+z(1-\eta)^2 w_j$ over the retained indices. Indeed, under the
+product weights the expected subset size is at most $z\lambda(q)=o(r)$,
+so the cutoff drops a fraction $o(1)$. The discarded indices contribute
+$O(\eta^2+1/r)$ of the total weight $\lambda(q)$, and
+$\max_j w_j=o(1)$. Take logs and then let $\eta\downarrow0$. This proves
+the uniform estimate, by applying the two arguments along subsequences
+if necessary.
+
+Average over \eqref{eq:qconc} and then let $\eps\downarrow0$. Since
+$H_q(z)\le(1+z)^r$ everywhere and $\lambda_r\ge a^{-2}$, this gives
+$\log\E(1+z)^C\sim z\lambda_r$. In the case $\lambda_r\to0$ one may
+equivalently average $H_q(z)-1$. Take $z=1$ for the first assertion.
+If $\lambda_r\to\lambda=c^3/6$, the generating functions converge to
+$\exp(\lambda(v-1))$ for each $v>1$. For clarity, bounded exponential
+moments at every fixed $v>1$ give tightness and uniform integrability
+at any smaller argument. Every subsequential limit therefore has the
+indicated generating function and is Poisson. Passing to permutations
+biases the distribution by $2^C/\E 2^C$, doubling the Poisson mean.
+\end{proof}

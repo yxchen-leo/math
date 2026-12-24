@@ -1,0 +1,148 @@
+\section{Fast crossings in a branching tree}\label{sec:tree}
+
+Proposition~\ref{prop:gap} restricts all paths of cost sufficiently close
+to $\CC$ per unit distance. To find such paths we first let different
+particles have independent offspring. We will use only a fixed finite
+number of particles when we return to the graph.
+
+\subsection{Growth between translated disks}
+Start one particle at a prescribed position. Independently for each
+particle, take a Poisson process of offspring displacements and costs
+with intensity
+\begin{equation}\label{eq:branch}
+              U(\dd z)\frac{w^{\gamma-1}}{\Gamma(\gamma)}\dd w,
+                         \qquad w>0 .
+\end{equation}
+We can impose any finite upper bound on individual costs and obtain
+finitely many children per particle. In a test with total cost budget
+$B$ we can omit children of cost greater than $B$.
+
+Fix a unit vector $e$ and put $D=e/\HH$. For the mean cost of a
+tilted step, \eqref{eq:constants} gives
+$\gamma/\SSS=\CC/\HH$. We allow a strictly greater cost per step
+so that the expected number of descendants grows.
+
+\begin{lemma}\label{lem:reproduction}
+Let $b>\gamma/\SSS$. There are an integer $n$ and $q>0$ with the
+following property. Consider disks of radius $\sqrt n$ centered at
+$z_0+i nD$, $i=0,1,\ldots$. Start anywhere in disk zero. For every
+integer $\ell\ge1$ the probability is at least $q$ that a line of descent
+visits the disks at generations $0,n,\ldots,\ell n$ in order and incurs
+cost at most $nb$ in each group of $n$ steps.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ count the descendants passing the first test. The cost integral
+in its expectation is
+\[
+ \int_{\sum_{j=1}^n w_j\le nb,\ w_j>0}
+   \prod_{j=1}^n\frac{w_j^{\gamma-1}}{\Gamma(\gamma)}\dd w_j
+      =\frac{(nb)^{n\gamma}}{\Gamma(1+n\gamma)}
+\]
+by successive beta integrals. For the displacement integral tilt $U$
+by $\ee^{\TT e\cdot z}/M(\TT)$. Under this probability the mean is
+$D$ and the covariance matrix is positive definite. By the bivariate
+central limit theorem the landing probability is bounded below by
+a fixed $p_0>0$ for all large $n$, uniformly in the starting offset.
+Indeed the possible target centers after centering and division by
+$\sqrt n$ lie in the closed unit disk. Cover them by finitely many
+disks of radius $1/4$ and test the disks of radius $1/2$ with the same
+centers, each of positive limiting probability.
+
+On landing, the longitudinal displacement is at most
+$n/\HH+2\sqrt n$. Integrating \eqref{eq:branch} along the generations
+and undoing the tilt gives
+\begin{equation}\label{eq:reproduction}
+   \E Z\ \ge\
+    p_0\,\frac{(nb)^{n\gamma}}{\Gamma(1+n\gamma)}
+       M(\TT)^n\,\ee^{-n\gamma-2\TT\sqrt n} .
+\end{equation}
+By Stirling's formula the $n$th root of the right side tends to
+$(b\SSS/\gamma)^\gamma>1$. Fix $n$ such that the mean uniformly
+exceeds $\mu>1$. The second moment is bounded by a constant $K$,
+since $Z$ is at most the size of generation $n$ in the tree truncated
+at edge cost $nb$, with a Poisson offspring law of finite mean.
+
+Choose $0<q\le1$ such that $\mu q-Kq^2/2\ge q$. If the continuation
+probabilities from all points in the next disk are at least $q$, the
+independent subtrees give success probability at least
+\[
+      \E[1-(1-q)^Z]\ge q\E Z-\tfrac12 q^2\E[Z(Z-1)]\ge q .
+\]
+Starting with zero groups remaining proves the assertion by induction.
+\end{proof}
+
+\subsection{Two exits from the same entrance}
+We use a rectangle whose two exits can serve as the entrances to
+rectangles in the next column, as shown in Figure~\ref{fig:rect}.
+Set $r_0=1/20$. The entrance is
+$[-r_0,0]\times[-r_0,r_0]$. For a rectangle
+$\mathcal R=(0,L)\times(-S,S)$, the exits are
+\[
+        E_\pm=\mathcal R\cap
+        \big((L,\pm S)+[-r_0,0]\times[-r_0,r_0]\big).
+\]
+The initial particle is in the entrance. All subsequent particles used
+by a crossing must be in $\mathcal R$.
+\input{sections/exits}
+
+\begin{lemma}\label{lem:treebox}
+For every $v_0>\CC$ and $\delta>0$ there are fixed $L,S$ and an
+exploration of \eqref{eq:branch}, bounded in depth, number of
+expansions and individual edge cost, such that with probability at
+least $1-\delta$ there is a crossing to each exit of cost at most
+$v_0 L$. The bounds and probability are uniform over entrance points.
+\end{lemma}
+
+\begin{proof}
+Take two unit vectors $e_\pm$ reflected across the horizontal axis.
+Choose their angles to the positive first axis small and nonzero,
+then choose $b$ so that
+\[
+   e_\pm/\HH=(a,\pm c),\qquad a,c>0,\qquad
+                   \gamma/\SSS<b<a v_0 .
+\]
+Use $n,q$ from Lemma~\ref{lem:reproduction} for both directions.
+Fix $N$ so large that $2(1-q)^N<\delta/4$. For an integer $\ell$ to be
+chosen put
+\begin{equation}\label{eq:rect}
+      B=4n,\qquad L=2B+\ell na,\qquad S=B+\ell nc .
+\end{equation}
+Start both sequences of disks at $(B,0)$. Every vertex of every
+tested group of $n$ steps from one of its starting disks lies within
+$\sqrt n+n$ of the center of that disk. The margins in \eqref{eq:rect}
+therefore keep the groups inside the rectangle.
+
+We request $2N$ children of the initial particle in the disk of
+radius $r_0/8$ about $(r_0/2,0)$. From each we follow a chain ending
+within $r_0/8$ of $(B,0)$. We then run $N$ independent trials for
+each direction. From one successful final particle of each sign,
+we request a chain ending within $r_0/8$ of
+$(L-r_0/2,\pm(S-r_0/2))$. Each final particle lies within bounded
+distance of its target, independently of $\ell$.
+
+All entrance and exit chains can have a common length $J$ depending
+only on $n$. Interpolate from the given start to the prescribed center
+in $J$ equal steps of length at most $1/3$, asking at each step for a
+child within $r_0/8$ of the next interpolation point. These disks are
+inside the rectangle by convexity of the rectangle with its margins
+removed. They lie within one unit of every allowed previous point.
+The initial disk for the $2N$ children also lies within one unit
+of every entrance point.
+
+With individual cost cutoff $H$ the mean number of children in each
+requested disk is $(r_0/8)^2 H^\gamma/\Gamma(\gamma+1)$. Take $H$
+large enough that failure of the initial request or of any requested
+chain has total probability less than $\delta/4$. This follows by
+a union bound over at most $1+(2N+2)J$ requests with fresh offspring.
+By Lemma~\ref{lem:reproduction} the probability of failure in the
+middle groups, given the entrances, is less than $\delta/4$.
+
+Now choose $\ell$ large enough for
+$(1+2J)H+\ell nb\le v_0 L$. Every tested cost is bounded by
+$T_0=\max\{H,nb\}$. Up to depth $1+2J+\ell n$ the number of particles
+is bounded in law by the total size of the corresponding finite-depth
+Poisson tree with cutoff $T_0$. Thus a deterministic cap $K_0$ on
+the number of parent expansions incurs probability loss less than
+$\delta/4$. The resulting finite test has the required probability.
+\end{proof}

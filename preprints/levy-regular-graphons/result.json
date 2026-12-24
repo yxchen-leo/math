@@ -1,0 +1,21 @@
+{
+  "slug": "levy-regular-graphons",
+  "title": "Induced regular subgraphs in Lipschitz graphons",
+  "short_title": "Induced regular subgraphs in Lipschitz graphons",
+  "area": "Probability",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Entropy and second-moment comparisons track the square-root constant for the largest induced regular subgraph. Each of the stated amplitude, differentiability and measure conditions suffices for the proposed constant.",
+  "summary_zh": "用熵估计和二阶矩比较追踪最大诱导正则子图的平方根常数。在文中的振幅、对角可微或正则测度条件之一成立时得到猜想常数。",
+  "coverage": "保留对称、Lipschitz、与 0 和 1 保持正距离等条件。没有覆盖全部允许的非常值核。",
+  "references": {
+    "problem": "arXiv 2608.08169"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/levy-regular-graphons/notes/01.md",
+    "materials": "preprints/levy-regular-graphons/materials.json"
+  }
+}

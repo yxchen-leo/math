@@ -1,0 +1,45 @@
+{
+  "slug": "commutative-equivalence-maximal-codes",
+  "title": "A counterexample to Schützenberger's commutative equivalence conjecture",
+  "short_title": "A finite maximal code without a prefix rearrangement",
+  "area": "Combinatorics",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A finite maximal binary code with 324 words of length at most 28 has no prefix rearrangement. A unique 88-word obstruction classifies every subcode. The iterated examples have minimal obstructions containing all but 254 words. For every nontrivial finite alphabet, no fixed size bound suffices for subcode tests.",
+  "references": {
+    "problem": "Schützenberger’s commutative equivalence conjecture",
+    "left_to_solve": "https://lefttosolve.com/p/commutative-equivalence-maximal-codes",
+    "pull_requests": [
+      349673
+    ]
+  },
+  "summary_zh": "以 324 词极大二元码否定 Schützenberger 交换等价猜想。88 词子码是唯一的包含极小障碍。迭代构造的极小障碍只比整个码少 254 个词。对任意非平凡有限字母表，只检查有固定词数上限的子码都不足以判定整个码能否重排成前缀码。",
+  "coverage": "PR #349673 反驳原猜想。唯一的 88 词极小障碍、迭代及任意字母表上的结论见本组加强稿与独立源码。程序复核 324 词例子及其派生数据。",
+  "library": [
+    "Math.Library.Algebra.WordPolynomial",
+    "Math.Library.Algebra.WordSeries",
+    "Math.Library.Combinatorics.AlphabetLift",
+    "Math.Library.Combinatorics.BinaryCodes",
+    "Math.Library.Combinatorics.CodeCover",
+    "Math.Library.Combinatorics.CodeSubstitution",
+    "Math.Library.Combinatorics.PrefixCriterion",
+    "Math.Library.Combinatorics.PrefixRealization",
+    "Math.Library.Combinatorics.SignedFactorization"
+  ],
+  "source": {
+    "local_paper": "preprints/commutative-equivalence-maximal-codes/paper.pdf",
+    "local_source": "preprints/commutative-equivalence-maximal-codes/tex/main.tex",
+    "pages": 7,
+    "paper_sha256": "8ae49283edecc26fb70097840b906d8f4866acd84ff049fcffe939bbb1e3bb9b",
+    "materials": "preprints/commutative-equivalence-maximal-codes/materials.json",
+    "rights": "preprints/commutative-equivalence-maximal-codes/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "06b56d053ea8b07d6f706dfe5df39f0a6df6e03028eb162b9214202154846e83"
+    }
+  }
+}

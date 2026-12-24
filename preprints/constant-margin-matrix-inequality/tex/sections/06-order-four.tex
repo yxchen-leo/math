@@ -1,0 +1,162 @@
+\section{Order four and a comparison with the Poisson law}\label{sec:four}
+
+It remains to prove Theorem~\ref{thm:main}(1) in order four.
+Since $T(4,4)<12$, part (2) covers $m\ge12$. We take
+$1\le m\le11$, with no upper bound on $N$, and use
+Proposition~\ref{prop:row} to estimate each row separately.
+For row $i$ define its score $S_i$ by
+\[
+ \ell(b)=-\log\rho_b,\quad
+ U_i=\sum_j\ell(b_{ij}),\quad V_i=\sum_j(1-x_{ij})^2\ell(b_{ij}),
+ \quad S_i=\log g+U_i+3V_i .
+\]
+A row with an entry $N$ will be called pure. It has $S_i=0$.
+Applying Proposition~\ref{prop:row} and~\eqref{eq:charge} with real
+weights $\ell$ to the graph outside any row $r$ gives
+\[
+ -\log Z(B,m)\le \log g+ U_r+\sum_{i\ne r}V_i .
+\]
+In particular, averaging over $r$,
+\begin{equation}\label{eq:average}
+             -4\log Z(B,m)\le \sum_{i=1}^4 S_i .
+\end{equation}
+Here $\ell(0)=\ell(1)=0$. Since \eqref{eq:charge} applies to real
+weights, we need no sign assumption on $\ell(b)$. We show
+first that each nonpure row has negative score when $N\ge8m$.
+
+\subsection*{Comparison of interpolated probabilities}
+For an integer $d\ge0$, let $F_p(d)$ be the linear interpolation at $pd$ of
+$\log(\binom dj p^j q^{d-j})$ as a function of the integer $j$.
+Taking $j=m-s$ in~\eqref{eq:w} gives
+\[
+ F_p(N)=\log g,\qquad \ell(b)=F_p(N-b)-F_p(N).
+\]
+We use an analogous interpolation at a Poisson mean $t$. Put
+\[
+ L_j=j-j\log j+\log(j!),\qquad
+ P(t)=t\log t-t-\log(j!)-(t-j)\log(j+1),\quad j=\floor t ,
+\]
+with $0\log 0=0$. Thus $P(j)=-L_j$ at every nonnegative integer.
+
+The point of using the Poisson law is to obtain a bound on
+$\ell(b)$ that depends on $N$ only through $b/N$ for fixed $m$.
+
+\begin{lem}\label{lem:poisson}
+For $0\le b\le N$,
+\begin{equation}\label{eq:poisson}
+ \ell(b)\le P\big(m(1-b/N)\big)+L_m,\qquad
+ \log g<-L_m-\tfrac12\log q .
+\end{equation}
+\end{lem}
+\begin{proof}
+For real $0<d\le N$ write $j=\floor{pd}$. Extend $F_p$ by using
+the falling factorial divided by $j!$ for $\binom dj$ and interpolating
+with slope $\log((d-j)p/((j+1)q))$. Since $j<d$, this is defined
+throughout. Subtracting the Poisson expression yields
+\[
+ E(d)\defeq F_p(d)-P(pd)
+  =\sum_{i=0}^{j-1}\log(1-i/d)+(pd-j)\log(1-j/d)+d(q\log q+p).
+\]
+This function is continuous, with $E(0)=0$. On each open interval
+of constant $j$ it satisfies
+\[
+ E''(d)=\sum_{i=0}^{j-1}\left(\frac1{d^2}-\frac1{(d-i)^2}\right)
+             +\frac{j^2(2d-pd-j)}{d^2(d-j)^2}.
+\]
+The summand is decreasing in $i$, so the sum is bounded below by its
+integral over $[0,j]$, namely $-j^2/(d^2(d-j))$.
+Hence $E''(d)\ge j^2q/(d(d-j)^2)\ge0$.
+
+It remains to compare the endpoints $d=j/p$. At a positive endpoint
+we have $pd=j$ and $d-j=qd$. Writing the falling factorial as
+$\Gamma(d+1)/\Gamma(qd+1)$ and using the remainder
+in~\eqref{eq:binet}, we obtain
+\[
+ E(d)=-\tfrac12\log q+ R(d)-R(qd)<-\tfrac12\log q .
+\]
+These values increase with $d$. Indeed, differentiation
+in~\eqref{eq:binet} and the substitution $t=du$ give
+\[
+ dR'(d)=-2\int_0^\infty\frac{u}{1+u^2}
+                 \frac{d}{\exp(2\pi du)-1}\dd u.
+\]
+For each $u>0$ the last fraction strictly decreases with $d$, so
+$R'(d)>qR'(qd)$. The first positive endpoint satisfies
+$E(1/p)=(q\log q+p)/p>0$. Convexity on each interval now gives
+$E(N-b)\le E(N)<-\tfrac12\log q$. Since $P(m)=-L_m$, this proves
+both inequalities.
+\end{proof}
+
+\subsection*{Reducing the infinite range to vertices}
+Fix row $i$. To apply \eqref{eq:poisson} to its score, put
+\[
+ G_m(x)=\big(1+3(1-x)^2\big)\big(P(m(1-x))+L_m\big).
+\]
+Since the coefficient of $\ell(b_{ij})$ in $S_i$ is
+$1+3(1-x_{ij})^2$, we have
+\begin{equation*}
+ S_i\le \log g+\sum_jG_m(x_{ij})
+     <-L_m-\tfrac12\log q+\sum_jG_m(x_{ij}).
+\end{equation*}
+We can therefore bound all row scores by maximizing a sum of
+four copies of one function.
+
+On $[0,1]$ this function is convex between consecutive multiples of
+$1/m$. To see this write $t=m(1-x)$ and $j<t<j+1$. Differentiating
+twice gives
+\[
+ G_m''(x)=6L_m-6\log(j!)+6j\log(j+1)
+           -3t+\frac{m^2}{t}+18t\log\frac{t}{j+1}.
+\]
+Since $L_1>L_0$ and $L_{a+1}-L_a=1-a\log(1+1/a)>0$ for $a\ge1$,
+the first three terms total at least $6(j+1)$.
+We use $t\log(t/(j+1))\ge(1-\log 2)t-(j+1)/2$, the tangent
+bound at $t=(j+1)/2$. Since $j+1\le m$, we get
+\[
+ G_m''(x)\ge-3(j+1)+(15-18\log 2)t+\frac{m^2}{t}
+     \ge m\big(2\sqrt{15-18\log 2}-3\big)>0 ,
+\]
+where $\log 2<7/10$ follows from the exponential series. Continuity
+extends convexity to each closed subinterval.
+
+Now let $N\ge8m$. Write $(x_1,x_2,x_3,x_4)$ for the fractions of
+one nonpure row, suppressing its row index. They lie on the
+truncated simplex $\sum_{i=1}^4x_i=1$, $0\le x_i\le1-1/N$. Cut it
+by the coordinate planes $x_i=j/m$. On each resulting polytope the
+maximum of $\sum_iG_m(x_i)$ is attained at a vertex. A vertex has
+at most one coordinate interior to its interval, since two such
+coordinates would admit opposite perturbations. We consider two cases.
+
+\emph{Grid vertices.}
+If the upper truncation is inactive, at least three coordinates
+are multiples of $1/m$. Since their sum with the fourth is 1,
+all four lie on the grid. Write $x_i=a_i/m$, with $\sum_i a_i=m$ and
+$0\le a_i<m$. For $2\le m\le11$ there are 109 such rows up to
+permutation, and none for $m=1$. The calculation in
+Section~\ref{sec:finite} gives
+\begin{equation}\label{eq:grid}
+ \sum_i\big(1+3(1-a_i/m)^2\big)(L_m-L_{m-a_i})<L_m-1/7 .
+\end{equation}
+The left side equals $\sum_iG_m(x_i)$. Also
+$-\tfrac12\log q\le p/(2q)\le1/14$.
+
+\emph{Truncated vertices.}
+If a coordinate equals $1-1/N$, the remaining mass is
+$\delta=1/N=p/m<1/m$. Exactly one further coordinate is nonzero.
+Using $P(p)=p\log p-p$, $L_m\le m$ and the expression for $P$ on
+$[m-1,m]$ gives
+\begin{align*}
+ G_m(1-\delta)&\le L_m-p(1-\log p)+3p^2,\\
+ G_m(\delta)&\le 4m\big(\delta+(1-\delta)\log(1-\delta)\big)
+       \le\frac{2m\delta^2}{1-\delta}\le\frac{2p^2}{1-p}.
+\end{align*}
+The middle bound follows by integrating
+$-\log(1-u)\le u/(1-\delta)$ for $0\le u\le\delta$.
+As $p\le1/8$ and $-\log p\ge\log8>2$, we have
+$p(1-\log p)-3p^2-2p^2/(1-p)>p/(2q)$. Also $G_m(0)=0$.
+
+Both types of vertices therefore satisfy
+$\sum_iG_m(x_i)<L_m-p/(2q)$. The same bound holds on every polytope by convexity.
+Since $-\tfrac12\log q\le p/(2q)$ we obtain $S_i<0$ for each
+nonpure row. Pure rows have score zero. By~\eqref{eq:average},
+$Z(B,m)>1$ whenever $N\ge8m$ and at least one row is nonpure.

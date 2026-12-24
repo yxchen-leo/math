@@ -1,0 +1,153 @@
+\section{A lower bound for every boundary}\label{sec:rounding}
+
+For each window in \eqref{eq:windows}, the number $X_{ik}$ of up
+steps is an integer. The squared error has a useful lower bound
+by an affine function of $h_{ik}$, together with a remainder that
+controls the oscillation of the boundary. We start by quantifying this
+remainder.
+
+\begin{definition}\label{def:P}
+For an integer $x$ and real $m$ put
+\[
+ \rho(x,m)=\dist\big(x,\{\lfloor m\rfloor,\lceil m\rceil\}\big).
+\]
+For an interval $J$ of integers define
+\[
+ P_J=\sum_{\substack{i,i+k\in J\\k\ge1}}c_k\rho(X_{ik},m_{ik})^2,
+ \qquad P=P_\Z.
+\]
+\end{definition}
+
+We have $P\le E(f)$ and
+$|h_{ik}|\le1+\rho(X_{ik},m_{ik})$.
+Let $\beta(m)=1-2\{m\}$ off the integers and $\beta(m)=0$ at
+integers. For $h=x-m$,
+\begin{equation}\label{eq:affine}
+ h^2\ \ge\ F(m)+\beta(m)h+\rho(x,m)^2 .
+\end{equation}
+At integral $m$ we have equality. Otherwise, putting $j=x-\lfloor m\rfloor$
+gives $h^2-F(m)-\beta(m)h=j(j-1)\ge\min(j^2,(j-1)^2)$
+since $j$ is integral. In particular, equality holds when $\rho=0$.
+
+\subsection{Averages on nested intervals}
+The sign of the linear term in \eqref{eq:affine} depends on the
+boundary. To sum it we first estimate differences of averages of
+$a_i$ in \eqref{eq:parts}. Write $a_A=|A|^{-1}\sum_{i\in A}a_i$
+for a nonempty finite set $A$ of integers.
+
+\begin{lemma}\label{lem:average}
+Let $A,A'$ be intervals of $k$ integers contained in an interval
+$J$ of $l$ integers. For $v=\log(2l/k)$,
+\begin{equation}\label{eq:average}
+ |a_A-a_{A'}|\ll v+\sqrt{v P_J}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Enlarge $A$ to $J$ through nested intervals, doubling the length
+until the next enlargement reaches $l$. For a single enlargement
+$U\subset V$ with $|V|\le2|U|$, write
+\[
+ a_U-a_V=\frac{1}{|U||V|}
+               \sum_{i\in U,\ j\in V\setminus U}(a_i-a_j).
+\]
+Let $R(U,V)$ be the contribution to $P_J$ of these unordered pairs.
+For $i<j$, $|a_i-a_j|\le1+\rho(X_{i,j-i},m_{i,j-i})$.
+Since $c_r\ge r^{-2}$ for $r\ge1$, the sum of squared distances
+$\rho^2$ for the pairs in the display is at most $|V|^2R(U,V)$.
+Cauchy--Schwarz gives
+\[
+ |a_U-a_V|\le1+\sqrt{2R(U,V)}.
+\]
+Each pair is counted at most once during the enlargement, since
+both indices belong to every subsequent interval. There are $O(v)$
+enlargements. A second application of Cauchy--Schwarz bounds
+$|a_A-a_J|$ by $O(v+\sqrt{vP_J})$. The same argument from $A'$
+gives \eqref{eq:average}.
+\end{proof}
+
+For any diagram of size $N$, $a_i=0$ outside $[-3N,3N]$.
+Taking singletons in Lemma~\ref{lem:average}, one of them at $4N$,
+gives
+\begin{equation}\label{eq:sup}
+ \sup_i|a_i|\ll\log(2N)+\sqrt{P\log(2N)}.
+\end{equation}
+In particular, \eqref{eq:sup} will control the number of parts
+in \eqref{eq:transfer}.
+
+\subsection{The sum of the affine terms}
+We compare the constant terms in \eqref{eq:affine} with their
+continuous integral before estimating the linear terms. For fixed
+$k\ge1$,
+\begin{equation}\label{eq:riemann}
+ \sum_i F(m_{ik})=2L I_k+O(k^2).
+\end{equation}
+Indeed $F$ is $1$-Lipschitz on $\R$. For $i\le x\le i+1$,
+\[
+ |m_{ik}-kp(x)|\le k\big(p(i+k)-p(i)\big).
+\]
+The sum of these upper bounds is $k^2$ by monotonicity and the two
+ends of $p$. In the integral of $F(kp(x))$ the substitution
+$x=-2L\cos(\pi u)$ on $[-2L,2L]$ gives $2L I_k$.
+Outside that interval the integrand vanishes.
+
+We now keep the contribution of $\rho^2$ even on the windows that
+are omitted from partial summation.
+
+\begin{proposition}\label{prop:lower}
+For every boundary $f$ and reference scale $L=\sqrt N\ge1$,
+\begin{equation}\label{eq:lower}
+ E(f)\ge2Ld+\tfrac12 P-O(\sqrt L).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $K=\lfloor\sqrt L\rfloor$.
+For fixed $1\le k\le K$, the means $m_{ik}$ increase weakly with $i$.
+The sets
+\[
+ J_j=\{i\in\Z:j<m_{ik}<j+1\},\qquad 0\le j<k,
+\]
+are disjoint integer intervals, possibly empty. All are contained in
+$[-2L-k,2L]$, so their total cardinality is $O(L)$.
+Within each $J=J_j$ retain only starts $i$ for which $i+k\in J$.
+On the retained starts use \eqref{eq:affine}, and on the others use
+$h_{ik}^2\ge\rho(X_{ik},m_{ik})^2$. At most $k$ starts per interval
+have been lost, and $F=0$ at integral means. Thus by \eqref{eq:riemann}
+the retained constant terms sum to $2L I_k+O(k^2)$.
+
+Let $J$ have cardinality $l>k$ and first index $u$. For a prefix
+through a retained index $v$ we have
+\[
+ \sum_{i=u}^{v}h_{ik}
+   =\sum_{i=v+1}^{v+k}a_i-\sum_{i=u}^{u+k-1}a_i .
+\]
+Both blocks are in $J$. Since $\beta(m_{ik})$ is nonincreasing
+on $J$ and has absolute value at most one, partial summation and
+Lemma~\ref{lem:average} give
+\begin{equation}\label{eq:linear}
+ \left|\sum_{\substack{i\in J\\i+k\in J}}\beta(m_{ik})h_{ik}\right|
+  \ll k\big(v_J+\sqrt{v_J P_J}\big),\qquad v_J=\log(2l/k).
+\end{equation}
+Summing $v_J$ over the intervals of length greater than $k$ gives
+$O(k\log(C L/k^2))$ for an absolute $C>1$. Indeed, we may bound
+$v_J$ by $\log(1+2l/k)$ and apply concavity to all $k$ intervals,
+including the empty ones. Also $\sum_J P_J\le P$.
+Cauchy--Schwarz in \eqref{eq:linear} therefore gives the bound
+\[
+ O\left(k^2\log(C L/k^2)+k^{3/2}\sqrt{P\log(C L/k^2)}\right)
+\]
+for the total absolute contribution of the retained linear sums.
+
+We multiply by $c_k\ll k^{-2}$ and sum through $K$.
+The contribution of the $O(k^2)$ errors is $O(K)$.
+The linear terms cost $O(K+\sqrt{KP})$, since for
+$2^{-j-1}K<k\le2^{-j}K$ we have $\log(C L/k^2)\ll1+j$.
+For $k>K$ we keep only the squared distances and use
+$2L\sum_{k>K}c_k I_k=O(L/K)$. Altogether
+\[
+ E(f)\ge 2Ld+P-O(\sqrt L+L^{1/4}\sqrt P).
+\]
+The inequality $C L^{1/4}\sqrt P\le P/2+C^2\sqrt L/2$
+proves \eqref{eq:lower}.
+\end{proof}

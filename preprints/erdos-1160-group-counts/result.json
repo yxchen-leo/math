@@ -1,0 +1,21 @@
+{
+  "slug": "erdos-1160-group-counts",
+  "title": "Isomorphism classes below a power of two",
+  "short_title": "Isomorphism classes below a power of two",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Su and Xia’s asymptotic theorem implies that the number of group isomorphism classes of order below 2ᵐ divided by the count at 2ᵐ tends to zero. This resolves the eventual summation variant.",
+  "summary_zh": "由 Ning Su 和 Binzhou Xia 的渐近定理，阶小于 2ᵐ 的有限群同构类总数与阶恰为 2ᵐ 的同构类数之比趋于零。因而充分大的 m 下原不等式可加强为严格不等式。",
+  "coverage": "针对求和变体。外部渐近估计在 x = 2ᵐ 处使用，证明并未给出每个小 m 的分类。",
+  "references": {
+    "problem": "Erdős 1160 · summation variant"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/erdos-1160-group-counts/notes/01.md",
+    "materials": "preprints/erdos-1160-group-counts/materials.json"
+  }
+}

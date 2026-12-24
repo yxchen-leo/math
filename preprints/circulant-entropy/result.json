@@ -1,0 +1,121 @@
+{
+  "slug": "circulant-entropy",
+  "title": "Entropy of partial circulant products and binary Toeplitz matrices",
+  "short_title": "Partial circulant products and entropy",
+  "area": "InformationTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "General bound and application",
+  "scope": "full",
+  "summary": "For every length n ≥ 2, at least floor(10 n / log n) cyclic correlations of independent uniform binary strings have conditional entropy at least n/10 bits on average given either input. Repeated rows are allowed. A deterministic binary Toeplitz matrix with high output entropy follows.",
+  "references": {
+    "problem": "MO 176987",
+    "pull_requests": [
+      294562
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/mo-176987/",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "f0a8800c243a1bc236d7a6d1bc4bce30c9a48bf0",
+        "branch": "codex/mo-176987-original-20261214"
+      }
+    ]
+  },
+  "source": {
+    "repository": "yxchen-leo/circulant-entropy",
+    "revision": "d35d04ed6a4b8a8f9effd9274917a2fda978c8ef",
+    "release": "v1.2.0",
+    "release_revision": "d35d04ed6a4b8a8f9effd9274917a2fda978c8ef",
+    "paper": "output/pdf/CirculantEntropy.pdf",
+    "paper_sha256": "d2a3e49022ec7a524c945267d25408e55be06d2359bc7d7a85c8d3bd6677a5d2",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "CirculantClaim.conditional_bound",
+      "CirculantClaim.matrix_exists",
+      "CirculantClaim.matrix_average",
+      "CirculantClaim.correlation",
+      "CirculantClaim.entropy_bits",
+      "CirculantClaim.entropy_matrix",
+      "CirculantClaim.real_agrees",
+      "CirculantClaim.cutoff",
+      "CirculantClaim.catalogue_iff_all",
+      "CirculantClaim.catalogue_solution",
+      "CirculantClaim.original_of_catalogue",
+      "CirculantClaim.original",
+      "CirculantClaim.real_bound",
+      "CirculantClaim.parity_range",
+      "CirculantClaim.middle_range",
+      "CirculantClaim.collisions",
+      "CirculantClaim.all_heights",
+      "CirculantClaim.cjs",
+      "CirculantClaim.width_pow",
+      "CirculantClaim.power_matrix",
+      "CirculantClaim.simultaneous",
+      "CirculantClaim.two_bits",
+      "CirculantClaim.online",
+      "CirculantClaim.row_count",
+      "CirculantClaim.block_count"
+    ],
+    "registration": {
+      "id": "PALOMAR-2026-12-18-000181",
+      "version": 3,
+      "commit": "cd294aa83e6dede1c6262e3e4cac56de816612f3",
+      "targets": [
+        "CirculantClaim.conditional_bound",
+        "CirculantClaim.matrix_exists",
+        "CirculantClaim.matrix_average",
+        "CirculantClaim.correlation",
+        "CirculantClaim.entropy_bits",
+        "CirculantClaim.entropy_matrix",
+        "CirculantClaim.real_agrees",
+        "CirculantClaim.cutoff",
+        "CirculantClaim.catalogue_iff_all",
+        "CirculantClaim.catalogue_solution",
+        "CirculantClaim.original_of_catalogue",
+        "CirculantClaim.original",
+        "CirculantClaim.real_bound",
+        "CirculantClaim.parity_range",
+        "CirculantClaim.middle_range",
+        "CirculantClaim.collisions",
+        "CirculantClaim.all_heights",
+        "CirculantClaim.cjs",
+        "CirculantClaim.width_pow",
+        "CirculantClaim.power_matrix",
+        "CirculantClaim.simultaneous",
+        "CirculantClaim.two_bits",
+        "CirculantClaim.online",
+        "CirculantClaim.row_count",
+        "CirculantClaim.block_count"
+      ]
+    },
+    "paper_url": "https://github.com/yxchen-leo/circulant-entropy/blob/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef/output/pdf/CirculantEntropy.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "18918ff6fc9bdee1ecd8270e066471e10ce03ff72a84a5520ce5f8af6e6165da",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/circulant-entropy/paper.pdf",
+    "local_source": "preprints/circulant-entropy/tex/main.tex",
+    "pages": 15,
+    "materials": "preprints/circulant-entropy/materials.json",
+    "rights": "preprints/circulant-entropy/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "f54739fa8ed3df1bfdb1d24518917d045a0eeda18e42a62ad502d7b32bbc103a"
+    }
+  },
+  "lean": {
+    "config": "lean/ComparatorChallenges/CirculantEntropy.json",
+    "metadata": "lean/Palomar/CirculantEntropy/formalization.yaml",
+    "project": "lean"
+  },
+  "summary_zh": "对每个 n ≥ 2，给定任一输入后，循环相关向量的平均条件熵至少为 n/10 比特。行数达到阈值即可，允许行重复。",
+  "coverage": "Lean 验证两个条件熵下界、题目所需的矩阵构造、真前缀下无重复行的起点 22,027，以及探测下界。对 N ≥ 2⁶⁴，可固定一个二进制向量，对每个正字长及该模型内每个零错误随机自适应协议，都有某个输入达到文中的期望代价下界。"
+}

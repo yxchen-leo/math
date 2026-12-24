@@ -1,0 +1,37 @@
+{
+  "field_order": 7,
+  "block_determinant_tuples": 1296,
+  "quotient_by_scalars": 216,
+  "input_parameters": {
+    "2": {
+      "ambient_character_group_size": 72,
+      "allowed_size": 4,
+      "fiber": 18
+    },
+    "3": {
+      "ambient_character_group_size": 108,
+      "allowed_size": 9,
+      "fiber": 12
+    }
+  },
+  "flags": 21968803200,
+  "degrees": [
+    395438457600,
+    263625638400,
+    4745261491200
+  ],
+  "upper_elementary_positions": 18,
+  "cross_commutator_checks": 108,
+  "missing_in_first_internal_commutators": [
+    [
+      2,
+      3
+    ]
+  ],
+  "missing_in_second_internal_commutators": [
+    [
+      1,
+      2
+    ]
+  ]
+}

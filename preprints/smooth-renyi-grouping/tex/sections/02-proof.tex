@@ -1,0 +1,136 @@
+\section{A block estimate and its extremizers}\label{sec:blocks}
+
+To compare the minima in \eqref{eq:sharp}, we first show that we can
+use a single truncation on both sides. Let $q$ retain the first $s$
+units of probability in $p$, so that
+\begin{equation}\label{eq:retain}
+ q_i=\min\left\{p_i,\left(s-\sum_{\ell<i}p_\ell\right)_+\right\}.
+\end{equation}
+By Koga's Theorem~1 \cite{Koga}, in the form stated in
+\cite[Lemma~3, Eqs.~(22)--(25)]{SJ}, $q$ attains the minimum
+in \eqref{eq:F}. Indeed, we may reduce any feasible vector to mass
+$s$ by decreasing its coordinates. The sum of its $j$ largest entries
+is then at most $\min(s,\sum_{i\le j}p_i)=\sum_{i\le j}q_i$.
+Thus $q$ majorizes the reduced vector, and $t\mapsto t^{1/d}$ is
+concave on $[0,\infty)$.
+
+For the grouped source we only need these partial sums at $jB$.
+Since $G_Bp$ is decreasing,
+\[
+ \sum_{\ell\le j}(G_Bq)_\ell
+ =\min\Big(s,\sum_{\ell\le j}(G_Bp)_\ell\Big).
+\]
+Consequently $G_Bq$ is itself the truncation of $G_Bp$ and
+attains the grouped minimum.
+
+Normalize by
+\[
+ L=\sum_i q_i^{1/d},\qquad u_i=q_i^{1/d}/L .
+\]
+For the $j$th block $I_j$, write
+\[
+ L_j=\sum_{i\in I_j}u_i,\quad
+ r_j=\Big(\sum_{i\in I_j}u_i^d\Big)^{1/d},\quad
+ m_j=\min_{i\in I_j}u_i,\quad R=\sum_j r_j .
+\]
+Then $\sum_jL_j=1$, $kL_j\le r_j\le L_j$, and
+\begin{equation}\label{eq:ratio}
+ \mathcal R(p):=\frac{F_\eps(G_Bp)-s}{F_\eps(p)}
+       =R^d-\sum_j r_j^d .
+\end{equation}
+Indeed $F_\eps(p)=L^d$, $F_\eps(G_Bp)=L^dR^d$ and
+$s=L^d\sum_jr_j^d$. We will keep the first term of the sum
+in \eqref{eq:ratio} and bound $R$ in terms of $r_1$. For this
+purpose the difference $L_j-r_j$ in each block must cover part of
+the norm of the next block.
+
+\begin{lem}\label{lem:slack}
+The quantities
+\[
+ e_j=k(L_j-r_j)-(1-k)r_{j+1}
+\]
+are nonnegative. In particular, for $a=r_1$ and $A(a)=k+(1-k)a$,
+\begin{equation}\label{eq:slack}
+ A(a)-R=\sum_j e_j\ge0.
+\end{equation}
+\end{lem}
+\begin{proof}
+Subtract $m_j$ from each entry of the block. By the triangle inequality
+and the comparison of the $\ell^d$ and $\ell^1$ norms on the remainder,
+\[
+ r_j\le B^{1/d}m_j+L_j-Bm_j .
+\]
+The ordering gives $r_{j+1}\le B^{1/d}m_j$. Since $k=B^{1/d}/B$,
+these inequalities imply $k(L_j-r_j)\ge(1-k)r_{j+1}$.
+Summing over $j$ gives \eqref{eq:slack}, since $\sum_j L_j=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+By \eqref{eq:ratio} and \eqref{eq:slack}, for $a=r_1$ we have
+\[
+ \mathcal R(p)=R^d-a^d-\sum_{j\ge2}r_j^d
+ \le A(a)^d-a^d=:f(a),\qquad 0\le a\le1 .
+\]
+For $B>1$ put $\lambda=(1-k)^{1/(d-1)}$. The derivative has the
+sign of $\lambda A(a)-a$. The unique maximum of $f$ occurs at
+\[
+ a_*=\frac{k\lambda}{1-\lambda^d},\qquad
+ A_*:=A(a_*)=\frac{k}{1-\lambda^d}.
+\]
+Here $0<a_*<1$ since the affine expression giving the sign is positive
+at zero and negative at one. Substitution gives $f(a_*)=C_{B,\rho}$.
+For $B=1$ we have $f(a)=1-a^d$, $a_*=0$, $A_*=1$ and $C_{1,\rho}=1$.
+The bound is strict for each finite $p$. If any block after the first
+has positive mass then the term $\sum_{j\ge2}r_j^d$ discarded in the
+estimate is positive. With just one occupied block the ratio is zero.
+
+To see sharpness when $B>1$, take $u$ with first entry $a_*$ and the remaining
+mass distributed uniformly over $nB-1$ entries. For large $n$ it is
+decreasing. Then $r_1,L_1\to a_*$, the other blocks satisfy
+$r_j=kL_j$, and $\sum_{j\ge2}r_j^d\to0$. Hence \eqref{eq:ratio}
+tends to $C_{B,\rho}$. For $B=1$ use a uniform vector on $n$ letters.
+To realize either vector at the prescribed error, set
+$q_i=su_i^d/\sum_\ell u_\ell^d$ and append sufficiently many equal
+entries of total mass $\eps$, each smaller than the last positive $q_i$.
+For $\eps=0$ append nothing. Equation~\eqref{eq:retain} now recovers $q$
+with zero padding.
+
+Finally $k^d=B^{-\rho}$ and $d-1=\rho$. Taking the positive $\rho$th
+root in $C_{B,\rho}\le(2/B)^\rho$ gives
+$1-(1-k)^{1/h}\ge1/2$, equivalent to~\eqref{eq:condition}.
+\end{proof}
+
+The construction uses equal small entries. We now ask how much of
+that pattern is necessary to approach the supremum.
+
+\begin{prop}[All extremizing sequences]\label{prop:stable}
+Fix $B,\rho,\eps$ and let $p$ vary along a sequence. For the
+truncation $q$ in \eqref{eq:retain} put
+$u_i=q_i^{1/d}/\sum_\ell q_\ell^{1/d}$, with zero padding. Then
+$\mathcal R(p)\to C_{B,\rho}$ if and only if $u_1\to a_*$ and
+$u_2\to0$. Here $a_*$ maximizes $f$ and equals zero for $B=1$.
+\end{prop}
+\begin{proof}
+We have an exact decomposition into three nonnegative losses,
+\begin{equation}\label{eq:loss}
+ C_{B,\rho}-\mathcal R(p)=
+ [f(a_*)-f(a)]+[A(a)^d-R^d]+\sum_{i>B}u_i^d .
+\end{equation}
+Suppose that $\mathcal R(p)\to C_{B,\rho}$. By continuity of $f$
+and uniqueness of its maximizer on $[0,1]$, we have $a\to a_*$.
+The tail sum in \eqref{eq:loss} is at least $r_2^d$, so $r_2\to0$.
+Also $A(a)^d-R^d\to0$, hence $A(a)-R\to0$. By \eqref{eq:slack},
+\[
+ 0\le e_1\le A(a)-R,\qquad
+ k(L_1-r_1)=e_1+(1-k)r_2\longrightarrow0.
+\]
+Every subsequential limit of the first block therefore has
+$\ell^1$ and $\ell^d$ norms both equal to $a_*$. Since $d>1$,
+at most one coordinate is nonzero. By the ordering, the only
+possible limit is $(a_*,0,\dots,0)$, so the first block converges
+to this vector. If $B=1$, then $u_2=r_2\to0$.
+
+Conversely, $u_1\to a_*$ and $u_2\to0$ give $r_1,L_1\to a_*$. The
+inequalities $r_1+k(1-L_1)\le R\le A(a)$ imply $R\to A_*$,
+and $\sum_{i>B}u_i^d\le u_2^{d-1}\to0$.
+\end{proof}

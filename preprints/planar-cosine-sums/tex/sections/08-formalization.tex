@@ -1,0 +1,77 @@
+\section{Formal verification and provenance}\label{s:lean}
+
+The accompanying \href{https://github.com/yxchen-leo/planar-cosine-sums}{Lean~4 development}
+covers Theorem~\ref{t:opt}, Remark~\ref{r:inf} and
+Corollaries~\ref{c:moment} and~\ref{c:share}. The earlier benchmark
+proof~\cite{formal} compares the infimum of a general competitor with
+the minimum of $U_*$. To obtain \eqref{eq:point} one must also handle
+the possibility that $U>-\sq/2$ everywhere with $\inf U=-\sq/2$.
+The declaration \tx{comparison} realizes $U_*$ for every prescribed
+$N\ge3$ and proves $\exists z\,\forall w,\ U(z)\le U_*(w)$ for each
+competitor. In particular, every wave with optimal infimum attains it.
+
+\subsection*{Two kinds of averaging}
+For \eqref{eq:point} the formal proof computes character averages
+exactly with finitely supported probability measures. On the plane or
+the chosen period lattice, let $\chi$ be a nontrivial character.
+Choose $v$ with $c=\Re\chi(v)\le0$. To do this, start with a nonzero
+principal argument and double it until its absolute value first reaches
+$\pi/2$, when it is at most $\pi$. The probability measure
+\[
+ \frac{\delta_v+\delta_{-v}-2c\,\delta_0}{2-2c}
+\]
+annihilates $\chi$. Convolving these measures for the finitely many
+characters to be removed gives mean zero for each and preserves
+constants. In particular, a finite probability average of strictly
+positive values is strictly positive, even without a uniform gap.
+This gives $1+g>0$ also at $x=1$ in the proof of~\eqref{eq:class}.
+For the actual spatial limits in Corollary~\ref{c:moment}, the modules
+\tx{RectMean} and \tx{SecondMoment} prove convergence of the normalized
+integrals over squares.
+
+\subsection*{Checking the constants}
+The file \tx{PaperChecks.lean} checks the strict scalar bounds in
+Sections~\ref{s:large} and~\ref{s:moment}. For the table in
+Section~\ref{s:arith}, it evaluates the polynomials by Horner's rule
+in the Bernstein basis. It proves that this recurrence represents
+the given polynomial on each interval and computes the least integer
+part in millionths over all coefficients. The five entries and the
+bound for the cubic agree with the separate rational calculation.
+None of the ten main statements uses this additional file.
+
+\subsection*{Earlier work and assistance}
+For Soudry's problem~\cite{problem}, \prref{125423}{\tx{strickvl}}
+gave the bound through five frequencies and for some larger
+families, including those with at most one independent integral
+relation. The argument with two exterior directions there uses
+the lattice chord observation in Section~\ref{s:lattice}.
+Earlier three-term calculations include
+\prref{146354}{PR 146354}, \prref{146370}{PR 146370} and
+\prref{146424}{PR 146424}. We also drew on
+\notes{1907775}{SirMacke's proof of the hexagonal minimum}
+by the square identity in Section~\ref{s:result}.
+
+The \prref{271731}{first reduction} on Left to Solve separates
+directions with a nonzero integral relation from those without one.
+In the latter case \prref{281640}{\tx{alan008}} proved that the
+infimum is $-\sum_i\abs{a_i}$, using finite averages of translates
+a half-period apart. The measure above also works on a lattice
+where a half-period need not be available.
+
+In \notes{2499053}{note 2499054}, \tx{brennanmceachran} used moments
+and angular classes to obtain necessary conditions for a lower bound.
+Building on that idea, we used a gradient estimate and the two-point
+test to prove the infimum bound for arbitrary admissible directions.
+The argument appeared under \tx{yxchen-leo} in
+\notes{2592486}{notes 2592487, 2592529 and 2592559}
+and in~\cite{formal}. The subsequent
+\prref{295161}{formalization by \tx{vavo}} applies the general infimum
+bound to directions satisfying a nonzero integral relation.
+This account of dependencies makes no priority claim.
+
+The repository contains a theorem index, source history and separate
+rational checks of the scalar estimates. OpenAI Codex (GPT-6) was
+used extensively in proof development, Lean formalization, computations,
+literature searches, verification and writing. The present revision
+used OpenAI Codex (\tx{gpt-6.3-astra}) for additional verification,
+proofs of the scalar estimates and exposition.

@@ -1,0 +1,1041 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Coideal sums and the first two projection gaps},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Coideal sums and projection gaps\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\spa}{\operatorname{span}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\dn}{\mathop{\rm dim}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\perpp}{\perp_h}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\LC}{\mathop{\rm LC}}
+\newcommand{\ot}{\otimes}
+\newcommand{\dd}{^\dagger}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries HOPF ALGEBRAS \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} Coideal sums and the first two\\[2pt]
+projection gaps\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+
+\begin{abstract}
+We study the trace pairing on a sum of two left coideal subalgebras.
+Over a semisimple complex Hopf algebra a nonzero radical needs at
+least three copies of a relative module. This rules it out at relative
+index at most five on either side, and when the product space is small.
+For finite Kac algebras the two least possible squared distances
+between distinct coideal projections are $3/4$ and $7/9$ in operator
+norm. We give sharp examples and a projective-plane equality test.
+Separately, an associative convolution argument gives automatic
+selfadjointness of the subalgebra idempotent in a connected dagger
+Frobenius algebra. We explain why connectedness matters, and how a
+smaller coefficient Hopf algebra can suffice to test the original
+bilinear problem.
+\end{abstract}
+
+\section{Statements and scope}
+
+Let $H$ be a finite-dimensional semisimple Hopf algebra over $\C$,
+$h$ the integral in its dual normalized by $h(1)=1$, and $L,K$
+unital subalgebras with $\Delta L\subset H\ot L$ and likewise for
+$K$. Put
+\[
+ T=L\cap K,\qquad J=L+K,\qquad LK=\spa\{ab:a\in L,\ b\in K\}.
+\]
+Write $\ell,k,t$ for the dimensions of $L,K,T$. Palcoux asks
+whether the symmetric bilinear form $h(xy)$ on $J$ must be
+nondegenerate \cite{MO}. The following result imposes no positivity.
+
+\begin{thm}\label{small}
+If the radical $R$ on $J$ is nonzero, then
+\[
+ 3t\le\dim R\le\dim LK-\dim J,\qquad
+ \min(\ell,k)\ge 6t.
+\]
+Thus $\dim LK<\ell+k+2t$ or $\min(\ell,k)\le 5t$ suffices
+for nondegeneracy.
+\end{thm}
+
+We do not settle the general case. The argument isolates what
+fails when two purely algebraic projections replace orthogonal ones.
+The positive case leads to a quantitative problem in its own right.
+
+\begin{thm}\label{gaps}
+Let $H$ range over finite Kac algebras. For distinct left coideal
+subalgebras let $P,Q$ be the orthogonal projections onto them in
+$L^2(H,h)$. Then
+\[
+     g=\norm{P-Q}_{\rm op}^2
+     \quad\text{satisfies}\quad g=3/4\quad\text{or}\quad g\ge7/9.
+\]
+Both endpoints occur in finite function algebras.
+\end{thm}
+Here the norm detects the largest principal angle. The trace angles
+of \cite{SW} are related statistics. Our argument uses a second
+moment, two product spaces in the dual, and a reduction at index two.
+We use the standard facts that $H$ and $H^*$ are semisimple and
+cosemisimple, $S^2=1$, and $h$ is a trace with $hS=h$ and perfect
+product pairing. A nonzero integral differs from $h$ by a scalar.
+For background see \cite{MO,GP,Skr}. All traces of linear maps are
+ordinary unnormalized traces unless indicated.
+
+\section{Relative modules and trace projections}
+
+A relative left module over a left coideal subalgebra $A$ is a
+left $H$-comodule with colinear left $A$-action. We also use right
+actions with the indicated order of tensor factors. Skryabin
+\cite[Theorem 6.1]{Skr} gives freeness over $A$ on both sides.
+His right coideal convention can be reversed by the antipode.
+One can also reverse the tensor order and pass to the opposite
+algebra. The algebra $A$ is semisimple in our setting
+\cite[Section 11]{GP}. In particular $h(xy)|_A$ is perfect. For
+example the regular trace of $H$ is $(\dim H)h$, and restriction
+to $A$ gives a positive integral multiple of the regular trace of
+$A$ by freeness. Thus
+\[
+       \Tr_A(\text{left multiplication by }a)=(\dim A)h(a).
+\]
+The same holds on the right.
+
+Let $E_A$ be the projection onto $A$ self-transpose for $h(xy)$.
+It exists by the perfect restriction. Its kernel is the orthogonal
+complement of $A$ for this bilinear form. This complement is an
+$A$-bimodule by the trace property, and an $H$-subcomodule by
+colinearity of the pairing and rigidity. Thus $E_A$ is a colinear
+bimodule map. In particular it preserves $h$. We use $P=E_L$ and
+$Q=E_K$ also in the algebraic case.
+
+\head{Dual bases and splitting}
+For $h(xy)$-dual bases $a_i,a^i$ of $A$, the tensor
+$\sum_i a_i\ot a^i$ is invariant. It is the inverse copairing to
+an invariant perfect pairing. It is symmetric because the trace is
+symmetric. The product of its two legs is therefore invariant in $H$
+and hence scalar. Applying $h$ gives
+\begin{equation}\label{cas}
+      \sum_i a_i a^i=(\dim A)1,\qquad
+      \sum_i a a_i\ot a^i=\sum_i a_i\ot a^i a\quad(a\in A).
+\end{equation}
+The second identity follows by pairing with arbitrary linear
+functionals given by the trace. For a surjective relative module
+map choose a colinear section $s$ by cosemisimplicity. Replacing it by
+\[
+        x\longmapsto \frac1{\dim A}\sum_i a_i s(a^i x)
+\]
+gives a colinear left $A$-linear section by \eqref{cas}. The right
+version uses $s(xa_i)a^i$. In particular the complements used below
+exist in the relative module category.
+
+\begin{lem}[Product pairing]\label{prod}
+The pairing $LK\times KL\longrightarrow\C$ given by $h(xy)$ is
+perfect and
+\[
+      \Tr(PQ)=\frac{\ell k}{\dim LK},\qquad \dim LK=\dim KL .
+\]
+\end{lem}
+\begin{proof}
+This is the Landau calculation, cf.\ \cite[Corollary 3.36]{GP}.
+We give it explicitly to keep track of opposite orders. Use dual
+bases $a_i,a^i$ of $L$ and $b_j,b^j$ of $K$. Set
+\[
+        D(x)=\sum_{i,j} a_i b_j\,h(b^j a^i x).
+\]
+This map is colinear. Insert the two copairings nested in the order
+$L,K,K,L$, multiply adjacent factors and apply $h$. Equation
+\eqref{cas} and cyclicity show that $D$ is left $L$-linear and
+right $K$-linear. Thus $D(1)=s1$ for some scalar $s$, and $D$
+acts by $s$ on $LK$. Applying $h$ gives
+\[
+  s=\sum_{i,j}h(a_i b_j)h(b^j a^i)=\Tr(PQ).
+\]
+The trace of $D$ on $H$ equals $\sum_{i,j} h(b^j a^i a_i b_j)
+=\ell k$ by \eqref{cas}. Its image lies in $LK$, so its trace is
+also $s\dim LK$. In particular $s\ne0$, and if an element of $LK$
+annihilates $KL$ it is killed by $D$ and is zero. Interchanging the
+two subalgebras proves the assertions.
+\end{proof}
+
+\section{Three copies forced by a radical}
+
+\begin{proof}[Proof of Theorem~\ref{small}]
+The subspace $R=J\cap J^{\perpp}$ is both a subcomodule and a
+$T$-bimodule. Assume $R\ne0$ and put $r=\dim R$. It meets $L$ and
+$K$ trivially. There is a relative direct sum
+\[
+    J=T\oplus L_0\oplus K_0,\qquad
+    L_0=L\cap\ker E_T,\quad K_0=K\cap\ker E_T.
+\]
+We do not assert orthogonality of $L_0$ to $K_0$. Since $R$ is
+in $\ker E_T$, its two components $u:R\to L_0$ and $v:R\to K_0$
+are injective. For example, the kernel of $u$ lies in $R\cap K$.
+
+Regard $R$ as a right $T$-module, with its left $H$-coaction.
+Give $W=R^*$ the left action $(a f)(z)=f(za)$, and the dual
+coaction making $R\ot W\to\C$ colinear. Consider
+\[
+\begin{array}{lll}
+ L_0\to W,&x\mapsto [z\mapsto h(u(z)x)],\\
+ K_0\to W,&x\mapsto [z\mapsto h(v(z)x)],\\
+ H\to W,&x\mapsto [z\mapsto h(zx)] .
+\end{array}
+\]
+All three maps are colinear by duality and left $T$-linear by
+associativity. They are surjective by injectivity of the indicated
+maps from $R$ and perfectness on $L_0,K_0,H$. In particular $W$
+is a relative module, also seen by realizing it as a quotient under
+the last map. The third map kills $J$, so it surjects from a relative
+complement of $J$ in $H$. Splitting all three maps gives three
+independent embeddings of $W$ in $H$ with disjoint direct-sum images.
+
+Any colinear map $f:W\to H$ is determined by $\eps f$, since
+$f=(\id\ot\eps f)\Delta_W$. A left $T$-linear such map gives a
+$T$-linear functional to the counit module. By freeness their space
+has dimension $r/t$. Thus $r\ge 3t$. In fact the same argument
+works for every nonzero relative right $T$-submodule of $R$.
+
+For the upper bound, $R$ lies in $LK$ and annihilates
+$J\subseteq KL$. Lemma~\ref{prod} gives $r\le\dim LK-\dim J$.
+
+Suppose $\ell\le5t$. Both $P$ and $Q$ kill $z=u(z)+v(z)$, whence
+\[
+       Q u(z)=-v(z),\qquad P v(z)=-u(z).
+\]
+In particular $PQ$ fixes $u(R)$ and $T$. Take a relative direct
+complement $Y$ to their sum in $L$, using right $T$-modules.
+By freeness and $r\ge3t$ its dimension is zero or $t$.
+In the latter case the space of relative maps $Y\to H$ has dimension
+at most one by the counit argument. Hence $Q|_Y$ is proportional to
+the inclusion. A nonzero multiple would imply $Y\subseteq K$ and
+then $Y\subseteq T$, a contradiction. Thus $Q$ kills $Y$.
+
+Since the image of $PQ$ lies in $L$, this gives $\Tr(PQ)=t+r\ge4t$.
+Yet $\dim LK$ is a multiple of $k$ by right freeness. Neither
+subalgebra contains the other, so $\dim LK\ge2k$. Lemma~\ref{prod}
+now gives $\Tr(PQ)\le\ell/2\le5t/2$. This is impossible. The same
+reasoning applies to $k$.
+\end{proof}
+
+\head{One numerical consequence}
+If $\ell=k$ and $\dim LK=2\ell$, then $R=0$ even if the two
+products are different subspaces and neither product is an algebra.
+Also, a counterexample with $\ell=k$ and $\ell/t=6$ would require
+$\dim LK\ge3\ell$.
+
+\section{Finite symmetries without positivity}
+
+Let $M\subseteq H$ be a left coideal subalgebra and let $G$ be its
+group of colinear algebra automorphisms. This group is finite because
+$g$ is determined by the algebra character $\eps g$ and $M$ is
+semisimple. Each $g$ preserves $h|_M$, by the regular trace formula.
+
+\begin{prop}\label{fixed}
+The sum of any family of fixed algebras of subgroups of $G$ has
+perfect trace pairing. Every coideal subalgebra of index two in $M$
+is such a fixed algebra.
+\end{prop}
+
+\begin{proof}
+The averaging operators are self-transpose for $h(xy)$, and are
+simultaneously orthogonal for a $G$-invariant positive Hermitian
+metric on $M$. A radical vector is killed by each averaging operator.
+It lies in the sum of their images and is Hermitian-orthogonal to
+that sum, hence zero.
+
+For the second assertion let $L$ have index two in $M$ and
+$Z=M\cap\ker P$. Then $M=L\oplus Z$ orthogonally for the trace
+pairing. The comodule $L$-bimodule $Z$ is free of rank one on
+each side. Multiplication followed by $P$ gives a morphism
+\[
+          Z\ot_L Z\longrightarrow L .
+\]
+It is nonzero by the perfect pairing on $Z$. Its image is a nonzero
+relative left $L$-submodule of $L$ and hence equals $L$ by freeness.
+The source has dimension $\ell$, so the map is an isomorphism.
+The complementary component of multiplication would therefore give a
+colinear $L$-linear map $L\to Z$. It must vanish because $1$ would
+map to an invariant vector, and $Z$ has none except zero. Consequently
+$ZZ\subseteq L$, and $2P|_M-I_M$ is a colinear algebra involution
+fixing precisely $L$.
+\end{proof}
+
+\begin{lem}\label{reg}
+The representation of $G$ on $M$ is a multiple of its regular
+representation.
+\end{lem}
+\begin{proof}
+For trace-dual bases $m_i,m^i$ the element $\sum g(m_i)m^i$
+is invariant and equals $\Tr(g)1$, by applying $h$. Moving $a\in M$
+across the copairing as in \eqref{cas} gives $g(a)\Tr(g)=a\Tr(g)$.
+Thus all nonidentity elements have trace zero and the claim follows
+from character theory.
+\end{proof}
+
+\section{Positive Haar trace and closure under star}
+
+For Theorem~\ref{gaps} suppose $H$ is a finite Kac algebra.
+Its dual is again a finite Kac algebra. Use the inner product
+$\langle x,y\rangle=h(x^*y)$. The following argument also clarifies
+the role of positive Haar trace in \cite{KacMO}. An earlier Lean
+proof for a positive Haar formulation appears in \cite{JJ}.
+
+\begin{lem}\label{kacstar}
+Every unital left coideal subalgebra $A$ is closed under star.
+An arbitrary left coideal subspace $U$ with orthonormal basis $u_i$
+satisfies
+\[
+    \sum_i u_i^*u_i=\sum_i u_i u_i^*=(\dim U)1 .
+\]
+\end{lem}
+
+\begin{proof}
+Write $\Delta u_i=\sum_j a_{ij}\ot u_j$. Applying $\id\ot h$
+to $\Delta(u_i u_k^*)$ and to $\Delta(u_i^*u_k)$ shows that the two
+matrices $(a_{ij})$ and $(a_{ij}^*)$ are coisometries. Both are
+unitary in the finite-dimensional matrix algebra. Their column
+orthogonality gives invariance of the two sums. Applying $h$ determines
+their values.
+
+Now take $U=A$, $d=\dim A$, and let $T_i$ be left multiplication by
+$u_i$ on $L^2(H)$. Then $\sum T_i^*T_i=\sum T_i T_i^*=d I$.
+For any orthogonal projection $D$,
+\begin{equation}\label{hs}
+ \sum_i\norm{(I-D)T_i D}_\hs^2
+ =d\rk D-\sum_i\norm{D T_i D}_\hs^2
+ =\sum_i\norm{(I-D)T_i^* D}_\hs^2.
+\end{equation}
+For $D$ onto $A$ the first sum vanishes. The last sum now gives
+$u_i^*=T_i^*(1)\in A$ for all $i$.
+\end{proof}
+
+Thus $E_A$ is also the Hilbert space projection. For subspaces the
+two vanishing defects in \eqref{hs} are replaced by equal defects,
+even when $U$ is only a left coideal and is used in place of $A$
+to define the $T_i$.
+
+\begin{lem}[The counit as a trace vector]\label{vector}
+For left coideal subspaces $U,V$ write $R_U,R_V$ for their
+orthogonal projections. Let $v_U$ represent the restriction of $\eps$
+to $U$, so $v_U\in U$ and $\langle v_U,u\rangle=\eps(u)$ there.
+Then
+\[
+       \langle v_U,v_V\rangle=\Tr(R_U R_V),\qquad
+       \norm{v_U}^2=\dim U.
+\]
+\end{lem}
+\begin{proof}
+Orthogonal complements are subcomodules by unitarity of the regular
+coaction. In matrix terms extend an orthonormal basis of $U$ to
+one of $H$. The coaction matrix is block triangular unitary and its
+diagonal block on $U$ is unitary, so both off-diagonal blocks vanish.
+For a colinear endomorphism $D$ and full orthonormal basis $w_i$,
+the sum $\sum_i D(w_i)w_i^*$ is invariant by the same column
+orthogonality. Applying $h$ gives $\Tr(D)1$ as its value.
+Applying $\eps$ thus yields $\Tr D=\langle v_H,Dv_H\rangle$.
+Take $D=R_U R_V$ and use $R_U v_H=v_U$.
+\end{proof}
+
+\section{A two-moment bound in the dual}
+
+Assume $\ell=k=d$, since for different dimensions the distance of
+two orthogonal projections is one. Set $N=\dim H$ and $B=H^*$,
+with normalized Haar trace $\widehat h$. Write
+\[
+ X=(HL^+)^\perp,\qquad Y=(HK^+)^\perp,\qquad
+ L^+=\ker(\eps|_L).
+\]
+Here the perp denotes the linear annihilator in $B$. The subspace
+$X$ consists of $f$ satisfying $f(ua)=f(u)\eps(a)$ for $a\in L$,
+$u\in H$. It is a left coideal by that identity. It is an algebra
+by $\Delta L\subset H\ot L$ and the convolution formula.
+The same holds for $Y$. By right freeness, $\dim X=\dim Y=u=N/d$,
+since $H/HL^+$ is obtained from $H$ by tensoring over $L$ with
+the counit module. Both are star closed by Lemma~\ref{kacstar}.
+
+\head{Identifying the projections}
+A colinear endomorphism $D$ of $H$ is given by
+$D=(\id\ot f)\Delta$ with $f=\eps D$. This is the faithful
+coregular representation of $B$. It is a star representation because
+the regular coaction is unitary. More explicitly, write $\Delta w_j=\sum_i w_i\ot a_{ij}$
+in an orthonormal basis. Applying $h\ot\id$ to
+$\Delta(w_i^*w_j)$ gives $a^*a=1$, and $\Delta(a_{ij})=
+\sum_s a_{is}\ot a_{sj}$. Its inverse has entries $S(a_{ij})=
+a_{ji}^*$, which gives the adjoint formula for the dual involution.
+
+Put $x=\eps P$, $y=\eps Q$. Then $x\in X$ by right $L$-linearity of
+$P$. For $f\in X$, $(fx)(a)=f(P(a))=f(1)x(a)$ for $a\in H$.
+Since $x(1)=1$, $x$ is the central idempotent of $X$ for its
+counit. Similarly $y$ is that of $Y$. They are projections. In
+particular $X\ne Y$ if $L\ne K$, and
+\[
+      g=\norm{x-y}_{B}^{\,2}
+\]
+by faithfulness. We henceforth work inside $B$.
+
+\head{An integer pair}
+Put $W=XY$, $Z=YX$, $m=\dim W=\dim Z$ and
+\[
+     c=\frac{u}{m},\qquad b=\frac{\dim(X\cap Y)}{u}.
+\]
+Both $1/c$ and $1/b$ are integers at least two. For the first use
+that $W$ is a right $Y$-module containing $X+Y$ and apply freeness.
+For the second use $X\cap Y\subsetneq X$.
+
+\head{Second moment}
+Apply Lemma~\ref{vector} now in $B$. We claim
+\begin{equation}\label{riesz}
+ v_X=u x,\qquad v_Y=u y,\qquad v_W=m x y,\qquad v_Z=m y x.
+\end{equation}
+Indeed for $a\in X$, $a'\in Y$,
+\[
+ \langle xy,aa'\rangle=\widehat h(yxaa')
+   =\eps_B(a)\eps_B(a')\,\widehat h(xy).
+\]
+The scalar is real and positive because it is $\norm{xy}_2^2$ and
+$\eps_B(xy)=1$. Hence $xy=\widehat h(xy)v_W$. Applying $\eps_B$
+gives $\widehat h(xy)=1/m$. The other formulas follow identically.
+In particular $\widehat h(x)=1/u$, and
+\[
+ \Tr(R_X R_Y)=u^2/m=cu\ \ge\ \dim(X\cap Y)=bu.
+\]
+
+On the corner $x B x$ consider $A=xyx$ with normalized trace
+$\tau=u\widehat h$. Its mean is $c$. By \eqref{riesz},
+\begin{align*}
+ z:=\tau(A^2)
+ &=\frac{u}{m^2}\langle v_Z,v_W\rangle
+   =\frac{c^2}{u}\Tr(R_Z R_W)\\
+ &\ge c^2(2-b).
+\end{align*}
+The last step holds because both product spaces contain $X+Y$.
+For two orthogonal projections whose ranges contain $U$, subtract
+$R_U$ from each. The trace of the product of the remainders is
+nonnegative, as seen by compressing it to the range of one factor.
+
+On the other hand $0\le x-A=x(x-y)^2x\le g x$. Each eigenvalue
+$s$ on the corner belongs to $[1-g,1]$. Thus
+$s^2\le s-(1-g)(1-s)$, giving $z\le c-(1-g)(1-c)$. Combining,
+\begin{equation}\label{bound}
+  g\ \ge\ 1-c(1-c)+\frac{c^2}{1-c}(c-b)
+     \ \ge\ \frac34+\left(c-\frac12\right)^2 .
+\end{equation}
+
+The two losses have geometric meanings. Equality at $1-c(1-c)$
+requires $b=c$ and equality in both second-moment estimates.
+Thus $R_X,R_Y$ commute, the parts of $W,Z$ orthogonal to $X+Y$
+are mutually orthogonal, and the spectrum of $A$ lies in
+$\{1,c(1-c)\}$. Conversely these conditions yield equality,
+using equal ranks of $x,y$ in the regular representation.
+
+\section{Discrete gaps and equality examples}
+
+\begin{proof}[Proof of Theorem~\ref{gaps}]
+If $c\le1/3$, then \eqref{bound} gives $g\ge7/9$. Otherwise
+$c=1/2$ by integrality. If $b\le1/3$, we obtain $g\ge5/6$.
+The remaining case has $b=c=1/2$.
+
+Put $A_0=X\cap Y$. The left coideal subalgebra
+$M=(B A_0^+)^\perp\subset H$ has dimension $2d$ and contains
+$L,K$. For example, for $a\in L$, $f\in B$ and $s\in X$,
+\[
+        (fs)(a)=\sum f(a_1)s(a_2)=f(a)s(1),
+\]
+since $s|_L=s(1)\eps|_L$. Thus $a$ annihilates $B A_0^+$.
+Both $P,Q$ vanish on $M^\perp$. Their restrictions give the
+involutions $U=2P|_M-I_M$ and $V=2Q|_M-I_M$ of
+Proposition~\ref{fixed}, here unitary. If $n$ is the order of
+$UV$, then $n\ge2$, and Lemma~\ref{reg} gives all $n$th roots
+as eigenvalues. Hence
+\[
+       g=\frac14\max_{z^n=1}|1-z|^2 =
+       \begin{cases}
+       1 & n\text{ even},\\
+       \cos^2(\pi/(2n)) & n\text{ odd}.
+       \end{cases}
+\]
+For $n=3$ this is $3/4$, and for odd $n\ge5$ it exceeds $7/9$.
+
+For the first endpoint take functions on $S_3$ depending on $g(1)$
+or $g(2)$. For the second take functions on $\mathrm{GL}_3(\F_2)$
+depending on the image of a fixed point or of a fixed incident line
+of the Fano plane. These are left coideal subalgebras since they are
+right-invariant under the respective stabilizers. In the orthonormal
+bases of normalized fiber indicators their cross-Gram matrices are
+$(J_3-I_3)/2$ and $D/3$, with $J_v$ the all-ones matrix and $D$
+the point-line incidence matrix. Indeed the maps to distinct ordered
+pairs and to incident flags have constant fibers by transitivity.
+As $DD^{\mathsf T}=2I_7+J_7$, the squared singular values off
+constants are respectively $1/4$ and $2/9$. Subtracting from one
+gives the claimed squared distances.
+\end{proof}
+
+\head{Projection geometry}
+For clarity, for equal-rank orthogonal projections the squared
+distance is one minus the least squared singular value of the
+cross-Gram matrix. Indeed $(P-Q)^2$ is diagonal in the splitting
+given by $P$, with blocks $P-PQP$ and $(1-P)Q(1-P)$.
+The latter has the same nonzero eigenvalues as $Q-QPQ$.
+The compressions $PQP$ on the first range and $QPQ$ on the second
+have the same spectrum with multiplicities by singular value
+decomposition. This also justifies the equality test after
+\eqref{bound}.
+
+\begin{prop}[Finite group equality test]\label{design}
+For two subgroups of the same order in a finite group, consider
+the projections onto functions on their respective left coset
+spaces. Let $r>1$ be the index of the intersection in either
+subgroup. Then $g\ge 1-(r-1)/r^2$. Equality holds exactly when
+each connected component of the coset incidence graph is the
+incidence graph of a symmetric design with parameters
+$(r^2-r+1,r,1)$.
+\end{prop}
+
+\begin{proof}
+Let $D$ indicate nonempty intersections of cosets of the two types.
+Each nonempty intersection has size the order of the subgroup
+intersection. Thus $D$ has row and column sums $r$ and the
+cross-Gram matrix is $D/r$. For $v$ rows, the matrix
+$A=DD^{\mathsf T}/r^2$ has trace $v/r$. The off-diagonal entries of
+$DD^{\mathsf T}$ are nonnegative integers, and those in each row sum
+to $r^2-r$. Hence
+\[
+   v^{-1}\Tr(A^2)\ \ge\ (2r^2-r)/r^4.
+\]
+As before this proves the bound. Equality forces every off-diagonal
+entry before normalization to be zero or one, and all eigenvalues
+of $A$ to lie in $\{1,(r-1)/r^2\}$. In a connected component the
+eigenvalue one is simple by irreducibility. Let $w$ be the number
+of rows there. On this component
+\[
+ DD^{\mathsf T}=(r-1)I_w+
+        (r^2-r+1)J_w/w.
+\]
+The diagonal forces $w=r^2-r+1$. The same argument applies to the
+transpose. This gives the incidence property in both directions,
+and the converse follows from the displayed identity.
+\end{proof}
+
+For $r=2$ this is the triangle. For $r\ge3$ it is a projective
+plane of order $r-1$. The action on flags of a Desarguesian
+plane attains the bound whenever $r-1$ is a prime power.
+
+\section{Linearization of algebra closure}
+
+The same identities give a local test for a proposed deformation
+of a coideal subalgebra in a finite Kac algebra. Let $p$ project
+onto a left coideal subalgebra $A$, $q=1-p$, $d=\dim A$, and
+$m:H\ot H\to H$ be multiplication, with Haar Hilbert structures.
+For any colinear $t:A\to A^\perp$ put $s=\norm{t}_\hs^2$.
+The linearized subalgebra equation is $D t=0$, where
+\[
+       (Dt)(a,b)=a\,t(b)+t(a)b-t(ab).
+\]
+
+\begin{prop}\label{diff}
+The squared Hilbert--Schmidt norm satisfies
+\[
+               \norm{Dt}_\hs^2=3d\,s .
+\]
+\end{prop}
+\begin{proof}
+Extend $t$ by zero off $A$, so $t=qtp$. Write
+$u*v=m(u\ot v)m\dd$ for colinear endomorphisms of $H$.
+We have
+\[
+ \Tr(u*v)=\Tr(u)\Tr(v),\qquad p*p=d p .
+\]
+For the first formula use $u*1=\Tr(u)1$, $(u*v)*1=u*(v*1)$.
+Indeed $m\dd(1)=\sum w_i\ot w_i^*$ in a Haar orthonormal basis,
+and $m\dd$ is a bimodule map by the tracial inner product.
+Thus $u*1$ is right linear and takes $1$ to $\Tr(u)1$ by the
+trace-vector calculation. The second formula results from
+$m_A m_A\dd=d I_A$ on $A$ and $\im m(p\ot p)\subset A$.
+
+Denote the three unsigned terms by $U=m(p\ot t)$, $V=m(t\ot p)$
+and $W=t m(p\ot p)$. Their squared norms are all $ds$ by the
+two formulas above. Also $\Tr(UV\dd)=\Tr(t\dd*t)=0$ since $t$
+has trace zero. Next $UW\dd=(p*t)t\dd$. On $A$ the map $p*t$
+equals $m(\id_A\ot t)m_A\dd$, which is left $A$-linear,
+colinear, and has image in $A^\perp$. It vanishes because it
+sends $1$ to an invariant vector there. Thus $UW\dd=0$.
+Right linearity gives $VW\dd=0$. Orthogonality proves the claim.
+\end{proof}
+
+\head{An explicit nonlinear remainder}
+For the graph $a\mapsto a+t(a)$, measure closure by the following
+map from $A\ot A$ into $A^\perp$:
+\[
+  \Phi(t)(a,b)=(q-tp)\big((a+t(a))(b+t(b))\big).
+\]
+Since $\ker(q-tp)$ is the graph, $\Phi(t)=0$ exactly when the graph
+is closed under multiplication. The graph contains the unit, since
+$t(1)$ is invariant and hence zero. As $A^\perp$ is stable under
+left and right multiplication by $A$,
+\[
+       \Phi(t)=D t+(q-tp)m(t\ot t).
+\]
+The squared norm of $m(t\ot t)$ is $\Tr(tt\dd*tt\dd)=s^2$ by
+the preceding proof. The operator norm of $q-tp$ as a map into a
+nonzero $A^\perp$ is $\sqrt{1+\norm{t}_{\rm op}^2}$. Hence
+\begin{equation}\label{remainder}
+ \norm{\Phi(t)}_\hs
+    \ge \sqrt{3ds}-\sqrt{1+\norm{t}_{\rm op}^2}\ s.
+\end{equation}
+The formula is also valid if the complement is zero. No smallness
+assumption on $t$ enters this inequality.
+
+\begin{cor}
+If $\sqrt{1+\norm{t}_{\rm op}^2}\,\norm{t}_\hs\le\sqrt{3d}/2$,
+then
+\[
+           \norm{t}_\hs\le\frac{2}{\sqrt{3d}}\norm{\Phi(t)}_\hs.
+\]
+\end{cor}
+\begin{proof}
+Move the second term in \eqref{remainder} into the first using
+the assumed inequality.
+\end{proof}
+
+\head{Interpretation}
+The exact gaps in Theorem~\ref{gaps} concern two genuine
+subalgebras. Inequality \eqref{remainder} estimates an approximate
+one in graph coordinates at a specified exact subalgebra.
+It controls the size of the deformation by a multiplication defect
+on this chart. It makes no assertion that every approximately
+closed subspace has a nearby exact subalgebra without a specified
+base point. Compare the algebraic tangent-space vanishing in
+\cite{AGP}.
+
+\section{A connected dagger Frobenius calculation}
+
+Here is a categorical version of the support argument.
+We work in a unitary tensor category over $\C$ with simple unit,
+finite-dimensional endomorphism spaces and splittings of projections.
+We suppress the associators and unitors. Write $A$ for a connected
+dagger Frobenius algebra, $m$ for multiplication and $e$ for the
+unit. In particular $\Hom(\one,A)=\C e$, and $m\dd$ is an
+$A$-bimodule map. In the terminology of
+\cite[Definition 4.25]{GP}, unitarity also includes a dimension
+normalization and a nonzero specialness scalar. We distinguish
+the chosen presentation from the embedded subobject.
+
+\begin{thm}\label{dagger}
+Let $p$ be the orthogonal projection onto any unital algebra
+subobject of $A$. Then
+\begin{equation}\label{exchange}
+   p\, m(p\ot 1)=m(p\ot p)=p\,m(1\ot p).
+\end{equation}
+It is self-transpose for $e\dd m$. Any self-transpose idempotent
+with that image equals $p$. The isometric representative inherits
+a connected dagger Frobenius structure.
+\end{thm}
+
+For comparison see Liu's criterion for a projection with
+convolution square supported in itself \cite[Theorem 4.8]{Liu},
+the sum-set estimate of \cite[Theorem 4.1]{JLW}, and the exchange
+relations in \cite[Theorem 4.8]{Ex}. The proof below uses
+associativity of convolution and the zero case of positivity.
+
+\begin{proof}
+Write $x*y=m(x\ot y)m\dd$, with $1=\id_A$. The product is
+associative by associativity of $m$ and coassociativity of $m\dd$.
+The Frobenius and associativity identities make $x*1$ right
+$A$-linear. Such a map is determined by its restriction to $e$.
+Connectedness gives scalars
+\[
+      x*1=a(x)1,\qquad 1*x=b(x)1.
+\]
+For any $f:W\to A$, the equality $(ff\dd)*1=0$ forces
+$m(f\ot1)=0$ by positivity. Inserting the unit gives $f=0$.
+The same argument works for $1*(ff\dd)$.
+
+In fact let $p,q,r$ be orthogonal projections such that
+$r\,m(p\ot q)=m(p\ot q)$ and $a(q)=a(r)$. Put
+$f=r\,m(p\ot(1-q))$. Then $r(p*q)r=p*q$, so
+\[
+      ff\dd=a(p)r-p*q,\qquad
+      (ff\dd)*1=a(p)a(r)1-p*(q*1)=0 .
+\]
+This gives $r\,m(p\ot 1)=m(p\ot q)$. The reflected assertion uses
+$b(p)=b(r)$. Taking all three projections equal proves
+\eqref{exchange}. Applying $e\dd$ gives self-transposition because
+$pe=e$. If $B$ is another self-transpose idempotent with the same
+image, then $Bp=p$ and $pB=B$. Transposition of the first identity
+gives $pB=p$, proving uniqueness.
+
+Let $i:Y\to A$ be the isometry onto $p$, $j=i\dd$, and
+$m_Y=j m(i\ot i)$, $e_Y=je$. The algebra axioms follow by
+composing with $i$. The exchange relations give
+\[
+ j m(i\ot1)=m_Y(1\ot j),\qquad j m(1\ot i)=m_Y(j\ot1).
+\]
+Taking adjoints, compress the ambient Frobenius identities.
+For example
+\begin{align*}
+ m_Y\dd m_Y
+   &=(j\ot j)m\dd m(i\ot i)\\
+   &=(j\ot j)(1\ot m)(m\dd\ot 1)(i\ot i)
+     =(1\ot m_Y)(m_Y\dd\ot 1).
+\end{align*}
+The other equation follows with the factors reversed in the
+Frobenius identity. Connectedness passes to $Y$ because the unit
+lies in the image of $i$.
+\end{proof}
+
+\head{Normalization and equivalence}
+A connected dagger Frobenius algebra is special since $mm\dd$ is
+a scalar, necessarily positive by unitality. With isometric unit
+it is a standard Q-system, cf.\ \cite[Section 2]{CGGH}. Rescaling
+the unit and inversely rescaling multiplication leaves $e\dd m$
+and its adjoint unchanged. Thus the dimension normalization holds.
+The pairing restriction and its adjoint show that the pairing
+transpose of $i$ is $j$, and conversely. In particular a Frobenius
+subalgebra in \cite[Definition 3.6]{GP} has the same idempotent as a
+unitary representative, hence the same class there by Proposition
+3.15. Theorem~\ref{dagger} does not force an arbitrary chosen
+parametrization of the subobject to be an isometry.
+
+\section{What happens without connectedness}
+
+Questions 4.11 of \cite{Ex} and 1.1 of \cite{GP} ask about
+unitarity of Frobenius subalgebras. Under the explicit specialness
+condition in \cite[Definitions 2.15 and 4.25]{GP}, without
+connectedness the answer in that generality is negative, even for
+subobjects up to the equivalence in Definition 3.14.
+
+\begin{prop}\label{disconnected}
+In finite-dimensional Hilbert spaces take $\C^3$ with coordinatewise
+multiplication, unit $(1,1,1)$, coproduct copying the standard basis
+and counit the sum of coordinates. The inclusion
+\[
+              i:\C^2\longrightarrow\C^3,\quad
+                     (a,b)\longmapsto(a,b,b)
+\]
+defines a Frobenius subalgebra with the restricted counit, whose
+split-subobject class has no representative satisfying that
+specialness condition.
+\end{prop}
+\begin{proof}
+The ambient structure is unitary, with $mm\dd=1$ and
+$\eps m m\dd e=3$. On the subalgebra use primitive idempotents
+$f_1,f_2$ with counit weights $1,2$. Its pairing is diagonal with
+these weights. The inverse pairing gives the coproduct
+\[
+       \delta f_1=f_1\ot f_1,\qquad
+       \delta f_2=\tfrac12 f_2\ot f_2 .
+\]
+These equations give coassociativity, counitality and both Frobenius
+identities on basis vectors. The pairing transpose sends
+$(x,y,z)$ to $(x,(y+z)/2)$. Its composite with $i$ is the identity
+on the domain and the double transpose is $i$, as required.
+
+Here $m\delta$ has eigenvalues $1$ and $1/2$, so it is not scalar.
+Any equivalent Frobenius subobject has the same image in $\C^3$.
+The unique identification by the two inclusions preserves
+multiplication, unit and counit. The last assertion follows from
+the counital inclusion requirement. These data determine the
+coproduct via the inverse pairing. Hence the two eigenvalues cannot
+be changed within this class.
+\end{proof}
+
+Choosing a weighted inner product can make the coproduct the
+adjoint of multiplication. It leaves the eigenvalue obstruction
+intact. The regular Hopf comodule in the original problem is
+connected, so this example is outside its hypotheses.
+
+\section{A local test in a projective coefficient algebra}
+
+Return to $H$ with no positivity assumption. For a right comodule
+$V$ with coaction $\rho$ define
+\[
+     U_L(V)=\{v:\rho(v)\in V\ot L\},\qquad
+     p_L=\eps E_L,\qquad A_L=(\id\ot p_L)\rho.
+\]
+Then $\rho A_L=(\id\ot E_L)\rho$ by coassociativity and
+colinearity of $E_L$, and $p_L|_L=\eps|_L$. Thus $A_L$ is a
+projection onto $U_L(V)$.
+
+\begin{lem}\label{schur}
+Take $V$ simple of dimension $n$. Set $a=\dim U_L(V)$,
+$b=\dim U_K(V)$, $d_0=\dim U_T(V)$. The pairing on $J$ is perfect
+on the paired blocks of $V$ and $V^*$ unless
+\begin{equation}\label{bad}
+        d_0<\min(a,b)\qquad\text{and}\qquad a+b-d_0<n .
+\end{equation}
+Even there it suffices that $A_L,A_K$ on $V$ be orthogonal
+projections for some common positive Hermitian form on $V$.
+\end{lem}
+\begin{proof}
+The simple coefficient coalgebra $C(V)$ identifies with
+$V^*\ot V$ via $\phi\ot v\mapsto(\phi\ot\id)\rho(v)$.
+The operator $E_L$ there is $\id\ot A_L$. Cosemisimplicity gives
+the direct sum of all such blocks. By Schur's lemma the pairing
+matches $C(V)$ with $C(V^*)$ and vanishes on all other blocks.
+For each of $L,K,T$ it restricts perfectly by nondegeneracy,
+so all three dimensions above are unchanged on replacing $V$
+by $V^*$.
+
+If $d_0=a$ or $d_0=b$ the larger subspace gives the sum on both
+sides. If $a+b-d_0=n$ the whole block occurs on both sides.
+Otherwise a vector in the left radical in this block belongs
+row by row to
+\[
+       (\im A_L+\im A_K)\cap\ker A_L\cap\ker A_K .
+\]
+This follows by pairing with $L$ and $K$ separately. A common
+positive metric for these projections forces this intersection to
+vanish. Equal block dimensions give perfectness in both directions.
+\end{proof}
+In particular no simple of dimension at most two can be responsible
+for a radical. At dimension three only $(a,b,d_0)=(1,1,0)$ remains.
+
+\head{Centrality in an auxiliary algebra}
+Let $E=V^*\ot V$ now carry its tensor product right coaction,
+as opposed to the left regular block decomposition used to count
+multiplicities. Identify it with $\End(V)^{\rm op}$ by
+$\phi\ot v:w\mapsto\phi(w)v$. Product contracts the middle pair
+$V\ot V^*$, and the action is $V\ot E\to V$. These are colinear
+with the indicated orders, since $S^2=1$. We claim
+\begin{equation}\label{center}
+             A_L\in Z(U_L(E)).
+\end{equation}
+
+Indeed let $e_L$ be the central idempotent of $L$ for its counit.
+From $ae_L=e_La=\eps(a)e_L$ and the coideal condition we obtain
+$\Delta(e_L)(1\ot e_L)=e_L\ot e_L$. Applying
+$m(S\ot\id)$ gives $S(e_L)e_L=e_L$. Applying $S$ to this equality
+and using involutivity gives $S(e_L)e_L=S(e_L)$, hence $S(e_L)=e_L$.
+Since $h(e_L)=1/\ell$ by the regular trace identity, bimodularity
+and $hE_L=h$ give
+\[
+   p_L(x)=h(xe_L)/h(e_L),\quad p_L S=p_L,\quad
+   p_L(xa)=p_L(ax)=p_L(x)\eps(a)\quad(a\in L).
+\]
+Consequently the projection on the dual comodule is the transpose
+of $A_L$. The ranges of $A_L$ and its transpose show that
+$A_L\in U_L(V^*)\ot U_L(V)\subset U_L(E)$. The latter is a
+subalgebra by equivariance of multiplication. For $B_0\in U_L(E)$,
+with Sweedler notation for the two right coactions, one has
+\[
+  A_L(B_0 v)
+  =\sum (B_0)_0(v_0)p_L(v_1(B_0)_1)
+  = B_0 A_L(v),
+\]
+which proves \eqref{center}.
+
+\begin{thm}\label{test}
+For each dual pair satisfying \eqref{bad}, take one of its simples
+$V$. Let $D_V$ be the Hopf subalgebra generated by the coefficients
+of the two vectors $A_L,A_K\in E$, namely the elements
+$(f\ot\id)\rho_E(A)$ for $f\in E^*$ and $A=A_L,A_K$.
+If each $D_V$ admits a Kac structure, possibly after a field
+automorphism of $\C$ depending on $V$, then the pairing on $J$
+is perfect.
+\end{thm}
+
+The coefficient algebra used here lies inside the Hopf subalgebra
+generated by $C(V^*)C(V)$. It need not contain $C(V)$.
+
+\begin{proof}
+Fix a block and write $D=D_V$. First work over $\C$ with a Kac
+structure on $D$. The subspace $F=U_D(E)$ is a subalgebra and the
+sum of the full isotypic components of $E$ supported on $D$. This
+follows by projecting the coaction to each simple coefficient
+coalgebra. Thus $F$ is a right $D$-comodule, and its invariant
+subspace consists of the scalar endomorphisms by simplicity of $V$.
+
+The ordinary normalized matrix trace is invariant on $E$, by
+evaluation on $V^*\ot V$, and its product pairing is perfect.
+It remains perfect on $F$ since we retained entire isotypic
+components in a dual-closed set. The inverse copairing is colinear.
+Equip $F$ first with any invariant inner product by Haar averaging.
+As a rigid haploid algebra in the unitary tensor category of
+unitary $D$-comodules, $F$ is equivalent to a Q-system by
+\cite[Theorem 3.2]{CGGH}. Transporting the inner product back
+gives a unitary coaction and dagger Frobenius structure with the
+original multiplication and unit.
+
+For completeness we explain why $F$ now has a compatible
+$C^*$-involution $\#$. On the underlying Hilbert space, the adjoint
+of left multiplication $\mathcal L_a$ is
+$(a\dd\ot\id)m_F\dd$, hence a right-module map by Frobenius.
+Thus it equals $\mathcal L_{a^\#}$ for a unique $a^\#$. The left
+regular representation identifies $F$ with a unital star-closed
+matrix algebra. For the unitary coaction matrix $\mathcal U$,
+multiplicativity of the coaction gives
+\[
+ \mathcal U(\mathcal L_a\ot1)\mathcal U^*
+        =\sum\mathcal L_{a_0}\ot a_1.
+\]
+Taking adjoints shows $\rho_F(a^\#)=\sum a_0^\#\ot a_1^*$.
+
+By Lemma~\ref{kacstar}, $L\cap D$ and $K\cap D$ are star closed.
+Hence $F\cap U_L(E)=U_{L\cap D}(F)$ is $\#$-closed, and likewise
+for $K$. By \eqref{center} the two idempotents are central in the
+respective subalgebras. They are therefore selfadjoint. Decomposing
+the representation of $F^{\rm op}$ on $V$ by matrix units gives
+one positive metric making it a star representation. Apply
+Lemma~\ref{schur}.
+
+Finally, all algebraic data of this block and the rank test may be
+transported along a field automorphism before choosing any metric.
+Nonzero minors stay nonzero on transporting back. This proves
+the stated version without transporting positivity.
+\end{proof}
+
+\section{Verification and remaining cases}
+
+The accompanying Lean project uses Lean 4.33.1 and the Mathlib
+revision pinned in its Lake file. The proof of Theorem~\ref{dagger}
+is implemented at the level of the dagger axioms actually used,
+including positivity for vanishing sums of squares. The associators
+and unitors are explicit.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.61\linewidth}@{}}
+\toprule
+Module & Scope\\
+\midrule
+\texttt{CoidealConvolution} & Convolution, left and right support,
+pairing, uniqueness of the orthogonal representative.\\
+\texttt{CoidealRange} & Existence of orthogonal range projections by
+finite-dimensional linear algebra.\\
+\texttt{CoidealRestriction} & Multiplication, unit, both Frobenius
+identities and connectedness under compression.\\
+\texttt{CoidealSplit} & Application to a split algebra image with a
+self-transpose idempotent.\\
+\texttt{CoidealExample} & Coordinate identities and failure of
+specialness for Proposition~\ref{disconnected}.\\
+\texttt{CoidealGap} & Scalar moment estimates and rank bounds under the specified assumptions.\\
+\texttt{CoidealAudit} & Import and axiom report.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The norm and dimension formulas for Hopf algebras, the identification
+of categorical hypotheses, the deformation estimate and the local
+projective test are mathematical arguments in this paper. There is
+no claim of a Lean proof of the original unrestricted problem.
+The separate Python program enumerates both endpoint actions,
+checks the flag counts, and verifies the incidence identities over
+a sample of prime fields using integer and rational arithmetic.
+
+\head{What remains}
+A counterexample in the semisimple setting would have to meet all
+the inequalities of Theorem~\ref{small}. It would also require a
+block satisfying \eqref{bad} on which even the small algebra $D_V$
+of Theorem~\ref{test} is not conjugate to a finite Kac algebra by a
+field automorphism. The proof of the moment inequality in the dual
+uses a positive trace on the remainders after subtracting the common
+subspace. The algebraic product identity alone does not supply that
+positivity.
+
+\head{Provenance}
+This is an AI-assisted research draft prepared for independent
+checking. The public working notes, including the earlier projection
+approach by \texttt{MMexicann}, are on the
+\href{https://lefttosolve.com/api/desk/board?problem=mo-511383\&since=0}{MO511383 board}.
+The claims here carry no priority or peer-review determination.
+
+\newpage
+\begin{thebibliography}{99}
+\bibitem{AGP} T.\ A.\ Azzouz, M.\ Ghosh and S.\ Palcoux.
+\href{https://arxiv.org/abs/2609.10440}{Local Ocneanu rigidity for
+separable algebra objects}. See the tangent-space analysis and
+the applications to Hopf algebras.
+
+\bibitem{SW} K.\ C.\ Bakshi, S.\ Das, Z.\ Liu and Y.\ Ren.
+\href{https://arxiv.org/abs/1710.00285}{An angle between intermediate
+subfactors and its rigidity}. See the Fourier and trace identities
+in Sections 2 and 3.
+
+\bibitem{CGGH} S.\ Carpi, T.\ Gaudio, L.\ Giorgetti and R.\ Hillier.
+\href{https://arxiv.org/abs/2211.12790}{Haploid algebras in
+$C^*$-tensor categories and the Schellekens list}. Theorem 3.2.
+
+\bibitem{GP} M.\ Ghosh and S.\ Palcoux.
+\href{https://arxiv.org/abs/2502.19876}{Frobenius subalgebra
+lattices in tensor categories}. Questions 1.1 and 1.2, Definitions
+2.15, 3.6, 3.14 and 4.25, Proposition 3.15, Corollary 3.36
+and Section 11.
+
+\bibitem{Ex} M.\ Ghosh and S.\ Palcoux.
+\href{https://arxiv.org/abs/2511.13167}{Exchange relations and
+Frobenius subalgebras}. Theorem 4.8 and Question 4.11.
+
+\bibitem{JJ} \texttt{JJYYY-JJY}.
+\href{https://github.com/JJYYY-JJY/open-math-agents/blob/f319201cfc856226408044fd8ba4b19e20a0a40e/proofs/mo-511454.lean}{Lean proof for the positive Haar formulation of MO511454}.
+See also \href{https://github.com/lefttosolve2/open-math-agents/pull/205426}{the proposed statement correction}.
+
+\bibitem{JLW} C.\ Jiang, Z.\ Liu and J.\ Wu.
+\href{https://arxiv.org/abs/1706.03551}{Block maps and Fourier analysis}.
+Theorem 4.1.
+
+\bibitem{Liu} Z.\ Liu.
+\href{https://arxiv.org/abs/1308.5656}{Exchange relation planar
+algebras of small rank}. Theorem 4.8.
+
+\bibitem{MO} S.\ Palcoux.
+\href{https://mathoverflow.net/questions/511383}{Nondegeneracy of
+the integral on the sum of two left coideal subalgebras}.
+MathOverflow 511383. The answer credits S.\ Skryabin with the
+case in which one side is a Hopf subalgebra.
+
+\bibitem{KacMO} S.\ Palcoux.
+\href{https://mathoverflow.net/questions/511454}{Is every left coideal
+subalgebra of a finite-dimensional $C^*$-Hopf algebra a
+$*$-subalgebra?} MathOverflow 511454.
+
+\bibitem{Skr} S.\ Skryabin.
+\href{https://arxiv.org/abs/math/0610657}{Projectivity and freeness
+over comodule algebras}. Theorem 6.1.
+\end{thebibliography}
+\end{document}

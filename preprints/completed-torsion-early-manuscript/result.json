@@ -1,0 +1,27 @@
+{
+  "slug": "completed-torsion-early-manuscript",
+  "title": "Torsion in algebraic tensor products of completed group rings",
+  "short_title": "Torsion in completed group rings · early draft",
+  "area": "Algebra",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "An explicit torsion element disproves torsion-freeness for an algebraic balanced tensor product over a completed group ring. The early manuscript also studies higher orders and two-generator constructions.",
+  "summary_zh": "在完备群环上的代数平衡张量积中构造非零挠元，反驳无挠性。早期长稿另讨论素数幂阶、二维情形及两生成元构造。",
+  "coverage": "与 completed-group-ring-torsion 属同一研究线。保留此稿的例子和图示，正式版本的比较目标单列。",
+  "references": {
+    "problem": "MO 300445"
+  },
+  "byline": "unlisted",
+  "related": [
+    "completed-group-ring-torsion"
+  ],
+  "source": {
+    "local_paper": "preprints/completed-torsion-early-manuscript/paper.pdf",
+    "local_source": "preprints/completed-torsion-early-manuscript/tex/IntegralTorsion.tex",
+    "pages": 26,
+    "paper_sha256": "f84c58635f0f868fedd804e7d6095b31c6cfcf628de7b007d463b58a18155eb0",
+    "materials": "preprints/completed-torsion-early-manuscript/materials.json"
+  }
+}

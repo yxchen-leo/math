@@ -1,0 +1,92 @@
+\section{Existence of a best integer at fixed outer roots}\label{sec:attained}
+For fixed $A>1$, each $R_{A,n}$ is attained. Could their supremum
+$R_A$ be approached only as $n\to\infty$? We give a finite choice
+that beats every sufficiently large $n$. To distinguish the resulting
+ratios we need separate first-order estimates for the two areas.
+
+\subsection{A Gaussian triangle}
+Let $g(y)=\ee^{-y^2}$ on the real line. The minimum of $y/(1-g(y))$
+for $y>0$ occurs at the unique positive solution $\xi$ of
+$\ee^{\xi^2}=1+2\xi^2$, by strict convexity of the exponential in
+$\xi^2$. Write $w_g=\xi/(1-g(\xi))$. We have $1<\xi<1.2$ and
+$w_g\le1.57$ by the trial $y=9/8$. The proof of
+Lemma~\ref{lem:height} works on this unbounded interval, since
+$yg(y)$ decreases for $y\ge\xi$ and $g(\xi)<1/2$. Thus the largest
+triangle area is $w_g$. The support inequality has a useful margin
+\[
+   g(y)\ge1-y/w_g+10^{-4}\qquad(1.2\le y\le w_g).
+\]
+Indeed $0.2359<g(1.2)<0.237$, $g'(1.2)>-1/1.57$ and $g$ is convex
+on this interval. Thus $g(y)-1+y/w_g$ increases here and exceeds
+$0.2359-1+1.2/1.57>10^{-4}$ at the left end.
+The degree 15 and 16 alternating sums for $\exp(-v)$ suffice for
+all these estimates. At $v=1,1.2^2$ they give the opposite signs
+of $(1+2v)\exp(-v)-1$ that locate $\xi$. At $v=(9/8)^2$ they give
+the stated upper bound on $w_g$.
+
+\subsection{First-order estimates}
+Fix $A>1$. Put $B=A^2$, $n_0=\lceil100000 B^2\rceil$ and for $n\ge n_0$
+let
+\[
+ b=\frac1{B+n},\qquad a=Bb,\qquad s=1/\sqrt a,\qquad y=sx .
+\]
+The ratio is unchanged by stretching the horizontal coordinate. The
+profile becomes
+\[
+     F(y)=(1-ay^2)(1-by^2)^n,\qquad -s\le y\le s,\qquad a+nb=1.
+\]
+Here $0<b\le a$, $a^2\le b/100000$, $b\le10^{-5}$ and $s\ge100$.
+The logarithm series gives $1-z\le\ee^{-z-z^2/2}$ for $0\le z\le1$
+and $1-z\ge\ee^{-z-0.505z^2}$ for $0\le z\le1/250$. Also
+$b\le a^2+nb^2\le1.00001b$. Applying these estimates factor by
+factor gives
+\[
+ F(y)\le\ee^{-y^2-by^4/2},\qquad
+ F(y)\ge\ee^{-y^2-0.51by^4}\quad\text{if }by^4\le1.
+\]
+The upper bound holds on the full interval. For the lower bound use
+$ay^2\le1/\sqrt{100000}$ in the indicated range.
+
+Shrink the half-width of the Gaussian triangle to $(1-0.370b)w_g$,
+leaving its height one. For $y=(1-0.370b)x$ and $0\le x\le1.2$ we
+have $y^2+0.51by^4\le x^2$, since
+$0.51\cdot1.2^2<0.740-0.370^2 b$. For $1.2\le x\le w_g$ the exponent
+exceeds $x^2$ by at most $0.51b(1.57)^4<10^{-4}$.
+Since $\abs{(\exp(-v))'}\le1$ for $v\ge0$, the loss is smaller
+than the support margin $10^{-4}$ on $[1.2,w_g]$. Hence the
+shrunk triangle lies under $F$.
+
+Put $M_k=\int_{-s}^s y^k g(y)\dd y$ and $I(s)=M_0$. Everywhere on
+the interval we have
+\[
+ g(y)(1-by^4)\le F(y)\le g(y)(1-by^4/2+b^2y^8/4).
+\]
+Indeed the left side is nonpositive when $by^4\ge1$. For even $k$ we
+have $(k+1)M_k-2M_{k+2}=2s^{k+1}g(s)$. Hence
+$0.749I(s)\le M_4\le0.75I(s)$ and $M_8\le7I(s)$. For the lower bound
+use $I(s)\ge2/\ee$ and
+$(s^3+3s/2)\ee^{-s^2}\le(100^3+150)\ee^{-10000}<10^{-4}$.
+Consequently
+\[
+ (1-b)I(s)\le\int_{-s}^sF(y)\dd y\le(1-0.373b)I(s).
+\]
+
+\subsection{Truncating the tail}
+Use a subscript zero for the choice $n=n_0$. The ratio there is at
+least $(1-0.370b_0)w_g/((1-0.373b_0)I(s_0))$. For $n>2000n_0$ we
+have $1000b\le b_0$, $s\ge s_0$ and $F\le g$. Every triangle
+under $F$ therefore has area at most $w_g$. This bounds its ratio
+by $w_g/((1-b)I(s))$, strictly below the lower bound at $n_0$ since
+$(1-0.370b_0)(1-b)>1-0.373b_0$. We can now maximize over the finite
+union of the compact sets of pairs $(w,H)$ from
+Section~\ref{sec:limit}, keeping the exponents separate.
+The maximum is positive and is strictly below $\rho$ by
+Theorem~\ref{th:main}.
+This completes Theorem~\ref{th:fixed}.
+
+We can also describe every attainable ratio. For a fixed $A,n$,
+shrinking a maximizing triangle about the midpoint of its base
+gives exactly $(0,R_{A,n}]$. Taking the union over $n$ gives
+$(0,R_A]$. It follows that every $0<r<\rho$ is attained for every
+sufficiently large $A$. Over all lobes the set of ratios is
+therefore exactly $(0,\rho)$.

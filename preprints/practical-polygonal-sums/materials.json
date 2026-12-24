@@ -1,0 +1,23 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Sparse exceptions for sums of a practical number and a polygonal number",
+      "bytes": 4420,
+      "sha256": "4a766a1629bb6493c6e9177dc94e7960493654e8ccc6132f4565eb670b11a733"
+    }
+  ],
+  "index": "6a27e1628bc70214b365d30bf8cc3f38e45a9225caf4efbbdeca04850e3ebc72",
+  "computation": {
+    "files": {
+      "scripts/check_exceptions.py": "5a03d2b5c8133dc625b65afe3c51d26c640bd4fc0c85ae542bef52dae0e761c5",
+      "scripts/check_identities.py": "ddc2cd372675aae7b0a4ea9e9e7d0b67d0696fed3438fc1dadf3c0c8ddcb68af",
+      "scripts/enumerate.c": "9c14e53f2539922bf93bef0b2b69e6092f2a4da6b0ea6d0e69ebc91c8f7f19ed",
+      "scripts/verify_cover.c": "92eb1694693b7152055c9122129117542603369d4ae19fbde187473941cab6b5",
+      "verification/cover-survivors.csv": "0b43cae8a7a3b34bbaf2ea7f6b1452b5f2a6f5515be8a92dbf104048d4f21892",
+      "verification/exceptions.csv": "0d0559a128dcb8ff2421d81c7e937878ceec37f87ba559fba722f804434684c9"
+    },
+    "packed": {}
+  },
+  "guide": "88089888cd54de734fe6b8031171e456a5bb8290a2956391a305a1b80c1e7320"
+}

@@ -1,0 +1,47 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "连续整数乘积作为最小公倍数时的完整和集",
+      "bytes": 10994,
+      "sha256": "f776d0822db377e64eb05b8310cd2422ee5ebedc6a075aec495e00ab4c402e38"
+    },
+    {
+      "file": "02.md",
+      "title": "All sufficiently large lengths in the LCM problem",
+      "bytes": 5806,
+      "sha256": "03e4abaab9838419d56cf815ca5a04b5fceb1696b07c7b04e2a4a0857a80a0e8"
+    },
+    {
+      "file": "03.md",
+      "title": "MO 507228 的题意与分工",
+      "bytes": 2162,
+      "sha256": "fa250ebe933a92c7a0203a12a4cb6efea02d63cd103425cdee2d4b98ecca8fc7"
+    }
+  ],
+  "index": "677ffe5f731ca9cddb7ba07f34ac8e358b5a0d823866f95ea2024678096ccdbf",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "8593678f3b25e007d83e2301ea3f472fc7d5831140b84efbc51469b7dd2173d8",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 12154,
+    "imports": [
+      "OMAReductions.R_mo_507228_R2"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "3a89f3029c0da59d9adfe9f5935e016f8ff769a1cf0e0bc1e66983b3e01d75f4",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/LCMWindow.lean": "512cb2ffec0c6a35384f0da826ea9c9d77ec385db9cf1ff229a7f7f256dabd49",
+      "Lean/mo-507228.R2.H1.R2.lean": "22de2849fff4986a5baa3563424783e87574fb74dd3fd2b40323e904ac3aeab2",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "b3e7ab633941d218846d1b82c1cd3ac38b447d2f22493c96239b09afa45cbc43"
+}

@@ -1,0 +1,301 @@
+\section{A cobordism in the outgoing side}
+\label{sec:cob}
+We prove necessity in Theorem~\ref{thm:mixed}. Choose an end
+with uniformly outgoing component $P$ and, after time reversal
+if needed, use increasing time. Write $Q$ for the rest of the
+boundary. Apply Lemma~\ref{lem:exit} after increasing $T$ so the
+sign hypotheses hold. We know $Q$ is nonempty by the all-outgoing
+obstruction. Every component of $Q$ is weakly incoming and has
+strictly incoming points at arbitrarily late times.
+
+\subsection{Two cuts}
+For each $s\ge T$ the exit map embeds $M_s$ into $P\times[s,\infty)$.
+Indeed it is injective by uniqueness of the flow and its
+differential has full rank by \eqref{eq:length}. Choose $U>T$
+strictly later than all exits from $M_T$. By compactness choose
+$V>U$ strictly later than all exits from the slab $[T,U]$.
+
+For the next argument we may arrange that $Q$ is strictly incoming
+on the finite slab $[T,V]$. Add to $X$ a sufficiently small
+horizontal vector field pointing strictly inward on $Q$,
+supported in its collar. The new field $Y$ still has $dt(Y)=1$,
+is unchanged near $P$, and satisfies the same strict exit time
+bounds just chosen. To see the latter, extend across the boundary
+and use the implicit function theorem at each transverse exit.
+Nearby segments for the perturbed field remain inside until the
+exit near $P$, by the inward condition at $Q$ and compactness of
+the earlier part of each segment away from $P$. At immediate exit
+use the local transverse chart. A finite cover of the starting
+slab suffices. From now until the end of this section only
+transversality and uniqueness are used.
+
+Let $E_s$ denote exit by $Y$ and $W_s=E_s(M_s)$ for $s=T,U$.
+As before these maps are embeddings. For the differential,
+transport at fixed time is an isomorphism on the horizontal
+spaces, and the travel time derivative contributes a multiple
+of the transverse vector $Y$. On the incoming side put
+\[
+ F(q,s)=E_s(q,s),\qquad (q,s)\in Q\times[T,U].
+\]
+Here $E_s(q,s)$ denotes the exit starting at $(q,s)$.
+The map $F$ is an embedding by the same reasoning, since $Y$
+is transverse to both sides and a trajectory can enter only
+once. Its image is a cobordism from the upper boundary of
+$W_T$ to the upper boundary of $W_U$, where upper means the
+image of $Q$.
+
+\subsection{The inverse}
+Every point of $P\times\{U\}$ belongs to the interior of
+the image of $F$. Follow its trajectory backwards. It must
+meet $Q$ strictly between $T$ and $U$, as reaching $T$ would
+contradict the strict bound on the exits from $M_T$. This
+connected slice meets the image of every component of $Q$,
+because for each $q$ the exit time of $F(q,s)$ goes from
+below $U$ to above $U$. Thus $Q$ is connected.
+
+Cut the image of $F$ at exit time $U$. Call the portion below
+or at the cut $R$. The cut is smooth because $F$ is a local
+diffeomorphism on the interior, and is disjoint from the
+images of the two ends of its parameter interval. Then
+\begin{equation}\label{eq:cuts}
+ W_T\cup R=P\times[T,U],\qquad
+ R\cup W_U=F(Q\times[T,U]).
+\end{equation}
+For the first equality trace exits of time at most $U$ back
+to $T$ or to $Q$, with both descriptions applying on the common
+seam $F(Q\times\{T\})$. For the second equality exit points
+from $Q\times[T,U]$ with exit time at least $U$ are exactly
+$W_U$. One direction follows by taking the point at time $U$
+on the trajectory. For the other, backtrack from $M_U$ as
+before, since reaching $T$ is impossible.
+
+These are smooth gluings with the indicated product labels.
+In the first, identify $W_T$ with $M$ by $E_T$. In the second,
+identify $W_U$ with $M$ by $E_U$. At their $P$ ends these
+identifications are the identity in the spatial label. The $Q$
+labels are those of $F$ at $T,U$. Thus the same $R$, labeled by
+$Q$ at its lower seam and by $P$ at the cut, is a two-sided inverse.
+This proves the claimed topological necessity.
+
+\section{Realization on an invertible cobordism}
+\label{sec:realize}
+\subsection{Two product coordinates}
+We need simultaneous coordinates with a strict gap between their
+time functions. For an inverse $R$ concatenate in both directions
+to form the smooth open manifold
+\[
+ Z=\cdots M_{-1}R_{-1}M_0R_0 M_1R_1\cdots,
+\]
+where these subscripts refer to copies. Use repeated choices of
+collars at the seams. Grouping successive pieces in the two
+ways gives product coordinates
+\[
+ (y_P,b):Z\longrightarrow P\times\R,\qquad
+ (y_Q,a):Z\longrightarrow Q\times\R.
+\]
+As in the infinite concatenation of \cite[Proposition~3.3]{hj},
+take $M_i R_i$ to the $b$-strip $[i,i+1]$ and $R_{i-1}M_i$ to
+the $a$-strip $[i-1,i]$. Use copies of the same relative
+diffeomorphisms, made product on collars before gluing. This
+last adjustment uses uniqueness of smooth collars up to isotopy,
+or one may use only the product height functions near the seams,
+making them signed collar parameters there.
+
+We can ensure $b-a\ge\eta>0$. On $R_0$ the minimum of $b$ is
+strictly positive and the maximum of $a$ is strictly below one.
+Postcompose $b$ with a smooth increasing diffeomorphism of $\R$
+commuting with unit translations, fixing the integers and sending
+that minimum above the indicated maximum. Use, for example, a
+sufficiently long positive flow of $\sin^2(\pi b)\partial_b$.
+This gives the strict inequality on all $R_i$. On $M_i$ we
+have $a\le i\le b$ with the equality sets disjoint. The uniform
+gap follows by compactness modulo translation by one copy.
+
+Write $r_P=b$, $r_Q=-a$, and identify $M$ with the central
+copy $M_0=\{r_P\ge0,\ r_Q\ge0\}$. Thus
+\[
+ r_P+r_Q\ge\eta.
+\]
+Both $r_i$ increase inwards at the respective boundaries, with
+the prescribed labels there. Choose a complete smooth metric $h$
+on $Z$ extending $g$ on that copy, uniformly bounding the dual
+norms of $dr_i$ and the pullbacks by $y_i$ of unit covectors on
+both cross sections. Indeed the product metrics are periodic
+under the shift of copies, hence uniformly comparable. Modify
+one on a compact neighborhood of $M_0$ as in Section~2. Even
+without periodic trivializations one can use the sum of the two
+product metrics away from that neighborhood.
+
+\subsection{The moving inequalities}
+For $i=P,Q$ use the construction of Section~4 with a motion
+$\psi_{i,t}$ of the labels, a positive weight $b_i(y,t)$ and
+\[
+ q_i(y,t)=\int_0^t b_i(y,u)k(\psi_{i,u}(y),u)\,du.
+\]
+The weights $b_i$ here are independent of the coordinate $b$.
+Take $0<\delta<\eta/12$. Arrange
+\begin{equation}\label{eq:gap}
+ q_P(y,t)+q_Q(y',t)\le 2\delta\qquad\text{for all }y,y',t.
+\end{equation}
+Then the two graphs bounding
+\[
+ \Omega_t=\{z\in Z:r_i(z)\ge q_i(y_i(z),t),\ i=P,Q\}
+\]
+are disjoint and each graph lies strictly inside the other
+inequality. Slabs are compact because $a,b$ differ by a bounded
+amount and the heights on finite time intervals are bounded.
+
+Define $f_i(z,t)=r_i(z)-q_i(y_i(z),t)$ and let
+$K_i(y,t)=|d_z f_i|_{h^*}$ evaluated on graph $i$ in its own
+coordinates. These norms are positive. With a smooth cutoff
+$0\le\xi\le1$ equal to one near zero and zero from $\eta/4$
+onwards, the functions $\xi_i=\xi(f_i)$ have disjoint supports
+on the domain, by \eqref{eq:gap}. Use
+\[
+ \ell=\sum_{i=P,Q}\xi_i\frac{b_i(y_i,t)}{K_i(y_i,t)}
+           +(1-\xi_P-\xi_Q) B_0(t).
+\]
+Here $B_0$ is one plus all the bumps used on ends where the
+separate tests hold. The side formula \eqref{eq:cot} applies on
+each graph.
+
+The time projection has a smooth trivialization respecting the
+labels. On the $i$th side prescribe the time vector field by
+differentiating the boundary parametrization
+\[
+ (y,t)\longmapsto
+ \big((y_i,r_i)^{-1}(\psi_{i,t}^{-1}(y),
+            q_i(\psi_{i,t}^{-1}(y),t)),t\big)
+\]
+at fixed $y$. Extend smoothly over the domain with time component
+one by collars and a partition of unity. It is tangent to the
+side. Compactness of slabs lets us flow from time zero and back
+for all finite times. This gives the required diffeomorphism from
+$M\times\R$, spatially the identity at zero. Pulling back
+$h+\ell^2dt^2$ thus realizes $g$ and the given angles.
+
+\subsection{Choosing the motion on either end}
+Choose a small common smooth baseline as in Section~4 after
+specifying all label motions. It contributes less than
+$\delta/4$ in absolute value to each height from time zero up to
+any time, and has a bounded contribution to each derivative in
+the label. Work separately for the two ends, with events
+supported in $s=\epsilon t>3$ and label motions the identity
+near zero.
+
+If both components pass the test for the end, use exactly the
+events of Section~4 in the respective coordinates. They give
+$q_i<\delta$ and uniform bounds for $|d_yq_i|$ and $K_i$ on
+this end. If a curve of finite length were to escape to the end,
+its spatial projection would have a limit $z_0$ by completeness
+of $h$. For some $i$, $r_i(z_0)\ge\eta/2$, so $\xi_i=0$ eventually
+on the curve. Use the other component's events for a ball
+containing the limit of its label coordinate. The same lower
+bound for $\ell$ by a fixed multiple of the bump at infinitely
+many events applies, giving infinite length.
+
+On any remaining end call the uniformly outgoing component $i$
+and the other $j$. In the $s$ variable each height derivative is
+the weight times the transported $k_\epsilon$. On component $j$
+we can decrease $q_j$ by at least one everywhere during a finite
+sequence of events, apart from the baseline. Indeed take a finite
+cover by balls $V$ as in Section~4. For each in turn choose an
+arbitrarily late point and time with $k_\epsilon<0$, compress
+$\overline W$ into a neighborhood of that point by a label
+diffeomorphism $\psi$, and choose a short interval on which
+$k_\epsilon(\psi(y),s)<0$ throughout $\overline W$. Add to the
+weight on that interval
+\[
+ \frac{\zeta_V(y) A(s)}{-k_\epsilon(\psi(y),s)}
+\]
+on $W$, smoothly zero outside $W$. Here $A$ is a nonnegative
+smooth bump of integral one supported in the interval.
+Use $\psi$ during the bump, with smooth transitions out and back
+as before. This event contributes exactly $-\zeta_V(y)$ to the
+height. The supports have compact closure in the region where
+division is legitimate. A full cover therefore gives the
+promised decrease.
+
+After these events, on $i$ use an integral-one bump divided by
+$k_\epsilon$, with identity label motion, contributing exactly
+one to $q_i$ at every label. Start late enough that $k_\epsilon$
+is strictly positive there. Repeat this order infinitely often,
+separating successive times by more than three. During every
+partial cycle the cumulative nonbaseline change in
+$q_i(y,t)+q_j(y',t)$ is nonpositive for every pair of labels.
+Thus \eqref{eq:gap} holds on this end too. Now
+$\min_y q_i(y,\epsilon s)\to\infty$. A finite-length escape
+is impossible since then $r_i$ of the spatial projection tends
+to infinity, contrary to convergence in $Z$. No lower bound on
+the lapse is needed on this end.
+
+This proves sufficiency in Theorem~\ref{thm:mixed}. It includes
+the case in which the same component moves inwards towards the
+interior of the central strip on both ends of time. A component
+may have right angle throughout arbitrarily long intervals.
+
+\subsection{Surfaces}
+\begin{proof}[Proof of Theorem~\ref{thm:surface}]
+A nonzero prescription of the indicated type has a uniformly
+outgoing component on at least one end. Theorem~\ref{thm:mixed}
+forces precisely two components with opposite signs. The
+central copy $M_0$ above is a deformation retract of $Z$, since
+the two ends beyond it are the disjoint half-cylinders $b<0$
+and $a>0$ with their boundary sections. As $Z$ is a product of
+a circle and a line, $M$ has Euler characteristic zero.
+Capping both circles by disks gives Euler characteristic two,
+so by classification of compact surfaces
+\cite[Theorem~4.1]{axon} the surface is an annulus. An annulus
+is invertible, giving the converse. For the right angle use
+the product metric.
+\end{proof}
+
+For a concrete example, on $C\times[0,1]$ translate the strip to
+$s(t)\le r\le s(t)+1$ in $C\times\R$, with $s(0)=0$ and $s'>0$.
+Extend $g$ to a metric $h$ with product ends. For $k>0$ at the
+lower end and $k<0$ at the upper one prescribe
+\[
+ \ell(y,s(t)+i,t)=
+ \frac{s'(t)}{|dr|_{h^*}(y,s(t)+i)\,|k(y,i,t)|},\qquad i=0,1,
+\]
+interpolating linearly inside. Take $s'$ to be a smooth majorant
+of one plus the maximum of the two denominators over all $y$
+and all radial positions in the metric factor. Such a majorant
+exists by compactness and the product ends. The two conormals
+$s'dt-dr$ and $dr-s'dt$ give the required signs, and $\ell\ge1$
+proves completeness. In particular this works for $\pi/4$
+and $3\pi/4$ on the two boundary circles of an annulus.
+
+The case left open by our criteria has a uniformly outgoing
+component and a different component taking both signs arbitrarily
+far along the same end, outside the sufficient cases of
+Theorem~\ref{thm:mixed}. In that situation a trajectory reaching
+one component may graze another, affecting openness of the exit
+domain.
+
+\begin{thebibliography}{9}
+\bibitem{axon}
+L.~K. Axon and J.~S. Calcut,
+\emph{The end sum of surfaces},
+\href{https://arxiv.org/abs/2309.07101v2}{arXiv:2309.07101v2},
+2023.
+\bibitem{hj}
+J.-C. Hausmann and B. Jahren, \emph{A simplification problem
+in manifold theory}, \href{https://ems.press/journals/lem/articles/16237}{Enseign. Math.} 64 (2018), 207--248.
+\bibitem{lee}
+J.~M. Lee, \emph{Introduction to Smooth Manifolds},
+2nd ed., Graduate Texts in Mathematics 218,
+\href{https://doi.org/10.1007/978-1-4419-9982-5}{Springer}, 2013.
+\bibitem{errata}
+J.~M. Lee,
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{Corrections}
+to the second edition of \emph{Introduction to Smooth Manifolds},
+entry for the collar neighborhood theorem.
+\bibitem{longa}
+E. Longa, \emph{Special Riemannian metric on the product},
+\href{https://mathoverflow.net/questions/333343}{MathOverflow 333343}.
+\bibitem{collar}
+shubhamphal, proposed solution of MathOverflow 333343,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/231973}{Left to Solve,
+pull request 231973}.
+\end{thebibliography}

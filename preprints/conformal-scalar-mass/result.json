@@ -1,0 +1,21 @@
+{
+  "slug": "conformal-scalar-mass",
+  "title": "An integral estimate for conformal scalar curvature",
+  "short_title": "An integral estimate for conformal scalar curvature",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Local gradient estimates, finite total mass and uniform integrability on distant annuli give a direct bound for the normalized scalar curvature integral. A theorem of Shiguang Ma already implies the upper bound.",
+  "summary_zh": "由局部梯度估计、有限总质量和远处环带的一致可积性给出归一化标量曲率积分的直接估计。",
+  "coverage": "Shiguang Ma 的定理已蕴含原问题上界，此处是另一条推导。",
+  "references": {
+    "problem": "MO 511764"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/conformal-scalar-mass/notes/01.md",
+    "materials": "preprints/conformal-scalar-mass/materials.json"
+  }
+}

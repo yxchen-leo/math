@@ -1,0 +1,32 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Apéry 数的 Hankel 矩阵与两个生成元",
+      "bytes": 4504,
+      "sha256": "d624678e83c50e3183b1289d2411af6e62f27356c829bf08570ad0d24e52f5ba"
+    }
+  ],
+  "index": "41e0eea7df44e97ce2d27c851b65ab7be5b101d881647a21778fbacc2b7f93c1",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "dbd263ff1d67ccec5d408ec8a6bd1278dbcad19e4dcb547ccc651a76a710e86f",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 17209,
+    "imports": [
+      "OMAReductions.R_oeis_a228143_R1_H4_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "8846550497206f94f67d1d69d6eabf87a2c084803670b738b60ccdec6e844e4d",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "生成元/oeis-a228143.R1.H4.R1.H1.lean": "77894340a6f6f3bc289359a76e27746c052e95d0452148ead5e325dc79e3fe81"
+    }
+  },
+  "guide": "a404dcab3fbe0e8093d997c27da6d2e86b2a28e011976be48e7a01105b2ffb5a"
+}

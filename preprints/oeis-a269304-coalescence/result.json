@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a269304-coalescence",
+  "title": "Meeting of largest-prime-factor orbits",
+  "short_title": "Meeting of largest-prime-factor orbits",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Research in progress",
+  "scope": "progress",
+  "summary": "Height identities, congruences and finite criteria test whether orbits of T(n) = n + n/P(n) + 1 meet, where P is the largest prime factor. General coalescence remains open.",
+  "summary_zh": "研究最大素因子递推 T(n) = n + n/P(n) + 1 的轨道相遇，给出高度恒等式、同余障碍和有限相遇判据，另分析二进初值族。",
+  "coverage": "有限步不相交不足以证明永不相交。既未证明任意两轨最终会合，也未构造永不相交的两轨。",
+  "references": {
+    "problem": "OEIS A269304"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a269304-coalescence/notes/01.md",
+    "materials": "preprints/oeis-a269304-coalescence/materials.json"
+  }
+}

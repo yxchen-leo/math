@@ -1,0 +1,81 @@
+\section{Parallel volumes of sets of positive reach}
+\label{sec:reach}
+The boundary in Theorem~\ref{thm:main} is smooth.
+For a general compact set $K$ of positive reach we can replace area and total mean curvature by derivatives of the parallel volume
+\[
+ V(t)=|K_t|,\qquad R(t)=(V(t)/\omega_n)^{1/n}.
+\]
+Here $\operatorname{reach}(K)\ge r>0$ means that each point at distance strictly less than $r$ from $K$ has a unique nearest point in $K$.
+By Federer's tube formula \cite[Theorem~5.6]{Fed}, $V$ is a polynomial on $[0,r)$.
+Derivatives at zero are right derivatives.
+For the closure of a smoothly bounded open set the normal Jacobian $\prod_i(1+t\kappa_i)$ for small $t$ gives $V'(0)=\area^{m}(\partial K)$ and $V''(0)=\int_{\partial K} H\dd A$.
+
+\begin{theorem}\label{thm:tube}
+Let $K\subset\R^n$ be nonempty and compact with $\operatorname{reach}(K)\ge r>0$.
+For $0\le t<r$,
+\begin{equation}\label{eq:tube}
+ V''(t)+\frac{m}{r-t}V'(t)
+ \ge nm\omega_n\left(R(t)^{n-2}+\frac{R(t)^m}{r-t}\right).
+\end{equation}
+In dimension two the first power on the right is one even if $V(0)=0$.
+\end{theorem}
+
+\begin{proof}
+Let $f(x)=\dist(x,K)$.
+In the open tube $0<f<r$, $f$ is locally $C^{1,1}$ with $|\nabla f|=1$ by \cite[Theorem~4.8(3),(5),(9)]{Fed}.
+For a point $x$ of this tube let $p$ be its nearest point and $u=(x-p)/f(x)$.
+The normal inequality \cite[Theorem~4.8(7)]{Fed} gives
+\[
+ \langle u,z-p\rangle\le |z-p|^2/(2r)\qquad(z\in K).
+\]
+Thus the open ball of radius $r$ about $p+ru$ misses $K$.
+It follows that $f(y)\ge r-|y-p-ru|$, with equality at $x$.
+At points of second order expansion we obtain
+\begin{equation}\label{eq:hessdist}
+ D^2 f(x)\ge -\frac{1}{r-f(x)}\Id .
+\end{equation}
+
+Fix $0<a<b<r$.
+Let $f_\varepsilon$ be the convolution of $f$ with a smooth nonnegative probability kernel supported on the ball of radius $\varepsilon$.
+On the layer $a\le f_\varepsilon\le b$ we have $|f-f_\varepsilon|\le\varepsilon$ and
+\[
+ |\nabla f_\varepsilon|\ge 1-\eta_\varepsilon,\qquad
+ D^2 f_\varepsilon \ge -\frac{\Id}{r-b-2\varepsilon},
+ \qquad \eta_\varepsilon\longrightarrow 0.
+\]
+Indeed the gradients converge uniformly on compact sublayers and the weak Hessian there is the a.e.\ Hessian in \eqref{eq:hessdist}.
+For small $\varepsilon$ every level $t\in[a,b]$ is regular.
+Its principal curvatures are bounded below by $-c_\varepsilon$, where
+\[
+ c_\varepsilon=((1-\eta_\varepsilon)(r-b-2\varepsilon))^{-1}.
+\]
+Apply \eqref{eq:main} to $\{f_\varepsilon<t\}$ with $1/r$ there replaced by $c_\varepsilon$.
+
+Integrate in $t$ from $a$ to $b$.
+By coarea the integrated left side is
+\[
+ \int_{\{a<f_\varepsilon<b\}}
+ \left(\Div\frac{\nabla f_\varepsilon}{|\nabla f_\varepsilon|}
+              +m c_\varepsilon\right)|\nabla f_\varepsilon|\dd x .
+\]
+The Hessians converge locally in $L^1$ on the tube and are uniformly bounded on a fixed slightly larger layer.
+The layer indicators converge almost everywhere since positive levels in the tube have zero volume.
+At points of twice differentiability, $D^2 f\,\nabla f=0$ by $|\nabla f|^2=1$.
+Thus the limit is the integral of $\Delta f+m/(r-b)$ on $a<f<b$.
+The divergence theorem gives
+\[
+ \int_{\{a<f<b\}}\Delta f\dd x=V'(b)-V'(a).
+\]
+Indeed the outer fluxes have signs $+$ at $b$ and $-$ at $a$.
+The area of $\{f=t\}$ equals $V'(t)$ on this interval by coarea and continuity of the level areas, the latter following from local $C^1$ graph coordinates and compactness.
+
+The volumes of $\{f_\varepsilon<t\}$ converge uniformly to $V(t)$ on $[a,b]$, by comparison with $V(t\pm\varepsilon)$.
+Consequently
+\[
+ V'(b)-V'(a)+m\frac{V(b)-V(a)}{r-b}
+ \ge nm\omega_n\int_a^b
+       \left(R(t)^{n-2}+\frac{R(t)^m}{r-b}\right)\dd t .
+\]
+Dividing by $b-a$ and letting $a\uparrow b$ gives \eqref{eq:tube} at $b$.
+Continuity gives the result at zero.
+\end{proof}

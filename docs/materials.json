@@ -1,0 +1,998 @@
+{
+  "circulant-entropy": {
+    "notes": 5,
+    "lean": 8,
+    "computation": 2,
+    "sha256": "f9ee9c57076617fcf93749a00687ba002baec73c422408eaad68aeb6066956b0"
+  },
+  "dyadic-series": {
+    "notes": 4,
+    "lean": 4,
+    "computation": 1,
+    "sha256": "0b1fdc1df4228f0f9d9bb927cdf984a9ad5d9d7ac4344db891b2a2629b0d48c3"
+  },
+  "oeis-a279609-rh": {
+    "notes": 3,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "8f252f2f692912c37a5bec4d2c7171b3ae3b46fc062eaee1294da68513d544db"
+  },
+  "permutation-non-d-finiteness": {
+    "notes": 4,
+    "lean": 9,
+    "computation": 2,
+    "sha256": "d56e35697451c1dbf385bc4589c5daf4482e4c76e3b7ffceae8e5171499dad10"
+  },
+  "planar-cosine-sums": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 1,
+    "sha256": "0f247c0c4ce61b88a272f607a8a63609f5e0297c0a89d58df2ace7fe006d132d"
+  },
+  "polynomial-lobe-triangles": {
+    "notes": 7,
+    "lean": 9,
+    "computation": 4,
+    "sha256": "4d25c8c0e4593f0490c123521645094c118b30344b3ecdaef450998b743e89a5"
+  },
+  "powers-of-two-traces": {
+    "notes": 3,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "bab0b1181a862fd6bc7411b87ff121a3b7d6b3f7d5360e3acd5ff44519c33647"
+  },
+  "record-lattice-triangles": {
+    "notes": 1,
+    "lean": 3,
+    "computation": 2,
+    "sha256": "94fe01e103717d30708aaca7d3c33d99adf5d566b18b318dd07ecc4ed4faf116"
+  },
+  "skew-hilbert-norm": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 1,
+    "sha256": "f51715a13e60f9c4dc460a4820ff3187439c708f4cbc1074901d26439ee5a301"
+  },
+  "ballistic-deposition": {
+    "notes": 10,
+    "lean": 0,
+    "computation": 14,
+    "sha256": "d4249f64892619e8d0ddf60ae814b8c4e53e9f09dd116da3d038c721d73edafd"
+  },
+  "oeis-a307804-graph-recurrences": {
+    "notes": 3,
+    "lean": 1,
+    "computation": 1,
+    "sha256": "b44b344461f95b3f3a47ede1db8f9b361494519ddf91b956d49f61d6d0e8d99a"
+  },
+  "erdos-137-simple-prime-factors": {
+    "notes": 19,
+    "lean": 209,
+    "computation": 11,
+    "sha256": "7a10e4b33ce03f3e0da4a861b7d6bd2ee5d377672142ce53d108a2b169405934"
+  },
+  "hofstadter-fixed-energies": {
+    "notes": 7,
+    "lean": 2,
+    "computation": 14,
+    "sha256": "7f1614e7d4d3e90dacd6296672e1a5884fec67959244640b627a607d7ddcbea8"
+  },
+  "positive-trace-early-note": {
+    "notes": 3,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "a669c0a16ac78b95c07f41f4180e408dc2159d5416d8f9572b39b27aa221c5e3"
+  },
+  "spirals-and-winders": {
+    "notes": 14,
+    "lean": 77,
+    "computation": 6,
+    "sha256": "c1d0b0891cdf9e17478185d951507f8109d18b4f4a00b0e98ac77d1b81947e9a"
+  },
+  "weighted-bernoulli-entropy": {
+    "notes": 33,
+    "lean": 0,
+    "computation": 79,
+    "sha256": "3a5210868a31f1492f7521b5c24d1c70c8b3babb8598fdf08ee8502bd584a73f"
+  },
+  "entropy-and-the-asymptotic-spectrum": {
+    "notes": 16,
+    "lean": 13,
+    "computation": 15,
+    "sha256": "891e8e8628cc0b959deecc05b3426e67e7c2be8ab683695c15226b687ad30b89"
+  },
+  "distinct-partitions-residues": {
+    "notes": 14,
+    "lean": 20,
+    "computation": 11,
+    "sha256": "4c26df7d6912ac364ba466114a85eb1f92275649b4b9893c4af33d25f0112d52"
+  },
+  "random-plane-wave-fluctuations": {
+    "notes": 1,
+    "lean": 3,
+    "computation": 2,
+    "sha256": "14e9da4a41870181b0ec4e5dcb67b05bdf6e12a91dafb785fadb1624cac1a24b"
+  },
+  "dense-random-subtensors": {
+    "notes": 1,
+    "lean": 5,
+    "computation": 2,
+    "sha256": "fe70060e6f282a91a7161e74cc822b411203d92f337b94896a45e7d754aaa1d9"
+  },
+  "young-diagonal-hooks": {
+    "notes": 1,
+    "lean": 2,
+    "computation": 1,
+    "sha256": "db556883fa9a6a9c7274ac7fabcef4af3f309805144cb8f22a333d9eed70afa1"
+  },
+  "poisson-hop-counts": {
+    "notes": 1,
+    "lean": 2,
+    "computation": 1,
+    "sha256": "612ef1b19fe537c3a8245b693ad70a7e3386cfdf98ec4102973f7d05bc0065c5"
+  },
+  "shifted-mean-curvature": {
+    "notes": 1,
+    "lean": 3,
+    "computation": 0,
+    "sha256": "58603a6e88ee6b79e8731acdc94c2d13ca0629752251d0c6ca9bb760e19cb2d7"
+  },
+  "exterior-product-mass": {
+    "notes": 1,
+    "lean": 11,
+    "computation": 1,
+    "sha256": "93927e1f79d0dee488546632f2f3c5e7f835cbb99d7dcf771700bf09baba5939"
+  },
+  "hermite-moment-continuation": {
+    "notes": 3,
+    "lean": 3,
+    "computation": 2,
+    "sha256": "2c96c1547310b4b15ea87f1872e461ccdd2cff0095de7fc2934583ee4f780170"
+  },
+  "young-schur-maxima": {
+    "notes": 1,
+    "lean": 7,
+    "computation": 5,
+    "sha256": "01a069d3860cf993976d174568eef326591688351172920ea592cb11ca49d098"
+  },
+  "three-slice-secant-dimensions": {
+    "notes": 7,
+    "lean": 3,
+    "computation": 10,
+    "sha256": "fd9213e3eef28e925fba130b4803698f9f9b848a9a7c4c7047faf48469e369fa"
+  },
+  "klee-second-embedding": {
+    "notes": 3,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "0d53dd1c95ca4f02cb8debd750b24e940141d823704a4c21b2d838161d06816d"
+  },
+  "triangles-of-prescribed-area": {
+    "notes": 3,
+    "lean": 6,
+    "computation": 0,
+    "sha256": "f2cc3b3962df27f4dafe566b3faf24602cf536853508e7d1f3394ccb0262f8d7"
+  },
+  "gassmann-mixed-tensor-products": {
+    "notes": 3,
+    "lean": 5,
+    "computation": 8,
+    "sha256": "5d8dbd4ced2cff751f940437a5705a6df5ea37266b548423140cd2bdfcf3a476"
+  },
+  "completed-torsion-early-manuscript": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 2,
+    "sha256": "2712c8d287e9aaa9088e50cb26674ea46a7b1ff3606e5f7c3d98d1b7a53775be"
+  },
+  "constructible-bicentric-polygons": {
+    "notes": 2,
+    "lean": 5,
+    "computation": 6,
+    "sha256": "06b878a66aa82b751a6215663aeb16ee6569efcded7f685d7cfa47453faabc67"
+  },
+  "affine-lattice-primes": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 4,
+    "sha256": "09a1a733aed8e653350e48eab24c3a3c098e79694faef83257fd4edf8cd45df5"
+  },
+  "coideal-projection-gaps": {
+    "notes": 2,
+    "lean": 7,
+    "computation": 2,
+    "sha256": "47c4e8ee158f7bdadb40c041512d16911bec3f8bbc202a2315c017bc7344d0aa"
+  },
+  "logarithmic-cosine-degrees": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "8cbea8c157d2be08bb7365ede80e2d1414a1d5bd256f4493fcf5160f606c0f7a"
+  },
+  "roots-of-unity-product-limits": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "5d068ffea5949875c6150389f6116fea5dbab20be0540b0e14f1bde91eea58f9"
+  },
+  "tensor-restriction-over-rings": {
+    "notes": 2,
+    "lean": 10,
+    "computation": 8,
+    "sha256": "07b49550be859f192c740c05177e4c2ea9365f3ed868ad2f071fae4eff22556d"
+  },
+  "four-cycle-comparison-note": {
+    "notes": 2,
+    "lean": 15,
+    "computation": 1,
+    "sha256": "f504150ec928313a0844dcd55808d94e2da40e05d074ead1123602ed460b51e1"
+  },
+  "ternary-quadratic-density": {
+    "notes": 7,
+    "lean": 5,
+    "computation": 11,
+    "sha256": "7cd894e2eb10f4f87a3ae235a0a1341a4f99220a69cd4bc7ef3cffe122b16d34"
+  },
+  "dyadic-quadratic-value-sets": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "eb7a4ce8a60426af95dce5a4b16377fb1cb5347a63910753661959850abdafb7"
+  },
+  "practical-polygonal-sums": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 6,
+    "sha256": "3d39bc1a9a0ca7554a70385484e6b1df2ef314fe3372f512bd48202c180f49bf"
+  },
+  "permutation-element-orders": {
+    "notes": 5,
+    "lean": 14,
+    "computation": 6,
+    "sha256": "de9f05b5127ce85ac9754d1aab1700e73531191e4a7c68dba9aa107ee8cf4d27"
+  },
+  "oeis-a194697-dyadic-rows": {
+    "notes": 2,
+    "lean": 38,
+    "computation": 11,
+    "sha256": "d442165338ba31018aa180039b0cd9774db5584816fe20ad3e0a267f55c49f66"
+  },
+  "markov-set-spatial-counts": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 7,
+    "sha256": "db25b1c58a957098505850cca0bca80fc85b93ae66ef1fa78a15c40203d9ca71"
+  },
+  "non-baire-flows-in-three-dimensions": {
+    "notes": 1,
+    "lean": 2,
+    "computation": 2,
+    "sha256": "f4f8f6b748521c5a9b0b5bdcce2b989ffcf53d96623cc72995f6982896a32868"
+  },
+  "non-baire-bounded-flows": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "4269942fba100ce0e81de08f4965b87557a7908ad7d95fe07ced25ce9d0cc3df"
+  },
+  "separated-permutation-cycles": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 8,
+    "sha256": "0ef1bff6241c5cc7bea52984ea9b2417cfcbcaa4ebbd3fdf0744039a2ac26739"
+  },
+  "symbolic-determinant-zeta-degrees": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 10,
+    "sha256": "9400d576734d7e2f03bceaf8d255f9a2db69efd7e3f4d95021ae4b9ecc857b44"
+  },
+  "genus-two-sixteen-sheeted-covers": {
+    "notes": 0,
+    "lean": 0,
+    "computation": 2,
+    "sha256": "9cb9c5fc179ca4dea086f5cef3945566f4d33499f59ad2d1f0565a84af47e85d"
+  },
+  "exact-powers-on-pointed-curves": {
+    "notes": 0,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "ecc95150b12dc79b1440707deef05b82953c4678050d3918474fc0899215fda9"
+  },
+  "geodesic-slices-and-contact-angles": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "73fa53539b177288da6ceb48d57eeb6da9e8b9dd5288e6241e72c9a39500f8db"
+  },
+  "filtered-coordinate-decompositions": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "a19dc559b648ceb22a9bae59b5ae9ff08a1b81f5114fb4e4411170987e3412ea"
+  },
+  "smooth-selection-of-isometric-embeddings": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "7771e17e7064084158a64a6f2a48ce6f75a4337e3d98cc88351dd166147c70a9"
+  },
+  "separated-lattice-covers": {
+    "notes": 0,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "ebc7b08ad6ae19f8eef0b11ca98fd9abf5763719c871c6b5d9a93f6178ab0936"
+  },
+  "completely-continuous-quotients": {
+    "notes": 2,
+    "lean": 10,
+    "computation": 0,
+    "sha256": "84cab6ceaf9c6be4cc79824888e2e296dd16ef0024b8d396edc95af2f3d161f2"
+  },
+  "locally-injective-cw-maps": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "386d5457981330323ef6f42cefb71dfee65242daef10ba3aee7867631caf5231"
+  },
+  "symmetric-differentials-on-surfaces": {
+    "notes": 1,
+    "lean": 2,
+    "computation": 1,
+    "sha256": "4f64080f6a1754b9cce158af3fc2362973905f62137d175d6ca8c0205b3361b6"
+  },
+  "young-extension-counts": {
+    "notes": 0,
+    "lean": 0,
+    "computation": 14,
+    "sha256": "4aff819f52e046ce2b4f9a2f79eb08b15261e5fe7a1b3ce290c0f8a06fa32ae2"
+  },
+  "weak-limits-of-elementary-tensors": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 4,
+    "sha256": "3285262391ec3e341e9f6fd84b7b7226ed1c862d2caa495e7daee6b7bcab5413"
+  },
+  "small-fibres-and-embeddings": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "d945f9f593d30b8cb9729fd1d5aa11bc806629377953323ae6be1e2c4b1a6a04"
+  },
+  "spherical-conformal-factors": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 4,
+    "sha256": "09349ff80ec7b9d2d9c311189c790452c7d099e7a6a451c833f4d21312cfd133"
+  },
+  "binary-hermitian-forms-and-immersions": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "0e353bd2dc4c59f23ff7d18ec73b84eec872dd7aee239595447cbe80a8cdffd3"
+  },
+  "smoothing-open-surface-flows": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "2123ab6c819941513bc8e36cc59eba146ec8ff776fa4ec82e28840cf55a28b36"
+  },
+  "five-variable-laurent-obstruction": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "efce7c9a15eb532ce52ddf2976fb1bde2e8d552814fc065908d5cc0988d9abd2"
+  },
+  "two-variable-laurent-factor": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "7f353fd4126958e83be732d18ed23dd8adf0a4ed26053e6d7475edb8d7df1e39"
+  },
+  "continuous-factors-with-a-common-cut": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "95ab7d8fa78785b64360572cbb2f9d6df663209f8532c701a7f977e6be71e226"
+  },
+  "misere-octal-outcomes": {
+    "notes": 1,
+    "lean": 9,
+    "computation": 5,
+    "sha256": "50f7d578f17e24f9aa1eee40d841e03a3b3da55dcf3967f1b356b2a38e45f5fd"
+  },
+  "oeis-a000330-signed-indices": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 16,
+    "sha256": "9bb30d62a496b3e66c470d391ef0d1ea1b57fc07fc712b428084ef7a977c1279"
+  },
+  "oeis-a006512-sieve-reductions": {
+    "notes": 45,
+    "lean": 77,
+    "computation": 15,
+    "sha256": "e1bf75738fb699ab4491d7b047a2b431dee4dfa6f8964cd5a4989c58f5c9f440"
+  },
+  "oeis-a177356-rumor-orbits": {
+    "notes": 27,
+    "lean": 62,
+    "computation": 27,
+    "sha256": "013756c59674873f1630b8621f1f1f6de9c81bc3ffbff2bad0fb6b7d6c64aa1f"
+  },
+  "oeis-a224242-xor-borrows": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 5,
+    "sha256": "2afe502b6c34a8abb0d4a21a8d00a3c1189dfa9dce2a9b004eaf74ee6e47377b"
+  },
+  "oeis-a228143-generators": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "f02fe09e846434b05ec7c16d61feba810ea241a9b6b67409e624c1ad67208037"
+  },
+  "oeis-a262922-period-descent": {
+    "notes": 27,
+    "lean": 334,
+    "computation": 61,
+    "sha256": "e72c7acda7d48f3d7be3433d0b8633f7bf68d979fa87127cdcd1f4c1b258ce8b"
+  },
+  "oeis-a269304-coalescence": {
+    "notes": 49,
+    "lean": 64,
+    "computation": 6,
+    "sha256": "cbdef110d85b33fc7401b93b6cbd463a6ba2724c268d41a4705e59d991959759"
+  },
+  "oeis-a335898-adjacent-pairs": {
+    "notes": 2,
+    "lean": 2,
+    "computation": 2,
+    "sha256": "d2eb5938bf74633bc226d23a4f0a8fcfe59e747cebfd876739c588e10f11c7a3"
+  },
+  "oeis-a351871-orbit-shifts": {
+    "notes": 28,
+    "lean": 93,
+    "computation": 37,
+    "sha256": "0e7742b76d18dc2a6a22611d84ab15444452b237770e82da7e383c13680c9709"
+  },
+  "oeis-a377027-multiplicity": {
+    "notes": 1,
+    "lean": 5,
+    "computation": 1,
+    "sha256": "db4b2106fd3fb1b26ce2b54214ba5d43d00205b1a2e5251af5fb34ecb9a54e02"
+  },
+  "oeis-a380494-prime-order": {
+    "notes": 16,
+    "lean": 19,
+    "computation": 43,
+    "sha256": "e7c3e8fd289676c98a592e501a73921aea78cde7f2861a994cce53de41454762"
+  },
+  "oeis-a399492-frequency-tails": {
+    "notes": 21,
+    "lean": 64,
+    "computation": 3,
+    "sha256": "47a3dbff2c64e489dd3eb94c2830d9d268c552b295efa605128645363445fc5c"
+  },
+  "logarithm-matrix-structural-rank": {
+    "notes": 3,
+    "lean": 13,
+    "computation": 1,
+    "sha256": "597d1adc979100c64be9f994a09ee2f4cd77dc8fefddaecb1194d25f97653454"
+  },
+  "erdos-1160-group-counts": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "191f715676ad4c2672ca8bab4d896c955dbc963865182a9e6f554bfe513ead26"
+  },
+  "erdos-151-clique-transversals": {
+    "notes": 31,
+    "lean": 135,
+    "computation": 175,
+    "sha256": "c68d600e6dc93609a1fe40297034982715549b53a64a76f8088a857bc8b457de"
+  },
+  "erdos-287-prime-intervals": {
+    "notes": 53,
+    "lean": 56,
+    "computation": 46,
+    "sha256": "30019221b9837dcd9d78f78e0b7d9da3368c400099eb98d4f4d32e07332a42a3"
+  },
+  "erdos-366-adjacent-powerful": {
+    "notes": 14,
+    "lean": 46,
+    "computation": 29,
+    "sha256": "c3853a4e091734527627b76ca41c79a2f050326310d5da5f198a867b8c09c8a3"
+  },
+  "erdos-506-circles": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "4f5341f987d34c892f1a5abdb82cc04ba2accd8adb9f55ca10d83ccaf4706f87"
+  },
+  "maxwell-equilibria": {
+    "notes": 49,
+    "lean": 10,
+    "computation": 1,
+    "sha256": "1019e517e325296a20beefe3392b2005d08d0778de8be36b09b91666415988b6"
+  },
+  "spherical-volume-integrals": {
+    "notes": 4,
+    "lean": 8,
+    "computation": 3,
+    "sha256": "038c333b6ba8ad0b53b08ec34401a383f941c8a53ff1ab446ed4cd30e7ddea44"
+  },
+  "weighted-log-sine-moments": {
+    "notes": 5,
+    "lean": 37,
+    "computation": 1,
+    "sha256": "646f5851a53081cfb5ce5642e01abc0096dea5269d5de012b867eb480a0745ef"
+  },
+  "reciprocal-logarithm": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "e3a1c97eef08759c004a9d5ef985791d1f625cf30fca54c00cc2f82b4ce9c710"
+  },
+  "hippias-quadratrix": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "a4b66bab4652a68a86734e91d0f8d3409d10f91181418be9143ba7f51302ecfb"
+  },
+  "rogers-dilogarithm-degrees": {
+    "notes": 5,
+    "lean": 0,
+    "computation": 7,
+    "sha256": "f0b0bc4512faad4de506f645aad063eddcf2f5e2782692e1489d1389681d0529"
+  },
+  "ratios-of-prime-logarithms": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "92fc4d63317b1471046ae3dffa964c04a4984f4102a879b90020dcc523dc9b9d"
+  },
+  "powers-of-prime-logarithms": {
+    "notes": 2,
+    "lean": 15,
+    "computation": 0,
+    "sha256": "6bf8d85f0543bd66c78b12cc111a934ecbe868558fed16d4d8cec9fa152e0fba"
+  },
+  "prime-powers-and-irrational-logarithms": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "4766d7bc4eac5e8d5ea793b08b73fb8ea05e6227ea3cb65aa8605db6683ab643"
+  },
+  "clausen-separation": {
+    "notes": 5,
+    "lean": 6,
+    "computation": 3,
+    "sha256": "8249065d4b453f4f021ee9b56428dab3ddba37b3055f204d864669b3478fdc42"
+  },
+  "cyclic-plane-twelve": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "92340e083f996bb85676dd098a14ccd6da6876c68529be856c16e6c36e390ae5"
+  },
+  "punctured-johnson-colouring": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "03c502c7a50dffdf7a9402538ea3205557de0b295303478d54c7414edc7549bc"
+  },
+  "tensor-support-notes": {
+    "notes": 5,
+    "lean": 1,
+    "computation": 8,
+    "sha256": "f3188fce0e5be26177cd88e12c8a7177d1e827a4aae012354c1838ed5ff8b020"
+  },
+  "oeis-a324296-decimal-powers": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "5f7ac56f7aa4ab1ab02a208ff2ef27af4bbde80ed649dc37f7aa71607e9c4c4e"
+  },
+  "signed-difference-arrays": {
+    "notes": 3,
+    "lean": 0,
+    "computation": 2,
+    "sha256": "0632a5933f4383f58e143b5f3375257342be6462110e8563f98695d92b01536b"
+  },
+  "oeis-a364969-prefix-counts": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 1,
+    "sha256": "6144ac04b1fa15ced2dedecd18077ae3604c69a8568b1a4bef8b4e32d07f11b6"
+  },
+  "coprime-prime-factor-sums": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "9e76c9e2fd5f58cfbb98f7ee2c25b5f427682cb6dd76c95841271b6d8e5c8e69"
+  },
+  "erdos-325-power-lifting": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "fd38c877b480ed3fec4b34f0bd4c710c83cdb1b65e8ff204105fba32cc0eccd6"
+  },
+  "friedland-small-coordinates": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "635f259bdfeecca7d9fd27d1475c1568281a9b47567edd01337418c0f5f9db6e"
+  },
+  "lcm-consecutive-sums": {
+    "notes": 3,
+    "lean": 2,
+    "computation": 0,
+    "sha256": "29d3a8a99fb94c8796244fd4d909de93392e9e2e9d1f597b19ff491081db7a14"
+  },
+  "practical-triangular-exceptions": {
+    "notes": 3,
+    "lean": 1,
+    "computation": 6,
+    "sha256": "ffa881b3eb0d794fe5dc98eba08b6ba6633bb1e719be44f37f8a917ffe3970f1"
+  },
+  "constant-margins-order-five": {
+    "notes": 11,
+    "lean": 10,
+    "computation": 15,
+    "sha256": "cb68e40ba624e7a79beb4c2e21b80bcbcba96b242818ba5dd1ac37fbf110093b"
+  },
+  "boolean-interval-products": {
+    "notes": 3,
+    "lean": 3,
+    "computation": 0,
+    "sha256": "d04e9ba2f47046cfdd28d5b42ff6aa203667311ca30cf9cbb0d88166bd5ee549"
+  },
+  "finite-group-order-density": {
+    "notes": 8,
+    "lean": 12,
+    "computation": 3,
+    "sha256": "48ab7c79fe3b72375e6894b0e0f0be7fd1453aef6673662cd1b270f254e37eb2"
+  },
+  "two-output-matrix-compression": {
+    "notes": 1,
+    "lean": 2,
+    "computation": 0,
+    "sha256": "9d38b3352dd3368d9a33ac496a0d6e8a5d1d0fa428588ac057ce4a5b887ac360"
+  },
+  "signed-product-configurations": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 6,
+    "sha256": "a3bd77ce96ce09459406ab96dc3ba568d6245f40baa5eb89e951bf504c2468d4"
+  },
+  "regular-ternary-progressions": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 4,
+    "sha256": "f77f52ea3cc65c4c044b6cf6ca7cd95d638859ce802866b97ae717ba1945d3ab"
+  },
+  "integral-group-tensor-networks": {
+    "notes": 15,
+    "lean": 13,
+    "computation": 8,
+    "sha256": "18716531535d20fb0a92fb58767a45663a8c1b797fadc018d1c9f85d7f6250db"
+  },
+  "oeis-a288249-local-frame": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "24bad9b73120702c953c006e08a8d587f738c55014dcc39c8e19f5c3e7c04714"
+  },
+  "local-regular-fibres": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "35c547e72013235b43251bcced6c02b80e7337d5f629ad7ec66d09eb6465dedd"
+  },
+  "disk-diffeomorphism-components": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "03f7c0d0017bc33435e6388a61b2fe0bab8729e18470164396cafec9104a09cf"
+  },
+  "partition-powers-31-100": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 1,
+    "sha256": "47b4ce967ee5c7b5f6e5af6bffeccb7666ef309d5e8e9f79a85d2d230aaaf810"
+  },
+  "nodal-companion-spans": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "c510938073feba4af036af818d07da7e2364760f1df19955e453c07ac7618c24"
+  },
+  "reversible-chiral-eight-manifolds": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "f027c014af068b2619b4d53ec2cdfd899a9626b4652dd028f408577ad58a9218"
+  },
+  "zeta-bounded-height-decision": {
+    "notes": 1,
+    "lean": 2,
+    "computation": 0,
+    "sha256": "0810b0198e076088b0ff4daf77e51200fe6a007503ed51b140fd174282c28bd6"
+  },
+  "random-zero-sum-support": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 4,
+    "sha256": "da5121f29a565b244f5e3cfdb2e9f3fb709625cb2d7f90dcf2602daaff21f766"
+  },
+  "semifree-nonsmoothable-manifolds": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "de952b1e26ef62d2a7edbf8ffde192eee11a5d7dd0335fe31bd5a0062757e4e2"
+  },
+  "small-fibre-disk-homotopy": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "218b3e8187c12df19e23c0655bbd7f803ebbe0d8015005f9b6fa50cdcfcec39f"
+  },
+  "orbifold-singular-subspace": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "c6193fcf037bd250657b1cdaa816b7edd1ebd44e1c3a2d6f67a6a25f10ed0bcc"
+  },
+  "tame-immersion-approximation": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "8d52ba5fce76bf57d52618e4ac9d6d35cd270391eb145f0adb48f7cff0420e78"
+  },
+  "brownian-intrinsic-displacement": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "4e0efea6bde67b508ccddd3eda1498030dded94ea01e7df907eed490eed723d1"
+  },
+  "aperiodic-flows-with-equilibria": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "87387bd1a7317b29933905450d5d0e7edc93d05257c02862aa2b147ed512fe7f"
+  },
+  "complete-almost-solitons": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "ee31ac1ca5193b919ce5fae4bf4e0a25f94e60a01ad28753abb9c7dec207b659"
+  },
+  "projective-product-coincidences": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "ea332c1e74f3df844c1f7de0fd6ab990c213960675ca2e2708d6f8e633f88a47"
+  },
+  "calkin-unitary-product": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "34506cb035dfc12b39f520acfb950ef93bc8bc6bb585e5d847f133dc355ab63e"
+  },
+  "monotone-equal-sum-blocks": {
+    "notes": 3,
+    "lean": 0,
+    "computation": 4,
+    "sha256": "16ca7f4a7b8fb35abf9a56d01551afd573a2356989efe60811bcefefd06ac9c2"
+  },
+  "stern-hankel-density": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 3,
+    "sha256": "52ae09bcfaf38c31bd0d3670bcfaac557162fff963357986f963920c3e2266f9"
+  },
+  "rank-three-path-covers": {
+    "notes": 2,
+    "lean": 2,
+    "computation": 1,
+    "sha256": "cd3ed045270af752949f59fa449272291dc279ab41c46c877f28deacf66de5d0"
+  },
+  "regular-kempe-changes": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "52b0e9371e64e4fff62222a7f83ab2fc06daa578d9c5693c3398aec1736eca75"
+  },
+  "eight-triples-eleven-points": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 0,
+    "sha256": "94dfe8e5b78eca4a4eff6d7f3cf12f70e2db9f9c23b5d6a718b15608e5a0a0e5"
+  },
+  "spherical-cap-zero-extension": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "b80ff0b508c6d7cbd03a22f49e82e537c6d478663fbd1514d97df01bab0da34d"
+  },
+  "conformal-scalar-mass": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "12a0af459a7082d7d0e175e76bc8cb30aaa292778d534185adedc11a6bf84766"
+  },
+  "oeis-a276770-stationary-orbits": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "8951ec6a2a8029f868fcae7be3abb57cb88205bcae7e63e45408f77bc32e0a9d"
+  },
+  "caro-graswald-odd-sums": {
+    "notes": 3,
+    "lean": 3,
+    "computation": 0,
+    "sha256": "1e75c69131d2dcfadf0a85038ce46406c879b68a28691864dc02027a845f78e6"
+  },
+  "cyclic-sandpile-groups": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 0,
+    "sha256": "9e4d13d8b78fc4f339f5beec64beb196fa5c28d484ae5b5ec24fdbe969590b03"
+  },
+  "gillibert-tree-divisibility": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 0,
+    "sha256": "d148b25a0cf7cc26a15f7605067e5391d5b86fc454d5cd9145c0bdf91a5e5280"
+  },
+  "levy-regular-graphons": {
+    "notes": 3,
+    "lean": 1,
+    "computation": 1,
+    "sha256": "4a86204607c4c2abef0310ce6894cc5374b0bf3a7b2c0b42e8d23f7c0f411e14"
+  },
+  "inward-walk-counterexample": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 2,
+    "sha256": "17695a4e3aade06812a466302cd8c35e87429e5634f40ab9e40e016a702a62ae"
+  },
+  "bormann-random-sign-theta": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 1,
+    "sha256": "32bf6ad2360175d629bcfaec46f1098b12d1ce1d9328df516714b06ec7c06c9a"
+  },
+  "convex-two-tile-sparsity": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "cd0b2a7377cbf249d9d6ee487479eb293acf2bf1e55bbe62c220b47ce377c81f"
+  },
+  "spherical-grid-seams": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "34a50ca2e89c3af2669dcb743350996468176c0739f6bdf23d792e167d6c3640"
+  },
+  "triangular-wave-majorants": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "e845646a514ef68565719d11003556206f8efb0624459efdd364e8690bc90ee4"
+  },
+  "diffusion-occupation-time": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "234259be5e2e44531cc2e5302cac1b1af3c523909906914bbb17aa7ac28baf4e"
+  },
+  "diagonal-sign-free-energy": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "da12cd08b7e0cc3fa1b10cd63debac694c791946a6bd9cab1c2d6bf84b8588b8"
+  },
+  "multipartite-coefficient-congruences": {
+    "notes": 3,
+    "lean": 0,
+    "computation": 4,
+    "sha256": "63af67ba118ab27f3d6c2ff860d1c2e4a222b7960bc517cd849ca9eba74cbf47"
+  },
+  "narrow-polytabloid-coefficients": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 1,
+    "sha256": "ed31494b6840fc37b8368493cb4cb6ae8ee944a4ace2a5553798920edd6f05db"
+  },
+  "peng-cubic-convolution": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "4071c42219c9d3e8bd0f493a5260e531ef9542c230cc06eeb839de58c747dcd3"
+  },
+  "sahi-five-bit-inequality": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 12,
+    "sha256": "37590ef44c559594da6be2bec39da5d1bcf801525c4d75633ea5c38e6d6118b7"
+  },
+  "distinct-partitions-second-conjecture": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "a92a24a870a9c8e204284e6401dab0292b992500f6f6d7ea2be5fd073eb8b2a3"
+  },
+  "oeis-a248035-totient-bound": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "18f05cb0fde1e67dcb686432829095df9f65e4cc688508332f0f27f743d6457c"
+  },
+  "semistability-tensor-product": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "ac308135a57bb255a23fee0a396c07db802696c8ee87edf0550c86343a31586d"
+  },
+  "pl-disks-in-four-space": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "526e01588b9383ee934ed92e01fc6dc6a40eb77947ac56ca429184a64daa7b83"
+  },
+  "jucys-murphy-laplacian": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "039ca17b90f84a5325c3d841fa26e62ed3c81159ce3181ade1a53d33066e83b8"
+  },
+  "oeis-a076427-fixed-gap": {
+    "notes": 1,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "090a82315b7192b54a378adc8f1a1fa61d71c1146a9e44f03c769835e3e58f9e"
+  },
+  "tree-spectra-and-heights": {
+    "notes": 29,
+    "lean": 1,
+    "computation": 76,
+    "sha256": "b5f9f1183b8b5dc3e8b9d97ef946061ae082741188b556c41417332069e577ca"
+  },
+  "two-errors-in-tensor-conversion": {
+    "notes": 8,
+    "lean": 2,
+    "computation": 2,
+    "sha256": "1a678260159f24a856152c45d63ca36b793f25efaff11e711c7c00c032941da4"
+  },
+  "linear-bound-arithmetic-marks": {
+    "notes": 1,
+    "lean": 1,
+    "computation": 0,
+    "sha256": "90ac0543e68336f85050aa29ffac881f9428117983f5342d13ae8d59b683d76f"
+  },
+  "commutative-equivalence-maximal-codes": {
+    "notes": 1,
+    "lean": 15,
+    "computation": 6,
+    "sha256": "e03cd3cd426cb013ba440a89aee6c7ea4ca2264a68bda1952544ca7de43adca4"
+  },
+  "gegenbauer-turan-optimal-shifts": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 3,
+    "sha256": "3e4db1067ef275524b876d25c05b3546b4db75902f035c790c0915c6913603f0"
+  },
+  "gegenbauer-turan-positivity": {
+    "notes": 1,
+    "lean": 9,
+    "computation": 7,
+    "sha256": "2864629eb3efe5db815b0ffd6951cb6fd0744e1b72061b9fded6b1603e3d6c61"
+  },
+  "stern-diatomic-growth-moments": {
+    "notes": 2,
+    "lean": 1,
+    "computation": 2,
+    "sha256": "efec9a28453414c2576c07cb727b7e2ff7c48c25b6d3ddc356755665c695a3eb"
+  }
+}

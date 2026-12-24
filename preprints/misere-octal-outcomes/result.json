@@ -1,0 +1,34 @@
+{
+  "slug": "misere-octal-outcomes",
+  "title": "Four misère octal games and their integral outcome algebras",
+  "short_title": "Four misère octal games",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The manuscript gives outcome tests and classifies algebraic periodicity parameters for two pairs of misère octal games. The first pair has eight outcome classes. The second has infinitely many, with quadratic growth under a heap bound.",
+  "summary_zh": "在无合法走法的一方获胜的规则下，给出两组八进制博弈的逐局面判别和代数周期参数分类。第一组有八个胜负等价类，第二组有无穷多个，限制堆大小后类数呈二次增长。",
+  "coverage": "区分逐局面胜负、代数周期与整系数代数。两组的代码材料分开记录，PR 链接只对应所列的第一组任务。",
+  "references": {
+    "problem": "Octal games 0.552, 0.553, 0.734 and 0.735",
+    "pull_requests": [
+      326944
+    ],
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "9744f3d30acd94a2c668db8b48579a85e29e4132",
+        "branch": "codex/research-octal-0734-0735"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/misere-octal-outcomes/paper.pdf",
+    "local_source": "preprints/misere-octal-outcomes/tex/main.tex",
+    "pages": 8,
+    "paper_sha256": "58147e5b2674c8d92838708367f1a280b0311fdddd5e226d32dae09e6b031256",
+    "materials": "preprints/misere-octal-outcomes/materials.json"
+  }
+}

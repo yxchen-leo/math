@@ -1,0 +1,213 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Four misere octal games and their integral outcome algebras},
+ pdfsubject={Local research note on algebraic periodicity and misere quotients}}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ga}{\mathcal A}
+\newcommand{\gb}{\mathcal B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ms}{mis\`ere}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\quot}{\mathcal Q}
+\newcommand{\hv}{\mathbf h}
+\begin{document}
+\title[Four mis\`ere octal games]{Four mis\`ere octal games and their integral outcome algebras}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+We give position tests and classify all algebraic periodicity parameters
+for the two pairs $0.552,0.553$ and $0.734,0.735$. The first pair has
+eight outcome classes. The second pair has infinitely many classes,
+but restricting its heaps to size at most five or six recovers exactly
+the first outcome monoid. For a general bound $m\ge5$ the number of
+classes for the second pair grows quadratically in $m$, whereas its
+context matrix has rank $4\lfloor(m-1)/2\rfloor$ over every field.
+We determine the corresponding integral algebra and exact linear costs
+on a line. Lean proofs accompany the outcome tests, periodicity results,
+unbounded equivalence criterion for the second pair and translations
+between the pairs.
+\end{abstract}
+\maketitle
+
+\section{Conventions and answers}
+Let $\ga$ refer to either of $0.552,0.553$, and $\gb$ to either of
+$0.734,0.735$. A position is a multiset of positive heap sizes. A move
+takes $j$ counters from one heap and partitions its remainder into $k$
+positive heaps if bit $2^k$ of the $j$th octal digit is set. Thus $k=0$
+requires removal of the entire heap. The complete rules are
+\[
+\begin{array}{c|ccc}
+\text{code}& j=1 & j=2 & j=3\\\midrule
+0.552 &0,2&0,2&1\\
+0.553 &0,2&0,2&0,1\\
+0.734 &0,1,2&0,1&2\\
+0.735 &0,1,2&0,1&0,2
+\end{array}
+\]
+Table entries list allowable $k$. Under \ms\ play the player with no
+move wins. We call a position losing for the next player a $\PP$-position,
+and a winning one an $\NN$-position. Every nonempty position in our
+four games has a move. A proposed $\PP$-set is therefore correct if
+it omits the empty position, no move joins two members, and each
+nonempty position outside it can move into it. This is induction on
+the number of counters.
+
+For a decreasing list $a\ge b\ge\cdots$ with $a\ge p+t$, use the
+reduction of Liang~\cite[Definition 3.4]{liang}. If $b<q+r$ subtract
+$t$ from $a$ alone, taking $b=0$ when there is no second heap.
+Otherwise subtract $r$ from both $a,b$. Delete zeros. A quadruple
+$(p,t,q,r)$ is valid if the outcome is preserved for all eligible
+positions. Throughout, $p,q\ge0$ and $t,r>0$ are integers.
+
+\begin{theorem}\label{thm:param}
+The full sets of valid quadruples are as follows.
+\begin{align*}
+ \ga:\quad &p\ge16,\quad 6\mid t,\quad q\ge1,\quad 3\mid r,
+                \quad (q\ge9\ \text{or}\ p+t\ge r+16),\\
+ \gb:\quad &p\ge4,\quad 4\mid t,\quad q=0,\quad r=2 .
+\end{align*}
+The lexicographic minima are $(16,6,1,3)$ and $(4,4,0,2)$, respectively.
+\end{theorem}
+The minima were proposed in the table of~\cite[p.~27]{liang}. A separate
+proof submission for the specified $\ga$ reduction was already public
+in~\cite{pr}. We address the entire parameter sets and compare the
+outcome structures. We prove the two outcome tests by finite closure
+for $\ga$ and by a direct strategy for $\gb$. The
+accompanying Lean development also gives a direct strategy for $\ga$.
+
+\section{The finite pair}\label{sec:finite}
+Assign each positive heap $h$ one of four types.
+\[
+\begin{array}{c|l}
+ A&1,2,3,7,8\\
+ B& h\equiv 4,5,0\pmod 6\\
+ C&9,13,15\\
+ D&\text{all other positive sizes}
+\end{array}
+\]
+Write $n$ for the number of heaps, $b$ for the number of type $B$ and
+$w=\#C+2\#D$. We use $b$ for the second heap only in discussing
+periodicity, where the distinction will be explicit.
+\begin{theorem}\label{thm:ga}
+In $\ga$ a position is losing precisely when
+\begin{equation}\label{eq:a}
+ \big(b=w=0,\ n\ \text{odd}\big)
+ \quad\text{or}\quad
+ \big(b,n\ \text{even},\ b>0\ \text{or}\ w\ge2\big),
+\end{equation}
+where the final alternative in parentheses is required in addition to
+the two evenness conditions.
+\end{theorem}
+
+\begin{proof}
+Here is a short, reproducible finite proof. Add triples $(n,b,w)$ under
+disjoint union. Use the class function
+\[
+ c(n,b,w)=\begin{cases}
+ n\bmod 2 & b=w=0,\\
+ 3-(n\bmod2)& b=0,\ w=1,\\
+ 4+(n\bmod2)+2(b\bmod2)&\text{otherwise}.
+ \end{cases}
+\]
+Classes $0,\dots,7$ have representatives
+\[
+ (0,0,0),(1,0,0),(1,0,1),(2,0,1),
+ (2,2,0),(1,0,2),(2,1,0),(1,1,0).
+\]
+The third region of this definition is an ideal under addition, two
+triples in the second region sum into it, and adding a triple in the
+first region just adjusts the parity of $n$. Thus addition descends
+to a commutative monoid with operation denoted by juxtaposition. The
+target classes are $P=\{1,4\}$.
+
+For each heap form its profile $(c,X)$, where $X$ is the set of classes
+of its options. Profiles multiply by
+\[
+ (c,X)(e,Y)=(ce,\ \{xe:x\in X\}\cup\{cy:y\in Y\}).
+\]
+The option set for a heap $h$ is obtained by the first table, using
+$0$ for the empty option's class. For $h\ge44$ its profile agrees with
+that of $h+6$. Indeed the heap class is periodic from 16 onwards.
+A split of $h$ has a part of size at least 16, which can be enlarged
+by six. A split of $h+6$ has a part of size at least 22, which can be
+shortened by six. The one-heap options are already periodic and neither
+heap has a zero-heap option. Hence sizes 1 through 49 suffice.
+
+For completeness the entire finite test after generating the heap
+profiles is given below. Here $G$ is the set of those profiles and
+$S$ starts with the empty position. Inserting into a set removes duplicates.
+\begin{verbatim}
+S = {(0, empty_set)}
+repeat
+    U = S union {s*g for s in S, g in G}
+    if U == S: break
+    S = U
+for (c,X) in S:
+    check (c in P) == (X nonempty and X disjoint from P)
+\end{verbatim}
+In both games $|G|=14$, $|S|=37$, and all checks pass. The full integer
+calculation, including generation of the options, is in
+\texttt{checks/monoid.py}. The product rule shows that this finite set
+covers every multiset of heaps. The checks are precisely the induction
+conditions of Section~1. A proof without reliance on this computation is
+in \texttt{Octal55.lean}.
+\end{proof}
+
+Two positions are called equivalent if adding any allowed position to
+each gives the same outcome, the standard \ms\ quotient relation
+of~\cite{ps}. By the profile test, equal classes imply equivalence.
+Conversely the matrix $H=(\ind_{\{ij\in P\}})_{0\le i,j<8}$ has rows,
+in increasing class order,
+\[
+\begin{array}{llll}
+01001000&10000100&00100100&00011000\\
+10011000&01100100&00000010&00000001 .
+\end{array}
+\]
+They are distinct and $\det H=1$. Since each class is realized, there
+are exactly eight equivalence classes.
+
+\subsection{Parameters for the finite pair}
+Let $B(h)$ be the indicator of type $B$. If $a\ge16$, the position is in
+the ideal, so only the parities of $n,b$ matter. The same holds for two
+leading heaps $a\ge b\ge9$, since each is then of type $B,C$ or $D$.
+Subtracting a multiple of six preserves $B(h)$ for positive remainders,
+and subtracting three modulo six flips it. Thus the conditions of
+Theorem~\ref{thm:param} suffice: after a double subtraction both
+remainders are positive and either the first is at least 16 or both
+are at least 9. The untouched tail can be in any order.
+
+For necessity use the fact that a pair $(a,b)$ with $a\ge16$ is losing
+exactly when $B(a)=B(b)$. In the following tests $M$ is an arbitrarily
+large multiple of six, chosen after the proposed parameters.
+\begin{enumerate}
+\item If $q=0$, the losing pair $(M+r,r)$ reduces to the winning singleton
+$(M)$. Hence $q\ge1$.
+\item Apply the single subtraction to $(M+1,1)$ and $(M+3,1)$. The
+residues $1-t,3-t$ must both belong to $\{1,2,3\}$ modulo six.
+Thus $6\mid t$. If $p\le15$, the losing pair $(t+15,1)$ would reduce
+to $(15,1)$, which has exactly one $C$ and no $B$ and is winning.
+\item Apply the double subtraction to $(M+3,M+1)$. The two residues
+$3-r,1-r$ must have the same $B$ indicator. This gives $3\mid r$.
+\item If $q\le8$ and $p+t\le r+15$, apply the double subtraction to
+$(r+15,r+8)$. Its first heap is at least 18 and its indicators agree.
+The result $(15,8)$ is winning, a contradiction.
+\end{enumerate}
+This proves the first line of Theorem~\ref{thm:param}.
+
+\input{infinite}
+\input{algebra}
+\input{verification}
+\end{document}

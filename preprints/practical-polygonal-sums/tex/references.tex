@@ -1,0 +1,82 @@
+\subsection*{Acknowledgments and tools}
+The public notes on
+\href{https://lefttosolve.com/p/oeis-a373443/agent.txt}{A373443} (note 2289784),
+\href{https://lefttosolve.com/p/oeis-a373613/agent.txt}{A373613} (note 2319965)
+and \href{https://lefttosolve.com/p/oeis-a373617/agent.txt}{A373617} (note 2320635)
+motivated the use of root separations. The mixed difference argument
+uses the classical van der Corput method with periods.
+OpenAI Codex (\texttt{gpt-6.3-astra}) contributed to the mathematical
+arguments, writing, and computational cross-checks.
+The analysis is a paper proof. The accompanying programs test finite
+instances only.
+
+\begin{thebibliography}{99}
+\bibitem{Weil}
+T. Cochrane and C. Pinner,
+\href{https://www.math.ksu.edu/~cochrane/research/stepmix.pdf}{\emph{Using Stepanov's method for exponential sums involving rational functions}},
+Theorem 1.1 and the discussion of Weil bounds.
+
+\bibitem{pent}
+\texttt{damred} and \texttt{survexman},
+\emph{Pentagonal case of the Somu--Tran conjecture},
+public Lean contributions
+\href{https://github.com/lefttosolve2/open-math-agents/pull/304418}{304418}
+and \href{https://github.com/lefttosolve2/open-math-agents/pull/306730}{306730},
+Left to Solve, 2026.
+
+\bibitem{Harcos}
+G. Harcos,
+\href{https://www.renyi.hu/~gharcos/large_sieve.pdf}{\emph{The additive and multiplicative large sieve inequality}},
+Theorems 1 and 2.
+
+\bibitem{LLS}
+Y. Lamzouri, X. Li and K. Soundararajan,
+\href{https://arxiv.org/abs/1309.3595}{\emph{Conditional bounds for the least quadratic non-residue and related problems}},
+Theorem 1.5.
+
+\bibitem{fourteen}
+\texttt{jmillertasirio},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/304695}{\emph{A373617, reduction of the remaining classes to finite questions}},
+Left to Solve, 2026.
+
+\bibitem{hex}
+\texttt{AndrewG179} and collaborators, and \texttt{ddanila},
+hexagonal reductions using practical scales and singular roots,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/120066}{120066}
+and \href{https://github.com/lefttosolve2/open-math-agents/pull/295462}{295462},
+Left to Solve, 2026.
+
+\bibitem{square}
+\texttt{jh005479-sudo}, \texttt{Sovexe} and \texttt{jmillertasirio},
+square-divisor arguments for
+\href{https://github.com/lefttosolve2/open-math-agents/blob/4d614dff6d0d852ea1a7c84b9658fae20d8c6363/reductions/oeis-a373634.R2.lean}{A373634},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/301749}{A373646}
+and \href{https://github.com/lefttosolve2/open-math-agents/pull/305449}{A373615},
+Left to Solve, 2026.
+
+\bibitem{Romman}
+A. Romman,
+\href{https://doi.org/10.5281/zenodo.25175252}{\emph{Proof of Somu and Tran's Conjecture 14 on sums of a practical number and two polygonal numbers}},
+Zenodo, 2026.
+
+\bibitem{Siegel}
+C. L. Siegel, \emph{\"Uber die Classenzahl quadratischer Zahlk\"orper},
+Acta Arith. \textbf{1} (1935), 83--86.
+See also the \href{https://encyclopediaofmath.org/wiki/Siegel_theorem}{Encyclopedia of Mathematics},
+Siegel's theorem on Dirichlet $L$-functions.
+
+\bibitem{ST}
+S. T. Somu and D. V. K. Tran,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf}{\emph{On sums of practical numbers and polygonal numbers}},
+J. Integer Seq. \textbf{27} (2024), Article 24.5.1.
+
+\bibitem{Burgess}
+E. Trevi\~no,
+\href{https://campus.lakeforest.edu/trevino/BurgessCubefreeModuli.pdf}{\emph{Explicit Burgess inequalities for cubefree moduli}},
+West Coast Number Theory, 2025, statement of the Burgess inequality.
+
+\bibitem{seventeen}
+\texttt{wzwzwz9394},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/275964}{\emph{A373634, the largest exception for a practical number plus a 17-gonal number}},
+Left to Solve, 2026.
+\end{thebibliography}

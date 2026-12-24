@@ -1,0 +1,185 @@
+\section{A modular estimate and three bounds for the square}
+The equivalence in Theorem~\ref{th:iff} does not specify a lower
+bound for the number of summands at a given precision. To obtain
+one we assign a point in Euclidean space to each site. We compare
+the value of the target with an upper bound for the value of a sum
+of contractions at the same placement.
+
+\subsection{Wire lengths and local maps}
+Let $S\subset\R^k$ be the set of distinct points in a finite
+placement, with $\# S\ge2$. We group the outputs at each point.
+For a standard Gaussian vector $g$ in $\R^k$ write
+\[
+ \Delta(S)=\sqrt{2\pi}\,\mathbb E\max_{x\in S}\langle g,x\rangle .
+\]
+In the plane this is half the perimeter of the convex hull.
+For a segment it is the length \cite[lines 540--550, 819--826]{ATG}.
+
+A wire of alphabet size $d$ between two sites at $x,y$ is the identity
+tensor $\sum_{a\in[d]}e_a\otimes e_a$. Its value is $\|x-y\|\log d$.
+We add these values for independent wires. For each internal edge
+of \eqref{eq:cycle} take one wire. At vertex $0$, for example, use
+the linear map
+\[
+ e_a\otimes e_d\ \longmapsto\ \sum_{x_0} A_0(x_0,a,d)e_{x_0}.
+\]
+Applying the four local maps to the product of wires gives exactly
+\eqref{eq:cycle}. At a vertex of any graph we use the same rule with
+the full tuple of incident indices. A scalar weight can be included
+in one map. If two sites coincide, we group their factors and the
+wire between them is a local tensor of value zero.
+
+We use the following properties of tensor values from
+\cite[lines 610--615, 640--691, 1279--1281, 2030--2064]{ATG}.
+On finite placements in $\R^k$ consider compatible systems of
+logarithmic spectral values $H$ over $\R$. At $S$ each has the
+form $H=\Delta(S)\log\varphi_S$, with $H(0)=-\infty$ and
+$2^{-\infty}=0$. The function $\varphi_S$ is
+monotone under local linear maps, multiplicative on tensor products
+and additive on direct sums with separate blocks at each point.
+Insertion of trivial factors leaves $H$ unchanged. All the systems
+give the wire values just described. We write $\cP$ for the pointwise
+supremum of $H$ over the systems on all of $\R^k$. The existence
+theorem in \cite{ATG} allows the following modular estimate for
+this supremum in every positive dimension.
+
+\subsection{Estimating the same sum from below and above}
+Suppose $Y$ is a product of wires of total value $w$, and all
+its segments contain a common point $o$. If the two ends of a
+target wire coincide, we restrict those output coordinates to the
+diagonal. This leaves a shared label on a singleton at $o$, which
+is allowed in \cite{ATG}. The restriction preserves the Frobenius
+norm of $Y$ and the entry grids, and cannot increase the error norm.
+We use the restricted arrays in the estimates below.
+
+Consider a decomposition with two errors, an integral multiple
+of $2^q$ at each entry and a remainder small in norm,
+\begin{equation}\label{eq:data}
+ Y=Z+G+L,\quad Z\in 2^{-B}\Z,\quad G\in2^q\Z,\qquad
+ B\in\N,\quad q\in\N,\quad q\ge1,
+\end{equation}
+where the membership conditions hold entrywise. Set
+\[
+ \eps=\|L\|_F/\|Y\|_F,\qquad \alpha=\log(1+3\eps),\qquad
+ t=\frac q{B+q},\qquad
+ E(t,\alpha)=\frac{\mathsf h(t-\alpha,\alpha,1-t)}{t-\alpha}.
+\]
+Here $\mathsf h$ denotes Shannon entropy in bits with $0\log 0=0$.
+We use $E(t,\alpha)$ only when $\alpha<t$.
+The two possible excesses in the estimate of \cite{ATG} are
+$\max\{0,\cP(L)-w\}$ and $\max\{0,\cP(G)-w\}$, with zero excess for
+a zero tensor. Both are bounded by the cost of joining all target
+ends to $o$ minus $w$. For an edge $xy$ we have
+$\|x-o\|+\|o-y\|=\|x-y\|$, so both excesses vanish. Taking base two,
+the three fractions in that estimate are $t-\alpha,\alpha,1-t$.
+For $\alpha<t$ we therefore obtain
+\begin{equation}\label{eq:atg}
+  \cP(Z)\ \ge\ w-\Delta(S) E(t,\alpha).
+\end{equation}
+For integral $Z$ congruent to $Y$ modulo $2^q$ we may take
+$B=0$ and $L=0$, so $t=1$, $\alpha=0$ and $\cP(Z)\ge w$.
+
+Now suppose $Z$ is a sum of $J\ge1$ local linear images of wire
+products of values $d_j$. We form the direct sum of the wire
+products and map each block to the common output space at each point.
+The resulting tensor is $Z$. For each system we have
+$2^{H(Z)/\Delta(S)}\le\sum_j 2^{d_j/\Delta(S)}$ by monotonicity
+and additivity of $\varphi_S$. Taking the logarithm and the supremum
+gives
+\begin{equation}\label{eq:sum}
+ \cP(Z)\le\Delta(S)\log\sum_{j=1}^J 2^{d_j/\Delta(S)}
+ \le\max_j d_j+\Delta(S)\log J .
+\end{equation}
+We will use \eqref{eq:atg} and \eqref{eq:sum} together. To control
+the loss when $B$ is large, write $h_2(x)=\mathsf h(x,1-x)$ for
+the binary entropy. Grouping the first two probabilities in $E$
+gives a bound logarithmic in $1/t$ when $\alpha\le t/2$.
+
+\begin{lem}[Entropy estimates]\label{lem:h}
+For $\alpha<t$ put $\lambda=\alpha/t$. Then
+\[
+ E(t,\alpha)=\frac{h_2(t)/t+h_2(\lambda)}{1-\lambda}
+ \le\frac{\log(1/t)+\log e+1}{1-\lambda}.
+\]
+In particular if $\alpha\le t/2$ then $E(t,\alpha)<R(t)$ where
+$R(t)=2\log(1/t)+5$.
+\end{lem}
+\begin{proof}
+Since $\mathsf h(t-\alpha,\alpha,1-t)=h_2(t)+t h_2(\lambda)$,
+we obtain the identity on dividing by $t(1-\lambda)$. The estimates
+follow from $h_2(\lambda)\le1$, $-(1-t)\ln(1-t)\le t$ and
+$\log e<3/2$, with endpoint values taken by continuity.
+\end{proof}
+
+\subsection{The diamond placement}
+For the crossing tensor of Definition~\ref{def:square} we put the
+sites at $(1,0),(0,1),(-1,0),(0,-1)$ in cyclic order. The per-bit
+target cost is four. The half-perimeter is $2\sqrt2$ and a term in
+\eqref{eq:cycle} with $u+v\le N$ costs at most $2\sqrt2 N$. For
+$J\le 2^{\delta N}$ the resulting gap per bit is
+\[
+  g=4-2\sqrt2(1+\delta)>0\qquad(0\le\delta<\gap).
+\]
+
+A bound on the denominators suffices for the first estimate.
+We deduce the other two by removing very small terms or rounding
+the individual entries.
+
+\begin{thm}\label{th:lean}
+Fix $0\le\delta<\gap$. In each part fix the indicated parameters.
+For all sufficiently large $N$, depending on these parameters and
+$\delta$, the indicated approximation is impossible with
+$J\le2^{\delta N}$ terms.
+\begin{enumerate}
+\item Let $K\in\N$ and $v_0\in\N$ with $v_0\ge1$. Consider the sum
+$\sum_j 2^{e_j}W_j$ with $u_j+v_j\le N$, integer arrays and integer
+exponents $e_j\ge-KN$. The target is $Y$ modulo $2^{v_0N}$ and the
+error bound is $2^{-5N}$. We impose no upper bound on the absolute
+values of the integer entries or on the exponents.
+\item Let $C\in\N$ with $C\ge6$. Consider \eqref{eq:dyadic} with
+its stated sign arrays, scalars and width constraint.
+\item Let $C,b_0\in\N$ with $C\ge1$. Consider the sum $\sum_j W_j$
+with $u_j+v_j\le N$ and real local entries of absolute value at most
+$2^{b_0N}$. The target is $2^{-CN}Y$ modulo one and the error bound
+is $2^{-(C+6)N}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\noindent(1) A zero sum already fails at an entry with $Y=1$.
+For $Z=\sum_j 2^{e_j} W_j$ take $B=KN$ and $q=v_0N$ in
+\eqref{eq:data}. Since $Y$ has $2^{2N}$ ones among $2^{4N}$ entries,
+the Frobenius error ratio is at most $2^N2^{-5N}$. Thus
+$t=v_0/(K+v_0)>0$ is fixed and $\alpha\to0$. By
+Lemma~\ref{lem:h}, $E(t,\alpha)$ stays bounded. On the other hand,
+\eqref{eq:atg} and \eqref{eq:sum} give
+\[
+ 4N-2\sqrt2 E(t,\alpha)\le\cP(Z)\le 2\sqrt2(1+\delta)N ,
+ \qquad gN\le2\sqrt2 E(t,\alpha).
+\]
+Since $g>0$, this is impossible for all sufficiently large $N$.
+
+\noindent(2) We multiply \eqref{eq:dyadic} by $2^{CN}$ and, as
+in the proof of Theorem~\ref{th:iff}, discard terms with
+$h_j>2CN+3N$. Now $e_j=CN-h_j\ge-(C+3)N$, the modulus is $2^{CN}$
+and the error is at most $2^{1-CN}\le2^{-5N}$. Part~(1) applies,
+for instance with $K=2C+3$ and $v_0=C$.
+
+\noindent(3) We truncate the real entries toward zero at
+$H=(C+3b_0+11)N$ binary fractional places. By telescoping the
+four factors we bound each product error by $4\cdot 2^{3b_0N-H}$.
+There are $J\le2^N$ terms, each with at most $2^{2N}$ products.
+After scaling by $2^{CN}$, the rounding error at each entry is at most
+\[
+ 2^{CN}2^N2^{2N}\cdot4\cdot 2^{3b_0N-H}
+ =4\cdot 2^{-8N}\le 2^{-6N}\qquad (N\ge1).
+\]
+The original scaled error is also at most $2^{-6N}$. Their sum is
+at most $2^{-5N}$. The rounded terms have integer arrays and
+exponents $CN-4H$, so part~(1) applies with $v_0=C$ and
+$K=4(C+3b_0+11)$.
+\end{proof}
+
+The formal proof of Theorem~\ref{th:lean}(1) uses the asymptotic
+obstruction in \cite{Robust} with an $\ell^1$ error bound.
+We state this input in Section~6 to distinguish the hypotheses
+of the two proofs.

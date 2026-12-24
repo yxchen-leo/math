@@ -1,0 +1,56 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Strict positivity of the continued Hermite-moment series",
+      "bytes": 16487,
+      "sha256": "a69d021948973b340dd3102594f92ecad917d4c388a6aef0390476b4d6b67603"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 507347　厄米多项式矩级数在正半轴上的严格正性",
+      "bytes": 4545,
+      "sha256": "24577bc8a0cac72aa888f55ad03d5713d3fc0fbbfa5ab54bf8c60a95acadd249"
+    },
+    {
+      "file": "03.md",
+      "title": "MO507347 的半径端点估计和欧拉微分关系",
+      "bytes": 5642,
+      "sha256": "81e3199bd439321d0d2e2a71a5899de027dd3fe8ee078c920b29190c5c8a3fb0"
+    }
+  ],
+  "index": "d286184ce2085129ddd8cc713329111f141cd4664430edf7b00469b122c9dee0",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "511b90926896bc40189adce6c897726975e8e3bf627d341b03b14401bc2af515",
+    "lean": 3,
+    "module_headers": 2,
+    "bytes": 22587,
+    "imports": [
+      "OMAReductions.R_mo_507347_R1_H2_R1_H2_R2"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "adammcarter",
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "dec0201c449679a7483b81f678ec7394943edb08979ccd29d2249305f7d67829",
+      "LeftToSolve-H1/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LeftToSolve-H1/NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "LeftToSolve-H1/proofs/mo-507347.R1.H2.R1.H2.R2.H1.lean": "47428df2d3edffb89fbaa5d1ba700f9fcbbd3ddb210ab6c61b01bdde9df9057d",
+      "lean/EulerControl.lean": "147bf50d521bf92297068bdd6d2606baf65d498223ef069defbdc7418a3275e6",
+      "lean/EulerEnvelope.lean": "cc0c5029e1e0964591453c2190c1acdd52131a0006afecf8416bbce201b93b06"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/verify.py": "b4476160e882859639587315066ef90d3b065a4889a456dab38d9f9fb0ab103c",
+      "computations/verify_high_precision.py": "3a3a155e8ed207c8199dd1160fea81feec03bd00505d8f2764e9e5be115da68c"
+    },
+    "packed": {}
+  },
+  "guide": "91b42e144c6fc4ea77dca6e47f88f230da59fa57e6d95932d8f0c70465541e74"
+}

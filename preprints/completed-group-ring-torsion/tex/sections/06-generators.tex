@@ -1,0 +1,207 @@
+\section{A fixed group with two dense generators}\label{sec:two}
+We pass from the minimum rank for the plane to the minimum number of
+generators over all ambient groups. The idea is to recover multiples
+of all six planar generators by conjugating a single translation.
+\subsection{Two generators suffice in a torsion-free group}\label{ss:20}
+One generator is excluded by Proposition~\ref{prop:cyclic}.
+We show that two generators suffice with one ambient group for each $p$.
+\begin{thm}\label{th:two}
+For each prime $p$ there is a fixed torsion-free, virtually abelian
+pro-$p$ group $G$ with the following property. For every $a\ge1$
+there is a dense, abstractly two-generated $\G_a\subset G$ such that
+$M(G,\G_a)$ contains $\bigoplus_{\N}\Z/p^a\Z$.
+Two is minimal when $G$ is allowed to vary.
+\end{thm}
+
+We first quantify the possible loss of order under passage to a
+subgroup of finite index. We then construct the two generators
+and bound the index independently of the desired order.
+
+\head{Transfer at finite index}
+Let $\Delta$ be a dense abelian subgroup of a pro-$p$ group $L_0$
+and $\Lambda$ a subgroup of $\Delta$ of index $l<\infty$.
+Write $N(L_0,\Lambda)$ for $D[[L_0]]\otimes_{D[\Lambda]}D[[L_0]]$
+even when $\Lambda$ is not dense. The map
+\[
+ \tau:M(L_0,\Delta)\longrightarrow N(L_0,\Lambda),\qquad
+ u\otimes v\longmapsto
+       \sum_{s\in\Delta/\Lambda}u[s]^{-1}\otimes [s]v
+\]
+is well defined. A change of representative cancels by balancing,
+and balancing for $\Delta$ reindexes the sum. For the natural
+projection $\pi:N(L_0,\Lambda)\to M(L_0,\Delta)$ we obtain
+\begin{equation}\label{eq:transfer}
+             \pi\tau=l\,\mathrm{id}_{M(L_0,\Delta)}.
+\end{equation}
+
+Put $H=\overline\Lambda$. It is open in $L_0$ since finitely many
+closed translates cover $L_0$ and $H$ has finite index. Decomposing
+both factors by cosets as right and left modules gives
+\begin{equation}\label{eq:coset}
+                   N(L_0,\Lambda)\simeq
+                 M(H,\Lambda)^{\oplus [L_0:H]^2}.
+\end{equation}
+
+\head{Choice of the initial group}
+We use a single quadruple $a_1,a_2,b_1,b_2$ from Section~\ref{ss:4}
+for every $m=p^e$, since the extra regularity conditions are countable.
+Let $\Delta_e\subset D^2$ have ordered basis
+$(g_0,\ldots,g_5)=(e_1,e_2,u_1,u_2,w_1,w_2)$ as in
+Section~\ref{ss:2}. Only $u_1,u_2$ depend on $e$.
+One may equally use the parameters of Section~\ref{ss:17} and the
+order calculation of Section~\ref{ss:18}.
+
+\subsection{A finite action separating multiples of six vectors}\label{ss:21}
+To separate the six components using integral operations we realize
+a finite $p$-group on a cyclotomic lattice.
+Set $c=1$ for odd $p$ and $c=2$ for $p=2$.
+Choose $b\ge1$ with $N=p^b\ge6$ and put
+\[
+      q=p^{b+c},\qquad r=1+p^c,\qquad d=\varphi(q).
+\]
+For a primitive $q$-th root $\zeta$, let $A_0$ be multiplication by
+$\zeta$ on the integral lattice $\Z[\zeta]$ with basis
+$1,\zeta,\ldots,\zeta^{d-1}$, and $B_0$ the automorphism
+$\zeta\mapsto\zeta^r$. We use their integral matrices. By the binomial
+theorem $v_p(r^{p^j}-1)=c+j$ by induction, including $p=2$ since $c=2$
+then. Hence the powers of $r$ modulo $q$ are exactly the $N$ residues
+congruent to $1$ modulo $p^c$.
+The matrices generate a finite $p$-group
+\[
+ P=\langle A_0,B_0\rangle,\qquad
+ B_0 A_0 B_0^{-1}=A_0^r .
+\]
+Its elements have unique form $A_0^i B_0^j$ with $i$ modulo $q$ and
+$j$ modulo $N$, as is seen by applying them first to $1$ and then to
+$\zeta$.
+
+Let $L_1=(D^2)^d$, with this matrix action on the $d$ positions.
+We use $\zeta^i\otimes g$ as notation for the vector obtained from the
+coefficient column of $\zeta^i$ and $g\in D^2$. Put
+\[
+ v_e=\sum_{i=0}^{5}\zeta^i\otimes g_i,\qquad
+ C_i=\sum_{j=0}^{N-1} A_0^{-r^j i} B_0^j\quad (0\le i\le5).
+\]
+For $0\le i,t\le5$, the powers of $r$ modulo $q$ give
+\begin{equation}\label{eq:inputs}
+       C_i(\zeta^t)
+       =\sum_{j=0}^{N-1}\zeta^{r^j(t-i)}
+       =\zeta^{t-i}\sum_{j=0}^{N-1}(\zeta^{p^c(t-i)})^j
+       =N\,\mathbf 1_{t=i}
+\end{equation}
+since $|t-i|<N$. In particular
+\[
+ A_0^k C_i v_e=N(\zeta^k\otimes g_i)\qquad(0\le k<d).
+\]
+Thus integral combinations of the translates give $Ng_i$ in each
+basis position.
+
+\subsection{Removing torsion from the ambient group}\label{ss:22}
+The finite action could introduce elements of finite order. To
+exclude such lifts we include an extra translation in each generator.
+On $L_2=D^N\oplus D$ let $A_0$ act trivially and $B_0$ shift
+the first $N$ entries cyclically, fixing the last coordinate.
+For $z\in D^N$ choose the representatives $0\le i<N$ and put
+$z_i=r^{-i}$. With $(B_0 z)_i=z_{(i-1)\bmod N}$ we have
+$B_0z\equiv rz\pmod q$, also at $i=0$ since $r^N\equiv1\pmod q$.
+In $(L_1\oplus L_2)\rtimes P$ take
+\[
+        X_0=(0,z,0\mid A_0),\qquad
+        Y_e=(v_e,0,1\mid B_0),\qquad
+        \G^{(e)}=\langle X_0,Y_e\rangle,\quad G_e=\overline{\G^{(e)}}.
+\]
+For every element $(u,w,t\mid A_0^i B_0^j)$ of $G_e$,
+\begin{equation}\label{eq:congruence}
+                        w\equiv i z\pmod q,\qquad t\equiv j\pmod N .
+\end{equation}
+These closed conditions hold on both generators and define a subgroup
+by the semidirect product law $i''=i+r^j i'$ modulo $q$. An element of
+finite order has $t=0$, hence $j=0$. Then it acts trivially on $D^N$,
+so $w=0$ as well. Thus $i=0$ and the element belongs to the torsion-free
+translation group. This proves that $G_e$ is torsion-free.
+
+\head{Pure translations}
+Write $\Lambda=\G^{(e)}\cap(L_1\oplus L_2)$, a subgroup of finite
+index. The word $W=Y_eX_0Y_e^{-1}X_0^{-r}$ is a translation with
+first component $(1-A_0^r)v_e$, since $B_0 A_0 B_0^{-1}=A_0^r$.
+Conjugating by $X_0$ leaves the $L_2$ component unchanged. Hence
+\begin{equation}\label{eq:word}
+ X_0 W X_0^{-1}W^{-1}=\big((A_0-1)(1-A_0^r)v_e,0\big)\in\Lambda .
+\end{equation}
+Every element of $P$ lifts to $\G^{(e)}$, so $\Lambda$ contains all
+integral combinations of the $P$-translates of \eqref{eq:word}.
+For $s=1,r$, the scalar $\zeta^{s q/p}$ is a primitive $p$th
+root of unity, whence
+\[
+ p\,\mathrm{id}=\sum_{j=0}^{p-1}(1-A_0^{s j q/p})
+    =(1-A_0^s)\sum_{j=0}^{p-1}\sum_{t=0}^{j q/p-1} A_0^{s t}.
+\]
+Applying the two polynomial sums to the negative of \eqref{eq:word}
+gives $(p^2v_e,0)$. Applying $A_0^k C_i$ and using
+\eqref{eq:inputs} now yields
+\begin{equation}\label{eq:pure}
+                  p^2 N\Delta_e^d\oplus0\ \subset\ \Lambda .
+\end{equation}
+
+\subsection{An index bound and a fixed ambient group}\label{ss:23}
+We bound the index needed in \eqref{eq:transfer} using
+\eqref{eq:pure}. Let $\Delta'$ be the projection of $\Lambda$ to $L_2$. It is finitely
+generated, since $\Lambda$ has finite index in $\G^{(e)}$. Set
+$\Delta=\Delta_e^d\oplus\Delta'$ and
+$L_0=L_1\oplus\overline{\Delta'}$. The first components of words
+are integral sums of $P$-translates of $v_e$, so $\Lambda\subset\Delta$.
+Since $\Lambda$ projects onto $\Delta'$, every coset modulo
+$\Lambda$ has a representative in $\Delta_e^d\oplus0$. By
+\eqref{eq:pure} the map
+$\Delta_e^d/p^{b+2}\Delta_e^d\to\Delta/\Lambda$ is onto.
+As $\Delta_e$ is free of rank six, we have
+\[
+        l=[\Delta:\Lambda]\mid p^{C},\qquad C=6d(b+2).
+\]
+The closure $H=\overline\Lambda$ in $L_0$ is also the kernel of
+$G_e\to P$, since the kernel is open and $\G^{(e)}$ is dense.
+
+\head{Survival of the order}
+Projection onto one $D^2$ factor splits its inclusion, so
+$M(L_0,\Delta)$ contains $Q\simeq\bigoplus_{\N}\Z/p^e\Z$ by
+Theorem~\ref{th:exist}. Given $a\ge1$, take $e=a+C$. By
+\eqref{eq:transfer},
+\[
+ \pi\big(p^{a-1}\tau(Q)\big)=p^{a-1}lQ .
+\]
+The right side is infinite since $a-1+v_p(l)<e$.
+The group $P'=p^{a-1}\tau(Q)$ is therefore infinite of bounded
+$p$-power exponent, so $P'[p]$ is infinite as well. Indeed, if
+$P'[p]$ were finite then induction using multiplication by $p$
+would give finiteness of $P'[p^j]$ for every $j$.
+
+Since $P'\subset p^{a-1}N(L_0,\Lambda)$, the finite multiplicity
+in \eqref{eq:coset} implies that $(p^{a-1}M(H,\Lambda))[p]$ is infinite.
+Choose countably many independent vectors $y_i$ there over $\F_p$,
+with $p^{a-1}x_i=y_i$. Then $x_i$ has order $p^a$.
+In a nonzero finite relation $\sum c_ix_i=0$ over $\Z/p^a\Z$, take
+$v$ to be the minimum valuation of the nonzero coefficients.
+Multiplying by $p^{a-1-v}$ gives
+$\sum_i (c_i/p^v\bmod p)y_i=0$ with some nonzero coefficient, a contradiction.
+Since $H=\ker(G_e\to P)$ and $H\cap\G^{(e)}=\Lambda$,
+Lemma~\ref{lem:open} embeds the resulting direct sum in
+$M(G_e,\G^{(e)})$.
+
+\head{Why the group is fixed}
+By \eqref{eq:pure}, $G_e$ contains $p^2 N L_1$ as pure translations.
+Indeed $\Delta_e^d$ is dense in $L_1$ and multiplication by $p^2N$
+is continuous. For $e,e'\ge b+2$ the only varying generator satisfies
+\[
+      Y_eY_{e'}^{-1}=(v_e-v_{e'},0,0\mid1)\in p^{b+2}L_1,
+\]
+since the parameters $a_i,b_i$ are fixed. Consequently $G_e=G_{e'}$.
+The common group $G$ is virtually abelian because its open subgroup
+$H$ consists of translations. Taking $\G_a=\G^{(a+C)}$ proves
+Theorem~\ref{th:two}.
+\hfill$\square$
+
+\head{Size of the construction}
+For $p=2$ one may take $b=3$, $q=32$, $d=16$, and $C=480$. An initial
+example of exponent $2^{481}$ therefore suffices to obtain order
+two after transfer, without a presentation of the abstract kernel of
+$\G^{(e)}\to P$.

@@ -1,0 +1,39 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Berry 随机平面波的零点集长度过程",
+      "bytes": 3992,
+      "sha256": "309d395dd75b09e7baa00c9accdeece64968b846ad32b254036b291e079a2d3e"
+    }
+  ],
+  "index": "4c2b3ec5b6909564f2abf942a9170e138b656fb37033f03972a1a0a7d5f829fe",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "e9080ec6fd4d264d9c8d12b5fcd333ba0bc61d3e6e4684528218096c23814a94",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 12600,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "669cf230f8e6a4de37e04ac581ff9246c252434460b21dfbe92acc67500282d2",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/ClusterSum.lean": "12554b8e129b4b5f35fecd7a941234d8da914a7347d599a7ae97200757879d22",
+      "lean/FourAnchors.lean": "1a8971bc1dc33aa337d7f89aed1ee5217736b9f1d86ab9f82603c42d4eedeeb9",
+      "lean/FourthMoment.lean": "7bf1730d5156143523a0c8c72596994ba84c9e7299a09e7b0002bd1b1aa7b10c",
+      "verification/LICENSE-upstream.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "computation": {
+    "files": {
+      "verification/check_blocks.py": "2974005016fb3fdecf2b86b531101cf5374377b795789019037e952cf6331b0e",
+      "verification/check_spectral.py": "7aa74693aeedb1e12e6bd7e5c82f85984ac570fffa03677577d321cd1978bd0c"
+    },
+    "packed": {}
+  },
+  "guide": "6e4bcd7e2ba89f0c4c89bece7ad5f80e6035d339295bfdb8d0d1d66a3e4e509f"
+}

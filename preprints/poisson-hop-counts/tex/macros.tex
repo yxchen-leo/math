@@ -1,0 +1,39 @@
+% Allow room for all headings, footers and folios inside the type area.
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{branch}{RGB}{24,107,166}
+\definecolor{linkpath}{RGB}{183,76,20}
+\definecolor{backgrid}{RGB}{87,113,128}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=1.6em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\bibliofont}{\small\raggedright}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\boldsymbol 1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Rho}{\mathcal P_\rho}
+\newcommand{\HH}{h_\star}
+\newcommand{\TT}{\theta_\star}
+\newcommand{\SSS}{s_\star}
+\newcommand{\CC}{c_\star}
+\newcommand{\one}{\mathbf e_1}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}

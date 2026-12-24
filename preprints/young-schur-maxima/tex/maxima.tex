@@ -1,0 +1,95 @@
+\section{The maxima and spin degrees}\label{sec:maxima}
+
+The lower bound for all boundaries and the diagrams of exact size
+now have the same leading term. In the strict case we must also
+estimate the contribution of $\ell\log 2$ in \eqref{eq:transfer}.
+We do this for an arbitrary fixed weight per part, since the same
+calculation applies to spin degrees.
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}]
+For an arbitrary ordinary diagram of size $N$, Propositions
+\ref{prop:energy} and \ref{prop:lower} give
+\begin{equation}\label{eq:HQ}
+ Q(f)\ge Ld+\tfrac12 B(f)+\tfrac14 P-O(\sqrt L).
+\end{equation}
+Together with Proposition~\ref{prop:competitor} and
+$B(f),P\ge0$ this proves \eqref{eq:maxM}.
+
+Now fix $t\in\R$ and a strict partition $S$ of $n$, and set
+$N=2n$. Evaluate $P$ and $B$ on $D(S)$. By
+Lemma~\ref{lem:double}, $a_0=\ell-2L/\pi$.
+Combining \eqref{eq:transfer}, \eqref{eq:HQ} and \eqref{eq:sup}
+gives
+\begin{align}
+ G(S)-t\ell
+ &=\tfrac12 Q(D(S))-\big(\tfrac12\log 2+t\big)\ell
+      +O(\log(2N))\notag\\
+ &\ge L\left(\frac d2-\frac{\log 2+2t}{\pi}\right)
+       +\tfrac14 B(D(S))+\tfrac1{16}P-O_t(\sqrt L).
+       \label{eq:strictP}
+\end{align}
+Here $|\tfrac12\log 2+t|\,|a_0|\le P/16+O_t(\log(2N))$
+by \eqref{eq:sup} and the inequality for a product of two real
+numbers. The strict competitor of Proposition~\ref{prop:competitor}
+has $\ell=2L/\pi+O(1)$, so the first line gives an upper bound
+for the minimum with the same leading term and error $O_t(\sqrt L)$.
+Consequently
+\begin{equation}\label{eq:tilt}
+ \log\max_{\sum_{a\in S}a=n} e^{t|S|}g^S
+  =\tfrac12\log(n!)-\tfrac n2\log 2
+    -\left(d_{\rm s}-\frac{2\sqrt2}{\pi}t\right)\sqrt n+O_t(n^{1/4}).
+\end{equation}
+Putting $t=0$ proves \eqref{eq:maxT}.
+\end{proof}
+
+For the spin analogue, let $\widetilde S_n$ be the Schur double
+cover of $S_n$ as in \cite[Appendix~A]{MS}. We consider complex
+irreducible representations on which the nontrivial central element
+of the covering kernel acts by $-1$.
+
+\begin{corollary}\label{cor:spin}
+If $U_n$ is the largest degree among these spin representations,
+then
+\[
+ \log U_n=\tfrac12\log(n!)-d\sqrt{n/2}+O(n^{1/4}).
+\]
+\end{corollary}
+
+\begin{proof}
+For a strict partition $S$ with $r=n-|S|$, the associated
+irreducible spin degrees are $2^{\lfloor r/2\rfloor}g^S$.
+Indeed, by \cite[(51)--(53) and Appendix~A.5--A.6]{MS} the
+superrepresentation has dimension $2^{\lceil r/2\rceil}g^S$.
+It stays irreducible on forgetting the grading for even $r$ and
+splits into two associated constituents of equal dimension for odd
+$r$. In the latter case the parity operator interchanges the two
+constituents, since an invariant constituent under that operator
+would be a proper graded subrepresentation.
+Thus $U_n$ is within a factor $\sqrt2$ of
+$2^{n/2}\max_S 2^{-|S|/2}g^S$. Apply \eqref{eq:tilt} with
+$t=-(\log 2)/2$.
+\end{proof}
+
+For use in local counts we record what the argument proves for
+diagrams whose logarithmic dimension is close to the maximum.
+
+\begin{corollary}\label{cor:stable}
+Fix $A\ge0$ and $t\in\R$. Take an ordinary partition with
+$\log f^\lambda\ge\log M_N-A N^{1/4}$, or a strict partition
+whose $\log(e^{t|S|}g^S)$ is within $A n^{1/4}$ of its maximum.
+Let $f$ be its ordinary boundary or the double in the strict case,
+respectively. With $N=2n$ in the latter case,
+\begin{equation}\label{eq:stability}
+ B(f)+P\ll_{A,t}\sqrt L,\qquad
+ \|f-W\|_\infty\ll_{A,t} L^{1/4}\sqrt{\log(2N)}.
+\end{equation}
+In particular, the number of parts in any maximizing strict
+partition is $2\sqrt{2n}/\pi+O(n^{1/8}\sqrt{\log(2n)})$.
+\end{corollary}
+
+\begin{proof}
+Use \eqref{eq:HQ} with \eqref{eq:maxM} or \eqref{eq:strictP}
+with \eqref{eq:tilt}, respectively. The second bound follows
+from the first by \eqref{eq:sup} and the Lipschitz bounds between
+integers. For the last assertion use $D(S)(0)=2|S|$.
+\end{proof}

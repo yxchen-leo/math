@@ -1,0 +1,21 @@
+{
+  "slug": "semistability-tensor-product",
+  "title": "Semistability after regrouping tensor products",
+  "short_title": "Semistability after regrouping tensor products",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Literature comparison",
+  "scope": "partial",
+  "summary": "A comparison with Sayed Barez’s theorem checks tensor-product semistability for three blocks, including arbitrary characteristic and the zero- and one-dimensional boundaries.",
+  "summary_zh": "将三个分组的张量积半稳定性与 Sayed Barez 的定理对照，核对任意特征、零维空间和一维边界。",
+  "coverage": "已有定理的适用范围核对。原帖的切片秩附言没有因此得到新证明。",
+  "references": {
+    "problem": "MO 259690"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/semistability-tensor-product/notes/01.md",
+    "materials": "preprints/semistability-tensor-product/materials.json"
+  }
+}

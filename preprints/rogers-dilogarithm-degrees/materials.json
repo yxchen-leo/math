@@ -1,0 +1,48 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "两项 Rogers 二对数恒等式的次数问题",
+      "bytes": 3995,
+      "sha256": "cca149be51d2bdbff8a21686ec85cb528b930f1b044dbfeb0174bd9e76e09b5d"
+    },
+    {
+      "file": "02.md",
+      "title": "从一次实周期关系到所有复嵌入",
+      "bytes": 5160,
+      "sha256": "47afc4055c1cb8885fc38b4c49503d95bbabd32d1a44285d94d243a3307906c8"
+    },
+    {
+      "file": "03.md",
+      "title": "复嵌入与指数上界",
+      "bytes": 11119,
+      "sha256": "234000cc651b35a7b81183a585bb2d5571e74034a3ac539be03658b2d691066d"
+    },
+    {
+      "file": "04.md",
+      "title": "实根数和循环三次域的七组记录",
+      "bytes": 6636,
+      "sha256": "859d629014d89626baba2b8fbaea7dbf9dc8bc532dcd8ace8b24799b49fe50d4"
+    },
+    {
+      "file": "05.md",
+      "title": "统一高度不等式与有限枚举的核验",
+      "bytes": 7881,
+      "sha256": "4f0815818f922729e047790e5fc4e40bffffa2e6bf54e9266860011670d3ab7b"
+    }
+  ],
+  "index": "eeb323d689778cf3e6aee35ecf46c7dccc271c764f8e60d7fb796b17150bd3e6",
+  "computation": {
+    "files": {
+      "arrays.py": "56b2faeea363c1310a8aff11bdeec783e401b208716e76ef120e46443343ab0b",
+      "bounds.py": "f259d9223a20c688e9800c7b7f32c01604d7daae3985a21b19284caf36508c78",
+      "cubics.py": "dca670a3fb6ff1ac34c503b0a25236fbe6123b22f70f65c5d7d6c1514bf26c85",
+      "exceptional.py": "2a1c9b08dc4f5eefecf2faf0fabc45f7456d93994ff45a74dc7b7a120b070add",
+      "finite_fields.py": "c4bd1e4fc1d352f8dc55ac56d08d11c21b72da406676b9d0d281f7027dfec6f9",
+      "height_certificate.py": "b1c968fc6200b79081f653ad85fe46761774a46078258edca089e1cc1e557b04",
+      "modular.py": "be8a8030978f88d0388d1871a386b0c96dc87e3d405af0cfd0038334df9fa79a"
+    },
+    "packed": {}
+  },
+  "guide": "57b7304863347175a2d62a58029ce84f7968d5c65e81ffbe03581bbcb89a166b"
+}

@@ -1,0 +1,42 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round]
+\definecolor{oldbox}{RGB}{70,101,134}
+\definecolor{freshbox}{RGB}{10,113,103}
+\definecolor{corner}{RGB}{181,74,21}
+\begin{scope}[scale=1.32]
+\draw[gray!45,densely dotted] (0,0) circle[radius=1.414214];
+\foreach \a in {-36.869898,16.260205}{
+ \begin{scope}[rotate=\a]
+  \draw[oldbox,line width=.62pt,fill=oldbox,fill opacity=.12]
+    (-1,-1) rectangle (1,1);
+ \end{scope}}
+\draw[freshbox,line width=.95pt] (-1,-1) rectangle (1,1);
+\fill[corner] (.965,.925) rectangle (1,1);
+\fill[corner] (1,1) circle[radius=.034];
+\draw[corner,thin] (1,1) -- (1.26,1.36) node[right,black] {\small $(1,1)$};
+\node at (0,-1.72) {\small (a) Three orientations};
+\end{scope}
+\begin{scope}[shift={(3.53,-1.599)},scale=6.15]
+\begin{scope}
+\clip (0,0) rectangle (.65,.61);
+\begin{scope}[shift={(-.44,-.47)}]
+\foreach \a in {-36.869898,16.260205}{
+ \begin{scope}[rotate=\a]
+  \draw[oldbox,line width=.64pt, fill=oldbox,fill opacity=.12]
+    (-1,-1) rectangle (1,1);
+ \end{scope}}
+\draw[freshbox,line width=1pt] (-1,-1) rectangle (1,1);
+\draw[corner,line width=.65pt,fill=corner!45] (.965,.925) rectangle (1,1);
+\node[oldbox] at (.655,.565) {\small old union};
+\end{scope}
+\end{scope}
+\draw[gray!45,thin] (0,0) rectangle (.65,.61);
+\draw[corner,thin] (.5425,.53) -- (.49,.648) node[above,black] {\small $d_-/8$};
+\draw[corner,thin] (.56,.4925) -- (.685,.43) node[right,black] {\small $d_+/8$};
+\node at (.325,-.109) {\small (b) The new corner};
+\end{scope}
+\end{tikzpicture}
+\caption{The two shaded squares for $5$ and the corner added at $25$.}
+\label{fig:corner}
+\end{figure}

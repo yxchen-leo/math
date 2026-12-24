@@ -1,0 +1,50 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO300445 · 完备群环的普通张量积里有挠元",
+      "bytes": 6257,
+      "sha256": "adaa4e5ce6743589739ecab276f6bfc7ec04e1be51771bee3d8a18d19a0f9655"
+    },
+    {
+      "file": "02.md",
+      "title": "MO300445 的题意核对",
+      "bytes": 2281,
+      "sha256": "d462d1004320544715a5b5988c6604137a2a97ad8f86e4d4840034bb54126a44"
+    }
+  ],
+  "index": "89c7b52e5afcb9ca7e1dfc9643131e468e4beade085092edae12ff39eac84371",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "79a1fc826ffe0da53277edbc7f2638bbda54becb233c664b9e650fffeefd43d0",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 56720,
+    "imports": [
+      "OMAStatements.S_mo_300445"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "ALIASES.txt": "47ba5a63092106e328543a638788b655326169eddb7d8bed82974796e1d628b6",
+      "INDEX.txt": "94a32c42fb48f4c43419fc64bcf5a94b5b90fe0c84788a9f28143d65882d436d",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/Extension/InfiniteBinaryTorsion.lean": "c464d8f22c3b422502e687b8512527cab093a1960096db785091d72e0e585287",
+      "Lean/Standalone/TorsionStandalone.lean": "2dc1d117954ab161503985b75c994dc923056c9be5dff6285b6aae533f580894",
+      "Lean/mo-300445.lean": "235ea2182740f2d522c90aa69726516fa863435c5b88da823f1f4527a55635c1",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "Lean/compare.py": "e416145dcbfa03747f880a05a618d578becbba5cdf1950aacc3b54637a0fead5",
+      "computations/finite_action.py": "778b3f0fd44d7aca53b716ab7f2ad278a7b59f0e0faf63b043874d93e2ba0484"
+    },
+    "packed": {}
+  },
+  "guide": "9f11ecb3b8f61ef89278e02a2b43e6ca4a91dd2bf5c2d05a8e01bd9e22d3b6a9"
+}

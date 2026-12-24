@@ -1,0 +1,195 @@
+\section{Exponential estimates for paths}\label{sec:tilt}
+
+We first count paths without imposing optimality. A particular tilt in
+space and cost gives the critical value $\CC$ and a strict penalty for
+any prescribed departure from \eqref{eq:main} or \eqref{eq:emp}.
+
+\subsection{The constants and the cost scale}
+For $t>0$, $(\log M)'(t)$ is the mean of $z_1$ under the tilted law
+$\ee^{t z_1}U(\dd z)/M(t)$. Its derivative is the variance of $z_1$
+under this law and is strictly positive. Since the mean at zero is
+zero, $t(\log M)'(t)$ increases strictly from zero to infinity. This
+proves the asserted uniqueness in \eqref{eq:constants} and gives
+$\HH>1$.
+
+For completeness we verify the separation from two when $\gamma=1$.
+Integration in polar coordinates gives
+\begin{equation}\label{eq:series}
+ M(t)=\sum_{j\ge0} A_j,\qquad
+ tM'(t)-M(t)=\sum_{j\ge0}(2j-1)A_j,\qquad
+ A_j=\frac{(t^2/4)^j}{j!(j+1)!}.
+\end{equation}
+Indeed, the radial moment of order $2j$ is $1/(j+1)$ and the angular
+average of $\cos^{2j}$ is $4^{-j}\binom{2j}{j}$. At $t=21/10$ we have
+$t^2/4<y=9/8$. The ratios of successive positive terms of the second
+series, starting with the ratio at $j=3$, are below $1/10$. The sum of
+the positive terms is therefore at most
+\[
+             y/2+y^2/4+\frac{5y^3}{144(1-1/10)}
+                =3825/4096<1 .
+\]
+In particular $\TT>2.1$. One can verify \eqref{eq:numbers} by rational
+arithmetic. At $t=2.17247615287905$ and $2.17247615287906$, respectively,
+the sums in the second series are negative and positive. Through $j=24$
+a bound on the remaining terms in either series is the last term times
+$q/(1-q)$, where
+$q=(t^2/4)\,49/(25\cdot26\cdot47)$. This follows by division of
+successive terms in \eqref{eq:series}. Bounding $M$ at the two endpoints
+gives \eqref{eq:numbers}.
+
+For a single scaled delay $W$ write $\Lambda_\rho=\lambda\Law(W)$,
+where $\Law$ denotes probability law. We need convergence near zero
+and after exponential damping over the whole half-line.
+
+\begin{lemma}\label{lem:marks}
+For each $w\ge0$ and $s>0$,
+\begin{equation}\label{eq:laplace}
+ \Lambda_\rho([0,w])\longrightarrow\frac{w^\gamma}{\Gamma(\gamma+1)},
+ \qquad
+ L_\rho(s):=\int\ee^{-sw}\Lambda_\rho(\dd w)
+             \longrightarrow s^{-\gamma}.
+\end{equation}
+The probability measure $\ee^{-sw}\Lambda_\rho(\dd w)/L_\rho(s)$
+converges weakly to the gamma law of shape $\gamma$ and rate $s$.
+Moreover,
+\begin{equation}\label{eq:quantile}
+ b_\rho F^\leftarrow(t/\lambda)
+     \longrightarrow (\Gamma(\gamma+1)t)^{1/\gamma}
+\end{equation}
+uniformly for $t$ in bounded subintervals of $[0,\infty)$, with the
+quantile at zero set equal to zero.
+\end{lemma}
+
+\begin{proof}
+Since $a_\rho\to0$ and
+$F((1-\delta)a_\rho)<1/\lambda\le F(a_\rho)$ for $0<\delta<1$,
+\eqref{eq:rv} gives
+\[
+       1\le\liminf_\rho\lambda F(a_\rho)
+        \le\limsup_\rho\lambda F(a_\rho)\le(1-\delta)^{-\gamma}.
+\]
+Letting $\delta\downarrow0$ proves the first limit in \eqref{eq:laplace}
+by \eqref{eq:scale}. The limit is continuous and strictly increasing.
+Inverting between two fixed values on either side of any positive
+quantile proves pointwise convergence in \eqref{eq:quantile}.
+Monotonicity and subdivision of a compact interval give uniform convergence.
+
+Choose $t_0>0$ so that $F(2t)\le2^{\gamma+1}F(t)$ for
+$0<t<t_0$. Iterating from $a_\rho$ up to $t_0$ and using
+$F(t_0)>0$ gives
+$\lambda F(a_\rho v)\le C(1+v)^{\gamma+1}$ for $v\ge0$ and all large
+$\rho$. Indeed if $a_\rho v\ge t_0$ one can use $F(a_\rho v)\le1$
+and the first doubling step reaching $t_0$ to bound $\lambda$.
+Thus
+\[
+ L_\rho(s)=s\int_0^\infty\ee^{-sw}\Lambda_\rho([0,w])\dd w
+       \longrightarrow
+       s\int_0^\infty\ee^{-sw}\frac{w^\gamma}{\Gamma(\gamma+1)}
+             \dd w=s^{-\gamma}.
+\]
+The same bound controls the tail of the damped measure, proving weak
+convergence after normalization.
+\end{proof}
+
+\subsection{The first moment}
+Along a simple path all unordered pairs are distinct. Given a unit
+vector $u$, write $\nu_{\rho,s}$ for the product of
+$\ee^{\TT z_1}U(\dd z)/M(\TT)$ and the damped probability law in
+Lemma~\ref{lem:marks}. For a measurable set $A$ of $k$ successive pairs
+of rotated displacements and costs, we have
+\begin{equation}\label{eq:first}
+ \E\sum_P
+   \ee^{\TT u\cdot x_k-s W(P)}
+   \ind_{\{(Q_u\Delta x_i,W_i)_{i=1}^k\in A\}}
+       =\big(M(\TT)L_\rho(s)\big)^k\,\nu_{\rho,s}^{\otimes k}(A).
+\end{equation}
+Here $P=(x_i)_{i=0}^k$ ranges over simple paths from the root,
+$\Delta x_i=x_i-x_{i-1}$, $W_i$ is the cost of edge $i$ and
+$W(P)=\sum_i W_i$. By the factorial moment formula
+\cite[Corollary 4.10]{LP}, ordered distinct $k$-tuples of Poisson
+points have mean counting measure $\rho^k\dd x_1\cdots\dd x_k$.
+Changing to step coordinates has Jacobian one, and the unit disk
+restriction on each step gives $\lambda U$. Integrating the independent
+delays gives \eqref{eq:first}.
+
+The same argument at spatial parameter zero gives, for a finite budget
+$A_0$, an expected number of nonempty simple paths of cost at most
+$A_0$ bounded by
+$\ee^{s A_0}\sum_{k\ge1}L_\rho(s)^k$. At fixed $\rho$ one has
+$L_\rho(s)\to0$ as $s\to\infty$. Applying the bound to all integer
+budgets proves that almost surely there are finitely many paths in
+each budget. Positive delays permit loop erasure, so every reachable
+vertex has a geodesic and each prefix of a geodesic is a geodesic.
+
+\subsection{A gap away from the tilted law}
+For each endpoint we use a direction $u$ close to $x/|x|$.
+We can choose the approximation before summing over paths.
+
+\begin{proposition}\label{prop:gap}
+Fix $\eta\in(0,\min\{1,\CC\})$ and a test function $g$ as in
+Theorem~\ref{thm:emp}. There is $v>\CC$ such that, for every sufficiently
+large $\rho$, almost surely all simple paths from the root to
+sufficiently distant $x$ have cost greater than $(\CC-\eta)|x|$.
+Those of cost at most $v|x|$ satisfy \eqref{eq:main} and
+\eqref{eq:emp} with tolerance $\eta$.
+\end{proposition}
+
+\begin{proof}
+Let $u$ range over a finite net of unit vectors of mesh $\delta$.
+For $j\le |x|<j+1$ and $|u-x/|x||\le\delta$ we have
+$u\cdot x\ge(1-\delta)j$. Hence the probability of a path of
+length $k$ with the indicated direction, cost at most $v|x|$ and
+step event $A$ is at most
+\begin{equation}\label{eq:union}
+  \ee^{-\TT(1-\delta)j+s v(j+1)}
+      \big(M(\TT)L_\rho(s)\big)^k \nu_{\rho,s}^{\otimes k}(A).
+\end{equation}
+
+First sum over all $k$ with $v$ replaced by $\CC-\eta$ and $A$ the
+whole space. For $s>\SSS$ sufficiently close to $\SSS$ we have
+$s(\CC-\eta)<\TT$. For large $\rho$ the geometric ratio is less
+than one by \eqref{eq:laplace}. Choosing $\delta$ small gives a
+summable bound in $j$.
+
+For the hop count, take $s<\SSS$ when
+$k\le(\HH-\eta)(j+1)$, and $s>\SSS$ when $k\ge(\HH+\eta)j$.
+The sums in $k$ are bounded by constant multiples of the terms at
+the respective cutoffs for large $\rho$. At $\delta=0$, $v=\CC$ and in
+the limit $\rho\to\infty$, their exponential rates in $j$ are
+\begin{equation}\label{eq:gap}
+ -\TT+s\CC+(\HH\pm\eta)\log\big(M(\TT)s^{-\gamma}\big).
+\end{equation}
+Both vanish at $\SSS$ and their derivatives there are
+$\mp\gamma\eta/\SSS$. Taking $s$ close to $\SSS$ on the chosen sides
+gives strict negativity. This persists for sufficiently small
+$\delta>0$, $v-\CC>0$ and sufficiently large $\rho$.
+
+We may now restrict to $j\le k\le (\HH+1)(j+1)$, since each step
+has length less than one. Use $s=\SSS$. Under the product law in
+\eqref{eq:union} the step displacements are bounded and have mean
+$\one/\HH$. For every fixed $a>0$ the probability that the partial
+displacement sums deviate from their means by more than $ak$ at
+any index is at most $C_a k\ee^{-c_a k}$. This follows by applying
+Hoeffding's inequality to each coordinate and each prefix.
+On the complement, subtracting $i/k$ times the final deviation gives
+$|x_i-i x/k|\le2ak$. Choose $a$ so this is less than $\eta |x|$
+for large $j$.
+
+For \eqref{eq:emp}, the difference between using $Q_u$ and
+$Q_{x/|x|}$ in each test is at most
+$\operatorname{Lip}(g)\sqrt d\,\delta$. By Lemma~\ref{lem:marks},
+$\int g\dd \nu_{\rho,\SSS}^{\otimes d}\to\int g\dd\nu^{\otimes d}$.
+Make both errors smaller than $\eta/4$. Partition the window starts
+by their residue modulo $d$. In each class the tested windows are
+independent under the product law, so the probability of a deviation
+by at least $\eta/2$ in the full average is at most
+$C\ee^{-ck}$, uniformly in large $\rho$. Here we use boundedness of
+$g$ and the union bound over the classes.
+
+These exponential estimates apply to the event $A$ in
+\eqref{eq:union}. At $s=\SSS$ and $v=\CC$, the rate of the remaining
+factors tends uniformly to zero on the indicated range of $k/j$ as
+$\rho\to\infty$ and $\delta\downarrow0$. By taking $v-\CC$ and
+$\delta$ sufficiently small, the sum over $j,k$ and the finite net
+converges. The claims follow by Borel--Cantelli.
+\end{proof}

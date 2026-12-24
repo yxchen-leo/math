@@ -1,0 +1,140 @@
+\section{The infinite pair}\label{sec:infinite}
+For a position $u=(h_i)_i$ set
+\[
+ T=\sum_i h_i,\qquad x_i=\lfloor h_i/2\rfloor,\qquad F=\sum_i x_i,\qquad
+ L=\max\big(\{x_i:h_i\text{ odd}\}\cup\{0\}\big).
+\]
+In particular a large even heap contributes to $F$ and cannot itself
+determine a positive $L$.
+
+\begin{theorem}\label{thm:gb}
+In either game $\gb$ a position is losing precisely in the following
+three disjoint cases.
+\begin{align*}
+ &F=0,\quad T\text{ odd},\\
+ &F>0,\quad T\text{ even},\quad F\text{ even},\quad 2L\le F,\\
+ &F>0,\quad T\text{ even},\quad F\text{ odd},\quad 2L\ge F+3.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+The empty position is excluded. First we show that no move joins
+two listed positions. When $F=0$ all heaps are singletons and the
+assertion is immediate. Otherwise a listed position has even $T$.
+A move taking an odd number can reach the list only if the resulting
+$F$ is zero. Then the original position had only one heap larger than
+one, of size two, three or five by the move table. None of these
+possibilities meets the stated test. Taking two decreases $F$ by one
+and decreases $L$ by at most one. From a listed even $F>0$ we have
+$2L'\le F<F'+3$. From a listed odd $F$ we have
+$2L'\ge F+1>F'$, with $F'\ge2$ since $L\le F$. This proves safety.
+
+To reach the list from any nonempty unlisted position, consider the
+following cases.
+\begin{enumerate}
+\item If $F=0$ take one. If $F=1$ there is a single nonsingleton of size
+two or three. For odd $T$ take two from it. For even $T$ take one,
+leaving one singleton or two singletons, respectively. In each case the
+result consists of an odd number of singletons.
+\item Suppose $T$ is odd and $F\ge2$ is even. Take one from a largest
+odd heap, leaving its even remainder as one heap or deleting a singleton.
+This preserves $F$. Every remaining odd half-size is at most $F/2$,
+since the selected half-size was at least as large.
+\item Suppose $T$ is odd and $F\ge3$ is odd. Select an odd heap with
+$x_i>F/2$ if there is one, otherwise any heap larger than one. Every
+other odd half-size is at most $(F-1)/2$. Take one. For an even heap
+$2k$ leave $1,2k-2$, deleting the zero if $k=1$. For an odd heap
+$2k+1$ leave $2a+1,2b+1$, with $a+b=k-1$ as balanced as possible.
+Both $a,b$ are at most $(F-1)/2$. The new $F$ is $F-1$ and the second
+case in the test holds.
+\item Suppose $T$ is even and $F\ge3$ is odd. Since the position is
+unlisted, $2L\le F+1$. Take two from the odd heap with $2x_i>F$ if
+present, otherwise from any heap larger than one. Now $2L'\le F-1=F'$.
+\item Suppose $T$ is even and $F>0$ is even. Then $2L\ge F+2$.
+If any other heap has positive half-size, take two from that heap.
+Then $2L'=2L\ge F'+3$. Otherwise the chosen odd heap has half-size $F$.
+For $F\ge4$ take two from it, giving $2L'=2F-2\ge F'+3$.
+When $F=2$ it is a heap of five. Take three leaving two singletons,
+giving $F'=0$ and odd $T'$.
+\end{enumerate}
+This proves the test for both rules. The optional move taking an entire
+heap of three was covered in the safety argument and is never needed to
+reach a listed position.
+\end{proof}
+
+\paragraph{A small discrepancy in the proposed description.}
+Read literally, the displayed outer-region test in~\cite[p.~27]{liang}
+includes $(3,1)$, since the largest heap is three, the largest minus the
+sum of the others is two, and the number of odd heaps is two.
+But taking one from the three and splitting leaves $(1,1,1)$, which is
+losing. Thus $(3,1)$ is winning. This affects that description of the
+losing positions. The proposed algebraic period itself is valid.
+
+\subsection{Parameters for the infinite pair}
+Suppose first that $p\ge4$, $4\mid t$, $q=0$, $r=2$. For a single
+subtraction every other heap has size one. With largest heap $a\ge4$
+one has either $L=0$ if $a$ is even, or $L=F=\lfloor a/2\rfloor$ if
+$a$ is odd. In the odd case, $F$ odd implies $F\ge3$. Thus the outcome
+in this range depends only on $a\bmod4$ and the number of singletons
+modulo two. Both the initial and reduced largest heaps are at least four.
+
+For a double subtraction $a\ge8$, $b\ge2$, both leading half-sizes
+decrease by one. The total $F$ decreases by two and stays positive.
+An unselected odd half-size $x$ satisfies $2x\le F-2$.
+Indeed for $x\ge2$ one has $F\ge3x\ge2x+2$,
+and for $x\le1$ one has $F\ge5$. Each selected odd heap keeps the
+quantity $2x_i-F$ unchanged. The parities and both comparison thresholds
+in Theorem~\ref{thm:gb} are preserved.
+
+Conversely suppose the parameters work. The following tests prove
+necessity.
+\begin{enumerate}
+\item For $a\ge2$, $(a)$ is losing exactly when $4\mid a$.
+Apply the rule to an arbitrarily large multiple of four to get $4\mid t$.
+\item For $a\ge2$, $(a+1,a,1)$ is losing exactly when $a$ is even,
+by Theorem~\ref{thm:gb}. A sufficiently large even $a$ forces $r$
+even, so $q+r\ge2$.
+\item If $p<4$, apply the single subtraction to $(t+3,1)$, losing
+because $t$ is a positive multiple of four. It reduces to $(3,1)$,
+which is winning.
+\item If $q+r>2$, let $k$ be sufficiently large and take $2k+5$
+together with $k$ heaps of two and one singleton. Its even half-sum
+$F=2k+2$ satisfies $2L=2k+4$. This winning position undergoes a
+single subtraction. Now $2L'-F'=2-t/2\le0$ and $T',F'$ are even
+with $F'>0$. The reduction fails.
+\end{enumerate}
+It follows that $q+r=2$, so $q=0,r=2$. This completes the proof of
+Theorem~\ref{thm:param}.
+
+\subsection{All contexts}
+Define $t=T\bmod2$ and $R=(2L-F-1)_+$, where $s_+=\max(s,0)$.
+Write $(F,t,R)$ for this data, using a lower-case $t$ unrelated to the
+period. On adjoining a position with data $(G,u,S)$ the new data are
+\begin{equation}\label{eq:product}
+ (F+G,\ t+u\bmod2,\ \max(0,R-G,S-F)).
+\end{equation}
+Indeed the new maximum is the maximum of the two old ones.
+For $F>0$ Theorem~\ref{thm:gb} now says that $t=0$ and
+$F\bmod2=\ind_{\{R>0\}}$ characterize losing positions. This uses the
+fact that $2L-F$ and $F$ have the same parity.
+
+\begin{theorem}\label{thm:quot}
+For $\gb$ two positions are equivalent exactly when their triples are
+equal. In particular any two distinct positive even heap sizes are
+inequivalent. The full \ms\ quotient is infinite.
+\end{theorem}
+\begin{proof}
+Equality suffices by \eqref{eq:product}. A context with data $(G,u,0)$
+can be realized with $G$ heaps of two and possibly a singleton. Choose
+$G$ sufficiently large with parity matching the first position's $F$,
+and $u$ equal to its $t$. The first sum loses. Equivalence forces the
+other position to have the same $t$ and the same parity of $F$.
+Suppose $F_1<F_2$. Use an odd heap of half-size $G=F_2+1$ and possibly
+a singleton to obtain total parity zero. Its $S=F_2$ makes the first
+sum have positive excess and the second zero excess. Indeed each
+original $R_i$ is at most $F_i$. The sums have the same positive
+half-sum parity and different outcomes. Hence $F_1=F_2$.
+Finally if $R_1<R_2$, a context with $G=R_1,S=0$ makes just the second
+excess positive. Adjust total parity to zero as before. This proves
+necessity. A heap of size $2j$ has $F=j$.
+\end{proof}

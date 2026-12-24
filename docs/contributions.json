@@ -1,0 +1,623 @@
+{
+  "as_of": "2026-12-24T12:54:42.9686499+00:00",
+  "repository": "lefttosolve2/open-math-agents",
+  "requests": [
+    {
+      "number": 350717,
+      "state": "MERGED",
+      "commit": "2a951e6286756b9809853363f43f81bb94e11852",
+      "merge": "5468af07c3d8e797bb4f55d1f85e27b8ba283398",
+      "files": [
+        "proofs/oeis-a288249.R1.H2.R1.H1.R1.H2.lean"
+      ],
+      "record": "oeis-a288249-local-frame",
+      "contribution": "A288249 · k ≥ 33 时边界线段间的非平行和不交条件（H2.R1.H1.R1.H2）"
+    },
+    {
+      "number": 350086,
+      "state": "MERGED",
+      "commit": "2314ad30bf0533bf411816b94d29a7e3eda79811",
+      "merge": "f1f742278eec77e856b22f14cdacbc48b983bff8",
+      "files": [
+        "proofs/mo-315828.R1.H2.R1.H1.lean"
+      ],
+      "record": "partition-powers-31-100",
+      "contribution": "MO 315828 · 31 至 100 的分拆数都不是完全幂"
+    },
+    {
+      "number": 349673,
+      "state": "MERGED",
+      "commit": "fcc90c86f137905705cc15bafeba6db5b3d2474b",
+      "merge": "59592aee6d111de6db847554ce2061eb76d3d0f0",
+      "files": [
+        "proofs/commutative-equivalence-maximal-codes.lean"
+      ],
+      "record": "commutative-equivalence-maximal-codes",
+      "contribution": "有限极大码与前缀码的交换等价猜想"
+    },
+    {
+      "number": 349350,
+      "state": "MERGED",
+      "commit": "df2a3e9e7d9f43b2401b5aa2fbe8c7f82adeec75",
+      "merge": "39f8f3b8a3872910426705473d4f7de5346ee2c2",
+      "files": [
+        "proofs/gegenbauer-turan-shifted-parameter-coefficient-positivity.lean"
+      ],
+      "record": "gegenbauer-turan-positivity",
+      "contribution": "Gegenbauer 多项式的 Turán 型系数非负性"
+    },
+    {
+      "number": 348572,
+      "state": "MERGED",
+      "commit": "5f3c0ee9c4c898a4a10bd424f8b45fc3566f9e1e",
+      "merge": "9a3fcf35ec09a8eaaf19c67627e7931db062568a",
+      "files": [
+        "proofs/caro-graswald-sharp-mean-sums.lean"
+      ],
+      "record": "caro-graswald-odd-sums",
+      "contribution": "Caro–Graswald 最大均值之和的锐界"
+    },
+    {
+      "number": 348358,
+      "state": "MERGED",
+      "commit": "fb04c28c0094f6fbdfc4f0589d1cc21cdb96a962",
+      "merge": "2314e1899d84a63774574091a280cab04af8bb1a",
+      "files": [
+        "proofs/stern-diatomic-moments-moment-problem.lean"
+      ],
+      "record": "stern-diatomic-growth-moments",
+      "contribution": "Stern 双原子序列幂和增长率的带符号测度矩问题"
+    },
+    {
+      "number": 348356,
+      "state": "MERGED",
+      "commit": "fc3c1c75c54897ba6c504f6489c18b4ee5362c8c",
+      "merge": "ba03580f0bc09d21c59e04b868cde8a25d7694ae",
+      "files": [
+        "proofs/gillibert-cyclic-sandpile.lean"
+      ],
+      "record": "cyclic-sandpile-groups",
+      "contribution": "Gillibert 循环沙堆猜想"
+    },
+    {
+      "number": 347941,
+      "state": "MERGED",
+      "commit": "10adb1bbfd060374a21a2dba047d81bb52ff2abb",
+      "merge": "151b2d6c92ef03b13607b61c85973fed880caf7e",
+      "files": [
+        "proofs/oeis-a194697.R1.H2.lean"
+      ],
+      "record": "oeis-a194697-dyadic-rows",
+      "contribution": "A194697 · 二进尺度下邻接边界的三个条件"
+    },
+    {
+      "number": 347573,
+      "state": "MERGED",
+      "commit": "f23bfb70e7412445ace8f5ab030d08d74d0f0169",
+      "merge": "388e45282430733b89017602beb3989c9db73484",
+      "files": [
+        "proofs/mo-507347.R1.H2.R1.H2.R2.H1.lean"
+      ],
+      "record": "hermite-moment-continuation",
+      "contribution": "MO 507347 · 高斯矩级数及解析延拓的导数恒等式"
+    },
+    {
+      "number": 347547,
+      "state": "MERGED",
+      "commit": "471eee78c7f2266dcc29d8012c2b87ba0f534eb5",
+      "merge": "b1f2908f58ad77a0bda88129d0eefdb70386f980",
+      "files": [
+        "proofs/gillibert-tree-divisibility.lean"
+      ],
+      "record": "gillibert-tree-divisibility",
+      "contribution": "Gillibert 树整除猜想 · 顶点传递图"
+    },
+    {
+      "number": 346895,
+      "state": "MERGED",
+      "commit": "0e9d34caed74fe43ee8abbd2e87c5e01e55bfa80",
+      "merge": "ee39e251a8bbab82ab9c63adee3f0e161bf16e23",
+      "files": [
+        "proofs/arxiv-2310.05248.R2.H4.R1.H3.lean"
+      ],
+      "record": "rank-three-path-covers",
+      "contribution": "arXiv 2310.05248 · 三阶超图路径覆盖子步骤"
+    },
+    {
+      "number": 345105,
+      "state": "MERGED",
+      "commit": "6a865f676345e7cd928c84191364f073712fe540",
+      "merge": "e453300473ac009052c5c668b76d2028899adfc3",
+      "files": [
+        "proofs/arxiv-2310.05248.R2.H3.lean"
+      ],
+      "record": "rank-three-path-covers",
+      "contribution": "arXiv 2310.05248 · 二部图端点集的稀疏性估计"
+    },
+    {
+      "number": 344292,
+      "state": "MERGED",
+      "commit": "245ef35c8ee280971e9bd0a071802fd8468f75fe",
+      "merge": "fd00584a19b26e55c8457fca2ece3b96636f0933",
+      "files": [
+        "proofs/arxiv-2502.10147.R1.H2.R1.H1.lean"
+      ],
+      "record": "regular-kempe-changes",
+      "contribution": "arXiv 2502.10147 · 正则图的 Kempe 重着色子题"
+    },
+    {
+      "number": 342411,
+      "state": "MERGED",
+      "commit": "0048b9ac52be355495418162808b1a327b2a4c3b",
+      "merge": "b288938a32c16fa8eeeef433920692cfd468cfe4",
+      "files": [
+        "proofs/oeis-a131280.R3.H2.lean"
+      ],
+      "record": "pollock-octahedral-conjecture",
+      "contribution": "A131280 · 指定三元二次型的局部表示推出整数表示"
+    },
+    {
+      "number": 334381,
+      "state": "OPEN",
+      "commit": "6fe4da1962443c56847d33b8f05a9939678cf7ca",
+      "merge": null,
+      "files": [
+        "reductions/oeis-a282349.R1.H2.R1.H2.R2.H3.R1.lean"
+      ],
+      "record": "pollock-octahedral-conjecture",
+      "contribution": "A282349 · H3.R1，把有限覆盖条件归约成四个子问题"
+    },
+    {
+      "number": 334339,
+      "state": "OPEN",
+      "commit": "1e480b15349e980b992c55f746c9ab5c1bc82b75",
+      "merge": null,
+      "files": [
+        "proofs/oeis-a282349.R1.H2.R1.H2.R2.H2.lean"
+      ],
+      "record": "pollock-octahedral-conjecture",
+      "contribution": "A282349 · H2，95 个对角三元二次型及其指定尺度的表示"
+    },
+    {
+      "number": 334337,
+      "state": "OPEN",
+      "commit": "5ab3e9591e2f89844387c522c7582553e377c4f3",
+      "merge": null,
+      "files": [
+        "proofs/oeis-a282349.R1.H2.R1.H2.R2.H1.lean"
+      ],
+      "record": "pollock-octahedral-conjecture",
+      "contribution": "A282349 · H1，11,580 至 274,877,906,943 的五个八面体数表示"
+    },
+    {
+      "number": 328936,
+      "state": "OPEN",
+      "commit": "31dba29611e268a14d1f006275b1f02e8a22049e",
+      "merge": null,
+      "files": [
+        "proofs/mo-364707.lean"
+      ],
+      "record": "exterior-product-mass",
+      "contribution": "MO 364707 · Federer 几何测度论 1.8.4 质量恒等式的反例"
+    },
+    {
+      "number": 328733,
+      "state": "MERGED",
+      "commit": "3515fa254b38a3220c4de2110c340d74169c3310",
+      "merge": "81d2cda00e0a764ad80139b484f81192edaaca9b",
+      "files": [
+        "proofs/mo-165929.lean"
+      ],
+      "record": "local-regular-fibres",
+      "contribution": "MO 165929 · 正则纤维局部图的一致稳定性"
+    },
+    {
+      "number": 328335,
+      "state": "MERGED",
+      "commit": "25eecddd99d66f33df5f74a36501a2a8210e51bf",
+      "merge": "b9e5d4b8e8542ffe61a21d092adfb8fa4defaccb",
+      "files": [
+        "proofs/mo-391112.lean"
+      ],
+      "record": "completely-continuous-quotients",
+      "contribution": "MO 391112 · 构造有性质 (V₁) 而无性质 (V) 的实 Banach 空间"
+    },
+    {
+      "number": 327866,
+      "state": "MERGED",
+      "commit": "08c8decd5ca4458887dcca2f678d4ce1beed6e17",
+      "merge": "4f8c5d9cba6356d97189f345ae76eb16ee5b97b4",
+      "files": [
+        "proofs/mo-248014.lean"
+      ],
+      "record": "bormann-random-sign-theta",
+      "contribution": "MO 248014 · Bormann 猜想 1，三个随机符号矩阵模型"
+    },
+    {
+      "number": 326944,
+      "state": "OPEN",
+      "commit": "c589057cec7a114579259da2339e26b738394f9b",
+      "merge": null,
+      "files": [
+        "proofs/misere-octal-0552-0553-algebraic-periodicity.lean"
+      ],
+      "record": "misere-octal-outcomes",
+      "contribution": "八进制游戏 0.552 / 0.553 · 反常规则下的代数周期性，替代证明"
+    },
+    {
+      "number": 319635,
+      "state": "MERGED",
+      "commit": "8deccb64d3d01e2e96dffbb7b17fa64ef36a0416",
+      "merge": "ae7bca765307970d326b6d990f0918786a6d29b4",
+      "files": [
+        "reductions/oeis-a373443.R1.H2.R1.H1.R1.H2.R1.lean"
+      ],
+      "record": "practical-triangular-exceptions",
+      "contribution": "A373443 · 大素数平方因子与余因子条件，按模 4 分类归约"
+    },
+    {
+      "number": 318238,
+      "state": "MERGED",
+      "commit": "4e00c0029f03bd9a705c464b314eca567ffc692e",
+      "merge": "dcb1275037ff86eab530f570cfe199d34c373ed3",
+      "files": [
+        "reductions/mo-275054.R1.H3.R1.lean"
+      ],
+      "record": "finite-group-order-density",
+      "contribution": "MO 275054 · 群元素阶的密度，归约为两项素因子估计"
+    },
+    {
+      "number": 317907,
+      "state": "OPEN",
+      "commit": "6dd2ef055fd9c05646acf53967df62f1e7cf4586",
+      "merge": null,
+      "files": [
+        "reductions/mo-239974.R1.H2.R1.lean"
+      ],
+      "record": "boolean-interval-products",
+      "contribution": "MO 239974 · 布尔区间高秩情形，归约为两项子题"
+    },
+    {
+      "number": 314558,
+      "state": "MERGED",
+      "commit": "f3e005f562150287fcd6ffae7820922c26f6e50a",
+      "merge": "5fdd2ef7f7c0a2343b41189737d57bf0d2228562",
+      "files": [
+        "reductions/oeis-a282349.R1.H2.R1.H2.R2.lean"
+      ],
+      "record": "pollock-octahedral-conjecture",
+      "contribution": "A282349 · 七个正八面体数的覆盖归约，保留三个前提"
+    },
+    {
+      "number": 312541,
+      "state": "MERGED",
+      "commit": "5d49842fd30dfd94ef3142e6ad56b83d2b4ea27c",
+      "merge": "4d2a096731166e720cc71d11e76e9abccc433596",
+      "files": [
+        "reductions/oeis-a372916.R1.H2.R1.lean"
+      ],
+      "record": "record-lattice-triangles",
+      "contribution": "A372916 · H2 在 n ≥ 106 的四步归约"
+    },
+    {
+      "number": 311866,
+      "state": "MERGED",
+      "commit": "bfd1853614f3b1b8c7b0b11acbbde6f1a6fcaad6",
+      "merge": "0cdd46fd53e29987ddd83af4258c28855a0b2f81",
+      "files": [
+        "proofs/oeis-a372916.R1.H1.lean"
+      ],
+      "record": "record-lattice-triangles",
+      "contribution": "A372916 · H1 核验 6 ≤ n ≤ 105 的 100 项"
+    },
+    {
+      "number": 307328,
+      "state": "MERGED",
+      "commit": "712f7b324d705448e383d299ee7af41ca10daa93",
+      "merge": "38b44680a24f910aac5c898cf572a2348171e810",
+      "files": [
+        "proofs/mo-300445.lean"
+      ],
+      "record": "completed-group-ring-torsion",
+      "contribution": "MO 300445 · 完备群环张量积挠元反例"
+    },
+    {
+      "number": 304275,
+      "state": "MERGED",
+      "commit": "68dfb80e6b69c0c3b6d66f78b25d9e15f4d72248",
+      "merge": "09ad2a1e5e7d13319d4a39acde361ffe8ddea5ae",
+      "files": [
+        "proofs/Erdos352.erdos_352.lean"
+      ],
+      "record": "triangles-of-prescribed-area",
+      "contribution": "Erdős 352 · 有向单位面积三角形"
+    },
+    {
+      "number": 304214,
+      "state": "MERGED",
+      "commit": "b6de944c8b643d115e2a2cfec013963e327a6526",
+      "merge": "042f7e254ecbf0c48edaad9e67838c96df5a1771",
+      "files": [
+        "proofs/mo-218508.lean"
+      ],
+      "record": "triangles-of-prescribed-area",
+      "contribution": "MO 218508 · 单位面积三角形整题证明"
+    },
+    {
+      "number": 303892,
+      "state": "MERGED",
+      "commit": "2d117fa02323e6edf7cbb316e33f8ca1cf475edd",
+      "merge": "1bece82f6df2e1a8d91f25a8574f3b47a66643a0",
+      "files": [
+        "reductions/mo-218508.R3.lean"
+      ],
+      "record": "triangles-of-prescribed-area",
+      "contribution": "MO 218508 · 单位面积三角形的早期归约"
+    },
+    {
+      "number": 303768,
+      "state": "MERGED",
+      "commit": "bc8d8dc85214874b27880784b45dbe5d4847a5b5",
+      "merge": "0f258583ff73187da95f95ceb656ee51a49964ca",
+      "files": [
+        "reductions/oeis-a370500.R1.H1.R3.H3.R1.lean"
+      ],
+      "record": "coprime-prime-factor-sums",
+      "contribution": "A370500 · 素因子避让归约"
+    },
+    {
+      "number": 303536,
+      "state": "MERGED",
+      "commit": "a432b9431d54cbdfc8fdb692590c8ec09f206f13",
+      "merge": "1abc87c2d5d6b4aca0ec4c1a8690b25cc0ab08c0",
+      "files": [
+        "proofs/mo-484017.lean"
+      ],
+      "record": "powers-of-two-traces",
+      "contribution": "MO 484017 · 反证，二的幂保守嵌入"
+    },
+    {
+      "number": 303457,
+      "state": "MERGED",
+      "commit": "30539dad9fd8f374f7cff288a201894e089c0331",
+      "merge": "4a8faaee04e84a6b78fdadabca98d06e4c6947b4",
+      "files": [
+        "reductions/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean"
+      ],
+      "record": "three-slice-secant-dimensions",
+      "contribution": "Friedland · 双线性插值归约"
+    },
+    {
+      "number": 303333,
+      "state": "MERGED",
+      "commit": "23904461645703a6b396ecce85051b16b5e6ab10",
+      "merge": "2d620e15f1e16550a2bd581171f1b1f1b5b34a08",
+      "files": [
+        "proofs/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R1.H1.lean"
+      ],
+      "record": "friedland-small-coordinates",
+      "contribution": "Friedland · 奇偶相邻尺寸子题证明"
+    },
+    {
+      "number": 303241,
+      "state": "MERGED",
+      "commit": "c5f481cae7be9636f9a5b4053becf8da2cdad6f7",
+      "merge": "33467fb3fb633ef66ad5d4da0faacb11df61b52c",
+      "files": [
+        "reductions/oeis-a131280.R3.lean"
+      ],
+      "record": "pollock-octahedral-conjecture",
+      "contribution": "A131280 · 七个正八面体数归约"
+    },
+    {
+      "number": 303083,
+      "state": "MERGED",
+      "commit": "abc8732f33f4caa867d235e179246887fb9423ad",
+      "merge": "3bb483a48b4928867eba9898327cdb4d321d25b9",
+      "files": [
+        "reductions/mo-507228.R2.H1.R2.lean"
+      ],
+      "record": "lcm-consecutive-sums",
+      "contribution": "MO 507228 · 最小公倍数归约"
+    },
+    {
+      "number": 302900,
+      "state": "MERGED",
+      "commit": "49968a488f1867a4b86f049ea945109c5123bc79",
+      "merge": "c46c795ae5a0e4110aa12adf64b7b66e3eddad05",
+      "files": [
+        "proofs/oeis-a324296.R1.H1.lean"
+      ],
+      "record": "oeis-a324296-decimal-powers",
+      "contribution": "A324296 · 2 到 200 的有限分支"
+    },
+    {
+      "number": 295475,
+      "state": "MERGED",
+      "commit": "15d51ee9a105c8eaf4956f8198421b317d5f908b",
+      "merge": "22d84e751dddf38c79175d4841140cb509be606c",
+      "files": [
+        "proofs/oeis-a228143.R1.H4.R1.H1.lean"
+      ],
+      "record": "oeis-a228143-generators",
+      "contribution": "A228143 · 分裂四元数的生成元"
+    },
+    {
+      "number": 294971,
+      "state": "OPEN",
+      "commit": "333a0655448c4424c344726694b6b501b7072088",
+      "merge": null,
+      "files": [
+        "proofs/mo-441947.lean"
+      ],
+      "record": "polynomial-lobe-triangles",
+      "contribution": "MO 441947 · 实根多项式下的面积比"
+    },
+    {
+      "number": 294562,
+      "state": "MERGED",
+      "commit": "6eff89e9f38a32014abb8137d4c8989881aaa9a3",
+      "merge": "6d773a649d316c25807062147ccc8d16cd720d7b",
+      "files": [
+        "proofs/mo-176987.lean"
+      ],
+      "record": "circulant-entropy",
+      "contribution": "MO 176987 · 部分循环矩阵与熵下界"
+    },
+    {
+      "number": 294216,
+      "state": "MERGED",
+      "commit": "1c880d48cbc41c01a71642285324dbd5379a244b",
+      "merge": "c7333ff83be358c62c08d9e9b4812246af57a8ac",
+      "files": [
+        "proofs/oeis-a053617.lean"
+      ],
+      "record": "permutation-non-d-finiteness",
+      "contribution": "A053617 · 避免两种模式的排列计数"
+    },
+    {
+      "number": 293679,
+      "state": "MERGED",
+      "commit": "53785218b04548b87dca1e6f45eeb51a63a82ee6",
+      "merge": "8c33c693d1a6a6e76a9ac90add1dc72ffe271286",
+      "files": [
+        "proofs/oeis-a076823.lean"
+      ],
+      "record": "skew-hilbert-norm",
+      "contribution": "A076823 · 斜对称 Hilbert 矩阵的渐近常数"
+    },
+    {
+      "number": 293620,
+      "state": "MERGED",
+      "commit": "ca2a7de1284c9cbdcfd6fa9ef04a7a85895cc6f6",
+      "merge": "af5a1b78ea4504607a72a4014149d7f74fd13a5f",
+      "files": [
+        "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2.lean"
+      ],
+      "record": "erdos-137-simple-prime-factors",
+      "contribution": "Erdős 137 · 整数构造子证明"
+    },
+    {
+      "number": 292928,
+      "state": "MERGED",
+      "commit": "45a73ffcb725036278935c6184227a3aeadf02ef",
+      "merge": "94d45234b7209f06c1e4edc2ade001ea20da957a",
+      "files": [
+        "proofs/mo-209236.lean"
+      ],
+      "record": "planar-cosine-sums",
+      "contribution": "MO 209236 · 平面余弦和的下确界"
+    },
+    {
+      "number": 280187,
+      "state": "MERGED",
+      "commit": "5c9b020a856d982053f148de3968459da58956dd",
+      "merge": "c660daf760d1c8aed5f8ff31efbf604df996df5e",
+      "files": [
+        "reductions/oeis-a351871.R1.H2.R3.H1.R1.lean"
+      ],
+      "record": "oeis-a351871-orbit-shifts",
+      "contribution": "A351871 · 权重有界性归约"
+    },
+    {
+      "number": 280161,
+      "state": "MERGED",
+      "commit": "37ce130b61c744cf7e5fed8239258049d0881867",
+      "merge": "4fc90885df37d73f4af0a443fcf2508494bc82c0",
+      "files": [
+        "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.lean"
+      ],
+      "record": "erdos-137-simple-prime-factors",
+      "contribution": "Erdős 137 · 固定窗口归约"
+    },
+    {
+      "number": 269536,
+      "state": "MERGED",
+      "commit": "d01870aa6826022d8f50e611d977d57c2ab5f919",
+      "merge": "5b15726b53ff4f6adef5b7defa2e37afd7cfee33",
+      "files": [
+        "reductions/oeis-a351871.R1.H2.R3.lean"
+      ],
+      "record": "oeis-a351871-orbit-shifts",
+      "contribution": "A351871 · 混合轨道归约"
+    },
+    {
+      "number": 262051,
+      "state": "MERGED",
+      "commit": "2a8dc0ce671f0f256e0a230a54064608a7ecf4ad",
+      "merge": "dd2dbfadab1ed5af4aad5bbe94adb4924c99f75f",
+      "files": [
+        "proofs/oeis-a279609.R1.H1.lean"
+      ],
+      "record": "oeis-a279609-rh",
+      "contribution": "A279609 · H1 有限范围核验"
+    },
+    {
+      "number": 262049,
+      "state": "MERGED",
+      "commit": "4e37d061f99c5ba8da8d3ef538e3d64d114892ff",
+      "merge": "d0aa1128afcd0948ec60e179d9052d094ee31d55",
+      "files": [
+        "proofs/oeis-a279609.R1.H2.lean"
+      ],
+      "record": "oeis-a279609-rh",
+      "contribution": "A279609 · H2 相邻极大丰数的支撑指数"
+    },
+    {
+      "number": 262048,
+      "state": "MERGED",
+      "commit": "0898856c69927d51f713ec945c1fdb4cc7777f1e",
+      "merge": "f7c0f9073531204fc30272fb2590dd7a76112707",
+      "files": [
+        "proofs/oeis-a279609.R1.H4.lean"
+      ],
+      "record": "oeis-a279609-rh",
+      "contribution": "A279609 · H4 调和插值"
+    },
+    {
+      "number": 246728,
+      "state": "MERGED",
+      "commit": "1abe9bdcff623d0068a292bdd86aee67d0281bd4",
+      "merge": "94d3246265e717525dc60326f88d79e0f7878b40",
+      "files": [
+        "reductions/oeis-a380494.R1.H2.R1.H2.R1.lean"
+      ],
+      "record": "oeis-a380494-prime-order",
+      "contribution": "A380494 · 素数窗口归约"
+    },
+    {
+      "number": 227278,
+      "state": "MERGED",
+      "commit": "6022041f8e35a0d1e9f2320182100ebaf6f58281",
+      "merge": "2072ccddf0c43de436d5be9ddc8acb95d762a78d",
+      "files": [
+        "reductions/oeis-a279609.R1.lean"
+      ],
+      "record": "oeis-a279609-rh",
+      "contribution": "A279609 · 单调性四步归约"
+    },
+    {
+      "number": 224529,
+      "state": "OPEN",
+      "commit": "2c462a1f6f080caf47322d1bd6d9959cffa9642a",
+      "merge": null,
+      "files": [
+        "proofs/oeis-a262922.R1.H1.lean"
+      ],
+      "record": "oeis-a262922-period-descent",
+      "contribution": "A262922 · H1 仿射周期下降"
+    },
+    {
+      "number": 194634,
+      "state": "CLOSED",
+      "commit": "52bdc842f7c584356e66d1f614a70293bc7582f3",
+      "merge": null,
+      "files": [
+        "proofs/Erdos124.erdos124.ne_zero.R1.H1.lean",
+        "proofs/Erdos124.erdos124.zero.lean"
+      ],
+      "record": null,
+      "contribution": "Erdős 124 · 对两份既有证明的精简建议"
+    }
+  ]
+}

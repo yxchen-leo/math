@@ -1,0 +1,30 @@
+{
+  "single": 175,
+  "distinct_binary": 336,
+  "distinct_pairs": 84,
+  "weights": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    16
+  ],
+  "probabilities": [
+    "1/2",
+    "1/2",
+    "1/8",
+    "1/8",
+    "1/2",
+    "1/2"
+  ],
+  "direction": [
+    0,
+    0,
+    1,
+    -1,
+    0,
+    0
+  ],
+  "strict_lower": "131/2800"
+}

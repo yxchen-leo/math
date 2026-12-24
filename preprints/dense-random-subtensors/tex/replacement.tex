@@ -1,0 +1,121 @@
+\section{Changing the entry distribution}\label{sec:replacement}
+The comparison in Section~\ref{sec:blocks} used Gaussian entries.
+We now prove that the limit is unchanged for any fixed entry distribution of mean zero and variance one.
+Uniformity over deterministic subfamilies will also allow us to treat constraints on $\nu_I$.
+
+\subsection{Finite second moments}
+For $\varnothing\ne\B\subseteq\A$ and $\beta>0$ define
+\[
+ Q_\beta(X,\B)=\frac1{\beta n}
+         \log\sum_{I\in\B}\exp(\beta H_I).
+\]
+The elementary bounds are
+\begin{equation}\label{eq:soft}
+ 0\le Q_\beta(X,\B)-\frac1n\max_{I\in\B}H_I
+   \le\frac{\log|\B|}{\beta n}\le\frac{d\log2}{\beta}.
+\end{equation}
+To bound variances we use the Efron--Stein inequality. For independent $X_e$ write $X^{(e)}$ for the array with entry $e$ resampled independently.
+If $F(X)$ is square integrable, then
+\begin{equation}\label{eq:variance}
+ \Var F(X)\le\frac12\sum_e\E\big(F(X)-F(X^{(e)})\big)^2
+ =\sum_e\E\big(F(X)-F(X^{(e)})\big)_+^2 .
+\end{equation}
+Indeed, reveal the coordinates in any fixed order and decompose the variance into squared martingale increments.
+The increment at $e$ is the conditional expectation, given the coordinates revealed through $e$, of $F-\E[F\mid(X_i)_{i\ne e}]$.
+Conditional Jensen gives the first inequality and exchangeability gives the equality.
+
+\begin{lemma}\label{lem:replace}
+For fixed $d\ge2$ and fixed $\beta>0$, both
+\[
+ \big|\E Q_\beta(X,\B)-\E Q_\beta(G,\B)\big|
+ \quad\text{and}\quad
+ |m_X(\B)-m_G(\B)|
+\]
+tend to zero uniformly in the sizes and in nonempty deterministic families $\B\subseteq\A$.
+The variances of $Q_\beta(X,\B)$ and $n^{-1}\max_{I\in\B}H_I$ are at most $1/n$.
+\end{lemma}
+\begin{proof}
+Put $a=n^{-(d-1)/2}$. With the other entries fixed the function of one entry $x$ is
+\[
+ F(x)=\frac1{\beta n}\log(A+B e^{\beta ax}),
+ \qquad A,B\ge0,\quad A+B>0.
+\]
+Writing $p=Be^{\beta ax}/(A+Be^{\beta ax})$, we have $F'=ap/n$,
+$F''=\beta a^2p(1-p)/n$, and $F'''=\beta^2a^3p(1-p)(1-2p)/n$.
+By Taylor's formula, using both the second and the third derivative bounds, the absolute remainder after the quadratic term at zero is at most
+\[
+ \frac{\beta a^2}{n}x^2\min\{1,\beta a|x|\}.
+\]
+Replace the entries one by one. The first two moments agree, and $n^d a^2/n=1$.
+Thus the total error is bounded by the sum, for $Z=X_e,G_e$, of
+$\beta\E[Z^2\min\{1,\beta a|Z|\}]$.
+This tends to zero by dominated convergence since $d\ge2$.
+Now \eqref{eq:soft} gives the assertion for maxima by sending $\beta$ to infinity after $n$.
+Both functions in the variance assertion are $a/n$-Lipschitz in each coordinate separately. Apply \eqref{eq:variance} and use $\E(X_e-X_e')^2=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+By Section~\ref{sec:blocks} and Lemma~\ref{lem:replace} with $\B=\A$, the mean of $M_n/n^{(d+1)/2}$ tends to $g_d(\al)>0$ and the variance tends to zero.
+The normalized average is the same random variable divided by $v(\avec)\to v(\al)>0$.
+\end{proof}
+
+\subsection{Families using few entries}
+When the selected fractions tend to zero, the absolute error in Lemma~\ref{lem:replace} need not be small compared to the answer.
+We give a bound in terms of the number of entries actually used by each sum.
+It applies to the sparse boxes of Section~\ref{sec:endpoints}.
+
+\begin{proposition}\label{prop:occupancy}
+Let $\mathcal F$ consist of $K\ge2$ subsets of size $m$ of a finite coordinate set $D$, and put
+$Y_X=\max_{S\in\mathcal F}\sum_{e\in S}X_e$.
+Suppose the entries are independent with a fixed common law of mean zero and variance one and $\E e^{t_0 X_e}<\infty$ for some $t_0>0$.
+Along any sequence for which $\log K=o(m)$,
+\[
+ |\E Y_X-\E Y_G|=o\big(\sqrt{m\log K}\big).
+\]
+Moreover $\Var Y_X\le C(m+\log K)\log(2|D|)$, with $C$ depending only on the entry law.
+\end{proposition}
+\begin{proof}
+We first compare the expectations. For $0<\lambda\le t_0/2$ put
+\[
+ F(X)=\lambda^{-1}\log\sum_{S\in\mathcal F}
+       \exp\Big(\lambda\sum_{e\in S}X_e\Big).
+\]
+Give each entry independently the mixture law $\theta\mathcal L(X_e)+(1-\theta)\mathcal L(G_e)$.
+The derivative of $\E_\theta F$ is the sum over $e$ of the difference obtained by inserting $X_e$ or $G_e$ at $e$, keeping the other entries at mixture law.
+This follows by differentiating a finite polynomial in $\theta$.
+
+With the other entries fixed let $p_e(x)$ denote the fraction of the exponential weight on sets containing $e$ when its value is $x$.
+Then $\partial_e F=p_e$ and $p_e(0)e^{-\lambda x_-}\le p_e(x)\le p_e(0)e^{\lambda x_+}$, where $x_\pm=\max(\pm x,0)$.
+As in Lemma~\ref{lem:replace} the absolute quadratic remainder is bounded by
+\[
+ \lambda p_e(0)x^2 e^{\lambda x_+}\min\{1,\lambda |x|\}.
+\]
+The conditional expectation of the difference after matching moments is at most $\lambda p_e(0)\eta(\lambda)$ in absolute value, with
+\[
+ \eta(\lambda)=\sum_{Z=X_e,G_e}\E[Z^2 e^{\lambda Z_+}\min\{1,\lambda |Z|\}]\longrightarrow0 .
+\]
+The positive exponential moment and the finite second moment on the negative half-line suffice by dominated convergence.
+
+Under the mixture law each entry is at least $-2$ with probability at least $3/4$.
+Thus $\E_\theta p_e(0)\le C\E_\theta p_e(X_e^{\theta})$, where $X^\theta$ denotes the mixture array.
+At every array $\sum_e p_e(X_e^\theta)=m$.
+After integration over $\theta$ we obtain
+\[
+ |\E Y_X-\E Y_G|\le 2\lambda^{-1}\log K+C m\lambda\eta(\lambda).
+\]
+Set $\lambda=A\sqrt{\log K/m}$ for fixed $A>0$, divide by $\sqrt{m\log K}$ and let $A$ tend to infinity after the limit superior along the sequence.
+
+For the variance take any measurably chosen maximizer $S_*$.
+On resampling $e$ the positive part of the decrease is bounded by
+$\ind_{\{e\in S_*\}}(X_e-X_e')_+$.
+By \eqref{eq:variance},
+\[
+ \Var Y_X\le 2m+2\E\left[
+ \max_{e\in D}(X_e)_+\,
+ \max_{S\in\mathcal F}\sum_{e\in S}(X_e)_+\right].
+\]
+The two factors have $L^2$ norms at most $C\log(2|D|)$ and $C(m+\log K)$ respectively.
+Indeed their upper tail bounds at $u\ge0$ are
+$|D|B e^{-t_0u}$ and $K B^m e^{-t_0u}$, where $B=\E e^{t_0(X_e)_+}$.
+Integrating each bound capped at one and applying Cauchy--Schwarz proves the claim.
+\end{proof}

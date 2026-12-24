@@ -1,0 +1,91 @@
+\section{Scope and reproducibility}
+
+\paragraph{Mathematical dependence.}
+The statement uses the stair length $n+1$ afresh for the $n$th
+increment, and quantifies over positive fixed offsets before taking
+the limit in $k$. Theorem~\ref{thm:window} gives a simultaneous range.
+Its dependence on the global count~\eqref{eq:input} is confined to
+Lemma~\ref{lem:face}. The shell transfer, the staircase theorem,
+the isolated Pascal analysis and the integral rank formulas are
+independent of that input. The old graph can have arbitrary lower-level
+decoration subject to the shell conditions. Equality of counts here
+does not assert agreement of the two processes at every offset
+after their first failure.
+
+\paragraph{Formal scope.}
+The accompanying Lean development separates statements about free
+proposals, geometry and finite stairs from the global reset. The
+local part includes the sharp cutoff and $C_4(9)\ne C(9)$. With
+\code{--only-local}, the checker uses just the A194697 statement and
+19 local modules. This includes Lemma~\ref{lem:face} and, for each $k\ge4$,
+the maximal prefix and strict loss conditional on the one inequality
+at that $k$ (\code{from_row}, \code{loss_from_row}). The theorem
+\code{from_eventual} deduces stabilization from an eventual upper bound.
+The linked proof obtains the entire layer directly from the front and
+off-front assertions of the A194443 project~\cite{input}, then derives
+the count by Lemma~\ref{lem:face}. Its sources and the catalogue
+definitions are identified by commit and by individual SHA-256
+digests in \code{checks/pins.json}. The linking procedure separates
+identical solution names, narrows imports, and divides large proofs
+along section boundaries. The catalogue conjectures are never used
+as proofs. See the verification record for the checks actually run.
+The full deficit values, the early-error table, and the rank theorems
+are mathematical arguments in this manuscript. They have no Lean
+verification claim.
+
+\paragraph{Finite tests.}
+The file \code{checks/verify_counts.py} compares the endpoint
+implementation against an unordered-edge algorithm that turns by
+octants and detects intersections using doubled midpoints. The five
+OEIS prefixes in~\cite{oeis} agree at all 182 listed terms in the
+snapshot. The tests compare the actual layers under both placements.
+For example, at $N=16$ the two corners each propose 11 edges at offset
+7, two pairs agree, and the narrow count is 20. At $N=32$ and offset
+13 the corresponding numbers are 22 per corner and 32 in the narrow
+graph. Figure~\ref{fig:contact} is generated directly by
+\code{checks/contact.py}.
+
+The code in \code{checks/breach.py} tests both the first differences
+and the precise extra edges for $1\le m\le256$ through the range
+of Theorem~\ref{thm:stairs}, stopping at the first difference.
+It checks 44,960 layer comparisons. The program \code{checks/tensor.py}
+compares a direct absorbing walk, submasks and the digit recurrence
+for $1\le d\le64$ and $0\le n<1024$. Integer row and column operations
+test 4,160 finite cuts and 64 Hankel blocks. These experiments check
+conventions and examples. The arguments for general indices are
+given above.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+O.~E. Pol and contributors, The On-Line Encyclopedia of Integer
+Sequences, entries
+\href{https://oeis.org/A194442}{A194442},
+\href{https://oeis.org/A194443}{A194443},
+\href{https://oeis.org/A194694}{A194694},
+\href{https://oeis.org/A194695}{A194695} and
+\href{https://oeis.org/A194697}{A194697}.
+
+\bibitem{target} Alienchisel, with Codex, and sturdy4days,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/71b7239f3a5b7cf578f398e580084c32ece0aeb2/statements/oeis-a194697.lean}{A194697 formal statement} and
+\href{https://github.com/lefttosolve2/open-math-agents/blob/71b7239f3a5b7cf578f398e580084c32ece0aeb2/statements/oeis-a194443.lean}{A194443 formal statement}, respectively,
+Open Math Agents (2026).
+See also the \href{https://lefttosolve.com/p/oeis-a194697}{Left to Solve problem page}.
+
+\bibitem{input} DoyeonKim3604,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/263293}{A194443 via Pascal fronts, delayed squares and a dyadic shell},
+Open Math Agents PR 263293 (2026), revision
+\href{https://github.com/DoyeonKim3604/open-math-agents/tree/84a2fe439d95db02f1e53cd1e04ca555465282cd}{84a2fe439d95}.
+The proof tree records its antecedents, including contributions on
+the plus model A194433.
+
+\bibitem{prior} ckpxgfnksd-max,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/227427#issuecomment-7603214726}{conditional first-interaction calculation for the narrow triangle},
+comment 7603214726 on Open Math Agents PR 227427 (2026).
+
+\bibitem{oldproof} jaykobdetar,
+\href{https://lefttosolve.com/api/desk/board?problem=oeis-a194697&since=2399588}{Left to Solve note 2399589 on A194697} (2026), reporting a
+stabilization proof via projection from the plus model.
+
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{preprint, 11 December 2026}.
+\end{thebibliography}

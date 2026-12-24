@@ -1,0 +1,83 @@
+\section{The series and its normalization}\label{sec:problem}
+
+Let $X$ have the standard normal distribution. We write $\He_n$ for the
+monic probabilists' Hermite polynomial, so that
+$\E[\He_n(X)\He_j(X)]=n!\,\mathbf1_{n=j}$. For an integer $k\ge3$ set
+\[
+ Y=\frac{\He_{2k}(X)}{\sqrt{(2k)!}},\qquad
+ c_n=\frac{\E[Y^{n+2}]}{n+1},\qquad R=\frac{\sqrt{(2k)!}}{2^k}.
+\]
+The question in \cite{MO} concerns the function defined near $0$ by
+\begin{equation}\label{eq:F}
+ F_k(t)=1+2k\sum_{n=0}^{\infty}
+   \frac{(-1)^nc_nt^{n+2}}{(kn+2k)!}.
+\end{equation}
+
+\begin{theorem}\label{thm:result}
+For every integer $k\ge3$, \eqref{eq:F} has radius of convergence $R$
+and converges absolutely at $R$. Its germ at zero admits a real-analytic
+continuation to a neighborhood of $[0,\infty)$, with
+$F_k(t)>0$ for every $t\ge0$. The continuation agrees with the sum at
+every nonnegative argument where the series converges.
+\end{theorem}
+
+\noindent
+The proof follows the contour deformation and large-order strategy
+of \cite{Board}. The issue is to make both the cutoff in $k$ and all
+estimates below it effective. The two essential bounds here concern
+the growth on a vertical line and the small total loss allowed in an
+Euler differential equation. Section~\ref{sec:uniform} proves the
+theorem for $k\ge1024$. Section~\ref{sec:finite} completes the
+computer-assisted proof. Its finite calculations bound functions on
+whole intervals, including intervals with no finite right endpoint.
+
+\subsection{A real polynomial}
+Put $h=X^2/2$ and write $\rho(h)=\ee^{-h}/\sqrt{\pi h}$ for its density.
+From the explicit Hermite coefficients,
+\begin{align}
+ P(h)&=2^{-k}\He_{2k}(\sqrt{2h})=(-1)^k k! L_k^{-1/2}(h)
+ \label{eq:poly}\\
+ &=\sum_{\ell=0}^k
+ \frac{(-1)^\ell(2k)!}{4^\ell\ell!(2k-2\ell)!}\,h^{k-\ell}.\notag
+\end{align}
+Here $L_k^\alpha$ denotes the generalized Laguerre polynomial in the
+usual normalization \cite{DLMF}. In particular, $P(h)=RY$,
+$\E P=0$ and $q:=\E P^2=(2k)!/4^k$.
+The zeros $0<r_1<\dots<r_k$ are simple by orthogonality. Write
+\[
+ \mu=\frac1k\sum_i r_i=k-\tfrac12,\qquad
+ a=r_{k-1},\qquad b=r_k,\qquad U(h)=\abs{P(h)}^{1/k}.
+\]
+Let $d$ be the unique critical point of $P$ in $(a,b)$ and put $A=U(d)$.
+The Laguerre equation and a first energy identity are
+\begin{equation}\label{eq:ode}
+ hP''+(\tfrac12-h)P'+kP=0,\qquad
+ \left(P^2+\frac{h(P')^2}{k}\right)'=\frac{2h(P')^2}{k}.
+\end{equation}
+The identity gives $U\le A$ up to $d$, and $|P|$ decreases from $d$ to
+$b$. On the outer interval the arithmetic-geometric mean inequality gives
+\begin{equation}\label{eq:outer}
+ h-b\le U(h)\le h-\mu\qquad(h\ge b).
+\end{equation}
+
+\subsection{Convergence and the endpoint}
+Write $f(L)=F_k(RL^k)$. On putting $m=n+2$, \eqref{eq:F} reads
+\begin{equation}\label{eq:f}
+ f(L)=1+2k\sum_{m\ge2}\frac{(-1)^m\E P^m}{(m-1)(km)!}\,L^{km}.
+\end{equation}
+By shifting $h$ by $\mu$ in \eqref{eq:outer},
+\begin{equation}\label{eq:outerint}
+ \int_b^\infty \frac{U(h)^{km}}{(km)!}\rho(h)\dd h
+ \le \frac{\ee^{-\mu}\Gamma(km+1/2)}{\sqrt\pi\,(km)!}
+ \le\frac{\ee^{-\mu}}{\sqrt{\pi km}} .
+\end{equation}
+The last inequality is log-convexity of $\Gamma$ at $km$ and $km+1$.
+Using $U\le A$ on $[0,b]$ gives absolute convergence for $0\le L\le1$.
+For even $m$, restrict the moment to $b+km\le h\le b+km+1$.
+After division by $(km)!$ it is at least
+\[
+ \frac{(km)^{km}\ee^{-b-km-1}}{\sqrt{\pi(b+km+1)}\,(km)!}
+ \gg_k m^{-1}.
+\]
+Thus the terms of \eqref{eq:f} fail to tend to zero if $L>1$. This
+also proves the stated radius of convergence.

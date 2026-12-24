@@ -1,0 +1,53 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Two finite verifications for Sahi's signed cycle inequality",
+      "bytes": 14526,
+      "sha256": "2556edfe78c67fad85a4fda4f9742eff48041b56c56c75bd766b2d8b5efc3990"
+    },
+    {
+      "file": "02.md",
+      "title": "Sahi 多函数 FKG 不等式的两个特例",
+      "bytes": 2844,
+      "sha256": "bb0cc2b1eb9dd37ecd8aae24175159331ba6f3fc73b8730e01c5d31971e1ed4c"
+    }
+  ],
+  "index": "9802b697eb2157f967e5ee6701acd8df1232b9dea05739f0e70b288aa9ddeb0e",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "b61b08b7331dc227df6b68c9599d5ff1995cda18bb6dab822b44dd0a92962a49",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 6085,
+    "imports": [],
+    "tooling": [
+      "Init"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "41edb39e3c2e45c1a7497c83547d3fa853a06f6b126f048b7f0c104efc7acab7",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/SahiDigits.lean": "3ff3dd3aa014723ac87200db4773f4e9dce8401a9f61419fcb7d79578a08146b"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/fairgen.py": "862b040f57f28ad591b8d26ec75f451880d604d73e19d57e314ff82c92c33785",
+      "computations/packed5.py": "4ccd6e6d2b7ce577b17b5b96f6ce85d427345a6702b264d0632ef27adee6e8b6",
+      "computations/fair5.c": "9dcfd23cbc6071cf5cddb59771e87658889082ea03eee50257abd4fa3a67894d",
+      "computations/sahicheck.c": "e4141eb8f36b2b6d27506250dfd7201eb28db2789255464a457d6352b279ca4d",
+      "computations/triggercheck.c": "d933837e34348175dfa5602f8e010edf4d5ff5b373e14c6262556c249a0daf6a",
+      "computations/requirements.txt": "4cef508304e84c21f73cf412712165dc26e40978cb784bc08a876948b559d90d",
+      "verification/fair5out.txt": "37170c8b58aa05b01a2afcc8d291c4453e4e71422cd1a3df64bb8a71bd0d478a",
+      "verification/packed5.txt": "88067b026f9db41a9fcf3d2b72c33b36c87e693d9b0303d44d6c4d7cb8b6fc19",
+      "verification/sahicheck.txt": "389f89c818572c39c2fafce489e09ec50b57b4f5d55fbb43fa652ca126b6d90d",
+      "verification/triggercheck.txt": "9c7d915243a09709cb6b1bf9ce0a02de5d04d12a3382aad317a2e1c61428623a",
+      "scripts/verify.py": "233aad689639e7c8380d0e332c20a9a8fbf493523730ceaee9d06ddf5fd5d105",
+      "verification/SHA256SUMS": "7af3bb7fc18168fae32dac686a42079d28f2b8b0710015e9d8e55b4b94ef8be7"
+    },
+    "packed": {}
+  },
+  "guide": "9936a115aa7691026dc20ff3023aec81ff6667fd921a5305fc9ecfa5e382ba63"
+}

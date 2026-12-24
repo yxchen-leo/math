@@ -1,0 +1,99 @@
+\section{Localization and centered errors}\label{sec:local}
+Write $L=\log N$ and fix $0<a<3/16$ and $2a<b<3/8$.
+Set $\eps=L^{-b}$. For $m\in[1,N]$ and $x>0$ put
+\[
+ p=mx/N,\qquad d_i=xi/m,\qquad
+ w=x\min(1,\eps p^{-1/4}).
+\]
+The width $w$ is allowed to be large on small rectangles. Crucially
+$mw\le N\eps$. We abbreviate $Z_m(x)=S_m(d)$ with $Z_0(x)=0$.
+It has mean zero, with the first auxiliary service included.
+
+\begin{lemma}\label{lem:loc}
+For each $m,x$ as above, the probability that some maximizing cut
+in~\eqref{eq:cut} has $|g_i-d_i|>w$ at some index is at most
+$C\exp(-cL^{3/2-4b})$, with constants independent of $m,x$.
+\end{lemma}
+\begin{proof}
+Only $w<x$ needs proof. Use a mesh of at most $C L^6$ points on
+each relative axis, including both endpoints. For time take multiples
+of $1/m$ with maximum gap at most $2L^{-6}$ if $m\ge L^6$ (up to
+ceilings, a constant multiple suffices), and all slots otherwise.
+For an indicated slot $i$ and height $g_i$, bracket $i$ by
+$j_0\le i\le j_1$ in the integer mesh, and $g_i$ by $h_0\le g_i\le h_1$
+in the scaled spatial mesh. Exact mesh points can be bracketed by
+themselves. With $u=i/m$ and $v=g_i/x$, each relative rounding
+error is $O(L^{-6})$.
+
+By monotonicity the cut score is at most
+\begin{align*}
+ &\K_{(0,j_0]}([0,h_1])+\K_{(j_0,j_1]}([0,x])\\
+ &\hspace{2em}+\K_{(j_1,m]}((h_0,x])+S_{(j_1,m]}(h_0).
+\end{align*}
+The final signed term covers the forced region under height $h_0$.
+The expected upper bound is at most
+\[
+ c_N\sqrt{Np}\big(\sqrt{uv}+\sqrt{(1-u)(1-v)}+O(L^{-3})\big)
+          +O(\sqrt N\log L)
+\]
+by Lemma~\ref{lem:width}, since $\sqrt{z+\delta}\le\sqrt z+\sqrt\delta$.
+The elementary two-point inequality
+\[
+  1-\sqrt{uv}-\sqrt{(1-u)(1-v)}\ \ge\ (u-v)^2/2
+\]
+follows by Cauchy--Schwarz on the differences and sums of the two
+square-root vectors. For a violation $|u-v|>\eps p^{-1/4}$, the gap
+below the unrestricted expected optimum is at least
+$c\sqrt N L^{3/4-2b}$ for large $N$. This dominates the two error
+terms since $b<3/8$ and $c_N\le C L$.
+
+All the scores here change by at most a constant per independent mark.
+Use bounded differences at a sufficiently small constant times the
+gap bound, simultaneously for the unrestricted optimum and the
+polynomially many (in $L$) mesh scores. This gives failure probability
+at most $C\exp(-cL^{3/2-4b})$. Off this event no bracket arising from
+a violation can support a maximizing cut.
+\end{proof}
+
+\begin{lemma}\label{lem:residual}
+For some $\gamma>0$, uniformly in $0\le m\le N$, $0\le x\le1$,
+\[
+ \Pp\left\{
+ |\K_m(x)-\cm_m(x)-Z_m(x)|>C\sqrt N L^{-a}
+       \right\}\le C\exp(-c L^\gamma).
+\]
+\end{lemma}
+\begin{proof}
+Zero-area rectangles are immediate. Let $R=\K_m(x)-Z_m(x)$ and
+let $R_*$ be the maximum of $S_m(g)-S_m(d)$ over cuts in the
+deterministic band of Lemma~\ref{lem:loc}. Then $0\le R_*\le R$
+and equality holds on the localization event. By Lemma~\ref{lem:growth}
+and bounded differences, $\E R^2\le C N L^2$. Thus
+\[
+ 0\le\E R-\E R_*\le C\sqrt N L\exp(-cL^{3/2-4b})
+       =o(\sqrt N L^{-a}).
+\]
+This step controls the change in centering even though the exceptional
+event need not have probability $O(N^{-1})$.
+
+Expose the $2m$ independent marks one at a time for $R_*$. Each
+Doob martingale difference is bounded by one, since for a fixed cut
+the contribution of a mark ranges over an interval of length at
+most one, and taking a supremum preserves the bound. At slot $i$
+the mark can affect the restricted score only inside
+$[d_i-w,d_i+w]$. More precisely its conditional expectation function
+is constant off the interval, and differs from this baseline by at
+most one. If there is no exterior, the trivial variance bound suffices.
+Its conditional variance is at most $2w$. The total predictable
+variance is at most $4mw\le4N\eps$. The exponential martingale bound
+therefore gives
+\[
+ \Pp\{|R_*-\E R_*|>z\}\le
+ 2\exp\big(-c\min(z^2/(N\eps),z)\big).
+\]
+Indeed for a centered increment $Y$ bounded by one,
+$\E(e^{tY}\mid\Fs)\le\exp(Ct^2\E(Y^2\mid\Fs))$ when $|t|\le1$,
+so iteration and optimization suffice. Use $z=\sqrt N L^{-a}$ and
+Lemma~\ref{lem:loc}. We can take
+$\gamma=\min(b-2a,3/2-4b)>0$ after changing constants.
+\end{proof}

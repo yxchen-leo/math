@@ -1,0 +1,623 @@
+{
+  "completed-group-rings": {
+    "title": "完备群环的挠性",
+    "question": "代数张量积是否总是无挠？一个具体的反例与一般素数幂族分别证明到了哪一步？",
+    "records": [
+      "completed-group-ring-torsion",
+      "completed-torsion-early-manuscript"
+    ],
+    "highlights": {
+      "GroupRingTorsionClaim.counterexample": "Lean 反例取 p = 2，e = 1。这一个反例足以否定全称命题。"
+    }
+  },
+  "dyadic-products": {
+    "title": "二进乘积级数的最佳常数",
+    "question": "级数在哪些整数参数下收敛？正整数情形的最优常数及渐近振荡如何刻画？",
+    "records": [
+      "dyadic-series"
+    ],
+    "highlights": {
+      "DyadicSeriesClaim.best": "正整数参数下的最佳一致常数",
+      "DyadicSeriesClaim.fluctuation": "两个渐近极值的数值界及不收敛性"
+    }
+  },
+  "planar-cosine-sums": {
+    "title": "平面余弦和的极值与取到性",
+    "question": "允许零权重且 N ≥ 3 时，下确界最大是多少？每个最优配置都取到它吗？",
+    "records": [
+      "planar-cosine-sums"
+    ],
+    "highlights": {
+      "PlanarCosineSumsClaim.optimum": "最优下确界为 −√3/2",
+      "PlanarCosineSumsClaim.attainment": "每个最优配置都取到最小值",
+      "PlanarCosineSumsClaim.no_minimum": "一般配置可能没有最小值"
+    }
+  },
+  "skew-hilbert": {
+    "title": "有限斜 Hilbert 矩阵的谱边缘",
+    "question": "算子范数趋近 π 的速度是多少？它与特征值的最大虚部有什么关系？",
+    "records": [
+      "skew-hilbert-norm"
+    ],
+    "highlights": {
+      "SkewHilbertClaim.norm_limit": "n (π − ‖Hₙ‖) / log n 趋于 2/π",
+      "SkewHilbertClaim.spectral_edge": "范数等于特征值的最大虚部"
+    }
+  },
+  "dyadic-four-cycles": {
+    "title": "二进四环的局部障碍",
+    "question": "带符号展开如何用于四环的局部比较？固定边宽分配后的最小代价是多少？",
+    "records": [
+      "dyadic-four-cycles",
+      "four-cycle-comparison-note"
+    ],
+    "highlights": {
+      "CycleComparison.exists_digits": "可脱离四环问题复用的整数展开",
+      "FourCyclesClaim.equivalence": "局部二进下界等价于交叉规则的否定",
+      "CycleComparison.Fixed.optimal": "当 N = u + v 时，固定分配的最小项数为 2^(2 max(u,v))。",
+      "CycleComparison.Fixed.wide_optimal": "当 N ≥ 2 min(u,v) 时，最小项数为 2^(2(N−min(u,v)))。"
+    }
+  },
+  "pattern-avoidance": {
+    "title": "排列规避与生成函数",
+    "question": "同时规避 1234 和 1324 的排列计数能否满足非平凡的多项式系数线性递推？",
+    "records": [
+      "permutation-non-d-finiteness"
+    ],
+    "highlights": {
+      "PermutationAvoidanceClaim.not_d_finite": "在任意特征零域上排除 D 有限性",
+      "PermutationAvoidanceClaim.no_field_recurrence": "也排除仅从某项起成立的线性递推"
+    }
+  },
+  "polynomial-lobes": {
+    "title": "多项式波瓣中的三角形",
+    "question": "正面积比取遍哪个区间？上确界能否取到？",
+    "records": [
+      "polynomial-lobe-triangles"
+    ],
+    "highlights": {
+      "LobeTrianglesClaim.range": "正面积比的取值范围",
+      "LobeTrianglesClaim.not_attained": "上确界不能取到"
+    }
+  },
+  "lattice-triangle-records": {
+    "title": "格点三角形的严格纪录",
+    "question": "按首个纪录为 0 的约定，从第 33 个纪录起是否都能被 6 整除？",
+    "records": [
+      "record-lattice-triangles"
+    ],
+    "highlights": {
+      "LatticeTriangles.records_infinite": "严格纪录有无穷多个。",
+      "RecordTriangleClaim.initialRecords": "有限核验覆盖 0 至 105 的射线计数纪录。",
+      "LatticeTriangles.strict_comparison": "每个不小于 106 且不被 6 整除的面积，都有一个更小的正的 6 的倍数，计数严格更大。",
+      "LatticeTriangles.record_conjectures": "互素于 6 的纪录只有 5，且它是第五个纪录。从第三十三个纪录开始，所有纪录都被 6 整除。",
+      "LatticeTriangles.indexed_records": "从 0 开始编号的版本也已无条件证明。"
+    }
+  },
+  "discrete-entropy": {
+    "title": "离散熵的上下界",
+    "question": "线性像、分组与加权和怎样改变熵？熵如何用于张量的渐近谱和单调函数不等式？",
+    "records": [
+      "circulant-entropy",
+      "smooth-renyi-grouping",
+      "weighted-bernoulli-entropy",
+      "entropy-and-the-asymptotic-spectrum",
+      "sahi-five-bit-inequality"
+    ],
+    "highlights": {
+      "CirculantClaim.conditional_bound": "满足行数条件时，平均条件熵至少为 n/10 比特",
+      "SmoothGroupingClaim.optimum": "固定平滑水平下的最优分组系数"
+    }
+  },
+  "bethe-permanents": {
+    "title": "Bethe permanent 与有限覆盖",
+    "question": "哪些支撑条件能推出覆盖不等式及其等号判据？哪些推导需要另一个阶数的界？",
+    "records": [
+      "constant-margin-matrix-inequality"
+    ],
+    "highlights": {
+      "Margin.evaluated_small": "正阶数至多为 2 时的取值不等式和等号条件",
+      "Margin.evaluated_sharp": "一般阶数的此项推导以 sharp 条件为前提"
+    }
+  },
+  "trace-inequalities": {
+    "title": "矩阵迹不等式的等号与余项",
+    "question": "正半定矩阵的迹有哪些最优界？不同不等式中的取等条件如何区分？",
+    "records": [
+      "trace-tilting-inequality",
+      "positive-trace-early-note"
+    ],
+    "highlights": {
+      "TraceTiltingClaim.equality": "在题设下，等号成立当且仅当 (CAC)(CBC) = 0",
+      "TraceTiltingClaim.commutator_bound": "含交换子余项的加强式"
+    }
+  },
+  "dyadic-traces": {
+    "title": "二的幂上的可定义迹",
+    "question": "环境结构中的无参数公式能否在二的非负整数次幂上定义新的迹？",
+    "records": [
+      "powers-of-two-traces"
+    ],
+    "highlights": {
+      "PowersOfTwoClaim.conservative": "否定原题中的存在性断言",
+      "PowersOfTwoClaim.withParameters": "允许有限复参数时的加强结论"
+    }
+  },
+  "oeis-a279609": {
+    "title": "A279609 的单调性与黎曼猜想",
+    "question": "原序列单调不减与 RH 有什么关系？按 2 的幂缩放后是否仍单调？",
+    "records": [
+      "oeis-a279609-rh"
+    ],
+    "highlights": {
+      "A279609Registry.criteria": "已证明原序列的判据与 RH 等价，二者的真值仍未知",
+      "A279609Registry.shifted": "删去任意固定有限前缀后，单调性仍等价于 RH",
+      "A279609Registry.robin_criterion": "非严格 Robin 界 H3 与 RH 等价",
+      "A279609Registry.first_scaled_drop": "从首项开始缩放后首次下降在第 24 项到第 25 项，Lean 下标为 23 到 24",
+      "A279609Registry.deficit": "同一对位置上的原序列严格增加"
+    }
+  },
+  "octahedral-numbers": {
+    "title": "Pollock 八面体数问题",
+    "question": "七个八面体数的表示从哪里开始能全部取正？全范围证明中的哪些条件由计算和论文处理？",
+    "records": [
+      "pollock-octahedral-conjecture"
+    ]
+  },
+  "additive-number-theory": {
+    "title": "加法表示与例外集",
+    "question": "在下标、数形或加数受限时，哪些整数有表示？如何区分有限搜索与一般估计？",
+    "records": [
+      "practical-polygonal-sums",
+      "oeis-a000330-signed-indices",
+      "erdos-325-power-lifting",
+      "practical-triangular-exceptions"
+    ]
+  },
+  "algebraic-geometry": {
+    "title": "行列式簇与对称微分",
+    "question": "符号行列式的 ζ 函数次数能有多大？一般型曲面的对称微分能有多少？",
+    "records": [
+      "symbolic-determinant-zeta-degrees",
+      "symmetric-differentials-on-surfaces"
+    ]
+  },
+  "algebraic-number-theory": {
+    "title": "仿射格的素元与代数极限",
+    "question": "平移格中何时存在素元？单位根上的乘积方程能有哪些极限？",
+    "records": [
+      "affine-lattice-primes",
+      "roots-of-unity-product-limits"
+    ]
+  },
+  "analysis-and-convolution": {
+    "title": "卷积、伸缩与积分算子",
+    "question": "卷积后能否恢复函数？具有共同移动截点的核如何分解？零点会妨碍哪一步？",
+    "records": [
+      "compact-convolution-identification",
+      "continuous-factors-with-a-common-cut",
+      "peng-cubic-convolution"
+    ]
+  },
+  "analytic-continuation": {
+    "title": "Hermite 矩级数的延拓",
+    "question": "延拓后如何判断函数值严格为正？",
+    "records": [
+      "hermite-moment-continuation"
+    ]
+  },
+  "analytic-number-theory": {
+    "title": "临界带内的有限高度问题",
+    "question": "在给定正有理高度内，判断是否出现临界线外零点与解决 RH 有什么区别？",
+    "records": [
+      "zeta-bounded-height-decision"
+    ]
+  },
+  "approximation-theory": {
+    "title": "三角波的最佳控制多项式",
+    "question": "最优三角多项式如何构造？插值节点的参数如何变化？",
+    "records": [
+      "triangular-wave-majorants"
+    ]
+  },
+  "arithmetic-orbits": {
+    "title": "整数递推与轨道相遇",
+    "question": "轨道何时相遇、回到零或再次出现指定事件？哪些有限判定能推广到所有初值？",
+    "records": [
+      "oeis-a177356-rumor-orbits",
+      "oeis-a262922-period-descent",
+      "oeis-a269304-coalescence",
+      "oeis-a351871-orbit-shifts",
+      "oeis-a377027-multiplicity",
+      "oeis-a399492-frequency-tails",
+      "signed-difference-arrays",
+      "oeis-a364969-prefix-counts",
+      "oeis-a276770-stationary-orbits",
+      "oeis-a248035-totient-bound",
+      "linear-bound-arithmetic-marks"
+    ]
+  },
+  "banach-spaces": {
+    "title": "Banach 空间、张量与局部纤维",
+    "question": "弱收敛、商映射和正则点的局部结构分别能控制哪些对象？",
+    "records": [
+      "norming-tensors-into-the-plane",
+      "completely-continuous-quotients",
+      "weak-limits-of-elementary-tensors",
+      "local-regular-fibres"
+    ]
+  },
+  "combinatorial-games": {
+    "title": "反常规则下的八进制博弈",
+    "question": "无合法走法的一方获胜时，如何判别局面并计算等价类？",
+    "records": [
+      "misere-octal-outcomes"
+    ]
+  },
+  "consecutive-products": {
+    "title": "连续整数与素因子重数",
+    "question": "连续整数乘积中哪些素因子只出现一次？重数、最小公倍数与完全幂会带来哪些限制？",
+    "records": [
+      "erdos-137-simple-prime-factors",
+      "erdos-366-adjacent-powerful",
+      "lcm-consecutive-sums",
+      "oeis-a076427-fixed-gap"
+    ]
+  },
+  "convex-and-integral-geometry": {
+    "title": "平均曲率与紧集投影",
+    "question": "平移平均曲率不等式如何控制紧集的投影？",
+    "records": [
+      "shifted-mean-curvature"
+    ]
+  },
+  "digital-arithmetic": {
+    "title": "数位、同余与出现顺序",
+    "question": "二进制借位、十进制相邻数位和素数幂同余能确定哪些出现模式？",
+    "records": [
+      "oeis-a224242-xor-borrows",
+      "oeis-a335898-adjacent-pairs",
+      "oeis-a380494-prime-order",
+      "oeis-a324296-decimal-powers",
+      "multipartite-coefficient-congruences"
+    ]
+  },
+  "discrete-geometry": {
+    "title": "格点、圆与铺砌",
+    "question": "点集决定多少个圆？覆盖、距离和铺砌条件如何限制点与边的数目？",
+    "records": [
+      "separated-lattice-covers",
+      "erdos-506-circles",
+      "signed-product-configurations",
+      "oeis-a288249-local-frame",
+      "convex-two-tile-sparsity",
+      "spherical-grid-seams"
+    ]
+  },
+  "distinct-partitions": {
+    "title": "严格分拆的同余与整除",
+    "question": "严格分拆数有哪些模幂表示？移动窗口与相邻分拆数的整除问题有何差别？",
+    "records": [
+      "distinct-partitions-residues",
+      "distinct-partitions-windows",
+      "distinct-partitions-second-conjecture"
+    ]
+  },
+  "embedding-topology": {
+    "title": "嵌入、浸入与微分同胚",
+    "question": "何时能把小纤维映射形变成嵌入？维数、边界和局部平坦性分别起什么作用？",
+    "records": [
+      "klee-second-embedding",
+      "locally-injective-cw-maps",
+      "small-fibres-and-embeddings",
+      "disk-diffeomorphism-components",
+      "small-fibre-disk-homotopy",
+      "tame-immersion-approximation",
+      "projective-product-coincidences",
+      "pl-disks-in-four-space"
+    ]
+  },
+  "exterior-mass": {
+    "title": "外积的质量与坐标分解",
+    "question": "正交子空间上的外积质量如何估计？反例的坐标分解代价有多小？",
+    "records": [
+      "exterior-product-mass",
+      "filtered-coordinate-decompositions"
+    ]
+  },
+  "extremal-graphs": {
+    "title": "图与超图的极值和重构",
+    "question": "团横截、路径覆盖、正则诱导子图、Kempe 换色与稀疏三元边分别受哪些数量限制？",
+    "records": [
+      "erdos-151-clique-transversals",
+      "rank-three-path-covers",
+      "regular-kempe-changes",
+      "eight-triples-eleven-points",
+      "levy-regular-graphons"
+    ]
+  },
+  "finite-designs": {
+    "title": "差集与组合设计",
+    "question": "循环差集和区组着色的代数障碍能排除哪些参数？",
+    "records": [
+      "cyclic-plane-twelve",
+      "punctured-johnson-colouring"
+    ]
+  },
+  "finite-group-structure": {
+    "title": "有限群的结构与计数",
+    "question": "群的阶与表示如何限制同构类、元素阶和对偶不变量？",
+    "records": [
+      "gassmann-mixed-tensor-products",
+      "permutation-element-orders",
+      "erdos-1160-group-counts",
+      "boolean-interval-products",
+      "finite-group-order-density",
+      "jucys-murphy-laplacian"
+    ]
+  },
+  "flow-regularity": {
+    "title": "流、作用与轨道提升",
+    "question": "有界轨道的向量场是否具有 Baire 性质？连续作用如何光滑化，轨道如何提升？",
+    "records": [
+      "non-baire-flows-in-three-dimensions",
+      "non-baire-bounded-flows",
+      "smoothing-open-surface-flows",
+      "smoothing-one-dimensional-actions",
+      "hopf-trajectory-lifts",
+      "aperiodic-flows-with-equilibria"
+    ]
+  },
+  "four-manifolds": {
+    "title": "四维流形与 Hermitian 型",
+    "question": "Laurent 环上的二元型如何用于四维流形的分类与浸入？",
+    "records": [
+      "binary-hermitian-forms-and-immersions"
+    ]
+  },
+  "gaussian-fields": {
+    "title": "随机平面波的零集",
+    "question": "零线长度在哪两种尺度上波动？如何控制紧性？",
+    "records": [
+      "random-plane-wave-fluctuations"
+    ]
+  },
+  "gegenbauer-turan": {
+    "title": "Gegenbauer 多项式的 Turán 行列式",
+    "question": "平移后的每个系数是否非负？对所有阶同时成立的平移下界能有多强？",
+    "records": [
+      "gegenbauer-turan-optimal-shifts",
+      "gegenbauer-turan-positivity"
+    ]
+  },
+  "geometric-constructions": {
+    "title": "特殊曲线与作图",
+    "question": "加入螺线、绕线器或割圆曲线后能作出哪些数？双心多边形又受何种限制？",
+    "records": [
+      "spirals-and-winders",
+      "constructible-bicentric-polygons",
+      "hippias-quadratrix"
+    ]
+  },
+  "graph-enumeration": {
+    "title": "图的计数、生成树与临界群",
+    "question": "递推何时等于实际图计数？图的对称性如何限制生成树数和临界群？",
+    "records": [
+      "oeis-a307804-graph-recurrences",
+      "cyclic-sandpile-groups",
+      "gillibert-tree-divisibility"
+    ]
+  },
+  "hopf-algebras": {
+    "title": "Hopf 代数的余理想",
+    "question": "小相对指数下迹根基是否消失？不同余理想投影的距离能有多小？",
+    "records": [
+      "coideal-projection-gaps"
+    ]
+  },
+  "integer-partitions": {
+    "title": "整数分拆与等和分块",
+    "question": "怎样排除分拆数是完全幂？有界支撑的单调整数列能否等和分块？",
+    "records": [
+      "partition-powers-31-100",
+      "monotone-equal-sum-blocks"
+    ]
+  },
+  "lattice-growth": {
+    "title": "格点增长与吸收游走",
+    "question": "两个增长角最早何时接触？相应 Pascal 游走的整数秩如何决定？",
+    "records": [
+      "oeis-a194697-dyadic-rows"
+    ]
+  },
+  "laurent-factorization": {
+    "title": "Laurent 矩阵的方阵谱因子",
+    "question": "正定性和单位行列式在二变量与五变量中分别能保证什么？",
+    "records": [
+      "five-variable-laurent-obstruction",
+      "two-variable-laurent-factor"
+    ]
+  },
+  "logarithm-independence": {
+    "title": "对数的代数独立性及其推论",
+    "question": "对数矩阵、比值、幂及指数的独立性和超越性分别使用哪些外部输入？",
+    "records": [
+      "logarithm-matrix-structural-rank",
+      "reciprocal-logarithm",
+      "ratios-of-prime-logarithms",
+      "powers-of-prime-logarithms",
+      "prime-powers-and-irrational-logarithms"
+    ]
+  },
+  "logarithmic-integrals": {
+    "title": "对数积分与周期",
+    "question": "几何体积、调节子和对数正弦积分之间如何换算？哪些步骤仍依赖周期猜想？",
+    "records": [
+      "logarithmic-cosine-degrees",
+      "spherical-volume-integrals",
+      "weighted-log-sine-moments",
+      "rogers-dilogarithm-degrees",
+      "clausen-separation"
+    ]
+  },
+  "manifold-topology": {
+    "title": "流形、群作用与奇异集",
+    "question": "特征数和圆周作用如何区分八维流形？商空间的奇异集有哪些局部结构？",
+    "records": [
+      "reversible-chiral-eight-manifolds",
+      "semifree-nonsmoothable-manifolds",
+      "orbifold-singular-subspace"
+    ]
+  },
+  "matrix-structure": {
+    "title": "矩阵分解与不等式",
+    "question": "局部代数关系、分解和对称性如何用于矩阵压缩、均值和等号分类？",
+    "records": [
+      "oeis-a228143-generators",
+      "constant-margins-order-five",
+      "two-output-matrix-compression",
+      "nodal-companion-spans",
+      "caro-graswald-odd-sums"
+    ]
+  },
+  "maxwell-equilibria": {
+    "title": "Maxwell 平衡点问题",
+    "question": "电荷位置与尺度如何影响平衡点数？哪些辅助估计已被反例排除？",
+    "records": [
+      "maxwell-equilibria"
+    ]
+  },
+  "measurable-triangles": {
+    "title": "可测集中的指定面积三角形",
+    "question": "平面可测集的面积要多大，才能保证存在三个点构成面积恰为 T 的三角形？",
+    "records": [
+      "triangles-of-prescribed-area"
+    ]
+  },
+  "permutation-enumeration": {
+    "title": "排列的循环间隔",
+    "question": "同一循环中的标签两两相隔至少 d 时有多少个排列？",
+    "records": [
+      "separated-permutation-cycles"
+    ]
+  },
+  "pointed-curves": {
+    "title": "带标记曲线上的幂与覆盖",
+    "question": "指定标记点和分歧型后，哪些幂能给出覆盖？如何计算精确幂的数目？",
+    "records": [
+      "genus-two-sixteen-sheeted-covers",
+      "exact-powers-on-pointed-curves"
+    ]
+  },
+  "prime-patterns": {
+    "title": "素数模式与筛法",
+    "question": "有限区间、带重数素因子和、有符号筛和分别能够控制到什么范围？",
+    "records": [
+      "oeis-a006512-sieve-reductions",
+      "erdos-287-prime-intervals",
+      "coprime-prime-factor-sums"
+    ]
+  },
+  "quadratic-density": {
+    "title": "二次型的值集与表示密度",
+    "question": "哪些局部值集决定密度？相对密度达到多大时，一个固定像就能覆盖整条等差数列？",
+    "records": [
+      "ternary-quadratic-density",
+      "dyadic-quadratic-value-sets",
+      "regular-ternary-progressions"
+    ]
+  },
+  "random-matrices": {
+    "title": "随机矩阵、张量与博弈",
+    "question": "随机符号、子张量平均和零和博弈的最优支撑分别满足哪些界？",
+    "records": [
+      "dense-random-subtensors",
+      "random-zero-sum-support",
+      "bormann-random-sign-theta"
+    ]
+  },
+  "random-media": {
+    "title": "随机介质中的路径",
+    "question": "高密度平面首达渗流的路径需要多少步？",
+    "records": [
+      "poisson-hop-counts"
+    ]
+  },
+  "riemannian-geometry": {
+    "title": "黎曼度量、曲率与孤立子",
+    "question": "如何选择度量和等距嵌入？曲率积分、接触角与局部存在性有哪些限制？",
+    "records": [
+      "geodesic-slices-and-contact-angles",
+      "smooth-selection-of-isometric-embeddings",
+      "spherical-conformal-factors",
+      "complete-almost-solitons",
+      "conformal-scalar-mass"
+    ]
+  },
+  "spectral-operators": {
+    "title": "谱、算子与特征函数",
+    "question": "谱带边、算子代数的乘法、移动边界和自由能分别能如何估计？",
+    "records": [
+      "hofstadter-fixed-energies",
+      "calkin-unitary-product",
+      "spherical-cap-zero-extension",
+      "diagonal-sign-free-energy"
+    ]
+  },
+  "stationary-processes": {
+    "title": "随机过程、不变测度与位移",
+    "question": "不同初值能否产生不同平稳律？退出前的位移、占用时间和计数波动如何控制？",
+    "records": [
+      "ballistic-deposition",
+      "markov-set-spatial-counts",
+      "brownian-intrinsic-displacement",
+      "inward-walk-counterexample",
+      "diffusion-occupation-time"
+    ]
+  },
+  "stern-moments": {
+    "title": "Stern 树的增长率与 Hankel 行列式",
+    "question": "增长率能否表示为测度的矩？非零 Hankel 行列式出现得有多频繁？",
+    "records": [
+      "stern-hankel-density",
+      "stern-diatomic-growth-moments"
+    ]
+  },
+  "tensor-geometry": {
+    "title": "张量秩、谱与网络",
+    "question": "不同底域和变换类别下，切空间、半稳定性与网络结构如何限制张量的转换？",
+    "records": [
+      "three-slice-secant-dimensions",
+      "tensor-restriction-over-rings",
+      "tensor-support-notes",
+      "friedland-small-coordinates",
+      "integral-group-tensor-networks",
+      "semistability-tensor-product"
+    ]
+  },
+  "word-codes": {
+    "title": "有限极大码的交换等价",
+    "question": "每个有限极大码都能重排成前缀码吗？检查有界大小的子码能否识别全部障碍？",
+    "records": [
+      "commutative-equivalence-maximal-codes"
+    ]
+  },
+  "young-diagrams": {
+    "title": "Young 图、维数与标准基",
+    "question": "怎样平衡对角钩、估计最大维数，并控制扩张数和标准基展开系数？",
+    "records": [
+      "young-diagonal-hooks",
+      "young-schur-maxima",
+      "young-extension-counts",
+      "narrow-polytabloid-coefficients"
+    ]
+  },
+  "arithmetic-tensor-geometry": {
+    "title": "算术张量几何与树谱",
+    "question": "展平秩相同的张量有何区别？边秩至多二的三价树上，四份投影如何给出谱值并控制特化损失？",
+    "records": [
+      "tree-spectra-and-heights",
+      "two-errors-in-tensor-conversion"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Peng 的锐三次卷积不等式的条件结果与待补步骤",
+      "bytes": 8042,
+      "sha256": "a34bb03ca2b5df4cbafc2f73f994bc972ad78924705db8f3c0f3cc2e71598ffa"
+    },
+    {
+      "file": "02.md",
+      "title": "关于 Peng 问题的两个障碍和奇点几何",
+      "bytes": 3911,
+      "sha256": "78064eb41c7cb540145d5fb868ae99de3d9b56cf7d66fa06431d1a3d577aa4a2"
+    }
+  ],
+  "index": "db77dbfd3aea6f0ae472d0fa1e34f79d50ea6be67a6b6a013584716cfbfda46b",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3f18b677f8bc81f1ff327a1fbad4be1b762cc85e320bf4f807aee2409f6c7d54",
+    "lean": 1,
+    "module_headers": 1,
+    "bytes": 6908,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "32abf766357aa91c9f03703e45b42109c5cb0735ea179e7770a6aa489e6fbdf0",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "PengIdentity.lean": "dd6f0e6199469b33ac791bc9786768d837c9853b1fe67e9007a4a131272c6e9c",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "check.py": "67d64c746759890f8577161619aee1cc9572f15f17b1f92541141d12aed72c9d",
+      "check_obstruction.py": "2805b03364b285ac42443b2bdb3232accf034573114560ad5ed555fc7b5b631f"
+    },
+    "packed": {}
+  },
+  "guide": "b8b81b8af590b75ef5848940ada96021365e5e67b069a23da2171a5b3f087dc6"
+}

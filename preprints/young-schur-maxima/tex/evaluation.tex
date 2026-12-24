@@ -1,0 +1,76 @@
+\section{Evaluation of the constants}\label{sec:eval}
+
+The estimates for the maxima require only the convergent series
+\eqref{eq:limits}. To evaluate $d$ accurately it is useful to
+sum over the window lengths first. The resulting series has a
+geometrically decreasing tail.
+
+\begin{proposition}\label{prop:d}
+For every $k\ge1$,
+\begin{equation}\label{eq:cot}
+ I_k=\frac{4k^2}{\pi^2}-\frac{2k}{\pi}\cot\frac{\pi}{2k}.
+\end{equation}
+If $R\ge1$ and
+\begin{equation}\label{eq:series}
+ d_R=\frac{4\log\pi}{\pi^2}
+  +\sum_{r=1}^{R}\big(\zeta(2r)-1\big)
+     \sum_{j=0}^{r-1}\frac{2\zeta(2j+2)}{\pi^2 4^j(r-j)},
+\end{equation}
+then $0<d-d_R\le 4/(9\cdot4^R)$.
+\end{proposition}
+
+\begin{proof}
+On each interval $(j/k,(j+1)/k)$ the second derivative of $F(ku)$
+is $-2k^2$. Its first derivative jumps by $2k$ at the interior
+division points. Integrating \eqref{eq:coeff} twice by parts,
+using $F(0)=F(k)=0$, gives
+\[
+ I_k=\frac{4k^2}{\pi^2}
+       -\frac{2k}{\pi}\sum_{j=1}^{k-1}\sin(\pi j/k).
+\]
+The finite geometric sum of the complex exponentials gives
+\eqref{eq:cot}. In particular $I_1=4/\pi^2$.
+By the partial fractions for the cotangent
+\cite[(4.22.3)]{DLMF}, with $z=\pi/(2k)$,
+\[
+ I_k=\frac{1/z-\cot z}{z}
+   =2\sum_{a\ge1}\frac{1}{a^2\pi^2-z^2}
+   =\sum_{j\ge0}\frac{2\zeta(2j+2)}{\pi^2 4^j k^{2j}} .
+\]
+Multiplication by $c_k=\sum_{b\ge1} k^{-2b}/b$ for $k\ge2$
+and reordering nonnegative terms with $r=b+j$ gives
+\eqref{eq:series} in the limit. The inner sum is bounded by
+$2\zeta(2)\sum_{j\ge0}4^{-j}/\pi^2=4/9$. Also,
+\[
+ \zeta(2r)-1\le 4^{-r}+\int_2^\infty x^{-2r}\dd x
+             \le 3\cdot4^{-r}.
+\]
+The geometric tail gives the asserted error.
+\end{proof}
+
+We give details of the precision needed for the decimal values in
+Section~1. With $R=120$, rational bounds in \eqref{eq:series} give
+\begin{align*}
+ 0.70034234613444866567 &<d<0.70034234613444866568,\\
+ 0.18319096402555771645 &<d_{\rm s}<0.18319096402555771646.
+\end{align*}
+The following arithmetic suffices to reproduce the inequalities.
+Use the Bernoulli numbers $B_j$ given by $B_0=1$ and
+$\sum_{i=0}^{j}\binom{j+1}{i}B_i=0$ for $j\ge1$.
+Evaluate $\zeta(2j)$ as
+$|B_{2j}|(2\pi)^{2j}/(2(2j)!)$ by \cite[(25.6.2)]{DLMF}.
+Bound $\pi=16\arctan(1/5)-4\arctan(1/239)$ by the alternating
+series with $160$ and $161$ terms. For $\log 2$ and $\log\pi$
+use
+\[
+ \log 2=2\operatorname{artanh}(1/3),\qquad
+ \log\pi=2\log 2-2\operatorname{artanh}((4-\pi)/(4+\pi)).
+\]
+For $0\le x<1$ the tail of $2\operatorname{artanh}x$ after
+$160$ terms is at most $2x^{321}/(321(1-x^2))$.
+Use the consecutive multiples of $10^{-104}$ bracketing $\sqrt2$
+by integer square root. One may round outwards to the same grid
+after each positive series term in the logarithms, each evaluation
+of an even zeta value, and each outer addition in \eqref{eq:series}.
+Adding the tail in Proposition~\ref{prop:d} to the upper endpoint
+and applying \eqref{eq:limits} then gives the displayed bounds.

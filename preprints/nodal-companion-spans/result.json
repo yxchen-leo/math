@@ -1,0 +1,28 @@
+{
+  "slug": "nodal-companion-spans",
+  "title": "Square lifts and nodal companion spans",
+  "short_title": "Square lifts and nodal companion spans",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A counterexample refutes the designated H2 in the auxiliary space of Example 2. The notes give a factorization criterion for two-factor monomials at a node.",
+  "summary_zh": "反驳例二辅助空间中的指定 H2，并在结点参数下给出两因子单项式的分解判据。",
+  "coverage": "反证和更一般的书面判据分别处理。原多项式是否张成整个多项式环仍未由此确定。",
+  "references": {
+    "problem": "MO 330240",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "ac4eee9b55142e8f7c9e2c45a9dee5faeb9bf06f",
+        "branch": "codex/research-mo-330240"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/nodal-companion-spans/notes/01.md",
+    "materials": "preprints/nodal-companion-spans/materials.json"
+  }
+}

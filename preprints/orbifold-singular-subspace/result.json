@@ -1,0 +1,28 @@
+{
+  "slug": "orbifold-singular-subspace",
+  "title": "The singular subspace of a topological three-orbifold",
+  "short_title": "The singular subspace of a topological three-orbifold",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Under the stated properly discontinuous action hypotheses, the singular subspace of the quotient of a topological three-manifold has a locally finite CW structure of dimension at most two in its subspace topology.",
+  "summary_zh": "在文中的真不连续作用条件下，证明三维拓扑流形商的奇异子空间在其子空间拓扑下有至多二维的局部有限 CW 结构。",
+  "coverage": "只回答第二问，允许非紧和不可定向情形。整个商空间的三角剖分另需论证。",
+  "references": {
+    "problem": "MO 420360",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "f79e743878bc555ab23bfeb6f071a65893b4af05",
+        "branch": "codex/research-mo-420360"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/orbifold-singular-subspace/notes/01.md",
+    "materials": "preprints/orbifold-singular-subspace/materials.json"
+  }
+}

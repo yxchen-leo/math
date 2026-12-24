@@ -1,0 +1,121 @@
+\section{The loss from switching one entry}\label{sec:switch}
+
+In Section~\ref{sec:cover} we doubled the margins while keeping the
+order fixed. Here we double the order and keep the margins fixed.
+This distinction lets us use a single exchange to detect strictness.
+We first record which counts the exchange can distinguish.
+
+\begin{lem}\label{lem:counts}
+Fix a position $e$ of $B$ and put $b=b_e$. As $A$ ranges over
+the splits of $B$, the possible values of $a_e$ are exactly the
+integers in
+\[
+ \big[\max\{0,M-(N-b)\},\,\min\{M,b\}\big].
+\]
+If $0<b<N$, there are at least two such integers.
+\end{lem}
+\begin{proof}
+The bounds follow from $0\le a_e\le b$ and
+$0\le M-a_e\le N-b$. Use the permutation layers
+of~\eqref{eq:draw}. Exactly $b$ layers use $e$. For any integer
+$t$ in the interval choose $t$ of these and $M-t$ of the others.
+Their sum is a split with $a_e=t$. If $0<b<N$, both $0$ and
+$M-(N-b)$ are strictly below $\min\{M,b\}$, since $0<M<N$.
+\end{proof}
+
+Take two copies of the row set and two of the column set. Start
+with a block diagonal matrix with two copies of $B$. At $e=(i,j)$
+move both copies of $b_e$ to the opposite sheet of column $j$,
+leaving the row indices unchanged. In block notation, with $E$
+zero except for $E_{ij}=b_e$, this gives
+\[
+ \widehat B=\begin{pmatrix} B-E&E\\ E&B-E\end{pmatrix}
+       \in\cD_{2k,N}.
+\]
+A split of $\widehat B$ assigns counts to the two copies of every
+entry. At $e$ the two counts must agree. Indeed, read the counts
+from the first sheet of rows as a matrix $A$. Its row sums are
+$M$ and all column sums except possibly column $j$ are $M$.
+The total $kM$ forces the last column sum too. Column $j$ on the
+first sheet of $\widehat B$ receives the count at $e$ from the
+second sheet, so this count equals $a_e$. The same reasoning
+gives a split $D$ on the second sheet. Conversely, any two
+splits with $a_e=d_e$ give a split of $\widehat B$ by exchanging
+just those two entries.
+
+By~\eqref{eq:rowmass} the normalized weight of the resulting
+split is $w_B(A)w_B(D)$. The zero blocks introduce only factors
+$L(0,0)=1$, and the normalizing factor is $C^{-4k}$. Hence
+\begin{equation}\label{eq:loss}
+ Z(B,M)^2-Z(\widehat B,M)
+   =\sum_{\substack{A,D\ {\rm splits\ of}\ B\\a_e\ne d_e}}
+       w_B(A)w_B(D).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+If $B$ is a scaled permutation matrix, its only split has weight
+one. Otherwise some entry $e$ satisfies $0<b_e<N$. By
+Lemma~\ref{lem:counts} there are splits with different counts at
+$e$, so at least two ordered pairs occur in~\eqref{eq:loss}.
+By~\eqref{eq:rowlower}, $U_i(A)\ge C$ in every row of every
+split, whence $w_B(A)\ge C^{-k}$. It follows that
+\begin{equation}\label{eq:switch}
+ Z(B,M)^2\ge Z(\widehat B,M)+2C^{-2k}.
+\end{equation}
+Everything up to this point holds without a previous coefficient
+bound. We now use \texttt{HKV.coefficientwise} from~\cite{Prior}
+on the particular matrix $\widehat B$. Equation~\eqref{eq:profile}
+in order $2k$ gives $Z(\widehat B,M)\ge1$. This proves the gap.
+\end{proof}
+
+In particular, the assertion of Corollary~\ref{cor:point} holds for
+all orders and all positive $u,v$ once we use this prior result.
+The same proof works, since every supported exponent matrix that
+is not a scaled permutation contributes strictly to the difference.
+The support condition includes the case of no perfect matching,
+when both sides vanish.
+
+\subsection*{Attribution and verification}
+Navin K.~\cite{MO} posed the question. The general non-strict
+coefficient inequality in~\cite{Prior} predates this work.
+We make no claim of priority for the inequality or its equality cases.
+
+On the Left to Solve board~\cite{board}, \texttt{mariebks} gave the
+normalization in note 2653743, discussed $2M=N$ in notes 2653743
+and 2653756, and described the one-entry exchange and conservation
+argument in notes 2512019 and 2512496. Equations~\eqref{eq:loss}
+and~\eqref{eq:switch} use this exchange. The quantitative estimate
+also uses the individual weight bound from Proposition~\ref{prop:massrow}
+and the range of counts in Lemma~\ref{lem:counts}.
+The notes of \texttt{yuka30240} discuss binary contraction
+(2502968, citing 2386522), the case $m=2$ (2502982 and 2504269),
+a bound in terms of the girth (2503600) and omissions at a
+single vertex (2762309). The last note gives the non-strict
+complement product inequality in the proof of
+Proposition~\ref{prop:massrow}. Lemma~\ref{lem:strip} gives a proof
+on a larger domain and characterizes equality.
+The author's notes~\cite{steps} concern matching groups on a
+forest (2811255), order three (2811937), the general threshold
+(2812628) and order four (2812649).
+
+Chen Yanxi used OpenAI Codex (model \texttt{gpt-6.3-astra}) for
+mathematical development, computation, Lean proofs and preparation
+of this manuscript. The two programs in Section~\ref{sec:finite}
+check the finite inequalities and counts. The accompanying
+Lean~4.35.0 project proves~\eqref{eq:profile}, the cases $k=1,2$
+of Theorem~\ref{thm:main}, selected scalar estimates and
+the results of Section~\ref{sec:row}. It also proves
+Lemma~\ref{lem:counts}, the switching identity and the loss
+bound~\eqref{eq:switch}. The general equality criterion in that
+project takes the doubled-order comparison as a hypothesis.
+
+A separate Lean~4.33.1 check applies the earlier
+theorem~\cite{Prior} to discharge that hypothesis. It verifies
+Theorem~\ref{thm:gap} in all orders, the equality criterion for
+expected lift permanents and convergence of the roots to the
+infimum of every positive tail. The identification of this limit
+with the variational expression~\eqref{eq:objective} uses the
+literature cited in Section~\ref{sec:cover}. That identification,
+the independent higher-order stability argument and the finite
+enumerations in Section~\ref{sec:finite} remain outside the
+Lean proofs.

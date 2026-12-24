@@ -1,0 +1,208 @@
+\section{The three-dimensional comparison}\label{sec:dimensionthree}
+
+We now treat the last dimension in the argument of Section~\ref{sec:speedcomparison}. We will prove
+\[
+ u_2\ge \frac{10^{11}}{36471284042},\qquad
+ u_3\ge \frac{10^{11}}{28124030228},\qquad
+ v_3\le\frac{1273/200}{\log(11/4)}.
+\]
+The first two inequalities use the process propagating scores from the origin. The third follows by reading a maximizing ancestry in the original process. Retaining the direction of the next step in the ancestry is important in the last estimate.
+
+\subsection{Setup for the lower bounds}\label{sec:dimensionthree:1}
+
+Use the controlled process and notation of Section~\ref{sec:fourlevels:2}, with $n=2d$ for $d=2$ or $3$. The four nested site sets $A,B,C,D$ have certified scores $h,h-1,h-2,h-3$, respectively, and $N(A)\subseteq B$, where $N$ includes the set itself. Let $k=|A|\le K$ and let $l,m,r$ be the sizes of the other three sets clipped at $L,M,R$, respectively. On raising $h$ at a ring of $x\in A$, use $A'=\{x\}, B'=A\cup N(\{x\}), C'=B,D'=C$. We may keep subsets when clipping. In particular, $B'\subseteq B$ has size $n+k-\deg_A(x)<L$.
+
+Write $e(X)=\sum_{x\in X}\deg_X(x)$. Use the neighborhood lower bounds $H(j)$ and internal degree upper bounds $E(j,k)$ from Section~\ref{sec:refinedlayers}, with at least $k$ interior sites. Set $e_j=E(j,0)$. Introduce three nonnegative deficits
+\[
+ \alpha=e_k-e(A),\qquad \delta=E(l,k)-e(B),\qquad
+ \epsilon=E(m,k)-e(C).
+\]
+Omit $\delta$ at $l=L$ and $\epsilon$ at $l=L$ or $m=M$. A set contributing to a deficit is always known exactly. When we use only $m$ or $r$ sites of a saturated set, use a witness containing the preceding set. This is possible because we use clocks in that outer set only when the preceding counts are unsaturated.
+
+The cost in \texttt{three\_lower.c} is
+\[
+ V=F_k(l,m,r)-P_k(l,m,r)\alpha-W_k(l,m,r)\delta-X_k(l,m,r)\epsilon.
+\]
+The three credits are nonnegative and vanish for omitted terms. Uncorrected costs are nonincreasing in each count $l,m,r$ for fixed $k$. As in the four-level construction we compute rows in descending order, restore nesting and clip extended arguments, and increase the uncorrected cost when necessary to preserve monotonicity. The arrays use units of $10^{-11}$. All divisions of upper bounds are rounded up, and divisions of nonnegative savings or credits are rounded down.
+
+A row with retained rate $\rho$ must dominate one plus the sum of child costs after substituting a bias table $b$ for reset costs. More precisely we require
+\[
+ \rho V\ \ge 1+\sum_{\rm resets} b(n+k-\deg_A(x),l,m)
+                         +\sum_{\rm other\ retained} V_{\rm child}.
+ \tag{D1}
+\]
+After proving a bound on the right of the form $C-g\alpha-s\delta-t\epsilon$ with nonnegative coefficients, take $F\ge C/\rho$ and $P,W,X$ rounded down from $g/\rho,s/\rho,t/\rho$. The singleton bias is initially zero. The maximum of $F_1-b$ over the reset range gives the time bound $a$ of Section~\ref{sec:fourlevels}. The new singleton top deficit vanishes and the other two corrections can only decrease the new cost. Consequently (D1) gives drift at least one for $a h-V$. The integration argument applies even though the current witnesses need not contain all sites at the given score.
+
+We give the bounds used in (D1) next. A chord means the adjusted chord of Section~\ref{sec:threelayers:3}. On a nonincreasing vector $v_0,\ldots,v_w$ its slope credit for a reduction of the total index deficit is $\lfloor(v_0-v_w)/w\rfloor$ when the affine bound is strictly better than the constant bound, and zero otherwise. This remains valid after rounding.
+
+\subsection{Two refinements of the chord bounds}\label{sec:dimensionthree:2}
+
+\subsubsection{The top layer}
+
+At a reset hold $l,m$ fixed and write $v_i=b(n+k-i,l,m)$ for $0\le i\le u=\min(n,k-1)$. This sequence is nondecreasing. Besides the chord bound with total degree $e_k-\alpha$, we use
+\[
+ s_i=\left\lceil\frac{v_i-v_0}{i}\right\rceil,\qquad
+ c=\left\lceil\frac12\max_{\substack{1\le i,j\le u\\i+j\le k}}(s_i+s_j)\right\rceil.
+\]
+Use $c=0$ when $u=0$. For adjacent vertices of $A$, the two sets of neighbors in $A$ are disjoint by bipartiteness. Their degrees sum to at most $k$. Charging $s_i$ to every incidence at a vertex of degree $i$ gives
+\[
+ \sum_{x\in A}v_{\deg_A(x)}
+ \le k v_0+c(e_k-\alpha).
+\]
+The program may choose either bound, retaining its own coefficient of $\alpha$.
+
+\subsubsection{The second layer}
+
+Suppose $k<K$ and $l<L$. For each $x\in B\setminus A$ put $d_x=\deg_B(x)$. Set
+\[
+ p=\max(l,H(k+1)),\quad w=l+n-p,\quad N=l-k,\quad D=E(l,k)-nk .
+\]
+The new second count before clipping is $l+n-d_x\ge p$, and $\sum_x d_x=D-\delta$. For any $j$ of these sites, forming a set $J$, the neighborhood of $A\cup J$ is covered by $B$ and at most $\sum_{x\in J}(n-d_x)$ more sites. Hence
+\[
+ \sum_{x\in J}d_x\le U_j
+ =\min\{jw,D,jn+l-H(k+j),j(l-1)\}.
+\]
+We may omit the term with $H(k+j)$ when the index exceeds the table. Also set $U_0=0$. This proves
+\[
+ \sum_x (d_x-t)_+\le h_t:=\max_{0\le j\le N}(U_j-jt).
+\]
+Indeed take $J$ to consist of the sites with $d_x>t$. The functions \texttt{tighten} and \texttt{improve} use these bounds.
+
+Let $v_i$ denote a child vector at the second count $p+i$. For any $1\le t<w$ and slopes $0\le a<b$, put
+\[
+ c_0=\max_{0\le i\le w}\{v_{w-i}-a\min(i,t)-b(i-t)_+\}.
+\]
+We then have
+\[
+ \sum_x v_{w-d_x}\le N c_0+a(D-\delta)+(b-a)h_t.
+ \tag{D2}
+\]
+For the two slopes take the upward-rounded secants of $v_{w-i}$ on $[0,t]$ and $[t,w]$ if ordered as above. The maximum in $c_0$ makes (D2) valid without a convexity assumption. Keep any improvement over the adjusted chord, with its own slope credit. If $l=L$ the child vector is constant and no such correction is needed.
+
+\subsection{Transmitting the deficit of the second set}\label{sec:dimensionthree:3}
+
+This improvement is used only when $l+n<L$. For $z\notin B$ write $b_z=\deg_B(z)$ and $B_0=nl-E(l,k)$. The sum of the positive $b_z$ is $B_0+\delta$. For any $j$ exterior sites $J$, adjoining them to $B$ gives
+\[
+ 2\sum_{z\in J}b_z\le E(l+j,k)-E(l,k)+\delta.
+\]
+For a trial value $i$ of $\delta$ between $0$ and $\Delta=E(l,k)-2nk+e_k$, put $b=B_0+i$ and
+\[
+ R_t(i)=\max_{0\le j\le b}
+  \left(\min\{b,nj,\lfloor(E(l+j,k)-E(l,k)+i)/2\rfloor\}-tj\right).
+\]
+As before $\sum_z(b_z-t)_+\le R_t(\delta)$. Since $v^2=v+2\sum_{t=1}^{n-1}(v-t)_+$ on $\{0,\ldots,n\}$, we have
+\[
+ 2\sum_z b_z^2 \le J(\delta),\qquad
+ J(i)=2\left(B_0+i+2\sum_{t=1}^{n-1}R_t(i)\right).
+\]
+The routine \texttt{bound2} sets $U=J(0)$ and $G=\max(0,\max_{1\le i\le\Delta}\lceil 100(J(i)-U)/i\rceil)$, using zero for the empty maximum. Then $U+G\delta/100$ is an upper bound for the left side. The range for $\delta$ follows by counting the edges incident with $A$.
+
+For a ring at $x\in B\setminus A$, the enlarged set $B'_x=B\cup N(\{x\})$ contains all neighbors of the new top set. The sites added to $B$ have the same color, so there are no edges among them. Every exterior neighbor $z$ is added for exactly $b_z$ choices of $x$, because it is adjacent to no member of $A$. It follows that
+\[
+ \sum_x(e(B'_x)-e(B))=2\sum_z b_z^2.
+\]
+Let $\omega$ be the least child $W$ over all possible second indices and all third indices used by the comparison. In place of the uncorrected child vector use
+\[
+ \widetilde v_i=F_{k+1}(p+i,m,r)-\omega\big(E(p+i,k+1)-E(l,k)\big).
+\]
+Apply the chord and (D2) to $\widetilde v$. If this gives $C_1-s_1\delta$, then including the second-set credits gives an upper bound
+\[
+ C_1+\omega U-\left(s_1+N\omega-\lceil G\omega/100\rceil\right)\delta.
+ \tag{D3}
+\]
+In writing the vector we left out an additional saving for increases in $m$. It is calculated using the uncorrected $F$ as in Section~\ref{sec:crossedges} and retained unchanged when replacing the old second-group bound by (D3). The minimum defining $\omega$ includes all increases through $n$ if the saving is used. If the saving is zero we can keep only the old third count, enlarged to the second count when needed. We drop the nonnegative third-set credit of this child. This procedure also works when the old third count equals the second count.
+
+The program makes the replacement after combining the second and third groups. Thus it subtracts the old second-group slope credit and adds that in (D3). When the resulting coefficient is negative it is replaced by zero after raising the constant by its absolute value times $\Delta$. It keeps the replacement only if this does not raise the previous upper bound at $\delta=0$. The separate top-deficit calculation in Section~\ref{sec:refinedlayers} is unaltered.
+
+\subsection{The third deficit and fourth-group costs}\label{sec:dimensionthree:4}
+
+Here are details of the two applications of \texttt{outer}. They also specify which savings from the preceding sections can be used together.
+
+First take the pair $(B,C)$ with sizes $(l,m)$ and $y=m-l>0$, assuming $l<L$ and $k<K$. Use the symbols
+\[
+\begin{gathered}
+ D=\sum_{x\in C\setminus B}\deg_C(x),\qquad
+ Y=\sum_{x\in C\setminus B}\deg_B(x),\\
+ T=E(m,k)-E(l,k),\quad U=e_y,\quad H=nl-E(l,k),\quad J=ny .
+\end{gathered}
+\]
+Here $D$ denotes a degree sum locally. The fourth set will not enter these identities. The inequalities are
+\[
+ 0\le Y\le D\le J,\qquad D+Y\le T+\delta-\epsilon,\qquad
+ D-Y\le U,\qquad Y\le H+\delta .
+\]
+When $m=M$, use a witness of size $M$ and put $\epsilon=0$ in the inequalities. The extra term $-\epsilon$ in the second inequality follows by using the actual $e(C)$.
+
+Suppose the preceding group has already produced a saving $s\delta$. Its increase in the third count gives the additional saving $c(H+\delta-Y)$ from Section~\ref{sec:crossedges}, where $c$ is the least downward-rounded rate of decrease of the uncorrected cost in the third index over increases of one through $n$ and all possible second indices. Let $v_i=F_k(l+1,m+i,r)$. Choose $a\ge0$ and $0\le b\le\min_{0\le i\le n}W_k(l+1,m+i,r)$. If the second count of the child is saturated the minimum is zero. With $\Delta E=E(l+1,k)-E(l,k)$, the sum of the child second-set deficits before multiplying by $b$ is $y(\delta+\Delta E)-2Y$. The top deficit is unchanged and receives $y$ times the minimum child $P$. Leaving this last saving separate, the required additional cost is at most
+\[
+ y\max_{0\le i\le n}(v_{n-i}-ai)-y b\Delta E-cH
+ -(s+yb+c)\delta+aD+fY,\qquad f=2b+c .
+\]
+Put $Z=T+\delta-\epsilon$. Bounds for the last two terms $aD+fY$ include
+\[
+ \begin{gathered}
+ aU+(a+f)(H+\delta),\qquad \max(a,(a+f)/2)Z,\\
+ (a+f)J,\qquad aJ+f(H+\delta),\qquad aZ+fJ,\\
+ \begin{cases}
+ ((a+f)Z+(a-f)U)/2 & a\ge f,\\
+ a Z+(f-a)(H+\delta) & a<f .
+ \end{cases}
+ \end{gathered}
+\]
+These follow directly by addition of the degree inequalities. For the bound involving the maximum, use $Y\le D$. After expanding, round intercepts and positive charges upward and savings downward. A negative credit for $\delta$ is treated using its upper bound $\Delta$ as before. A fallback is the adjusted chord with degree budget $\min(J,T+\Delta,\lfloor (T+\Delta+U)/2\rfloor)$, keeping $s$ and discarding the other savings. The routine returns an intercept and nonnegative coefficients for $\delta$ and $\epsilon$. It can select any one valid bound.
+
+For the fourth group, $l<L,m<M,r>m$, apply the same argument to the pair $(C,D)$ at sizes $(m,r)$. Now the incoming credit is the one for $\epsilon$ just obtained, the previous-group propagation parameter is zero, and the child credit comes from $X$. Use the vector $F_k(l,m+1,r+i)$ and drop any saving for the deficit of the fourth set. The first two sets stay fixed, so their credits acquire $(r-m)$ times the respective minimum of the child coefficients. This completes (D1). At $k=K$ only the reset group is used. At $l=L$ only the first two groups can act. The construction uses each available clock at most once in a row.
+
+Here is the finite lower-bound calculation. The row totals count repeated evaluations with different reset arrays.
+
+\begin{center}\begin{tabular}{@{}ccrrr@{}}\toprule
+$d$ & $(K,L,M,R)$ & rounds & rows & $10^{11}a$\\\midrule
+ 2 & $(17,45,84,123)$ & 15 & 24,795,930 & 36471284042 \\
+ 3 & $(24,85,154,253)$ & 11 & 179,334,210 & 28124030228 \\
+\bottomrule\end{tabular}\end{center}
+
+The array dimensions satisfy $n\le6$ and $R\le253$. The program includes the geometric bounds up to $\max(R,(n+1)L)$ to evaluate \texttt{bound2}. The routine checks the size of the coefficients and costs, the signs at the caps and the monotonicities required by the chords. The integer calculations run with signed overflow traps in the reproduction command.
+
+\subsection{Prescribing one more direction in a gap}\label{sec:dimensionthree:5}
+
+Apply Section~\ref{sec:fourlevels:3} to the original growth process in dimension three with $q=11/4$. The spatial ball of radius three contains 62 noncentral sites. Use the same height codes and the group of eight signed permutations of the last two coordinates. The distinction between a jump and a stay is always in chronological order. A step $b$ has weight $w_b=q$ for a stay or a jump by $-e_1$, $w_b=1/q$ for a jump by $e_1$, and weight one otherwise.
+
+Before the clock prescribed at the current center, let $I(s)$ consist of the stay and all steps passing the two tests of Section~\ref{sec:fourlevels:3}, evaluated on a vector $s$ of lower bounds. These tests are necessary if that step will follow the current ring. If bounds increase, $I(s)$ can only shrink. We now sum separately over the prescribed \textbf{next} step $b\in I(s)$, even while processing extra clocks in the present gap.
+
+The program \texttt{split\_clocks.c} uses 400,000 configurations, including the unknown configuration. It constructs a projection of each proposed vector $x$ onto a stored vector $s'$ with a symmetry $\pi$ such that
+\[
+                  s'_{\pi i}\le x_i\qquad\text{for every }i.
+\]
+The procedure \texttt{package} checks these inequalities, including at the center, and checks $\pi I(x)\subseteq I(s')$. The graph construction checks the adjacency and first coordinate of the symmetries. The search order for the finite list has no bearing on validity.
+
+The continuing operator on pairs $(s,b)$ has the following transitions. There is one forbidden center clock and there are $k_s$ additional clocks retained in the row.
+
+\begin{itemize}
+\item A killing update contributes zero. If an extra clock produces a changed vector $x$ and $b\notin I(x)$, it also contributes zero. Otherwise send the term to $(s',\pi b)$ after projection. For an optional update it is also valid to ignore the update and use $(s,b)$, so one may use the smaller value. An ignored clock can equivalently be left out of $k_s$ and the diagonal. Only updates capable of changing a bound or killing the term need to be considered.
+\item At the prescribed ring replace the height at the current center by zero, then apply the translation and height adjustment for the already chosen $b$. Call this proposed vector $x_b$ and its projection $(s_b,\pi_b)$. For continuation past the next ring, sum over $c\in I(x_b)$ and use $(s_b,\pi_b c)$. This entire sum has weight $w_b$. In particular the admissible set is tested \textbf{before} weakening the vector, both here and for extra clocks.
+\item All continuing entries above have common denominator $\lambda+1+k_s$, where $\lambda=1273/200$.
+\end{itemize}
+
+To justify the ordering in this description, consider a fixed chronological word. Its chosen steps are known while integrating over extra clocks. At the beginning of a gap the next direction is specified. Every discarded choice either violates a necessary test for that word or corresponds to forgetting information while retaining valid lower bounds. The choice between retaining and ignoring an optional update may depend on the specified direction. Each change of frame rotates the remaining word bijectively with unchanged weights. At a prescribed transition the sum over $c$ is a partition of the words that continue. It is taken before integrating the extra clocks of the next gap, and directions can be discarded only by a necessary test. Thus there is no independence assumption between the direction chosen by a maximizing path and the Poisson fields.
+
+Write $M(s,b)$ for a positive integer weight on the retained pairs. Put $A_z(s,b)$ equal to the surviving weight at an extra-clock transition as above, using zero for a kill. The tested inequality is
+\[
+ \sum_z A_z(s,b)+w_b\sum_{c\in I(x_b)} M(s_b,\pi_b c)
+ < (\lambda+1+k_s) M(s,b).
+ \tag{D4}
+\]
+The routine \texttt{check} multiplies by 2200. The four multipliers for the different step types are $6050,6050,800,2200$. The constant for $\lambda$ is $14003$. All 1,796,163 entries of $M$ are positive and below $10^{17}$. The sums are below $10^{24}$ and use signed 128-bit integers. The smallest cleared surplus in the local computation was 25171499549. Floating-point iteration is used only to propose a vector. The strict inequality is checked on every allowed pair using integers.
+
+For completeness, to terminate after the next prescribed ring, leave the subsequent gap and the final tail unrestricted. Each gives a factor $1/\lambda$. This adds at most $w_b/((\lambda+1+k_s)\lambda^2)$ at a pair instead of a continuing transition. At the beginning we can ignore restrictions on the first gap and start with unknown bounds before the first ring. Words with fewer than two rings have finite Laplace contribution directly. The Poisson integration in Section~\ref{sec:fourlevels} and (D4) now bound the full Laplace integral by a geometric series, since the continuing operator sends $M$ below $\eta M$ for some $\eta<1$. Hence $v_3\le\lambda/\log q$.
+
+\subsection{The strict comparison}\label{sec:dimensionthree:6}
+
+For $x=7/15$ the positive series gives $\log(11/4)>2\sum_{j=0}^{16}x^{2j+1}/(2j+1)$. With the two rational lower bounds above, the following inequality is over the rationals.
+\[
+ \left(\frac{10^{11}}{36471284042}+\frac{10^{11}}{28124030228}\right)
+ 2\sum_{j=0}^{16}\frac{(7/15)^{2j+1}}{2j+1}
+ -\frac{1273}{200}>\frac{56}{10000}.
+\]
+Thus $u_3+c_3\ge u_3+u_2>v_3$. By the occupation comparison, the two invariant measures differ.
+
+Run \texttt{python -B verify\_three.py} in the \texttt{computations} directory with a C99 compiler supporting 128-bit integers and trailing-zero intrinsics. The driver rebuilds the lower-bound and gap calculations and checks the last strict comparison by rational arithmetic.

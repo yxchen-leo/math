@@ -1,0 +1,32 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A324296 第一归约的有限分支",
+      "bytes": 1599,
+      "sha256": "5c09b8a77cb037e4a56dc7d214eb1c4a46b4b5f430830a9facf5b684f41d7ba6"
+    }
+  ],
+  "index": "5ddb5a2ef7f4e3d8f0116b10ad0aeaa083de8953313164fbae61ee0a261ec095",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "076199bafb4e90cd92f3a952159bc23ab1a5002dc06ee71848c0833c333477d1",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 6996,
+    "imports": [
+      "OMAReductions.R_oeis_a324296_R1"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "ecb442e086ca07d19a0555ced12364a0c5740e2ce1953e4e788665d8f6a15926",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "oeis-a324296.R1.H1.lean": "a5e058f55797e07a7bda4bc1575d8281e7627da3f3c044511a883ed07410c634"
+    }
+  },
+  "guide": "bf9065d5a6f058eb8434b7cbd22b60ae27cc95398b50507151f852592374f770"
+}

@@ -1,0 +1,43 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "高斯子矩阵与固定阶张量的最大平均值",
+      "bytes": 3326,
+      "sha256": "06045551e785f26f02ac2d2c24596d346766433c5e72b536fc877c69e32f1ad0"
+    }
+  ],
+  "index": "c933f6db6b02758153ecf048b6b1370a10971718b39093bbdbcc26c2e5395e86",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3d1be3157f782995323cdd4a7d051c522c979c7df6db07ba5836fe49ed3dba75",
+    "lean": 5,
+    "module_headers": 3,
+    "bytes": 17307,
+    "imports": [
+      "OMAStatements.S_arxiv_2506_17118"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "dc4dad6fa2d85491b40654037eaf29bd2d1fafb7631b7985592a1053d5a1909b",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/BoxAudit.lean": "ad82395a7292b3429c863218fb5af197080865f13278a63c177d7e3992e43c4f",
+      "lean/BoxBridge.lean": "1ce0b592111436a0d174c586ab151bb0992768c2784e09fc70d379ecafb2e8b9",
+      "lean/BoxLimit.lean": "435bb2c09c42f2c1113dc8e57a7752bf50ef019d685e65510a72e6cc045efdbc",
+      "lean/BoxMean.lean": "cf9cd5c50583c4ec9e05b3efb270e171364dff6dd69a68191d1de45976b5fee2",
+      "lean/BoxVariance.lean": "317e9c652298fd9b4bec627a09d83fc72731ff04c1c19a008b14e079b2031c20"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/exact.py": "6c3b9856fd6e25c9ae26304d9004f6100dcc6c9a47b5eaa58673307322296bf3",
+      "verification/counts.json": "6d90de79346cf8c29362d4c26811a322240f15c181e49798289fa6548db1595e"
+    },
+    "packed": {}
+  },
+  "guide": "576775d4446a327f51535fc92b371ebc5c78dcdba6b7d1d1dd40fdfc47d83254"
+}

@@ -1,0 +1,46 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "二部图路径覆盖的右侧三度情形",
+      "bytes": 13431,
+      "sha256": "05380dfeb6bd0f7f12046e271b6b2f7624a45dc7af187af6fb3a807573719714"
+    },
+    {
+      "file": "02.md",
+      "title": "从二部图的最优路径覆盖提取稀疏端点集",
+      "bytes": 8629,
+      "sha256": "7c0cf4553e2368256c8a9560f379fb772b5cddda5c289e2e4588d541270616df"
+    }
+  ],
+  "index": "ec37a6168bfb141d936926a625567f705ad5825ec4853b65a59b86fede983604",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "9ceefc96c5f137ccbd12cc51ed5cf58db4c1cd48359c7cd4f5844f394e72f27d",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 44807,
+    "imports": [
+      "OMAReductions.R_arxiv_2310_05248_R2",
+      "OMAReductions.R_arxiv_2310_05248_R2_H4_R1"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "2c68c2060dde6905ae17d0ee23572f50f25af878f5c615875e9cff6072be5cbb",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "rank-three/proofs/arxiv-2310.05248.R2.H4.R1.H3.lean": "b9dade15b16069bd133074a69c1b440f7e19b99142d893fdd0a0184f4ac12451",
+      "submission/proofs/arxiv-2310.05248.R2.H3.lean": "69226a8748f94e2ce99c0d810b8791b392452b157d8282ca42cd7fc6ab07f843"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/small.py": "9e021f1155462b5e4d66ab36c08fc12ad5f1fe12f0435a3b280afd0b76560fe3"
+    },
+    "packed": {}
+  },
+  "guide": "649cec8a26479c38b3b3042d5f1a63778d24f9f45e541bd04528e864b571e186"
+}

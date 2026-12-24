@@ -1,0 +1,75 @@
+\section{Continuation by rotation of selected terms}\label{sec:cont}
+
+Use the entire function $E_k(z)=\sum_{m\ge0}z^m/(km)!$, the mean of
+the exponentials of all $k$th roots of $z$, with the usual convention at
+$z=0$. Introduce the auxiliary function
+\begin{equation}\label{eq:B}
+ B(s)=\int_0^\infty \rho(h)E_k(-s^kP(h))\dd h,\qquad 0\le s<1.
+\end{equation}
+Absolute integration of the series follows from
+\eqref{eq:outer}, by comparison with $\exp(|s|U(h))$ for $|s|<1$.
+For $\im z>0$ put
+\[
+ V(z)=\prod_{i=1}^k(z-r_i)^{1/k},
+\]
+each factor taken on the principal branch. If precisely $m$ roots exceed
+$h$, its upper boundary value is $U(h)\ee^{\ii m\pi/k}$. The lower
+branch is obtained by reflection.
+
+\begin{lemma}\label{lem:cont}
+For every $0<c<b$, $B$ has a real-analytic continuation to the positive
+real axis, given by the following change in \eqref{eq:B}. For each
+$\theta\in\Theta:=\{j\pi/k:0<j<k/2,\ j\text{ odd}\}$, let
+\[
+ D_{\theta}(z,s)=\frac{\rho(z)}{k}
+       \exp(s\ee^{\ii\theta}V(z)),\qquad
+ \rho(z)=\ee^{-z}(\pi z)^{-1/2}.
+\]
+Subtract the integrals over $[c,\infty)$ of $D_\theta(h+\ii0,s)$ and its
+reflection, and restore their integrals along the vertical rays from $c$
+to $c+\ii\infty$ and $c-\ii\infty$, respectively. The subtraction on
+the real axis is performed inside the integral.
+\end{lemma}
+\begin{proof}
+The reflected function at $(z,s)$ is
+$\overline{D_\theta(\bar z,\bar s)}$. This convention preserves holomorphy
+in $s$. The square root in $\rho$ is principal. In either quadrant
+$V(z)=z-\mu+O(1/z)$ near infinity. For fixed $0<s<1$ the large
+quarter-circle in the upper half-plane has linear exponent with real
+part per unit radius
+\[
+ (s\cos\theta-1)\cos\phi-s\sin\theta\sin\phi,
+   \qquad 0\le\phi\le\pi/2.
+\]
+This is bounded above by a strictly negative constant. The small arcs at
+boundary roots contribute zero in the limit, since the integrands are
+bounded there, including when $c$ itself is a root. Cauchy's theorem
+therefore justifies the replacement. Reflection handles the other ray.
+
+For $h\ge b$ the only terms left on the real axis have exponent
+$sU(h)\ee^{\ii\alpha}$ with $\cos\alpha\le0$. For any fixed positive real
+$s_0$, taking $s$ complex near $s_0$ bounds their absolute values by
+$\exp(h/2)$. On an upper ray the exponential in $D_\theta$ decays at
+rate $s_0\sin\theta$ at $s_0$, and at least half this rate on a smaller
+neighborhood. These bounds give locally uniform integrable majorants
+there and on the reflected rays. The compact pieces are locally uniformly
+integrable as well, with an integrable singularity at $h=0$. Thus the
+modified expression is holomorphic near every positive real argument.
+\end{proof}
+
+Differentiating \eqref{eq:f} for $0<L<1$ gives
+\begin{equation}\label{eq:euler}
+ \frac{\mathrm d}{\mathrm dL}\frac{f(L)-1}{L^k}
+ =\frac{2k^2}{L^{k+1}}\bigl(B(L)-1\bigr),
+\end{equation}
+where the missing linear term vanishes because $\E P=0$. We obtain
+for every $L>0$
+\begin{equation}\label{eq:prim}
+ f(L)=1+L^k(f(1)-1)+2k^2\int_1^L
+ \left(\frac Ls\right)^k (B(s)-1)\frac{\dd s}{s}.
+\end{equation}
+Indeed, continuity of the series at $1$ gives \eqref{eq:prim} below $1$,
+and Lemma~\ref{lem:cont} makes the right side analytic for $L>0$. The
+substitution $L=(t/R)^{1/k}$ gives the required analytic continuation
+for $t>0$. Near zero the original power series supplies the analytic
+germ, so the fractional power causes no issue there.

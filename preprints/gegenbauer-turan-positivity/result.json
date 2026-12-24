@@ -1,0 +1,34 @@
+{
+  "slug": "gegenbauer-turan-positivity",
+  "title": "Coefficient positivity for the shifted Gegenbauer Turán polynomial",
+  "short_title": "Coefficient positivity for the shifted Gegenbauer Turán polynomial",
+  "area": "Analysis",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "research",
+  "kind": "Coefficient positivity",
+  "scope": "full",
+  "summary": "For every integer k at least one and every real u in [0,1], each coefficient of the shifted Gegenbauer polynomial D_k(t,u) in t is nonnegative. A complete Lean proof of the original statement was merged in Left to Solve PR 349350. A separate computer-assisted proof uses cutoff 64.",
+  "references": {
+    "problem": "Ding, Newton and Zeng, Conjecture 11.4, arXiv:2612.09362",
+    "pull_requests": [
+      349350
+    ]
+  },
+  "summary_zh": "对任意整数 k ≥ 1 和实数 0 ≤ u ≤ 1，移位后的 Gegenbauer Turán 多项式 Dₖ(t,u) 关于 t 的每个系数都非负。",
+  "coverage": "PR #349350 给出原猜想的 Lean 证明，分界为 k = 14。另附的计算机辅助证明以 k = 64 为分界。平移下界的最佳常数另见同专题的加强稿。",
+  "library": [
+    "Math.Library.Algebra.KroneckerComparison",
+    "Math.Library.Algebra.PackedCoefficients",
+    "Math.Library.Algebra.SignedPolynomial",
+    "Math.Library.NumberTheory.RadixComparison"
+  ],
+  "related": [
+    "gegenbauer-turan-optimal-shifts"
+  ],
+  "source": {
+    "local_paper": "preprints/gegenbauer-turan-positivity/notes/01.md",
+    "materials": "preprints/gegenbauer-turan-positivity/materials.json"
+  }
+}

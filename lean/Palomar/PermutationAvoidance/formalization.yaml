@@ -1,0 +1,3142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Non-D-finiteness for permutations avoiding 1234 and 1324
+  description: The ordinary generating series for permutations avoiding 1234 and 1324 is not D-finite. Over
+    any field of characteristic zero there is no nonzero polynomial-coefficient linear recurrence valid
+    on a tail, and no nonzero linear differential equation with polynomial coefficients and polynomial right
+    side.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Non-D-finiteness for permutations avoiding 1234 and 1324
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/55a7aa9630a631befa192bdf7ffcb1ddd04c0d91/output/pdf/PermutationAvoidance.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorem 1.1, Propositions 4.1 and 9.1, and the Hankel criterion in Lemma 8.1(2).
+  note: Author manuscript, version 1.1.0. Copyright in the manuscript is separate from the software license.
+- title: A053617, permutations avoiding 1234 and 1324
+  authors:
+  - The OEIS Foundation
+  id: https://oeis.org/A053617
+  type: database entry
+  relationship: adapts
+  note: The investigation concerns the D-finiteness question for all permutations in the avoidance class.
+    The stronger differential-algebraicity question raised in the literature remains separate. Counts of
+    involutions alone describe a different sequence.
+- title: Generating permutations with restricted containers
+  id: https://arxiv.org/abs/1510.00269
+  type: paper
+  location: Section 5.2 and Conjecture 5.4
+  authors:
+  - M. H. Albert
+  - C. Homberger
+  - J. Pantone
+  - N. Shar
+  - V. Vatter
+  relationship: background
+- title: Involutions avoiding 4321 and another pattern of length four
+  id: https://arxiv.org/abs/2609.39952
+  type: paper
+  location: Related problem for involutions
+  authors:
+  - M. Barnabei
+  - N. Castronuovo
+  - M. Silimbani
+  relationship: background
+- title: q-Difference equations for two classes of pattern avoiding permutations
+  id: https://arxiv.org/abs/2608.09078
+  type: paper
+  location: Other avoidance classes
+  authors:
+  - P. Zinn-Justin
+  relationship: background
+- title: Differentiably finite power series
+  id: https://math.mit.edu/~rstan/pubs/pubfiles/45.pdf
+  authors:
+  - R. P. Stanley
+  type: paper
+  location: Theorems 1.2 and 1.5
+  relationship: background
+  note: Classical equivalences over the complex numbers. Proposition 9.1 gives the mixed-field version used
+    for natural counts.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/blob/a5813c67a6761beba8f09a24fea851245583b759/statements/oeis-a053617.lean
+  relationship: adapts
+  note: Statement by Sudharsan Rajendiran. The definitions of occurrences, counts and rational P-recursiveness
+    agree with the port. The target is equivalent to the OEIS assertion by Proposition 9.1.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/294216
+  relationship: builds-on
+  note: Single-file proof by yxchen-leo, merged 17 December 2026. See verification/provenance.json for the
+    exact files. Original submission used the two-path proof.
+- id: https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617
+  relationship: builds-on
+  note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof, updates
+    the toolchain and adds comparisons with the paper. See docs/contributions.md.
+- id: https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/55a7aa9630a631befa192bdf7ffcb1ddd04c0d91
+  relationship: builds-on
+  note: The standalone development supplies these Lean proofs. The local copy reorganizes imports and records
+    changes and credits in notices/sources.json.
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A15
+  - 05A05
+  - 11B37
+  - 13F25
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation,
+    verification and writing. See docs/contributions.md for attribution. OpenAI Codex (gpt-6.3-astra) assisted
+    with the 20 December revision, formal proofs and verification. Earlier credits refer to the corresponding
+    editions.
+status:
+  scope: Lean proves Theorem 1.1 for the original avoidance counts. It excludes a recurrence even on a tail
+    over any field of characteristic zero. Proposition 9.1 connects the rational recurrence in the catalogue
+    with the ordinary generating series. The equivalences hold for arbitrary sequences of natural numbers.
+    The independent statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: PermutationAvoidanceClaim.no_recurrence
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.no_polynomial_rhs
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.not_d_finite
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.no_field_recurrence
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.original
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.dfinite_iff
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.eventual_iff
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.polynomial_rhs
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.complement
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.quadratic_mod_two
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.quadratic
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PermutationAvoidanceClaim.hankel
+    file: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: Left to Solve uses a rational recurrence starting at zero. For natural counts this is equivalent
+    to D-finiteness over any characteristic-zero field and to a recurrence with finitely many exceptions.
+    The formal argument derives the transfer relation on coefficient arrays and works on smaller disks in
+    the analytic step. The manuscript uses rational kernels and a pole argument. The stronger conjecture
+    about nonlinear algebraic differential equations is outside the result.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/PermutationAvoidance.lean
+  solution: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+  comparator: lean/ComparatorChallenges/PermutationAvoidance.json
+  statements:
+  - source: Theorem 1.1. No eventual recurrence over the rationals
+    lean: PermutationAvoidanceClaim.no_recurrence
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Theorem 1.1. No linear differential equation with polynomial right side over a field of characteristic
+      zero
+    lean: PermutationAvoidanceClaim.no_polynomial_rhs
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Theorem 1.1. Non-D-finiteness of the original series over any field of characteristic zero
+    lean: PermutationAvoidanceClaim.not_d_finite
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Theorem 1.1. No eventual linear recurrence with polynomial coefficients over the same field
+    lean: PermutationAvoidanceClaim.no_field_recurrence
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Section 1. The exact obstruction to rational P-recursiveness, beginning at n = 0
+    lean: PermutationAvoidanceClaim.original
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Proposition 9.1. D-finiteness over K is equivalent to a rational recurrence at every index
+    lean: PermutationAvoidanceClaim.dfinite_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Proposition 9.1. Equivalence with an eventual recurrence over K
+    lean: PermutationAvoidanceClaim.eventual_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Proposition 9.1. Descent from polynomial right sides over K to rational recurrences
+    lean: PermutationAvoidanceClaim.polynomial_rhs
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Section 2. Exact count by complement and the open rectangle condition
+    lean: PermutationAvoidanceClaim.complement
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero
+      polynomial P(x,y) over F₂ of degree at most two in y vanishes at the coefficientwise reduction of
+      H(x) modulo two.
+    lean: PermutationAvoidanceClaim.quadratic_mod_two
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Proposition 4.1. For the original counting series A(t), put H(x) = A((x/(1+x²))²). No nonzero
+      polynomial P(x,y) over the integers of degree at most two in y vanishes at y = H(x).
+    lean: PermutationAvoidanceClaim.quadratic
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Lemma 8.1(2). Eventual vanishing of initial Hankel determinants implies rationality over a field
+    lean: PermutationAvoidanceClaim.hankel
+    module: lean/Math/Combinatorics/PermutationAvoidance/Main.lean
+    status: proved
+  - source: Lemma 8.1(2), eventual vanishing and rationality. combo_zero
+    lean: Avoidance.Arithmetic.combo_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(2), eventual vanishing and rationality. hank_grow
+    lean: Avoidance.Arithmetic.hank_grow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(2), eventual vanishing and rationality. hank_recur
+    lean: Avoidance.Arithmetic.hank_recur
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(2). Eventual vanishing of initial Hankel determinants implies rationality over a field
+    lean: Avoidance.Arithmetic.hank_rational
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. feed_eq
+    lean: Avoidance.Arithmetic.feed_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. feed_zero
+    lean: Avoidance.Arithmetic.feed_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. feed_next
+    lean: Avoidance.Arithmetic.feed_next
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. feed_add
+    lean: Avoidance.Arithmetic.feed_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. feed_scale
+    lean: Avoidance.Arithmetic.feed_scale
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. both_start
+    lean: Avoidance.Arithmetic.both_start
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. both_next
+    lean: Avoidance.Arithmetic.both_next
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. low_det
+    lean: Avoidance.Arithmetic.low_det
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. low_apply
+    lean: Avoidance.Arithmetic.low_apply
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. both_entry
+    lean: Avoidance.Arithmetic.both_entry
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. seqQ
+    lean: Avoidance.Arithmetic.seqQ
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. both_integral
+    lean: Avoidance.Arithmetic.both_integral
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Lemma 8.1(1), clearing the Hankel determinant. hank_large
+    lean: Avoidance.Arithmetic.hank_large
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. det_small
+    lean: Avoidance.Arithmetic.det_small
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. shield_det
+    lean: Avoidance.Arithmetic.shield_det
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. shield_low
+    lean: Avoidance.Arithmetic.shield_low
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. shield_high
+    lean: Avoidance.Arithmetic.shield_high
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. shield_use
+    lean: Avoidance.Arithmetic.shield_use
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. pow2_sq
+    lean: Avoidance.Arithmetic.pow2_sq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, determinant estimate and rationality test. determinant_test
+    lean: Avoidance.Arithmetic.determinant_test
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. eul_coeff
+    lean: Avoidance.Arithmetic.eul_coeff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. eul_mul
+    lean: Avoidance.Arithmetic.eul_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. eul_power
+    lean: Avoidance.Arithmetic.eul_power
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. eul_poly
+    lean: Avoidance.Arithmetic.eul_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. pcut_mul
+    lean: Avoidance.Arithmetic.pcut_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. pcut_pow
+    lean: Avoidance.Arithmetic.pcut_pow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. poly_const
+    lean: Avoidance.Arithmetic.poly_const
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. mass_nn
+    lean: Avoidance.Arithmetic.mass_nn
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. filter_bound
+    lean: Avoidance.Arithmetic.filter_bound
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. diff_power
+    lean: Avoidance.Arithmetic.diff_power
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. diff_est
+    lean: Avoidance.Arithmetic.diff_est
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. high_coeff
+    lean: Avoidance.Arithmetic.high_coeff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. coeff_Shift
+    lean: Avoidance.Arithmetic.coeff_Shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, Euler derivative and coefficient estimates. differential_rat
+    lean: Avoidance.Arithmetic.differential_rat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. mono
+    lean: Avoidance.Arithmetic.regular.mono
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. reg_poly
+    lean: Avoidance.Arithmetic.reg_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. sub
+    lean: Avoidance.Arithmetic.regular.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. add
+    lean: Avoidance.Arithmetic.regular.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. term_mul
+    lean: Avoidance.Arithmetic.term_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. mul
+    lean: Avoidance.Arithmetic.regular.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. val_mul
+    lean: Avoidance.Arithmetic.regular.val_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. pow
+    lean: Avoidance.Arithmetic.regular.pow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. reg_fsum
+    lean: Avoidance.Arithmetic.reg_fsum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. val_zero
+    lean: Avoidance.Arithmetic.val_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. ml_val
+    lean: Avoidance.Arithmetic.ml_val
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. analytic
+    lean: Avoidance.Arithmetic.regular.analytic
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. val_poly
+    lean: Avoidance.Arithmetic.val_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. germ_series
+    lean: Avoidance.Arithmetic.germ_series
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. germ_unique
+    lean: Avoidance.Arithmetic.germ_unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. mer_clear
+    lean: Avoidance.Arithmetic.mer_clear
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. analytic_series
+    lean: Avoidance.Arithmetic.analytic_series
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. factor
+    lean: Avoidance.Arithmetic.regular.factor
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. unshift
+    lean: Avoidance.Arithmetic.regular.unshift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. norm_bound
+    lean: Avoidance.Arithmetic.regular.norm_bound
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. euler
+    lean: Avoidance.Arithmetic.regular.euler
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. deriv
+    lean: Avoidance.Arithmetic.regular.deriv
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. polynomialize
+    lean: Avoidance.Arithmetic.regular.polynomialize
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. castC_poly
+    lean: Avoidance.Arithmetic.castC_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. castC_eul
+    lean: Avoidance.Arithmetic.castC_eul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. castC_norm
+    lean: Avoidance.Arithmetic.castC_norm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. common_poly
+    lean: Avoidance.Arithmetic.common_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. lower_poly
+    lean: Avoidance.Arithmetic.lower_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. remove_poly
+    lean: Avoidance.Arithmetic.remove_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local analytic functions and denominators. mer_rat
+    lean: Avoidance.Arithmetic.mer_rat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. Q_inj
+    lean: Avoidance.Arithmetic.Q_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. C_inj
+    lean: Avoidance.Arithmetic.C_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. Q_ne
+    lean: Avoidance.Arithmetic.Q_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. Q_eul
+    lean: Avoidance.Arithmetic.Q_eul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. Q_X
+    lean: Avoidance.Arithmetic.Q_X
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. Q_poly
+    lean: Avoidance.Arithmetic.Q_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. poly_of_Q
+    lean: Avoidance.Arithmetic.poly_of_Q
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. fracOfPair
+    lean: Avoidance.Arithmetic.fracOfPair
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. mul
+    lean: Avoidance.Arithmetic.slow.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. sub
+    lean: Avoidance.Arithmetic.slow.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. add
+    lean: Avoidance.Arithmetic.slow.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. euler
+    lean: Avoidance.Arithmetic.slow.euler
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. poly_slow
+    lean: Avoidance.Arithmetic.poly_slow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. goodQ
+    lean: Avoidance.Arithmetic.goodQ
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. frac
+    lean: Avoidance.Arithmetic.good.frac
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. local
+    lean: Avoidance.Arithmetic.good.local
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. add
+    lean: Avoidance.Arithmetic.nice.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. sub
+    lean: Avoidance.Arithmetic.nice.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. mul
+    lean: Avoidance.Arithmetic.nice.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. cancel
+    lean: Avoidance.Arithmetic.nice.cancel
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. euler
+    lean: Avoidance.Arithmetic.nice.euler
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. add
+    lean: Avoidance.Arithmetic.good.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. sub
+    lean: Avoidance.Arithmetic.good.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. mul
+    lean: Avoidance.Arithmetic.good.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. cancel
+    lean: Avoidance.Arithmetic.good.cancel
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. euler
+    lean: Avoidance.Arithmetic.good.euler
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. good_one
+    lean: Avoidance.Arithmetic.good_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Sections 7 and 8, rational and local fields. good_zero
+    lean: Avoidance.Arithmetic.good_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. pow
+    lean: Avoidance.Arithmetic.good.pow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. goodSum
+    lean: Avoidance.Arithmetic.goodSum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. clearQ
+    lean: Avoidance.Arithmetic.clearQ
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. good_poly
+    lean: Avoidance.Arithmetic.good_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. no_quad_Q
+    lean: Avoidance.Arithmetic.no_quad_Q
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. isRat
+    lean: Avoidance.Arithmetic.isRat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. mono
+    lean: Avoidance.Arithmetic.nice.mono
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. unique
+    lean: Avoidance.Arithmetic.nice.unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. form
+    lean: Avoidance.Arithmetic.locAlong.form
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 8, local estimates for a differential system. to_along
+    lean: Avoidance.Arithmetic.to_along
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. of_good
+    lean: Avoidance.Arithmetic.along.of_good
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. scale
+    lean: Avoidance.Arithmetic.along.scale
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. add
+    lean: Avoidance.Arithmetic.along.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. cancel
+    lean: Avoidance.Arithmetic.along.cancel
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. goodTwo
+    lean: Avoidance.Arithmetic.goodTwo
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. eul_sq
+    lean: Avoidance.Arithmetic.eul_sq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. twoD
+    lean: Avoidance.Arithmetic.twoD
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. euler
+    lean: Avoidance.Arithmetic.along.euler
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. unwind
+    lean: Avoidance.Arithmetic.along.unwind
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. poly_zero
+    lean: Avoidance.Arithmetic.poly_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. poly_two
+    lean: Avoidance.Arithmetic.poly_two
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. two_ne
+    lean: Avoidance.Arithmetic.two_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. unique
+    lean: Avoidance.Arithmetic.good.unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, square root extensions. eul_add
+    lean: Avoidance.Arithmetic.eul_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, differential system over a quadratic extension. diagonalize
+    lean: Avoidance.Arithmetic.diagonalize
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, differential system over a quadratic extension. all
+    lean: Avoidance.Arithmetic.along.all
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, differential system over a quadratic extension. split_eq
+    lean: Avoidance.Arithmetic.split_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, differential system over a quadratic extension. den_root
+    lean: Avoidance.Arithmetic.den_root
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, differential system over a quadratic extension. no_span
+    lean: Avoidance.Arithmetic.no_span
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, differential system over a quadratic extension. no_mer_alg
+    lean: Avoidance.Arithmetic.no_mer_alg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. zsq_eq
+    lean: Avoidance.Arithmetic.zsq_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. plus_poly
+    lean: Avoidance.Arithmetic.plus_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. minus_poly
+    lean: Avoidance.Arithmetic.minus_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. plus_ne
+    lean: Avoidance.Arithmetic.plus_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. minus_ne
+    lean: Avoidance.Arithmetic.minus_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. z_has
+    lean: Avoidance.Arithmetic.z_has
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. plug_eq
+    lean: Avoidance.Arithmetic.plug_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. plugX
+    lean: Avoidance.Arithmetic.plugX
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. plugC
+    lean: Avoidance.Arithmetic.plugC
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. chain_rate
+    lean: Avoidance.Arithmetic.chain_rate
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. chain_plug
+    lean: Avoidance.Arithmetic.chain_plug
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. values_next
+    lean: Avoidance.Arithmetic.values_next
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. moments_next
+    lean: Avoidance.Arithmetic.moments_next
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. moments_along
+    lean: Avoidance.Arithmetic.moments_along
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, substitution, moments and Euler derivative. moments_zero
+    lean: Avoidance.Arithmetic.moments_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. plug_ne
+    lean: Avoidance.Arithmetic.plug_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. poly_sum
+    lean: Avoidance.Arithmetic.poly_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. plug_poly
+    lean: Avoidance.Arithmetic.plug_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. clear_all
+    lean: Avoidance.Arithmetic.clear_all
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. linPol_poly
+    lean: Avoidance.Arithmetic.linPol_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. linPol_ne
+    lean: Avoidance.Arithmetic.linPol_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. from_rec
+    lean: Avoidance.Arithmetic.from_rec
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. index_polys
+    lean: Avoidance.Arithmetic.index_polys
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. from_shift
+    lean: Avoidance.Arithmetic.from_shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, recurrence to differential system. prec_system
+    lean: Avoidance.Arithmetic.prec_system
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 9, no rational recurrence under the square root and local field hypotheses
+    lean: Avoidance.Arithmetic.via_square
+    module: lean/Math/Combinatorics/PermutationAvoidance/Arithmetic.lean
+    status: proved
+  - source: Section 2, avoidance and the rectangle condition. ccomp
+    lean: Avoidance.ccomp
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, avoidance and the rectangle condition. occ_iff
+    lean: Avoidance.occ_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, avoidance and the rectangle condition. good_iff
+    lean: Avoidance.good_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, avoidance and the rectangle condition. count_good
+    lean: Avoidance.count_good
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, avoidance and the rectangle condition. good_inv
+    lean: Avoidance.good_inv
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, avoidance and the rectangle condition. parity
+    lean: Avoidance.parity
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. trich
+    lean: Avoidance.trich
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. up_wit
+    lean: Avoidance.up_wit
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. down_wit
+    lean: Avoidance.down_wit
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. inc_mid
+    lean: Avoidance.inc_mid
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. crossing_criterion
+    lean: Avoidance.crossing_criterion
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. before_mono
+    lean: Avoidance.before_mono
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. before_lt
+    lean: Avoidance.before_lt
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. before_bound
+    lean: Avoidance.before_bound
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. before_le
+    lean: Avoidance.before_le
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. before_inj
+    lean: Avoidance.before_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. slot_exists
+    lean: Avoidance.slot_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. paired_inj
+    lean: Avoidance.paired_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, increasing colors and rank matching. paired_symm
+    lean: Avoidance.paired_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. matched
+    lean: Avoidance.matched
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. of_inc
+    lean: Avoidance.standard.of_inc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. inc
+    lean: Avoidance.standard.inc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. count
+    lean: Avoidance.standard.count
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. left_exists
+    lean: Avoidance.left_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. right_exists
+    lean: Avoidance.right_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. isU
+    lean: Avoidance.isU
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. isD
+    lean: Avoidance.isD
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. isM
+    lean: Avoidance.isM
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. hue_cases
+    lean: Avoidance.hue_cases
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. std_code
+    lean: Avoidance.std_code
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. code_rules
+    lean: Avoidance.code_rules
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. upper_iff
+    lean: Avoidance.rules.upper_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. down_iff
+    lean: Avoidance.rules.down_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. recover
+    lean: Avoidance.rules.recover
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. good_perm
+    lean: Avoidance.rules.good_perm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. valid_iff
+    lean: Avoidance.valid_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Lemma 2.1, encoding and recovery. count_paths
+    lean: Avoidance.count_paths
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. count_take
+    lean: Avoidance.count_take
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. count_of
+    lean: Avoidance.count_of
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. before_eq
+    lean: Avoidance.before_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. at_pre
+    lean: Avoidance.at_pre
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. exists_pre
+    lean: Avoidance.exists_pre
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. len
+    lean: Avoidance.len
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. mark_exists
+    lean: Avoidance.mark_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. mark_pre
+    lean: Avoidance.mark_pre
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, counting steps and disjointness. valid_walk
+    lean: Avoidance.valid_walk
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. cu
+    lean: Avoidance.cu
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. cd
+    lean: Avoidance.cd
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. cm
+    lean: Avoidance.cm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. le
+    lean: Avoidance.atL.le
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. lt
+    lean: Avoidance.atL.lt
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. cut_iff
+    lean: Avoidance.atL.cut_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. atD
+    lean: Avoidance.atD
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. atM
+    lean: Avoidance.atM
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. mark_cut
+    lean: Avoidance.mark_cut
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. reg_cut
+    lean: Avoidance.reg_cut
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. walk_cut
+    lean: Avoidance.walk_cut
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. cross_le
+    lean: Avoidance.cross_le
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. split_first
+    lean: Avoidance.split_first
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. split_last
+    lean: Avoidance.split_last
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, states and cuts at marks. cross_iff
+    lean: Avoidance.cross_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, first common vertex and reflection. first_exists
+    lean: Avoidance.first_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, first common vertex and reflection. meet_len
+    lean: Avoidance.meet_len
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, first common vertex and reflection. first_unique
+    lean: Avoidance.first_unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, first common vertex and reflection. first_swap
+    lean: Avoidance.first_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, first common vertex and reflection. reflect_eq
+    lean: Avoidance.reflect_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Section 2, first common vertex and reflection. reflect_spec
+    lean: Avoidance.reflect_spec
+    module: lean/Math/Combinatorics/PermutationAvoidance/Encoding.lean
+    status: proved
+  - source: Theorem 1.1. No eventual recurrence over the rationals
+    lean: A053617.no_eventual_recurrence
+    module: lean/Math/Combinatorics/PermutationAvoidance/Generating.lean
+    status: proved
+  - source: Theorem 1.1, application of the equivalences. coeff_series
+    lean: A053617.coeff_series
+    module: lean/Math/Combinatorics/PermutationAvoidance/Generating.lean
+    status: proved
+  - source: Theorem 1.1. No eventual linear recurrence with polynomial coefficients over the same field
+    lean: A053617.no_field_recurrence
+    module: lean/Math/Combinatorics/PermutationAvoidance/Generating.lean
+    status: proved
+  - source: Theorem 1.1. No linear differential equation with polynomial right side over a field of characteristic
+      zero
+    lean: A053617.no_polynomial_rhs
+    module: lean/Math/Combinatorics/PermutationAvoidance/Generating.lean
+    status: proved
+  - source: Theorem 1.1. Non-D-finiteness of the original series over any field of characteristic zero
+    lean: A053617.not_d_finite
+    module: lean/Math/Combinatorics/PermutationAvoidance/Generating.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. W_swap
+    lean: Avoidance.Layers.W_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. row_swap
+    lean: Avoidance.Layers.row_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. row_congr
+    lean: Avoidance.Layers.row_congr
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. row_mem
+    lean: Avoidance.Layers.row_mem
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. step_eq
+    lean: Avoidance.Layers.step_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. packed_iff
+    lean: Avoidance.Layers.packed_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. unpack_size
+    lean: Avoidance.Layers.unpack_size
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. packed_sum
+    lean: Avoidance.Layers.packed_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. band_pack
+    lean: Avoidance.Layers.band_pack
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. strip_term
+    lean: Avoidance.Layers.strip_term
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, grouping the rows by total index. strip_sum
+    lean: Avoidance.Layers.strip_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. scaled_step
+    lean: Avoidance.Layers.scaled_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. boundary_split
+    lean: Avoidance.Layers.boundary_split
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. boundary_geom
+    lean: Avoidance.Layers.boundary_geom
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. row_J
+    lean: Avoidance.Layers.row_J
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. row_mul
+    lean: Avoidance.Layers.row_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. row_flip_J
+    lean: Avoidance.Layers.row_flip_J
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, finite geometric sums and symmetry. seg_angular
+    lean: Avoidance.Layers.seg_angular
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. step_source
+    lean: Avoidance.Layers.step_source
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. ang_step
+    lean: Avoidance.Layers.ang_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. ang_eq
+    lean: Avoidance.Layers.ang_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. V_coeff
+    lean: Avoidance.Layers.V_coeff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. Y_eq
+    lean: Avoidance.Layers.Y_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. Y_zero
+    lean: Avoidance.Layers.Y_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. Y_last
+    lean: Avoidance.Layers.Y_last
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficients in powers of v minus one. Y_div
+    lean: Avoidance.Layers.Y_div
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. edge_zero
+    lean: Avoidance.Layers.edge_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. dng_eq
+    lean: Avoidance.Layers.dng_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. cap_eq
+    lean: Avoidance.Layers.cap_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. lag_coeff
+    lean: Avoidance.Layers.lag_coeff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. dng_coeff
+    lean: Avoidance.Layers.dng_coeff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. srcC
+    lean: Avoidance.Layers.srcC
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. deltaC
+    lean: Avoidance.Layers.deltaC
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. boxC
+    lean: Avoidance.Layers.boxC
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 5, coefficient operators and the layer recurrence. angular
+    lean: Avoidance.Layers.angular
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. gi
+    lean: Avoidance.Layers.gi
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. ge
+    lean: Avoidance.Layers.ge
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. en
+    lean: Avoidance.Layers.en
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. flux_ge
+    lean: Avoidance.Layers.flux_ge
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. forward
+    lean: Avoidance.Layers.forward
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. upward
+    lean: Avoidance.Layers.upward
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. Y_high
+    lean: Avoidance.Layers.Y_high
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. nonneg
+    lean: Avoidance.Layers.nonneg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. le
+    lean: Avoidance.Layers.cost.le
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. nn
+    lean: Avoidance.Layers.cost.nn
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. sum
+    lean: Avoidance.Layers.cost.sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. tsum
+    lean: Avoidance.Layers.cost.tsum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. add
+    lean: Avoidance.Layers.cost.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. neg
+    lean: Avoidance.Layers.cost.neg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. sub
+    lean: Avoidance.Layers.cost.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. mul
+    lean: Avoidance.Layers.cost.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. cost_zero
+    lean: Avoidance.Layers.cost_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. cost_nat
+    lean: Avoidance.Layers.cost_nat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. cost_one
+    lean: Avoidance.Layers.cost_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. cost_X
+    lean: Avoidance.Layers.cost_X
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. pow
+    lean: Avoidance.Layers.cost.pow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. cost_sum
+    lean: Avoidance.Layers.cost_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. amount_eq
+    lean: Avoidance.Layers.amount_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. slow
+    lean: Avoidance.Layers.cost.slow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. cost_some
+    lean: Avoidance.Layers.cost_some
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, weighted coefficient bounds. inv_cost
+    lean: Avoidance.Layers.inv_cost
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. poly_nat
+    lean: Avoidance.Layers.poly_nat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. p2
+    lean: Avoidance.Layers.p2
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. p4
+    lean: Avoidance.Layers.p4
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. pq
+    lean: Avoidance.Layers.pq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. pd
+    lean: Avoidance.Layers.pd
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. pe
+    lean: Avoidance.Layers.pe
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. pstep
+    lean: Avoidance.Layers.pstep
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. pc₁
+    lean: Avoidance.Layers.pc₁
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. pc₂
+    lean: Avoidance.Layers.pc₂
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. get_caps
+    lean: Avoidance.Layers.get_caps
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. choose_cap
+    lean: Avoidance.Layers.choose_cap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cost_comb
+    lean: Avoidance.Layers.cost_comb
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cap_wt
+    lean: Avoidance.Layers.cap_wt
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cap_flux
+    lean: Avoidance.Layers.cap_flux
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cap_back
+    lean: Avoidance.Layers.cap_back
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cap_mix
+    lean: Avoidance.Layers.cap_mix
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cap_err
+    lean: Avoidance.Layers.cap_err
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. cap_damp
+    lean: Avoidance.Layers.cap_damp
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, bounds for the updates. get_fit
+    lean: Avoidance.Layers.get_fit
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. cap_high
+    lean: Avoidance.Layers.cap_high
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. high_sub
+    lean: Avoidance.Layers.high_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. high_mul
+    lean: Avoidance.Layers.high_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. high_zero
+    lean: Avoidance.Layers.high_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. high_add
+    lean: Avoidance.Layers.high_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. high_sum
+    lean: Avoidance.Layers.high_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. xq
+    lean: Avoidance.Layers.xq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. err_dvd
+    lean: Avoidance.Layers.err_dvd
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. close_high
+    lean: Avoidance.Layers.close_high
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. close_begin
+    lean: Avoidance.Layers.close_begin
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. close_next
+    lean: Avoidance.Layers.close_next
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 6, stabilization and uniqueness. close_stages
+    lean: Avoidance.Layers.close_stages
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. close_value
+    lean: Avoidance.Layers.close_value
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. extend_value
+    lean: Avoidance.Layers.extend_value
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. close_extend
+    lean: Avoidance.Layers.close_extend
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. extend_evolves
+    lean: Avoidance.Layers.extend_evolves
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. evolve_unique
+    lean: Avoidance.Layers.evolve_unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. extend_bound
+    lean: Avoidance.Layers.extend_bound
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. seed_decomp
+    lean: Avoidance.Layers.seed_decomp
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. extend_decomp
+    lean: Avoidance.Layers.extend_decomp
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Lemma 6.1, finite decomposition. decomp
+    lean: Avoidance.Layers.decomp
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. ptheta
+    lean: Avoidance.Layers.ptheta
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. slant_step
+    lean: Avoidance.Layers.slant_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. root_exists
+    lean: Avoidance.Layers.root_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. alpha_eq
+    lean: Avoidance.Layers.alpha_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. alpha_const
+    lean: Avoidance.Layers.alpha_const
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. disc_sq
+    lean: Avoidance.Layers.disc_sq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. disc_ne
+    lean: Avoidance.Layers.disc_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. emb_inj
+    lean: Avoidance.Layers.emb_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, roots and discriminant. emb_ne
+    lean: Avoidance.Layers.emb_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. ins
+    lean: Avoidance.Layers.ins
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. ins_one
+    lean: Avoidance.Layers.ins_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. ins_zero
+    lean: Avoidance.Layers.ins_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. ins_disc
+    lean: Avoidance.Layers.ins_disc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. mul
+    lean: Avoidance.Layers.inside.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. add
+    lean: Avoidance.Layers.inside.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. neg
+    lean: Avoidance.Layers.inside.neg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. mem
+    lean: Avoidance.Layers.inside.mem
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. cm_zero
+    lean: Avoidance.Layers.cm_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. base_slow
+    lean: Avoidance.Layers.base_slow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. base_poly
+    lean: Avoidance.Layers.base_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. add
+    lean: Avoidance.Layers.base.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. sub
+    lean: Avoidance.Layers.base.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. mul
+    lean: Avoidance.Layers.base.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. pow
+    lean: Avoidance.Layers.base.pow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. cancel
+    lean: Avoidance.Layers.base.cancel
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. base_one
+    lean: Avoidance.Layers.base_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. base_q
+    lean: Avoidance.Layers.base_q
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. q_ne
+    lean: Avoidance.Layers.q_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. base_alpha
+    lean: Avoidance.Layers.base_alpha
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. slow_nice
+    lean: Avoidance.Layers.slow_nice
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. span
+    lean: Avoidance.Layers.inside.span
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, field and norm estimates. loc
+    lean: Avoidance.Layers.base.loc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Layers.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. retraction
+    lean: Avoidance.Layers.retraction
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. get_probe
+    lean: Avoidance.Layers.get_probe
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. add
+    lean: Avoidance.Layers.links.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. sub
+    lean: Avoidance.Layers.links.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. mul
+    lean: Avoidance.Layers.links.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. right
+    lean: Avoidance.Layers.links.right
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. cancel
+    lean: Avoidance.Layers.links.cancel
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. cancel_add
+    lean: Avoidance.Layers.links.cancel_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. cancel_sub
+    lean: Avoidance.Layers.links.cancel_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. eq
+    lean: Avoidance.Layers.links.eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. base
+    lean: Avoidance.Layers.links.base
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. link0
+    lean: Avoidance.Layers.link0
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. link_sum
+    lean: Avoidance.Layers.link_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. val
+    lean: Avoidance.Layers.height.val
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. zero
+    lean: Avoidance.Layers.height.zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, projection on finitely many entries. shift
+    lean: Avoidance.Layers.height.shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. add
+    lean: Avoidance.Layers.height.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. mul
+    lean: Avoidance.Layers.height.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. mark_binom
+    lean: Avoidance.Layers.mark_binom
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. mul
+    lean: Avoidance.Layers.mark.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. cost_height
+    lean: Avoidance.Layers.cost_height
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. mark_one
+    lean: Avoidance.Layers.mark_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. sum
+    lean: Avoidance.Layers.fast.sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. fast_measure
+    lean: Avoidance.Layers.fast_measure
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. cost_all
+    lean: Avoidance.Layers.cost_all
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, estimates and integer-valued polynomial weights. cost_inf
+    lean: Avoidance.Layers.cost_inf
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. small_power
+    lean: Avoidance.Layers.small_power
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. slow_measure
+    lean: Avoidance.Layers.slow_measure
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. base_measure
+    lean: Avoidance.Layers.base_measure
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. root_one
+    lean: Avoidance.Layers.root_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. root_alpha
+    lean: Avoidance.Layers.root_alpha
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. ne
+    lean: Avoidance.Layers.Root.ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. batch_measure
+    lean: Avoidance.Layers.batch_measure
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_sum
+    lean: Avoidance.Layers.measure_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_mul
+    lean: Avoidance.Layers.measure_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_mul_mark
+    lean: Avoidance.Layers.measure_mul_mark
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_add
+    lean: Avoidance.Layers.measure_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_sub
+    lean: Avoidance.Layers.measure_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_q
+    lean: Avoidance.Layers.measure_q
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. add
+    lean: Avoidance.Layers.passes.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. sub
+    lean: Avoidance.Layers.passes.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. mul
+    lean: Avoidance.Layers.passes.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. weight
+    lean: Avoidance.Layers.passes.weight
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. zero
+    lean: Avoidance.Layers.passes.zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. pass_sum
+    lean: Avoidance.Layers.pass_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. measure_vec
+    lean: Avoidance.Layers.measure_vec
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. probe_exists
+    lean: Avoidance.Layers.probe_exists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, sums at large contractions. look_step
+    lean: Avoidance.Layers.look_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. offset_step
+    lean: Avoidance.Layers.offset_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. offsets_of_delta
+    lean: Avoidance.Layers.offsets_of_delta
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. views_of
+    lean: Avoidance.Layers.offsets.views_of
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. views_zero
+    lean: Avoidance.Layers.views_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. pass_views
+    lean: Avoidance.Layers.pass_views
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. shift
+    lean: Avoidance.Layers.passes.shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. pcmb
+    lean: Avoidance.Layers.pcmb
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. pwt
+    lean: Avoidance.Layers.pwt
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. pm
+    lean: Avoidance.Layers.pm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. pdif
+    lean: Avoidance.Layers.pdif
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. pprod
+    lean: Avoidance.Layers.pprod
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. back
+    lean: Avoidance.Layers.stem.back
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. err
+    lean: Avoidance.Layers.stem.err
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. moved
+    lean: Avoidance.Layers.allPass.moved
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. err
+    lean: Avoidance.Layers.allPass.err
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. flux
+    lean: Avoidance.Layers.stem.flux
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. src
+    lean: Avoidance.Layers.stem.src
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, transfer with fixed shifts. balance
+    lean: Avoidance.Layers.stem.balance
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. pg
+    lean: Avoidance.Layers.pg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. bulk_of
+    lean: Avoidance.Layers.bulk_of
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. Y_bulk
+    lean: Avoidance.Layers.Y_bulk
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. bulk
+    lean: Avoidance.Layers.stem.bulk
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. symbolG_eq
+    lean: Avoidance.Layers.symbolG_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. symbolG_one
+    lean: Avoidance.Layers.symbolG_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. symbolG_alpha
+    lean: Avoidance.Layers.symbolG_alpha
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. symbolG_ne
+    lean: Avoidance.Layers.symbolG_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. symbolG_base
+    lean: Avoidance.Layers.symbolG_base
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. row
+    lean: Avoidance.Layers.bulk.row
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. spine_sum
+    lean: Avoidance.Layers.bulk.spine_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. up
+    lean: Avoidance.Layers.bulk.up
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. at_load
+    lean: Avoidance.Layers.stem.at_load
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, root polynomial and bulk system. on_spine
+    lean: Avoidance.Layers.stem.on_spine
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, descent to small contractions. descend
+    lean: Avoidance.Layers.stem.descend
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, descent to small contractions. at_root
+    lean: Avoidance.Layers.stem.at_root
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, descent to small contractions. fastY
+    lean: Avoidance.Layers.fastY
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, descent to small contractions. sum_load
+    lean: Avoidance.Layers.sum_load
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, descent to small contractions. cutSum_id
+    lean: Avoidance.Layers.cutSum_id
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, boundary corrections and root identities. rootTerm_zero
+    lean: Avoidance.Layers.rootTerm_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, boundary corrections and root identities. fringe
+    lean: Avoidance.Layers.stem.fringe
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, boundary corrections and root identities. root
+    lean: Avoidance.Layers.stem.root
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, boundary corrections and root identities. scale_back
+    lean: Avoidance.Layers.scale_back
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, boundary corrections and root identities. scale_flux
+    lean: Avoidance.Layers.scale_flux
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, boundary corrections and root identities. scale_err
+    lean: Avoidance.Layers.scale_err
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. scale_bal
+    lean: Avoidance.Layers.scale_bal
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. scale_root
+    lean: Avoidance.Layers.scale_root
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_q
+    lean: Avoidance.Layers.cc_q
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_den
+    lean: Avoidance.Layers.cc_den
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_step
+    lean: Avoidance.Layers.cc_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_wt
+    lean: Avoidance.Layers.cc_wt
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_wt_sum
+    lean: Avoidance.Layers.cc_wt_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_flux
+    lean: Avoidance.Layers.cc_flux
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_pos
+    lean: Avoidance.Layers.cc_pos
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_root
+    lean: Avoidance.Layers.cc_root
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. cc_vanish
+    lean: Avoidance.Layers.cc_vanish
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 7, divisibility and vanishing. vanish
+    lean: Avoidance.Layers.vanish
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Proposition 7.1, representation at each radius
+    lean: Avoidance.Layers.H_local
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 9, contradiction from a rational recurrence for the avoidance counts
+    lean: Avoidance.Layers.solved
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Section 1. The exact obstruction to rational P-recursiveness, beginning at n = 0
+    lean: OMA.S_oeis_a053617.main
+    module: lean/Math/Combinatorics/PermutationAvoidance/Obstruction.lean
+    status: proved
+  - source: Equations (3.2) and (4.1), recovery of the series. H_eq
+    lean: Avoidance.H_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equations (3.2) and (4.1), recovery of the series. H_origin
+    lean: Avoidance.H_origin
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equations (3.2) and (4.1), recovery of the series. H_irrational
+    lean: Avoidance.H_irrational
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equations (3.2) and (4.1), recovery of the series. parity_nonrational
+    lean: Avoidance.parity_nonrational
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. tail_dvd
+    lean: Avoidance.tail_dvd
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. u2_ne
+    lean: Avoidance.u2_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. u2_multiple
+    lean: Avoidance.u2_multiple
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. rr_dvd
+    lean: Avoidance.rr_dvd
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. rr_u2
+    lean: Avoidance.rr_u2
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. rr_ne
+    lean: Avoidance.rr_ne
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. rr_rec
+    lean: Avoidance.rr_rec
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. cut_le
+    lean: Avoidance.cut_le
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. cut_add
+    lean: Avoidance.cut_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.3), tail divisibility and successive ratios. cut_sub
+    lean: Avoidance.cut_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.4), fixed degree bounds and advance. cut_shift
+    lean: Avoidance.cut_shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.4), fixed degree bounds and advance. cut_D
+    lean: Avoidance.cut_D
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.4), fixed degree bounds and advance. cut_kill
+    lean: Avoidance.cut_kill
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.4), fixed degree bounds and advance. quad_shift
+    lean: Avoidance.quad_shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.4), fixed degree bounds and advance. quad_drop
+    lean: Avoidance.quad_drop
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Equation (4.4), fixed degree bounds and advance. quad_rr
+    lean: Avoidance.quad_rr
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 4.1, reduction and lifting of polynomial relations. H_red_frac
+    lean: Avoidance.H_red_frac
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 4.1, reduction and lifting of polynomial relations. quad_mod_two
+    lean: Avoidance.quad_mod_two
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 4.1, reduction and lifting of polynomial relations. red_poly
+    lean: Avoidance.red_poly
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 4.1, reduction and lifting of polynomial relations. poly_half
+    lean: Avoidance.poly_half
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 4.1, reduction and lifting of polynomial relations. quad_coeff
+    lean: Avoidance.quad_coeff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 4.1, reduction and lifting of polynomial relations. no_quadratic
+    lean: Avoidance.no_quadratic
+    module: lean/Math/Combinatorics/PermutationAvoidance/Parity.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. single
+    lean: RecurrenceSeries.Operator.single
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. add
+    lean: RecurrenceSeries.Operator.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. zero
+    lean: RecurrenceSeries.Operator.zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. sum
+    lean: RecurrenceSeries.Operator.sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. mul
+    lean: RecurrenceSeries.Operator.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. derivative_single
+    lean: RecurrenceSeries.Operator.derivative_single
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. derivative
+    lean: RecurrenceSeries.Operator.derivative
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, closure of polynomial differential operators. coeff_euler
+    lean: RecurrenceSeries.coeff_euler
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, coefficient weights from the Euler derivative. coeff_weight
+    lean: RecurrenceSeries.coeff_weight
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, coefficient weights from the Euler derivative. weight_X
+    lean: RecurrenceSeries.weight_X
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, coefficient weights from the Euler derivative. weight_add
+    lean: RecurrenceSeries.weight_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, coefficient weights from the Euler derivative. weight_C
+    lean: RecurrenceSeries.weight_C
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, coefficient weights from the Euler derivative. weighted
+    lean: RecurrenceSeries.Operator.weighted
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, coefficient weights from the Euler derivative. iterate
+    lean: RecurrenceSeries.Operator.iterate
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, common rising factorial and nonzero operator. pad_eval
+    lean: RecurrenceSeries.pad_eval
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, common rising factorial and nonzero operator. transform_operator
+    lean: RecurrenceSeries.transform_operator
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, common rising factorial and nonzero operator. coeff_transform
+    lean: RecurrenceSeries.coeff_transform
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, common rising factorial and nonzero operator. some_nonroot
+    lean: RecurrenceSeries.some_nonroot
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, common rising factorial and nonzero operator. transform_nonzero
+    lean: RecurrenceSeries.transform_nonzero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, removing zero leading coefficients. trim
+    lean: RecurrenceSeries.trim
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, removing zero leading coefficients. dfinite
+    lean: RecurrenceSeries.Operator.dfinite
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, removing zero leading coefficients. of_recurrence
+    lean: RecurrenceSeries.of_recurrence
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, initial indices and scalar extension. from_tail
+    lean: RecurrenceSeries.from_tail
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, initial indices and scalar extension. extend_eval
+    lean: RecurrenceSeries.extend_eval
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, initial indices and scalar extension. extend_recurs
+    lean: RecurrenceSeries.extend_recurs
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, initial indices and scalar extension. from_rational
+    lean: RecurrenceSeries.from_rational
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, collecting nonzero rational recurrence coefficients. coeff_series
+    lean: RecurrenceSeries.coeff_series
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1, extracting coefficients and rational projection. of_polynomial_rhs
+    lean: RecurrenceSeries.of_polynomial_rhs
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1. D-finiteness over K is equivalent to a rational recurrence at every index
+    lean: RecurrenceSeries.dfinite_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Proposition 9.1. Equivalence with an eventual recurrence over K
+    lean: RecurrenceSeries.eventual_iff
+    module: lean/Math/Combinatorics/PermutationAvoidance/Recurrence.lean
+    status: proved
+  - source: Section 3, symmetry and order of the change of basis. Q_symm
+    lean: Avoidance.Q_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, symmetry and order of the change of basis. Q_bound
+    lean: Avoidance.Q_bound
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, symmetry and order of the change of basis. Q_decay
+    lean: Avoidance.Q_decay
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, symmetry and order of the change of basis. prod
+    lean: Avoidance.decay.prod
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, symmetry and order of the change of basis. smul
+    lean: Avoidance.decay.smul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, symmetry and order of the change of basis. sum
+    lean: Avoidance.decay.sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. sum_tr1
+    lean: Avoidance.sum_tr1
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_add
+    lean: Avoidance.tr1_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_left
+    lean: Avoidance.tr1_left
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_right
+    lean: Avoidance.tr1_right
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_pre_sum
+    lean: Avoidance.tr1_pre_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_prev
+    lean: Avoidance.tr1_prev
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_prev_nex
+    lean: Avoidance.tr1_prev_nex
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_nex
+    lean: Avoidance.tr1_nex
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_comm
+    lean: Avoidance.tr1_comm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_sub
+    lean: Avoidance.tr1_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. t2nz
+    lean: Avoidance.t2nz
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_twice_prev
+    lean: Avoidance.tr1_twice_prev
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. Rq
+    lean: Avoidance.Rq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_geo
+    lean: Avoidance.tr1_geo
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_basis
+    lean: Avoidance.tr1_basis
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, shifts and inversion in one variable. tr1_Q
+    lean: Avoidance.tr1_Q
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr1_twice
+    lean: Avoidance.tr1_twice
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. W_decay
+    lean: Avoidance.W_decay
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_eq
+    lean: Avoidance.tr2_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_add
+    lean: Avoidance.tr2_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_sub
+    lean: Avoidance.tr2_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_left
+    lean: Avoidance.tr2_left
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_right
+    lean: Avoidance.tr2_right
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_comm
+    lean: Avoidance.tr2_comm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_twice
+    lean: Avoidance.tr2_twice
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. rx_add
+    lean: Avoidance.rx_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. ry_add
+    lean: Avoidance.ry_add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. rx_sub
+    lean: Avoidance.rx_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. ry_sub
+    lean: Avoidance.ry_sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. rx_sc
+    lean: Avoidance.rx_sc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. ry_sc
+    lean: Avoidance.ry_sc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. rx_ry
+    lean: Avoidance.rx_ry
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr1_shift
+    lean: Avoidance.tr1_shift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_rx
+    lean: Avoidance.tr2_rx
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_swap
+    lean: Avoidance.tr2_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr2_ry
+    lean: Avoidance.tr2_ry
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. Nadd
+    lean: Avoidance.Nadd
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. Nsc
+    lean: Avoidance.Nsc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. NTX
+    lean: Avoidance.NTX
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. NTY
+    lean: Avoidance.NTY
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. NT
+    lean: Avoidance.NT
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr4_mt
+    lean: Avoidance.tr4_mt
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, transformation in several variables. tr4_resol
+    lean: Avoidance.tr4_resol
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. A_resol
+    lean: Avoidance.A_resol
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. B_resol
+    lean: Avoidance.B_resol
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. U_resol
+    lean: Avoidance.U_resol
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. tr4_I
+    lean: Avoidance.tr4_I
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. W_swap
+    lean: Avoidance.W_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. W_succ
+    lean: Avoidance.W_succ
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. EW_succ
+    lean: Avoidance.EW_succ
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. EW_zero
+    lean: Avoidance.EW_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. EW_flip
+    lean: Avoidance.EW_flip
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. EW_full
+    lean: Avoidance.EW_full
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. resol_unique
+    lean: Avoidance.resol_unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, recurrences for the segment kernels. U_formula
+    lean: Avoidance.U_formula
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_rec
+    lean: Avoidance.A_rec
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. B_rec
+    lean: Avoidance.B_rec
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. C_inc
+    lean: Avoidance.C_inc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_inc
+    lean: Avoidance.A_inc
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_symm
+    lean: Avoidance.A_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. B_symm
+    lean: Avoidance.B_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. diff_symm
+    lean: Avoidance.diff_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. diff_diag
+    lean: Avoidance.diff_diag
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. drive_diag
+    lean: Avoidance.drive_diag
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_drive
+    lean: Avoidance.A_drive
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_delta
+    lean: Avoidance.A_delta
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_axis_zero
+    lean: Avoidance.A_axis_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_swap
+    lean: Avoidance.A_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. B_swap
+    lean: Avoidance.B_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. dig_symm
+    lean: Avoidance.dig_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. dig_swap
+    lean: Avoidance.dig_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. dig_diag
+    lean: Avoidance.dig_diag
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. ident_swap
+    lean: Avoidance.ident_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. ident_symm
+    lean: Avoidance.ident_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. ident_diag
+    lean: Avoidance.ident_diag
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. B_col
+    lean: Avoidance.B_col
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. B_zero
+    lean: Avoidance.B_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. A_ll
+    lean: Avoidance.A_ll
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. B_ll
+    lean: Avoidance.B_ll
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. drive_ll
+    lean: Avoidance.drive_ll
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, interior and boundary terms. ident_ll
+    lean: Avoidance.ident_ll
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. W_tall
+    lean: Avoidance.W_tall
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. edge_op
+    lean: Avoidance.edge_op
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. A_op_zero
+    lean: Avoidance.A_op_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. ident_op
+    lean: Avoidance.ident_op
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. same_axis
+    lean: Avoidance.same_axis
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. opp_axis
+    lean: Avoidance.opp_axis
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. from_axis
+    lean: Avoidance.from_axis
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. matrixD
+    lean: Avoidance.matrixD
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. tr4_reframe
+    lean: Avoidance.tr4_reframe
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. tr2_geom
+    lean: Avoidance.tr2_geom
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. K0_eq
+    lean: Avoidance.K0_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. K0_tr
+    lean: Avoidance.K0_tr
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. dvd_sumInf
+    lean: Avoidance.dvd_sumInf
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. decay_fibers
+    lean: Avoidance.decay_fibers
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. wt2_symm
+    lean: Avoidance.wt2_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 3, solved kernel and finite support. decay_tr
+    lean: Avoidance.decay_tr
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. F_decay
+    lean: Avoidance.F_decay
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. V_decay
+    lean: Avoidance.V_decay
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. dot_left
+    lean: Avoidance.dot_left
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. dot_right
+    lean: Avoidance.dot_right
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. dot_tr
+    lean: Avoidance.dot_tr
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. tr_act
+    lean: Avoidance.tr_act
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. tr_act_tr
+    lean: Avoidance.tr_act_tr
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. F_eq
+    lean: Avoidance.F_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. V_eq
+    lean: Avoidance.V_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. V_origin
+    lean: Avoidance.V_origin
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. Rnz
+    lean: Avoidance.Rnz
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. V_act
+    lean: Avoidance.V_act
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. layer_step
+    lean: Avoidance.layer_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. e₀_swap
+    lean: Avoidance.e₀_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Proposition 3.1, transformed equation and origin. strip_swap
+    lean: Avoidance.strip_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. v_symm
+    lean: Avoidance.v_symm
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. red_ts
+    lean: Avoidance.red_ts
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. tm2
+    lean: Avoidance.tm2
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. add2
+    lean: Avoidance.add2
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. diag_red
+    lean: Avoidance.diag_red
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. diag_act
+    lean: Avoidance.diag_act
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. redT
+    lean: Avoidance.redT
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. tm4
+    lean: Avoidance.tm4
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. strip_diag
+    lean: Avoidance.strip_diag
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. act_pos
+    lean: Avoidance.act_pos
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. act_zero
+    lean: Avoidance.act_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. diag_main
+    lean: Avoidance.diag_main
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. u2_main
+    lean: Avoidance.u2_main
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. u2_origin
+    lean: Avoidance.u2_origin
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, diagonal modulo two. u2_vanish
+    lean: Avoidance.u2_vanish
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. u2_backward
+    lean: Avoidance.u2_backward
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. u2_not_both
+    lean: Avoidance.u2_not_both
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. u2_irrat
+    lean: Avoidance.u2_irrat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. poly_of_coe
+    lean: Avoidance.poly_of_coe
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. coe
+    lean: Avoidance.poly.coe
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. poly_X
+    lean: Avoidance.poly_X
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. poly_one
+    lean: Avoidance.poly_one
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. add
+    lean: Avoidance.poly.add
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. sub
+    lean: Avoidance.poly.sub
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. mul
+    lean: Avoidance.poly.mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. pow
+    lean: Avoidance.poly.pow
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. unshift
+    lean: Avoidance.poly.unshift
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 4, finite support and nonrationality. u2_norat
+    lean: Avoidance.u2_norat
+    module: lean/Math/Combinatorics/PermutationAvoidance/Transfer.lean
+    status: proved
+  - source: Section 2, formal sums over paths. ts_reidx
+    lean: Avoidance.ts_reidx
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, formal sums over paths. fin_lists
+    lean: Avoidance.fin_lists
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, formal sums over paths. fin_pairs
+    lean: Avoidance.fin_pairs
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, formal sums over paths. sum_ord
+    lean: Avoidance.sum_ord
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, formal sums over paths. sum_GF
+    lean: Avoidance.sum_GF
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, formal sums over paths. GF_split
+    lean: Avoidance.GF_split
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. GF_eq
+    lean: Avoidance.GF_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. reflection_eq
+    lean: Avoidance.reflection_eq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. has_reidx
+    lean: Avoidance.has_reidx
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. mul_ts
+    lean: Avoidance.mul_ts
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. ts_mul
+    lean: Avoidance.ts_mul
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. box_sum
+    lean: Avoidance.box_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, reflection and weights. cut_unique
+    lean: Avoidance.cut_unique
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. land_marked
+    lean: Avoidance.land_marked
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. land_inj
+    lean: Avoidance.land_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. land_surj
+    lean: Avoidance.land_surj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. transfer_sum
+    lean: Avoidance.transfer_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. terminal
+    lean: Avoidance.terminal
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. transfer
+    lean: Avoidance.transfer
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, decomposition at the first mark. flat_inj
+    lean: Avoidance.flat_inj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, enumeration of permutations. flat_surj
+    lean: Avoidance.flat_surj
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, enumeration of permutations. walk_sum
+    lean: Avoidance.walk_sum
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 2, enumeration of permutations. GF_null
+    lean: Avoidance.GF_null
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. GF_sw
+    lean: Avoidance.GF_sw
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. GF_pre
+    lean: Avoidance.GF_pre
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. GF_head
+    lean: Avoidance.GF_head
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. GF_second
+    lean: Avoidance.GF_second
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. AF_step
+    lean: Avoidance.AF_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. AF_swap
+    lean: Avoidance.AF_swap
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. UF_zero
+    lean: Avoidance.UF_zero
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. AF_base_step
+    lean: Avoidance.AF_base_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. AF_side_step
+    lean: Avoidance.AF_side_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. UF_step
+    lean: Avoidance.UF_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. BF_step
+    lean: Avoidance.BF_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, boundary equations for unrestricted segments. AF_root_step
+    lean: Avoidance.AF_root_step
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. by_powers
+    lean: Avoidance.by_powers
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. gain
+    lean: Avoidance.gain
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. AF_base
+    lean: Avoidance.AF_base
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. RF_base
+    lean: Avoidance.RF_base
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. BF_base
+    lean: Avoidance.BF_base
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. EF_boundary
+    lean: Avoidance.EF_boundary
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. tdiv
+    lean: Avoidance.tdiv
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. zdiv
+    lean: Avoidance.zdiv
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. Tg
+    lean: Avoidance.Tg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. Gq
+    lean: Avoidance.Gq
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Section 3, geometric evaluations and endpoints. Gg
+    lean: Avoidance.Gg
+    module: lean/Math/Combinatorics/PermutationAvoidance/Walks.lean
+    status: proved
+  - source: Sections 1 and 2, examples
+    status: not-formalized
+    note: The initial terms and the reading of 42513 are illustrations. Enumeration through length 11 is
+      checked by Python. The general counting argument is formalized.
+  - source: Section 3, rational kernels
+    status: not-formalized
+    note: The coefficient-array argument proves the required transformed equation. The displayed generating
+      function calculation is an alternative on paper. The integer polynomial identity (3.5) has a separate
+      exact check.
+  - source: Sections 5 to 7, presentation of the field argument
+    status: not-formalized
+    note: The formal proof uses a coefficient norm and a projection to prove a local representation for
+      every smaller disk. The intersection argument in Corollary 7.2 is expressed in terms of the common
+      square root. The factorization of the displayed polynomial is also checked separately.
+  - source: Section 8, analytic presentation
+    status: not-formalized
+    note: The common conclusions use different routes. The holomorphic pole argument and the precise constants
+      in the displayed asymptotic estimate are on paper. Lean uses denominator clearing on smaller disks
+      and quantitative coefficient bounds.
+  - source: Section 9, equations over different fields
+    status: not-formalized
+    note: The equivalences and the descent for arbitrary polynomial right sides are formal. For the obstruction
+      Lean also forms an Euler system directly from a hypothesized recurrence, with a constant component.
+  - source: Section 10, tests and attribution
+    status: not-formalized
+    note: Test ranges describe separate computations. The conjecture for nonlinear algebraic differential
+      equations is not a claim of this paper.
+acknowledgements: Jay Pantone recorded the conjecture in OEIS A053617. Sudharsan Rajendiran supplied the
+  benchmark statement. Contributors 12fn and HamsaOmar-dev discussed complements and avoidance classes.
+  Albert, Homberger, Pantone, Shar and Vatter developed the related container approach.

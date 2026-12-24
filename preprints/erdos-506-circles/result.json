@@ -1,0 +1,21 @@
+{
+  "slug": "erdos-506-circles",
+  "title": "Counting circles through a point set",
+  "short_title": "Counting circles through a point set",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For the small-n variant, 4 ≤ n ≤ 393, these calculations check the arithmetic of constructions and geometric exclusions. Each circle through at least three given points counts once.",
+  "summary_zh": "在 4 ≤ n ≤ 393 的版本中核算极值构造、球面计数和几何排除所需的算术。所计的圆须经过至少三个给定点，每个圆只计一次。",
+  "coverage": "Wang 与 Wrona 的既有结果给出更大范围的答案。这里的 Lean 推导保留几何假设。",
+  "references": {
+    "problem": "Erdős 506 · small n"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/erdos-506-circles/notes/01.md",
+    "materials": "preprints/erdos-506-circles/materials.json"
+  }
+}

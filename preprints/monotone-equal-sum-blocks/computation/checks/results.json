@@ -1,0 +1,141 @@
+{
+  "3": {
+    "K": 3,
+    "visited": 56,
+    "terminal": 9,
+    "pruned": 21,
+    "pending": 4,
+    "verified": 4,
+    "maxrows": 6,
+    "digest": "2195c8c030ee43627b7eba1fa6d3782645680026bd58b02323917f2c691caaa5",
+    "methods": {
+      "integer search": 4
+    }
+  },
+  "4": {
+    "K": 4,
+    "visited": 624,
+    "terminal": 61,
+    "pruned": 305,
+    "pending": 25,
+    "verified": 25,
+    "maxrows": 15,
+    "digest": "6091c7075de4e7ad762c2706c685dbd1447d40283af50766f1ea903e865c301a",
+    "methods": {
+      "integer search": 25
+    }
+  },
+  "5": {
+    "K": 5,
+    "visited": 4762,
+    "terminal": 264,
+    "pruned": 2495,
+    "pending": 95,
+    "verified": 95,
+    "maxrows": 24,
+    "digest": "66ebd9ab2441353cdfedf590fa787d2a9c8816e8b61349ac0874a5058d71bb27",
+    "methods": {
+      "integer search": 95
+    }
+  },
+  "6": {
+    "K": 6,
+    "visited": 26348,
+    "terminal": 938,
+    "pruned": 16336,
+    "pending": 316,
+    "verified": 316,
+    "maxrows": 42,
+    "digest": "374425cb56d6017066b6385d16de120eef5c6717dde35aaddbc1d1c5900f14cb",
+    "methods": {
+      "integer search": 316
+    }
+  },
+  "7": {
+    "K": 7,
+    "visited": 100008,
+    "terminal": 2632,
+    "pruned": 68604,
+    "pending": 904,
+    "verified": 904,
+    "maxrows": 60,
+    "digest": "618f6a401cb1556f712cf5275d94f17b5af59badf90d8a8b73c59e6b05be7289",
+    "methods": {
+      "integer search": 904
+    }
+  },
+  "8": {
+    "K": 8,
+    "visited": 330590,
+    "terminal": 6621,
+    "pruned": 267704,
+    "pending": 2154,
+    "verified": 2154,
+    "maxrows": 90,
+    "digest": "96411e8cfcd20796582e077b56b13813a43ea9f291093cef319a2aebfc33985c",
+    "methods": {
+      "integer search": 2142,
+      "memoized search": 12
+    }
+  },
+  "9": {
+    "K": 9,
+    "visited": 1138303,
+    "terminal": 18575,
+    "pruned": 1136222,
+    "pending": 6937,
+    "verified": 6937,
+    "maxrows": 120,
+    "digest": "7b1bc29d0abdcf23216f7a9d558c1474c234a5daf1924048011d658975d8097f",
+    "methods": {
+      "integer search": 6856,
+      "memoized search": 77,
+      "rational then integer": 4
+    }
+  },
+  "10": {
+    "K": 10,
+    "visited": 3767966,
+    "terminal": 56476,
+    "pruned": 4743040,
+    "pending": 24430,
+    "verified": 24430,
+    "maxrows": 165,
+    "digest": "0704021ceabbc793071da995a5cdbc8f740b4864edc17e0bacb06f17f903bf33",
+    "methods": {
+      "rational then integer": 57,
+      "memoized search": 596,
+      "integer search": 23777
+    }
+  },
+  "11": {
+    "K": 11,
+    "visited": 11014428,
+    "terminal": 147586,
+    "pruned": 16134018,
+    "pending": 69544,
+    "verified": 69544,
+    "maxrows": 210,
+    "digest": "2b9d27be0b9a6a900e7a587cdb5c96d1bf08eb257047b0f0d41eff0868c1e2f5",
+    "methods": {
+      "integer search": 66951,
+      "memoized search": 2461,
+      "rational then integer": 132
+    }
+  },
+  "12": {
+    "K": 12,
+    "visited": 39419445,
+    "terminal": 503214,
+    "pruned": 69656589,
+    "pending": 267225,
+    "verified": 267225,
+    "maxrows": 273,
+    "digest": "3499aa6f041a57491a53d6cb9c1dd864407a8aae4c8f0eb5aa9230d95a9db560",
+    "methods": {
+      "integer search": 250949,
+      "memoized search": 15158,
+      "rational then integer": 1118
+    }
+  }
+}

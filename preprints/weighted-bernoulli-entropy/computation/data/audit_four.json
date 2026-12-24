@@ -1,0 +1,11 @@
+{
+  "inputs": 476,
+  "outputs": 4543,
+  "size_1": 1652,
+  "fourth_derivatives": 312,
+  "size_2": 1559,
+  "size_3": 658,
+  "size_4": 674,
+  "four_groups": 320,
+  "four_with_common": 186
+}

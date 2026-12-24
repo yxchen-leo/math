@@ -1,0 +1,29 @@
+{
+  "slug": "rank-three-path-covers",
+  "title": "Rank-three neighborhoods and optimal path covers",
+  "short_title": "Rank-three neighborhoods and optimal path covers",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "If every right vertex of a bipartite graph has degree at most three, at most D vertex-disjoint paths cover the left side, where D is the deficiency. With h larger neighbourhoods the bound is D + max(0, h−1).",
+  "summary_zh": "当二部图右侧每个度数至多三时，给出覆盖左侧的顶点不交路径族，路径数至多为亏缺 D。另有 h 个较大邻域时得到 D + max(0,h−1) 界。",
+  "coverage": "左侧度数不限，允许单点路径。稀疏端点引理与后续三度证明分开，未给出任意右度数下的原界。",
+  "references": {
+    "problem": "arXiv 2310.05248",
+    "pull_requests": [
+      345105,
+      346895
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Combinatorics.BergeEnds",
+    "Math.Library.Combinatorics.BergeRankThree"
+  ],
+  "source": {
+    "local_paper": "preprints/rank-three-path-covers/notes/01.md",
+    "materials": "preprints/rank-three-path-covers/materials.json"
+  }
+}

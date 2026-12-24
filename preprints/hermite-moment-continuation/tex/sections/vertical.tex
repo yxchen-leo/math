@@ -1,0 +1,85 @@
+\section{A vertical-line estimate from Mehler's formula}\label{sec:vertical}
+
+\begin{lemma}\label{lem:vert}
+For $k\ge80$ and $y\ge0$ one has $\re V(2k+\ii y)\le1.14k$.
+\end{lemma}
+\begin{proof}
+Newton's identities applied to the first four coefficients in
+\eqref{eq:poly} give
+\[
+ m_3=m_2\frac{k-2}{k},\qquad
+ m_4=\frac{3(k-1)(2k-1)(2k^2-6k+5)}{4k^4}.
+\]
+Normalize $\nu$ to a probability measure, with expectation denoted by
+$\E_\nu$. The moment identities following \eqref{eq:pick} yield
+\begin{align*}
+ \nu(\R)&=\frac{(k-1)(2k-1)}{4k^2}\ge0.49,\\
+ \E_\nu(x-2)&=u-2+\frac{2(k-2)}{3k}\le-\frac13,\\
+ \E_\nu(x-2)^2&=\frac{22k^2-27k+125}{24k^2}\le0.917.
+\end{align*}
+Hence Cauchy-Schwarz gives
+$\int (x-2)_+\dd\nu\le(\sqrt{0.917}-1/3)/4<0.16$.
+For $t=y/k\ge1.25$, the real part of \eqref{eq:pick} is at most
+$2-u+0.16/t^2<1.14$. For $0<t\le1.25$, Jensen's inequality applied to
+the reciprocal in the imaginary part gives
+\begin{equation}\label{eq:im}
+ \im W(2+\ii t)\ge t\left(1+\frac{0.49}{0.917+t^2}\right).
+\end{equation}
+The same inequality holds at $t=0$ by passage to the upper boundary.
+
+Put $w=\xi+\ii\zeta=\sqrt{2k(2+\ii t)}$. Mehler's identity in the
+probabilists' normalization \cite[Eq.~18.18.28]{DLMF}, applied to $w,\bar w$,
+is
+\[
+ \sum_{n\ge0}\frac{|\He_n(w)|^2}{n!}\,r^n
+  =\frac1{\sqrt{1-r^2}}
+   \exp\!\left(\frac{r\xi^2}{1+r}+\frac{r\zeta^2}{1-r}\right)
+   \quad(0<r<1).
+\]
+The complex arguments are allowed by the power series identity in $r$:
+the coefficients are polynomial identities in the two arguments,
+and the right side is analytic for $|r|<1$.
+Retain $n=2k$, use $\xi^2=k(\sqrt{4+t^2}+2)$,
+$\zeta^2=k(\sqrt{4+t^2}-2)$ and put $X=t^2$. For $0<r\le0.84$,
+\begin{equation}\label{eq:mehler}
+ |W(2+\ii t)|\le D_r(X)
+ :=\frac1r\exp\left(-0.974+
+        \frac{r\sqrt{4+X}-2r^2}{1-r^2}\right).
+\end{equation}
+Here the upper Stirling bound for $(2k)!$ contributes an error in the
+exponent bounded by
+\[
+ \frac{\frac12\log(4\pi k)+1/(24k)-\frac12\log(1-r^2)}{2k}
+ \le \frac{\log(320\pi)+1/960-\log(1-0.84^2)}{320}
+ <0.026 .
+\]
+Combining \eqref{eq:im} and \eqref{eq:mehler} gives the squared bound
+\[
+ (\re W)^2\le D_r(X)^2-X\left(1+\frac{0.49}{0.917+X}\right)^2.
+\]
+The right side is convex in $X$ for every $r$ in the following table.
+Indeed the exponential term is convex when $2r\sqrt{4+X}\ge1-r^2$.
+The function being subtracted is concave, as follows by differentiating
+twice. The bounds in the last row are upper bounds for the square roots
+of the two endpoint values in each column, verified in
+\textcode{vertical\_constants}.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$t$ & $[0,.30]$ & $[.30,.50]$ & $[.50,.70]$ & $[.70,1]$ & $[1,1.25]$\\
+\midrule
+$r$ & $.84$ & $.79$ & $.72$ & $.65$ & $.57$\\
+Upper bound & $1.13$ & $1.13$ & $1.13$ & $1.13$ & $1.13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the claim.
+\end{proof}
+
+Taking $c=2k$, \eqref{eq:basicvertical} and Lemma~\ref{lem:vert} imply
+$p_\theta(y)\le1.14k-y\sin\theta$. For $s\ge1$, the sum of all
+bounds \eqref{eq:ray} is therefore at most
+\begin{equation}\label{eq:vertcost}
+ \frac{1+\log k}{\sqrt{\pi c}}\exp(1.14ks-c),
+\end{equation}
+using $\sin(j\pi/k)\ge2j/k$ on the relevant range.

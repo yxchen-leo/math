@@ -1,0 +1,21 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "随机零和博弈的平均支撑大小",
+      "bytes": 11688,
+      "sha256": "cf4d64dfb11da8d3a4d553bec2e2f62c58faae6cdf151e96bc3129f63140c5de"
+    }
+  ],
+  "index": "7ff7b89538bd72fb6316d98ba8a104172ed53aab8db812b4ee3328743fa3866c",
+  "computation": {
+    "files": {
+      "checks/interpolate.py": "2d1f03d63d9f8f21ae6e91f47aacb0f338f16c4bf8048bea9ad308c0b166979c",
+      "checks/signorbit.py": "482626a6cfba3f3313ae75cee9241e5fe56d41eaf698ba12b09ae1b74c31720e",
+      "checks/verify.py": "7ed2bdfd1814f65847cbab7ed48f29567f5a600eccc54b59f5b1f324b391de19",
+      "checks/bounds.json": "de43955cbe622a3f0764cbf6003fda4d62f723dcd604a7545f0d11882029e1c9"
+    },
+    "packed": {}
+  },
+  "guide": "3d5f8ed74bc32da8ed5b1a659a5ed50693468d92177cece346bbc70a62885088"
+}

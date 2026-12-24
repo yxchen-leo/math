@@ -1,0 +1,194 @@
+\section{Finite verification of the upper bound}\label{sec:cover}
+We partition the range in \eqref{eq:frame} into boxes.
+Each box must pass one of the two tests in Section~\ref{sec:boxes}
+or lie in the central region of Section~\ref{sec:center} with both
+signs present. Each successful test proves \eqref{eq:gain} on its box.
+
+\subsection{Cover and data}
+The 143 blocks in \tx{lean/LobeTriangles/Survey.lean} of~\cite{repo}
+are numbered $0$ through $142$. Each block has the form
+\[
+ \mbox{\tx{verify i j k d N (route (start i j k) h p)}}.
+\]
+Here $i,j,k$ are Boolean flags, $d$ bounds the depth of the tree
+inside the block, and $N$ encodes this tree. The pair $(h,p)$ locates
+its root. The program \tx{audit\_cover.py}
+reads these values directly. The search for the trials need not
+be repeated.
+
+The first two flags record $g(-1)=0$ and $g(1)=0$, respectively.
+Start with the ranges of $s,t$ in \eqref{eq:frame}. If $i$ is false
+set $s=-4/5$. If $j$ is false set $t=4/5$. The value $k=\mathrm{false}$
+selects $0\le y\le3/5$ and the two endpoint rules. The value
+$k=\mathrm{true}$ selects $3/5\le y\le t_1$ and the two-node test.
+The flag resolves the overlap at $3/5$. We need the conclusion only
+for $y\le t$.
+
+Group the blocks by the eight triples of flags. In each group read
+$p$ in base eight with exactly $h$ digits, including leading zeros,
+most significant first. Digits $0,1$ select the lower and upper halves
+of $s$, respectively. Use $2,3$ for $t$ and $4,5$ for $y$ in the same
+order. Retain every midpoint in both children. Starting at the empty
+prefix, require either a single route ending there with no descendants
+or both children of one coordinate and no other children. Recursion
+then proves that the block roots cover that initial box.
+
+Inside a block read the integer from its low bits. A nonzero two-bit
+field $i$ means split coordinate $i$ in order $s,t,y$. The next 14
+bits give the bit length of the lower subtree. Read that subtree
+first, check its length and then read the upper subtree. Decrease
+the depth allowance by one for both children and require a positive
+allowance at every node. A zero field with next bit zero invokes
+Section~\ref{sec:center}, allowed only for both signs present,
+$\abs{s+W},\abs{t-W}\le10^{-3}$ and $y_1\le2\cdot10^{-3}$. These tests
+imply \eqref{eq:central}. A zero field with next bit one gives an
+explicit trial as follows.
+\begin{enumerate}
+\item Read bit widths $w,d,m$ using $5,5,6$ bits. Require $w\ge1$.
+Read six $w$-bit integers, subtract $2^{w-1}$ from each, and divide by $2^d$. For the
+resulting $a,b,c,d',i,j$ take the coefficients of $P$ to be
+$(1+a,4b,4c,6d')$ in ascending order and take $l=i-T_0,r=j+T_0$ with
+$T_0=0.682653696697675$.
+\item Two $m$-bit integers divided by $2^m$ supply $e_0,e_1$ in that
+order. The two-node test reads and ignores these fields and sets $e=0$.
+\item A flag bit selects four ten-bit codes (zero) or four four-bit
+indices (one) into the zero-based list
+\[
+ (0,1,65,17,33,256,9,97,129,49,5,113,25,81,41,121).
+\]
+Read the codes in pairs for $y_0,y_1$ in that order. Each pair
+uses signs $+1,-1$. Use only the first pair for a two-node test.
+For code $k$, perform $j=\min(\lfloor k/256\rfloor,2)$ prefix
+replacements, checking $S_n\ge0$ for the current row before each
+replacement. Put $h=k-256j$. If $h=0$ check all prefix sums of the
+resulting row. Otherwise use double division at $(h-1)/128$.
+\end{enumerate}
+
+\begin{table}[tb]
+\centering
+\caption{Explicit trials obtained by decoding the cover. A root flag
+refers to the endpoint of the inner interval.}\label{tab:cover}
+\begin{tabular}{ccrr}
+\toprule
+Left root&Right root&$y\le 3/5$&$y\ge3/5$\\
+\midrule
+No&No&28&2\\
+Yes&No&81&8\\
+No&Yes&316&13\\
+Yes&Yes&3115&50\\
+\midrule
+\multicolumn{2}{c}{Total}&3540&73\\
+\bottomrule
+\end{tabular}
+\end{table}
+Check that each block consumes all nonzero bits of $N$.
+At each explicit trial check $P\ge-1$ and all hypotheses of the
+selected test, including node positions, masses and both polynomial
+inequalities. The counts appear in Table~\ref{tab:cover}.
+A further 69 leaves use the central test. Induction on the splits
+within each block now proves \eqref{eq:gain} on its entire box.
+
+\subsection{Arithmetic for an independent reproduction}
+Use rational intervals with endpoints rounded out to multiples of
+$2^{-152}$. For logarithms remove powers of two to put the argument
+$x$ in $[1,2]$, set $t=(x-1)/(x+1)$ and sum
+$2\sum_{j=0}^{34}t^{2j+1}/(2j+1)$. The error is at most $3/3^{71}$,
+also for $\log 2$. For the moments take $D$ in the interval with
+endpoints $1.880214935197889818$ and $1.880214935197889819$, justified
+in Section~\ref{sec:precision}. Expand $\exp(-Dx^2)$ through degree 48
+in $-Dx^2$, with absolute error at most $2^{50}/49!$.
+The bare integrals on $[-1,1]$ are
+\begin{align*}
+ v_j&=\int_{-1}^1x^j\dd x=\frac{1-(-1)^{j+1}}{j+1},\qquad
+ u_j=\int_{-1}^1x^j\log(1+x)\dd x,\\
+ u_0&=2\log2-2,\qquad
+ (j+1)u_j=2\log2-j u_{j-1}-v_j\quad(j\ge1).
+\end{align*}
+The recurrence follows by integrating the derivative of
+$x^j(1+x)\log(1+x)$, and reflection gives $\log(1-x)$.
+Subtract the moment two places higher to include $1-x^2$. In the
+unnormalized integral an error allowance of eight times the exponential
+error suffices since $\abs{(1-x^2)\log(1+x)}\le4$.
+This gives the moments $\Ex x^j$ through $j=14$ and
+$\Ex[x^j\ell_1]$ through $j=6$. Compute $T$ from
+$T^2=1-2Z/(1-2DZ)$ by integer square roots.
+
+The following strict lower bounds are rounded down.
+At the corners, $E_\eta(s,t)>1.67\cdot10^{-10}$.
+The right side of \eqref{eq:twoleft} exceeds $1.47\cdot10^{-5}$.
+The three successive central pivots exceed $0.5238,0.3853,0.0107$,
+respectively. All mass and polynomial conditions pass. For the
+endpoint rules with $e_0,e_1>0$ we also obtain
+\[
+ u_1e_0-u_0e_1>0.0000546,\qquad v_0e_1-v_1e_0>0.0000545.
+\]
+Running \tx{python -B computations/audit\_cover.py} at the repository root
+reproduces the bounds. Lean checks the trial counts and the same
+strict lower bounds by a separate calculation with decimal intervals.
+For the central pivots the Python calculation uses four subdivisions
+in each coordinate. The Lean check of the stated margins uses eight.
+The coarser subdivision suffices for the original nonnegativity test.
+
+Thus \eqref{eq:gain} holds throughout the frame. Lemma~\ref{lem:strict}
+gives a strict bound for every triangle. Together with
+Section~\ref{sec:family} and the bounds in Section~\ref{sec:precision},
+this proves Theorem~\ref{th:main}.
+\subsection{Why a nearly optimal triangle determines the exponent}
+We give a second proof of the exponent limit. It uses the finite
+comparison to control the loss in
+\eqref{eq:entropy}. Write $\Delta(v,z)$ for the right side minus the
+left side. If $-1\le v\le0$, then $\Delta(v,z)\ge1/3$ by
+$\log z\le z-1$ and $v^2\le1$. For $v>0$,
+\[
+ \Delta(v,z)\ge(\sqrt z-v)^2+\frac{(v-1)^4}{3(2v+1)}.
+\]
+Indeed, use $\log(\sqrt z/v)\le\sqrt z/v-1$ and the upper
+bound for $\log(1+x)$ in Section~\ref{sec:center} at $x=v-1$.
+Consequently for $0<\epsilon\le1$, a gap below $\epsilon^4/15$
+forces $0<v<2$, $\abs{v-1}<\epsilon$ and $\abs{\sqrt z-1}<2\epsilon$.
+For $v\ge2$ the quartic term is at least $1/15$ since it is increasing
+for $v>1$. On $0<v<2$ its denominator is less than $15$.
+
+Take a sequence of centered triangles of half-width $w$ and
+height $H$ under $p_{A,n}$ whose area ratios tend to $\rho$
+as $A\to\infty$. Write $r=\min(1,5w/4)$ and
+$g(x)=p_{A,n}(rx)/H$. This is the interval construction of
+Section~\ref{sec:window}, with $s=-w/r$, $t=w/r$ and $y=0$.
+Set $f=Wr g/w$. The integral of $K(x)\Delta(P(x),f(x)/K(x))$
+over $[-1,1]$ is nonnegative and bounded by
+\[
+ \int_{-1}^1 f(x)\dd x-J\ \le\
+      W\,\frac{\int_{-1}^1 p_{A,n}(x)\dd x}{wH}-J\ \longrightarrow\ 0.
+\]
+Indeed, the integral of the weighted gap equals $\int_{-1}^1 f-J(1+G)$
+by \eqref{eq:gain}. The change of variables $u=rx$ restricts the
+polynomial integral to $[-r,r]$.
+
+For each fixed $x\in(0,1)$ we must have $f(x)\to K(x)$.
+If $f(x)$ stayed above $K(x)$ by a fixed positive amount on a
+subsequence, monotonicity of $f$ and continuity of $K$ would
+preserve half the difference on a fixed interval to the left of $x$.
+For a negative difference use an interval to the right. On either
+interval $K$ is bounded away from zero. The estimate on $\Delta$
+would then give a fixed positive lower bound for the integral.
+
+Use the three points with squares $a=1/4$, $b=1/2$, $c=3/4$.
+Pass to a subsequence on which $r^2\to u\in[0,1]$. For $j=a,b,c$
+we have
+\[
+ \log f(\sqrt j)=\log\frac{Wr}{wH}+\log(1-r^2j)
+                      +n\log(1-r^2j/A^2)
+   \longrightarrow\log(1-j)-Dj.
+\]
+Subtract the equations for $a$ and $b$. The coefficient of $n$ in
+the difference is $(r^2/A^2)(b-a+o(1))$, by the derivative of
+$\log(1-v)$ at zero. Thus $nr^2/A^2$ has a finite limit. Taking the second difference now gives
+\[
+ \frac{(1-ua)(1-uc)}{(1-ub)^2}
+      =\frac{(1-a)(1-c)}{(1-b)^2}.
+\]
+The left side is $1-((b-a)u/(1-bu))^2$, strictly decreasing in $u$.
+Thus $u=1$, and the first difference gives $n/A^2\to D$ along
+this subsequence. Compactness yields the same conclusion for the
+original sequence. In particular one may choose a maximizing triangle
+for each $A,n$ in Theorem~\ref{th:degree}.

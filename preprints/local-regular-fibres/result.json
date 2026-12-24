@@ -1,0 +1,24 @@
+{
+  "slug": "local-regular-fibres",
+  "title": "Local graphs for split regular fibers",
+  "short_title": "Local graphs for split regular fibers",
+  "area": "Analysis",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Near a split regular point, contractions on one parameter ball give local graphs of the fibres and uniform convergence. A singular fibre can disappear.",
+  "summary_zh": "在可分裂的正则点附近用同一参数球上的压缩映射构造纤维的局部图像，证明一致收敛，并展示奇异纤维可能消失。",
+  "coverage": "结论固定同一水平值和正则邻域。原问题中跨纤维的全局关系不由这一局部版本推出。",
+  "references": {
+    "problem": "MO 165929",
+    "pull_requests": [
+      328733
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/local-regular-fibres/notes/01.md",
+    "materials": "preprints/local-regular-fibres/materials.json"
+  }
+}

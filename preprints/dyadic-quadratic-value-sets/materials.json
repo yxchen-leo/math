@@ -1,0 +1,37 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "二进整数二次型的四维截断定理与表示表逆问题",
+      "bytes": 14579,
+      "sha256": "2e45b78e5a2b539777191b90d358ae6a43a59c54eb198db3e676d74deb09218e"
+    }
+  ],
+  "index": "0379ab3d514a17e7d3c8f600cc2911e61dd681ffc8a9f1aeb4592853943d373c",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "94f7d0eb2d1810ef6a168e5c8da5eb3025c7bb834a83b9bfd63190041e5e331c",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 6801,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "75865efa1ad9d3fa0ebb5f08e546e512a7976e08d56fe67d22e261dbd60883a9",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "ternary-quadratic-density/lean/DyadicRows.lean": "97dd3c7a53afbdc36e48c215269540dd2d43d25a6535a45318d1eb31c4b25504"
+    }
+  },
+  "computation": {
+    "files": {
+      "ternary-quadratic-density/computations/dyadic.py": "66b86e2c812bb0538adad66b3f99ee61917d8cf2576541fc63c0acba5b3a6d72",
+      "ternary-quadratic-density/verification/dyadic.json": "ed8824b36eb4b47649dc4706672e1fb1cd9f2a54f5e36ccc4ea67cb085c9efe6"
+    },
+    "packed": {}
+  },
+  "guide": "bbf61d8a1e6e665d0cee424c43f618e645738d13b651ef3b3dc21321571ef300"
+}

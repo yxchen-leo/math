@@ -1,0 +1,242 @@
+\section{The limiting triangle}\label{sec:limit}
+We first find the largest triangle under $K_d$ for fixed $d$.
+Varying $d$ then determines the constant against which we compare
+every polynomial lobe.
+\subsection{Centering and height}
+For an even continuous profile $f$ decreasing strictly from $1$ to $0$
+on $[0,1]$, each horizontal slice of the region under the graph is
+centered at zero. Translating each horizontal slice of a triangle to have
+that same center preserves inclusion and area. The result is a triangle
+of half-width $w$ and height $H$, with area $wH$. Its feasibility means
+\[
+ 0\le w,H\le1,\qquad \theta H\le f((1-\theta)w)\quad(0\le\theta\le1).
+\]
+These inequalities define a compact set, which contains a point with
+both coordinates positive by continuity at zero. This proves existence
+of the maximum, in particular of each $R_{A,n}$.
+
+Suppose $f'(0)=0$. For height one the largest half-width is
+\begin{equation}\label{eq:w}
+ w_f=\min_{0<x\le1}\frac{x}{1-f(x)} .
+\end{equation}
+Indeed the quotient tends to infinity at zero and the unit-height
+triangle lies below the curve precisely when $1-x/w\le f(x)$ for all
+$x\in[0,1]$.
+\begin{lemma}\label{lem:height}
+Suppose the minimum occurs at $t$, with $c=f(t)<1/2$, and $xf(x)$ is
+decreasing on $[t,1]$. Then $w_f$ is the largest area at any height.
+\end{lemma}
+\begin{proof}
+If $w\le w_f$ the claim follows from $H\le1$. Otherwise $w_f<1$, so
+$c>0$. At relative height $c$ put $x=(1-c)w>t$. Since $cH\le f(x)$,
+\[
+ wH\le\frac{xf(x)}{(1-c)c}\le\frac{t}{1-c}=w_f.\qedhere
+\]
+\end{proof}
+
+\subsection{A single positive contact}
+Write $W(d)=w_{K_d}$ for $d\ge0$. With $u=x^2$ define
+\[
+ B_d(u)=K_d(x)-1-xK_d'(x)=(1+u+2du(1-u))\ee^{-du}-1 .
+\]
+The derivative of the quotient in \eqref{eq:w} has the sign of $-B_d$.
+We have $B_d(0)=0$, $B_d(1)=2\ee^{-d}-1$, and $B_d'$ has the sign of
+\[
+        1+d-(5d+2d^2)u+2d^2u^2.
+\]
+For $0\le d\le1/4$ this is nonnegative on $[0,1]$. For $d>1/4$ its
+signs at zero and one are opposite, so there is just one change of sign.
+For $0\le d\le\log 2$ we thus have $B_d\ge0$ on $[0,1]$.
+The minimizing point in \eqref{eq:w} is $t=1$, with $W(d)=1$.
+The corresponding triangle has maximum area since $w,H\le1$.
+For $d>\log2$ there is a unique zero $u_d$ of $B_d$ in $(0,1)$,
+with $B_d'(u_d)<0$. In this case $t=\sqrt{u_d}$ gives the minimum.
+
+Suppose still that $d>\log 2$. At the point where $K_d(x)=1/2$,
+the logarithmic slope satisfies
+\[
+ -xK_d'(x)/K_d(x)=2u/(1-u)+2du\ \ge\ -2\log K_d(x)=2\log2>1.
+\]
+Thus $B_d$ is positive there and $K_d(t)<1/2$.
+Since the logarithmic slope increases, $xK_d(x)$ decreases on
+$[t,1]$. Lemma~\ref{lem:height} gives the maximal area $W(d)$.
+In both ranges the best ratio is $\Rg(d)=W(d)/J(d)$.
+It is continuous, including at
+$d=\log2$. Indeed, as $d$ decreases to $\log2$ the contact stays to the
+right of the half-height point and its only possible limit is one.
+For $0\le d\le\log2$ the ratio increases strictly since $J(d)$ decreases.
+
+\subsection{Locating the best profile}
+Integration of the derivative of $x(1-x^2)\ee^{-dx^2}$ gives
+\begin{equation}\label{eq:moment}
+ -\frac{J'(d)}{J(d)}
+ =\frac{F_1-F_2}{F_0-F_1}
+ =\frac{1-q}{2(1+d(1-q))}.
+\end{equation}
+For $d>\log2$ the root is simple, so the implicit function theorem
+makes $t=\sqrt{u_d}$ differentiable in $d$. In differentiating the
+minimum in \eqref{eq:w}, the coefficient of $t'(d)$ vanishes by
+stationarity. Only the partial derivative in $d$ remains. Hence
+\[
+ -\frac{W'(d)}{W(d)}
+  =\frac{u_d K_d(t)}{1-K_d(t)}
+  =\frac{1-u_d}{2(1+d(1-u_d))}.
+\]
+Thus $\Rg'(d)$ has the sign of $u_d-q$, equivalently the sign of
+$\Psi(d)=\ee^z B_d(q)$, the left side of \eqref{eq:Psi}.
+
+\begin{proposition}\label{prop:unique}
+The function $\Psi$ has one zero on $[0,\infty)$, in $(1,2)$.
+The function $\Rg$ increases strictly up to this zero and decreases
+strictly thereafter.
+\end{proposition}
+\begin{proof}
+Under the probability density $x^2\ee^{-dx^2}/F_1$ on $[0,1]$, $q$ is
+the mean of $x^2$. Differentiation gives
+$0<-q'=\Var(x^2)<q(1-q)$, with $q(0)=3/5$. Integrating the derivative
+of $x^3\ee^{-dx^2}$ and then differentiating gives
+\[
+ z=\frac32-\frac{\ee^{-d}}{2F_1},\qquad
+ z'=(1-q)(3/2-z)>0.
+\]
+For $0\le z\le1/2$, convexity and $\ee^{1/2}<2$ give $\Psi>0$.
+At a zero we therefore have $1/2<z<3/2$. We claim $q+z<3/2$ there.
+For $z\le9/10$ use $q<3/5$. For $9/10\le z<3/2$ use
+\[
+ \ee^z>1+z+\frac{z^2}{2}+\frac{z^3}{6}
+       >2z^2-2z+\frac52=1+2z-(2z-1)(3/2-z).
+\]
+The difference in the second inequality is concave and positive at
+both endpoints. At a zero of \eqref{eq:Psi}, this gives
+$(2z-1)q<(2z-1)(3/2-z)$, as claimed. In particular,
+$z'+q'>(1-q)(3/2-z-q)>0$. At every zero,
+\[
+ \Psi'=-(2z-1)(z'+q')-(3-2z)qz'<0.
+\]
+Section~\ref{sec:precision} verifies $\Psi(1)>0$ and $\Psi(2)<0$.
+Thus there is a zero. If there were two, choose a negative value just
+after the first and a positive one just before the second. The first
+zero between the chosen points would have nonnegative derivative.
+This proves uniqueness. The sign of $\Rg'$ on $(\log2,\infty)$
+agrees with that of $\Psi$, and $\Rg$ already increases up to $\log2$.
+\end{proof}
+
+At $D$ we have $u_D=q(D)$ and $\Rg'(D)=0$.
+Equation~\eqref{eq:moment} gives $q(D)=1-2Z/(1-2DZ)$.
+At this stationary point,
+\[
+ \frac{T^2 K(T)}{1-K(T)}=-\frac{W'(D)}{W(D)}
+                       =-\frac{J'(D)}{J(D)}=Z.
+\]
+Thus $W(D)=T/(1-K(T))=T+Z/T=W$ and
+\begin{equation}\label{eq:contact}
+ K(T)=1-T/W,\qquad \frac1{W-T}=\frac{2T}{1-T^2}+2DT .
+\end{equation}
+Figure~\ref{fig:limit} shows this contact. We have $0<T<W<1$ and $1-x/W\le K(x)$ for all $x\ge0$. To see the
+extension to $x\ge1$, use $(1+x)\ee^{-Dx^2}\le 2\ee^{-D}<1$.
+
+
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(340,142)(-170,-24)
+\color{axes}\linethickness{0.55pt}
+\put(-163,0){\line(1,0){326}}
+\put(0,0){\line(0,1){101}}
+\put(0,112){\makebox(0,0){\small $(0,1)$}}
+\put(-158,-11){\makebox(0,0){\small $-1$}}
+\put(156,-11){\makebox(0,0){\small $1$}}
+\put(0,-11){\makebox(0,0){\small $0$}}
+\put(-106.494,-11){\makebox(0,0){\small $-T$}}
+\put(106.494,-11){\makebox(0,0){\small $T$}}
+\multiput(-106.494,1)(0,3){7}{\line(0,1){1.5}}
+\multiput(106.494,1)(0,3){7}{\line(0,1){1.5}}
+\color{plotline}\linethickness{1.22pt}
+\qbezier(-156,0)(-152.75,0.6402)(-149.5,1.4657)
+\qbezier(-149.5,1.4657)(-146.25,2.2914)(-143,3.3231)
+\qbezier(-143,3.3231)(-139.75,4.355)(-136.5,5.6111)
+\qbezier(-136.5,5.6111)(-133.25,6.8675)(-130,8.3628)
+\qbezier(-130,8.3628)(-126.75,9.8584)(-123.5,11.6029)
+\qbezier(-123.5,11.6029)(-120.25,13.3477)(-117,15.3455)
+\qbezier(-117,15.3455)(-113.75,17.3437)(-110.5,19.592)
+\qbezier(-110.5,19.592)(-107.25,21.8409)(-104,24.3293)
+\qbezier(-104,24.3293)(-100.75,26.8183)(-97.5,29.528)
+\qbezier(-97.5,29.528)(-94.25,32.2383)(-91,35.1417)
+\qbezier(-91,35.1417)(-87.75,38.0457)(-84.5,41.1065)
+\qbezier(-84.5,41.1065)(-81.25,44.1678)(-78,47.3414)
+\qbezier(-78,47.3414)(-74.75,50.5154)(-71.5,53.7495)
+\qbezier(-71.5,53.7495)(-68.25,56.984)(-65,60.22)
+\qbezier(-65,60.22)(-61.75,63.4563)(-58.5,66.6307)
+\qbezier(-58.5,66.6307)(-55.25,69.8053)(-52,72.8516)
+\qbezier(-52,72.8516)(-48.75,75.898)(-45.5,78.7489)
+\qbezier(-45.5,78.7489)(-42.25,81.5997)(-39,84.1894)
+\qbezier(-39,84.1894)(-35.75,86.7787)(-32.5,89.0449)
+\qbezier(-32.5,89.0449)(-29.25,91.3107)(-26,93.1976)
+\qbezier(-26,93.1976)(-22.75,95.0838)(-19.5,96.5435)
+\qbezier(-19.5,96.5435)(-16.25,98.0025)(-13,98.9975)
+\qbezier(-13,98.9975)(-9.75,99.9917)(-6.5,100.4961)
+\qbezier(-6.5,100.4961)(-3.25,100.9996)(0,101)
+\qbezier(0,101)(3.25,100.9996)(6.5,100.4961)
+\qbezier(6.5,100.4961)(9.75,99.9917)(13,98.9975)
+\qbezier(13,98.9975)(16.25,98.0025)(19.5,96.5435)
+\qbezier(19.5,96.5435)(22.75,95.0838)(26,93.1976)
+\qbezier(26,93.1976)(29.25,91.3107)(32.5,89.0449)
+\qbezier(32.5,89.0449)(35.75,86.7787)(39,84.1894)
+\qbezier(39,84.1894)(42.25,81.5997)(45.5,78.7489)
+\qbezier(45.5,78.7489)(48.75,75.898)(52,72.8516)
+\qbezier(52,72.8516)(55.25,69.8053)(58.5,66.6307)
+\qbezier(58.5,66.6307)(61.75,63.4563)(65,60.22)
+\qbezier(65,60.22)(68.25,56.984)(71.5,53.7495)
+\qbezier(71.5,53.7495)(74.75,50.5154)(78,47.3414)
+\qbezier(78,47.3414)(81.25,44.1678)(84.5,41.1065)
+\qbezier(84.5,41.1065)(87.75,38.0457)(91,35.1417)
+\qbezier(91,35.1417)(94.25,32.2383)(97.5,29.528)
+\qbezier(97.5,29.528)(100.75,26.8183)(104,24.3293)
+\qbezier(104,24.3293)(107.25,21.8409)(110.5,19.592)
+\qbezier(110.5,19.592)(113.75,17.3437)(117,15.3455)
+\qbezier(117,15.3455)(120.25,13.3477)(123.5,11.6029)
+\qbezier(123.5,11.6029)(126.75,9.8584)(130,8.3628)
+\qbezier(130,8.3628)(133.25,6.8675)(136.5,5.6111)
+\qbezier(136.5,5.6111)(139.75,4.355)(143,3.3231)
+\qbezier(143,3.3231)(146.25,2.2914)(149.5,1.4657)
+\qbezier(149.5,1.4657)(152.75,0.6402)(156,0)
+\color{accent}\linethickness{0.86pt}
+\put(-136.9395,0){\line(1,0){273.879}}
+\qbezier(-136.9395,0)(-68.4698,50.5)(0,101)
+\qbezier(0,101)(68.4698,50.5)(136.9395,0)
+\put(-136.9395,-11){\makebox(0,0){\small $-W$}}
+\put(136.9395,-11){\makebox(0,0){\small $W$}}
+\put(-106.494,22.4552){\makebox(0,0){$\bullet$}}
+\put(106.494,22.4552){\makebox(0,0){$\bullet$}}
+\end{picture}
+\caption{The limiting profile $K$ and its triangle of area $W$.
+The two sloping sides touch the graph at $x=\pm T$.}
+\label{fig:limit}
+\end{figure}
+\subsection{Rational bounds}\label{sec:precision}
+For $0\le d\le2$ bound $\ee^{-d}$ by its partial sums of degrees
+$91$ and $92$, in that
+order. For $F_j$ insert the factors $1/(2i+2j+1)$ in term $i$. For
+$J(d)/2$ insert $2/((2i+1)(2i+3))$. In each case from $i=2$ on the
+ratio of consecutive absolute terms is at most $2/(i+1)$. Given
+$q\in[l,r]$, the lower bound for $B_d(q)$ uses
+$(1+l+2dl(1-r))\ee^{-dr}-1$ and the upper bound interchanges $l,r$.
+These tests give opposite signs at $1,2$ and at $D_0,D_0+10^{-34}$,
+where
+\[
+                  D_0=1.8802149351978898185943815421326964 .
+\]
+The program \tx{family\_exact.py} performs 193 sign bisections starting
+from $[1,2]$. It rounds outward at multiples of $10^{-90}$ in the sums,
+uses monotonicity of $q,J$ at the final endpoints, and bounds $\sqrt q$
+by integer square roots. Substitution into $T/((1-K(T))J)$ gives the
+enclosure in Theorem~\ref{th:main}.
+
+The Lean proof checks the same digits by a second calculation.
+For $\abs{v}\le2$ the error after 66 terms of the exponential series
+is at most $2\cdot2^{66}/66!<10^{-72}$. The same estimate applies
+to each $F_j$ after integration. Evaluating the moment equation
+at two rational endpoints $10^{-58}$ apart locates $D$. Using
+monotonicity of $q$ and squaring rational endpoints then locates
+$T$ in an interval of length $10^{-55}$. Both calculations are
+independent of the finite cover used below.

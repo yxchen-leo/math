@@ -1,0 +1,123 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Continuous factors for an integral operator with a common cut},
+pdfsubject={Research draft for MathOverflow 88611}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\title[Continuous factors and a common cut]{Continuous factors for an integral operator\\ with a common cut}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+We characterize the continuous real kernels that factor through two
+integrations with the same moving cut, as in a question of Victor Liu.
+The criterion uses a restricted projective tensor norm on strips tending
+to the terminal edge. A construction with disjoint oscillatory functions
+gives continuous factors and a two-sided estimate for their cost.
+We express the criterion using finite sign matrices and limits.
+For kernels supported away from the terminal edge, the exact universal
+modulus condition is the one in Bernstein's absolute convergence
+theorem. At the terminal edge the corresponding condition is Lipschitz
+continuity, even if the normalized kernel has a uniform limit there.
+\end{abstract}
+\maketitle
+
+\section{The common cut}
+Let $I=[0,1]$ and $G\in C(I^2,\R)$. We seek $L,R\in C(I^2,\R)$ with
+\begin{equation}\label{eq:problem}
+ \int_0^1G(x,v)f(v)\,dv
+ =\int_x^1 L(x,u)\int_0^x R(u,v)f(v)\,dv\,du
+\end{equation}
+for all $x\in I$ and $f\in C(I,\R)$. The upper limit of the inner
+integral is $x$, as confirmed by the asker in~\cite{Liu}. The output
+variable thus cuts both integrations. We study joint continuity of both
+factors on the closed square. A proposal by treybeathard-jpg
+\cite{Row} uses intervals approaching the endpoint for a different
+regularity class. The requirement of joint continuity leads to an
+additional condition on how much it costs to separate the variables.
+
+For $n\ge0$ let $h_n=2^{-n}$, $x_n=1-h_n$, and put
+\[
+ I_n=[\max(0,1-2h_n),1-h_n/2],\qquad
+ D_n=\{(x,v):x\in I_n,\ 0\le v\le x\}.
+\]
+For a continuous real function $K$ on $D_n$ write
+\begin{equation}\label{eq:pn}
+ p_n(K)=\inf\left\{\sum_j\norm{A_j}\norm{B_j}\ \middle|\
+ K(x,v)=\sum_j A_j(x)B_j(v)\ \text{on }D_n\right\}.
+\end{equation}
+Here $A_j\in C(I_n)$ and $B_j\in C(I)$, the sums are finite or
+countable and the cost is finite. An empty infimum is $+\infty$.
+This is the restriction norm of the projective tensor product.
+In particular the values above the diagonal do not enter the test.
+The norm dominates the supremum on $D_n$. Multiplication by a
+function of just one variable costs at most its supremum norm.
+
+\begin{theorem}\label{thm:criterion}
+Equation~\eqref{eq:problem} has continuous real factors if and only
+if the following conditions hold.
+\begin{enumerate}
+\item $G(x,v)=0$ when $v>x$, and $G(1,v)=0$ for every $v$.
+\item With $H(x,v)=G(x,v)/(1-x)$ for $v\le x<1$, there is
+$a\in C(I)$ with $a(1)=0$ such that
+\begin{equation}\label{eq:tail}
+ p_n(H-a)<\infty\quad(n\ge0),\qquad
+ \lim_{n\to\infty}p_n(H-a)=0 .
+\end{equation}
+\end{enumerate}
+The function $a$ is unique. The factors may be taken with
+$L(1,u)=1$ and $R(1,v)=a(v)$. The identity holds for $L^1$ inputs
+with the same factors.
+
+For such $G$, let $\cost(G)$ be the infimum of $\norm L\norm R$
+over the factorizations, and put $B=\sup_{n\ge0}p_n(H)$. Then
+\begin{equation}\label{eq:cost}
+ B\le 2\sinh(\pi/2)\cost(G),\qquad \cost(G)\le 256 B.
+\end{equation}
+\end{theorem}
+
+The two vanishing conditions force the diagonal to vanish as well.
+If $G$ has a continuous first partial derivative in $x$, they
+already suffice. The choice
+\[
+ L(x,u)=1,\qquad R(u,v)=-\partial_1G(u,v)
+\]
+works by the fundamental theorem of calculus. This includes the
+$C^1$ version formulated for Left to Solve and treated separately
+in~\cite{Catalog}. Continuous factors on $I^2$ can be extended to
+the plane by clamping both coordinates to $I$.
+
+The main issue for continuous data is that the first integration
+can cut through a term used to represent another part of the kernel.
+Our construction puts every such error two strips later and controls
+its norm by the choice of frequency. Sections~\ref{sec:tables}
+and~\ref{sec:mod} give tests and examples that do not require
+constructing the factors.
+
+\input{construction}
+\input{tables}
+\input{modulus}
+\input{boundary}
+\input{references}
+\end{document}

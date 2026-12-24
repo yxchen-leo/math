@@ -1,0 +1,247 @@
+\section{Reading hook counts from the Newton polygon}
+\label{sec:cores}
+Write $\mathcal H_\lambda$ for the multiset of hook lengths and
+$H_\lambda=\prod_{h\in\mathcal H_\lambda} h$. Define
+\[
+ T_\lambda(x)=\sum_{k=0}^n d_k(\lambda)\frac{x^k}{k!},
+ \qquad
+ K(q)=q\,\#\{h\in\mathcal H_\lambda:q\mid h\}.
+\]
+The convention counts multiplicities. For a prime $p$, normalize
+$v_p$ by $v_p(p)=1$, put $v_p(0)=+\infty$, and set
+$\sigma_j=\sum_{i=1}^j p^{-i}$, with $\sigma_0=0$.
+
+\begin{theorem}\label{thm:newton}
+The lower Newton polygon of $T_\lambda$ at $p$ has a segment of
+slope $-\sigma_j$ and horizontal length $K(p^j)-K(p^{j+1})$
+for each $j\ge1$ with positive length. Its horizontal segment has
+length $n-K(p)$, possibly zero. In particular the extension census
+determines the number of hooks divisible by every prime power.
+\end{theorem}
+
+For example, for a row of length six at $p=2$, one has
+$K(2)=6$ and $K(4)=4$. The vertices are $(0,0),(4,-3),(6,-4)$.
+The theorem resolves the contributions of different powers of a
+prime to $v_p(H_\lambda)$, even if several contribute.
+
+\subsection{Packing the occupied sites}
+Fix $N$ at least the length of $\lambda$. Represent the diagram
+by occupied sites $b_i=\lambda_i+N-i$, $1\le i\le N$. Hooks are the
+positive differences $b_i-c$, where $c<b_i$ is a vacant nonnegative
+site. Indeed the holes are $c_j=N+j-1-\lambda^\top_j$ for $j\ge1$.
+They form a strictly increasing list, disjoint from the $b_i$,
+and together the two lists cover the nonnegative integers by counting
+their terms in a long initial interval. The difference is positive
+precisely for a cell $(i,j)$ and equals its hook length.
+
+To pack modulo $q$, move the occupied sites in each residue class
+to the lowest available places in that class. This is the abacus
+description of the $q$-core $\kappa_q$ \cite[Ch.~I, \S1]{Mac}.
+For each residue $a=0,\ldots,q-1$, the integers $(b_i-a)/q$
+in that class are themselves the occupied sites of a partition
+$\lambda^{[a]}$ with the indicated number of rows, allowing zero parts.
+Each pair contributing to $K(q)$ is a hook of one such partition
+scaled by $q$. Consequently
+\begin{equation}\label{eq:pack}
+ n-|\kappa_q|=K(q)=q\sum_a|\lambda^{[a]}|.
+\end{equation}
+Packing each of these runner partitions modulo $p$ amounts to
+packing the initial diagram modulo $pq$. In particular $K(p^j)$
+is nonincreasing in $j$, since packing in a finer set of residue
+classes imposes additional constraints.
+
+\subsection{A factorization over the $p$-adic integers}
+For $F(z)=\sum f_kz^k$ with $f_0=1$ and $f_k=0$ for $k<0$, use the matrix
+\[
+ M_F(\lambda,\nu)=\det[f_{\lambda_i-i-\nu_j+j}]_{1\le i,j\le N}.
+\]
+It is zero unless $\nu\subseteq\lambda$, has diagonal one, and
+$M_{FG}=M_F M_G$ by the minor formula applied to the lower triangular
+Toeplitz matrices. Finite truncation at the largest site suffices.
+These minors are independent of extra zero rows. In particular
+\[
+ [x^k]T_\lambda(x)=
+   \sum_{|\nu|=n-k}M_{\exp}(\lambda,\nu),\qquad
+ M_{\exp}(\lambda,\varnothing)=1/H_\lambda .
+\]
+The first equality follows from the walk determinant in
+Section~\ref{sec:invariant}. The second follows by dividing the
+Vandermonde determinant by $\prod_i b_i!$, using the vacant-site
+description above.
+
+Consider the class of series
+\[
+ F_b(z)=\exp\left(\sum_{i\ge0} b_i^*\frac{z^{p^i}}{p^i}\right),
+ \qquad b_0^*\in\mathbb Z_p^\times,\quad b_i^*\in p\mathbb Z_p\quad(i>0).
+\]
+The coefficients $b_i^*$ here are unrelated to occupied sites.
+This class contains $\exp z$. Put
+\[
+ E(z)=\exp\left(\sum_{i\ge0}\frac{z^{p^i}}{p^i}\right)
+     =\prod_{\substack{d\ge1\\p\nmid d}}(1-z^d)^{-\mu(d)/d},
+\]
+where $\mu(d)$ is the M\"obius function. The product identity follows
+by taking logarithms. It proves that the Artin--Hasse exponential
+$E$ has integral $p$-adic coefficients, since binomial coefficients
+of a $p$-adic integer are integral by continuity from nonnegative
+integers. For $u=b_0^*$, put $c_i^*=p^{p^i-1}(b_{i+1}^*-u^{p^{i+1}})$.
+Then $F_c$ belongs to the same class, also for $p=2$, and
+\begin{equation}\label{eq:artin}
+ F_b(z)=F_c(z^p/p)\, E(uz).
+\end{equation}
+All statements are formal power series identities.
+
+The first factor can connect $\lambda$ to $\rho$ only when their
+residue counts modulo $p$ agree. Group rows and columns by residue.
+With $q=p$ in the runner notation, its minor then equals
+\begin{equation}\label{eq:blockminor}
+ \pm p^{-(n-|\rho|)/p}\,
+   \prod_{a=0}^{p-1} M_{F_c}(\lambda^{[a]},\rho^{[a]}).
+\end{equation}
+Indeed every term of a block determinant has the same total drop
+in runner indices. The sign only depends on the two reorderings.
+The second factor in~\eqref{eq:artin} has integral minors.
+
+\subsection{Noncancellation at the vertices}
+Give the entry $M_{F_b}(\lambda,\nu)$ the weighted valuation
+\[
+  v_p\big(M_{F_b}(\lambda,\nu)\big)+s(n-|\nu|),\qquad s\in\mathbb R .
+\]
+Weights of successive transitions add. First we claim that at $s=0$
+all the entries in the row indexed by $\lambda$ have valuation at
+least $-v_p(H_\lambda)$, with equality in the empty column. Consequently
+for $s<0$ the empty column is the unique minimum.
+
+We prove the claim by induction on $n$, simultaneously for all $F_b$.
+It holds for the empty diagram. At $s=0$ the first factor
+of~\eqref{eq:artin} has runner weight $-1$ by~\eqref{eq:blockminor}.
+Since each runner has size at most $n/p$, the induction hypothesis
+shows that its minimum occurs uniquely when each runner ends at
+the empty partition. Thus $\rho=\kappa_p$, and the minimum is
+\[
+ -\sum_a\big(|\lambda^{[a]}|+v_p(H_{\lambda^{[a]}})\big)
+      =-v_p(H_\lambda)
+\]
+by the hook correspondence. Multiplication by the integral second
+factor cannot lower this bound. For the empty final column the
+contribution from $\kappa_p$ attains it. In fact
+\[
+ M_{E(uz)}(\kappa_p,\varnothing)
+    =u^{|\kappa_p|}/H_{\kappa_p}\in\mathbb Z_p^\times .
+\]
+To see this, $\exp(uz)/E(uz)$ is a series in $z^p$ with constant term
+one, so its matrix acts as the identity on the row of the packed
+diagram. No smaller site set with those residue counts is possible.
+The other intermediate shapes all have strictly larger valuation.
+This proves the claim.
+
+Now let $\sigma_{j-1}<s<\sigma_j$. The second factor has strictly
+positive weighted valuation off the diagonal. The first factor
+has runner weight $ps-1$. For $j=1$ this is negative, so the
+unique minimizing intermediate diagram is $\kappa_p$.
+For $j>1$ the new weight belongs to
+$(\sigma_{j-2},\sigma_{j-1})$. Induction on $j$, using
+\eqref{eq:blockminor} and successive packing, therefore gives the
+unique minimizing intermediate diagram $\kappa_{p^j}$.
+In each case the unique best continuation is the diagonal.
+It follows that this same endpoint uniquely minimizes the weighted
+valuation in the row of the product, with no possible cancellation.
+
+Apply this argument to $\exp z$. At each of the indicated weights
+the unique minimizing endpoint survives the sum over all endpoints
+of its size. Hence the unique minimizing exponent of $T_\lambda$
+is $K(p^j)$. These supporting lines determine the asserted segments
+by continuity at $\sigma_j$. The exponent is zero for $j$ large,
+so it remains zero at all larger weights. For $s<0$ it equals $n$
+by the initial claim. This proves Theorem~\ref{thm:newton}.
+For the inverse direction, a single choice
+$s=(\sigma_{j-1}+\sigma_j)/2$ reads $K(p^j)$ directly.
+
+There is also a coefficientwise congruence
+\begin{equation}\label{eq:corecong}
+ B_\lambda(t)\equiv B_{\kappa_p}(t)\pmod p .
+\end{equation}
+Indeed the numerator of each shifted Schur determinant in
+\eqref{eq:fact} is an integral alternating polynomial in the sites.
+After division by the Vandermonde the quotient is an integral
+symmetric polynomial. The two site multisets agree modulo $p$.
+In the companion program \texttt{core\_faces.py}, direct recursion
+through size 24 checks both the Newton polygon and~\eqref{eq:corecong}
+on 7,338 diagrams. For primes at most the diagram size, the program
+checks 58,563 diagram--prime pairs and 114,071 successive packing
+values, including the first zero in each list.
+
+\subsection{Consequences for the reflected candidate}
+Write $L_j=\sum_{h\in\mathcal H_\lambda}h^j$ and use
+$\Delta F=F(\mu)-F(\lambda)$ throughout this subsection.
+
+\begin{proposition}\label{prop:hooks}
+If two distinct oriented diagrams have equal extension census, let
+$r,s$ be as in Theorem~\ref{thm:two}. Then
+\begin{align*}
+ \Delta L_{2a}&=0\qquad (0\le a\le r),\\
+ \Delta L_{2r+2}&=\left(2-\binom{2r+2}r\right) P_r\,\Delta P_s\ne0.
+\end{align*}
+In particular the census is injective up to transposition within any
+fixed hook multiset. When $r=2$ a collision additionally requires
+\[
+  22680\ \bigm|\ C_1\big((4n+82)C_1-2C_3\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $D(z)=\sum_{j\ge1}P_j z^j/j!$ and
+$U(z)=(e^{z/2}-e^{-z/2})^{-1}$. Pairing occupied and vacant half-integers on the entire line gives
+\begin{equation}\label{eq:hookgen}
+ \sum_{h\in\mathcal H_\lambda}(e^{hz}+e^{-hz})=
+ U(z)\big(D(z)-D(-z)\big)-D(z)D(-z).
+\end{equation}
+Indeed, for $z>0$ the sum of $e^{az}$ over occupied positions is
+$U(z)+D(z)$, and the sum of $e^{-bz}$ over vacant positions is
+$U(z)-D(-z)$. Subtract the empty-diagram product $U(z)^2$.
+For each $h>0$ the coefficient of $e^{hz}$ counts hooks of length
+$h$. The coefficient of $e^{-hz}$ changes by the same amount,
+because the difference between the two oriented pair counts is a
+telescoping sum of translates of the occupation indicator, unchanged
+by a finite modification. More explicitly, at distance $h$ the count
+of pairs occupied on the left and vacant on the right minus the
+reverse count is $h$ in either configuration. This proves the identity,
+which may now be expanded at zero.
+
+By Theorem~\ref{thm:two}, the first possible difference on the right
+is at degree $k=r+s=2r+2$. After multiplying by $k!$ it equals
+\[
+  2\Delta P_{k+1}/(k+1)-2\binom{k}{r}P_r\,\Delta P_s.
+\]
+The left gives $2\Delta L_k$. Use~\eqref{eq:odd} to conclude.
+
+When $r=2$, the differences of $L_2,L_4$ vanish and
+$\Delta L_6=-104 C_1\,\Delta C_3$. We show that $181440$ divides
+$\Delta L_6$. For any hook $h$, the residues in each row of the table
+are determined solely by the indicated prime valuation, so their sums
+agree modulo the indicated modulus by Theorem~\ref{thm:newton}.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Polynomial in $h$ & modulus & $p$ & $v_p=0$ & $v_p=1$ & $v_p\ge2$\\
+\midrule
+$2h^6+h^4$ &128&2&3&16&0\\
+$h^6+6h^4+3h^2$ &81&3&10&27&0\\
+$h^6-h^2$ &5&5&0&0&0\\
+$h^6$ &7&7&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the unit columns of the first two rows substitute $h^2=1+8t$
+and $h^2=1+3t$, respectively. The differences from the displayed
+constants are divisible by the moduli since $t(t+1)$ is even and
+$t(t+1)(t+2)$ is divisible by three. The remaining entries follow
+by direct substitution or Fermat's theorem. Thus $\Delta L_6$ is
+divisible by $64\cdot81\cdot5\cdot7=181440$.
+Cancelling $\gcd(104,181440)=8$ and using the reflection law gives the
+claim.
+\end{proof}
+
+The hook-moment restriction and the prime-power counts are necessary
+conditions. They do not by themselves rule out all pairs with different
+hook multisets.

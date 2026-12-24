@@ -1,0 +1,32 @@
+\usepackage[letterpaper,textwidth=6.24in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,pict2e}
+% Avoid pdfTeX font expansion on installations with bitmap symbols.
+\usepackage[nopatch=footnote,expansion=false]{microtype}
+\usepackage{booktabs,xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\definecolor{deep}{HTML}{18374A}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{1}
+\newcommand{\CA}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\block}[1]{\par\smallskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\proofcode}{\par\begingroup\fontsize{10}{10.45}\selectfont
+  \setlength{\parskip}{0pt}\setlength{\topsep}{3pt}\setlength{\partopsep}{0pt}}

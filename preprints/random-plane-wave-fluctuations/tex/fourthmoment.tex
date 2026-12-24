@@ -1,0 +1,226 @@
+\section{A fourth moment bound above order four}\label{sec:fourth}
+
+We now subtract the three polynomials of degrees zero, two and four.
+By \eqref{eq:Lq} the resulting random measure on rectangles is
+\begin{equation}\label{eq:T}
+ T(A)=L(A)-m|A|-L_2(A)-L_4(A).
+\end{equation}
+For a bound independent of the number of chaoses, we work with
+\[
+ b_\delta=g_\delta-P_{0,\delta}-P_{2,\delta}-P_{4,\delta}.
+\]
+For every polynomial $p$ of degree less than six,
+$\E[b_\delta(G)p(G)]=0$. We shall use this identity at those points
+of a fourth moment calculation that are far from all three other
+points.
+
+We allow each lattice square to be cut by the sides of a rectangle.
+This will permit a refinement of the lattice in the proof of tightness.
+For $z\in\Z^2$ let $S_z=z+[0,1]^2$.
+
+\begin{proposition}\label{prop:T}
+Let $I\subset\Z^2$ have $M$ elements and let $A_z\subset S_z$ be
+rectangles for $z\in I$. For $A=\bigcup_{z\in I}A_z$ we have
+\begin{equation}\label{eq:four}
+ \sup_{0<\delta<1}
+ \E\left|\int_A b_\delta(Y(x))\dd x\right|^4\le CM^2,\qquad
+ \E|T(A)|^4\le CM^2.
+\end{equation}
+The constant is independent of all positions and side lengths.
+\end{proposition}
+
+\subsection{Two nearby triples of Gaussian variables}
+When two points approach each other, the covariance of the six
+coordinates in their two triples becomes singular. We need covariance
+decay after orthonormalizing their joint span, uniformly down to
+distance zero.
+
+We record the elementary estimate for a smooth amplitude $a$ on
+$\sph$ and $r\ge1$,
+\begin{equation}\label{eq:phase}
+ \int_{\sph}e^{\ii r w\cdot u}a(u)\dd\sigma(u)=
+ \frac{e^{\ii(r-\pi/4)}a(w)+e^{-\ii(r-\pi/4)}a(-w)}
+      {\sqrt{2\pi r}}+O(r^{-3/2}),\qquad |w|=1 .
+\end{equation}
+The error is uniform on bounded sets of smooth amplitudes.
+Indeed, after rotation the phase is $\cos\theta$. Off neighborhoods of
+$0,\pi$ we integrate by parts twice. Near zero use $v=2\sin(\theta/2)$,
+so the phase is $1-v^2/2$, and near $\pi$ use the same substitution
+after translation. For a smooth compactly supported amplitude $h$
+the Fourier transform of the Fresnel kernel gives
+\[
+ \int e^{-\ii r v^2/2}h(v)\dd v
+ =e^{-\ii\pi/4}\sqrt{2\pi/r}\,
+   \frac1{2\pi}\int e^{\ii \xi^2/(2r)}\widehat h(\xi)\dd\xi .
+\]
+This follows by inserting $e^{-\epsilon v^2}$ and passing to the
+limit in the Gaussian integral, with
+$\widehat h(\xi)=\int e^{-\ii v\xi}h(v)\dd v$.
+Replacing the last exponential by one costs at most
+$C r^{-3/2}\int \xi^2|\widehat h(\xi)|\dd\xi$ in the original integral.
+The Jacobians at the two critical points have modulus one, proving
+\eqref{eq:phase}.
+
+In particular, correlations of the coordinates of $Y(x)$ and $Y(y)$
+are $O((1+|x-y|)^{-1/2})$. We next extend this estimate to the joint
+span at a pair of points.
+
+\begin{lemma}\label{lem:pair}
+For $x\ne y$ the six coordinates of $Y(x),Y(y)$ span a Gaussian space
+of dimension six. For any unit vector $H$ of this space,
+\[
+ |\E H Y_j(z)|\le C(1+\min(|z-x|,|z-y|))^{-1/2}
+ \qquad(0\le j\le 2).
+\]
+\end{lemma}
+\begin{proof}
+By translation and rotation we may take $x=0$ and $y=(t,0)$ with
+$t>0$. Write $p=\ii\cos\theta$, $q=\ii\sin\theta$ and $a=\exp(tp)$.
+Up to constants the spectral vectors are $1,p,q,a,pa,qa$.
+Comparing the two signs of $\sin\theta$ in a linear relation gives
+vanishing of the coefficients of $q,qa$. A nonzero relation among
+the others would make $e^{tp}$ a rational function of $p$ on a
+segment, which is impossible by analytic continuation.
+For $t\ge1$ the Gram matrices are uniformly positive definite by
+compactness and \eqref{eq:phase} at infinity. Applying \eqref{eq:phase}
+to the two points separately proves the bound in this range.
+
+For $0<t\le1$ retain $1,p,q$ and replace the last three vectors by
+\begin{equation}\label{eq:pairbasis}
+ p\,\frac{a-1}{t},\qquad q\,\frac{a-1}{t},\qquad
+ \frac{a-1-tp(a+1)/2}{t^3}.
+\end{equation}
+The change of spanning vectors is invertible. The three functions
+extend smoothly in $(t,\theta)$ to $t=0$ with values $p^2,pq,-p^3/12$.
+Together with $1,p,q$ these are independent, as can be seen by
+separating the odd part in $\sin\theta$ and then comparing powers
+of $\cos\theta$. The new Gram matrices therefore have smallest
+eigenvalue bounded below uniformly on $[0,1]$. Every unit vector
+has bounded coefficients in this basis. The estimate follows by
+\eqref{eq:phase} at $x$, with amplitudes bounded in all smooth norms.
+\end{proof}
+
+\subsection{Expansion in correlations between groups}
+For four points $x_i\in S_{z_i}$, join indices $i,j$ whenever
+$|z_i-z_j|<D$, for a sufficiently large absolute constant $D$.
+In the next estimate the connected components are either four
+singletons or a pair and two singletons. Denote the component of $i$
+by $B(i)$ and the singleton indices by $J$. Put
+\[
+ K(z,w)=(1+|z-w|)^{-3/2}.
+\]
+If there is a pair at distance $t$ between its points put $W=1+t^{-1}$,
+and otherwise put $W=1$. The set $t=0$ can be omitted in all integrals.
+
+\begin{lemma}\label{lem:rank}
+Under the preceding assumptions, for all $0<\delta<1$,
+\begin{equation}\label{eq:rank}
+ \left|\E\prod_{i=1}^4 b_\delta(Y(x_i))\right|
+ \le C W\prod_{i\in J}\ \max_{j\notin B(i)} K(z_i,z_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each singleton use its standard triple, and for a pair use an
+orthonormal basis of the space in Lemma~\ref{lem:pair}. Within each
+group the coordinates are independent standard Gaussians. Each original
+coordinate is a linear combination within its group with coefficient
+vector of norm one. Write the covariance of all twelve new coordinates
+as $I+Z$. We view the upper triangular entries $\zeta_l$ between
+distinct groups as complex variables, with equal lower triangular entries.
+
+There is an absolute $r_0>0$ such that, on a neighborhood of the closed
+polydisc $|\zeta_l|\le r_0$, the density
+\[
+ (2\pi)^{-6}\det(I+Z)^{-1/2}
+     \exp\big(-v^\top(I+Z)^{-1}v/2\big),\qquad v\in\R^{12},
+\]
+is holomorphic and bounded in modulus by $C e^{-c|v|^2}$. Indeed
+we can arrange $\norm{Z}_{\rm op}<1/4$ there and take the branch at
+the identity. We integrate the four functions of the fixed real
+coordinates against this density. The resulting function of $\zeta$
+is holomorphic and bounded by $CW$, uniformly in $\delta$.
+
+To see this bound, expand each $b_\delta$ into $g_\delta$ and its
+polynomial correction. All polynomial coefficients are bounded by
+\eqref{eq:weighted} and continuity in $\delta$. We absorb every growth
+factor in a fraction of the exponential. It remains to integrate
+products of $\one_{\{|F|<\delta\}}/(2\delta)$ against a multiple of
+an isotropic Gaussian density. The single constraints in different
+groups cost a bounded factor each. For two constraints in the same
+group the unit coefficient vectors have inner product $J_0(t)$, so
+the joint density is at most $C(1-J_0(t)^2)^{-1/2}$. This is bounded
+by $CW$ since $J_0(t)=1-t^2/4+O(t^4)$ at zero, $|J_0(t)|<1$ for
+$t>0$ by \eqref{eq:j}, and $J_0(t)\to0$ at infinity.
+
+For a Taylor multi-index $\alpha$ define $d_i$ for $i\in J$ as the
+sum of $\alpha_l$ over entries incident to the triple at $i$.
+The coefficient vanishes unless every $d_i\ge6$. Indeed, differentiating
+in a symmetric off-diagonal entry $(a,b)$ of the covariance differentiates
+the density by $\partial_{v_a}\partial_{v_b}$. This identity follows
+by Fourier transformation of the Gaussian density. At $Z=0$ the resulting
+polynomial times the product density has Hermite degree $d_i$ in the
+triple at $i$. Orthogonality of $b_\delta$ gives the assertion.
+
+By Cauchy's inequalities a Taylor term is bounded by
+$CW\prod_l (|\zeta_l|/r_0)^{\alpha_l}$. At the actual covariance
+all ratios are at most $1/2$ if $D$ is large enough, by
+Lemma~\ref{lem:pair}. Let $u_i$ be the largest ratio incident to $i$.
+Assigning half of each exponent to either endpoint gives, for every
+nonzero term,
+\[
+ \prod_l (|\zeta_l|/r_0)^{\alpha_l}
+ \le 2^{3|J|-|\alpha|}\prod_{i\in J}u_i^3.
+\]
+Indeed each singleton receives at least three units of exponent and
+all unused factors are bounded by the corresponding powers of $1/2$.
+The sum of $2^{-|\alpha|}$ over all indices is finite. By
+Lemma~\ref{lem:pair} we have
+$u_i^3\le C\max_{j\notin B(i)}K(z_i,z_j)$, allowing for the bounded
+offsets in the cells. This proves \eqref{eq:rank}.
+\end{proof}
+
+\subsection{Summation over squares}
+We can now prove Proposition~\ref{prop:T}. Two elementary bounds for
+the matrix $K$ on $I$ are
+\begin{equation}\label{eq:rows}
+ \sup_z\sum_{w\in I}K(z,w)^2\le C,\qquad
+ \sup_z\sum_{w\in I}K(z,w)\le C\sqrt M .
+\end{equation}
+The first follows from summability of $(1+|z|)^{-3}$ on $\Z^2$,
+and the second from Cauchy--Schwarz.
+
+\begin{proof}[Proof of Proposition~\ref{prop:T}]
+Expand the fourth power over ordered quadruples of cells, allowing
+repetition. If there are at most two connected components, the number
+of quadruples is $O_D(M^2)$. Once one index per component is assigned,
+the others lie within $3D$ of a chosen index. Each expectation of four
+cell integrals is bounded by H\"older's inequality, Lemma~\ref{lem:cell}
+and the bounded moments of the polynomial corrections.
+
+For the other quadruples, Fubini applies for fixed $\delta$ since the
+pointwise moments are finite and uniform in location. We integrate
+\eqref{eq:rank} over the cells. The integral of $W$ is bounded uniformly,
+since $|x-y|^{-1}$ is locally integrable in dimension two. Replace each
+maximum by a sum. In each resulting term draw one arrow from each
+singleton to the index chosen in its sum, with weight $K(z_i,z_j)$.
+We bound the sums of these products by dropping separation restrictions.
+
+With four singletons, sum first over indices with no incoming arrows,
+deleting their outgoing arrows successively. By \eqref{eq:rows} each
+such sum costs at most $C\sqrt M$. Only cycles of length $k\ge2$
+remain. For each cycle the sum is
+\[
+ \operatorname{tr}(K^k)\le
+ \left(\sum_{z,w\in I}K(z,w)^2\right)^{k/2}\le C M^{k/2}
+\]
+by the spectral theorem for real symmetric matrices.
+Thus each choice of arrows contributes $O(M^2)$.
+
+With a pair there are $O_D(M)$ ways to locate its two cells. If the two
+singletons point at each other, the remaining sum is at most $CM$
+by \eqref{eq:rows}. Otherwise both arrows can be deleted at cost
+$C\sqrt M$ each. This proves the first bound of \eqref{eq:four}.
+For the second, use Lemma~\ref{lem:cell}, coefficient convergence and
+Fatou's lemma. The overlaps on cell boundaries have zero nodal length
+by Lemma~\ref{lem:regular}.
+\end{proof}

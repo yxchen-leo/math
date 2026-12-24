@@ -1,0 +1,21 @@
+{
+  "slug": "peng-cubic-convolution",
+  "title": "A singularity in a cubic convolution argument",
+  "short_title": "A singularity in a cubic convolution argument",
+  "area": "Analysis",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "The earlier argument mishandled a singularity of the argument function. Correction 2922258 retains the zero-free case and the unconditional subclaims. Crossing the singularity remains open.",
+  "summary_zh": "更正辐角奇点处理，保留不含零点条件下的推导与可无条件成立的部分结论。",
+  "coverage": "早期公开证明中的辐角步骤有误，见更正 2922258。一般情形仍缺少跨越奇点的论证。",
+  "references": {
+    "problem": "arXiv 2606.27606"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/peng-cubic-convolution/notes/01.md",
+    "materials": "preprints/peng-cubic-convolution/materials.json"
+  }
+}

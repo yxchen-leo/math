@@ -1,0 +1,73 @@
+\section{A supply of auxiliary moduli}\label{sec:split}
+
+We need many moduli of size just above the Burgess threshold.
+We count squarefree products of split primes. This avoids any
+assumption about prime distribution for individual large conductors.
+
+\begin{lem}\label{lem:supply}
+Fix $K,\alpha,\beta>0$ and $0<\eta<1$.
+Suppose $1<m\le K X^\alpha$ is squarefree and $1\le C\le X^K$.
+If $X^{\alpha/4+\beta}\le Y\le X^K$, then there are at least
+$YX^{-o(1)}$ squarefree $u\in[Y,(1+\eta)Y]$ coprime to $2mC$
+with $\chi_m(p)=1$ at every $p\mid u$.
+\end{lem}
+\begin{proof}
+Put $\chi=\chi_m$, of conductor $q\le 4K X^\alpha$.
+For $t\ge X^{\alpha/4+\beta/4}$ there is a $\kappa>0$ such that
+\begin{equation}\label{eq:burg}
+ \left|\sum_{j\le t}\chi(j)\right|\ll t X^{-\kappa}.
+\end{equation}
+Indeed Burgess' estimate for a primitive character of cubefree
+conductor $q_0>1$ on an interval of length $t$ is
+$\ll_{l,\epsilon}t^{1-1/l}q_0^{(l+1)/(4l^2)+\epsilon}$
+for any fixed positive integer $l$ \cite{Burgess}.
+Take $l$ sufficiently large depending on $\alpha,\beta$, then take
+$\epsilon$ small. If $8\mid q$, split into classes modulo $8$.
+On each odd class the character of odd conductor becomes, up to a
+constant, a translate of that character, since $8$ is invertible
+modulo the odd part. That conductor is squarefree. If it is $1$,
+periodicity of the nonprincipal character modulo $8$ suffices.
+
+Write $R=1*\chi$, with $*$ denoting Dirichlet convolution.
+For $X^{\alpha/4+\beta/2}\le z\le 2X^K$ we have
+\begin{equation}\label{eq:hyper}
+ \sum_{j\le z} R(j)=zL(1,\chi)+O(zX^{-\kappa_1})
+\end{equation}
+for some $\kappa_1>0$. In the sum over $ab\le z$ with weight $\chi(a)$
+keep $a\le Z=X^{\alpha/4+\beta/4}$ first. Replacing $\lfloor z/a\rfloor$
+by $z/a$ costs $O(Z)$. For $a>Z$ sum first over $a$ using
+\eqref{eq:burg}, at cost $O(z X^{-\kappa}\log(2z))$.
+Partial summation up to $X^{K+\alpha+3}+Z$ and the periodic bound $q$
+thereafter give a power saving in the tail of $\sum\chi(a)/a$.
+This proves \eqref{eq:hyper}.
+
+Let $f$ be supported on the desired squarefree integers, with weight
+$2^{\omega(u)}$, where $\omega$ counts distinct prime factors.
+Then $f=R*g$ with multiplicative $g$ whose local generating polynomial is
+\[
+ (1+\mathbf 1_{p\nmid2mC}(1+\chi(p))z)(1-z)(1-\chi(p)z).
+\]
+For $p\nmid2mC$ its linear term vanishes. Consequently
+\[
+ \sum_{a\ge1}\frac{|g(a)|}{a^{3/4}}\le X^{o(1)},\qquad
+ G=\sum_{a\ge1}\frac{g(a)}a\ge X^{-o(1)} .
+\]
+Indeed the unrestricted factors of these products converge
+absolutely, with positive local values for $G$, and
+$\omega(2mC)\ll_{K,\alpha}\log X/\log\log X$ exceptional factors cost
+at most a constant each in either direction.
+Apply \eqref{eq:hyper} to the convolution for $a\le X^{\beta/4}$.
+The rest has total size $\ll Y\log(2Y)X^{-\beta/16+o(1)}$ by
+$0\le R(j)\le\tau(j)$ and the first bound on $g$.
+Extending the main term to the full $G$ has the same error bound
+since $L(1,\chi)\ll\log(2q)$.
+We obtain
+\[
+ \sum_{Y<u\le(1+\eta)Y}f(u)
+ =\eta Y L(1,\chi)G+O(YX^{-\kappa_2})
+\]
+for a fixed $\kappa_2>0$. Siegel's theorem
+\cite{Siegel} gives $L(1,\chi)\ge X^{-o(1)}$.
+Since $2^{\omega(u)}\le X^{o(1)}$ this proves the lemma.
+The use of Siegel's theorem makes the bounds ineffective.
+\end{proof}

@@ -1,0 +1,27 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Zeta degrees for the closure of symbolic determinants",
+      "bytes": 9334,
+      "sha256": "2ef923b9181e5617dbb007f76b14064382fb093b38c3c9ebcd0a6abd1430d4d6"
+    }
+  ],
+  "index": "51f6e38a23cb1675fc697dfdb273ea874b798603cb8d4b441060cb3bba961197",
+  "computation": {
+    "files": {
+      "checks/determinants.py": "f13d651ac3b49512714f433dc0cf24da37fd64282c3b6ae9caeb32f9a77c315b",
+      "checks/matching.py": "724e8bc8ade1e6db43873cddcae3153378e1dfcbabada4b053bb2b10119c2b96",
+      "checks/quadrics.py": "52ed0bc85f56cbeaf96317e57215956d373c60c0d814a87c0a37b1d0a7a89b14",
+      "checks/smith.py": "26746f9d26b91b2d19e28ddc43ebe8d8641d8a6f2e0e6fcb1aafead12d23ed12",
+      "checks/three_sites.py": "dc77049b7587cecc01d5b13b3f595e9f61ad0bb3912463c56c47babc4e1d6842",
+      "checks/determinants.json": "071377c7ba64a870d56f0eab91b300ab00d8a77c5bf970484bb0b3b9297f80ca",
+      "checks/matching.json": "b45b5b19b4896d1d5610144b38d7a166dbb7fb43c2934c448da444922912433b",
+      "checks/quadrics.json": "26332a85f06773e9cbffa200ae7ec57e1023a91a12873c5a77d09cc5794cc4c4",
+      "checks/smith.json": "9fb5a9b05db679d634587c42ac80185700093f429278ecc4cb284d311622ee80",
+      "checks/three_sites.json": "ce683a7823f04de11890abb2986d539042312417d0971e7d8652c02d7c5ccaca"
+    },
+    "packed": {}
+  },
+  "guide": "d3cc1b40bf3cca16244f557853d7ece94d805848f0c710765cf1b0dcfffa182d"
+}

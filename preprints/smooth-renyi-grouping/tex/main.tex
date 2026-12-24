@@ -1,0 +1,42 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Sharp constants for grouping smooth Rényi entropy},
+  pdfsubject={Information theory},pdfkeywords={smooth Rényi entropy, guessing, majorization, sharp inequalities}}
+\title[Grouping smooth R\'enyi entropy]{Sharp constants for grouping smooth R\'enyi entropy}
+\author{Chen Yanxi}
+\date{Revised December 22, 2026\quad Version 1.2.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 94A17. Secondary 26D15, 94A24}
+\keywords{smooth R\'enyi entropy, guessing, majorization, sharp inequalities}
+\begin{document}
+\begin{abstract}
+Given a finite source $p$, sort its probabilities in decreasing
+order and sum consecutive groups of $B$ to obtain $G_Bp$.
+Fix $\rho>0$ and put $\alpha=1/(1+\rho)$. For $0\le\eps<1$ let
+$H^\eps_\alpha$ be smooth R\'enyi entropy in bits with retained
+mass $1-\eps$, and set $F_\eps=2^{\rho H^\eps_\alpha}$.
+We determine the least $c$ for which
+$F_\eps(G_Bp)\le 1-\eps+cF_\eps(p)$ at each fixed smoothing level.
+This gives the exact range of a proposed extension of a soft guessing
+bound. A source with four symbols disproves the unrestricted extension.
+We characterize all sequences approaching the optimal coefficient.
+For $B>1$ we also compute the leading deficit on alphabets of bounded
+size. Its order changes from $N^{-\min(1,\rho)}$ at zero error to
+$N^{-\min(1,\rho)/(1+\rho)}$ at each fixed positive error. The same
+coefficient is optimal with side information and one joint budget.
+\end{abstract}
+\maketitle
+
+\input{sections/01-grouping}
+\input{sections/02-proof}
+\input{sections/03-finite-size}
+\input{sections/04-conditional}
+
+\subsection*{Materials and acknowledgments}
+The \href{https://github.com/yxchen-leo/smooth-renyi-grouping}{companion repository} contains the manuscript sources,
+Lean development, reproducible checks and a statement of their scope.
+OpenAI Codex contributed to the derivation of the inequality, the search for
+examples, formalization, checking and manuscript preparation. Details of AI use and source attribution
+appear in the repository.
+
+\input{references}
+\end{document}

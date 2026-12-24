@@ -1,0 +1,32 @@
+% Allow room for all headings, footers and folios inside the type area.
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\emergencystretch=1.6em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\bibliofont}{\small\raggedright}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Co}{\operatorname{comass}}
+\newcommand{\M}{\mathbf M}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Lam}{\bigwedge}
+\newcommand{\Dlt}{\Delta_{n,p}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\per}{per}

@@ -1,0 +1,31 @@
+{
+  "slug": "gegenbauer-turan-optimal-shifts",
+  "title": "Optimal shifts in coefficientwise bounds for the Gegenbauer Turán determinant",
+  "short_title": "Optimal shifts in coefficientwise bounds for the Gegenbauer Turán determinant",
+  "area": "Analysis",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Fix c ≥ 0. For all k ≥ 2 and 0 ≤ u ≤ 1 the determinant dominates 16ᵏ(2k+1) times the fourth power of the order-k rising factorial of 2t+c coefficientwise if and only if [c(c+1)]⁴ ≤ 3564. The pure power bound is sharp at b⁸ = 3564.",
+  "references": {
+    "problem": "Extending Ding, Newton and Zeng, Conjecture 11.4 (arXiv:2612.09362)",
+    "related_pr": 349350
+  },
+  "summary_zh": "对每个 k ≥ 2、0 ≤ u ≤ 1，Dₖ(t,u) 逐系数不小于 16ᵏ(2k+1) 乘以 (2t+c) 的 k 阶上升阶乘的四次方，当且仅当固定的 c ≥ 0 满足 [c(c+1)]⁴ ≤ 3564。另给出纯幂下界和系数消失的完整分类。",
+  "coverage": "PR #349350 只处理原非负性猜想。本条的最优常数、消失分类和相应计算单列。第一篇笔记给出使用的非负性证明，第二篇给出加强式。",
+  "library": [
+    "Math.Library.Algebra.KroneckerComparison",
+    "Math.Library.Algebra.PackedCoefficients",
+    "Math.Library.Algebra.SignedPolynomial"
+  ],
+  "related": [
+    "gegenbauer-turan-positivity"
+  ],
+  "source": {
+    "local_paper": "preprints/gegenbauer-turan-optimal-shifts/notes/02.md",
+    "materials": "preprints/gegenbauer-turan-optimal-shifts/materials.json"
+  }
+}

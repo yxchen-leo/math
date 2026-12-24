@@ -1,0 +1,49 @@
+\section{Scope of verification and credits}\label{sec:scope}
+The project~\cite{repo} contains Lean proofs of
+Theorems~\ref{th:main}--\ref{th:degree}. The 42 statements in
+\tx{Challenge.lean} can be read without the proof files. For example,
+\tx{exponents} is the equivalence in Theorem~\ref{th:degree}.
+The statements \tx{optimal10}, \tx{optimal100} and \tx{optimal1000}
+quantify over all positive integers. The five row statements also give
+bounds of width $10^{-20}$ for both neighbors of each entry in
+Table~\ref{tab:integer}. The file \tx{Solution.lean} proves the same
+statements in a separate environment.
+
+The Left to Solve problem \tx{mo-441947} asks whether the normalized
+supremum is below one and whether the family converges to it. The
+statements \tx{normalized} and \tx{normalized\_family} equate the two
+sets of ratios with their plane counterparts, including individual
+values. The proof of \tx{catalogue} then deduces both assertions of
+the benchmark. The value of $\rho$, nonattainment, the existence
+of a best integer and the characterization of near-optimal integers
+are additional conclusions.
+
+Lean verifies the moving-contact derivative in
+Proposition~\ref{prop:unique}, the uniform comparison
+\eqref{eq:uniform} and the 143 blocks in Section~\ref{sec:cover}.
+It checks both proofs of the integer maxima. In the second proof,
+\tx{curvatureBound} treats every real parameter in the closed
+interval, including points shared by two cells. Five additional
+statements give 25 decimal places for all 15 ratios. The searches
+in Python select trial points and brackets. Lean checks the final
+data directly. The theorem map in~\cite{repo} identifies the
+individual proofs.
+
+An earlier computational approach~\cite{early} estimated a five-node
+Gaussian quadrature rule by bounding high derivatives. In that approach
+a bound for $\abs{Z^{(j)}}/(j-1)!$ for a logarithmic factor $Z$ included
+an erroneous extra division by $j-1$ for $j\ge3$. The three-node
+comparison in this paper is independent of that estimate.
+
+\subsection*{Acknowledgments}
+The problem is due to Dan~\cite{problem}. The benchmark formulation was
+contributed by \tx{strickvl}. The affine inclusion and transfer argument
+draw on work by \tx{bigdegenenergy} and \tx{para1lel}~\cite{affine,transfer},
+the latter following \tx{ordinarybob} (Left to Solve note 2398627).
+Work on even lobes by \tx{Zinc-acetate} (notes 1020063 and 1021684) and
+on the contact equations by \tx{yuka30240} (notes 2510500--2510507)
+helped identify the limiting comparison. The earlier formal submission
+appears in~\cite{formal}. OpenAI Codex (GPT-6) was used extensively
+in the research, proof development, computations, formalization,
+verification and writing. The present revision used OpenAI Codex
+(\tx{gpt-6.3-astra}) for the additional proofs, checks and exposition.

@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a399492-frequency-tails",
+  "title": "Successors and frequency tails",
+  "short_title": "Successors and frequency tails",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Successors in a row increase strictly, so each ordered adjacent pair occurs at most once. The proposed growth estimate still needs two average bounds.",
+  "summary_zh": "同一行上的后继严格递增，每个有序相邻对至多出现一次。研究行高、迟出现的相邻对、频率尾和与首次到达时间之间的定量关系。",
+  "coverage": "频率尾和与所需的两个估计仍未无条件证明。尚未得到 a(n) = O(n^(3/2))。",
+  "references": {
+    "problem": "OEIS A399492"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a399492-frequency-tails/notes/01.md",
+    "materials": "preprints/oeis-a399492-frequency-tails/materials.json"
+  }
+}

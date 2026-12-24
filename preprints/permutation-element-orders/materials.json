@@ -1,0 +1,78 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "对称群与交错群中元素阶种数的最优界",
+      "bytes": 2583,
+      "sha256": "da8d9a4870fb905e8a7f7200e276284a8c6a19954badacd7a2652428cceba10b"
+    },
+    {
+      "file": "02.md",
+      "title": "对称群中元素阶种数的最优平方根指数界",
+      "bytes": 7370,
+      "sha256": "c98f34d73a60945114d168dc07e532d6711401ee916ce697dfc8baf33c2d576f"
+    },
+    {
+      "file": "03.md",
+      "title": "Lean verification of the four extrema",
+      "bytes": 3744,
+      "sha256": "531f0be1ec24c97e8f8cbb3e39abafc8f69d0eabd12c185fcb2b289788666e43"
+    },
+    {
+      "file": "04.md",
+      "title": "对称群与交错群中不同元素阶的最优指数界",
+      "bytes": 6453,
+      "sha256": "0534744bbf60fa9ce8b8dce6518b332d2d1219f8583c0746452e60af517ffdf6"
+    },
+    {
+      "file": "05.md",
+      "title": "来源、已有结果和检索边界",
+      "bytes": 4216,
+      "sha256": "ed74766c688726a04dda36cf4193a01aea5313803c137972df722ebdfddd8160"
+    }
+  ],
+  "index": "e57893ba768fa8e99a2334ac2959a703b2a7025ae901760d8f5b9951efda3fa1",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "24078627f8e815353a5137de8005bf2266aa2d7336993add246f42275a3098f4",
+    "lean": 14,
+    "module_headers": 0,
+    "bytes": 32977,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "eef45bc2f55c645fb1104ad2651f7e6812147433f4cb4eb5a74989bfa794b2a0",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/AlternatingComputation.lean": "d00a9159fb4ee217cf2c82afb3a64bab97339d388dea81b93fc079531b0bab40",
+      "lean/AlternatingOrders.lean": "f06609fc92011b4ec5e6a30ab6097a231bafc6b546fc3097f6bb61cf79dadf89",
+      "lean/AlternatingPacking.lean": "834706e8103c98d954c52bf650d1b06cbb35500ccd89e6841ee7c088b2441899",
+      "lean/AlternatingSharp.lean": "f65541ee29c6fc25a8af4c7e4b811edd98046feb3800a90e3f75853bf5845cdb",
+      "lean/ExpEnvelope.lean": "5ce1aa268df033f560b4fd1ca41b9487aa076a472032d980854bc2dfcb869492",
+      "lean/InspectOrderAxioms.lean": "3968a3caf9a43dc42652ebf6807a6558f326a0e4b6b3d0ba50c708ce4a205cb2",
+      "lean/OrderArithmetic.lean": "46da09eda349fa3fc6e52393692f0532309b219cfe8363c20562a4f0baa1c94b",
+      "lean/OrderComputation.lean": "bce3efbf32d2d392ca793d4088fa9c7882f98f2378ce8f0c80fb0337bdc395b8",
+      "lean/OrderTail.lean": "14579547c5f68fca0a78decdbf37bd85b51f248cfa21285c225ed6ea44a39cab",
+      "lean/PermutationOrders.lean": "d7aa45220223002d3245c6b1b377c74fe06b39cb87b892065fca213143a4d0df",
+      "lean/PrimePacking.lean": "f3f509df79b8c30b7c96c7857b42dea43e6bb59451aff9b9688416e6308b0ff5",
+      "lean/SharpBound.lean": "f2a8a69eda19ef591b27cec3d90a4bcb4f325de8bee6b76cff8cddeb07b15936",
+      "lean/Statements.lean": "f3db46772a482fe8223f6d72c06c8ba042233f544a9fa1e8091a923159a624bf",
+      "lean/WheelCount.lean": "25443fb1aa505e33b763a2b84975581e9b59f76a21e3a894615ed5cd27f261e4"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_both.py": "3bba9ea99c7f2ab66abf7dfdd812a339c95eb65bfb8279447fcdc6bba317670c",
+      "independent_check.py": "c519d73513a57eda30939ea89134c64fe6ed0dd46c9167498b1b56623d43c02c",
+      "verify_orders.py": "f9e8e2ab2763f2a1680af893585e5ddd90d93fac420c8b2be2579742d50841f9",
+      "both.json": "af7be505cd6a566c62956bddb0aa1da2ec68ee699edb43ceb05fe0b5382a54d0",
+      "crosscheck.json": "ab1eb737e5f42bb48c9bb97e3c45e38d8097a3b3de87997e0c204f1cdc578369",
+      "orders.json": "fa496c40a2df7b037c9e9566f8b9788c99734e2050d428887cae4d632ae74894"
+    },
+    "packed": {}
+  },
+  "guide": "e666bc2f4ef62370c9a3dbba9bda749214ae1f56bd1cf117a2ed6eeaffbc4a7f"
+}

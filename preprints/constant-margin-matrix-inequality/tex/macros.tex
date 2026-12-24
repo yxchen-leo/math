@@ -1,0 +1,54 @@
+\usepackage[letterpaper,textwidth=6.23in,top=1.0in,bottom=1.0in,
+  includeheadfoot,headheight=14pt,headsep=17pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{links}{RGB}{13,66,101}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{exmp}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\indic}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\capA}{\operatorname{cap}}
+\newcommand{\per}{\operatorname{perm}}
+\newcommand{\Bper}{\operatorname{perm}_{\mathrm B}}
+\newcommand{\Bpern}[1]{\operatorname{perm}_{\mathrm B,#1}}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\Rk}{\operatorname{rk}}
+\definecolor{slotteal}{RGB}{0,107,103}
+\definecolor{slotbrown}{RGB}{153,70,16}

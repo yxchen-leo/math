@@ -1,0 +1,49 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO239974　布尔子群区间的对偶欧拉函数",
+      "bytes": 7833,
+      "sha256": "1edb94d6e7e393e2178a1ed76e459a3e1d3fc6a0e7723c079ef34fa1128b34e2"
+    },
+    {
+      "file": "02.md",
+      "title": "布尔子群区间上的乘积下界",
+      "bytes": 8626,
+      "sha256": "3c0b2c37d65f5dac240e1fe414ea4b0556b2920db45d8bc2ca23ff11d2d0d6c1"
+    },
+    {
+      "file": "03.md",
+      "title": "多个单群时的坐标与对角分解",
+      "bytes": 14328,
+      "sha256": "3d2081ba91ef9b43e6c33b64c71486ff328e481b4dae21f133e4563f48660d0e"
+    }
+  ],
+  "index": "890da095e508fdb891c7963d60e894233053378dae0464a0141f1f033bf96792",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "640535ffeba605278695b2059bfea86f63eb8c50c8ae76a8afc59a4716fe81d9",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 27680,
+    "imports": [
+      "OMAReductions.R_mo_239974_R1",
+      "OMAStatements.S_mo_239974"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "BooleanProduct.lean": "a6754ca435efa5808f7e7f650f0507135ab996bcf19e149a30fbd4811f33fa8d",
+      "BooleanStatement.lean": "4b55231c3b3a8a398848e5a3da304826b04ac8cd02e3933d93b542e8b0c27060",
+      "INDEX.txt": "32f7d4aa18e2241d2515846a773af45ccc8d0cf50d7508a87f0c89818f3cdc06",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "mo-239974.R1.H2.R1.lean": "b3d8886b3d73a179b7d6a7c99d6026bdaec0259c44427845ce8dd5faa71bddd6"
+    }
+  },
+  "guide": "271b81ee00c5ab9c257a43276f047eea3242e23cdd237c084b4ee4d0317e3a06"
+}

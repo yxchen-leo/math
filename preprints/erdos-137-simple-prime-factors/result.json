@@ -1,0 +1,39 @@
+{
+  "slug": "erdos-137-simple-prime-factors",
+  "title": "连续整数乘积中恰出现一次的素因子 | Erdős 137",
+  "short_title": "Prime factors of multiplicity one",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For every fixed nonnegative integer k, all sufficiently long products of consecutive positive integers have at least k distinct prime factors occurring exactly once. The length threshold is uniform in the starting point.",
+  "summary_zh": "固定任意非负整数 k，连续正整数乘积只要足够长，就至少有 k 个不同素数各恰出现一次。长度下限对所有起点一致。文中还区分是否允许偏移量为零的两种最优门槛。",
+  "coverage": "这是多素因子变体，短证明调用外部整数 ABC 定理。文中列出先行工作、不同推导所需的输入和显式界。有限算例不穷尽母问题。",
+  "references": {
+    "problem": "Erdős 137 · multiple factors",
+    "pull_requests": [
+      280161,
+      293620
+    ],
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "75995eb4c8f2052d86ba49ad1518ab2c6ee9cca2",
+        "branch": "codex/erdos137-abc"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "credit": "Erdős 137 · Lean verification notes",
+  "related": [
+    "two-errors-in-tensor-conversion"
+  ],
+  "source": {
+    "local_paper": "preprints/erdos-137-simple-prime-factors/paper.pdf",
+    "local_source": "preprints/erdos-137-simple-prime-factors/renderer/longbook137.py",
+    "pages": 42,
+    "paper_sha256": "dcce03b8f8356f2adf0df0b1516fb0f734c854f05abf66b65854d4e7a9c70f4a",
+    "materials": "preprints/erdos-137-simple-prime-factors/materials.json"
+  }
+}

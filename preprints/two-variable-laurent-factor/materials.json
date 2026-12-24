@@ -1,0 +1,41 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Rectangular factors in every dimension and square factors in two variables",
+      "bytes": 4594,
+      "sha256": "0d765320dfac808ab598171eb2834d64d2a8b8ed3438797e32aca867434f3da0"
+    }
+  ],
+  "index": "b46435fb8a671aed683e2bea711f9b5dccd6d7ae5d2e27672208a77172873387",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f0187efcfd323149a24206c88df425f0a01a197dfe5a4c73ac0d37440aed5a69",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 12789,
+    "imports": [
+      "OMAReductions.R_mo_514693_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "981c8c79e0491fc773be4b73c9b8c22e69916303a9183927cbe7c5d4cae84ed2",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "record/proofs/mo-514693.R1.H1.lean": "20ecbb0113f3b141dbd27269890863cf792f584389967ade83f3779fb81e2ce2"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/parimala.py": "c47b0027650893f0599d89abe97cedc6fde9b4f815b2a433b81e1a75d34297be",
+      "record/checks/parimala.py": "c47b0027650893f0599d89abe97cedc6fde9b4f815b2a433b81e1a75d34297be"
+    },
+    "packed": {}
+  },
+  "guide": "aec7f55211c9d26d793e28fe991cc6daf8be694481073959907b050a07f90f6a"
+}

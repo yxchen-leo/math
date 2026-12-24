@@ -1,0 +1,24 @@
+{
+  "slug": "young-diagonal-hooks",
+  "title": "Balancing the diagonal hooks of a Young diagram",
+  "short_title": "Balanced diagonal hooks",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Among Young diagrams with given diagonal hook lengths, the number of standard tableaux is largest when each hook is split as evenly as possible, resolving all ties to the same side. The maximizer is unique up to transposition.",
+  "summary_zh": "给定对角钩长时，将各钩的臂腿尽量均分并让多出的一格都落在同一侧，便使标准杨表数最大。等号图形在整体转置意义下唯一。",
+  "coverage": "独立 Lean 代码以逐格钩长公式定义维数。识别为标准杨表数还使用经典钩长公式。",
+  "references": {
+    "problem": "arXiv 2311.15199 §3"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/young-diagonal-hooks/paper.pdf",
+    "local_source": "preprints/young-diagonal-hooks/tex/main.tex",
+    "pages": 4,
+    "paper_sha256": "88d4dcd54f735478ad3e75b59ecf8715dfff9c9020586043f95854bd150d934f",
+    "materials": "preprints/young-diagonal-hooks/materials.json"
+  }
+}

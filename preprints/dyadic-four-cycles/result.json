@@ -1,0 +1,119 @@
+{
+  "slug": "dyadic-four-cycles",
+  "title": "Four-cycle obstructions, edge widths and the size of local coefficients",
+  "short_title": "Dyadic four-cycle obstructions",
+  "area": "Combinatorics",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Local comparison and quantitative rates",
+  "scope": "partial",
+  "summary": "The local dyadic lower bound is equivalent to the failure of the crossing rule. For a fixed edge split, the paper gives regular polygon bounds, the exact minimum number of terms at independent external widths, and a construction with positive error. The outer problem remains open.",
+  "references": {
+    "problem": "MO 519718 (local problem)",
+    "pull_requests": []
+  },
+  "source": {
+    "repository": "yxchen-leo/dyadic-four-cycles",
+    "revision": "20f5622eb59f25bdf92cb2930bebfc88a6930ec8",
+    "release": "v1.3.0",
+    "release_revision": "20f5622eb59f25bdf92cb2930bebfc88a6930ec8",
+    "paper": "output/pdf/FourCycles.pdf",
+    "paper_sha256": "6d24f414b33e84a0510b820cce17b79a79a1605a79edbd89eeb503750d785fca",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "FourCyclesClaim.equivalence",
+      "FourCyclesClaim.lowerBound",
+      "FourCyclesClaim.rate",
+      "CycleComparison.exists_digits",
+      "CycleComparison.pieces",
+      "CycleComparison.size_loss",
+      "CycleComparison.Diamond.gap",
+      "CycleComparison.Diamond.no_resolves",
+      "CycleComparison.Diamond.two_fifths",
+      "CycleComparison.Diamond.real_rate",
+      "CycleComparison.Fixed.rank_half",
+      "CycleComparison.Fixed.construct",
+      "CycleComparison.Fixed.optimal",
+      "CycleComparison.Fixed.packed",
+      "CycleComparison.Fixed.single",
+      "CycleComparison.Optimum.width_lower",
+      "CycleComparison.Optimum.width_symmetric",
+      "CycleComparison.Optimum.sharp_geometry",
+      "CycleComparison.Optimum.first_line",
+      "CycleComparison.Optimum.second_line",
+      "CycleComparison.Optimum.square",
+      "CycleComparison.Optimum.all_splits",
+      "CycleComparison.Optimum.fixed_split",
+      "CycleComparison.Line.path_bound",
+      "CycleComparison.Line.find_crossing",
+      "CycleComparison.Line.grid_le",
+      "CycleComparison.Line.folded_value",
+      "CycleComparison.Line.width_eq_range",
+      "CycleComparison.Line.line_geometry",
+      "CycleComparison.Line.line_error",
+      "CycleComparison.Line.line_table",
+      "CycleComparison.Line.line_rounded",
+      "CycleComparison.Line.eighteen",
+      "CycleComparison.Polygon.polygon_table",
+      "CycleComparison.Polygon.polygon_bounds",
+      "CycleComparison.Polygon.polygon_wins",
+      "CycleComparison.Polygon.polygon_tie",
+      "CycleComparison.Polygon.line_wins",
+      "CycleComparison.Polygon.first_line_advantage",
+      "CycleComparison.Polygon.coefficient_ne_rat",
+      "CycleComparison.Polygon.separation_increases",
+      "CycleComparison.Polygon.threshold",
+      "CycleComparison.Fixed.wide_optimal",
+      "CycleComparison.Fixed.wide_packed",
+      "CycleComparison.Polygon.projection_variation",
+      "CycleComparison.Polygon.width_formula",
+      "CycleComparison.Polygon.normalized_objective",
+      "CycleComparison.Polygon.geometric_eq",
+      "CycleComparison.Polygon.placement_threshold"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/output/pdf/FourCycles.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "0a7443a2327f6f3a99bbe66fc32724908a4807708b42ac99bb15e2c929033e4d",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/dyadic-four-cycles/paper.pdf",
+    "local_source": "preprints/dyadic-four-cycles/tex/main.tex",
+    "pages": 18,
+    "rights": "preprints/dyadic-four-cycles/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "e28d2f610700f8e1bfb42a83a0f57e0ff0d18d4e814db3fac5b21d1a5a285239"
+    }
+  },
+  "progress": [
+    {
+      "module": "Math.Progress.Combinatorics.DyadicFourCycles",
+      "implementation": "Math.Support.Combinatorics.DyadicFourCycles",
+      "kind": "proved-step",
+      "declarations": [
+        "CycleComparison.pick_card",
+        "CycleComparison.product_digits"
+      ],
+      "claim": "The product of four signed integers of absolute value at most 2^k expands into a sum indexed by (k + 1)^4 signed terms.",
+      "boundary": "The digit expansion is an intermediate lemma. The full four-cycle comparison and the surrounding problem are outside this module.",
+      "summary_zh": "对任意四个绝对值均不超过 2^k 的整数，乘积可展开为 (k+1)^4 个带符号的项。此步只给出展开及项数，四环比较见论文入口，外层问题仍未解决。"
+    }
+  ],
+  "summary_zh": "局部二进下界等价于交叉规则的否定。对固定边宽分配，给出正多边形的几何界、独立外部宽度下的精确最少项数和正误差构造。结论限于局部四环。",
+  "coverage": "49 项独立对照覆盖局部等价、几何放置、正多边形界和固定分配。外部大小为 2^N 且 N ≥ 2 min(u,v) 时，Lean 给出精确最少项数和正误差构造。正误差下界的书面证明仍要求 N = u + v 和 P ≥ N + 2(N − min(u,v))。外层问题仍然开放。",
+  "lean": {
+    "config": "lean/ComparatorChallenges/DyadicFourCycles.json",
+    "metadata": "lean/Palomar/DyadicFourCycles/formalization.yaml",
+    "project": "lean"
+  },
+  "related": [
+    "four-cycle-comparison-note"
+  ]
+}

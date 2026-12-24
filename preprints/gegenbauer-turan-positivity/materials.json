@@ -1,0 +1,52 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Gegenbauer Turán 多项式的移位参数系数",
+      "bytes": 12804,
+      "sha256": "79b70822422ddf1e7d194989d02ad8a23655e28cc4978866fff460b0974b97aa"
+    }
+  ],
+  "index": "79018c570f6e1a95bd200498e09ad090af5f27a6123a937d9e65f7f493c1c026",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "0e0039107a465368ce64198cb42effc2e5201cb703f29627c99a7373e2083c4a",
+    "lean": 9,
+    "module_headers": 0,
+    "bytes": 60905,
+    "imports": [
+      "OMAStatements.S_gegenbauer_turan_shifted_parameter_coefficient_positivity"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "c76b4025b6020a3d438ec18eab2d16d9428cbf922a48b6fe82d3a0194f4bcadf",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/TuranBands.lean": "81f29791905248a620660d5cbc2a871131f7b54d4e4f04cabd88135dea64c0f7",
+      "lean/TuranBits.lean": "91d6707cf2e464dbf1c1e39c258611ee255c34bb3e6c168cd8d54363b243c855",
+      "lean/TuranBulk.lean": "d1ae5472783e94b9b659bd3c0fe3e75266048ae2f440ffcc1bf2c6bc52243abc",
+      "lean/TuranEdges.lean": "4cb463b95de5d6696d902e83635e96720fde86f161fda491cb18383b5f126d64",
+      "lean/TuranFactors.lean": "aa728459839ff4a583fa96d253be81c833795dbc804d687c5b190aa799721a49",
+      "lean/TuranRatios.lean": "a854e0f91677dffaa335546493215d22132bf3f5f234823ef601c33881f0f5ab",
+      "lean/TuranSeries.lean": "3a45940c73bd6ac72429a2a8215467c1a3f6823894281f3d018eee3914fd51a0",
+      "lean/TuranWeights.lean": "1c403932f0a51e9f2c7c5aaf8478d6844a852176ddb19329b179b8f9c98b2669",
+      "lean/proofs/gegenbauer-turan-shifted-parameter-coefficient-positivity.lean": "9533be470d8ed7a71fd344acf8eeb1d4e8a9aeeeaa029dee9cd40ce460f5de71"
+    }
+  },
+  "computation": {
+    "files": {
+      "code/finite.py": "a7ed2bc1f8e468f1fb9122775cf2d0eddde1b9a3d84535050e55cf90dbea6855",
+      "code/independent/edges.py": "59ce7d5e9a2763ae19bdbd5830c31904d91df1a516e002891c3e7cbc380a6dcc",
+      "code/independent/middle.py": "665b7c93d8689eedc498e704c27917cc857d86c802cff171612c1f8b0e7b4842",
+      "code/infinite.py": "37be91acfe84ca33ed1868ae314af763e1c4af6cefc55925bb1082b41a26aa29",
+      "code/sparse.py": "47f0505bc5d02a4a752d727e7daec9699cb36ae1de04e49db737fb12357d974e",
+      "verification/integer.json": "4b7cdb8e730a89b20ebc135d3aebf14553e9e3d4db2999b462b65fd231e3ec88",
+      "verify.py": "3211be49648d3d30d57fadaf77907088f92ac968217ba0a2dbdcfb9bfb4c6c89"
+    },
+    "packed": {}
+  },
+  "guide": "f8c9d6bfc08183f5a416ee33e48ea162c3309647196c4a345fc13ccca68ecad6"
+}

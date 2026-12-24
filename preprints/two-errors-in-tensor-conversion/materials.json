@@ -1,0 +1,82 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "同秩张量和双误差实验",
+      "bytes": 11733,
+      "sha256": "7fbb128b0cb7aa807ccebf1c9403ae828c926141afbaf790a454bfcf7d4a8539"
+    },
+    {
+      "file": "02.md",
+      "title": "算术张量几何",
+      "bytes": 19603,
+      "sha256": "e4b190a1ef9c4efd38fe399df368ebc0780e8d71fdf2bb8b91672c84a83c4cb1"
+    },
+    {
+      "file": "03.md",
+      "title": "复核记录与文献索引",
+      "bytes": 10066,
+      "sha256": "e63855682dcfbf9ab0c21c6dcaea88bb07cc21373d1cdf4e28a8b0a251023daa"
+    },
+    {
+      "file": "04.md",
+      "title": "从算术张量几何到具体的数论问题",
+      "bytes": 19722,
+      "sha256": "42e448baa0bac39568ac281e266926dfc606e1db8f597fb6d07a7c10aa4ca09d"
+    },
+    {
+      "file": "05.md",
+      "title": "算术张量几何最值得先用在哪一题",
+      "bytes": 6457,
+      "sha256": "0c3eee7cab087ff6c97f0ee504acd8314cd67b90bce10aed625e4858b8c07992"
+    },
+    {
+      "file": "06.md",
+      "title": "从现有未决问题中选用算术张量几何",
+      "bytes": 13749,
+      "sha256": "9ff0dc9729348a46ce12e452ab3851d6f7cdef98a3dd91b49a069cafa267bdd9"
+    },
+    {
+      "file": "07.md",
+      "title": "为什么要制造重数？OpenAI 与 Alpöge、Claude 的两条路线",
+      "bytes": 7763,
+      "sha256": "b1f405bfdeadb2e29c39082285bd6b35a6d577c7e8526cdd70e9825b43d59982"
+    },
+    {
+      "file": "08.md",
+      "title": "一张图能看见哪些秩？从阿贝尔群码到配对线段",
+      "bytes": 5281,
+      "sha256": "cae3ed6d71c3395280f5e27bccd6d34bfba61eacb61bebaffcc6ee3d3c8efa5d"
+    }
+  ],
+  "index": "c1cb868bbea07b375d3af8f1b7cb3dca62175a805be0dfc4f2a3670317bfa44d",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "11718d34b4d936ff8d91b343580b42f6aa0f710ccf792489114fd28a2533e4ed",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 5579,
+    "imports": [
+      "OAI.NumberTheory.ABC.HeightPrice.Close",
+      "OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Sum",
+      "OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "5761fae639f14d8b7c7a70a45dddf455b578644d37a36087014321b39bff4597",
+      "TensorExamples.lean": "199857a85d08692e12aff5e990658f7aec68a231acee1dd7ad1cda882648d7a9",
+      "TwoErrors.lean": "d06f0fcc80e772c503890afdf0478a6d3798b8c2cae0324d48c74b4b15088492"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "7691dc09bd8e8ae018618bb1d0eea50725ac790bc8466fcdc324ee0a4cd57d27",
+      "check_mds.py": "433ab4eee1b14ed15674b31ac8994f1fc613f32e68050b94fc34f1073ce4f7f5"
+    },
+    "packed": {}
+  },
+  "guide": "2bf1428da6b124d5d103052a73d31fc4850890fcad55a13a91b78ae2f6a81635"
+}

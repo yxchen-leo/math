@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a335898-adjacent-pairs",
+  "title": "Adjacent pairs after powers of two",
+  "short_title": "Adjacent pairs after powers of two",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For every integer k ≥ 0 the adjacent terms 2ᵏ + 1 and 2ᵏ + 2 occur in the sequence. The notes bound the total number of occurrences.",
+  "summary_zh": "对每个整数 k ≥ 0，数列中都出现相邻两项 2ᵏ + 1 和 2ᵏ + 2，并给出它们出现总次数的上下界。",
+  "coverage": "这是一族无穷多个目标值。数列取遍所有正整数的猜想仍未由此推出。",
+  "references": {
+    "problem": "OEIS A335898"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a335898-adjacent-pairs/notes/01.md",
+    "materials": "preprints/oeis-a335898-adjacent-pairs/materials.json"
+  }
+}

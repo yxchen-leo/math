@@ -1,0 +1,95 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO275054　有界元素阶的有限群能有多少种元素阶",
+      "bytes": 3843,
+      "sha256": "3e535a1783411cdf8dfc597c7ed2fbc68692761d6dce1f42b5bf55b92196d0fd"
+    },
+    {
+      "file": "02.md",
+      "title": "MO275054　有界元素阶与元素阶种数",
+      "bytes": 5762,
+      "sha256": "78960606479afbe5de4582af445428679ef8130ed71bf41a2a1c3cbcde1d2da0"
+    },
+    {
+      "file": "03.md",
+      "title": "可解群的素因子与最大元素阶",
+      "bytes": 8956,
+      "sha256": "dd60d3f760c259277b547326c98feec54940b8413b2cd809a3371ad64efbbcda"
+    },
+    {
+      "file": "04.md",
+      "title": "单群截面与三分之一次幂界",
+      "bytes": 16414,
+      "sha256": "655a5c02336a25045569bc40ebc3406e75ca3e95bb41215101c32438df5a5735"
+    },
+    {
+      "file": "05.md",
+      "title": "从任意有限群化到可解群和单群",
+      "bytes": 8244,
+      "sha256": "184d2fcc8b83947f5fa010d1290c88435e180f5b80e68d642bd6b306d53f4a35"
+    },
+    {
+      "file": "06.md",
+      "title": "MO275054　共同最小公倍数与不同的有限域参数",
+      "bytes": 9746,
+      "sha256": "471690d841a024c5a851fa168ffb6c644d1c7bdeddde498be57fc4b7287242d0"
+    },
+    {
+      "file": "07.md",
+      "title": "MO275054　有限范围的精确值和例子",
+      "bytes": 5202,
+      "sha256": "6be68b912ab18b9f52156452bf258fec17666075eefcde1915dfbe93051fcf9a"
+    },
+    {
+      "file": "08.md",
+      "title": "MO275054　一次提升多个素数",
+      "bytes": 8739,
+      "sha256": "5bb0ea766ca59608b7c9152c9348f1cfbc024541a19cee6bd3fda839a4628adc"
+    }
+  ],
+  "index": "fbf0df9e2659dc4b808b4dd7992756277a76ad2a6917ec0da545f7d350e76cc1",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "21f9a28251e739702f136b2a47d40b905193765961252b24b91b26e7b31487d8",
+    "lean": 12,
+    "module_headers": 0,
+    "bytes": 48477,
+    "imports": [
+      "OMAReductions.R_mo_275054_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "DensityBounds.lean": "887baf4ad2ce82f7c92b7d2a85fce022dcd300fae808500e65c28f393e144480",
+      "INDEX.txt": "eba8d1e3e41fd7de5e7531ac91455b2331847fba9a902ba8ec740374743c4ed4",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LayerCount.lean": "bd8cd880c30cb92fe7295b2cfdb836073ef9c3f3b528894616baec92024fa642",
+      "LayerSelection.lean": "84554f123ed85d415ab23f394b7d6ca7e4b22c0def94cd7cf15d56e583767aec",
+      "MoretoBound.lean": "9109e7a037b31ef6737f7d055773d936c9d037bec3d59f6423ad021b6ae779ee",
+      "NilpotentLayers.lean": "137a3958ac2072d69baa4050086e540a8e68960bd3bf02394fddc5106599a2b7",
+      "OrbitNorm.lean": "20da913918db76cf2bb2b75d8a870f8ccf2d0c0d4662c670670fd89f4b30007a",
+      "OrbitPlanes.lean": "55e30facab0140c28c875a6410ff732ea3691f9a5302fc4f224a0c03fbb81bac",
+      "OrbitRanks.lean": "5082f01364ae08933a61fcf50cbf9916c4fa75a7a465c5df3528e00dc6455530",
+      "OrderCounting.lean": "8dcc44482c4065ef294b5cc94ff2cb14102d954d028b7b38b05e85c33b924340",
+      "OrderEstimates.lean": "b6a88c2c4c66766c6fadc9c09d128e9cffdc18602c53d6d62ee7a02118c72542",
+      "PrimeSupport.lean": "73681663de17de5ef594800a8281bfb55a88250a36881e13d39759a6cd2ca5ae",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "mo-275054.R1.H3.R1.lean": "5cc8b168f64d06f11dbb1d6ea8b743ea3df03f089964f0364a17ecb631928622"
+    }
+  },
+  "computation": {
+    "files": {
+      "matrix_check.py": "0e48d7f092a3553331c4865c0464c9f0ed66138df0552b0330010b6565e74060",
+      "permutation_check.py": "34f9cc7bf0eb44084b3f3f443382ac7fede8edd8c9a900e1a6ebcef4107c23b5",
+      "element_counts.json": "178cf9dddd4deafdf14555419a722acc100c4f618bf5e8d8ec03149ac866e3ff"
+    },
+    "packed": {}
+  },
+  "guide": "6bca27f77f8e42dce95de7ef3c089c8158bb3aece79d124da5137c5ec473277e"
+}

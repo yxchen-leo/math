@@ -1,0 +1,178 @@
+\section{Sharp bounds at prescribed valuations}\label{sec:bounds}
+
+Write $k(F)$ for the number of finite primes at which $F$ is
+anisotropic over $\Q_p$. For $j\ge1$ put
+\[
+ P_j=\min\{p\text{ prime}:p\equiv-1\bmod 2^{j+1}\},
+ \qquad L_j=\frac{P_j+1}{2P_j}.
+\]
+The primes exist by Dirichlet's theorem. In particular
+$P_1=3$, $P_2=7$ and $P_3=P_4=31$. Let $M(k,s)$ be the supremum
+of $\delta(F)$ over $k(F)=k$ and $\val(\delta(F))\ge s$.
+
+\begin{thm}\label{thm:sharp}
+For $k\ge0$, $s\in\Z$ and $t=s+2k$ one has
+\begin{equation}\label{eq:best}
+ M(k,s)=
+ \begin{cases}
+   1 & t\le0,\\
+   5/6 & t=1,\ k\ge1,\\
+   L_t & t\ge2\ \text{or}\ (t,k)=(1,0).
+ \end{cases}
+\end{equation}
+The supremum is attained precisely when $k=0$ or $(k,t)=(1,1)$.
+\end{thm}
+
+The distinction between the local bound and the global one matters.
+For example, the supremum among \emph{positive definite} forms with
+odd reduced denominator is $4/7$, with no equality. If the numerator
+is required to be even, the corresponding supremum is $16/31$, also
+without equality. Indeed, the finite anisotropic count of a definite
+ternary form is odd by Hilbert reciprocity \cite[\S5]{CPRT}, and
+the largest bound for $s=0$ or $s=1$ occurs already at $k=1$.
+The construction below permits positive signature in that case.
+
+\subsection{A local calculation above one half}
+The right side of \eqref{eq:best} is always greater than $1/2$.
+We may therefore suppose $\delta(F)>1/2$, which forces $d_p>1/2$
+for each prime. For an odd prime we have already treated residue
+rank at least two. Rank zero gives $d_p\le1/p$. In rank one write
+the form over $\Z_p$ as
+\[
+          ux^2+p^a vy^2+p^b wz^2,\qquad
+          1\le a\le b,\quad u,v,w\in\Z_p^\times .
+\]
+The unit values form a single unit square class, of measure
+$(p-1)/(2p)$. Any other value requires $p\mid x$. If $a\ge2$
+we get $d_p\le(p-1)/(2p)+1/p^2<1/2$.
+
+Thus $a=1$. Substitute $x=pX$ and divide by $p$ to obtain
+$vy^2+puX^2+p^{b-1}wz^2$. If the latter density is $e$, the original
+density is $(p-1)/(2p)+e/p=1/2+(e-1/2)/p$. Iterating $b$ times
+leaves a unimodular binary block and a line of order one. Each step
+preserves isotropy over the field. The terminal densities are $1$
+and $(2p+1)/(2p+2)$ by \eqref{eq:odd}, so the initial densities are
+\begin{equation}\label{eq:one}
+ \frac{p^b+1}{2p^b}\quad\text{in the isotropic case},\qquad
+ \frac12+\frac{1}{2(p+1)p^{b-1}}\quad\text{in the anisotropic case}.
+\end{equation}
+
+Combining \eqref{eq:even}, \eqref{eq:odd} and \eqref{eq:one}, an
+anisotropic odd prime has
+$\val(d_p)=-1-\val(p+1)\le-2$. A positive contribution to the valuation
+can come only from the first case of \eqref{eq:one} with $b$ odd.
+Indeed $p^b+1\equiv2\bmod8$ for even $b$, while
+$(p^b+1)/(p+1)$ is odd for odd $b$. In the latter case the contribution
+is $\val(p+1)-1$. If it is at least $j\ge1$, then $p\ge P_j$ and
+\begin{equation}\label{eq:supplier}
+                    d_p\le\frac{p+1}{2p}\le L_j .
+\end{equation}
+There is at most one positive contribution, since two such factors
+would give a product at most $4/9$. Lemma~\ref{lem:gap} excludes a
+positive contribution from $2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Every anisotropic prime contributes at most $-2$ to the valuation,
+with the sole possible exception of $2$ when $d_2=5/6$. In fact
+an anisotropic ternary form over $\Qt$ misses a square class and so
+cannot have $d_2=1$. At all anisotropic primes $d_p<1$.
+
+If $t\le0$ the upper bound is immediate. Suppose $t\ge1$ and first
+exclude the exceptional dyadic case. The required valuation forces a
+positive contribution of at least $t$, giving the bound $L_t$ by
+\eqref{eq:supplier}. If $k>0$, at least one other factor is strictly
+less than one.
+
+In the exceptional case $k\ge1$. If $t=1$ we have the bound $5/6$,
+larger than $L_1$. If $t=2$, a positive contribution is still needed,
+so the product is at most $(5/6)(2/3)=5/9<4/7=L_2$. For $t\ge3$
+a contribution of at least two would be required, giving at most
+$(5/6)(4/7)=10/21<1/2$.
+
+For sharpness we prescribe finitely many local forms using
+\cite[Theorem 5.1]{CPRT}. The other finite places are universal.
+We take positive definite signature for odd $k$ and indefinite
+signature for even $k$, as required by the parity condition there.
+For arbitrarily large distinct primes $q\equiv1\bmod4$, choose
+a nonsquare unit $c_q$ and prescribe
+\[
+                          x^2-c_qy^2+qz^2 .
+\]
+These forms are anisotropic. The densities $(2q+1)/(2q+2)$ tend to
+one and have valuation exactly $-2$.
+
+If $t\le0$, use $k$ such primes. For $k=0$ the form $x^2+yz$ attains
+one. If $t=1$ and $k\ge1$, use the sum of three squares at $2$ and
+$k-1$ of the indicated odd primes. The dyadic form is anisotropic
+by reduction modulo four on primitive vectors. It represents the
+unit classes $1,3,5$ at order zero and all four classes at order one.
+The missing class stays absent by descent modulo four. Its measure
+is $5/6$ by \eqref{eq:dyadic}, and for $k=1$ the sum of three squares
+itself attains this bound.
+
+In the remaining cases prescribe $x^2+P_t yz$ at $P_t$ as well as
+the $k$ large anisotropic primes. This isotropic local factor is
+$L_t$, with valuation at least $t$. The other factors approach one.
+For $k=0$ the displayed integral form realizes the desired density
+directly. The strict losses already noted exclude all other equalities.
+\end{proof}
+
+\subsection{A height estimate}
+
+\begin{cor}\label{cor:height}
+Among reduced fractions $r=a/b\in(0,1)$ with $b\le X$, the lower
+limiting proportion excluded as ternary densities is at least
+\[
+                     \frac{118981}{585900}>\frac15 .
+\]
+\end{cor}
+
+\begin{proof}
+Write $z=\val(r)$. Theorem~\ref{thm:sharp} excludes the first four
+rows in Table~\ref{tab:height}. For $z=-1$ the bound is $5/6$,
+and for $z\ge j\ge1$ the bound is $L_j$, upon varying $k$.
+
+Suppose $z=-1$ and $r>2/3$. Every odd local factor of negative
+valuation would contribute at most $-2$, with no positive contribution
+possible. Thus $d_2=5/6$ and all odd factors different from one
+come from \eqref{eq:even}. A nontrivial factor at $p=5$ is at most
+$21/25$, forcing $r\le7/10$. Hence if $r>7/10$ the numerator factor
+$5$ cannot cancel. This proves the fifth row.
+
+If $z=0$ and $r>2/3$, Corollary~\ref{cor:oddden} applies. Each
+prime dividing $b$ must occur in \eqref{eq:parameter}, and its factor
+is at most $(p^2-p+1)/p^2$. Taking $p=3,5$ proves the last two rows.
+
+\begin{table}[ht]
+\centering
+\caption{Disjoint subsets of excluded fractions. The last column gives
+the limiting proportion among all reduced fractions in $(0,1)$.}
+\label{tab:height}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$z$ & Interval for $r$ & Further condition & Proportion\\
+\midrule
+$-1$ & $(5/6,1)$ & none & $1/36$\\
+$1$  & $(2/3,1)$ & none & $1/18$\\
+$2$  & $(4/7,1)$ & none & $1/28$\\
+$\ge3$ & $(16/31,1)$ & none & $5/124$\\
+$-1$ & $(7/10,5/6]$ & $5\nmid a$ & $1/54$\\
+$0$ & $(7/9,1)$ & $3\mid b$ & $1/54$\\
+$0$ & $(21/25,1)$ & $3\nmid b,\ 5\mid b$ & $1/150$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For completeness, the relative frequencies at $2$ are $1/3$ for
+$z=0$ and $1/(3\cdot2^{|z|})$ for $z\ne0$. At an odd prime $p$,
+the frequency of $p\mid a$ or, separately, of $p\mid b$ is $1/(p+1)$.
+These are the ordinary residue frequencies conditioned on the two
+coordinates not both being divisible by $p$. They multiply at distinct
+primes and are independent of the interval, whose length supplies
+the remaining factor. Indeed the Chinese remainder theorem gives
+the joint residue classes, and M\"obius inversion away from the
+fixed primes gives the same remaining Euler factors in the count
+and in the total. The condition $z\ge3$ is already a congruence
+condition modulo eight on coprime pairs. Adding the seven entries
+of the table proves the assertion.
+\end{proof}

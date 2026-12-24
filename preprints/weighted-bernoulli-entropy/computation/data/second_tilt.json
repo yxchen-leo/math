@@ -1,0 +1,434 @@
+[
+  {
+    "node": 0,
+    "r": 2,
+    "visited": 609,
+    "leaves": 453,
+    "depth": 7,
+    "vertex_evaluations": 534
+  },
+  {
+    "node": 0,
+    "r": 3,
+    "visited": 3879,
+    "leaves": 3324,
+    "depth": 7,
+    "vertex_evaluations": 4853
+  },
+  {
+    "node": 0,
+    "r": 4,
+    "visited": 29317,
+    "leaves": 26984,
+    "depth": 7,
+    "vertex_evaluations": 48491
+  },
+  {
+    "node": 1,
+    "r": 2,
+    "visited": 459,
+    "leaves": 342,
+    "depth": 7,
+    "vertex_evaluations": 412
+  },
+  {
+    "node": 1,
+    "r": 3,
+    "visited": 3301,
+    "leaves": 2827,
+    "depth": 7,
+    "vertex_evaluations": 4226
+  },
+  {
+    "node": 1,
+    "r": 4,
+    "visited": 25761,
+    "leaves": 23696,
+    "depth": 7,
+    "vertex_evaluations": 43913
+  },
+  {
+    "node": 2,
+    "r": 2,
+    "visited": 432,
+    "leaves": 322,
+    "depth": 7,
+    "vertex_evaluations": 391
+  },
+  {
+    "node": 2,
+    "r": 3,
+    "visited": 2945,
+    "leaves": 2522,
+    "depth": 7,
+    "vertex_evaluations": 3813
+  },
+  {
+    "node": 2,
+    "r": 4,
+    "visited": 22807,
+    "leaves": 20962,
+    "depth": 7,
+    "vertex_evaluations": 39895
+  },
+  {
+    "node": 3,
+    "r": 2,
+    "visited": 408,
+    "leaves": 304,
+    "depth": 7,
+    "vertex_evaluations": 373
+  },
+  {
+    "node": 3,
+    "r": 3,
+    "visited": 2597,
+    "leaves": 2222,
+    "depth": 7,
+    "vertex_evaluations": 3422
+  },
+  {
+    "node": 3,
+    "r": 4,
+    "visited": 19223,
+    "leaves": 17647,
+    "depth": 7,
+    "vertex_evaluations": 34717
+  },
+  {
+    "node": 4,
+    "r": 2,
+    "visited": 380,
+    "leaves": 284,
+    "depth": 7,
+    "vertex_evaluations": 347
+  },
+  {
+    "node": 4,
+    "r": 3,
+    "visited": 2019,
+    "leaves": 1730,
+    "depth": 6,
+    "vertex_evaluations": 2677
+  },
+  {
+    "node": 4,
+    "r": 4,
+    "visited": 14125,
+    "leaves": 12968,
+    "depth": 7,
+    "vertex_evaluations": 25793
+  },
+  {
+    "node": 5,
+    "r": 2,
+    "visited": 366,
+    "leaves": 274,
+    "depth": 7,
+    "vertex_evaluations": 337
+  },
+  {
+    "node": 5,
+    "r": 3,
+    "visited": 1942,
+    "leaves": 1663,
+    "depth": 6,
+    "vertex_evaluations": 2593
+  },
+  {
+    "node": 5,
+    "r": 4,
+    "visited": 13443,
+    "leaves": 12340,
+    "depth": 7,
+    "vertex_evaluations": 24690
+  },
+  {
+    "node": 6,
+    "r": 2,
+    "visited": 398,
+    "leaves": 298,
+    "depth": 7,
+    "vertex_evaluations": 363
+  },
+  {
+    "node": 6,
+    "r": 3,
+    "visited": 2196,
+    "leaves": 1877,
+    "depth": 7,
+    "vertex_evaluations": 2962
+  },
+  {
+    "node": 6,
+    "r": 4,
+    "visited": 14176,
+    "leaves": 13003,
+    "depth": 7,
+    "vertex_evaluations": 26736
+  },
+  {
+    "node": 7,
+    "r": 2,
+    "visited": 401,
+    "leaves": 300,
+    "depth": 7,
+    "vertex_evaluations": 364
+  },
+  {
+    "node": 7,
+    "r": 3,
+    "visited": 1991,
+    "leaves": 1703,
+    "depth": 7,
+    "vertex_evaluations": 2723
+  },
+  {
+    "node": 7,
+    "r": 4,
+    "visited": 13352,
+    "leaves": 12241,
+    "depth": 7,
+    "vertex_evaluations": 25227
+  },
+  {
+    "node": 8,
+    "r": 2,
+    "visited": 452,
+    "leaves": 338,
+    "depth": 7,
+    "vertex_evaluations": 406
+  },
+  {
+    "node": 8,
+    "r": 3,
+    "visited": 2329,
+    "leaves": 1997,
+    "depth": 7,
+    "vertex_evaluations": 3089
+  },
+  {
+    "node": 8,
+    "r": 4,
+    "visited": 16682,
+    "leaves": 15332,
+    "depth": 7,
+    "vertex_evaluations": 30041
+  },
+  {
+    "node": 9,
+    "r": 2,
+    "visited": 513,
+    "leaves": 383,
+    "depth": 7,
+    "vertex_evaluations": 455
+  },
+  {
+    "node": 9,
+    "r": 3,
+    "visited": 3119,
+    "leaves": 2681,
+    "depth": 7,
+    "vertex_evaluations": 3958
+  },
+  {
+    "node": 9,
+    "r": 4,
+    "visited": 18595,
+    "leaves": 17113,
+    "depth": 7,
+    "vertex_evaluations": 32377
+  },
+  {
+    "node": 10,
+    "r": 2,
+    "visited": 549,
+    "leaves": 410,
+    "depth": 7,
+    "vertex_evaluations": 483
+  },
+  {
+    "node": 10,
+    "r": 3,
+    "visited": 3828,
+    "leaves": 3292,
+    "depth": 7,
+    "vertex_evaluations": 4736
+  },
+  {
+    "node": 10,
+    "r": 4,
+    "visited": 23861,
+    "leaves": 21987,
+    "depth": 7,
+    "vertex_evaluations": 39985
+  },
+  {
+    "node": 11,
+    "r": 2,
+    "visited": 639,
+    "leaves": 476,
+    "depth": 7,
+    "vertex_evaluations": 558
+  },
+  {
+    "node": 11,
+    "r": 3,
+    "visited": 4556,
+    "leaves": 3919,
+    "depth": 7,
+    "vertex_evaluations": 5531
+  },
+  {
+    "node": 11,
+    "r": 4,
+    "visited": 31639,
+    "leaves": 29181,
+    "depth": 7,
+    "vertex_evaluations": 51162
+  },
+  {
+    "node": 12,
+    "r": 2,
+    "visited": 661,
+    "leaves": 492,
+    "depth": 7,
+    "vertex_evaluations": 575
+  },
+  {
+    "node": 12,
+    "r": 3,
+    "visited": 5164,
+    "leaves": 4437,
+    "depth": 7,
+    "vertex_evaluations": 6217
+  },
+  {
+    "node": 12,
+    "r": 4,
+    "visited": 39436,
+    "leaves": 36360,
+    "depth": 7,
+    "vertex_evaluations": 62453
+  },
+  {
+    "node": 13,
+    "r": 2,
+    "visited": 1109,
+    "leaves": 827,
+    "depth": 7,
+    "vertex_evaluations": 930
+  },
+  {
+    "node": 13,
+    "r": 3,
+    "visited": 12782,
+    "leaves": 11054,
+    "depth": 7,
+    "vertex_evaluations": 14310
+  },
+  {
+    "node": 13,
+    "r": 4,
+    "visited": 99809,
+    "leaves": 92528,
+    "depth": 7,
+    "vertex_evaluations": 149572
+  },
+  {
+    "node": 14,
+    "r": 2,
+    "visited": 1227,
+    "leaves": 914,
+    "depth": 7,
+    "vertex_evaluations": 1013
+  },
+  {
+    "node": 14,
+    "r": 3,
+    "visited": 17919,
+    "leaves": 15518,
+    "depth": 7,
+    "vertex_evaluations": 19210
+  },
+  {
+    "node": 14,
+    "r": 4,
+    "visited": 184800,
+    "leaves": 171765,
+    "depth": 7,
+    "vertex_evaluations": 264750
+  },
+  {
+    "node": 15,
+    "r": 2,
+    "visited": 1405,
+    "leaves": 1047,
+    "depth": 7,
+    "vertex_evaluations": 1171
+  },
+  {
+    "node": 15,
+    "r": 3,
+    "visited": 24515,
+    "leaves": 21260,
+    "depth": 7,
+    "vertex_evaluations": 26628
+  },
+  {
+    "node": 15,
+    "r": 4,
+    "visited": 320403,
+    "leaves": 298184,
+    "depth": 7,
+    "vertex_evaluations": 471812
+  },
+  {
+    "node": 16,
+    "r": 2,
+    "visited": 3392,
+    "leaves": 2533,
+    "depth": 7,
+    "vertex_evaluations": 2710
+  },
+  {
+    "node": 16,
+    "r": 3,
+    "visited": 86224,
+    "leaves": 75069,
+    "depth": 7,
+    "vertex_evaluations": 86612
+  },
+  {
+    "node": 16,
+    "r": 4,
+    "visited": 1496628,
+    "leaves": 1396901,
+    "depth": 7,
+    "vertex_evaluations": 2040654
+  },
+  {
+    "node": 17,
+    "r": 2,
+    "visited": 4871,
+    "leaves": 3641,
+    "depth": 8,
+    "vertex_evaluations": 3879
+  },
+  {
+    "node": 17,
+    "r": 3,
+    "visited": 188224,
+    "leaves": 164124,
+    "depth": 8,
+    "vertex_evaluations": 190396
+  },
+  {
+    "node": 17,
+    "r": 4,
+    "visited": 3469969,
+    "leaves": 3241945,
+    "depth": 8,
+    "vertex_evaluations": 4712888
+  }
+]

@@ -1,0 +1,85 @@
+\section{The result}\label{s:intro}
+
+A permutation contains a pattern if some subsequence has the same relative
+order as the pattern. Let $a_n$ count the permutations of length $n$ avoiding
+both $1234$ and $1324$. We include the empty permutation, so $a_0=1$.
+The ordinary generating function begins
+\[
+ A(t)=\sum_{n\ge0}a_nt^n
+ =1+t+2t^2+6t^3+22t^4+90t^5+396t^6+1837t^7+\cdots .
+\]
+In 2015 Jay Pantone conjectured in OEIS A053617~\cite{problem} that $A$
+is not $D$-finite. A series is $D$-finite if it satisfies a nonzero homogeneous
+linear differential equation with polynomial coefficients.
+Replacing each value $i$ by $n+1-i$ changes our two patterns to $4321$
+and $4231$. Albert, Homberger, Pantone, Shar and Vatter study the resulting
+class in~\cite[Section~5.2]{albert}.
+
+We prove the conjecture in the following stronger form.
+
+\begin{theorem}\label{t:main}
+Let $K$ be a field of characteristic zero. For all integers $N,r\ge0$
+and $p_0,\ldots,p_r\in K[Y]$ with $p_r\ne0$, there exists $n\ge N$ such that
+\[
+ \sum_{i=0}^r p_i(n)a_{n+i}\ne0.
+\]
+For every $r\ge0$ and $p_0,\ldots,p_r,b\in K[t]$ with $p_r\ne0$ we have,
+in $K[[t]]$,
+\[
+ \sum_{i=0}^r p_i(t) A^{(i)}(t)\ne b(t).
+\]
+In particular $A$ is not $D$-finite.
+\end{theorem}
+
+Conjecture~5.4 of~\cite{albert} concerns three avoidance classes and
+would also exclude nonlinear algebraic differential equations.
+We settle the linear question for the class above. The generating function
+for involutions in the complemented class is studied in~\cite{invol}.
+For applications of $q$-difference equations to other classes see
+Zinn-Justin~\cite{zinn}.
+
+Over $\C$, $D$-finiteness of a series is equivalent to
+$P$-recursiveness of its coefficients~\cite[Theorem~1.5]{stanley}.
+For natural number coefficients we will see in Section~\ref{s:finish}
+why it suffices to exclude recurrences over $\Q[Y]$ valid for every
+$n\ge0$, even when the proposed equation has coefficients in $K$.
+
+\subsection*{Two uses of a path recurrence}
+Our working ring is $\Sring=\Z[[w]]$. Put
+\begin{equation}\label{eq:change}
+ q=w^2,\qquad z=\frac{w}{1+q},\qquad H=A(z^2).
+\end{equation}
+By counting pairs of paths and changing the basis of the resulting system,
+we obtain a recurrence for an infinite symmetric array. Each row involves
+only finitely many entries. We recover $H$ from the entry at the origin and
+use the recurrence in two ways.
+\begin{enumerate}
+\item On the diagonal, the off-diagonal terms cancel in pairs modulo two.
+The remaining tridiagonal recurrence gives ratios whose orders in $w$ grow
+while the degrees of the coefficients of a putative quadratic relation
+stay bounded. We deduce that $1,H,H^2$ are linearly independent over $\Q(w)$.
+\item Let $\K_r$ be the fraction field of the ring of integer power series converging on $|w|<r$, for $0<r<1$. We prove that $H\in\K_r(d)$ for every such $r$, where the same $d\in\Sring$ works for all $r$ and $d^2$ is a polynomial.
+\end{enumerate}
+Put $\K=\bigcap_{0<r<1}\K_r$. The fields are nested and we obtain
+$H\in\K(d)$. If $A$ were $D$-finite, the components of $H$ over $\K$
+would occur in columns satisfying linear differential systems.
+The arithmetic step is that every column $V\in\K^s$ satisfying
+$QwV'=PV$ with $0\ne Q\in\Q[w]$ and $P\in\Q[w]^{s\times s}$
+belongs to $\Q(w)^s$. We would have $H\in\Q(w)+d\,\Q(w)$,
+contrary to linear independence.
+
+\noindent\textbf{Organization.}
+Sections~\ref{s:paths} and~\ref{s:transfer} derive the recurrence.
+Section~\ref{s:parity} treats the diagonal modulo two.
+In Sections~\ref{s:layers} and~\ref{s:columns} we separate finitely many
+initial values from arrays of convergent series. In Section~\ref{s:roots}
+we use two roots of a polynomial to prove $H\in\K(d)$.
+The determinant estimate of Section~\ref{s:hankel} gives the arithmetic
+step. We complete the proof in Section~\ref{s:finish} and describe the
+formalization in Section~\ref{s:lean}.
+
+\noindent\textbf{Conventions and notation.}
+Indices start at zero unless otherwise indicated. We view $\K_r$, $\K$
+and their extensions by $d$ inside $\Q((w))$.
+Formal sums stabilize coefficient by coefficient. Absolute convergence
+in Section~\ref{s:roots} refers to the norm of Section~\ref{s:columns}.

@@ -1,0 +1,154 @@
+\section{Projective convergence of adjacent-layer averages}\label{sec:averages}
+
+We use a common calculation for two ambient spaces $B$. Put
+$n_k=2^k$ for $k\ge0$ and $N_k=2n_k$ for $k\ge1$. The injections
+$J_k:\ell_\infty^{N_k}(\K)\to B$ have successive disjoint supporting
+intervals.
+\begin{enumerate}
+\item In the real or complex Wang--Zhu space take the blocks of
+Lemma~\ref{lem:cube}, so $\norm{J_k}\le3$. The coordinate $q_{kr}$
+that reads entry $r$ in block $k$ has norm at most $2$ on the closed
+span of the blocks by~\eqref{eq:cube} and contractivity of interval
+projections.
+\item For $2<p<\infty$, take $B=\ell_p$ with
+$J_k v=N_k^{-1/p} v$ in the given interval of length $N_k$, zero
+elsewhere. Then $\norm{J_k}=1$ and $q_{kr}$ reads ordinary coordinate
+$r$ multiplied by $N_k^{1/p}$.
+\end{enumerate}
+The projections on these intervals are contractive in both cases,
+and the two ambient spaces are reflexive.
+
+\subsection{Two formulae for each functional}
+In layer $k$ choose a square sign matrix of order $N_k$ with orthogonal
+columns, for example a tensor power of the order-two Hadamard matrix.
+Randomly permute its columns uniformly and multiply them by independent
+uniform signs. Use independent choices for all layers. Call the first
+$n_{k-1}$ columns $U_k$ and the next $n_k$ columns $V_k$, with
+individual columns $u_{ki}$ and $v_{ki}$ respectively. Define
+\[
+ x_{ki}=J_k v_{ki}+J_{k+1}u_{k+1,i}\qquad(1\le i\le n_k).
+\]
+Let $E$ denote their closed span, for now in either model. The two
+expressions
+\begin{equation}\label{eq:dual}
+ f_{ki}=\frac1{N_k}\sum_{r=1}^{N_k} V_k(r,i)q_{kr}\big|_E
+   =\frac1{N_{k+1}}\sum_{r=1}^{N_{k+1}} U_{k+1}(r,i)q_{k+1,r}\big|_E
+\end{equation}
+agree, since both give $\delta_{kj}\delta_{il}$ on every $x_{jl}$.
+In particular $E$ is infinite dimensional. In the first model
+$\norm{f_{ki}}\le2$, $\norm{x_{ki}}\le6$. In the second,
+$\norm{x_{ki}}=2^{1/p}$ and $\norm{f_{ki}}=2^{-1/p}$. Indeed the
+two ambient representatives in~\eqref{eq:dual} have dual norm one
+and disjoint supports, so their average has dual norm $2^{-1/p}$,
+and pairing with $x_{ki}$ gives equality on the subspace.
+
+Put $z_k=n_k^{-1}\sum_i f_{ki}\otimes x_{ki}$. For $k\ge2$ use
+block $k$ to read both $z_k$ and $z_{k-1}$. Subtraction gives
+\begin{align}
+ z_k-z_{k-1}
+ &=\frac1{N_k}\sum_{r=1}^{N_k}(q_{kr}|_E)\otimes w_{kr},\label{eq:delta}\\
+ w_{kr}
+ &=\frac1{n_k}\sum_i V_k(r,i)x_{ki}
+     -\frac1{n_{k-1}}\sum_i U_k(r,i)x_{k-1,i}.\notag
+\end{align}
+The tensors live in $E^*\pt E$. The vector norms of the $w_{kr}$ can
+be computed in $B$, with no tensor embedding assumption on the subspace.
+
+\begin{lemma}\label{lem:tail}
+With an absolute constant in both models,
+$\E\norm{w_{kr}}\le C\sqrt{k/n_k}$.
+\end{lemma}
+
+\begin{proof}
+Use unscaled coordinates, before applying the $J_j$. There are just
+three blocks. The central coordinate $r$ in block $k$ cancels. At
+any other central coordinate we have a difference of two sample
+means without replacement of lengths $n_k$ and $n_{k-1}$ from a
+balanced population of $N_k$ signs. Indeed, the column signs cancel
+in each product of two entries of a column, while the two rows of
+the original sign matrix are orthogonal. No independence between
+these two means is needed. At each coordinate of an adjacent block,
+conditionally on the column permutations we have a mean of independent
+uniform signs. The layers use independent signs and each column
+appears only once in the given mean.
+
+We give the tail estimate for a balanced population $(b_i)_{i=1}^N$
+and sample size $l=N/4$ or $N/2$. Choose independent Bernoulli
+selectors $B_i$ of parameter $l/N$ and condition on exactly $l$
+successes. The conditioning event has probability at least $1/(N+1)$
+since $l$ is a mode by successive binomial ratios. The unconditioned
+sum $\sum_i b_i B_i$ has mean zero. For a centered variable supported
+on an interval of length $a$, its log moment generating function is
+at most $a^2 t^2/8$. Its second derivative is a variance under exponential
+tilting, at most $a^2/4$ by taking the midpoint of the interval as
+a test center. Integration from zero proves the bound. Applying it
+to the centered summands and optimizing the exponential Markov bound
+gives, for the conditioned sample mean $M$,
+\[
+ \Prob(|M|>u)\le2(N+1)\exp(-2l^2u^2/N).
+\]
+For the independent signs the analogous bound is $2\exp(-lu^2/2)$.
+
+There are at most $7n_k$ coordinates in the three blocks. A union
+bound, using threshold $u/2$ for the two central means, bounds the
+tail of their largest absolute resulting coordinate by
+$\min(1,C_1 n_k^2 e^{-c n_k u^2})$. Integrating first up to
+$u_0=\sqrt{\log(C_1 n_k^2)/(c n_k)}$, with $C_1\ge2$, then bounding
+the rest by $1/(2c n_k u_0)$, gives $O(\sqrt{k/n_k})$. The
+triangle inequality and the three uniform bounds on $J_j$ complete
+the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:trace}
+In either model there is a realization such that $z_k$ converges
+in projective norm in $E^*\pt E$ to a tensor $z$ satisfying
+\[
+ \pair{z}{I}=1,\qquad \pair{z}{K}=0\quad(K\in\cK(E)).
+\]
+In the $\ell_p$ model $\norm z_\pi=1$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:delta}, $\norm{z_k-z_{k-1}}_\pi$ is at most the mean
+of $\norm{w_{kr}}$ times $2$ in the first model or $N_k^{1/p}$ in
+the second. The expectations of these bounds are summable by
+Lemma~\ref{lem:tail}, since $n_k=2^k$ and $1/p<1/2$ in the second
+model. Even though $E$ depends on the choices, the bounds themselves
+live in the fixed $B$ and involve only three layers. Fix a realization
+for which their sum is finite, by Tonelli's theorem. This proves
+norm convergence in the stated product.
+
+The $x_{ki}$ are weakly null uniformly over $i$ as $k\to\infty$.
+They are bounded on later and later tails of a shrinking basis in
+the reflexive ambient space, and Hahn--Banach passes the assertion to
+$E$. Likewise the bounded $f_{ki}$ tend weak-star to zero uniformly
+over $i$ by biorthogonality and density, hence weakly by reflexivity.
+A compact operator sends the vectors $x_{ki}$ to zero in norm
+uniformly over $i$, since one could otherwise select a countersequence.
+Now pass to the limit in the pairings with $I$ and $K$. In the
+second model each elementary summand has projective norm one, so
+$\norm z_\pi\le1$ and the pairing with $I$ gives equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the first model and the subspace $E$ in
+Proposition~\ref{prop:trace}. On its closed real span $E_0$ every
+bounded real operator is scalar plus compact, by WZ Theorem 1.2
+applied after inclusion into $\W$. The remainder has range in the
+closed subspace $E_0$, hence is compact into $E_0$. In the complex
+case $E$ is the complexification of $E_0$, since the generators are
+real and the real and imaginary parts continuous. Take the real and
+imaginary parts of the restriction to $E_0$ of any complex-linear
+operator on $E$. Both are real scalar plus compact. Combining the
+two scalar parts and complexifying the compact parts gives
+$\cL(E)=\K I+\cK(E)$. Proposition~\ref{prop:operator} applies to $z$.
+
+To take both factors of norm one put $x_k=x_{k1}/\norm{x_{k1}}$.
+Choose a norm-one functional on the ambient space taking value one
+on $x_k$. Compose it with the contractive interval projection onto
+the two blocks supporting $x_k$, then restrict to $E$. This gives
+$f_k$ of norm one with $f_k(x_k)=1$. The functionals vanish eventually
+on every fixed generator and are weakly null by density and reflexivity.
+The vectors $x_k$ are weakly null as above. The conclusion follows from
+the operator criterion.
+\end{proof}

@@ -1,0 +1,23 @@
+{
+  "slug": "norming-tensors-into-the-plane",
+  "title": "Reweighting norming tensors for real operators into the plane",
+  "short_title": "Reweighting norming tensors",
+  "area": "Analysis",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "If a real norm-one operator into the Euclidean plane lies outside the closure of norm-attaining operators, the paper derives quantitative restrictions on norming projective tensors of nearby operators.",
+  "summary_zh": "假设有实 Banach 空间到欧氏平面的范数一算子，处于达到范数的算子集合的闭包之外。通过重新加权，推出邻近算子的赋范投射张量所须满足的定量条件。",
+  "coverage": "这些是非稠密性的必要条件。实数域下的一般稠密性与反例问题仍未解决。",
+  "references": {
+    "problem": "MO 346877"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/norming-tensors-into-the-plane/paper.pdf",
+    "local_source": "preprints/norming-tensors-into-the-plane/tex/main.tex",
+    "pages": 4,
+    "paper_sha256": "c32fd25f313517893754a88c3f3624fa7916cb8c4725cf2de4264d40f52f9c54"
+  }
+}

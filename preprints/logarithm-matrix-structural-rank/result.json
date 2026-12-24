@@ -1,0 +1,28 @@
+{
+  "slug": "logarithm-matrix-structural-rank",
+  "title": "Rational zero blocks in logarithm matrices",
+  "short_title": "Rational zero blocks in logarithm matrices",
+  "area": "LinearAlgebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Under the stated transcendence inputs, an m by n matrix of complex or Iwasawa logarithms of algebraic numbers of rank r has rational left and right subspaces of dimensions m − r and n − r on which the pairing vanishes.",
+  "summary_zh": "对由代数数复对数或非零代数数的 Iwasawa p 进对数组成的 m × n 矩阵，若秩为 r，则给出维数 m − r 与 n − r 的有理左右子空间，使双线性配对恒为零。",
+  "coverage": "结构秩和零块论证使用所列外部超越性定理。允许子空间维数为零，方阵奇异时给出非零向量。",
+  "references": {
+    "problem": "arXiv 2408.08178 · Conjectures 1.1 and 1.2",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "95615f24934a54d58dcece75904bd1f8b3602e47",
+        "branch": "codex/arxiv-2408.08178-log-matrix-coefficient"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/logarithm-matrix-structural-rank/notes/01.md",
+    "materials": "preprints/logarithm-matrix-structural-rank/materials.json"
+  }
+}

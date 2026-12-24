@@ -1,0 +1,21 @@
+{
+  "slug": "spherical-cap-zero-extension",
+  "title": "Zero extension of the first eigenfunction of a spherical cap",
+  "short_title": "Zero extension of the first eigenfunction of a spherical cap",
+  "area": "Analysis",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For the positive normalized first eigenfunction, zero extension into a fixed spherical L² space gives a local Lipschitz bound and sharp C^(1,1/2) regularity.",
+  "summary_zh": "对取正号的归一化第一特征函数，在固定球面 L² 中给出零延拓的局部 Lipschitz 界及最优 C^(1,1/2) 正则性。",
+  "coverage": "固定空间中的更高正则性受移动边界限制。已有并行工作，不作优先权声明。",
+  "references": {
+    "problem": "MO 478237"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/spherical-cap-zero-extension/notes/01.md",
+    "materials": "preprints/spherical-cap-zero-extension/materials.json"
+  }
+}

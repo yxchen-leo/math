@@ -1,0 +1,87 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "三元整数二次型的表示密度逆问题",
+      "bytes": 5093,
+      "sha256": "9ffd72402fe65cca362c14af39d72eae61107058e7855d8006d75fadc50be4e2"
+    },
+    {
+      "file": "02.md",
+      "title": "三元整数二次型的表示密度有一个尖锐的奇偶限制",
+      "bytes": 9320,
+      "sha256": "76f62c31cb8dff9feac5164c23f10a7f2038a9a641e8dcd64623e4ffa6f3e743"
+    },
+    {
+      "file": "03.md",
+      "title": "Prior work and scope of the literature check",
+      "bytes": 4130,
+      "sha256": "fd46fbe5e4c7b4cc3603dcf4106cf1a9a2e7690f23c12c1b262b94e155caf4a2"
+    },
+    {
+      "file": "04.md",
+      "title": "二进一元与二元整二次型的测度计数",
+      "bytes": 2838,
+      "sha256": "a5558edb7289ff03a65e9bf7d5c36e38a83915d15dd11c0b3e3c6aa3dfccdc83"
+    },
+    {
+      "file": "05.md",
+      "title": "二进三元整二次型表示密度的显式分类",
+      "bytes": 13360,
+      "sha256": "277c2236c7850223e08034e68ec68f87e1ad005bb390decfebf0563a82af8002"
+    },
+    {
+      "file": "06.md",
+      "title": "二进四元及更高秩测度的显式分类",
+      "bytes": 11025,
+      "sha256": "2898d203b77b0beadcaaa5effb9cf1d9f6e313d1cb5cbe450f9dba178439f41e"
+    },
+    {
+      "file": "07.md",
+      "title": "按局部各向异性和二进赋值分层的最优密度上界",
+      "bytes": 8625,
+      "sha256": "27f77b34b2dbf799715d5e9229b2fd31d98e76bcc0abf2b333b584516573c30d"
+    }
+  ],
+  "index": "0994f5abe44a90ee0d9b93f0a2745f2d8be906232685328cec2c6eb756668109",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "6f8e00a1c8f03617e1ac06238ae8696611d8d52632d5de0cdf8299f090ecee0a",
+    "lean": 5,
+    "module_headers": 0,
+    "bytes": 12256,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "5d3e7e5613c09c97b9f1f8f9017afa2a5aee3c6275c828ba96a2553490e5ac0d",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/DyadicRows.lean": "97dd3c7a53afbdc36e48c215269540dd2d43d25a6535a45318d1eb31c4b25504",
+      "ternary-quadratic-density/NOTICE": "b153be5174d4adf0d5cb86d70b687efea33dae01f0563cdbd2fdafc27715b39c",
+      "ternary-quadratic-density/lean/Audit.lean": "e103da19343d47c897ac485b58e9722af689203c84a90b84cc3e0cafc9982e15",
+      "ternary-quadratic-density/lean/DensityParity.lean": "7b60501e608663a761cf17c96598a5269e8d1e62994a6a21ce51e2b1522e9234",
+      "ternary-quadratic-density/lean/Extrema.lean": "544d5756d73e30fab56945ae91604d38c779b67544028e3f035bb31424667bee",
+      "ternary-quadratic-density/lean/FourRows.lean": "763f90e90522deee4e3321ee2099698edc35778574812815e0808845362b02a2"
+    }
+  },
+  "computation": {
+    "files": {
+      "ternary-quadratic-density/computations/check_bounds.py": "cb7daa4bbaceb89436f71ca903a622593bd98f8f41d95c1b2ac57bae67548eaa",
+      "ternary-quadratic-density/computations/check_tables.py": "4ddfeb7b0e7ee3fc3fad8ac21d99411594cd7a2bea7fec5b62e7530484678dcf",
+      "局部密度计数/build.py": "1fb49c66baef31c7fba1d1f20a7db95326978213d9253ca2de22fb05563add02",
+      "局部密度计数/check_classification.py": "638ea41fd1d998414009348d68a6d9e90a36d61909bd7d10222a0c8f0edd1dcb",
+      "局部密度计数/identities.py": "659870e315a93f22627a22a3daa4dd691e1d5360102d76548f9228fa51132fdc",
+      "局部密度计数/intersection.py": "87f9e866498e77f4a48388c3e5020748b186f8c27a43865c64a7ff42f5d72940",
+      "局部密度计数/partition.py": "115e9f44fe448f286c61d08cb8bf56b932938ba1ab67a3153363f6b6aca3be16",
+      "局部密度计数/verify.py": "13635015a53e8e0fc027bdfb6850f6a8d01eccf5720c86574623053a46e29416",
+      "ternary-quadratic-density/verification/bounds.json": "68720361df19b47712df0232902df82c0eb49182136bda61dd4897d9d058cfc1",
+      "局部密度计数/initial.json": "0e5ff7d99886a1bb49bf440b74224c59c72e2edca1b965bb424f37a6fc7e7577",
+      "局部密度计数/series.json": "54e5cb55115534ff858247a2f1b8df670f1cac8709d33a3cb9efa92b9f5c2cce"
+    },
+    "packed": {}
+  },
+  "guide": "d450381a1c61533c28a2c3054ae5ce84f32882fd3d54f27185d159ddc3878ef4"
+}

@@ -1,0 +1,58 @@
+\section{Two trace comparisons}\label{s:trace}
+
+If two square matrices satisfy $A+B=I$, then $A$ and $B$ commute. For a positive semidefinite matrix $C$, however, the products $CAC$ and $CBC$ need not commute. In a question on MathOverflow, gondolf~\cite{problem} asked whether a trace inequality valid for commuting $A,B,C$ still holds in this setting.
+
+Let $A,B,C$ be complex positive semidefinite matrices of the same finite size with $A+B=I$. Write
+\[
+ X=CAC,\qquad Y=CBC,\qquad S=X+Y=C^2,\qquad 0<s<1.
+\]
+We use spectral powers, with $0^p=0$ for $p>0$. For $U,V\succeq0$, cyclicity gives $\tr(UV)=\tr(V^{1/2}UV^{1/2})\ge0$. Our first result answers the question for all such triples.
+\begin{theorem}\label{t:unit}
+We have
+\[
+  \tr(X^{1+s}B)\le \tr(XY^s).
+\]
+Equality holds if and only if $XY=0$.
+\end{theorem}
+
+Joseph Van Name suggested in a comment on~\cite{problem} that one could improve the constant. Cheng and Liu~\cite[Proposition~5, (13)]{cheng} proved the sharp inequality
+\[
+ \tr(X^{1+s}B)\le s^s(1-s)^{1-s}\tr(XY^s).
+\]
+For $X,Y$ positive definite, they also characterized equality by $sY=(1-s)X$.
+
+\filbreak
+We give a lower bound for the difference in the sharp inequality in terms of the commutator $[U,V]=UV-VU$. Write $\norm{U}_{\hs}^2=\tr(U^*U)$ and let $\norm{U}_{\op}$ denote the operator norm.
+\begin{theorem}\label{t:strong}
+Let $\kappa_s=s^s(1-s)^{1-s}$. For every $M>0$ with $\norm{S}_{\op}\le M$,
+\begin{equation}\label{eq:strong}
+ \tr(X^{1+s}B)
+ +\frac{\norm{[X^{1+s/2},Y]}_{\hs}^2}{24M^3}
+ \le \kappa_s\,\tr(XY^s).
+\end{equation}
+Equality in \eqref{eq:strong}, or in the inequality obtained by dropping the commutator term, holds exactly when $X,Y$ commute and every joint eigenvalue pair $(x,y)$ satisfies
+\[
+ xy=0\qquad\text{or}\qquad s y=(1-s)x .
+\]
+The coefficient $\kappa_s$ is optimal in every positive dimension.
+\end{theorem}
+
+To compare Theorem~\ref{t:strong} with~\cite[Proposition~5]{cheng}, take $X^{1+s}$ and $Y^{1+s}$ as the two matrices in (13) of that paper and $\alpha=1/(1+s)$ as their exponent. The inverse of $S^{1/2}$ acts on $\operatorname{ran}C$ and is zero on $\ker C$. If $P$ is the orthogonal projection onto $\operatorname{ran}C$, then
+\[
+ S^{-1/2}YS^{-1/2}=PBP,\qquad
+ \tr(X^{1+s}PBP)=\tr(X^{1+s}B),
+\]
+since $PX=XP=X$.
+
+Theorem~\ref{t:strong} also explains the equality condition in Theorem~\ref{t:unit}. Since $0<\kappa_s<1$, equality in the latter requires $\tr(XY^s)=0$. In fact,
+$\tr(XY^s)=\norm{Y^{s/2}X^{1/2}}_{\hs}^2$ vanishes exactly when $XY=0$, since positive powers preserve the kernel and the range. The example proving optimality of $\kappa_s$ has zero commutator and leaves open whether $1/24$ can be increased.
+
+\textbf{Organization.}
+In Section~\ref{s:direct} we prove Theorem~\ref{t:unit} independently by comparing resolvents. Equality for a single positive parameter already implies $XY=0$.
+For Theorem~\ref{t:strong} we need a weighted integral estimate. We prove it by varying a spectral cutoff in Section~\ref{s:weight}. In Section~\ref{s:strong} we quantify the scalar comparison used in~\cite[(15)]{cheng} and combine it with the integral estimate to obtain \eqref{eq:strong}. We conclude with a rank-one example and the scope of the Lean proofs.
+
+\textbf{Conventions and notation.}
+The matrices $A,B,C,X,Y,S$ and the exponent $s$ are as above. We write $U\succeq0$ and $U>0$ for positive semidefiniteness and positive definiteness, respectively. For $0<\sigma<1$ we use the normalization
+\[
+ c_\sigma=\left(\int_0^\infty \frac{u^{\sigma-1}}{1+u}\dd u\right)^{-1}.
+\]

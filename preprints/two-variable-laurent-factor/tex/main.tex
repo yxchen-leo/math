@@ -1,0 +1,335 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={A square spectral factor in two Laurent variables},pdfsubject={A proof for two variables in arbitrary matrix size and a pole reduction in higher dimension}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title[A two-variable Laurent square]{A square spectral factor in two Laurent variables}
+\date{Research manuscript for independent review, 21 December 2026}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\adj}{^{\dagger}}
+\begin{abstract}
+A positive definite Hermitian Laurent polynomial matrix in two
+variables whose determinant is a unit admits a square Laurent
+polynomial spectral factor. We first use the nonnegative modes
+of one variable to obtain a rational factor with poles confined to
+the other variable. At each off-circle pole, an exact interpolation
+by Laurent polynomial unitaries allows a row operation that
+decreases a determinant valuation. This treats every matrix size.
+\end{abstract}
+\maketitle
+
+\section{Statement and setup}
+
+The involution $^*$ on a complex Laurent polynomial ring conjugates
+coefficients and inverts the variables, and extends to the fraction
+field. We use $\dagger$ for transpose followed by this involution.
+On the compact torus $\TT^d$ these are ordinary complex conjugation
+and conjugate transpose. The following is a case of
+\href{https://mathoverflow.net/questions/514693}{MathOverflow 514693}.
+
+\begin{theorem}\label{thm:two}
+Put $A=\CC[x^{\pm1},y^{\pm1}]$. For any positive integer $n$, let
+$G\in\GL_n(A)$, $G\adj=G$, and suppose $G(x,y)$ is positive definite
+for $|x|=|y|=1$. There exists $C\in\GL_n(A)$ with $G=C\adj C$.
+\end{theorem}
+
+A Laurent unit is a constant times a monomial, as follows for instance
+by taking extreme exponents in any translation-invariant total order.
+Thus $\det G$ is a positive real constant. This hypothesis will secure
+an inverse with finite Laurent support in the first step, and prevent
+new poles on the opposite side of the unit circle in the last step.
+
+\section{Eliminating one variable over a field}
+
+We record the argument also for $G$ in $d$ variables, taking $y$ as
+the last variable and $K$ the field of complex rational functions of
+the other $d-1$ variables, with the indicated involution. Put
+$V=K[y]^n$. For Laurent columns write $(u,v)_0$ for the constant
+coefficient in $y$ of $u\adj v$. For any nonzero Laurent column $v$,
+the constant coefficient of $v\adj G v$ is nonzero. Indeed specialize
+the first $d-1$ variables to a point on their torus avoiding all poles
+and leaving $v$ nonzero. Such points are dense by Fourier uniqueness.
+The constant coefficient then equals the integral of a nonnegative
+continuous function, positive somewhere, against normalized circle
+measure.
+
+\begin{lemma}\label{lem:toeplitz}
+Under the hypotheses above there is a $P\in\GL_n(K[y])$ such that
+$P\adj G P$ is independent of $y$. Consequently
+\[
+ G=Q\adj G(\cdot,1) Q,\qquad Q=P(1)P^{-1}\in\GL_n(K[y]).
+\]
+\end{lemma}
+\begin{proof}
+Let $\Pi$ discard strictly negative powers of $y$ and put
+$Tv=\Pi(Gv)$ on $V$. It is self-adjoint for $(\ ,\ )_0$ and
+injective by the constant coefficient observation. Choose $N\ge0$
+such that $y^N G^{-1}$ is polynomial in $y$.
+Then $y^N V$ is contained in the image of $T$, by multiplying by
+$G^{-1}$. If the image were proper, a nonzero $K$-linear functional
+vanishing on the image could be chosen on the finite-dimensional
+quotient $V/y^N V$. Pulling it back gives $(w,\cdot)_0$ for some
+nonzero polynomial column $w$ of degree less than $N$. Self-adjointness
+would give $Tw=0$, a contradiction.
+
+Take the columns of $P$ to be $T^{-1}$ applied to the constant
+coordinate vectors. Then $GP$ contains only nonpositive powers of
+$y$, with constant term $I$. The matrix $H=P\adj GP$ therefore
+contains only nonpositive powers. Being Hermitian it is constant
+in $y$, and its constant term is $P(0)\adj$.
+If $P(0)c=0$ for $c\in K^n$, the column $v=Pc$ lies in $yV$ and
+$Tv=c$, so $(v,Tv)_0=0$. Hence $v=0$ and $c=0$.
+Thus $H$ is invertible. Taking determinants shows $\det P$ is a
+Laurent unit in $y$, and the nonzero constant term makes it a unit
+of $K$. Evaluate at $y=1$ and rearrange to obtain the formula.
+\end{proof}
+
+For one variable the same lemma proves the required factorization
+by taking a constant positive definite square root at $1$.
+For two variables, use this one-variable case on $G(x,1)$. Thus
+\begin{equation}\label{eq:rat}
+ G=C\adj C,\quad C\in\GL_n(\CC(x)[y]),\quad
+ \det C\in\CC(x)^\times .
+\end{equation}
+No coefficient of $C$ has a pole on $|x|=1$. Otherwise choose
+$|y|=1$ where the leading polar coefficient of some entry does not
+vanish. For nearby $x$ on the unit circle the squared modulus of
+that entry is at most the corresponding diagonal entry of $G$.
+This contradicts the pole.
+
+\section{Exact interpolation away from the circle}
+
+Let $B=\CC[y^{\pm1}]$. By a Laurent unitary we mean a matrix $U$
+over $A$ satisfying $U\adj U=I$.
+
+\begin{lemma}\label{lem:inter}
+Fix $a\in\CC^\times$ with $|a|\ne1$. Every element of $\SL_n(B)$
+is the value at $x=a$ of a determinant-one Laurent unitary.
+\end{lemma}
+\begin{proof}
+First realize every constant matrix in $\SL_2(\CC)$. Choose $m\ge1$
+and let $D=\operatorname{diag}(x^m,1)$. For a real two-dimensional
+rotation $R_\theta$, the matrix $D R_\theta D^{-1}$ is a determinant-one
+Laurent unitary. At $x=a$ its largest singular value varies continuously
+from $1$ at $\theta=0$ to $\max(|a|^m,|a|^{-m})$ at $\theta=\pi/2$.
+As $m$ is arbitrary this realizes any desired largest singular value.
+The other singular value is its reciprocal. Any two determinant-one
+complex matrices with the same singular values differ by left and
+right multiplication by constant special unitary matrices. This follows
+from singular value decomposition, adjusting the two unitary factors
+by opposite scalar phases to make their determinants one.
+Constant special unitaries are allowed here, proving the assertion
+for constant two-by-two matrices.
+
+Embed these blocks into pairs of coordinates. In particular
+$I+cE_{ij}$, $i\ne j$, is attainable for any $c\in\CC$.
+Conjugating its lift by a diagonal monomial unitary gives
+$I+cy^k E_{ij}$ at $x=a$ for every integer $k$. Products give
+all elementary matrices over $B$. The ring $B$ is Euclidean, with
+the difference of the largest and smallest exponents as Euclidean
+function on nonzero elements, by shifting exponents and dividing
+ordinary polynomials. Thus elementary matrices generate $\SL_n(B)$
+for $n\ge2$. For $n=1$ the assertion is immediate.
+\end{proof}
+
+\section{Cancelling the poles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Start with \eqref{eq:rat}. In the course of the proof we allow
+positive and negative powers of $y$, and the determinant to be
+$c(x)y^k$ with $c(x)\ne0$. Group potential poles at nonzero
+finite $x$ into pairs $a,a^\#=1/\bar a$. The unit circle has
+already been excluded. All changes will be on the left by rational
+unitaries, preserving the identity $G=C\adj C$.
+
+For a fixed pair put
+\[
+ b_a(x)=\frac{x-a}{1-\bar a x}.
+\]
+It has $b_a^*b_a=1$ and a simple zero at $a$. Multiply $C$ by
+$b_a^m I$ for $m$ sufficiently large to make all its coefficients
+regular at $a$. Let $e$ be the order of the resulting determinant
+at $a$.
+
+If $e>0$, then $C(a,y)$ has a nontrivial left kernel over $\CC(y)$.
+Clear denominators and divide out a gcd to get a unimodular kernel
+row over $B$. For $n\ge2$ complete the row to a matrix of determinant
+one over $B$, and use Lemma~\ref{lem:inter} to lift it to a Laurent
+unitary $U$. When $n=1$ take $U=1$. The first row of $UC$ now
+vanishes at $a$ as a Laurent polynomial in $y$. Hence
+\[
+ C\longmapsto \operatorname{diag}(b_a^{-1},1,\ldots,1)UC
+\]
+preserves regularity at $a$ and decreases $e$ by exactly one.
+No pole outside the pair is introduced in $\CC^\times$.
+
+At $e=0$ the determinant is a unit in
+$\CC[x]_{(x-a)}[y^{\pm1}]$. Thus $C^{-1}$ is regular at $a$.
+Since $C\adj=G C^{-1}$, the adjoint is regular there as well.
+Equivalently $C$ is regular at $a^\#$. This finishes the pair.
+There are only finitely many pairs to treat, and none can reappear
+while treating another. The final coefficients are rational functions
+of $x$ with no poles except possibly at $0,\infty$, hence Laurent
+polynomials. Finally $\det(C)^*\det(C)=\det G$ is a unit in $A$,
+so $C$ is invertible there.
+\end{proof}
+
+\begin{corollary}\label{cor:parimala}
+For arbitrary self-adjoint $f,g\in A$, including real multiples
+of $x+x^{-1}$ and $y+y^{-1}$, the matrix
+\[
+ G=\begin{pmatrix}
+ 1+4g^4(1+f^2)&-g(1+if)-2g^3(1+if)^2\\
+ -g(1-if)-2g^3(1-if)^2&1+g^2(1+f^2)
+ \end{pmatrix}
+\]
+admits a square Laurent polynomial factor as in Theorem~\ref{thm:two}.
+\end{corollary}
+\begin{proof}
+Writing $u=1+f^2$, the squared norm of the off-diagonal entry is
+$g^2u(1+4g^2+4g^4u)$. This gives determinant one. Both diagonal
+entries are strictly positive on the torus.
+\end{proof}
+
+This particular test family was proposed by shanyao114 in
+\href{https://lefttosolve.com/p/mo-514693}{Left to Solve},
+note 1591912. The interpolation permits high degrees even for small
+input support. A failed search with a fixed degree cap is therefore
+compatible with exact factorization.
+
+
+\section{An exact short factor for the test family}
+
+Write $a=1+if$, $b=a^*=1-if$, $m=ab$ and let
+\[
+ C_0=\begin{pmatrix}b/a-2g^2 b&g a\\-2g b/a&1\end{pmatrix}.
+\]
+Then $\det C_0=b/a$ and $C_0\adj C_0=G$ for the matrix in
+Corollary~\ref{cor:parimala}. We give an explicit example where
+the poles in this rational factor can be cancelled with low degrees.
+
+\begin{proposition}\label{prop:four}
+For $f=(x+x^{-1})/2$, $g=(y+y^{-1})/2$, there is a determinant-one
+factor $C$ of $G$ with every exponent of $x$ and $y$ in $[-4,4]$,
+over $\mathbb Q(i,\sqrt{14})$.
+\end{proposition}
+\begin{proof}
+Put
+\[
+ w=(x-x^{-1})/2,\qquad r=(4-\sqrt{14})/8,\qquad
+ d=1-rm,\qquad B_\pm=1/4\pm rw.
+\]
+Here $B_\pm B_\pm^*=2r-r^2m$ since $w^2=f^2-1$ and
+$2r-2r^2=1/16$. Define
+\[
+ V_\pm=\begin{pmatrix}d&-aB_\pm^*\\ bB_\pm&d\end{pmatrix},
+ \quad
+ E=\operatorname{diag}(1,y^{-1})\,V_+V_-\,\operatorname{diag}(1,y),
+ \quad P=\frac12\begin{pmatrix}1&-y^{-1}\\-y&1\end{pmatrix}.
+\]
+Both $V_\pm$ and $E$ are determinant-one Laurent unitaries.
+The matrix $P$ is a self-adjoint projection onto $(1,-y)^T$.
+Our answer is
+\begin{equation}\label{eq:explicit}
+ C=\bigl(I-P+(a/b)P\bigr) E C_0 .
+\end{equation}
+The factor in parentheses is unitary over the fraction field and
+has determinant $a/b$. It remains to check divisibility.
+
+Write $N=aC_0$. Modulo $a$, we have $b=2$, $d=1$ and
+\[
+ E\equiv\begin{pmatrix}1&0\\y^{-1}&1\end{pmatrix},
+ \qquad
+ N\equiv b\begin{pmatrix}1&0\\-2g&0\end{pmatrix}.
+\]
+Thus $(I-P)EN=0$ modulo $a$ since $y^{-1}-2g=-y$.
+Modulo $b$, we have $a=2$, $d=1$ and
+\[
+ E\equiv\begin{pmatrix}1&-y\\0&1\end{pmatrix},
+ \qquad
+ N\equiv a\begin{pmatrix}0&2g\\0&1\end{pmatrix}.
+\]
+Here $PEN=0$ modulo $b$ since $2g-y=y^{-1}$.
+Consequently the sum $(I-P)EN/a+PEN/b$ is Laurent polynomial.
+
+For the degree bound, $V_+V_-$ has $x$-exponents between $-3$ and
+$3$. Its first diagonal entry is $1-\tfrac12 m B_-$, the other
+is its adjoint, and its lower left entry is $bd/2$.
+Thus $EN$ has $x$-exponents in $[-5,5]$, and each of the divisions
+just proved decreases both extreme bounds by one. The $y$-exponents
+lie in $[-4,4]$ by inspection of $P,E,N$.
+\end{proof}
+
+The accompanying script \texttt{checks/parimala.py} implements
+\eqref{eq:explicit} using rational arithmetic in the basis
+$1,i,\sqrt{14},i\sqrt{14}$. It also checks the determinant and all
+four entries of $C\adj C$ directly.
+
+\begin{proposition}\label{prop:many}
+In any finite number of Laurent variables the same family factors
+whenever $f=f^*$ is a Laurent polynomial in just one variable and
+$g=g^*$ is arbitrary.
+\end{proposition}
+\begin{proof}
+The case of constant $f$ already follows from $C_0$. Otherwise take
+$r>0$ small enough that $2r-r^2m$ is strictly positive on the circle.
+By the scalar one-variable Fejér--Riesz theorem it equals $BB^*$
+for a Laurent polynomial $B$ in that variable. As above,
+\[
+ V=\begin{pmatrix}1-rm&-aB^*\\bB&1-rm\end{pmatrix}
+\]
+is a determinant-one Laurent unitary. Modulo $a$ it is lower
+unitriangular with entry $2B$. Conjugating by a diagonal unitary
+monomial carrying a constant phase multiplies that entry by an
+arbitrary phased monomial. Products add the lower entries.
+Every complex scalar is a finite sum of numbers of modulus one,
+so every entry $2Bq$ with $q$ Laurent is attainable modulo $a$.
+Use $q=gB^*/(2r)$ to obtain an entry $2g$ there.
+Call the resulting unitary $U$. Modulo $b$ it is upper unitriangular
+with entry $-2g$, by taking inverse adjoints.
+It follows that $\operatorname{diag}(a/b,1)UC_0$ is Laurent.
+Indeed the second row of $UN$ vanishes modulo $a$ and the first
+row vanishes modulo $b$. This is the desired factor.
+\end{proof}
+
+\section{Scope in higher dimensions}
+
+By iterating Lemma~\ref{lem:toeplitz}, in any dimension one obtains
+a rational factor after successively setting variables equal to one.
+For example, the two-variable theorem leaves a factor with possible
+denominators in the first $d-1$ variables. The lift of an elementary
+matrix in Lemma~\ref{lem:inter} works unchanged with arbitrarily
+many remaining variables, by using Laurent monomials in those
+variables. The kernel step uses more. Over several remaining variables
+a singular matrix need not have a unimodular left kernel row.
+For instance the sole nonzero column $(y-1,z-1)^T$ of a square
+two-by-two matrix has syzygies generated by $(1-z,y-1)$.
+Also a polar locus need not consist of coordinate fibers.
+These observations specify limitations of the proof, and do not
+decide the general question.
+\end{document}

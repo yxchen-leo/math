@@ -1,0 +1,24 @@
+{
+  "slug": "coideal-projection-gaps",
+  "title": "Coideal sums and the first two projection gaps",
+  "short_title": "Coideal sums and projection gaps",
+  "area": "Algebra",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A relative-module obstruction rules out a nonzero trace radical at relative index at most five on either side. For finite Kac algebras the two least squared operator-norm distances between distinct coideal projections are 3/4 and 7/9.",
+  "summary_zh": "半单复 Hopf 代数中，任一侧相对指数至多五时可排除非零迹根基。有限 Kac 代数的不同余理想投影之间，算子范数距离平方的两个最小可能值为 3/4、7/9。",
+  "coverage": "指数和维数判据未覆盖一般半单 Hopf 代数。配套形式化包括相对模等局部步骤。",
+  "references": {
+    "problem": "MO 511383"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/coideal-projection-gaps/paper.pdf",
+    "local_source": "preprints/coideal-projection-gaps/tex/CoidealGaps.tex",
+    "pages": 13,
+    "paper_sha256": "9918725a6276814f3e59a24973e35f665b105fdad03cec0d856ce25f758d246b",
+    "materials": "preprints/coideal-projection-gaps/materials.json"
+  }
+}

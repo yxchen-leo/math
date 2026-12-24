@@ -1,0 +1,66 @@
+\section{Consequences of the coupling}
+\begin{proof}[Proof of Corollary~\ref{cor:field}]
+By Theorem~\ref{thm:strong} the scaled error from the field
+$G(nt,x)/\sqrt n$ tends to zero uniformly almost surely. The latter
+has the same law as $G(t,x)$ on the unit square. In particular the
+bilinear interpolations on the deterministic mesh of step $1/n$ in
+both coordinates converge in distribution in $C([0,1]^2)$. Their
+uniform distance from the original scaled processes tends to zero in
+probability by Lemma~\ref{lem:mod}. Suprema over the original step
+functions and continuous fields are measurable by right continuity
+and a countable dense set with the endpoints included.
+
+The covariance in~\eqref{eq:cov} follows by integrating
+$2(\min(rx/s,ry/t)-r^2xy/(st))$ for $0\le r\le h$. For equal times
+one obtains $\min(x,y)-2xy/3$ at time one. At a fixed spatial
+position and $s\le t$ the covariance is $v(x)s^2/t$. These give
+\eqref{eq:space} and~\eqref{eq:time} by Gaussianity. The scalar variance
+limit follows by uniform integrability of the normalized squares, since
+the cut formula and bounded differences give sub-Gaussian tails for
+each centered count divided by $\sqrt n$. The same argument gives
+convergence of joint covariances.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shape}]
+For fixed $x$,~\eqref{eq:time} and the Brownian law of the iterated
+logarithm give both scalar limits. Restriction to the times $n^3$
+preserves the limits, since on $[n^3,(n+1)^3]$ the maximum Brownian
+increment from the left endpoint is $O(n\sqrt{\log n})$ almost surely
+by reflection and summability. The coupling error in~\eqref{eq:S}
+is negligible on the stated scale.
+
+For uniform control set $\sigma^2=\max_{0\le x\le1}v(x)=3/8$, attained
+at $x=3/4$, and let $A$ be the supremum of $|G|$ on the unit square.
+For large $u$,
+\[
+ \Pp\{A>u\}\le C u^8 e^{-(u-1)^2/(2\sigma^2)}
+                    +C e^{-c u^4}.
+\]
+Indeed take a dyadic grid with step comparable to $u^{-4}$ and apply
+the ordinary Gaussian tail at the grid points. In passing to the full
+square, assign increments of size at most $c_0\,2^{-j/4}$ to the
+successive refinements $j=0,1,\ldots$ starting there, with $c_0$
+chosen so they sum to at most one along a chain. The increment
+variance is at most $C u^{-4}2^{-j}$ and there are at most
+$C u^8 4^j$ relevant pairs at level $j$. Their union bound yields
+the second term. For $N_l=\lceil q^l\rceil$, $q>1$, apply this inequality
+with $u=(1+\eta)\sigma\sqrt{2\log\log N_l}$ and use scaling.
+The resulting probabilities are summable for each $\eta>0$. Passing
+between successive horizons costs at most a limiting factor $\sqrt q$.
+Letting $q\downarrow1$ and $\eta\downarrow0$ along countable sequences
+gives the upper bound~\eqref{eq:LIL}, even for the maximum over all
+times through $n$. The scalar lower bound at $3/4$ proves equality.
+
+Finally Lemma~\ref{lem:width} and the bounded first-service correction
+give, uniformly for $m\le n$ and $x\in[0,1]$,
+\[
+ \mu_m(x)=c_n\sqrt{mx}+O(\sqrt n\log\log n),\qquad
+ \mu_n(1)\ge c\sqrt n(\log n)^{3/4}.
+\]
+The uniform centered bound just proved makes the random fluctuations
+negligible on this scale. Division gives the shape assertion. The
+classical upper bound of Rhee and Talagrand for two uniform samples
+\cite{RT,Dudley}, transferred by an $O(\sqrt n)$ change of sample sizes
+and by the slot comparison, further gives
+$\mu_n(1)\asymp\sqrt n(\log n)^{3/4}$.
+\end{proof}

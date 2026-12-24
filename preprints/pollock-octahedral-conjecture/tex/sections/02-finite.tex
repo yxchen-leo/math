@@ -1,0 +1,116 @@
+\section{Two interval extensions}\label{sec:finite}
+
+Use the increasing sequence
+\[
+ Q(i)=P(i+1)-1,\qquad i\in\NN,
+ \qquad Q(0)=0.
+\]
+A sum of exactly $k$ positive octahedral numbers equals $k$ plus
+a sum of exactly $k$ terms of $Q$. Write $kQ$ for the latter sumset.
+Throughout, intervals of integers include both endpoints unless
+indicated otherwise.
+
+\begin{lem}\label{lem:extend}
+Suppose that $[L,V]\subset kQ$ and $2a(a+1)\le V-L$ for some
+$a\in\NN$. Then $[L,V+Q(a)]\subset(k+1)Q$.
+\end{lem}
+\begin{proof}
+The $a+1$ translates of $[L,V]$ by $Q(0),\ldots,Q(a)$ have
+successive left endpoints at distances $2i(i+1)+1$ for
+$1\le i\le a$. Each distance is at most $V-L+1$.
+\end{proof}
+
+\begin{lem}[Finite computation]\label{lem:small}
+The following inclusions hold.
+\begin{align*}
+ [14169,2^{38}-1]&\subset5Q,\\
+ [1503,14168]&\subset6Q,\qquad [244,1502]\subset7Q.
+\end{align*}
+Also $243\notin7Q$. Every $0\le n\le250$ is a sum of seven
+nonnegative octahedral numbers.
+\end{lem}
+
+\begin{proof}
+For the small checks, start with $S_0=\{0\}$ and form
+\[
+ S_{k+1}=\bigcup_{i\ge0}\bigl(S_k+Q(i)\bigr)\cap[0,2^{14}-1].
+\]
+At each step truncate to the indicated interval. This is exact there
+because $Q(i)\ge0$. Repeat with $P$ in place of $Q$.
+Table~\ref{tab:small} gives the number of omissions and the largest
+one. The computation uses only $i$ with the corresponding term
+below $2^{14}$. For the obstruction at $250$ one may also enumerate
+all sums of seven terms from $\{1,6,19,44,85,146,231\}$.
+
+\begin{table}[ht]
+\centering
+\caption{Omissions among the integers $0,\ldots,16383$.}\label{tab:small}
+\begin{tabular}{crrrr}
+\toprule
+&\multicolumn{2}{c}{Summands $Q(i)$}
+&\multicolumn{2}{c}{Summands $P(i)$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$k$&Count&Largest&Count&Largest\\
+\midrule
+5&519&14168&180&11579\\
+6&147&1502&12&309\\
+7&79&243&0&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are two checks of the longer inclusion. Both suffice independently.
+Put $N=2^{38}$ and $v_i=Q(i)$.
+
+\smallskip
+\noindent\textit{Four-sum gaps.}
+Let $m$ be the least index with $v_m\ge N$, and put
+$W=v_m-v_{m-1}=110781613$. Enumerate all
+$0\le a\le b\le c\le d$ with $v_a+v_b+v_c+v_d<2W$.
+If $A$ is the set of their sums, form $H=[0,W-1]\setminus A$.
+There are $5\,149\,879\,241$ tuples and $53\,805$ elements of $H$.
+For each $0\le k<m$ every $n$ in $[v_k,\min(v_{k+1},N))$
+is $v_k+r$ with $0\le r<W$. Unless $r\in H$ we are done.
+For each remaining $r$, test if
+\[
+    v_k+r-v_j\in A\quad\text{for some }0\le j<k.
+\]
+Stop the downward search once the difference reaches $2W$.
+Of $375\,715\,405$ pairs $(k,r)$ tested, the only failures are the
+$519$ small omissions already counted, the largest being $14168$.
+No search beyond this four-sum table was needed.
+
+\smallskip
+\noindent\textit{Shifted bit vectors.}
+Make a bit vector for all three-sums below $2^{28}$ by enumerating
+nondecreasing triples. There are $47\,857\,329$ such triples.
+Shift the vector by each $v_i<2^{28}$, intersect with $[0,2^{28})$,
+and take the union $A'$ of the resulting sets. For successive blocks
+$[64j,64j+63]$ below $N$, take the union of the restrictions of
+$v_i+A'$ to the block. Stop once the block is full. All blocks from
+$2^{14}$ onwards are full, and the earlier ones agree with the small
+calculation. The computation uses $4\,439\,166\,335$ block reads.
+Section~\ref{sec:audit} identifies both implementations.
+\end{proof}
+
+\begin{prop}\label{prop:small}
+Every $251\le n\le 1475643280855662681412611$ is a sum of
+exactly seven positive octahedral numbers. Among positive integers
+at most $250$, exactly $85$ lack such a representation.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:extend} twice, extending the lower endpoint
+at each step by Lemma~\ref{lem:small}. The parameters and the
+resulting upper endpoints are
+\[
+\begin{array}{rrrrr}
+ k&L&V&a& V+Q(a)\\ \hline
+ 5&14169&274877906943&370727&33968660390076086\\
+ 6&1503&33968660390076086&130323942&1475643280855662681412604.
+\end{array}
+\]
+The second upper endpoint exceeds $2^{80}$.
+The final lower endpoint in $7Q$ is $244$. Add $7$ to return
+to positive summands. The $79$ omissions for $7Q$ and the six
+integers from $1$ to $6$ account for the $85$ exceptions.
+\end{proof}

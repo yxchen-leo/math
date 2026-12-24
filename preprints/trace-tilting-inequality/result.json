@@ -1,0 +1,86 @@
+{
+  "slug": "trace-tilting-inequality",
+  "title": "A trace inequality for positive matrices and a commutator remainder",
+  "short_title": "A trace inequality and its remainder",
+  "area": "LinearAlgebra",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Refinement and equality",
+  "scope": "full",
+  "summary": "For positive semidefinite complex matrices with A+B=I, put X=CAC and Y=CBC. The trace bound for 0<s<1 has equality exactly when XY=0. The refinement includes a commutator remainder and a sharp leading factor. The proof includes singular matrices.",
+  "references": {
+    "problem": "MO 431996",
+    "pull_requests": [],
+    "left_to_solve": "https://lefttosolve.com/p/mo-431996/"
+  },
+  "source": {
+    "repository": "yxchen-leo/trace-tilting-inequality",
+    "revision": "5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603",
+    "release": "v1.2.0",
+    "release_revision": "5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603",
+    "paper": "output/pdf/TraceTilting.pdf",
+    "paper_sha256": "251342b9dccf4d6d104bf2a60fc0a06810300ac2f1c20f61a3290953e48e6958",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "TraceTiltingClaim.log_gap",
+      "TraceTiltingClaim.inequality",
+      "TraceTiltingClaim.equality",
+      "TraceTiltingClaim.commutator_bound",
+      "TraceTiltingClaim.stability",
+      "TraceTiltingClaim.optimal_coefficient",
+      "TraceTiltingClaim.resolvent",
+      "TraceTiltingClaim.weighted_integral",
+      "TraceTiltingClaim.matrix_example",
+      "TraceTiltingClaim.matrix_reduction",
+      "TraceTiltingClaim.rank_one",
+      "TraceTiltingClaim.diagonal",
+      "TraceTiltingClaim.diagonal_trace",
+      "TraceTiltingClaim.spectral_resolvents",
+      "TraceTiltingClaim.cutoff_derivative",
+      "TraceTiltingClaim.cutoff_sign",
+      "TraceTiltingClaim.cutoff_order",
+      "TraceTiltingClaim.resolvent_derivative",
+      "TraceTiltingClaim.cutoff_row",
+      "TraceTiltingClaim.trace_kernel",
+      "TraceTiltingClaim.reciprocal_means",
+      "TraceTiltingClaim.logarithmic_step",
+      "TraceTiltingClaim.exchange_identity",
+      "TraceTiltingClaim.spectral_commutator",
+      "TraceTiltingClaim.strict_remainder",
+      "TraceTiltingClaim.mixture_bounds",
+      "TraceTiltingClaim.rational_resolvent",
+      "TraceTiltingClaim.rank_rational"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/trace-tilting-inequality/blob/5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603/output/pdf/TraceTilting.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "44dac35f4ae9d0106118a2d30947b0cef50cd951d27a9a4c74d806e3eb09df51",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/trace-tilting-inequality/paper.pdf",
+    "local_source": "preprints/trace-tilting-inequality/tex/main.tex",
+    "pages": 9,
+    "rights": "preprints/trace-tilting-inequality/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "cb12ce3c6a5c4bfafcc98e81127e910e88764915f362bfbd25ca778bc3b55aa4"
+    }
+  },
+  "lean": {
+    "config": "lean/ComparatorChallenges/TraceTilting.json",
+    "metadata": "lean/Palomar/TraceTilting/formalization.yaml",
+    "project": "lean",
+    "support_module": "Math.LinearAlgebra.TraceTilting.PaperChecks"
+  },
+  "summary_zh": "原迹不等式已有证明。本稿处理奇异矩阵，刻画原式的等号条件 XY=0，并给出带交换子余项与最优首项因子的加强式。",
+  "coverage": "28 项独立对照包含一般复矩阵与奇异情形、等号条件、最优系数、带余项的加强式、两组有理数网格及对角题面。原题库中共享对角基的要求限制了矩阵范围。5,940 个预解式样例与 3,320 对秩一参数的计数另有 Lean 核查。",
+  "related": [
+    "positive-trace-early-note"
+  ]
+}

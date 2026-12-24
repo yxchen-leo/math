@@ -1,0 +1,21 @@
+{
+  "slug": "hippias-quadratrix",
+  "title": "The quadratrix and doubling the cube",
+  "short_title": "The quadratrix and doubling the cube",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Combining Ethant35’s reduction with the stated complex Schanuel inequality rules out doubling the cube with the quadratrix of Hippias under the specified construction rules.",
+  "summary_zh": "在给定的作图约定下，将已有归约和复 Schanuel 不等式相接，排除使用希庇阿斯割圆曲线倍立方。",
+  "coverage": "关键归约来自 Ethant35。外部定理及其使用范围与螺线、绕线器专题配套。",
+  "references": {
+    "problem": "MO 488066"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/hippias-quadratrix/notes/01.md",
+    "materials": "preprints/hippias-quadratrix/materials.json"
+  }
+}

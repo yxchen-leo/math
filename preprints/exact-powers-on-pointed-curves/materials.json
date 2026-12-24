@@ -1,0 +1,10 @@
+{
+  "notes": [],
+  "computation": {
+    "files": {
+      "checks/exact_powers.py": "ad6296e24341de3a79cd89f17a996e85e560626712fa27a45cb3e36813bf0be6"
+    },
+    "packed": {}
+  },
+  "guide": "8adcd0872b88cc6930e037db6498534ccc9038f26c8f0ae73ff2bfcc3580dfda"
+}

@@ -1,0 +1,1461 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The sharp norm deficit of the finite skew Hilbert matrix
+  description: For the finite skew Hilbert matrix we prove that the Euclidean norm deficit is asymptotic
+    to (2/pi) log R / R. This is also the deficit of the upper imaginary endpoint. The Lean development
+    includes the limiting coefficient and strict enclosures of the norm and scaled deficit in four finite
+    dimensions.
+  authors:
+  - yxchen-leo
+  license: Apache-2.0
+  responsible_maintainers:
+  - yxchen-leo
+sources:
+- title: The sharp norm deficit of the finite skew Hilbert matrix
+  authors:
+  - Chen Yanxi
+  type: article
+  id: https://github.com/yxchen-leo/skew-hilbert-norm/blob/27e5de0507995a5d33ed21a2eb8bf8aee35db026/output/pdf/SkewHilbertNorm.pdf
+  relationship: formalizes
+  note: Manuscript version 1.2.0. The article retains separate copyright.
+  location: Theorem 1.1 through Remark 3.3, equation (4.1) and both numerical columns of Section 4.1
+- title: OEIS A076823, comment on the Montgomery conjecture
+  id: https://oeis.org/A076823
+  type: web-post
+  relationship: background
+  note: The comment points to Matthews. The sequence records characteristic polynomial coefficients of a
+    Hankel matrix and is outside this project.
+- title: On generalized weighted Hilbert matrices
+  authors:
+  - E. Preissmann
+  - O. Lévêque
+  id: https://doi.org/10.2140/pjm.2013.265.199
+  type: article
+  location: Section 2.1
+  relationship: background
+- title: Hilbert's inequalities
+  authors:
+  - K. Matthews
+  id: http://www.numbertheory.org/PDFS/hilbert.pdf
+  type: article
+  location: p. 1
+  relationship: formalizes
+  note: The eigenvalue of the skew matrix with largest imaginary part is i times a positive real number
+    for orders at least two. The coefficient is determined here.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/124023
+  relationship: adapts
+  note: Problem statement.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/275806
+  relationship: adapts
+  note: Target coefficient and reduction. Includes substantive Rayleigh and Fourier proofs.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/293679
+  relationship: builds-on
+  note: Separate submission for the original existential formulation. PR 293679 was open on 21 December
+    2026.
+- id: https://github.com/yxchen-leo/open-math-agents/tree/45cd8c20a88e1f34f8cac77503832a913a758e36/research/oeis-a076823/
+  relationship: builds-on
+  note: Standalone predecessor. The present edition reorganizes its code into modules, upgrades Lean and
+    adds the paper-specific interface. See docs/contributions.md.
+- id: https://github.com/yxchen-leo/skew-hilbert-norm/tree/27e5de0507995a5d33ed21a2eb8bf8aee35db026
+  relationship: builds-on
+  note: The standalone development supplies the proofs for the comparison. The local collection reorganizes
+    imports and includes supplementary proofs. See notices/sources.json and docs/Supplements.md.
+classification:
+  arxiv:
+  - math.SP
+  - math.CA
+  msc2020:
+  - 47B35
+  - 15A60
+  - 42A05
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
+    searches and manuscript drafting. Earlier contributions are documented in the sources and docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 21 and 22 December revisions, formal proofs and verification.
+    Earlier credits refer to the corresponding editions.
+status:
+  scope: Lean proves the sharp asymptotic, its spectral formulation and the equivalence to the positive-coefficient
+    statement in the catalogue. It gives the explicit constant in Lemma 3.2, the concentration and threshold
+    in Remark 3.3, the signs in (4.1) and both columns of the table. The independent statement file is outside
+    the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: SkewHilbertClaim.norm_limit
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.spectral_edge
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.eigenvalue_limit
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.catalogue_solution
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.size_one
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.positive_endpoint
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.imaginary
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.largest_modulus
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.endpoint_eq
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.source_iff
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.unique_constant
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.minimum
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.parseval
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.entry
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.quadratic
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.first_moment
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.smoothing
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.backward
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.rectangle
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.evacuation
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.increment_bound
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.sample_energy
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.factor_bound
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.sampling_identity
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.sampling_lemma
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.phase_regular
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.phase_mass
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.phase_norm
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.moment_recursion
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.mass_limit
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.fourier_decay
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.part1
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.part2
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.part3
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SkewHilbertClaim.part4
+    file: lean/Math/Analysis/SkewHilbert/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.phase_speed
+    file: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.speed_min
+    file: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.center_variance
+    file: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.mass_away
+    file: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.concentration
+    file: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.contour_constant
+    file: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.constant_limit
+    file: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.fixed_angle_iff
+    file: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.FiniteSigns.all_minors
+    file: lean/Math/Analysis/SkewHilbert/SignMinors.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: HilbertEdge.FiniteSigns.all_rows
+    file: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: The OEIS comment points to the skew Hilbert matrix. The sequence title concerns a different
+    matrix. The catalogue asks for a positive constant in the norm asymptotic. The spectral endpoint and
+    norm formulations agree at every size R ≥ 2 and the constant is 2/pi. Size one is treated separately.
+    The formal finite estimates use Mathlib bounds for pi and log two, independently of the constants in
+    the two Python programs.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/SkewHilbert.lean
+  solution: lean/Math/Analysis/SkewHilbert/Main.lean
+  comparator: lean/ComparatorChallenges/SkewHilbert.json
+  statements:
+  - source: Theorem 1.1. Limit of R times the norm deficit divided by log R
+    lean: SkewHilbertClaim.norm_limit
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Theorem 1.1. The upper endpoint is attained and has imaginary part equal to the norm in every
+      positive size
+    lean: SkewHilbertClaim.spectral_edge
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Theorem 1.1 for an arbitrary sequence of maximal imaginary parts in all positive sizes
+    lean: SkewHilbertClaim.eigenvalue_limit
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: The positive-coefficient existence assertion in the Left to Solve statement
+    lean: SkewHilbertClaim.catalogue_solution
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2. The one by one matrix has norm zero
+    lean: SkewHilbertClaim.size_one
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Theorem 1.1. The norm is the positive upper imaginary endpoint for R ≥ 2
+    lean: SkewHilbertClaim.positive_endpoint
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2. Every spectral value has real part zero
+    lean: SkewHilbertClaim.imaginary
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2. The maximum eigenvalue modulus is the norm for R ≥ 1
+    lean: SkewHilbertClaim.largest_modulus
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Theorem 1.1. Any upper endpoint as in Matthews equals the operator norm for R ≥ 2
+    lean: SkewHilbertClaim.endpoint_eq
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Equivalence of the existence questions in the catalogue and in the eigenvalue formulation, even
+      without a sign assumption on the latter coefficient
+    lean: SkewHilbertClaim.source_iff
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Theorem 1.1. For any such edge sequence, the asymptotic with coefficient c holds exactly when
+      c = 2/π
+    lean: SkewHilbertClaim.unique_constant
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2, (1.1). Attained minimum of the normalized first moment on the unit sphere
+    lean: SkewHilbertClaim.minimum
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Section 1.1. Integral of the squared modulus of the trigonometric polynomial
+    lean: SkewHilbertClaim.parseval
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2. Fourier coefficient with frequency j − k, including the zero frequency
+    lean: SkewHilbertClaim.entry
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2, (1.2). Exact complex quadratic form after multiplication by i
+    lean: SkewHilbertClaim.quadratic
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2, (1.2). Integral with multiplier π − t in terms of the first moment
+    lean: SkewHilbertClaim.first_moment
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Equation (2.2). Pointwise cost at most √R times Rh
+    lean: SkewHilbertClaim.smoothing
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Equation (2.3). Square root bound for the backward average when the integration interval lies
+      in [−π,0]
+    lean: SkewHilbertClaim.backward
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 2.1, (2.5). Rectangle estimate with the three side conditions
+    lean: SkewHilbertClaim.rectangle
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 2.2. Uniform estimate for all unit vectors with moment at most c log R / R, for
+      each c strictly between 0 and 2/π
+    lean: SkewHilbertClaim.evacuation
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 3.1, (3.5). Squared norm of the increment of shifted samples
+    lean: SkewHilbertClaim.increment_bound
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 3.1, (3.5). Integral of the squared sample norm over shifts
+    lean: SkewHilbertClaim.sample_energy
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 3.1. Lower bound 2/π for the modulus of the coefficient in (3.6)
+    lean: SkewHilbertClaim.factor_bound
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 3.1, (3.6). Identity for the integral at the real frequency Rt
+    lean: SkewHilbertClaim.sampling_identity
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 3.1, (3.2) to (3.4). Norm error, mass on the second half and first moment
+    lean: SkewHilbertClaim.sampling_lemma
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Section 3.2, (3.7). Continuous wave and derivative with the derivative relation on the open
+      interval
+    lean: SkewHilbertClaim.phase_regular
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Equation (3.8). Integral of the squared modulus of the wave
+    lean: SkewHilbertClaim.phase_mass
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Equation (3.8). Derivative bound for the logarithmic phase
+    lean: SkewHilbertClaim.phase_norm
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Section 3.2. Recursion for the integrals of powers of x(1−x)
+    lean: SkewHilbertClaim.moment_recursion
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Equation (3.8). The square root of the ratio of successive even moments tends to 4
+    lean: SkewHilbertClaim.mass_limit
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Lemma 3.2, (3.9). Existence of the constant for each fixed angle strictly between zero and π
+    lean: SkewHilbertClaim.fourier_decay
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2. Rayleigh criterion for the operator norm bound (H1)
+    lean: SkewHilbertClaim.part1
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Proposition 1.2. Integral expression for the real part of the Hermitian form (H2)
+    lean: SkewHilbertClaim.part2
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Section 2. Uniform estimate on both ends by reflection, implying (2.6) via H1 and H2 (H3)
+    lean: SkewHilbertClaim.part3
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Section 3.3. Existence of a normalized trial vector for each relative error and all large R
+      (H4)
+    lean: SkewHilbertClaim.part4
+    module: lean/Math/Analysis/SkewHilbert/Main.lean
+    status: proved
+  - source: Remark 3.3. The derivative of the phase is A divided by the bump.
+    lean: HilbertEdge.phase_speed
+    module: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    status: proved
+  - source: Remark 3.3. For A positive the phase speed has its unique minimum 4A at one half.
+    lean: HilbertEdge.speed_min
+    module: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    status: proved
+  - source: Remark 3.3. Exact second moment about the midpoint of the normalized weight.
+    lean: HilbertEdge.center_variance
+    module: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    status: proved
+  - source: Remark 3.3. Quantitative tail bound by the variance divided by the square of the radius.
+    lean: HilbertEdge.mass_away
+    module: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    status: proved
+  - source: Remark 3.3. For every positive radius the normalized mass outside the central interval tends
+      to zero.
+    lean: HilbertEdge.concentration
+    module: lean/Math/Analysis/SkewHilbert/HilbertConcentration.lean
+    status: proved
+  - source: Lemma 3.2. The shifted Fourier integral with the exact constant chosen in the manuscript.
+    lean: HilbertEdge.contour_constant
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Remark 3.3. The displayed choice of contour constant tends to infinity as the angle tends to
+      pi from below.
+    lean: HilbertEdge.constant_limit
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Remark 3.3. For each fixed positive prefactor a decaying power bound at some fixed angle exists
+      if and only if a exceeds the threshold.
+    lean: HilbertEdge.fixed_angle_iff
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Section 4.1. Equation (4.1) at every printed size with the prescribed least common multiples.
+    lean: HilbertEdge.FiniteSigns.all_minors
+    module: lean/Math/Analysis/SkewHilbert/SignMinors.lean
+    status: proved
+  - source: Section 4.1. All four pairs of norm and scaled-deficit enclosures as printed.
+    lean: HilbertEdge.FiniteSigns.all_rows
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Proposition 1.2, extremizing vector and exact minimum. eigenvector
+    lean: HilbertEdge.eigenvector
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Proposition 1.2, extremizing vector and exact minimum. moment_min
+    lean: HilbertEdge.moment_min
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, positivity, size one and eigenvalue moduli. strict_endpoint
+    lean: HilbertEdge.strict_endpoint
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Proposition 1.2. The one by one matrix has norm zero
+    lean: HilbertEdge.size_one
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, positivity, size one and eigenvalue moduli. highest
+    lean: HilbertEdge.highest
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, positivity, size one and eigenvalue moduli. furthest
+    lean: HilbertEdge.furthest
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, comparison with Matthews and uniqueness. norm_edge
+    lean: HilbertEdge.norm_edge
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, comparison with Matthews and uniqueness. edge_eq
+    lean: HilbertEdge.edge_eq
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, comparison with Matthews and uniqueness. edge_iff
+    lean: HilbertEdge.edge_iff
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, comparison with Matthews and uniqueness. sharp_edge
+    lean: HilbertEdge.sharp_edge
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1. Any real coefficient satisfying the norm asymptotic equals 2/π
+    lean: HilbertEdge.coefficient
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, comparison with Matthews and uniqueness. catalogue_iff
+    lean: HilbertEdge.catalogue_iff
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Theorem 1.1, comparison with Matthews and uniqueness. sharp_iff
+    lean: HilbertEdge.sharp_iff
+    module: lean/Math/Analysis/SkewHilbert/Endpoint.lean
+    status: proved
+  - source: Lemma 3.1, partition and change of variables. partition
+    lean: HilbertEdge.partition
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, partition and change of variables. sum_cell
+    lean: HilbertEdge.sum_cell
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, partition and change of variables. cgrid
+    lean: HilbertEdge.cgrid
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, partition and change of variables. grid_energy
+    lean: HilbertEdge.grid_energy
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, increments and sample norms. energy_nn
+    lean: HilbertEdge.energy_nn
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, increments and sample norms. increment
+    lean: HilbertEdge.increment
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, increments and sample norms. all_increments
+    lean: HilbertEdge.all_increments
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, increments and sample norms. grid_accuracy
+    lean: HilbertEdge.grid_accuracy
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, increments and sample norms. energy_pos_of_samples
+    lean: HilbertEdge.energy_pos_of_samples
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, chord estimates and discrete difference. chord_eq
+    lean: HilbertEdge.chord_eq
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, chord estimates and discrete difference. chord_lower
+    lean: HilbertEdge.chord_lower
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, chord estimates and discrete difference. chord_side
+    lean: HilbertEdge.chord_side
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, chord estimates and discrete difference. Psub
+    lean: HilbertEdge.Psub
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, chord estimates and discrete difference. Pdiff
+    lean: HilbertEdge.Pdiff
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, normalized moment. loss_est
+    lean: HilbertEdge.loss_est
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, sampling identity and remainder. factor_sharp
+    lean: HilbertEdge.factor_sharp
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, sampling identity and remainder. factor_lower
+    lean: HilbertEdge.factor_lower
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, sampling identity and remainder. cerr
+    lean: HilbertEdge.cerr
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, sampling identity and remainder. residue_bound
+    lean: HilbertEdge.residue_bound
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, sampling identity and remainder. sampling
+    lean: HilbertEdge.sampling
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, sampling identity and remainder. bound_err
+    lean: HilbertEdge.bound_err
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, second half of the period and conclusion. tail_cts
+    lean: HilbertEdge.tail_cts
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, second half of the period and conclusion. tail_int
+    lean: HilbertEdge.tail_int
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, second half of the period and conclusion. sampled_neg
+    lean: HilbertEdge.sampled_neg
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Lemma 3.1, (3.2) to (3.4). Norm error, mass on the second half and first moment
+    lean: HilbertEdge.sampling_lemma
+    module: lean/Math/Analysis/SkewHilbert/Grid.lean
+    status: proved
+  - source: Theorem 1.1, ratio and scaled limits. ratio_one
+    lean: HilbertEdge.ratio_one
+    module: lean/Math/Analysis/SkewHilbert/LeadingConstant.lean
+    status: proved
+  - source: Theorem 1.1, ratio and scaled limits. exact_equivalence
+    lean: HilbertEdge.exact_equivalence
+    module: lean/Math/Analysis/SkewHilbert/LeadingConstant.lean
+    status: proved
+  - source: Theorem 1.1, ratio and scaled limits. leading_constant
+    lean: HilbertEdge.leading_constant
+    module: lean/Math/Analysis/SkewHilbert/LeadingConstant.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. bump_nn
+    lean: HilbertEdge.bump_nn
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. bump_le
+    lean: HilbertEdge.bump_le
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. cbump
+    lean: HilbertEdge.cbump
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. wave_norm
+    lean: HilbertEdge.wave_norm
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. wave0
+    lean: HilbertEdge.wave0
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. wave1
+    lean: HilbertEdge.wave1
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. cwave
+    lean: HilbertEdge.cwave
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. bumpDer
+    lean: HilbertEdge.bumpDer
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 3.2, amplitude and derivative. waveDer
+    lean: HilbertEdge.waveDer
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. cturn
+    lean: HilbertEdge.cturn
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. turn_norm
+    lean: HilbertEdge.turn_norm
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. turn0
+    lean: HilbertEdge.turn0
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. turn_im
+    lean: HilbertEdge.turn_im
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. Dne
+    lean: HilbertEdge.Dne
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. arc_id
+    lean: HilbertEdge.arc_id
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. dturn
+    lean: HilbertEdge.dturn
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. dax
+    lean: HilbertEdge.dax
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. day
+    lean: HilbertEdge.day
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. djx
+    lean: HilbertEdge.djx
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, deformation and derivatives. djy
+    lean: HilbertEdge.djy
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. derivY
+    lean: HilbertEdge.derivY
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. derivX
+    lean: HilbertEdge.derivX
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. cint
+    lean: HilbertEdge.cint
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. crate
+    lean: HilbertEdge.crate
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. sliceX
+    lean: HilbertEdge.sliceX
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. sliceY
+    lean: HilbertEdge.sliceY
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, differentiated integrands and integration. intIcc
+    lean: HilbertEdge.intIcc
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, equality of integrals and decay. shift_eq
+    lean: HilbertEdge.shift_eq
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, equality of integrals and decay. arc_height
+    lean: HilbertEdge.arc_height
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, equality of integrals and decay. arc_decay
+    lean: HilbertEdge.arc_decay
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Lemma 3.2, equality of integrals and decay. negFourier
+    lean: HilbertEdge.negFourier
+    module: lean/Math/Analysis/SkewHilbert/LogPhase.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. whole_diff
+    lean: HilbertEdge.whole_diff
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. ell1
+    lean: HilbertEdge.ell1
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. mult_le
+    lean: HilbertEdge.mult_le
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. mult_close
+    lean: HilbertEdge.mult_close
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. whole_growth
+    lean: HilbertEdge.whole_growth
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. whole_eq
+    lean: HilbertEdge.whole_eq
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. whole_close
+    lean: HilbertEdge.whole_close
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, frequencies, growth and smoothing. whole_mean
+    lean: HilbertEdge.whole_mean
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, backward averages. tail_mass
+    lean: HilbertEdge.tail_mass
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, backward averages. sharp_left
+    lean: HilbertEdge.sharp_left
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2.1, backward averages. whole_left
+    lean: HilbertEdge.whole_left
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, boundary values and maximum modulus. sinRe
+    lean: HilbertEdge.sinRe
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, boundary values and maximum modulus. slitIm
+    lean: HilbertEdge.slitIm
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, boundary values and maximum modulus. slitEnd
+    lean: HilbertEdge.slitEnd
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, boundary values and maximum modulus. slitBound
+    lean: HilbertEdge.slitBound
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, boundary values and maximum modulus. barrierRe
+    lean: HilbertEdge.barrierRe
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, boundary values and maximum modulus. peak
+    lean: HilbertEdge.peak
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2, fixed parameters and uniform bound. peak_params
+    lean: HilbertEdge.peak_params
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2, fixed parameters and uniform bound. Ltop
+    lean: HilbertEdge.Ltop
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2, fixed parameters and uniform bound. Lsmall
+    lean: HilbertEdge.Lsmall
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2, fixed parameters and uniform bound. Ldiv
+    lean: HilbertEdge.Ldiv
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2, fixed parameters and uniform bound. peak_scale
+    lean: HilbertEdge.peak_scale
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2, fixed parameters and uniform bound. peak_uniform
+    lean: HilbertEdge.peak_uniform
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2, uniform loss and rescaling. loss_floor
+    lean: HilbertEdge.loss_floor
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Section 2, uniform loss and rescaling. eventually_scaled
+    lean: HilbertEdge.eventually_scaled
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, (2.5). Rectangle estimate with the three side conditions
+    lean: HilbertEdge.rectangle
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 2.2. Uniform estimate for all unit vectors with moment at most c log R / R, for
+      each c strictly between 0 and 2/π
+    lean: HilbertEdge.evacuation
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Lemma 2.1, Proposition 2.2 and the uniform estimate. step3
+    lean: HilbertEdge.step3
+    module: lean/Math/Analysis/SkewHilbert/LowerBound.lean
+    status: proved
+  - source: Proposition 1.2, integrability and Parseval. cP
+    lean: HilbertEdge.cP
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Proposition 1.2, integrability and Parseval. cdens
+    lean: HilbertEdge.cdens
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Proposition 1.2, integrability and Parseval. dens_nn
+    lean: HilbertEdge.dens_nn
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Proposition 1.2, integrability and Parseval. dens_int
+    lean: HilbertEdge.dens_int
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Proposition 1.2, integrability and Parseval. loss_int
+    lean: HilbertEdge.loss_int
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Section 1.1. Integral of the squared modulus of the trigonometric polynomial
+    lean: HilbertEdge.parseval
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. gain_eq
+    lean: HilbertEdge.gain_eq
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. periodic
+    lean: HilbertEdge.periodic
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. dens_shift
+    lean: HilbertEdge.dens_shift
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. flipped_integral
+    lean: HilbertEdge.flipped_integral
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. flip_vec
+    lean: HilbertEdge.flip_vec
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. unit_gain
+    lean: HilbertEdge.unit_gain
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 1 and 2, first moment and reflection. gain_bound
+    lean: HilbertEdge.gain_bound
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 2 and 3, integral comparisons. cauchyInt
+    lean: HilbertEdge.cauchyInt
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Sections 2 and 3, integral comparisons. swapBox
+    lean: HilbertEdge.swapBox
+    module: lean/Math/Analysis/SkewHilbert/Moments.lean
+    status: proved
+  - source: Theorem 1.1 from H1 through H4. finish
+    lean: HilbertEdge.finish
+    module: lean/Math/Analysis/SkewHilbert/Reduction.lean
+    status: proved
+  - source: Proposition 1.2, Rayleigh bound and Fourier calculation. step1
+    lean: HilbertEdge.step1
+    module: lean/Math/Analysis/SkewHilbert/Reduction.lean
+    status: proved
+  - source: Proposition 1.2, Rayleigh bound and Fourier calculation. matrix_entry
+    lean: HilbertEdge.matrix_entry
+    module: lean/Math/Analysis/SkewHilbert/Reduction.lean
+    status: proved
+  - source: Proposition 1.2, Rayleigh bound and Fourier calculation. quadratic_integral
+    lean: HilbertEdge.quadratic_integral
+    module: lean/Math/Analysis/SkewHilbert/Reduction.lean
+    status: proved
+  - source: Proposition 1.2, Rayleigh bound and Fourier calculation. step2
+    lean: HilbertEdge.step2
+    module: lean/Math/Analysis/SkewHilbert/Reduction.lean
+    status: proved
+  - source: Section 3.2, moments of x(1−x). mass_step
+    lean: HilbertEdge.mass_step
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, moments of x(1−x). mass_pos
+    lean: HilbertEdge.mass_pos
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, moments of x(1−x). mass_ratio
+    lean: HilbertEdge.mass_ratio
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Equation (3.8). The square root of the ratio of successive even moments tends to 4
+    lean: HilbertEdge.mass_limit
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, moments of x(1−x). mass_slope
+    lean: HilbertEdge.mass_slope
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, logarithmic phase and derivative. phase_bound
+    lean: HilbertEdge.phase_bound
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, logarithmic phase and derivative. phase_cont
+    lean: HilbertEdge.phase_cont
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, logarithmic phase and derivative. phase_c1
+    lean: HilbertEdge.phase_c1
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Equation (3.8). Integral of the squared modulus of the wave
+    lean: HilbertEdge.phase_mass
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.2, logarithmic phase and derivative. phase_energy
+    lean: HilbertEdge.phase_energy
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Equation (3.8). Derivative bound for the logarithmic phase
+    lean: HilbertEdge.phase_norm
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, sample norms. cell_energy
+    lean: HilbertEdge.cell_energy
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, sample norms. diff_bound
+    lean: HilbertEdge.diff_bound
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, sample norms. grid_mass
+    lean: HilbertEdge.grid_mass
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, sample norms. grid_lower
+    lean: HilbertEdge.grid_lower
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, trial parameters and limits. trial_params
+    lean: HilbertEdge.trial_params
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, trial parameters and limits. vanish
+    lean: HilbertEdge.vanish
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, trial parameters and limits. Ldiv2
+    lean: HilbertEdge.Ldiv2
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, trial parameters and limits. trial_limits
+    lean: HilbertEdge.trial_limits
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, trial vector and conclusion. assemble
+    lean: HilbertEdge.assemble
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Section 3.3, trial vector and conclusion. step4
+    lean: HilbertEdge.step4
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: The positive-coefficient existence assertion in the Left to Solve statement
+    lean: OMA.S_oeis_a076823.solution
+    module: lean/Math/Analysis/SkewHilbert/Sampling.lean
+    status: proved
+  - source: Proposition 1.2. Every spectral value has real part zero
+    lean: HilbertEdge.imaginary
+    module: lean/Math/Analysis/SkewHilbert/SpectralEdge.lean
+    status: proved
+  - source: Theorem 1.1, spectrum and the scaled deficit of the upper endpoint. top_eigenvalue
+    lean: HilbertEdge.top_eigenvalue
+    module: lean/Math/Analysis/SkewHilbert/SpectralEdge.lean
+    status: proved
+  - source: Theorem 1.1 for an arbitrary sequence of maximal imaginary parts in all positive sizes
+    lean: HilbertEdge.eigenvalue_limit
+    module: lean/Math/Analysis/SkewHilbert/SpectralEdge.lean
+    status: proved
+  - source: Remark 3.3. A fixed admissible angle with twice a times the angle above one exists exactly above
+      the claimed threshold.
+    lean: HilbertEdge.angle_possible
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Remark 3.3. The squared leakage bound times the dimension as a real power.
+    lean: HilbertEdge.angular_power
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Lemma 3.2. Uniform half-angle lower bound on the squared denominator.
+    lean: HilbertEdge.line_bound
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Lemma 3.2. The explicit constant in the contour estimate is positive.
+    lean: HilbertEdge.angle_pos
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Lemma 3.2. Explicit bound by the inverse squared cosine of the half-angle.
+    lean: HilbertEdge.jacobian_bound
+    module: lean/Math/Analysis/SkewHilbert/HilbertAngle.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and negative final pivot at the lower endpoint in order
+      8.
+    lean: HilbertEdge.FiniteSigns.below8
+    module: lean/Math/Analysis/SkewHilbert/SignOrder8.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and positive final pivot at the upper endpoint in order
+      8.
+    lean: HilbertEdge.FiniteSigns.above8
+    module: lean/Math/Analysis/SkewHilbert/SignOrder8.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and negative final pivot at the lower endpoint in order
+      32.
+    lean: HilbertEdge.FiniteSigns.below32
+    module: lean/Math/Analysis/SkewHilbert/SignOrder32.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and positive final pivot at the upper endpoint in order
+      32.
+    lean: HilbertEdge.FiniteSigns.above32
+    module: lean/Math/Analysis/SkewHilbert/SignOrder32.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and negative final pivot at the lower endpoint in order
+      64.
+    lean: HilbertEdge.FiniteSigns.below64
+    module: lean/Math/Analysis/SkewHilbert/SignOrder64.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and positive final pivot at the upper endpoint in order
+      64.
+    lean: HilbertEdge.FiniteSigns.above64
+    module: lean/Math/Analysis/SkewHilbert/SignOrder64.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and negative final pivot at the lower endpoint in order
+      128.
+    lean: HilbertEdge.FiniteSigns.below128
+    module: lean/Math/Analysis/SkewHilbert/SignOrder128.lean
+    status: proved
+  - source: Section 4.1. Exact integer divisions and positive final pivot at the upper endpoint in order
+      128.
+    lean: HilbertEdge.FiniteSigns.above128
+    module: lean/Math/Analysis/SkewHilbert/SignOrder128.lean
+    status: proved
+  - source: Section 4.1. Diagonal of the scaled Hermitian section.
+    lean: HilbertEdge.FiniteSigns.diagonal
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. The leading corner is the smaller section.
+    lean: HilbertEdge.FiniteSigns.corner
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. A simultaneous index shift preserves entries.
+    lean: HilbertEdge.FiniteSigns.translated
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. Conjugate symmetry of the entries.
+    lean: HilbertEdge.FiniteSigns.hermitian
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. Reversing both indices transposes the matrix.
+    lean: HilbertEdge.FiniteSigns.reflected
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. The form respects conjugate reversal.
+    lean: HilbertEdge.FiniteSigns.reversed
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. The final diagonal cofactor is the determinant of the leading corner.
+    lean: HilbertEdge.FiniteSigns.cofactor
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. Applying the adjugate to the last residual identifies the determinant.
+    lean: HilbertEdge.FiniteSigns.determinant_step
+    module: lean/Math/Analysis/SkewHilbert/SignMatrix.lean
+    status: proved
+  - source: Section 4.1. The zero pair embeds as zero.
+    lean: HilbertEdge.FiniteSigns.embed_zero
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. Coordinates after adding a constant term.
+    lean: HilbertEdge.FiniteSigns.digits_cons
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. Reversal of the stored coefficients.
+    lean: HilbertEdge.FiniteSigns.zrev
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. The Gaussian integer recursion computes a finite linear combination.
+    lean: HilbertEdge.FiniteSigns.first_flux
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. Prepending zero shifts the polynomial by one place.
+    lean: HilbertEdge.FiniteSigns.shift_vector
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. The shifted polynomial has zero constant term.
+    lean: HilbertEdge.FiniteSigns.shift_zero
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. The first row after clearing denominators.
+    lean: HilbertEdge.FiniteSigns.leading_entry
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. The first residual of the shifted polynomial.
+    lean: HilbertEdge.FiniteSigns.first_row
+    module: lean/Math/Analysis/SkewHilbert/SignRows.lean
+    status: proved
+  - source: Section 4.1. Numerator of the conjugate-reversal update.
+    lean: HilbertEdge.FiniteSigns.embed_mix
+    module: lean/Math/Analysis/SkewHilbert/SignArithmetic.lean
+    status: proved
+  - source: Section 4.1. The new pivot numerator is the difference of two squares in modulus.
+    lean: HilbertEdge.FiniteSigns.embed_next
+    module: lean/Math/Analysis/SkewHilbert/SignArithmetic.lean
+    status: proved
+  - source: Section 4.1. Validity of each exact division gives the vector update over the complex numbers.
+    lean: HilbertEdge.FiniteSigns.vector_step
+    module: lean/Math/Analysis/SkewHilbert/SignArithmetic.lean
+    status: proved
+  - source: Section 4.1. Shifting the monic polynomial preserves the old residual below the first entry.
+    lean: HilbertEdge.FiniteSigns.shifted_residual
+    module: lean/Math/Analysis/SkewHilbert/SignPivot.lean
+    status: proved
+  - source: Section 4.1. The two residuals give the next pivot identity.
+    lean: HilbertEdge.FiniteSigns.pivot_extend
+    module: lean/Math/Analysis/SkewHilbert/SignPivot.lean
+    status: proved
+  - source: Section 4.1. The integral coefficient update lifts to the next matrix order.
+    lean: HilbertEdge.FiniteSigns.lift_pivot
+    module: lean/Math/Analysis/SkewHilbert/SignPivot.lean
+    status: proved
+  - source: Section 4.1. Inductive correctness of the signed calculation for a prescribed remaining length.
+    lean: HilbertEdge.FiniteSigns.verify_sound
+    module: lean/Math/Analysis/SkewHilbert/SignSound.lean
+    status: proved
+  - source: Section 4.1. A successful integer test gives the full chain of pivot and determinant identities.
+    lean: HilbertEdge.FiniteSigns.checked
+    module: lean/Math/Analysis/SkewHilbert/SignSound.lean
+    status: proved
+  - source: Section 4.1. The sign of the final tested integer is the sign of the leading determinant.
+    lean: HilbertEdge.FiniteSigns.determinant_sign
+    module: lean/Math/Analysis/SkewHilbert/SignSound.lean
+    status: proved
+  - source: Section 4.1. Conjugate symmetry of the quadratic form.
+    lean: HilbertEdge.FiniteSigns.form_conj
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. The mixed form at the last pivot vector.
+    lean: HilbertEdge.FiniteSigns.at_pivot
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. Subtracting a multiple of the final vector.
+    lean: HilbertEdge.FiniteSigns.form_sub
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. Dropping a vanishing final coordinate.
+    lean: HilbertEdge.FiniteSigns.shorter
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. Completing the square in the final coordinate.
+    lean: HilbertEdge.FiniteSigns.completion
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. One positive pivot extends a positive form.
+    lean: HilbertEdge.FiniteSigns.positive_succ
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. Positivity on all nonzero vectors at the upper endpoint.
+    lean: HilbertEdge.FiniteSigns.positive_form
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. A negative direction at the lower endpoint.
+    lean: HilbertEdge.FiniteSigns.negative_witness
+    module: lean/Math/Analysis/SkewHilbert/SignForm.lean
+    status: proved
+  - source: Section 4.1. Identification with the scaled skew Hilbert section in the original theorem.
+    lean: HilbertEdge.FiniteSigns.at_scale
+    module: lean/Math/Analysis/SkewHilbert/SignNorm.lean
+    status: proved
+  - source: Section 4.1. The quadratic form as a linear combination of squared length and Fourier gain.
+    lean: HilbertEdge.FiniteSigns.real_form
+    module: lean/Math/Analysis/SkewHilbert/SignNorm.lean
+    status: proved
+  - source: Section 4.1. Upper pivot signs imply a strict upper bound on the Euclidean norm.
+    lean: HilbertEdge.FiniteSigns.norm_upper
+    module: lean/Math/Analysis/SkewHilbert/SignNorm.lean
+    status: proved
+  - source: Section 4.1. A negative direction gives a strict lower bound on the same norm.
+    lean: HilbertEdge.FiniteSigns.norm_lower
+    module: lean/Math/Analysis/SkewHilbert/SignNorm.lean
+    status: proved
+  - source: Section 4.1. Conversion to bounds on the scaled deficit using proved enclosures for pi and log
+      two.
+    lean: HilbertEdge.FiniteSigns.decimals
+    module: lean/Math/Analysis/SkewHilbert/SignNorm.lean
+    status: proved
+  - source: Section 4.1. Opposite final signs and positive proper pivots in size 8.
+    lean: HilbertEdge.FiniteSigns.signs8
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Strict decimal inequalities in both numerical columns for size 8.
+    lean: HilbertEdge.FiniteSigns.row8
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Opposite final signs and positive proper pivots in size 32.
+    lean: HilbertEdge.FiniteSigns.signs32
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Strict decimal inequalities in both numerical columns for size 32.
+    lean: HilbertEdge.FiniteSigns.row32
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Opposite final signs and positive proper pivots in size 64.
+    lean: HilbertEdge.FiniteSigns.signs64
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Strict decimal inequalities in both numerical columns for size 64.
+    lean: HilbertEdge.FiniteSigns.row64
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Opposite final signs and positive proper pivots in size 128.
+    lean: HilbertEdge.FiniteSigns.signs128
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Strict decimal inequalities in both numerical columns for size 128.
+    lean: HilbertEdge.FiniteSigns.row128
+    module: lean/Math/Analysis/SkewHilbert/SignResults.lean
+    status: proved
+  - source: Section 4.1. Strict positivity and reality of a tested minor.
+    lean: HilbertEdge.FiniteSigns.minor_pos
+    module: lean/Math/Analysis/SkewHilbert/SignMinors.lean
+    status: proved
+  - source: Section 4.1. Sign tests imply all determinant assertions at the two decimal endpoints.
+    lean: HilbertEdge.FiniteSigns.signs_to_brackets
+    module: lean/Math/Analysis/SkewHilbert/SignMinors.lean
+    status: proved
+  - source: Historical discussion in Section 1
+    status: not-formalized
+    note: The attributions, earlier estimates and priority are literature and source questions. They are
+      not assumptions of the formal proof.
+  - source: Independent checks in Section 4.1
+    status: not-formalized
+    note: Interval elimination and the alternative series evaluations of pi and log two in Python are independent
+      of the Lean proof. The latter proves the finite inequalities and the determinant signs directly.
+acknowledgements: deandradep-byte (formal statement), dzako (proposed coefficient, reduction and first steps),
+  nixhound (order estimate).

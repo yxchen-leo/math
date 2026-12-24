@@ -1,0 +1,40 @@
+Sharp logarithmic bounds and oscillations in a dyadic product series
+Software and manuscript, version 1.2.0
+
+Copyright 2026 Chen Yanxi for the new material.
+The Lean development, computation programs, verification and build scripts,
+and workflow are licensed under the Apache License, Version 2.0 (LICENSE).
+Pre-existing notices and contributor credits are retained. The manuscript,
+its TeX sources and its PDF are excluded from the software license.
+Copyright 2026 Chen Yanxi. All rights reserved for the manuscript.
+
+This software includes modified material from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The original upstream notice is reproduced in lean/UPSTREAM-NOTICE.txt.
+The licensing description in that file refers to its upstream repository.
+The notices in the Lean sources identify individual contributors.
+
+MO94143. Hedonist asked the question. fedja suggested the base-two
+logarithm. sturdy4days proposed bounds for positive integers in
+issue 162214. The periodic profile is related to probabilistic counting by
+Flajolet and Martin.
+
+The worked example in Challenge.lean and Solution.lean restates the
+proposition submitted by Genbox using Claude Code (claude-sonnet-5-5).
+This edition supplies a proof under a new name.
+https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean#L19
+
+The public precursor is at
+https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143
+
+Changes in this edition include splitting the proof into modules, porting to
+Lean 4.35.0, adding independent paper statements and providing verification
+tools. The original contributors retain credit for their respective work.
+OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+
+Version 1.1.0 adds six comparisons, the full cluster interval and a sharper
+formal comparison. OpenAI Codex (gpt-6.3-astra) assisted with this revision.
+
+Version 1.2.0 adds proofs of the count models, the expansion and the
+Hermite calculation. OpenAI Codex (gpt-6.3-astra) assisted with the
+formalization, verification and revision.

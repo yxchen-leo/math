@@ -1,0 +1,119 @@
+\section{Two maxima of tableau counts}
+
+How many paths in a partition graph can end at the same diagram of size $n$?
+In the Young graph one adds a single box at each step. In the Schur graph
+one also requires the positive parts to remain distinct.
+We count paths from the empty diagram, with each edge of weight one.
+In the first case the number of paths is the number of standard Young tableaux,
+or equivalently the corresponding irreducible degree of the symmetric group.
+In the second it is the number of standard shifted tableaux.
+We use the normalizations of Duzhin and Vasilyev
+\cite[\S\S1.1--1.2 and 5.3]{DV}.
+
+For a partition $\lambda$ of $n$, let $\lambda'$ be its transpose.
+Write $S$ for the set of parts of a strict partition of $n$ and
+$\ell=|S|$. The two path counts are
+\begin{align}
+ f^\lambda&=\frac{n!}{H(\lambda)},&
+ H(\lambda)&=\prod_{(i,j)\in\lambda}
+   (\lambda_i-j+\lambda'_j-i+1),\label{eq:ordinary}\\
+ g^S&=\frac{n!}{\prod_{a\in S}a!}
+        \prod_{\substack{a,b\in S\\a>b}}\frac{a-b}{a+b}.
+        \label{eq:strict}
+\end{align}
+See \cite[(2.2)]{AE} and \cite[(1)]{DV}.
+We study the maxima
+\[
+ M_n=\max_{\lambda\vdash n} f^\lambda,\qquad
+ T_n=\max_{\sum_{a\in S}a=n} g^S .
+\]
+In particular, the diagrams at successive levels may be chosen independently.
+
+For $M_n$, Aggarwal and Elboim \cite[Theorem~1]{AE} proved that
+$n^{-1/2}\log(\sqrt{n!}/M_n)$ converges to a positive constant, with error
+$O(1/\log n)$. We give a series for this constant, improve the error
+bound, and compute the corresponding limit for $T_n$.
+
+\begin{theorem}\label{thm:max}
+Let $\{v\}=v-\lfloor v\rfloor$ and put $F(v)=\{v\}(1-\{v\})$. Define
+\begin{equation}\label{eq:coeff}
+ c_1=\log\pi,\quad
+ c_k=\log\frac{k^2}{k^2-1}\ \ (k\ge2),\qquad
+ I_k=\int_0^1 \pi\sin(\pi u)F(ku)\dd u .
+\end{equation}
+With
+\begin{equation}\label{eq:limits}
+ d=\sum_{k\ge1} c_k I_k,\qquad d_{\rm s}=\frac{d-2\log(2)/\pi}{\sqrt 2},
+\end{equation}
+we have, as $n\to\infty$ through the positive integers,
+\begin{align}
+ \log M_n&=\tfrac12\log(n!)-d\sqrt n+O(n^{1/4}),\label{eq:maxM}\\
+ \log T_n&=\tfrac12\log(n!)-\tfrac n2\log 2
+                 -d_{\rm s}\sqrt n+O(n^{1/4}).\label{eq:maxT}
+\end{align}
+\end{theorem}
+
+The series converges absolutely since $0\le F\le 1/4$ and
+$c_k=O(k^{-2})$. We obtain
+\[
+ d=0.70034234613444866567\ldots,\qquad
+ d_{\rm s}=0.18319096402555771645\ldots .
+\]
+Duzhin and Vasilyev \cite[\S5.3]{DV} reported fits of $0.700281$ and
+$0.182837$ from numerical experiments along greedy paths.
+The estimates \eqref{eq:maxM} and \eqref{eq:maxT} concern the maximum
+over the entire level. They leave open how closely a single greedy path
+can follow those maxima.
+
+The number of parts in a strict partition contributes to the passage
+from \eqref{eq:strict} to spin degrees. In Section~\ref{sec:maxima}
+we also determine the maximum of $e^{t\ell}g^S$ for fixed real $t$.
+In particular, the largest irreducible spin degree of the double cover of
+the symmetric group has logarithm
+$\tfrac12\log(n!)-d\sqrt{n/2}+O(n^{1/4})$.
+
+\par\noindent\textbf{Idea of the proof.}
+We work in the rotated coordinates of the variational study of Young
+diagrams \cite{LS,VK}. To see the effect of discreteness, compare
+the number of up steps in $k$ successive positions with its real-valued
+prediction $m$ from the smooth limiting shape. We prove a uniform
+formula for the logarithm of \eqref{eq:ordinary} in which the squared
+differences have the positive weights $c_k$ in \eqref{eq:coeff}.
+The calculation uses the logarithmic kernel of the Vershik--Kerov
+expansion \cite[\S2.4]{AE}. We average this kernel on unit squares
+and sum by parts on the integer lattice.
+
+Rounding a common height function simultaneously rounds every window
+count to $\lfloor m\rfloor$ or $\lceil m\rceil$. For these two integers
+the squared difference from $m$ is affine in the rounding error,
+with constant term $F(m)$. For an arbitrary boundary there is an
+additional nonnegative term, which controls differences of average
+heights on nested intervals. This control bounds the linear term
+uniformly in the boundary. After summing over the positions, the
+constant terms give the integrals $I_k$.
+
+For strict partitions we use an ordinary diagram of twice the size.
+The hook product of this diagram records $g^S$ together with a factor
+depending on $\ell$. We control $\ell$ by the same average-height
+estimates. In both graphs we correct the area of the rounded diagram
+by exchanging finitely many pairs of steps, with a uniform bound on
+the number of exchanges. This gives competitors at every sufficiently
+large level.
+
+\par\noindent\textbf{Organization.}
+Section~\ref{sec:boundary} relates the two hook products.
+Section~\ref{sec:energy} converts the logarithmic kernel to a sum over
+integer intervals. We estimate the sum from below in
+Section~\ref{sec:rounding} and construct diagrams of prescribed size in
+Section~\ref{sec:construct}. Section~\ref{sec:maxima} proves
+Theorem~\ref{thm:max} and the spin degree estimate.
+In Section~\ref{sec:words} we count local patterns by comparing the
+roundings of all prefixes of a word. Section~\ref{sec:eval} gives a
+rapidly convergent series and error bounds for numerical evaluation.
+
+\par\noindent\textbf{Conventions and notation.}
+All logarithms are natural. We use $N$ for the size of an ordinary
+diagram, with $N=2n$ when it comes from a strict partition of $n$.
+We write $L=\sqrt N$. Rows and columns start at $1$, and a step
+on $[i,i+1]$ has index $i\in\Z$. Constants in $O(\cdot)$ and
+$\ll$ are absolute unless a dependence is indicated.

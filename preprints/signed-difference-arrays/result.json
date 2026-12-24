@@ -1,0 +1,21 @@
+{
+  "slug": "signed-difference-arrays",
+  "title": "Reachability in signed difference arrays",
+  "short_title": "Reachability in signed difference arrays",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A description of attainable last-row residues under local changes of coefficients shows the limitations of prime-power congruences for divisor-function differences.",
+  "summary_zh": "刻画局部系数变化时可达的末行同余类，并给出除数函数差分的模幂方法所受的限制。",
+  "coverage": "独立选择符号放松了逐层绝对值条件。可达的同余类不保证整数等式成立。",
+  "references": {
+    "problem": "OEIS A361897"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/signed-difference-arrays/notes/01.md",
+    "materials": "preprints/signed-difference-arrays/materials.json"
+  }
+}

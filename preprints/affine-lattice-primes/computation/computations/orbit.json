@@ -1,0 +1,22 @@
+{
+  "rank_one": {
+    "partitions_of_eight": 1094,
+    "rejected_normalized_sevens": 287980
+  },
+  "ternary": {
+    "linear_group_size": 11232,
+    "stabilizer_size": 39,
+    "centered": 288,
+    "affine": 7776,
+    "normalized": {
+      "12": {
+        "checked": 490314,
+        "successful": 0
+      },
+      "13": {
+        "checked": 817190,
+        "successful": 312
+      }
+    }
+  }
+}

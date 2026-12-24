@@ -1,0 +1,53 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "单位面积三角形与 Erdős 352",
+      "bytes": 4563,
+      "sha256": "b8a1e97a3dc9baf61d5211db3a54de48753ecb7f10ef5aa4609404f51d3a677f"
+    },
+    {
+      "file": "02.md",
+      "title": "带权估计的另一条证明路线",
+      "bytes": 3494,
+      "sha256": "263317f88376d477bc3fe9e0e6be9ad4e6034661c24be5a988337950b0024c1d"
+    },
+    {
+      "file": "03.md",
+      "title": "面积超过 74 的平面可测集必含单位面积三角形吗",
+      "bytes": 15020,
+      "sha256": "013f64a0334b771f2a6285a3fb03266c98a03e7b0cbc23325e45da5c35774c69"
+    }
+  ],
+  "index": "856021fe4744613c6c607f671dd87fcbc77e3506a84a732f457169384a85fec6",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "876239bb713c2544aec0682d2d52478b11e647708c4bed47184a58b9d0b03265",
+    "lean": 6,
+    "module_headers": 0,
+    "bytes": 106720,
+    "imports": [
+      "FormalConjectures.ErdosProblems.«352»",
+      "OMAStatements.S_mo_218508"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "ALIASES.txt": "0b28ea34b5c8739237649bddceabc1c271769c818764693fc09bf89cc1979aad",
+      "INDEX.txt": "d0b2ec035c08faaebd1608816d8357bee61a1be3a3756b52619ae075f5130413",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/Erdos352.erdos_352/Erdos352.erdos_352.lean": "16a993d4c0e7895ee1c1b2b20e89c0775e5846d372447001573cff014756b936",
+      "Lean/local/GeoH1.lean": "9f43d5f7656e3b87562fec7d1f47e315ba6c6970ecfb3f5873d7f4aaaaf31032",
+      "Lean/local/GeoH2.lean": "68b8c4406e6cd4016edb7001cec2260c00c857f8d98ecda59c9189cdddde4639",
+      "Lean/local/GeoKernelFull.lean": "1638c39095f4ddad3435c892a888d1f8e9e826672dc57e6285b7ebb80530ec27",
+      "Lean/mo-218508.R3.lean": "523dd7102b3b5101507e61daf334b562f1a0306685cd8cb5be10865fa8048e49",
+      "Lean/mo-218508/mo-218508.lean": "3240ef51b7669bbece0dae98edf7d140aeb757e8cf400ed4164829133f2d1e0a",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "e6a62db6a7e06482c5dc45d5900ab393f3873c2b5e4b5ae628adee89fd91caa5"
+}

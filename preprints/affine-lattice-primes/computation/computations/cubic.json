@@ -1,0 +1,69 @@
+{
+  "2": {
+    "2": {
+      "residues": 8,
+      "proper_unions": 42
+    },
+    "3": {
+      "residues": 8,
+      "proper_unions": 50
+    }
+  },
+  "3": {
+    "2": {
+      "residues": 13,
+      "proper_unions": 2184,
+      "rejected_size": 12,
+      "normalized_sets": 490314,
+      "passed_line_filter": 0
+    },
+    "3": {
+      "residues": 14,
+      "proper_unions": 8502,
+      "rejected_size": 13,
+      "normalized_sets": 817190,
+      "passed_line_filter": 312
+    }
+  },
+  "max_absolute_minor": 92,
+  "checked_primes_at_least_five": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89
+  ],
+  "forced_independent_covers_on_first_13": {
+    "5": 2,
+    "7": 2,
+    "11": 4,
+    "17": 1
+  },
+  "partition_check": {
+    "2": {
+      "partitions": 265721,
+      "requiring_normal_test": 20
+    },
+    "3": {
+      "partitions": 797162,
+      "requiring_normal_test": 0
+    }
+  }
+}

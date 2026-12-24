@@ -1,0 +1,24 @@
+{
+  "slug": "coprime-prime-factor-sums",
+  "title": "Coprime integers with prescribed prime-factor sum",
+  "short_title": "Coprime integers with prescribed prime-factor sum",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For fixed D > 0 and 17/26 < σ ≤ 1, two-sided estimates count integers in [u, u^(1+σ)] coprime to x with prime factors summing to 2u with multiplicity, uniformly for large u and 1 ≤ x ≤ uᴰ.",
+  "summary_zh": "按重数计素因子。固定 D > 0 和 17/26 < σ ≤ 1，对充分大 u 和 1 ≤ x ≤ uᴰ，给出区间 [u, u^(1+σ)] 内与 x 互素、素因子和为 2u 的整数个数的统一双边估计。",
+  "coverage": "包含指定子题的存在性结论。数量级估计用书面解析论证，不能把子题的核验范围扩大到整条数列。",
+  "references": {
+    "problem": "OEIS A370500",
+    "pull_requests": [
+      303768
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/coprime-prime-factor-sums/notes/01.md",
+    "materials": "preprints/coprime-prime-factor-sums/materials.json"
+  }
+}

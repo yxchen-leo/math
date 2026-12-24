@@ -1,0 +1,32 @@
+Commutative equivalence of finite maximal binary codes
+Research draft of Chen Yanxi (陈彦熹), December 2026.
+
+New Lean and Python software in this directory is licensed under the
+Apache License, Version 2.0. See LICENSE. The manuscript, its source, PDF,
+and new expository prose are reserved by the author. No exclusive rights
+are claimed in mathematical facts, third-party content or upstream material.
+
+The files in lean/statements and lean/proofs are copies from the public
+Left to Solve project, lefttosolve2/open-math-agents, under Apache-2.0.
+The statement credits @592pmp4wyd-dot. The proof is the submission of
+@yxchen-leo using OpenAI Codex. It was merged in PR 349673, revision
+59592aee6d111de6db847554ce2061eb76d3d0f0. Upstream notices are reproduced
+in notices/left-to-solve-NOTICE.txt. See verification/guard.json for the
+statement revision used by the guard and verification/pull-status.json for
+the merged proof. The upstream files are preserved byte for byte.
+
+The Lean 4.35 files in lean/extended adapt the binary-code definitions
+and proofs, and include the generic packed coefficient lemmas. They add
+the prefix criterion, subcode classification, recursive construction
+and finite-alphabet lifting argument. CheckFamilies.lean verifies the
+expanded conclusions in terms of individual letter counts.
+CheckSubcodes.lean reproduces the original
+definitions and replaces the conjectural declaration by a verified
+negation, then checks the expanded supplementary claim. verify_lean.py
+can also produce a standalone Lean 4.33.1 version from the unmodified
+files by the exact transformation documented in the README.
+
+The citation and acknowledgments in paper/main.tex record the inspiration
+from Siyuan Li's work on the factorization conjecture, the problem source
+and the use of AI. The verification records are local snapshots, not
+an endorsement or a claim of priority. External works retain their terms.

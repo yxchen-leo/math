@@ -1,0 +1,2565 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=30mm,right=30mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,45,66}
+\definecolor{teal}{RGB}{9,92,113}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Spectra and restriction of tensors over commutative rings},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Tensor restriction over rings\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\linespread{1.12}
+\setlength{\parskip}{3.5pt plus .5pt minus 1pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage{graphicx}
+\newcommand{\K}{\mathbb K}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ct}{\mathfrak c}
+\newcommand{\spc}{\mathcal X}
+\newcommand{\M}{\mathcal M}
+\newcommand{\val}{\nu}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\fr}{\operatorname{Frac}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cp}[2]{#2^{\oplus #1}}
+\newcommand{\tp}[2]{#1^{\otimes #2}}
+\newcommand{\res}{\preceq}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ol}{\overline}
+\newcommand{\om}{\omega}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\slab}[1]{\par\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
+\newcommand{\pg}[2]{\newpage\slab{#1}{\noindent\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\stag}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}
+\begin{document}
+
+\thispagestyle{empty}
+\slab{TENSOR RESTRICTION \quad / \quad RESEARCH DRAFT \quad / \quad 17 DECEMBER 2026}
+{\noindent\color{ink}\LARGE\bfseries Spectra and restriction of tensors\\[3pt]
+over commutative rings\par}
+\medskip
+\noindent{\itshape Content ideals, bounded seminorms and the cost of tensor powers}\par
+\bigskip
+
+\noindent
+How many copies of one integral tensor are needed to obtain another
+by linear maps on the individual factors? Passing to a field loses the
+divisibility of entries. Even all bounded absolute values together can
+miss an obstruction at every positive tensor power.
+
+We give a comparison theorem for any commutative ring and any fixed
+tensor order at least two. Powers of the entry ideals determine when a
+finite conversion exists. Normalizing on the affine charts of the
+blowup of the source ideal then determines the exponential rate.
+
+For matrices the spectral points are precisely bounded multiplicative
+seminorms, evaluated by summing non-Archimedean singular values.
+For matrices and diagonal tensors over Noetherian rings we bound
+the loss above the exponential rate by a polynomial, in arbitrary
+characteristic. Over a discrete valuation ring the loss is either
+bounded or of square-root order. With $d$ independent parameters
+we exhibit exact costs of order $n^{d/2}$ at rate one.
+
+\medskip
+\noindent\IfFileExists{CriticalExample.pdf}{\includegraphics[width=\linewidth]{CriticalExample.pdf}}{%
+\begin{center}$P(t)=1+4t^2,\quad Q(t)=4t,\quad P(t)-Q(t)=(1-2t)^2.$\end{center}}
+\smallskip
+
+\noindent{\small
+For $A=\operatorname{diag}(1,\pi^2,\pi^2,\pi^2,\pi^2)$ and $B=\pi I_4$
+over a discrete valuation ring with uniformizer $\pi$, the rate is one.
+The minimum number of copies at power $n$ nevertheless grows on the
+order of $\sqrt n$. See Part IV for the calculation.
+
+\medskip
+\noindent
+These are mathematical proofs for review. The accompanying calculations
+check examples. No assertion of priority is made.}
+
+\pg{PART I \quad / \quad SETUP}{Restriction, direct sums and the cost function}
+
+Fix a nonzero commutative ring $R$ with identity and $d\ge2$. A tensor
+is a finite array with $d$ indices, equivalently an element of a
+tensor product of $d$ finite free $R$-modules with chosen bases. Write
+$T\res S$ if $T$ is obtained from $S$ by applying one $R$-linear map
+in each position. Matrices therefore use the order $B=UAV$ with
+rectangular $U,V$ allowed. All maps act over the specified ring.
+
+Use block direct sum $\oplus$ and the Kronecker product $\otimes$,
+grouping corresponding positions. After identifying mutually
+restricting tensors these operations give a commutative preordered
+semiring, with zero the zero tensors and unit the one-entry tensor
+$[1]$. We abbreviate the sum of $m$ copies of $T$ by $m\cdot T$.
+For source $A$ and target $B$ put
+\[
+ r_n(A,B)=\min\{m\ge 1:\ B^{\otimes n}\res m\cdot A^{\otimes n}\},
+              \qquad \min\varnothing=\infty .
+\]
+This convention assigns cost one to the zero target.
+
+\head{Spectral points}
+Write $\spc_d(R)$ for the functions $F$ to $\R_{\ge0}$ that are
+monotone for $\res$, additive for $\oplus$, multiplicative for
+$\otimes$, and satisfy $F([1])=1$. Thus $F(0)=0$. For tensors of the
+same format,
+\[
+           F(T+W)\le F(T)+F(W),
+           \qquad F(rT)=F([r])F(T).
+\]
+The first inequality follows by merging the two blocks in every factor.
+Each scalar satisfies $[r]\res [1]$. Hence $F(T)$ is at most the number
+of entries by expanding in the coordinate basis.
+
+\head{Relation to earlier work}
+We use Strassen's spectral theorem in the form of
+\cite[Theorem 1.1]{Vrana}. For field tensors see \cite{CVZ}.
+The arithmetic tensor geometry of \cite{ATG} motivates asking what
+arithmetic information a spectral point can retain. Here we change
+the allowed coefficient ring of the maps. No metric labels, height
+bound or conjectural inequality from that work is assumed.
+
+\pg{PART I \quad / \quad FINITE COST}{The obstruction before taking any limit}
+
+Let $\ct(A)$ denote the ideal generated by all entries of $A$, called
+its content. If $B\res A$ then $\ct(B)\subseteq\ct(A)$. Direct sum
+adds the two ideals and tensor product multiplies them.
+
+\begin{lem}\label{l:finite}
+The set of exponents of finite cost is
+\[
+         S(A,B)=\{n\ge1:\ \ct(B)^n\subseteq\ct(A)^n\}.
+\]
+If this set is nonempty, then
+\[
+      \rho_R(A,B)=\lim_{\substack{n\to\infty\\ n\in S(A,B)}}r_n(A,B)^{1/n}
+                    =\inf_{n\in S(A,B)}r_n(A,B)^{1/n}.
+\]
+\end{lem}
+\begin{proof}
+Necessity follows from content. For sufficiency, express each target
+entry as a finite linear combination of source entries at power $n$.
+One copy of the source supplies a chosen entry in a chosen output
+position times an arbitrary scalar, by coordinate selection and scaling.
+Take the direct sum over all contributions and merge blocks.
+
+Tensoring conversions gives $r_{n+k}\le r_n r_k$ for admissible
+exponents, so $S(A,B)$ is additive. Fix any $k$ in it. In every residue
+class modulo $k$ that occurs, take the least admissible representative
+$h$. Every sufficiently large admissible $n$ is $h+tk$ with one of
+these finitely many $h$. The bound $r_n\le r_h r_k^t$ proves the limit.
+\end{proof}
+
+In particular finite cost for every sufficiently large $n$ is
+equivalent to admissibility of two consecutive positive exponents.
+Indeed these generate an additive semigroup containing every large
+integer.
+
+\head{Why a pointwise test can fail}
+Over $\Q[x,y]$ take the matrix $A=(x^2\ \ y^2)$ and the scalar
+$B=[x^2+xy]$. The coefficient of $x^{2n-1}y$ in $(x^2+xy)^n$ is $n$.
+No monomial of that bidegree belongs to $(x^2,y^2)^n$, so $r_n=\infty$
+for every $n$. Nonetheless $F(B)\le F(A)$ for every spectral point,
+as follows from the ultrametric inequality on page 9. The ordinary
+rank over the fraction field is one for both.
+
+\pg{PART I \quad / \quad COMPARISON}{Normalization on the blowup of the content}
+
+Put $I=\ct(A)$ and fix any $h\in S(A,B)$. For each nonnilpotent
+entry $a$ of $A$ form
+\[
+ S_a=R[I/a]\subseteq R[1/a],\qquad
+ U_a=(A/a)^{\otimes h},\qquad V_a=B^{\otimes h}/a^h.
+\]
+Here $S_a$ is generated over the image of $R$ by the fractions $x/a$
+for $x\in I$. These are the usual affine charts of the blowup
+\cite[Tag \stag{052P}]{Stacks}. The entries of $V_a$ belong to $S_a$
+precisely because $\ct(B)^h\subseteq I^h$. The source $U_a$ has a
+unit entry, so every $F\in\spc_d(S_a)$ satisfies $F(U_a)\ge1$.
+
+\begin{thm}\label{th:chart}
+For all $R,d,A,B$ as above with $S(A,B)\ne\varnothing$,
+\[
+ \boxed{\displaystyle
+       \rho_R(A,B)=\max\left\{1,\
+       \sup_{a,F\in\spc_d(S_a)}
+        \left(\frac{F(V_a)}{F(U_a)}\right)^{1/h}\right\}.}
+\]
+The supremum runs over the indicated entries and then their chart
+spectra. If every entry is nilpotent, the answer is one.
+The expression is independent of the chosen admissible $h$.
+\end{thm}
+
+\begin{proof}[Lower bound]
+Any finite-cost conversion at exponent $n$ gives one at exponent
+$hn$ using $r_n^h$ copies. Divide the identity by $a^{hn}$ inside
+$R[1/a]$. Its normalized source and target belong to $S_a$, as do
+the coefficients of the linear maps. Thus
+\[
+                            F(V_a)^n\le r_n^h F(U_a)^n .
+\]
+Pass to the limit along the admissible exponents. If all entries of
+$A$ are nilpotent, their finite number implies that $I$ is nilpotent.
+Then $\ct(B)$ is also nilpotent and both powers eventually vanish.
+\end{proof}
+
+The converse occupies pages 5--8. It will be important to use the
+same bounded resource repeatedly when denominators are cleared. A
+new resource at every power could alter the exponential rate.
+
+\pg{PART I \quad / \quad STEP 1}{Spectral comparison for a unit entry}
+
+\begin{lem}\label{l:unit}
+If $U$ has an entry equal to $1$, then for every $V$ over the same ring
+\[
+             \rho_R(U,V)=\max\{1,\sup_{F\in\spc_d(R)} F(V)/F(U)\}.
+\]
+\end{lem}
+\begin{proof}
+The finite-cost condition is automatic. Let $\mathcal S$ be the
+subsemiring consisting of tensors with content $R$ and zero.
+The order on natural numbers is reflected by $m\mapsto m\cdot[1]$,
+by reduction to a residue field and a nontrivial matrix flattening.
+Every nonzero element $T$ of $\mathcal S$ satisfies both
+$T\res m\cdot[1]$ and $[1]\res l\cdot T$ for some finite $l,m$,
+by the entry argument on page 3. Thus $2$ is power universal in
+$\mathcal S$ and the Strassen theorem applies.
+
+Every spectral point $f$ on $\mathcal S$ extends uniquely to all
+tensors by
+\[
+                         F(T)=f([1]\oplus T)-1.
+\]
+It is nonnegative and monotone. For additivity compare
+$(1+T)+(1+W)$ with $1+(1+T+W)$ in semiring notation. For
+multiplicativity use
+\[
+             (1+T)(1+W)+2=(1+T)+(1+W)+(1+TW).
+\]
+These equations involve only sums or products of elements of
+$\mathcal S$ on the two sides. The formula agrees with $f$ on its
+domain.
+
+Let $C$ be the proposed right side. Fix $k\ge1$. Since $F(U)\ge1$,
+all these spectral points compare $1+V^k$ with
+$\lceil1+C^k\rceil\cdot U^k$ in the required direction. Strassen's
+theorem gives
+\[
+       V^{kn}\res (1+V^k)^n
+           \res 2^{o(n)}\lceil1+C^k\rceil^n\cdot U^{kn}.
+\]
+Here the extra factor means a positive integer of subexponential growth.
+Lemma~\ref{l:finite} gives $\rho_R(U,V)\le\lceil1+C^k\rceil^{1/k}$.
+Let $k$ increase. The other inequality is immediate from monotonicity.
+\end{proof}
+
+\pg{PART I \quad / \quad STEP 2}{Clearing denominators with their degrees}
+
+Let $L$ exceed the right side of Theorem~\ref{th:chart}.
+By Lemma~\ref{l:unit}, for some common positive integer $k$ and
+some integer $m\le L^{hk}$, each nonnilpotent entry $a$ has a chart
+conversion
+\[
+                      V_a^{\otimes k}\res m\cdot U_a^{\otimes k}.
+\]
+Indeed the limits hold for all sufficiently large $k$ and there are
+only finitely many charts. Extra copies can always be discarded.
+
+Write the map on leg $i$ as $P_i/a^{d_i}$ where $P_i$ is an $R$-matrix
+with entries in $I^{d_i}$. This is possible because a polynomial of
+degree at most $d_i$ in the fractions $x/a$ can be put over this
+denominator, using $a\in I$ to raise the degrees of its lower terms.
+There are only finitely many entries per map.
+
+Let $D=\sum_i d_i$. Clearing the two normalizing powers $a^{hk}$
+and the map denominators gives in $R[1/a]$
+\begin{equation}\label{eq:cleared}
+       a^D B^{\otimes hk}
+           =(P_1\otimes\cdots\otimes P_d)
+                 \big(m\cdot A^{\otimes hk}\big).
+\end{equation}
+The map tensor here acts on the $d$ legs, while the powers of arrays
+use the grouped Kronecker product.
+
+\head{Zero divisors}
+The finite list of differences in \eqref{eq:cleared} may be nonzero
+over $R$. A common power $a^s$ annihilates them all by localization.
+Multiply the first map by $a^s$ and replace $d_1$ by $d_1+s$.
+This proves the equality in $R$ itself, with the same ideal condition
+on every map.
+
+Increase the first degree further as needed to arrange one common
+$D\ge1$ for all entries. Include the nilpotent entries by choosing
+$D$ large enough that $a^D=0$ for them and using zero maps. The degree
+vectors $(d_1,\ldots,d_d)$ may still depend on $a$.
+
+The essential information retained by \eqref{eq:cleared} is
+$P_i\in\operatorname{Mat}(I^{d_i})$. Recording just the scalar $a^D$
+on the left would give no means to recover an integral conversion
+for the original target.
+
+\pg{PART I \quad / \quad STEP 3}{A reusable diagonal tensor}
+
+List the entries of $A$ as $a_1,\ldots,a_r$. For $N\ge0$ let $C_N$
+be the diagonal $d$-tensor whose entries on the diagonal are the
+monomials
+\[
+        a_1^{e_1}\cdots a_r^{e_r},\qquad
+           e_i\in\N,\quad \sum_i e_i=N .
+\]
+Include one position for each exponent vector, even for repeated or
+zero values. There are at most $(N+1)^r$ positions. We have
+\begin{equation}\label{eq:close}
+ C_N\res (N+1)^r\cdot A^{\otimes N},
+ \qquad B^{\otimes N}\res l_N\cdot C_N\quad\text{if }h\mid N
+\end{equation}
+for some finite $l_N$. The first statement uses a separate copy to
+select each monomial. The second is Lemma~\ref{l:finite} for one
+copy-exponent, since $\ct(C_N)=I^N$.
+
+Take the $t$-th tensor power of \eqref{eq:cleared} for a fixed entry
+$a$. Now the map on leg $i$ has entries in $I^{td_i}$. It can be
+written as a sum of at most $(td_i+1)^r$ matrices over $R$ each
+multiplied by one monomial of degree $td_i$. To see this, express
+every entry in the same list of ideal generators and group by generator,
+irrespective of the exponentially large size of the matrices.
+
+Expand over the $d$ legs. Each term is a degree-$tD$ monomial times
+a linear image of $m^t\cdot A^{\otimes hkt}$. The number of terms
+is bounded by $(tD+1)^{rd}$. In particular for any degree-$(N-tD)$
+monomial $w$ with $N\ge tD$ we obtain
+\[
+ w a^{tD} B^{\otimes hkt}
+       \res (tD+1)^{rd}m^t \cdot (C_N\otimes A^{\otimes hkt}).
+\]
+Indeed multiplying any of the scalar monomials by $w$ selects a
+diagonal entry of $C_N$. Use independent copies for these terms and
+merge their images to form the sum. This step does not divide by any
+element of $R$.
+
+\pg{PART I \quad / \quad STEP 4}{Reusing the same tensor}
+
+Take $N$ to be the least multiple of $h$ at least $r(tD-1)+1$.
+Then $N\ge tD$ and $N=O(t)$ with $h,k,D,r$ fixed. By the pigeonhole
+principle every degree-$N$ monomial contains a factor $a^{tD}$ for
+one of the $r$ entries. Apply page 7 to that entry, then take the
+direct sum over all positions of $C_N$. This gives
+\begin{equation}\label{eq:reuse}
+ C_N\otimes B^{\otimes hkt}
+        \res K_t m^t\cdot(C_N\otimes A^{\otimes hkt}),
+         \qquad K_t=(N+1)^r(tD+1)^{rd}.
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:chart}]
+Fix $t$. Tensoring \eqref{eq:reuse} with the remaining input factors
+and iterating it $j$ times yields
+\[
+ C_N\otimes B^{\otimes hktj}
+   \res (K_t m^t)^j\cdot(C_N\otimes A^{\otimes hktj}).
+\]
+Use \eqref{eq:close} once at each end. The same auxiliary tensor
+passes through all $j$ conversions, so its initial and final costs
+are paid only once. We obtain
+\[
+      r_{N+hktj}(A,B)\le l_N(N+1)^r(K_t m^t)^j .
+\]
+All exponents here are admissible since $h$ divides $N$.
+Let $j\to\infty$ and use Lemma~\ref{l:finite}. Then
+\[
+            \rho_R(A,B)\le (K_t m^t)^{1/(hkt)}
+                  \le K_t^{1/(hkt)} L .
+\]
+As $K_t$ grows only polynomially in $t$, the first factor tends to
+one. Let $L$ decrease to the claimed bound.
+\end{proof}
+
+\head{What was needed}
+Each affine chart provided maps over a ring in which the normalized
+source has a unit entry. Clearing denominators kept track of the
+corresponding ideal powers. Finally a finite diagonal tensor absorbed
+these powers. There is no assumption that a common tensor factor or
+a direct-sum multiplicity can be cancelled in the restriction order.
+
+\pg{PART II \quad / \quad SCALARS}{A spectral point chooses a seminorm}
+
+Write $\M(R)$ for the multiplicative seminorms $\val:R\to[0,1]$ with
+$\val(0)=0$, $\val(1)=1$ and
+$\val(x+y)\le\max(\val(x),\val(y))$. This is the non-Archimedean
+spectrum of the ring with the trivial norm. We give both $\M(R)$ and
+$\spc_d(R)$ the topology of pointwise convergence.
+
+\begin{lem}\label{l:scalar}
+For each $F\in\spc_d(R)$ the map $\val(r)=F([r])$ belongs to $\M(R)$.
+If $X,Y$ have the same format, then
+\[
+          |F(X)-F(Y)|\le F(X-Y)
+                        \le\sum_{\alpha}\val(X_\alpha-Y_\alpha).
+\]
+\end{lem}
+\begin{proof}
+Boundedness, normalization, multiplication and ordinary subadditivity
+follow from page 2. Since $-1$ is a unit, its value is one. Expanding
+$(x+y)^n$ and bounding all binomial coefficients by one gives
+\[
+       \val(x+y)^n\le(n+1)\max(\val(x),\val(y))^n.
+\]
+Taking roots proves the strong triangle inequality. Apply the sum
+inequality on page 2 twice, and expand the difference entry by entry,
+to get the displayed estimates.
+\end{proof}
+
+For the example on page 3 this implies
+$\val(x^2+xy)\le\max(\val(x)^2,\val(y)^2)$, while either entry of
+the source can be selected by restriction. Thus every such point
+passes the test despite the ideal obstruction.
+
+\head{The field attached to a point}
+The support $\mathfrak p=\ker\val$ is prime. Entrywise reduction modulo
+$\mathfrak p$ identifies arrays of the same value whenever the entries
+agree after reduction. Hence $F$ descends to $R/\mathfrak p$. Maps
+over the quotient may be lifted entry by entry, so restriction is still
+monotone. On $K=\fr(R/\mathfrak p)$ put
+\[
+    |a/b|=\val(a)/\val(b),\qquad
+    \widehat F(T)=F(cT)/|c|
+\]
+where $c\ne0$ clears denominators. Multiplicativity on scalar tensors
+makes this independent of the choice of $c$.
+
+\pg{PART II \quad / \quad CHANGE OF RING}{Why bounded coefficients suffice}
+
+The function $\widehat F$ on arrays over $K$ is homogeneous with
+respect to $|\cdot|$, additive on direct sums, subadditive on ordinary
+sums, and multiplicative on products. Clear common denominators in
+each identity to see this. It is monotone for maps with coefficients in
+$R/\mathfrak p$. The following observation extends that monotonicity.
+
+\begin{lem}\label{l:unitball}
+If a matrix $M$ with entries in $K$ of absolute value at most one
+acts on a single leg of $T$, then $\widehat F(MT)\le\widehat F(T)$.
+\end{lem}
+\begin{proof}
+List the entries as $z_1,\ldots,z_l$ and write $M=\sum z_i E_i$ in
+matrix units. Group the expansion of the Kronecker power by the
+number of occurrences of each entry. This gives
+\[
+         M^{\otimes n}=\sum_{|\alpha|=n} z^\alpha M_\alpha ,
+\]
+where $M_\alpha$ is an integral matrix, the sum of the corresponding
+products of matrix units. Its coefficients act via the prime subring,
+so its dimensions and coefficient sizes cost nothing in the restriction
+order. There are at most $(n+1)^l$ such matrices. Consequently
+\[
+ \widehat F(MT)^n
+ \le\sum_{|\alpha|=n}|z^\alpha|\widehat F(M_\alpha T^{\otimes n})
+ \le(n+1)^l\widehat F(T)^n.
+\]
+Take $n$-th roots and let $n$ tend to infinity.
+\end{proof}
+
+Apply the lemma successively to all legs. The estimate of
+Lemma~\ref{l:scalar} holds over $K$ as well, with $\val$ replaced by
+the absolute value. For each fixed format it bounds the change by the
+number of entries times the largest entrywise error. Hence $\widehat F$
+extends uniquely to arrays over the completion $\widehat K$.
+Matrices over the closed unit ball can be approximated by matrices
+over $K$ with the same bound. Polynomial operations on arrays are
+continuous, so all identities and inequalities persist in the limit.
+
+This argument uses finiteness of the list of coefficients in each
+map. The number of words in the full expansion could be exponential,
+but coefficients commute and only their multiplicities matter.
+
+\pg{PART II \quad / \quad THE FIBER}{What remains after choosing the coefficients}
+
+Let $\cO_\val$ denote the closed unit ball in the completion of
+$\fr(R/\ker\val)$, with its canonical map from $R$.
+
+\begin{thm}\label{th:fiber}
+Pullback from $\cO_\val$ is a bijection from the spectral points of
+order $d$ there with scalar values equal to the absolute value, to
+the spectral points of order $d$ on $R$ with scalar values $\val$.
+\end{thm}
+\begin{proof}
+Pages 9--10 give the extension in one direction. For uniqueness let
+$T$ be a tensor over the unit ball whose entries already lie in $K$.
+A common denominator $c\in R/\ker\val$ has positive absolute value,
+and the value of any extension at $T$ is forced by that of $cT$.
+Tensors of this kind are dense in every format. The difference
+estimate for the unit ball forces equality on its completion.
+\end{proof}
+
+\head{Trivial absolute values}
+If $\val$ is one off its support, the completed field and its unit
+ball both equal the fraction field of the quotient. Thus this fiber
+is exactly the usual field spectrum. This includes pullback from a
+residue field at a maximal ideal.
+
+\head{Matrices versus higher tensors}
+For matrices we will see that each fiber contains exactly one point.
+For higher order each fiber contains a point for every
+nontrivial bipartition of the legs, obtained by flattening to a matrix
+and using that same seminorm. Indeed a direct sum flattens to a block
+sum with some additional zero positions, and products flatten to
+Kronecker products up to permutations. Local maps act by a left and
+a right matrix on the flattening.
+
+These choices can differ. Over any ring take the order-three tensor
+\[
+                   T=\sum_{i=1}^m e_i\otimes e_i\otimes 1 .
+\]
+Flattening the first leg against the other two gives value $m$.
+Flattening the last leg gives value one. The general result describes
+the fibers by a change of coefficient ring and leaves their finer
+structure in orders three and above open.
+
+\pg{PART III \quad / \quad MATRICES}{A formula from minors}
+
+Given $\val\in\M(R)$ and a finite matrix $A$, take its image in
+$\cO_\val$. Choose an entry of largest nonzero absolute value,
+permute it into the first position and clear its row and column.
+All quotients needed for elimination lie in the unit ball, and all
+operations are invertible there. The ultrametric inequality ensures
+that no remaining entry has greater absolute value than the pivot.
+Iterating gives a diagonal matrix with nonincreasing pivot sizes
+$s_1\ge s_2\ge\cdots$, padded by zeros.
+
+Let $\Delta_j(A)$ be the largest $\val$-value of any $j$-rowed
+minor, with $\Delta_0=1$ and an empty maximum taken as zero. By
+Cauchy--Binet, $\Delta_j$ cannot increase under left or right
+multiplication by a unit-ball matrix. Invertible operations with
+integral inverse preserve it, giving
+\[
+        \Delta_j(A)=s_1\cdots s_j,\qquad
+        s_j=\begin{cases}
+         \Delta_j(A)/\Delta_{j-1}(A)&\Delta_{j-1}(A)>0,\\
+         0&\text{otherwise}.
+        \end{cases}
+\]
+These values are independent of all choices.
+
+\begin{thm}\label{th:matrix}
+For every nonzero commutative ring $R$, restriction to scalars gives
+a homeomorphism $\spc_2(R)\to\M(R)$. The inverse sends $\val$ to
+\[
+                         F_\val(A)=\sum_{j\ge1}s_j(A).
+\]
+\end{thm}
+
+\begin{proof}[Proof of uniqueness]
+Theorem~\ref{th:fiber} and diagonalization force the formula by
+additivity. A zero row or column can be inserted or removed by
+restriction in both directions. The nonzero diagonal positions are
+direct sums of one-entry matrices.
+\end{proof}
+
+The formula uses a sum, even though the absolute value of each pivot
+obeys the strong triangle inequality. Taking only the greatest pivot
+size would violate additivity on block sums. The product rule for
+minors alone also does not immediately imply that all individual
+$s_j$ are monotone. We establish that next.
+
+\pg{PART III \quad / \quad APPROXIMATION}{Singular values and rank distance}
+
+For matrices over $\widehat K$ let $\|A\|_\infty$ be the maximum
+entrywise absolute value. Left and right multiplication by integral
+matrices are contractions by the strong triangle inequality.
+
+\begin{lem}
+For each $j\ge1$ and each integral matrix $A$,
+\[
+        s_j(A)=\inf_{\rk C<j}\|A-C\|_\infty ,
+\]
+where the approximants $C$ may have entries in the entire field.
+\end{lem}
+\begin{proof}
+Both sides are invariant under the invertible operations on page 12.
+Assume $A$ diagonal. Keeping the first $j-1$ entries proves the upper
+bound. If $s_j>0$, the restriction of $C$ to the first $j$ input
+coordinates has nonzero kernel. Scale a kernel vector $u$ so its
+largest absolute coordinate is one. Then
+\[
+        \|A-C\|_\infty\ge\|(A-C)u\|_\infty
+            =\|Au\|_\infty\ge s_j .
+\]
+The lower bound when $s_j=0$ is automatic.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:matrix}]
+A factorization $B=UAV$ yields $s_j(B)\le s_j(A)$ by using $UCV$
+as the approximant. The diagonal forms of a direct sum and a
+Kronecker product list respectively the union and all pairwise
+products of the pivot sizes. Thus the proposed functions are
+monotone, additive, multiplicative and normalized.
+
+Restriction to scalars is continuous by definition. Conversely the
+$\Delta_j$ are continuous functions of $\val$ since each is the
+maximum of a finite list of evaluations. The quotient formula is
+continuous when the denominator is positive. At zero denominators
+use $s_j^j\le\Delta_j$, proving continuity there as well.
+\end{proof}
+
+\head{Support on the integers}
+Over $\Z$ a seminorm is either trivial off zero or has
+$\val(n)=t^{v_p(n)}$ on nonzero integers for one prime $p$ and
+$0\le t<1$, with $0^0=1$. Indeed two distinct primes of value below
+one would violate Bezout's identity. Unique factorization gives the
+assertion. The endpoints $t=0,1$ give ranks modulo $p$ and over $\Q$.
+
+\pg{PART III \quad / \quad RANK FUNCTIONS}{A further block inequality}
+
+Sylvester matrix rank functions are normalized at the unit, vanish
+at zero, are additive on block sums, satisfy the rank bound for
+matrix products, and have a lower bound on block triangular matrices
+\cite{JL}. Tensor multiplicativity forces the latter inequality even
+though we did not impose it.
+
+\begin{cor}\label{cor:sylv}
+The Kronecker-multiplicative Sylvester matrix rank functions on a
+commutative ring are exactly the $F_\val$ of Theorem~\ref{th:matrix}.
+\end{cor}
+\begin{proof}
+The Sylvester product bound makes the function monotone under
+two-sided factorization. Thus one direction follows from the theorem.
+For the other, the only point still to prove is
+\[
+      F_\val\begin{pmatrix}A&C\\0&B\end{pmatrix}
+                            \ \ge\ F_\val(A)+F_\val(B).
+\]
+Denote the matrix on the left by $T$, and let $S=A\oplus B$.
+For each $j$ the largest absolute $j$-minor of $S$ is a product
+of minors of $A,B$ whose sizes sum to $j$. Choosing the same rows
+and columns in $T$ gives the same determinant. Therefore
+$\Delta_j(T)\ge\Delta_j(S)$ for all $j$.
+
+For any list of decreasing nonnegative pivot sizes and $u>0$ we have
+\[
+ \sum_i\log_+(s_i/u)
+       =\log\max_{j\ge0}\frac{\Delta_j}{u^j},
+       \qquad \log_+(0)=0 ,
+\]
+where $\log_+(v)=\max(0,\log v)$ for $v>0$.
+The maximizing prefix consists of those $s_i>u$.
+Integrate this inequality of prefix expressions over $u\in(0,1)$,
+using $\int_0^1\log_+(s/u)\,du=s$ for $0\le s\le1$.
+This proves the desired sum inequality.
+\end{proof}
+
+For a discrete valuation ring with uniformizer $\pi$, each nonzero
+element is a unit times $\pi^e$. All spectral points on matrices
+therefore have the form $F_t(A)=\sum t^{e_i}$ where the $e_i$ are
+the exponents of the nonzero Smith entries. Every $t\in[0,1]$
+occurs. See also \cite{VP} for the usual $p$-adic interpretation of
+Smith exponents as singular numbers.
+
+\pg{PART III \quad / \quad DENSITY}{Approximating a seminorm by discrete valuations}
+
+\begin{lem}\label{l:density}
+If $S$ is Noetherian and $a$ is a nonzerodivisor, then the points
+$\val\in\M(S)$ with $\val(a)>0$ are dense.
+\end{lem}
+\begin{proof}
+Fix a point with support $\mathfrak p$. Pass to the domain
+$T=S/\mathfrak q$ where $\mathfrak q\subseteq\mathfrak p$ is a
+minimal prime. The image of $a$ is nonzero since a nonzerodivisor
+avoids all minimal primes. Write $P=\mathfrak p/\mathfrak q$.
+
+If the seminorm is one off its support and $P=0$, there is nothing
+to prove. If it is one off a nonzero $P$, choose a DVR of
+$\fr T$ dominating $T_P$ \cite[Tag \stag{00PH}]{Stacks}.
+For its additive valuation $w$, the functions $\exp(-s w)$ converge
+pointwise to the given seminorm as $s\to\infty$, with value zero
+at the zero element.
+
+Otherwise choose $z\in T$ with $0<\val(z)<1$. Normalize the additive
+value $v=\log\val/\log\val(z)$ so $v(z)=1$, with $v(0)=+\infty$.
+A prescribed neighborhood can be met by imposing finitely many
+strict rational bounds on values $v(x)$, using only lower bounds at
+infinity and omitting negative lower bounds. For $n\ge0$ and $m>0$
+encode these bounds by adjoining to $T$ the respective fractions
+\[
+   x^m/z^n\quad\text{for }v(x)>n/m,\qquad
+   z^n/x^m\quad\text{for }v(x)<n/m .
+\]
+All denominators lie outside $P$. Thus the given seminorm is defined
+on this finitely generated subring of $T_P$ and is at most one there.
+All the displayed fractions and $z$ have value strictly below one.
+
+Localize this Noetherian domain at the prime of elements of seminorm
+less than one. It is not a field since $z$ is nonzero in its maximal
+ideal. Choose a DVR of its fraction field dominating it. Its valuation
+$w$, normalized by $w(z)=1$, satisfies all the strict rational bounds.
+The seminorm $\val(z)^{w(\cdot)}$, pulled back to $S$, lies in the
+neighborhood and does not kill $a$.
+\end{proof}
+
+\pg{PART III \quad / \quad THE BASE RING}{A formula without charts for Noetherian matrices}
+
+\begin{thm}\label{th:noeth}
+For matrices over a nonzero commutative Noetherian ring with at least
+one admissible power,
+\[
+       \rho_R(A,B)=\max\left\{1,\
+       \sup_{\substack{\val\in\M(R)\\ F_\val(A)>0}}
+                    \frac{F_\val(B)}{F_\val(A)}\right\}.
+\]
+An empty supremum contributes zero.
+\end{thm}
+\begin{proof}
+The lower bound follows by applying each spectral point to every
+conversion. For the converse use a chart of Theorem~\ref{th:chart}.
+Its ring $S_a$ is Noetherian, being finitely generated over the image
+of $R$. The element $a$ is a nonzerodivisor there, since $S_a$ is a
+subring of $R[1/a]$.
+
+By Theorem~\ref{th:matrix} the chart ratio is continuous in the
+seminorm, including at the boundary where $a$ has value zero. The
+denominator is at least one. By Lemma~\ref{l:density} it suffices
+to take the supremum over seminorms $\eta$ with $\eta(a)>0$.
+Restrict one such seminorm to $R$, calling the result $\val$.
+The identity $a^h U_a=A^{\otimes h}$ holds in the chart, and similarly
+for the target. By multiplicativity and the minor formula on the
+original entries,
+\[
+       \left(\frac{F_\eta(V_a)}{F_\eta(U_a)}\right)^{1/h}
+                     =\frac{F_\val(B)}{F_\val(A)} .
+\]
+Now apply Theorem~\ref{th:chart}.
+\end{proof}
+
+\head{Scope of the test}
+To decide if a subexponential number of copies suffices at every
+large exponent one must check two things. Two consecutive powers
+must satisfy the ideal inclusion of page 3, and all the displayed
+ratios must be at most one. In a domain it suffices in the ratio test
+to use the trivial norm and positive real rescalings of discrete
+valuations on its fraction field nonnegative on the ring. Indeed the
+domain version of the proof on page 15 approximates every seminorm
+by such points, and we need continuity only where $F_\val(A)>0$.
+
+\pg{PART III \quad / \quad BOUNDARIES}{An example of rank two in the value group}
+
+The Noetherian hypothesis in Theorem~\ref{th:noeth} cannot be dropped
+in general, even for diagonal matrices with equal content.
+
+Let $K=k((u))((a))$ and take the value $v$ given by the lowest
+$a$-exponent followed by the lowest $u$-exponent of its leading
+coefficient. Use lexicographic order on $\Z^2$. Let $R$ be the
+valuation ring. Then $v(a)=(1,0)$, $v(u)=(0,1)$, and $a/u^m\in R$
+for every $m\ge1$. The strictly increasing chain of ideals
+$(a)\subsetneq(a/u)\subsetneq(a/u^2)\subsetneq\cdots$ proves
+that $R$ is not Noetherian.
+
+Put
+\[
+           A=\operatorname{diag}(a,au),\qquad
+           B=\operatorname{diag}(a,a).
+\]
+Every bounded multiplicative seminorm on $R$ satisfies
+$\val(a)=\val(au)$. If $\val(u)=1$ this follows directly. Otherwise
+$\val(a)\le\val(u)^m$ for every $m$, so both are zero. All matrix
+spectral points on $R$ consequently give $F(A)=F(B)$.
+
+Yet $r_n=2^n$. Cancel $a^n$ from the proposed matrix factorization
+in the domain. Modulo the maximal ideal, the normalized source has
+rank one and the normalized target rank $2^n$. This gives the lower
+bound. A single selected unit entry of the normalized source
+supplies one diagonal target entry, giving the upper bound.
+Here the single chart from $a$ already reveals the obstruction,
+because normalization replaces the pair by
+$\operatorname{diag}(1,u)$ and $I_2$.
+
+\head{A simpler case in every order}
+If $R$ is a domain and $I=\ct(A)$ is nonzero principal with generator
+$c$, admissibility of one exponent implies $B/c$ has entries integral
+over $R$. Indeed for each entry $b$ we have $(b/c)^h\in R$.
+If $R$ is integrally closed then $c$ divides all entries of $B$.
+Cancel $c$ and apply the unit-content argument of page 5. A literal
+unit entry is unnecessary here because Lemma~\ref{l:scalar} forces
+$F(A/c)\ge1$ whenever the entries generate the unit ideal.
+
+\pg{PART IV \quad / \quad LOCAL COST}{An exact counting problem}
+
+Over a discrete valuation ring with uniformizer $\pi$, reduce two
+nonzero matrices $A,B$ to Smith form. Write $a_i,b_j$ for their
+exponents, omitting zero entries of the diagonal. The result also
+applies over \emph{any domain} to diagonal tensors of fixed order
+$d\ge2$ whose nonzero diagonal entries are powers of a single nonzero
+nonunit $\pi$, up to units. Put
+\[
+                   P(x)=\sum_i x^{a_i},\qquad Q(x)=\sum_j x^{b_j}.
+\]
+Assume $\min_i a_i\le\min_j b_j$, the condition for finite cost.
+For a polynomial $H$ with nonnegative coefficients write
+\[
+       Z_H(n,k)=\sum_{j=0}^k [x^j]H(x)^n,\quad
+       D_n(P,Q)=\max_{k:\ Z_P(n,k)>0}\frac{Z_Q(n,k)}{Z_P(n,k)} .
+\]
+Take $Z_H(n,k)=0$ when $k<0$.
+
+\begin{prop}\label{p:count}
+For all the pairs above, the exact cost is $r_n=\lceil D_n(P,Q)\rceil$.
+\end{prop}
+\begin{proof}
+Exponents add under tensor product. Thus $Z_H(n,k)$ counts the
+diagonal entries of exponent at most $k$. Flatten groups of legs into
+two nonempty blocks and remove zero rows and columns. A conversion
+using $m$ copies gives a matrix factorization $U D V$ through the
+source diagonal $D$ repeated $m$ times.
+
+Select the rows and columns of the $s=Z_Q(n,k)$ target entries
+of exponent at most $k$. Multiply rows to make this block $\pi^k I_s$.
+Discard the terms of the factorization through exponents greater than
+$k$. The remaining matrix is $\pi^k(I_s-\pi C)$ with $C$ over $R$.
+Its determinant is nonzero, since $\det(I_s-\pi C)$ is one modulo the
+proper ideal $(\pi)$ and $R$ is a domain. Its rank over the fraction
+field is therefore $s$, while at most $mZ_P(n,k)$ positions remain.
+
+Conversely suppose $mZ_P(n,k)\ge Z_Q(n,k)$ for every $k$. Sort the
+source list repeated $m$ times and the target list in increasing
+order. The $j$-th source entry then divides the $j$-th target entry.
+Select the matched positions in every leg and insert the remaining
+factors on one leg. This realizes the conversion in every order.
+\end{proof}
+
+The next result treats real nonnegative coefficients and compares
+convolution powers. For related questions on stochastic domination
+and catalytic majorization see \cite{AN}.
+
+\pg{PART IV \quad / \quad SHARP ESTIMATE}{The constant and square-root alternatives}
+
+Let $P,Q$ be nonzero polynomials with nonnegative real coefficients.
+Write $m_H$ for the smallest exponent of $H$ and $\mu_H=H'(1)/H(1)$.
+Assume $m_P\le m_Q$ and set
+\[
+               \theta=\sup_{0<t\le1} Q(t)/P(t).
+\]
+This is finite and positive, with a well-defined limiting ratio at zero.
+
+\begin{thm}\label{th:sharp}
+With constants allowed to depend on $P,Q$ but independent of $n$,
+\[
+ D_n(P,Q)\asymp
+ \begin{cases}
+    \sqrt n\,\theta^n & Q=q x^b,\quad m_P<b<\mu_P,\\
+    \theta^n & \text{in every other case}.
+ \end{cases}
+\]
+When $Q$ is a monomial in the first case, the leading constant,
+including its dependence on the lattice residue, is given on page 24.
+\end{thm}
+
+\head{Lower bound and reductions}
+At any $0<t<1$,
+\[
+         (1-t)\sum_{k\ge0}Z_H(n,k)t^k=H(t)^n.
+\]
+Thus $D_n\ge\theta^n$ by taking the supremum and using continuity
+at the endpoints. Cancel the common factor $x^{m_P}$ in both
+polynomials, simply shifting the two lists of thresholds by $nm_P$.
+We can and will assume $P(0)>0$. Replacing $P$ by $\theta P$
+divides $D_n$ by $\theta^n$. For the upper bounds we may assume
+$Q(t)\le P(t)$ on $[0,1]$ with maximal ratio one. If $P$ is constant,
+the maximum ratio of prefix sums is $Q(1)^n/P(1)^n$, as asserted.
+
+\head{Two ranges of thresholds}
+The small thresholds $0\le k\le\varepsilon n$ require a uniform
+argument because the tilted variance can go to zero and there can be
+gaps in the support. We first treat them by counting weighted words.
+For the other thresholds a uniform lattice estimate is sufficient.
+Separating these two calculations avoids imposing any restriction
+on common divisors of the positive exponents.
+
+\pg{PART IV \quad / \quad SMALL THRESHOLDS}{Controlling the first differing coefficient}
+
+Assume $Q\le P$ on $[0,1]$ and $P(0)>0$. We show that
+$Z_Q(n,k)\le C_* Z_P(n,k)$ whenever $0\le k\le\varepsilon n$, for
+suitable constants $C_*,\varepsilon>0$.
+
+If $Q(0)<P(0)$, take $u\in(0,1)$ with $Q(u)<P(0)$ and then
+$\varepsilon$ small enough that $Q(u)u^{-\varepsilon}\le P(0)$.
+Now $Z_Q(n,k)\le u^{-k}Q(u)^n\le P(0)^n$. If $P=Q$ the claim is
+immediate. Otherwise suppose the constants coincide. Let $j$ be the
+first differing coefficient and write
+\[
+  P=C+p_jx^j+\cdots,\qquad Q=C+\sum_{i\ge j}q_i x^i,\quad
+                      p_j>q_j,\qquad\deg C<j.
+\]
+The inequality of coefficients follows from the inequality of values
+near zero. Choose $0<u<1$ with $\beta=\sum_{i\ge j}q_i u^{i-j}<p_j$.
+If $\beta=0$, the conclusion follows coefficientwise.
+
+\head{Case with a positive degree in $C$}
+Fix $d_0>0$ with $c_{d_0}>0$. A word of length $l$ is a sequence of
+degrees, with weight the product of their coefficients. Its cost is the
+sum of those degrees. The total weight of words of cost at most $s$
+is $Z_C(l,s)$.
+
+Take $m\le k/j$, $l=n-m$, $s\le k$. Changing one zero to $d_0$ in
+a word of cost at most $s-d_0$ gives a word of cost at most $s$.
+There are at least $l-k\ge n/2$ choices for the zero when $\varepsilon$
+is small, and at most $k/d_0$ reverse choices. Counting with the
+weight change $c_{d_0}/c_0$ proves
+\[
+       Z_C(l,s-d_0)
+            \le\frac{2c_0 k}{c_{d_0}d_0 n} Z_C(l,s)
+            \le u^{d_0} Z_C(l,s)
+\]
+by decreasing $\varepsilon$ further. Consequently, for every integer
+$L\ge0$,
+\begin{equation}\label{eq:rare}
+           Z_C(l,s-L)\le u^{L-d_0+1} Z_C(l,s),
+\end{equation}
+by iterating $\lfloor L/d_0\rfloor$ times and using monotonicity.
+
+\pg{PART IV \quad / \quad SMALL THRESHOLDS}{Summing the exceptional letters}
+
+Group the words for $Q$ by the set of their $m$ positions of degree at
+least $j$. For fixed degrees $i_1,\ldots,i_m\ge j$ in those positions,
+put $L=\sum_{\alpha=1}^m(i_\alpha-j)$. The remaining $n-m$ letters
+are counted with threshold $k-jm-L$. Use \eqref{eq:rare} with
+$s=k-jm$, sum the weights and obtain
+\begin{align*}
+  Z_Q(n,k)
+  &\le u^{1-d_0}\sum_{m\le k/j}\binom nm
+                       \beta^m Z_C(n-m,k-jm)\\
+  &=u^{1-d_0} Z_{C+\beta x^j}(n,k)
+    \le u^{1-d_0} Z_P(n,k).
+\end{align*}
+The last inequality is coefficientwise. This calculation permits a
+gap between two successive degrees of the common part $C$.
+
+\head{Case of constant $C=c_0$}
+Here there is no common positive letter to change. Put $M=\lfloor k/j\rfloor$.
+For words with $m$ nonzero letters use $L\le k-jm$, and bound their
+weight by inserting $u^L$ and paying $u^{-(k-jm)}$. This gives
+\[
+      Z_Q(n,k)\le\sum_{m=0}^M T_m,\qquad
+      T_m=\binom nm c_0^{n-m}\beta^m u^{-(k-jm)}.
+\]
+By taking $\varepsilon$ sufficiently small we have, for every
+$1\le m\le M$,
+\[
+             \frac{T_{m-1}}{T_m}
+                 =\frac{m c_0}{(n-m+1)\beta u^j}
+                 \le \frac12.
+\]
+Hence $Z_Q(n,k)\le2T_M\le2u^{1-j}Z_P(n,k)$, using $0\le k-jM<j$
+and $\beta<p_j$. This completes the small-threshold proof.
+
+\head{Uniformity}
+All choices of $\varepsilon$ depend only on the two fixed
+polynomials. No claim about a uniform constant over changing
+polynomials is needed. For the remaining range we may shrink
+$\varepsilon$ again so that $\varepsilon<\mu_P$ when $P$ is
+nonconstant.
+
+\pg{PART IV \quad / \quad INTERIOR ESTIMATES}{A uniform lattice estimate}
+
+For a nonmonomial $H(x)=\sum_j h_j x^j$ and $t>0$, put
+\[
+ \Pr_t(X=j)=h_jt^j/H(t),\quad
+ \mu(t)=tH'(t)/H(t),\quad \sigma^2(t)=t\mu'(t).
+\]
+These are the tilted probabilities, mean and variance. The variance
+is positive because the support contains two different degrees.
+For $t$ in any compact subinterval of $(0,\infty)$, it is uniformly
+bounded above and below by positive constants.
+
+Let $S_n$ be the sum of $n$ independent copies at this tilt. Put
+$g=\gcd\{j-m_H:h_j>0\}$, the lattice span. Uniformly in the indicated
+$t$ and all $l\equiv nm_H\pmod g$,
+\begin{equation}\label{eq:llt}
+ \sqrt n\,\Pr_t(S_n=l)
+   =\frac{g}{\sqrt{2\pi}\,\sigma(t)}
+      \exp\!\left(-\frac{(l-n\mu(t))^2}{2n\sigma^2(t)}\right)+o(1).
+\end{equation}
+
+\begin{proof}
+Replace $X$ by $(X-m_H)/g$ to reduce to span one. Let $\phi_t(u)$
+be the characteristic function of the centered variable in that
+normalization, with variance $s_t^2$. Finite support gives uniformly
+\[
+       \phi_t(u)=1-s_t^2u^2/2+O(|u|^3).
+\]
+Thus $|\phi_t(u)|\le\exp(-c u^2)$ on a common small interval.
+On the rest of $[-\pi,\pi]$ its modulus is uniformly below one
+by compactness, since equality would require equal phases on the
+support and the span is one.
+
+By Fourier inversion, with $u=v/\sqrt n$, the normalized probability
+is the Fourier transform with factor $1/(2\pi)$ of
+$\phi_t(v/\sqrt n)^n$ truncated to $|v|\le\pi\sqrt n$.
+These functions converge in $L^1$, uniformly in $t$, to the
+corresponding Gaussians $\exp(-s_t^2 v^2/2)$. On bounded intervals use
+the Taylor estimate, on the remaining small-frequency range the
+Gaussian bound, and on the rest the exponentially small bound.
+The $L^1$ error controls every Fourier frequency. Evaluating the
+Gaussian transform and restoring the scale proves \eqref{eq:llt}.
+\end{proof}
+
+\pg{PART IV \quad / \quad INTERIOR ESTIMATES}{Comparison at the source tilt}
+
+Continue with $P(0)>0$, $P$ nonconstant and $Q\le P$ on $[0,1]$.
+For $\varepsilon n\le k\le n\mu_P$, take the unique $0<t\le1$ with
+$tP'(t)/P(t)=k/n$. It lies in a compact interval $[t_0,1]$ by the
+positive derivative on page 22. For any $H$ we have the identity
+\begin{equation}\label{eq:tilt}
+   Z_H(n,k)=H(t)^n t^{-k}
+              \sum_{l\le k} t^{k-l}\Pr_{H,t}(S_n=l).
+\end{equation}
+
+If $H$ is nonmonomial, \eqref{eq:llt} bounds the largest atom by
+$C/\sqrt n$. Bounding the sum in \eqref{eq:tilt} both by one and
+by a geometric sum gives
+\[
+       Z_H(n,k)\le C'\frac{H(t)^n t^{-k}}{1+\sqrt n(1-t)}.
+\]
+This holds also at $t=1$ using the first bound alone.
+
+For $H=P$ the reverse bound up to a constant holds at our chosen
+$t$. Indeed take all lattice points $l$ in $[k-L,k]$, where
+\[
+        L=2g\min(\sqrt n,1/(1-t))
+\]
+and use $\sqrt n$ at $t=1$. There are at least $L/(2g)$ such points,
+each with probability at least $c/\sqrt n$ for large $n$ by
+\eqref{eq:llt}, since their distance to the mean is at most $2g\sqrt n$.
+Moreover $t^L\ge\exp(-2g/t_0)$. The contribution of this interval
+gives the lower bound. Finitely many smaller $n$ cause no problem
+because $P(0)>0$.
+
+It follows that the prefix ratio for a nonmonomial $Q$ is bounded
+by a constant on this range. For $k\ge n\mu_P$ use the same lower
+estimate at $t=1$ on the lattice points immediately below the mean
+to obtain $Z_P(n,k)\ge cP(1)^n$, while $Z_Q(n,k)\le Q(1)^n$.
+Together with pages 20--21 this proves Theorem~\ref{th:sharp} when
+$Q$ is nonmonomial, on restoring the factor $\theta^n$.
+
+\pg{PART IV \quad / \quad THE EXCEPTION}{A target concentrated at one exponent}
+
+Let $Q(x)=q x^b$ and restore the original scale and common power
+of $x$ in $P,Q$. The maximum prefix ratio occurs at $k=nb$, so
+\[
+                  D_n=\frac{q^n}{Z_P(n,nb)} .
+\]
+If $b=m_P$, only words of minimal cost occur in the denominator,
+giving exactly $\theta^n$. If $b\ge\mu_P$, the denominator is
+comparable to $P(1)^n$ and $\theta=q/P(1)$ by the monotonicity of
+$t^b/P(t)$. A constant-cost source is included in these cases.
+
+Now let $m_P<b<\mu_P$. There is a unique $t_*\in(0,1)$ with
+$t_*P'(t_*)/P(t_*)=b$. Differentiating the log ratio gives
+$\theta=qt_*^b/P(t_*)$. With $g$ the lattice span of $P$, write
+$\delta_n$ for the remainder of $n(b-m_P)$ on division by $g$.
+Put $\sigma=\sigma_P(t_*)$. Then
+\begin{equation}\label{eq:exact}
+   D_n=(1+o(1))\,\theta^n\sqrt n\,
+       \frac{\sqrt{2\pi}\,\sigma(1-t_*^g)}
+                         {g\,t_*^{\delta_n}} .
+\end{equation}
+Indeed the sum in \eqref{eq:tilt} uses
+$l=nb-\delta_n-jg$ for $j\ge0$. For any fixed $j$, the corresponding
+probability times $\sqrt n$ tends to $g/(\sqrt{2\pi}\,\sigma)$
+by \eqref{eq:llt}. These scaled probabilities are uniformly bounded.
+After factoring out $t_*^{\delta_n}$, sum against the geometric
+weights $t_*^{jg}$ by dominated convergence. This proves
+\eqref{eq:exact} and completes Theorem~\ref{th:sharp}.
+\hfill$\square$
+
+\head{Integer costs}
+When the polynomials encode Smith exponents, the actual number of
+copies is the ceiling of $D_n$. If $\theta<1$ it eventually equals
+one. At $\theta=1$ the number can be bounded for every power, or
+can grow like $\sqrt n$ as in the exceptional case. For $\theta>1$
+the exponential factor is $\theta^n$, with the same possible
+square-root correction.
+
+\pg{PART IV \quad / \quad EXAMPLE}{An unbounded cost at a tangency}
+
+For $P(x)=1+4x^2$ and $Q(x)=4x$, we have
+\[
+           P(x)-Q(x)=(1-2x)^2,\qquad \theta=1 .
+\]
+All the spectral inequalities on a discrete valuation ring hold.
+Nevertheless, Proposition~\ref{p:count} gives
+\[
+         r_n=\left\lceil\frac{4^n}
+           {\displaystyle\sum_{i=0}^{\lfloor n/2\rfloor}
+                  \binom ni 4^i}\right\rceil.
+\]
+At $t_*=1/2$ the source law puts equal weight on $0$ and $2$.
+Thus $g=2$, $\sigma=1$, and $\delta_n$ is the parity of $n$. By
+\eqref{eq:exact},
+\[
+ r_n\sim
+ \begin{cases}
+       \frac34\sqrt{\pi n/2}& n\text{ even},\\[2pt]
+       \frac32\sqrt{\pi n/2}& n\text{ odd}.
+ \end{cases}
+\]
+In this display the symbol $\pi$ is the real circle constant.
+
+\head{A direct check}
+In the denominator, divide by the last summand. Moving one term
+back from $i$ multiplies it by $i/(4(n-i+1))\le 1/4$ for
+$i\le n/2$. Each fixed number of backward steps gives a product
+converging to the corresponding power of $1/4$. Dominated convergence
+gives the limiting factor $4/3$. The central binomial coefficient
+estimate now gives exactly the two constants above.
+
+\head{Over the integers}
+For any rational prime $p$, take
+$A=\operatorname{diag}(1,p^2,p^2,p^2,p^2)$ and $B=p I_4$ over $\Z$.
+The same count is exact. Every matched source entry divides its target
+already over $\Z$, and localization at $p$ gives the lower bound.
+The calculation on page 1 plots these integer ceilings for $1\le n\le100$.
+No fixed finite number of copies suffices at every exponent.
+
+Conversely $P=1+4x^2$ and $Q=1+3x^2$ have maximum ratio one, and
+deleting a coordinate gives cost exactly one at every power. Equality
+of the exponential rates alone does not decide boundedness.
+
+\pg{PART IV \quad / \quad GLOBAL COST}{Patching at finitely many primes}
+
+Let $R$ be a Dedekind domain with fraction field $K$.
+Take nonzero matrices $A,B$ or two diagonal tensors of any fixed order.
+Assume $\ct(B)\subseteq\ct(A)$, equivalently that the local minimum
+exponent of $B$ is at least that of $A$ at each nonzero prime.
+Write $r_{n,\mathfrak p}$ for the cost over $R_{\mathfrak p}$ and $r_{n,K}$
+for the cost over $K$.
+
+\begin{prop}\label{p:global}
+There is a finite set of nonzero primes $E$, independent of $n$, with
+\[
+  L_n\ \le\ r_n\ \le\ (1+|E|)L_n,\qquad
+  L_n=\max\big(\{r_{n,K}\}\cup\{r_{n,\mathfrak p}:\mathfrak p\in E\}\big).
+\]
+\end{prop}
+\begin{proof}
+Over $K$ reduce the two matrices to identity blocks by fixed invertible
+operations, or rescale the nonzero diagonal tensor entries to one.
+All needed matrices and their inverses are defined over $R[1/f]$
+for one $f\ne0$. Over that ring the same coordinate selections as
+over $K$ work at every power. Let $E$ consist of the primes containing
+$f$, a finite set.
+
+Over $R[1/f]$ and at each $R_{\mathfrak p}$ for $\mathfrak p\in E$,
+we have a conversion using $L_n$ copies. Clear the denominators of
+the maps in each leg. Their product gives a multiplier on the target,
+a power of $f$ in the first conversion and an element outside
+$\mathfrak p$ in each of the others. All equalities are valid over
+$R$ since it is a domain. The multipliers generate the unit ideal.
+Combine the conversions by taking a block sum and multiplying one
+output leg of each by its coefficient in an expression for one.
+This gives the upper bound. Localization proves the lower bound.
+\end{proof}
+
+Over a PID the matrix cost equals the maximum of the local and
+field costs. Use global Smith forms in divisibility order. After
+taking powers and recomputing Smith forms, the sorted valuations
+at every prime agree with the corresponding local lists. The local
+comparisons therefore give global divisibility at each matched position.
+
+\pg{PART IV \quad / \quad CONSEQUENCES}{From a matrix spectrum to torsion}
+
+In Proposition~\ref{p:global}, let $\Theta$ be the maximum of one,
+the ratio of the nonzero diagonal counts over the fraction field and
+the finitely many local $\theta$'s of Theorem~\ref{th:sharp}.
+Then $r_n\asymp\Theta^n$, except that a factor $\sqrt n$ is necessary
+and sufficient if a maximizing local ratio $\theta=\Theta$ is in the
+exceptional case. This follows by taking a maximum in the preceding
+bounds. Exponentially smaller terms cannot affect the alternative.
+
+\head{The torsion of a finite cokernel presentation}
+For a matrix $J$ over $D=\Z_p$ define its polynomial by
+$F_t(J)=\sum t^{e_i}$ using the nonzero Smith entries.
+The positive exponents enumerate the summands of
+$(\operatorname{coker}J)_{\tor}$. Thus
+\[
+ \begin{array}{ll}
+  F_1(J)-F_0(J) & \text{number of nonzero cyclic torsion summands},\\
+  \left.\dfrac{d}{dt}F_t(J)\right|_{t=1}
+           & \text{length of the torsion module over }D,\\
+  {}[t^e] F_t(J),\ e>0 & \text{multiplicity of }D/p^eD .
+ \end{array}
+\]
+A presentation may introduce extra zero exponents through redundant
+unit relations. They change only the constant term.
+
+\head{An example from a completed group ring}
+The integral lattice calculation in the companion note \cite{Torsion}
+gives a submodule of $\bigwedge^2 V$, where $V$ has basis
+$U_1,U_2,Z_1,Z_2$. Its two generators are
+\[
+ U_1\wedge U_2,\qquad
+       (p^e Z_1-U_1)\wedge(p^e Z_2-U_2).
+\]
+For the matrix $J$ of these columns, subtract the first from the
+second. The result is $p^e$ times a primitive vector with no first
+coordinate. Hence $F_t(J)=1+t^e$. The generic and residue ranks are
+always two and one, so they do not recover $e$. The intermediate
+values do. The calculation here concerns the finite presentation.
+The passage to the original infinite balanced tensor uses the separate
+support theorem of \cite{Torsion}.
+
+\pg{PART V \quad / \quad POLYNOMIAL BOUND}{A bound in arbitrary characteristic}
+
+For a matrix put $F_\val(A)=\sum_i s_i(A)$ as on page 12. For a
+diagonal tensor in any order $d\ge2$, put
+$F_\val(A)=\sum_i\val(a_i)$ using its diagonal entries. This agrees
+with every flattening into two nonempty sets of legs.
+
+\begin{thm}\label{th:poly}
+Let $R$ be a nonzero commutative Noetherian ring. Take two matrices,
+or two diagonal tensors of the same order. Suppose $S(A,B)\ne\varnothing$
+and put
+\[
+   \rho=\max\left\{1,\sup_{\val\in\M(R),\ F_\val(A)>0}
+                        F_\val(B)/F_\val(A)\right\}.
+\]
+There exist constants $c,C$ depending on $R,A,B$ such that for every
+$n\in S(A,B)$,
+\[
+                \boxed{\rho^n\le r_n(A,B)\le c(n+1)^C\rho^n.}
+\]
+\end{thm}
+
+In particular when all the spectral comparisons hold and one
+power admits a conversion, the cost on admissible powers is polynomially
+bounded. No characteristic, reducedness or dimension hypothesis is
+needed in addition to Noetherianity. The square-root example rules
+out a constant bound in general.
+
+\head{Reduction to one power}
+The lower bound follows by applying spectral points. The number
+$\rho$ is finite by applying this to one admissible power $h$.
+When $F_\val(A)=0$, that conversion gives $F_\val(B)=0$ as well.
+
+It suffices to show the upper bound assuming
+$\ct(B)\subseteq\ct(A)$, with any $\rho\ge1$ satisfying the
+comparisons $F_\val(B)\le\rho F_\val(A)$. Indeed apply that result
+to $A^{\otimes h},B^{\otimes h}$ with constant $\rho^h$. In each
+occurring residue class choose one admissible exponent and use the
+argument on page 3.
+
+\head{Proof strategy}
+We first describe the diagonal blocks that can be obtained from the
+source and those sufficient to construct the target. We then compare
+their scalar entries by ideals. The proof works with integer
+basis changes and rectangular matrices over the specified ring.
+
+\pg{PART V \quad / \quad ENTRIES}{Recording products of minors}
+
+For the rest of Part V assume $\ct(B)\subseteq\ct(A)$ and
+$F_\val(B)\le\rho F_\val(A)$ for every $\val$, where $\rho\ge1$.
+All formats are fixed. A polynomial bound below means $c(n+1)^C$
+with constants independent of the exponent and the product in question.
+
+\head{Matrices}
+Take one source group for each permutation $F$ of the rows of $A$.
+A letter of degree $j$ in group $F$ is a minor using the first $j$
+rows in that order, with any $j$ columns in increasing order.
+Include all $j$ from one to the smaller matrix dimension.
+Keep separate labels even for equal entries. For $B$ take a single
+target group with all minors, with rows and columns in increasing order.
+
+In a product of letters in one group form a Young diagram with a
+column of height $j$ for each letter of degree $j$, sorted by
+decreasing height. Its row counts are $x_i=\#\{j\text{ in the list}:j\ge i\}$.
+Equivalently the letter contributes one to every row of
+$E=\{1,\ldots,j\}$. The group degree is $k=\sum_i x_i$. Define
+\[
+                 M(x)=\frac{k!}{\prod_i x_i!}.
+\]
+The empty group has degree zero and $M=1$.
+
+\head{Diagonal tensors}
+There is a single source group and a single target group. Take one
+letter for each diagonal slot, of degree one. Letter $i$ contributes to
+$E=\{i\}$ alone. Thus $x$ is the list of multiplicities, in the original
+order. The formula for $M$ is unchanged.
+
+\head{Products and coefficients}
+A product is specified by its vector of nonnegative multiplicities,
+called its profile. We distinguish formal profiles from their values
+in $R$. In several source groups use the product of the $M$'s.
+There are polynomially many profiles of total degree $n$ since each
+of the finitely many multiplicities is between zero and $n$. The
+number of entries of a matrix itself is fixed throughout, even
+though its tensor powers have exponentially many entries.
+
+\pg{PART V \quad / \quad EXTRACTION}{Many copies of one product}
+
+Fix a product $a$ of degree $k$ in source group $F$ with diagram
+$x$. We show that $A^{\otimes k}$ restricts to $a I_{f^x}$, where
+$f^x$ is the number of standard tableaux of this diagram. A standard
+tableau fills its boxes with $1,\ldots,k$ increasing along rows and
+down columns. Assign the chosen minors to the columns of the
+corresponding heights, in any fixed order.
+
+For each standard tableau $S$ the output map selects a row word.
+Its $h$-th letter is the original row at position $i$ of $F$ if
+the label $h$ occurs in row $i$ of $S$. For the input column indexed
+by a tableau $T$, put the chosen column indices of each minor in the
+positions given by the labels in that column of $T$, from top to
+bottom. Sum over permutations of those indices independently within
+each column, with the product of their signs.
+
+The $(S,T)$ entry is a product of determinants. In a column of $T$
+the row list is read from $S$ at those labels. A repeated row gives
+zero. Otherwise a column of height $j$ can use at most
+$\min(b,j)$ of the first $b$ rows of $F$. The total number of such
+uses is $\sum_{i\le b}x_i=\sum_{\rm columns}\min(b,j)$. Hence every
+column attains its bound for every $b$. The row set of each column
+of height $j$ is exactly the first $j$ rows.
+
+Consequently the entry is zero or $\pm a$. Order tableaux
+lexicographically by their words of row numbers. Among words giving
+the specified row sets in the columns of $T$, the lexicographically
+least puts these numbers in increasing order on the increasing
+labels of each column. This is the word of $T$, and the word determines
+the tableau because each row is increasing.
+
+Thus the matrix is $a$ times a lower unit triangular integer matrix.
+Its inverse over $\Z$ gives the stated restriction over $R$, including
+when $a$ is a zero divisor. The construction uses no division by the
+order of a permutation group.
+
+\pg{PART V \quad / \quad MULTIPLICITIES}{The cost of extraction}
+
+For a diagram $x$ with at most $b$ rows, the hook-length formula
+\cite{Tableaux} implies
+\[
+        \frac{M(x)}{(k+b)^{b^2}}\le f^x\le M(x)
+        \qquad(k\ge1).
+\]
+Indeed the hook length of the $j$-th box in row $i$ is at most
+$x_i-j+b$. The product in that row is bounded above by
+$x_i!(k+b)^b$. The upper bound on $f^x$ also follows by recording
+the word of row numbers. For $k=0$ take one copy of the empty product.
+
+For a profile of total degree $n$, let $x^F$ be its row counts in
+each source group. Tensor the preceding constructions over the groups.
+There are only finitely many groups, so from one $A^{\otimes n}$ we
+can extract a diagonal of equal entries, each the value of the
+profile, with at least
+\[
+                       \frac{\prod_F M(x^F)}{c(n+1)^C}
+\]
+positions. For a diagonal tensor the same statement holds with no
+polynomial loss. Select all the words with the required letter
+multiplicities in every leg, in a consistent order.
+
+\head{Why all row orders are present}
+For each $\val$, elimination as on page 12 chooses a row order $F$
+for which the maximum size $\Delta_j(A)$ is achieved in that group
+for every $j$. Indeed the first $j$ pivot rows and columns in the
+original matrix give determinant size $s_1\cdots s_j$. At the first
+pivot expand the selected determinant by eliminating below that pivot
+within the selected rows, and repeat on the Schur complement. This
+proves the assertion inductively through the rank. Beyond it all
+minors vanish. Changing the order of the selected columns only
+changes a sign.
+
+A common order for different seminorms is unnecessary. Each order
+has its own list of row counts. We will use the bounds for all
+groups and then select the appropriate one for the seminorm produced
+by the proof.
+
+\pg{PART V \quad / \quad ASSEMBLY}{An integral basis for the target}
+
+Let $X$ be an $m\times r$ matrix of independent variables and
+$b=\min(m,r)$. A semistandard tableau has weakly increasing rows and
+strictly increasing columns. Given two such tableaux $S,T$ of the same
+shape $\mu$ of size $n$, with entries in $[m]$ and $[r]$, form the
+bideterminant $P_{S,T}(X)$ by multiplying the minors whose row and
+column lists are corresponding columns of $S,T$.
+
+\begin{lem}\label{l:bidet}
+These polynomials are a $\Z$-basis of the homogeneous polynomials
+of degree $n$ in the entries of $X$.
+\end{lem}
+\begin{proof}
+The matrix version of the Robinson--Schensted--Knuth correspondence
+\cite{RSK} counts these pairs by nonnegative integer $m\times r$
+matrices of total sum $n$, hence by the monomials. To see independence
+over any field, substitute
+\[
+     X=Y\operatorname{diag}(t_1,\ldots,t_b)Z
+\]
+with $Y,Z$ independent generic matrices of sizes $m\times b,b\times r$.
+For decreasing $\lambda$ the coefficient of $t^\lambda$ is zero
+unless $\mu$ dominates $\lambda$, meaning
+$\sum_{i\le h}\mu_i\ge\sum_{i\le h}\lambda_i$ for all $h$.
+Indeed by Cauchy--Binet a column of height $j$ contributes a subset
+of $j$ distinct variables, at most $\min(j,h)$ of the first $h$.
+
+At $\lambda=\mu$ all those bounds are equalities. Each subset is
+the initial segment and the coefficient is a product of minors
+of $Y$ with column sets $[j]$ and minors of $Z$ with row sets $[j]$.
+For a fixed shape their leading monomials in row-major lexicographic
+order are distinct. The diagonal terms record all entries in each
+row of $S,T$ with multiplicities, determining both tableaux.
+
+Taking a dominance-maximal shape in any proposed dependence now
+gives a contradiction. Since the square integer transition matrix
+is invertible over every prime field, its determinant is $\pm1$.
+\end{proof}
+
+\pg{PART V \quad / \quad ASSEMBLY}{Rank bounds on the coefficient matrices}
+
+Using Lemma~\ref{l:bidet} write
+\[
+                     X^{\otimes n}=\sum_P P(X)D_P
+\]
+with integer matrices $D_P$. There are polynomially many terms.
+For a bideterminant of shape $\mu$ we claim
+\[
+                  \rk_{\Q} D_P\le c(n+1)^C M(\mu).
+\]
+
+Use the substitution on page 32. For each partition $\lambda$ the
+$t^\lambda$ coefficient of the left side is
+\[
+               Y^{\otimes n} E_\lambda Z^{\otimes n}
+\]
+where $E_\lambda$ is the diagonal projection onto words with counts
+$\lambda$. Each coefficient in the entries of $Y,Z$ separately has
+rank at most $M(\lambda)$, since it is the product of a coefficient
+matrix of the first power, $E_\lambda$, and a coefficient matrix of
+the second power. There are polynomially many such coefficients
+over all $\lambda$.
+
+By downward induction in dominance, $D_P$ of shape $\mu$ lies in
+the rational span of those coefficient matrices with
+$\lambda$ dominating $\mu$. Indeed take $t^\mu$ and subtract the
+contributions of strictly dominating shapes, already in that span.
+The independence of the coefficients for shape $\mu$ on page 32
+then recovers each $D_P$ by linear combinations. This uses a single
+list for the entire induction. Dominance gives
+$M(\lambda)\le M(\mu)$ by convexity of $\log(k!)$ on the integers,
+so the rank claim follows by subadditivity.
+
+\head{Return to the coefficient ring}
+An integer matrix of rational rank $q$ factors through $I_q$ over
+$\Z$ by Smith form. Thus $B^{\otimes n}$ is a restriction of the
+block sum of the scalars $P(B)$, each repeated at most
+$c(n+1)^C M(\mu)$ times. The rational linear combinations were
+used only to bound ranks. All maps of the restriction are integral.
+For diagonal tensors of any order, the same conclusion with
+multiplicity $M(\mu)$ follows simply by grouping the words.
+
+\pg{PART V \quad / \quad IDEALS}{The scalar statement that suffices}
+
+Write $\alpha$ for a source profile with rows $x^F$, and $\beta$
+for a target profile with rows $y$. Their values in $R$ are denoted
+by $a^\alpha,b^\beta$ and their total degrees by $|\alpha|_d,|\beta|_d$.
+The letter lists $a,b$ include the designated repetitions.
+
+\begin{lem}\label{l:profile}
+There exists a polynomial bound $P(n)=c(n+1)^C$ such that for each
+target profile of degree $n$,
+\[
+  b^\beta\ \in\
+  \left(a^\alpha:\ |\alpha|_d=n,\quad
+        \rho^n\prod_F M(x^F)\ge M(y)/P(n)\right).
+\]
+The parentheses on the right denote the ideal of $R$ generated by
+the indicated elements.
+\end{lem}
+
+\begin{proof}[Deduction of Theorem~\ref{th:poly} from the lemma]
+For a target block of page 33, express its scalar by this ideal
+membership. For every source profile used, page 31 supplies at least
+$M(y)/(\rho^n P_1(n))$ equal entries per copy, for a fixed
+polynomial bound $P_1$. To reach the required number of entries for
+this term, at most $\lceil\rho^n P_2(n)\rceil$ copies suffice.
+Multiply by the appropriate coefficient on one leg and merge the
+contributions on matching coordinates. There are polynomially many
+source profiles and target blocks. Taking separate copies for all
+of them proves the upper bound. The case of a zero block requires
+no contribution.
+\end{proof}
+
+\head{Plan of the scalar proof}
+Consider all mixed products of source and target letters of degree
+$n$ that are nonzero modulo the proposed ideal. If this collection is
+nonempty, maximize a function of the row counts. A finite family of
+relations makes it possible to test this maximum using a single
+valuation on the coefficient ring. We show that only a bounded
+target degree can remain at the maximum. The content inclusion then
+finishes the proof.
+
+The next two pages establish the needed uniformity of the relations,
+with no restrictions on zero divisors.
+
+\pg{PART V \quad / \quad RELATIONS}{A finite list for all weights}
+
+Let $U$ be an $R$-algebra with a fixed finite list $Z_1,\ldots,Z_m$
+of elements. We allow the zero algebra. Given real weights
+$w=(w_1,\ldots,w_m)$ consider identities
+\begin{equation}\label{eq:identity}
+                 1=\sum_u c_u Z^u,\qquad
+              c_u\in R,\ u\in\N^m,\quad w\cdot u>0
+\end{equation}
+in $U$, allowing a finite sum including an empty one.
+
+\begin{lem}\label{l:finiteidentities}
+There is a fixed finite list of identities such that whenever
+\eqref{eq:identity} is possible for $w$, an identity on the list works
+for $w$.
+\end{lem}
+\begin{proof}
+Take the homogeneous ideal
+\[
+ I=\ker\big(R[X_0,\ldots,X_m]\longrightarrow U[t]\big),
+ \qquad X_0\mapsto t,\quad X_i\mapsto tZ_i\ (i>0).
+\]
+We recall the short argument for a finite universal set of leading
+terms over a Noetherian coefficient ring, retaining coefficients in
+the terms.
+
+For any multiplicative monomial order comparing total degree first,
+the ideal of leading terms of $I$ is generated by the leading terms
+of a finite list of homogeneous members $G\subset I$. This uses
+Noetherianity of the polynomial ring. The same list works for
+every such order agreeing on the leading monomials of $G$.
+Indeed, in the second order one can cancel a term whenever it
+belongs to the old leading-term ideal. Use a linear combination of
+monomial multiples of $G$ representing its coefficient at that monomial.
+If the leading term cannot be cancelled, move it into the remainder.
+Proceed in decreasing order at the same total degree.
+
+For a homogeneous input in $I$ this remainder belongs to $I$ and
+must vanish, since none of its terms belongs to the original
+leading-term ideal. Thus the chosen leading terms also generate
+the leading-term ideal in the second order.
+
+\pg{PART V \quad / \quad RELATIONS}{Uniformity after localization}
+
+The space of degree-first multiplicative orders is compact. Encode
+pairwise comparisons by bits in a product of two-point spaces.
+Totality, transitivity, multiplicativity and degree compatibility
+are closed conditions, and every such order is a well order by
+finiteness in each degree. Agreement on the leading monomials of
+a finite list is open. A finite subcover gives one finite union
+of lists that works for all these orders.
+
+Within a degree put the monomials of smaller $w$-weight later
+(larger in the order), giving $X_0$ weight zero. Break ties by a
+lexicographic order putting the pure power of $X_0$ first (smallest).
+An identity \eqref{eq:identity} homogenizes to a member of $I$
+with leading term $X_0^N$. Thus among the finite list, those members
+with pure $X_0$ leading monomial and degree at most $N$ have leading
+coefficients generating the unit ideal. Every other term in each of
+these members has strictly positive weight, by the tie rule.
+Set $X_0=1$ and combine them to obtain \eqref{eq:identity}.
+For each subset of the finite list giving such a unit-ideal relation
+choose one combination. This proves the lemma.
+\end{proof}
+
+\head{Application to letters}
+Write $c_i$ for all the letters of page 29 with degrees $d_i$,
+and put $T_i=c_i s^{d_i}$ in $R[s]$. For any subset $H$ of labels use
+\[
+       U=R[T_i,T_j^{-1}:j\in H]
+         \ \subseteq\ R[s][T_j^{-1}:j\in H],
+\]
+where every $T_i$ is included. Use the positive letters and the
+indicated inverses as the list $Z$. Keep only terms of signed degree
+zero in the identities of Lemma~\ref{l:finiteidentities}. This is valid
+in the graded localization and preserves the weight condition.
+
+Clear negative powers in each identity and multiply by further
+powers of the inverted letters to make it an equality in $R[s]$.
+This last step accounts for zero divisors. There are only finitely
+many subsets $H$ and identities. Hence a common bound exists for
+the required clearing exponents and all the changes in multiplicities,
+row counts and group degrees in any one replacement.
+
+\pg{PART V \quad / \quad VALUATIONS}{When no positive-weight identity exists}
+
+Keep $H,U,Z$ as above. Assume $H\ne\varnothing$ and let the weights
+$w_i$ on the list $Z$ be rational, with common positive denominator
+$D_0$. If \eqref{eq:identity} is impossible then there are
+$\val\in\M(R)$ and a number $\tau>0$ such that each positive letter
+and each available inverse satisfies the bounds
+\begin{equation}\label{eq:boundsZ}
+ \begin{aligned}
+        \tau^{d_i}\val(c_i)&\le e^{-w_{i,+}},\\
+        (\tau^{d_j}\val(c_j))^{-1}&\le e^{-w_{j,-}}\quad(j\in H).
+ \end{aligned}
+\end{equation}
+In particular $\val(c_j)>0$ for $j\in H$.
+
+\begin{proof}
+Introduce a Laurent variable $z$ and take the Noetherian ring
+\[
+      S=R[z, Z_i z^{-D_0 w_i}:i]\subseteq U[z,z^{-1}].
+\]
+It is nonzero, since the zero algebra admits the empty identity.
+The element $z$ is regular and is a nonunit. Otherwise writing
+$z^{-1}$ as a polynomial in the generators and comparing its
+coefficient of $z^{-1}$ would yield \eqref{eq:identity}, since
+$-D_0 w\cdot u+b=-1$ with $b\ge0$ implies $w\cdot u>0$.
+
+Choose a maximal ideal containing $z$ and a minimal prime inside
+it. Pass to the resulting domain and take a DVR of its fraction
+field dominating the indicated local ring \cite[Tag \stag{00PH}]{Stacks}.
+This is possible since $z$ survives and is in its maximal ideal.
+Normalize the additive value by $v(z)=1/D_0$, with $v(0)=+\infty$.
+On inverting $z$ the map to the valued field is defined on $U$,
+and $v(Z_i)\ge w_i$.
+
+Each $c_j$ for $j\in H$ is regular in $S$, being invertible in
+the ambient localization with $s$ and $z$. It therefore also survives.
+Set $\val=\exp(-v)$ on $R$ and choose $\tau$ using any such $j$ by
+$\tau^{d_j}=\exp(-v(T_j))/\val(c_j)$. The identities
+$T_i^{d_j}c_j^{d_i}=T_j^{d_i}c_i^{d_j}$ give the same scaling for
+all letters. This proves \eqref{eq:boundsZ}.
+\end{proof}
+
+\pg{PART V \quad / \quad MAXIMUM}{A function of mixed products}
+
+Fix a bound $K\ge1$ as at the end of page 36. Enlarge it so that
+it also bounds the sum of all degrees of the letters and inverses
+on any single right-hand monomial in those identities, counted
+with repetition. It depends only on the ring and the initial lists.
+
+For a mixed profile of total degree $n$, use row counts $x^F$ for the
+source groups, $y$ for the target group and degrees $k_F,l$,
+respectively. Put
+\begin{align*}
+ \Phi={}&\sum_F\big(\log M(x^F)+k_F\log\rho+
+                           C\log(k_F+L)\big)\\
+        &+\log M(y)-C\log(l+L).
+\end{align*}
+Take $L\ge 16(K+1)$ fixed. We will choose $C>0$ large, independently
+of $n$. The extra logarithms change the corresponding
+multiplicities by at most polynomial factors.
+
+Let $J$ be an arbitrary ideal of $R$. If there are mixed profiles
+of degree $n$ with value outside $J$, choose one maximizing $\Phi$
+among them. Define $H$ by including exactly those letters with
+multiplicity at least $K$ in this profile. We will show that $l$ at
+the maximum is bounded independently of $n,J$.
+
+\head{Weights at the maximum}
+Use the notation $x,k$ for the rows and degree of a single group.
+For a source group take $(\gamma,\eta)=(\log\rho,1)$, and for the
+target group take $(\gamma,\eta)=(0,-1)$. To a letter with set $E$
+and degree $d=|E|$ assign the numbers
+\[
+ \begin{aligned}
+ W&=\sum_{i\in E}\log\frac{k+1}{x_i+1}
+                     +d\left(\gamma+\frac{\eta C}{k+L}\right),\\
+ D&=D_1\sum_{i\in E}\frac{1}{x_i+1}+\frac{d C}{4(k+L)} .
+ \end{aligned}
+\]
+The constant $D_1$ is chosen on page 39 depending on $K$ alone.
+Choose rational weights for the letter and its available inverse
+within the intervals
+\[
+           \pm W-D-\frac1{k+1}<w_\pm<\pm W-D .
+\]
+
+\pg{PART V \quad / \quad MAXIMUM}{Bounding the change of the function}
+
+We verify that no identity \eqref{eq:identity} can hold at these
+weights and $H$. If one held, use the finite list and the cleared
+equality on page 36. The left monomial divides the formal profile
+at the maximum, because every cleared label occurs at least $K$ times.
+Multiply by the complementary monomial and set $s=1$.
+At least one right-hand product has value outside $J$ since the
+left one does. It has total degree $n$ and is obtained by adding
+positive letters and removing inverse-labelled letters according to a
+right-hand term. Denote such a change by $\Delta$.
+
+For integers $a\ge0$, $|h|\le K$ and $a+h\ge0$, there is a bound
+\[
+  \left|\log\frac{(a+h)!}{a!}-h\log(a+1)\right|
+                \le B_K\,\frac{|h|}{a+1}.
+\]
+For $a\ge2K$ compare each logarithm in the factorial ratio to
+$\log(a+1)$ by the mean-value theorem. The other possibilities are
+finite. Also, for $L$ as above, Taylor's formula gives
+\[
+ \left|\log(a+L+h)-\log(a+L)-\frac{h}{a+L}\right|
+                      \le\frac{|h|}{4(a+L)} .
+\]
+
+Apply these estimates to every group. The absolute change of a row
+count is bounded by the number of occurrences of that row among all
+added and removed letters. The absolute degree change is bounded by
+the sum of their degrees. Since $x_i\le k$, both factorial errors,
+from the degree and from the rows, are covered by taking
+$D_1=2B_K$. It follows that
+\[
+                \Delta\Phi\ \ge\
+            \sum_{\text{occurrences}}(\pm W-D)
+                    \ \ge\ \sum_{\text{occurrences}} w_\pm>0.
+\]
+Here signs are positive for additions and negative for removals.
+The last inequality is precisely the positive-weight requirement
+in \eqref{eq:identity}. This contradicts maximality.
+
+When $l$ is large we have $H\ne\varnothing$, so page 37 now
+supplies a single seminorm and a single scale for all groups.
+
+\pg{PART V \quad / \quad COMPARISON}{The source estimate}
+
+Use the seminorm and scale of page 37. For matrices write
+$u_i=\tau s_i(A)$ and $v_i=\tau s_i(B)$, with lists of length the
+smaller respective dimension. For diagonal tensors use the lists
+of scaled sizes of the individual diagonal entries, in their original
+orders. In both cases
+\[
+                         \sum_i v_i\le\rho\sum_i u_i .
+\]
+We will obtain incompatible estimates on the two sides.
+
+For matrices use a source group $F$ attaining the maximum minor
+sizes in all degrees (page 31). For a diagonal tensor use its sole
+source group. Write $x,k$ for the rows and degree in this group.
+In both cases the product of the $u_i$ over each set $E$ of the
+group is attained by the scaled size of one of its letters.
+By \eqref{eq:boundsZ} and page 38, with $D_2=D_1+1$,
+\[
+ \prod_{i\in E}u_i
+ \le \prod_{i\in E}
+    \left(\rho^{-1}e^{-3C/(4(k+L))}
+         \frac{(x_i+1)e^{D_2/(x_i+1)}}{k+1}\right).
+\]
+For $r\ge0$ we have $(r+1)e^{D_2/(r+1)}\le r+e^{D_2}$ by convexity.
+Use this larger expression in the bound.
+
+For a diagonal tensor the comparisons are coordinatewise. For
+matrices they are comparisons of initial products of two decreasing
+lists. Either way, the same inequality holds for the sums by the
+argument of page 14. Hence, with $b_A$ the number of rows in the list,
+\[
+   \rho\sum_i u_i
+    \le e^{-3C/(4(k+L))}\frac{k+b_A e^{D_2}}{k+1}
+    \le \exp\!\left(-\frac{3C}{4(k+L)}
+                         +\frac{b_A e^{D_2}}{k+1}\right)<1
+\]
+provided $3C/4>L b_A e^{D_2}$. This works also when the selected
+group has degree zero. The passage from products to sums must use
+the decreasing majorant $x_i+e^{D_2}$, which is why we enlarged the
+individual bounds before making this comparison.
+
+\pg{PART V \quad / \quad COMPARISON}{The target estimate}
+
+Let $y'$ be the row counts of the target letters in $H$, with
+their full multiplicities, and put $l'=\sum_i y'_i$. Then
+\[
+                    l-D_3\le l'\le l,\qquad
+              D_3=K\sum_{\text{target labels}}d_i .
+\]
+Take $l>2D_3+1$. For a target letter in $H$, the product of the
+$v_i$ over its set $E$ is at least the scaled size of that letter.
+The bound from its inverse in \eqref{eq:boundsZ} gives
+\[
+       \prod_{i\in E}v_i\ \ge\
+          \prod_{i\in E}
+           \left(e^{3C/(4(l+L))}\frac{y_i+1}{l+1}
+                            e^{-D_2/(y_i+1)}\right).
+\]
+In particular $v_i>0$ wherever $y'_i>0$.
+
+Multiply these inequalities with the multiplicities in question.
+Set $p_i=y'_i/l'$ and omit indices of zero weight. The weighted
+arithmetic-geometric mean inequality yields
+\begin{align*}
+  \log\sum_i v_i
+     &\ge \sum_{p_i>0}p_i\log(v_i/p_i)\\
+     &\ge \frac{3C}{4(l+L)}
+        +\log\frac{l'}{l+1}
+        -\frac{D_2}{l'}\sum_i\frac{y'_i}{y_i+1}\\
+     &\ge \frac{3C}{4(l+L)}-
+                 \frac{2(D_3+1+D_2 b_B)}{l},
+\end{align*}
+where $b_B$ is the length of $y$. Here $y'_i\le y_i$ and
+$\log((l+1)/l')\le(l+1-l')/l'$.
+
+Fix $C$ satisfying the condition on page 40 and also
+$3C/8>2(D_3+1+D_2 b_B)$. For $l\ge L$ the last lower bound is
+positive, in contradiction with the source estimate. Thus $l$ at
+any maximum is bounded by $l_0=2D_3+L+2$. Every choice of constants
+preceded the use of $n$ or $J$.
+
+\pg{PART V \quad / \quad CONCLUSION}{Removing the remaining target letters}
+
+\begin{proof}[Proof of Lemma~\ref{l:profile}]
+Take a pure target profile $\beta$ of degree $n$ and denote its row
+counts by $y^0$. Let $g$ be the number of source groups. Use the bound
+\[
+         P(n)=\max(1,b_B)^{l_0}(n+1)^{\lceil (g+1)C\rceil}.
+\]
+Take $J$ to be the ideal in the lemma with this bound. Suppose the
+value $b^\beta$ lies outside $J$ and choose a maximizing mixed product
+as on page 38. Its target degree satisfies $l\le l_0$. Comparing its
+$\Phi$ with that of the initial pure target product gives
+\[
+  \rho^{n-l}\prod_F M(x^F)
+   \ge \frac{M(y^0)}{M(y)}
+       \left(\frac{l+L}{n+L}
+                  \prod_F\frac{L}{k_F+L}\right)^C
+   \ge \frac{M(y^0)}
+            {\max(1,b_B)^{l_0}(n+1)^{(g+1)C}} .
+\]
+Here $M(y)\le b_B^l$ by the multinomial theorem.
+The target letters in the maximizing product have value in
+$\ct(B)^l\subseteq\ct(A)^l$. Express this value as a linear
+combination of products of $l$ degree-one source letters,
+available by the definition of the groups. At least one resulting
+pure source product is still outside $J$.
+
+Adding degree-one letters never decreases the multinomial counts,
+since incrementing $x_i$ multiplies $M(x)$ by $(k+1)/(x_i+1)$.
+Also $\rho\ge1$. Thus the resulting product satisfies the defining
+threshold for a generator of $J$, a contradiction.
+\end{proof}
+
+This completes the proof of Theorem~\ref{th:poly}. The argument
+yields a polynomial bound with constants depending on the relation
+lists of page 36. It does not give the optimal polynomial degree.
+The sharp local estimate in Theorem~\ref{th:sharp} uses information
+beyond that finite list.
+
+\pg{PART V \quad / \quad EXAMPLES}{When exponents point in different directions}
+
+On $k[x_1,\ldots,x_s]$ over a field, weights $w_i\ge0$ give a
+seminorm by taking the maximum of $\exp(-w\cdot\alpha)$ over
+the monomials present. For multiplicativity, the least-weight
+parts multiply without vanishing since the ring is a domain.
+For a matrix the values of the minors yield a spectral point.
+Cancellations inside each determinant take place first.
+
+For example, consider
+\[
+       D=\begin{pmatrix}x&y\\y&x\end{pmatrix}.
+\]
+At weights $w_x,w_y$ the largest entry size is
+$z=\exp(-\min(w_x,w_y))$ and the determinant size is $z^2$,
+so $F(D)=2z$. On the quotient $y=x$ with the same size $z$ for
+both entries the value is $z$. The support of a seminorm can
+change the answer even when all entry sizes are fixed.
+
+\head{Why a divisibility matching can fail}
+Over $k[x,y]$ compare
+\[
+             A=\operatorname{diag}(1,xy,xy),\qquad
+             B=\operatorname{diag}(x^2,y^2).
+\]
+Both targets have only one possible source position under literal
+divisibility. Yet a single copy suffices in the matrix order, since
+\[
+  \begin{pmatrix}x&-1&0\\y&0&-1\end{pmatrix}
+  A
+  \begin{pmatrix}x&y\\0&1\\1&0\end{pmatrix}
+       =B .
+\]
+Two off-diagonal contributions cancel, in every characteristic.
+The linear order in Proposition~\ref{p:count} has no direct
+replacement by the partial order on exponent vectors.
+
+\head{A consequence for this ring}
+A pair of matrices over $k[x,y]$ with $\ct(B)\subseteq\ct(A)$ and
+$F_\val(B)\le F_\val(A)$ at every bounded multiplicative seminorm
+has $r_n\le c(n+1)^C$ at every power by Theorem~\ref{th:poly}.
+The comparison includes seminorms with support and need not be
+limited to the monomial weights above.
+
+\pg{PART VI \quad / \quad MONOMIALS}{Several independent parameters}
+
+A greater loss than $\sqrt n$ is possible on a smooth affine surface.
+We will give both a classification in a monomial case and a family
+with an exact formula for the minimum. In this part $d$ counts
+parameters. The tensor order is any fixed integer at least two
+unless we specify matrices.
+
+Let $R$ be a regular local ring of dimension $d\ge1$ with a regular
+system of parameters $x_1,\ldots,x_d$, or a polynomial ring in those
+variables over a field. This includes power series rings and allows
+regular local rings of mixed characteristic. Use vector exponents
+$x^a=\prod x_j^{a_j}$ with nonnegative integer coordinates.
+Suppose the source $A$ is diagonal with $m_i>0$ copies of
+$x^{a_i}$ for $1\le i\le h$. The target $B$ is diagonal with $q>0$
+copies of one monomial $x^b$. We can absorb unit factors on one leg.
+
+Put $g_i=a_i-b$ and let $G$ be the matrix with columns $g_i$.
+Write
+\[
+ \mathcal P=\{p\in\R^h:p_i\ge0,\quad \sum_i p_i=1,\quad Gp\le0\}.
+\]
+All vector inequalities refer to coordinates. A positive integer
+$n$ is admissible exactly when $n\mathcal P$ contains an integer
+point. Indeed the monomials arising from the source words of length
+$n$ have exponents $nb+Gu$ with $\sum u_i=n$. The target monomial
+must belong to their ideal, which holds exactly when some $Gu\le0$.
+The needed monomial facts are recalled on page 45.
+
+Assume $\mathcal P$ nonempty. Its rational points include at least
+one vertex, so some $n$ is admissible. Let $p$ maximize
+\[
+               \log\sigma=\sum_{i=1}^h p_i\log(m_i/p_i)
+\]
+where a zero term contributes zero. Here and below the displayed
+value $\log\sigma$ refers to the maximum. Strict concavity gives
+uniqueness. The support $I$ of $p$ consists of all indices
+positive at some feasible point. Otherwise motion toward such a
+point has infinite positive one-sided derivative.
+
+\pg{PART VI \quad / \quad LOCAL ALGEBRA}{Counting a truncated monomial image}
+
+In the polynomial case we may localize at the origin for all lower
+bounds. In a regular local ring the associated graded ring at the
+maximal ideal is the polynomial ring in the initial forms of a
+regular system of parameters \cite[Tag \stag{00NO}]{Stacks}.
+
+\head{Monomial ideals}
+For positive integers $e_j$ put $D=R/(x_j^{e_j}:1\le j\le d)$.
+Its associated graded ring is the quotient by the corresponding
+pure powers. One can see this one element at a time. If the initial
+form of $f$ is regular, then the initial form of $fg$ is the
+product of the initial forms for every nonzero $g$. This identifies
+the initial ideal of $(f)$. The successive pure powers are regular
+on the previous graded quotients.
+
+The image $x^a D$ therefore has length
+\[
+                  \prod_{j=1}^d(e_j-a_j)_+,\qquad t_+=\max(t,0).
+\]
+Indeed in each degree the supported monomials have exponents $u$
+with $a\le u<e$. They occur as leading forms and span the possible
+leading forms. To verify this last assertion choose representatives
+of the residue field including zero and expand coefficients
+successively by total degree in the finite filtration. Multiplication
+by $x^a$ just shifts each exponent, discarding terms outside the
+box. The description also proves the monomial criterion on page 44
+by taking $e_j=nb_j+1$. Each generator failing to divide the target
+vanishes there, and the target survives.
+
+\head{Using a subset $J$ of coordinates}
+The ideal generated by a subset of the parameters is prime. The
+quotient is regular local and the localization at this prime has
+the selected parameters as a regular system \cite[Section
+\stag{00NN}]{Stacks}. Indeed they are a regular sequence there and
+generate the maximal ideal. The other parameters are units.
+We may thus apply the length calculation to any set $J$. For
+$J=\varnothing$ use rank over the fraction field and the empty
+product one.
+
+\pg{PART VI \quad / \quad RATE}{The active coordinates}
+
+By linear programming duality there is $w\ge0$ with
+\[
+              w\cdot g_i=0\quad(i\in I),\qquad
+              w\cdot g_i\ge1\quad(i\notin I).
+\]
+Indeed maximize $\sum_{i\notin I}p_i$ over $\mathcal P$.
+The dual minimizes $z$ subject to $z+w\cdot g_i\ge
+\mathbf1_{i\notin I}$ with $w\ge0$. Its optimum is zero and
+equality on $I$ follows by averaging at $p$.
+
+On the face with coordinates $I$ there are multipliers $\lambda\ge0$
+with
+\begin{equation}\label{eq:entropy}
+        p_i=m_i e^{-\lambda\cdot g_i}/\sigma\quad(i\in I),
+                \qquad \lambda\cdot Gp=0 .
+\end{equation}
+Indeed the gradient with coordinates $\log(m_i/p_i)-1$ maximizes
+its scalar product at $p$ on this face by the first-order condition.
+Apply linear programming duality to this linear objective. Since
+$p_i>0$ on $I$, all the dual bounds on $I$ are equalities. Their
+common intercept is $\log\sigma-1$, and complementary slackness
+gives the last identity.
+
+Choose such a $\lambda$ with maximal support $J$. Averaging two
+choices shows that $J$ contains the support of every choice.
+In particular it contains the support of $w$, since we can add
+$w$ to $\lambda$. Write
+\[
+                 r=\rk_{\R} G_{J,I},\qquad \theta=q/\sigma .
+\]
+The integer $r$ also measures the dimension of the span of the
+differences of the restricted columns, since their weighted mean
+at $p$ is zero.
+
+For $P(t)=\sum m_i t^{a_i}$ on vector arguments,
+\[
+                    \theta=\sup_{t\in(0,1]^d}q t^b/P(t).
+\]
+Indeed weighted arithmetic-geometric mean with weights $p_i$ gives
+$P(t)/t^b\ge \sigma t^{Gp}\ge\sigma$. Taking $t_j=\exp(-\lambda_j-sw_j)$
+and letting $s\to\infty$ proves equality by \eqref{eq:entropy}.
+
+\pg{PART VI \quad / \quad SHARP BOUND}{A rank determines the correction}
+
+\begin{thm}\label{th:multivar}
+For the diagonal tensors of page 44 the cost satisfies
+\[
+            \boxed{\displaystyle r_n(A,B)\asymp
+                 \max\{1,n^{r/2}\theta^n\}\qquad(n\in S(A,B)).}
+\]
+\end{thm}
+We prove this on pages 47--49. Distinguish the $m_i$ copies
+of the $i$-th source letter. Let $S$ denote the sum of the vectors
+$g_i$ in a word of length $n$. Define the counts
+\[
+       Z_n=\sum_{S\le0}1,\qquad
+       W_n=\sum_{S_J\le0}\prod_{j\in J}(1-S_j),
+\]
+where each sum ranges over the indicated words, with their full
+multiplicities. Then
+\[
+        \left\lceil q^n/W_n\right\rceil
+          \le r_n\le\left\lceil q^n/Z_n\right\rceil .
+\]
+The upper bound follows by matching divisible positions. For the
+lower bound flatten to a matrix and use the localized quotient on
+page 45 with $e_j=nb_j+1$ on $J$. The length of the image of one
+source power is $W_n$. The target image has length $q^n$.
+Composition on either side cannot increase image length.
+
+Any word with $S_J\le0$ uses only letters in $I$, by the separating
+vector $w$ of page 46. On $I$ put probability $p_i/m_i$ on each
+individual copy. Under the independent product law a word has
+probability $\sigma^{-n}\exp(-\lambda\cdot S)$, so
+\[
+    W_n=\sigma^n\!
+      \sum_{z\in\N^J} e^{-\lambda_J\cdot z}
+           \prod_{j\in J}(1+z_j)\Pr(S_J=-z).
+\]
+We will prove $W_n\le C\sigma^n n^{-r/2}$ and
+$Z_n\ge c\sigma^n n^{-r/2}$ along admissible powers.
+
+\pg{PART VI \quad / \quad PROBABILITIES}{Concentration and the remaining constraints}
+
+\head{Upper bound on individual probabilities}
+Choose $r+1$ letters in $I$ whose restrictions to $J$ are affinely
+independent. The number of draws from this set of types is binomial
+of positive parameter. Except on an event of exponentially small
+probability there are at least $c n$ such draws, by the elementary
+exponential moment bound. Condition on which draws they are and
+all the other letters.
+
+A specified sum $S_J$ determines the counts of the chosen types by
+affine independence. Their conditional multinomial law on $N\ge cn$
+draws has largest atom $O(N^{-r/2})$. To see this, for conditional
+probabilities $\pi_i>0$, a maximizing count vector $a$ satisfies
+$a_i/\pi_i\le(a_j+1)/\pi_j$ for every $i,j$ by moving one draw.
+Thus $a_i=N\pi_i+O(1)$ and Stirling's formula gives the bound.
+It follows that $\sup_z\Pr(S_J=z)=O(n^{-r/2})$. The weighted
+series on page 47 is summable since $\lambda_j>0$ on $J$.
+This proves the upper bound on $W_n$, including $r=0$.
+
+\head{Room to satisfy every remaining inequality}
+Let $K$ be the set of coordinates outside $J$ with $(Gp)_j=0$.
+Work on the coordinates in $I$ and set
+\[
+       E=\{u\in\R^I:\ \sum_i u_i=0,\ G_{J,I}u=0\}.
+\]
+There is $u\in E$ with $G_{K,I}u<0$ in every coordinate of $K$.
+Indeed otherwise separation of the image subspace from the open
+negative orthant gives a nonzero $z\ge0$ on $K$ with
+\[
+               z^T G_{K,I}=v^T G_{J,I}+c\mathbf1^T .
+\]
+Testing at $p$ gives $c=0$. Increase $\lambda$ on $K$ by $\eps z$
+and change it on $J$ by $-\eps v$. For small $\eps>0$ this is still
+a nonnegative choice satisfying \eqref{eq:entropy}, contradicting
+maximal support. When $K$ is empty the strict condition is vacuous.
+
+\pg{PART VI \quad / \quad PROBABILITIES}{Counting near the maximizing distribution}
+
+Take a bounded relatively open ball $U$ in $E$ as on page 48,
+chosen so that $G_{K,I}u$ is uniformly strictly negative on $U$
+if $K$ is nonempty. The dimension of $E$ is $h'-1-r$, where
+$h'=|I|$. Indeed $p$ has sum one and is killed by $G_{J,I}$.
+
+The affine space $p+E$ has rational equations, hence has a rational
+point. Let $D$ clear its denominators. For each admissible residue
+class modulo $D$ choose one feasible integer count vector $v$ of
+size $n_0$ in that class. It is supported on $I$.
+For $n$ in that class put $N=n-n_0$. When $n$ is large, consider
+the integer points in
+\[
+                         v+Np+\sqrt N\,U .
+\]
+There are at least $c N^{(h'-1-r)/2}$ such points. Indeed
+$Np+E$ contains an integer point because $D\mid N$, and
+$E\cap\Z^I$ is a full lattice in $E$ by rationality.
+Counting fundamental parallelepipeds inside the dilated ball gives
+the estimate uniformly in the translate. In dimension zero there is
+one point.
+
+For large $n$ all the counts are positive on $I$ since each $p_i>0$
+there. Their sum is $n$, they satisfy the constraints on $K$ by the
+choice of $U$, and every coordinate where $Gp$ is strictly negative
+remains feasible. On $J$ the sum $S_J=G_{J,I}v$ is fixed and
+nonpositive.
+
+Each of these types has probability at least $c' n^{-(h'-1)/2}$.
+Indeed its counts are $np_i+O(\sqrt n)$, so Stirling's formula gives
+this bound. The logarithmic loss in the exponential part is bounded
+by Taylor expansion at the positive vector $p$, since the first-order
+term vanishes on vectors of sum zero.
+
+Their total probability is thus at least $c''n^{-r/2}$. On these
+types the factor $\exp(\lambda\cdot S)$ is fixed and positive.
+Converting probability back to counts gives the required lower
+bound on $Z_n$. There are finitely many residue classes. This proves
+Theorem~\ref{th:multivar}.\hfill$\square$
+
+\pg{PART VI \quad / \quad EXACT EXAMPLES}{Arbitrary half-integer powers at rate one}
+
+Write $D_q(x)=\operatorname{diag}(1,x,\ldots,x)$ with $q$ copies
+of $x$, where $q\ge2$ is an integer. For this family $q$ denotes
+the input multiplicity. Consider the matrices
+\[
+       A=\bigotimes_{i=1}^d D_q(x_i)^{\otimes2},\qquad
+       B=(x_1\cdots x_d)I_{(4q)^d}.
+\]
+For $t_i=\val(x_i)$ the source and target spectra compare by
+\[
+              \prod_i(1+qt_i)^2\ge\prod_i4qt_i .
+\]
+Equality occurs at all $t_i=1/q$. In the local case use the
+maximal-ideal order and the domain property of the associated
+graded ring. The corresponding tilted distribution on each
+source exponent has probabilities $(1,2,1)/4$ at $0,1,2$.
+The coordinates are independent, all the multipliers are
+$\log q>0$, and the rank on page 46 equals $d$.
+Thus $r_n\asymp n^{d/2}$. The same order holds in every tensor order
+by using the same diagonal lists. Restricting the construction to
+any subset of the parameters realizes every power $n^{j/2}$,
+$0\le j\le d$.
+
+\head{Exact cost for the matrices}
+Write $\mathbf n=(n,\ldots,n)$, and for $a\in[0,2n]^d\cap\Z^d$
+write
+\[
+     m(a)=\prod_i\binom{2n}{a_i}q^{a_i}.
+\]
+For $s\in\N^d$ let $w(s)$ be the largest size of an antichain in
+the integer box $[0,s]$ ordered coordinatewise. Put
+\[
+             H_n=\sum_{0\le s\le\mathbf n}m(\mathbf n-s)w(s).
+\]
+\begin{thm}\label{th:box}
+For every $d\ge1$ and $q\ge2$ the above matrices satisfy
+\[
+            r_n=\left\lceil\frac{(4q)^{dn}}{H_n}\right\rceil
+                   \quad\text{for every } n\ge1.
+\]
+\end{thm}
+
+\pg{PART VI \quad / \quad EXACT EXAMPLES}{A width bound with arbitrary step sizes}
+
+More generally write $y_i=x_i^{e_i}$ for positive integers $e_i$,
+$E=\prod_i e_i$, and fix $b\in\N^d$. Let $M$ be a diagonal matrix
+having $c(a)$ copies of $y^a$. Put
+\[
+               H=\sum_{0\le s\le b} c(b-s)w(s).
+\]
+We allow arbitrary finite multiplicities, including zeros. Pass to
+the local ring at the origin if necessary, and set
+$D=R/(y_i^{b_i+1}:1\le i\le d)$, $J=(y_1,\ldots,y_d)D$.
+Let $L$ be the image of $M$ over $D$. Write $\ell$ for length.
+
+\begin{lem}\label{l:width}
+Every submodule $T$ of $L^{\oplus r}$ satisfies
+$\ell(T/JT)\le rEH$. Consequently $y^b I_N\res r\cdot M$
+implies $N\le rH$.
+\end{lem}
+\begin{proof}
+Use the filtration induced from the free ambient $D$-module by
+powers of its maximal ideal. Order the monomial basis in each
+degree lexicographically on exponents of $x$, breaking ties by the
+position labels. Take the least degree first, and the leading
+monomial in this order within that degree.
+
+The set of possible leading positions of nonzero elements of a
+submodule has cardinality its length. Indeed each successive quotient
+of the refined filtration has length one or zero on intersection
+with the submodule. The calculation on page 45 describes the allowed
+positions of $L$. Entries with $a\not\le b$ vanish. In a position
+of exponent $a=b-s$ separate the exponents of $x$ by their residues
+modulo the $e_i$. For each of the $E$ residue vectors $z$, the
+positions with this residue have exponents
+\[
+          \big(e_i(b_i-s_i+u_i)+z_i\big)_{i=1}^d,\qquad 0\le u\le s.
+\]
+The leading set of $T$ is upward closed within each such box.
+Whenever multiplication by $y_i$ stays inside the box at the leading
+position, the product has that shifted leading position, by the
+truncated graded ring and translation invariance of the tie order.
+Thus every nonminimal leading position belongs to the leading set
+of $JT$. Subtracting lengths leaves at most $w(s)$ per box.
+
+The target image is a quotient of some such $T$. It is killed by
+$J$ and has length $NE$, proving the conclusion.
+\end{proof}
+
+\pg{PART VI \quad / \quad EXACT EXAMPLES}{Triangular matrices attain the width bound}
+
+Suppose $M=\bigotimes_{i=1}^d M_i$ where $M_i$ has $c_i(a)$ copies
+of $y_i^a$, so $c(a)=\prod_i c_i(a_i)$. The following conditions in
+one variable at a time suffice for equality in the bound on page 51.
+\begin{prop}\label{p:triangular}
+If for every $i$
+\[
+              \sum_{s=1}^{b_i}s\,c_i(b_i-s)\le c_i(b_i+1),
+\]
+then $y^b I_H\res M$. Consequently for $H,N>0$ the exact minimum
+number of copies of $M$ needed for $y^b I_N$ is $\lceil N/H\rceil$.
+\end{prop}
+\begin{proof}
+In one coordinate omit the subscript $i$. For every input position
+$y^{b-s}$ with $0\le s\le b$, reserve $s$ distinct positions of
+value $y^{b+1}$. The hypothesis makes all these allocations disjoint.
+Use these $s+1$ positions to construct the block
+\[
+         T_s(u,v)=
+        \begin{cases} y^{b+u-v}&u\le v,\\ 0&u>v,\end{cases}
+                \qquad 0\le u,v\le s .
+\]
+Indeed use the column $(y^u)_u$ and row $(y^{s-v})_v$ on the first
+position. For $k=1,\dots,s$ put the $k$-th coordinate column on
+the left of one reserved position, and the row with entries
+$-y^{k-v-1}$ for $v<k$ and zero otherwise on the right. This clears
+exactly the strict lower triangle. No division is used.
+
+Take the direct sum of the blocks and then the Kronecker product
+over the variables. Each exponent vector $b-s$ gives $c(b-s)$
+blocks indexed by $[0,s]$. A nonzero entry from row $u$ and column
+$v$ requires $u\le v$ coordinatewise, so projection in both legs
+onto a largest antichain gives $y^b I_{w(s)}$. Summing proves the
+claim. For several copies repeat and discard excess coordinates,
+using Lemma~\ref{l:width} for the other inequality.
+\end{proof}
+
+This construction uses both legs of a matrix. The upper bound in
+Theorem~\ref{th:multivar} applies to diagonal tensors of every order.
+
+\pg{PART VI \quad / \quad EXACT EXAMPLES}{The supply inequality and the middle level}
+
+\begin{proof}[Proof of Theorem~\ref{th:box}]
+Take $e_i=1$ and $b_i=n$ for every $i$, and write
+\[
+                 m_j=\binom{2n}{n+j}q^{n+j},
+                     \qquad -n\le j\le n .
+\]
+After permuting positions the source power is a product of diagonal
+lists with $c_i(n+j)=m_j$. For $s\ge1$ the inequality
+$\binom{2n}{n-s}\le\binom{2n}{n+1}$ gives
+\[
+     \frac{\sum_{s=1}^n s\,m_{-s}}{m_1}
+       \le \sum_{s\ge1}s\,q^{-s-1}=\frac1{(q-1)^2}\le1.
+\]
+Thus Proposition~\ref{p:triangular} applies with $H=H_n$.
+The target size is $(4q)^{dn}$, giving exactly the formula on
+page 50.
+\end{proof}
+
+The integer box $[0,s]$ has a largest antichain on its middle level,
+so
+\[
+           w(s)=[z^{\lfloor\sum s_i/2\rfloor}]
+                         \prod_{i=1}^d(1+z+\cdots+z^{s_i}).
+\]
+For completeness, a product of finite chains can be partitioned
+into saturated chains symmetric in total rank. Induct on the number
+of factors. Multiply each symmetric chain by the next factor and
+decompose the resulting rectangle into symmetric chains.
+In $[0,a]\times[0,b]$ take the bottom row followed by the rightmost
+column, leaving $[0,a-1]\times[1,b]$. The smaller rectangle has
+the same center in total rank. Iteration suffices. Every chain then
+meets the middle level and every antichain meets each chain at most
+once. This establishes the formula.
+
+\head{Example in six variables}
+For $n=1$ and $q=2$ each coordinate has multiplicities $1,4,4$.
+There are four blocks of size one and one of size two in the
+one-variable construction. If $j$ of the six coordinates use the
+larger block, its middle level has size $\binom j{\lfloor j/2\rfloor}$.
+Thus
+\[
+   H_1=\sum_{j=0}^6\binom6j 4^{6-j}\binom j{\lfloor j/2\rfloor}
+        =23460,\qquad
+   r_1=\lceil 8^6/23460\rceil=12 .
+\]
+Divisibility matching only uses $5^6$ positions per copy, so it
+requires $\lceil 8^6/5^6\rceil=17$ copies.
+
+\pg{PART VI \quad / \quad EXACT EXAMPLES}{Leading constants and a gain over matching}
+
+For the matrices in Theorem~\ref{th:box}, put
+\[
+           C_{d,q}=\sum_{s\in\N^d} w(s)\,q^{-\sum_i s_i}.
+\]
+It is finite since $w(s)\le\prod_i(s_i+1)$. For fixed $s$ the
+ratio $m(\mathbf n-s)/m(\mathbf n)$ tends to $q^{-\sum_i s_i}$
+and is bounded by that number. Therefore
+$H_n\sim C_{d,q}\binom{2n}{n}^d q^{dn}$. Stirling's formula gives
+\[
+                \boxed{\displaystyle r_n\sim
+                           \frac{(\pi n)^{d/2}}{C_{d,q}} .}
+\]
+
+The constant is rational. Indeed a middle position $u$ in the box
+corresponds to $u,v\in\N^d$ with $s=u+v$ and
+$\sum v_i-\sum u_i\in\{0,1\}$. Hence for $D_j=\binom{j+d-1}{d-1}$
+we have
+\[
+          C_{d,q}=\sum_{j\ge0}q^{-2j}D_j(D_j+q^{-1}D_{j+1}).
+\]
+This is a power series of a polynomial in $j$ evaluated at a rational
+point of absolute value less than one. Repeatedly applying
+$z\,d/dz$ to $(1-z)^{-1}$ gives its value by rational operations.
+
+\head{A smooth surface}
+Since $w(a,b)=\min(a,b)+1$, summing over common lower bounds gives
+\[
+        C_{2,q}=\frac1{(1-q^{-1})^2(1-q^{-2})}.
+\]
+For $q=3$ the true minimum is asymptotic to $32\pi n/81$.
+Using one low source slot per target instead gives $4\pi n/9$,
+since the analogue of $C_{2,3}$ with $w$ replaced by one is $9/4$.
+Thus the ratio of the true cost to the divisibility matching cost
+tends to $8/9$. For $q=2$ the exact asymptotic cost is $3\pi n/16$.
+
+This improvement uses the two matrix legs independently. The
+upper bound of page 52 is specific to matrices. The order estimate
+on page 50 holds for every tensor order.
+
+\pg{PART VI \quad / \quad TWO VARIABLES}{A linear lower bound by coefficient extraction}
+
+A short argument over $K[x,y]$ gives a linear cost for a second
+pair. Let $K$ be any field. With $D(z)=\operatorname{diag}(1,z^2,z^2,z^2,z^2)$
+put $A=D(x)\otimes D(y)$ and $B=xyI_{16}$. For $s,t\ge0$,
+\[
+           16st\le(1+4s^2)(1+4t^2),
+\]
+by applying $(1-2s)^2\ge0$ in both coordinates. Nevertheless for
+every $n\ge0$ we have
+\[
+                    \boxed{(n+1)/16\le r_n\le 16n+24.}
+\]
+
+\head{Lower bound}
+Consider one diagonal source entry $x^ay^b$ with a column $u$ and
+row $v$ from the two restriction matrices. Write $u_{ij}$ and
+$v_{ij}$ for their coefficient vectors. Its contribution to the
+coefficient of $x^ny^n$ is
+\[
+       \sum_{j=0}^{n-b}\sum_{i=0}^{n-a}
+                      u_{ij}v_{n-a-i,n-b-j}.
+\]
+The sum is empty if either bound is negative. Its rank is at most
+$(n+1-a)_+(n+1-b)_+$. The required coefficient is the identity of
+size $16^n$. Thus $r_n S_n^2\ge16^n$, where
+\[
+             S_n=\sum_{i=0}^n\binom ni 4^i(n+1-2i)_+ .
+\]
+Set $M=\binom n{\lfloor n/2\rfloor}$ and $k=\lfloor n/2\rfloor$.
+Bounding the summands by a geometric series gives
+$S_n\le 2M4^k\sum_{j\ge0}(j+1)4^{-j}\le4M4^k$.
+Since $(n+1)M^2\le4^n$, we obtain $(n+1)S_n^2\le16\cdot16^n$.
+
+\head{Upper bound}
+By the one-variable construction, $c_n=\lceil4^n/
+\sum_{i\le k}\binom ni4^i\rceil$ copies suffice in each coordinate.
+Taking products gives $r_n\le c_n^2$. From
+$(c_n-1)^2<4(2n+3)$ and integrality,
+$c_n^2\le2((c_n-1)^2+1)\le16n+24$.
+
+\pg{PART VI \quad / \quad TWO VARIABLES}{Exact parity dependence for the same pair}
+
+Continue with the pair on page 55. Write $n=2k+\epsilon$ with
+$\epsilon\in\{0,1\}$ and put
+\[
+ M_j=\binom n{k-j}4^{k-j},\qquad
+ L_n=\sum_{i,j=0}^k M_iM_j(\min(i,j)+1).
+\]
+We claim
+\[
+     \boxed{\displaystyle r_n=\left\lceil\frac{16^n}{2^\epsilon L_n}
+                     \right\rceil,\qquad
+        r_n\sim 2^\epsilon\frac{135\pi}{512}\,n.}
+\]
+The equivalent is read separately on each residue class. For $n=0$
+the exact formula is immediate. Assume $n>0$.
+
+\head{Even powers}
+Use $x^2,y^2$ as the steps on page 51 and threshold $k$ in each.
+The low multiplicities are $M_j$ at deficit $j$. The multiplicity
+$B$ at $k+1$ is $\binom n{k+1}4^{k+1}$. For $j\ge1$,
+$M_j/B\le4^{-j-1}$. Thus the ratio in the supply condition is
+at most $\sum_{j\ge1}j4^{-j-1}=1/9$. The width is $\min(i,j)+1$,
+so Proposition~\ref{p:triangular} gives $H=L_n$. The step sizes
+are essential in the lower bound. All polynomial coefficients,
+including those with odd exponents, are allowed.
+
+\head{Odd powers}
+Use steps $x,y$ and threshold $n$. The deficits are $2j+1$ and
+$B=\binom n{k+1}4^{k+1}$ now counts positions at exponent $n+1$.
+The bound $M_j/B\le4^{-j-1}$ holds even for $j=0$. The supply ratio
+is at most $\sum_{j\ge0}(2j+1)4^{-j-1}=5/9$. Since the width is
+$2(\min(i,j)+1)$ we obtain $H=2L_n$.
+
+\head{The constants}
+The bound $M_j/M_0\le4^{-j}$ is asymptotically sharp for each
+fixed $j$. Dominated convergence and the sum on page 54 give
+$L_n/M_0^2\to C_{2,4}=256/135$. Now $4^n/M_0\sim
+2^\epsilon\sqrt{\pi n/2}$ by Stirling's formula, proving the claim.
+Divisibility matching uses capacity $(\sum M_j)^2$.
+The true cost divided by that cost tends to $15/16$ on even powers
+and $15/32$ on odd ones.
+
+\pg{DISCUSSION}{What is verified and what remains open}
+
+\head{Formal calculations}
+Four Lean modules address Proposition~\ref{p:count} and the example
+on page 25. Over any commutative domain, \texttt{DiagonalThreshold}
+proves the threshold criterion for diagonal powers of one nonzero
+nonunit, allowing arbitrary rectangular matrix maps. The sufficient
+direction uses Hall's theorem.
+
+For $\operatorname{diag}(1,p^2,p^2,p^2,p^2)$ and $pI_4$,
+\texttt{WordCounts} counts positions of exponent at most $n$.
+The module \texttt{CriticalCost} proves the minimum for this count and
+\[
+          9(n+1)\le 16r_n^2,\qquad
+                  (r_n-1)^2<4(2n+3).
+\]
+The module \texttt{Tangency} combines them using actual matrices
+indexed by words. It proves the polynomial comparison and includes
+the unconditional integer case $p=2$. The two precise limits on
+page 25 are separate mathematical arguments.
+
+On page 55, \texttt{SurfaceLength} proves the coefficient rank bound
+and gives a restriction from enough divisible positions.
+\texttt{SurfaceCount} bounds $S_n$. The module \texttt{SurfaceCosts}
+applies them to Kronecker products over every field, without
+restrictions on the two polynomial matrices.
+
+\texttt{Triangular} and \texttt{Allocation} construct the rectangular
+maps of page 52 for any antichains, including disjoint allocation.
+\texttt{BoxSupply} treats the binomial supply inequality of page 53.
+
+\head{Checks and scope}
+The Python scripts check finite cases of the counts, tableaux and
+matrix constructions. The general comparison, polynomial bound,
+length lower bound on page 51 and exact parity formula on page 56
+are proofs in the text requiring independent review.
+
+\head{Questions}
+For matrices over a regular local ring of dimension $d$, is the
+correction to the exponential rate always $O(n^{d/2})$? Part VI
+proves this for monomial diagonals with a single target monomial
+and shows that the exponent cannot be decreased in general.
+
+For tensors of order at least three, which spectral points on a
+residue field lift to limits of points with smaller support?
+A suitable density result would permit a formula on the original
+ring as on page 16. Part V addresses matrices and diagonal tensors.
+
+\pg{SOURCES}{References and links}
+\begingroup
+\renewcommand{\refname}{}
+\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Vrana}
+P. Vrana, \emph{A generalization of Strassen's spectral theorem},
+\href{https://arxiv.org/abs/2003.14176}{arXiv:2003.14176}.
+See \href{https://arxiv.org/pdf/2003.14176\#page=2}{Theorem 1.1}
+for the version of Strassen's theorem used on page 5.
+
+\bibitem{CVZ}
+M. Christandl, P. Vrana and J. Zuiddam,
+\emph{Universal points in the asymptotic spectrum of tensors},
+\href{https://arxiv.org/abs/1709.07851}{arXiv:1709.07851}.
+
+\bibitem{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, December 2026.
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Project directory}
+and \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{source text}.
+The present restriction order uses coefficient rings throughout.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}. See
+\stag{052P} for affine blowup algebras and
+\stag{00PH} for a dominating discrete valuation ring of a Noetherian
+local domain of positive dimension. For regular local rings see
+\stag{00NN} and \stag{00NO}.
+
+\bibitem{JL}
+A. Jaikin-Zapirain and D. L\'opez-\'Alvarez,
+\emph{On the space of Sylvester matrix rank functions},
+\href{https://arxiv.org/abs/2012.15844}{arXiv:2012.15844}.
+The extra hypothesis on page 14 is multiplicativity on Kronecker products.
+
+\bibitem{VP}
+R. Van Peski, \emph{Limits and fluctuations of $p$-adic random matrix
+products}, \href{https://arxiv.org/abs/2011.09356}{arXiv:2011.09356}.
+
+\bibitem{AN}
+G. Aubrun and I. Nechita,
+\emph{Stochastic domination for iterated convolutions and catalytic
+majorization}, \href{https://arxiv.org/abs/0707.0211}{arXiv:0707.0211}.
+The comparison on pages 19--25 allows a varying multiplicative constant
+and unnormalized coefficients.
+
+\bibitem{Torsion}
+\emph{Torsion in algebraic tensor products of completed group rings},
+companion research draft, 17 December 2026, Theorem 3 and pages 18--19.
+The question is \href{https://mathoverflow.net/questions/300445}{MathOverflow 300445}.
+The \href{https://github.com/lefttosolve2/open-math-agents/pull/307328}{submitted Lean disproof}
+addresses the original question. The full torsion formula is a separate
+mathematical argument.
+
+\bibitem{Tableaux}
+A. Postnikov, \emph{Algebraic Combinatorics}, MIT 18.212, lecture
+notes by A. Lin, Spring 2019.
+\href{https://web.stanford.edu/~lindrew/18.212.pdf\#page=10}{Theorem 32}
+states the Frame--Robinson--Thrall hook-length formula.
+
+\bibitem{RSK}
+D. E. Knuth,
+\href{https://msp.org/pjm/1970/34-3/pjm-v34-n3-p09-s.pdf}{\emph{Permutations,
+matrices, and generalized Young tableaux}}, Pacific Journal of Mathematics
+\textbf{34} (1970), 709--727.
+\end{thebibliography}
+\endgroup
+\end{document}

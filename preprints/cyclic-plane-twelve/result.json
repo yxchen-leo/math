@@ -1,0 +1,21 @@
+{
+  "slug": "cyclic-plane-twelve",
+  "title": "A cyclic obstruction in order twelve",
+  "short_title": "A cyclic obstruction in order twelve",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A characteristic-two group algebra argument with multiplicative automorphisms rules out a cyclic (157, 13, 1) difference set. The general projective-plane question is separate.",
+  "summary_zh": "在群代数中利用特征二和乘法自同构，排除循环群上的 (157, 13, 1) 差集。",
+  "coverage": "只处理循环情形。一般十二阶射影平面的存在性不在结论内。",
+  "references": {
+    "problem": "Erdős 723"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/cyclic-plane-twelve/notes/01.md",
+    "materials": "preprints/cyclic-plane-twelve/materials.json"
+  }
+}

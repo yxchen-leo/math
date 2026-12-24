@@ -1,0 +1,56 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,hmargin=1.14in,vmargin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Reparametrizing spherical conformal factors at a degenerate critical point},
+ pdfsubject={Research draft for MathOverflow 488270}}
+\setlength{\emergencystretch}{1.1em}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\mm}{\mathfrak m}
+\begin{document}
+\title[Reparametrizing spherical conformal factors]{Reparametrizing spherical conformal factors at a degenerate critical point}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+On a ball in the unit three-sphere we construct a positive analytic
+function $u$ for which $u^4g_{\rm round}$ has scalar curvature six.
+We classify the smooth positive scalar germs $f$ at one for which
+$(f\circ u\circ\phi)^4g_{\rm round}$ can have the same scalar curvature
+after some local change of coordinates $\phi$ fixing the center.
+They are the constant germ one and the germs with the same
+second-order Taylor polynomial as the identity. In particular the
+reciprocal fails, answering a question of Roitman in the negative.
+The obstruction occurs in degree forty of the scalar equation. It is
+obtained from two independent classes of polynomials modulo the
+image of a linear map determined by a harmonic tensor of order twenty.
+We give explicit Cauchy data, exact computations over finite fields
+and a flow that removes every admissible higher-order perturbation.
+\end{abstract}
+\maketitle
+\input{geometry}
+\input{tensors}
+\input{low}
+\input{high}
+\input{converse}
+\input{checks}
+\input{references}
+\end{document}

@@ -1,0 +1,48 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A307804 复核说明",
+      "bytes": 2395,
+      "sha256": "0e3b958adf2621fef22fde72402a3fae0121c19401a8bc124441079ab82a7ea5"
+    },
+    {
+      "file": "02.md",
+      "title": "A307804 的两条递推与实际图计数",
+      "bytes": 10321,
+      "sha256": "5ce1eafdf138864ed9720533ee8f2c4cfac3a6f41365f0abd3cccd4399de7df9"
+    },
+    {
+      "file": "03.md",
+      "title": "A307804 的两条递推与实际图计数",
+      "bytes": 6853,
+      "sha256": "5f19a54aba509d6714470fbd385448b36fcacb6d789225ca7b04eda6b938dc54"
+    }
+  ],
+  "index": "a38c2ab59ab65902aa625511a8748413674e7b343b85895553a6248c242f864d",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "6c3dec1c1ced7ec3e4470fb9107cb655c8c79b99bcb646991625b9ee22a391ff",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 15814,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A307804.lean": "58f9e9d8aeea5adfe7e8495f45d9b0937b75c6c1d8255d91b221e4bcf9937e52",
+      "INDEX.txt": "9f30bec684d702c254299d5674a082901f69d7a047cdf00e1854170c52cd9529",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "c74fabd22fed7aceb729544f280c7e73b3135749913ce92a9a5214ef96889ffa"
+    },
+    "packed": {}
+  },
+  "guide": "047b7190dea6a352e93b7b841f84fd7601e3deff75fd7378f58b51771783a1c0"
+}

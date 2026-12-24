@@ -1,0 +1,72 @@
+\section{Common supporting lines}\label{support}
+To compare \(B(n)-B(m)\) with \(\sigma(n)-\sigma(m)\), we first
+find a single power function that agrees with the divisor sum at \(m\)
+and \(n\). Robin showed that his strict inequality at consecutive
+colossally abundant numbers implies it for every intervening integer
+\cite[Section~3, Proposition~1]{Robin}. See also Axler
+\cite[Section~2, after Lemma~2]{Axler}. We need an upper bound on the
+power function at every \emph{real} point of the interval in order to
+control its derivative. We will also use this bound in the converse
+direction, with a different majorant.
+
+Set \(y_k=\log(\sigma(k)/k)\). Condition \eqref{ca}
+says that \(y_k-\eps s_k\) is maximal at \(n\). The maximum exists since
+\(\sigma(k)/k=\sum_{d\mid k}1/d\le H_k\le1+\log k\).
+The set \(\CA\) is unbounded. Indeed, \(\sigma(k)/k\) is unbounded
+since every \(j\le r\) divides \(r!\), giving \(\sigma(r!)/r!\ge H_r\).
+For any finite initial interval choose \(k\) with \(y_k\) larger than all
+its values there. This strict comparison persists for small positive \(\eps\).
+
+\begin{lemma}[Common support]\label{supporting}
+If \(m<n\) are consecutive in \(\CA\), there are \(C,\eps>0\) such that
+\begin{equation}\label{sup}
+ \sigma(k)/k\le C e^{\eps s_k}\quad(k\ge 2),
+ \qquad\text{with equality at } k=m,n.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take supporting parameters \(\alpha\) at \(m\) and \(\beta\) at \(n\).
+Comparing the two points gives
+\[
+ 0<\beta\le\eps:=\frac{y_n-y_m}{s_n-s_m}\le\alpha .
+\]
+At slope \(\eps\) the two points have equal scores \(y_k-\eps s_k\).
+For \(2\le k\le m\), the excess of the score at \(k\) over that at \(m\)
+changes by \((\alpha-\eps)(s_k-s_m)\le0\) as the slope moves from
+\(\alpha\) to \(\eps\). For \(k\ge n\) use
+\((\beta-\eps)(s_k-s_n)\le0\). Any higher score would force a maximizer
+strictly between \(m\) and \(n\). This contradicts consecutiveness.
+Take \(C=\exp(y_m-\eps s_m)\).
+\end{proof}
+For example, \(\sigma(12)/12=7/3\) and \(\sigma(60)/60=14/5\).
+Dividing the second value by the first gives
+\((14/5)/(7/3)=6/5\), and \(60/12=5\). Thus the supporting line in
+Figure~\ref{fig:support} has slope \(\eps=\log(6/5)/\log 5\).
+These are its only two points of contact among \emph{all} integers
+\(k\ge2\). Indeed, the first four layers selected in
+Section~\ref{finite} have primes \(2,3,2,5\). At the fourth rate the
+layer at \(5\) is optional and every other exponent is fixed. Thus
+\(y_k-\eps s_k=y_{12}-\eps s_{12}\) holds only for \(k=12,60\).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/support.tex}
+\par
+\caption{The support at \(12\) and \(60\). The plot shows \(2\le k\le120\).
+Every other integer \(k\ge2\) gives a point strictly below the line.}
+\label{fig:support}
+\end{figure}
+
+Two endpoint inequalities bound the whole curve. We will use the
+contrapositive in Section~\ref{reverse} to locate large values of
+\(\sigma(k)/k\) on \(\CA\).
+\begin{lemma}[Transfer of an upper bound]\label{transfer}
+Suppose \(q\) is concave on \([s_m,s_n]\) and
+\(\sigma(j)/j\le q(s_j)\) at \(j=m,n\) in Lemma~\ref{supporting}.
+Then \(Ce^{\eps s}\le q(s)\) throughout the interval.
+In particular, \(\sigma(k)/k\le q(s_k)\) for every integer \(m\le k\le n\).
+\end{lemma}
+\begin{proof}
+The convex function \(Ce^{\eps s}-q(s)\) is nonpositive at each endpoint,
+hence throughout the interval. Now apply \eqref{sup}.
+\end{proof}

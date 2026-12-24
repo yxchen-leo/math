@@ -1,0 +1,153 @@
+\section{From block exponents to rational series}
+\label{sec:series}
+We give a finite method that handles both measures and images.
+The stabilization theorems used here concern equality of images.
+No uniqueness of the integral lattices giving a fixed image is
+required.
+
+\begin{thm}\label{thm:images}
+For primitive forms over $\Zt$ the series counting distinct images by
+their largest finite table entry has denominator $g^{r-1}$ and
+numerator as follows, in order of increasing degree.
+\[
+\begin{array}{cl}
+ r&\text{Numerator coefficients}\\
+ \midrule
+ 1 & 4\\
+ 2 & 1,13,1,8,2,5,0,2\\
+ 3 & 0,9,18,65,34,22,22,12,14\\
+ 4 & 0,1,10,20,24,33,8,6,4,4,2
+\end{array}
+\]
+For unrestricted forms multiply the series by $1/(1-t)$.
+\end{thm}
+
+\subsection{A separation bound}
+Write a primitive form of rank $r$ as a sum of blocks in order of
+exponent $0=a_1\le\cdots\le a_k$. Suppose a gap between successive
+exponents $a<b$ satisfies $b-a\ge9$. Increasing every exponent
+to the right by $2m$, $m\ge0$, affects the finite table entries
+as follows.
+\begin{enumerate}
+\item Those already attainable on the left are at most $a+4$
+and do not move.
+\item All other finite entries are at least $b-2$ and increase
+by exactly $2m$.
+\end{enumerate}
+Missing classes stay missing.
+
+Here is the minimum rule of \cite[\S4]{CY} in the form that proves
+these assertions. In a given representation divide by the least
+nonzero block order $M$. Retain blocks now having relative orders
+$h_i=0,1,2$, at least one zero. Choose a unit residue $w_i$ modulo
+eight, prescribed for a line and arbitrary for a plane.
+For the chosen parity of $M$ require $M\ge a_i-h_i$ with equality
+of parities except for $H$. Use the least such $M$. A target
+of unit part $u$ and prescribed parity of the order has candidate
+order $M+j$ if
+\[
+ 0\le j\le4,\qquad 2^ju\equiv\sum_i2^{h_i}w_i\bmod8
+\]
+and $M+j$ has the required parity. Deeper cancellations are covered
+by $j=3,4$. A block of order $M$ absorbs any discrepancy divisible
+by $2^{M+3}$ by a unit square scaling. Minimizing these candidates
+therefore gives the exact table.
+
+With only the left blocks and no $H$ we have $M\le a$. If there
+is a left block of type $H$, it reaches every class by order $a+1$.
+This proves the first bound. Any pattern using a right block
+has $M\ge b-2$, and the lower bounds from the right alone determine
+$M$. An increase of $2m$ leaves all parities, unit choices and
+allowable offsets unchanged and raises all these candidates by $2m$.
+This proves the second assertion.
+
+For the image, record at level $v$ the set of unit residues whose
+table entry in the row of parity $v$ equals $v$. For the measure
+record the finite binary expansion of $6d$, with position $v$ for
+the digit at $2^{-v}$. The high-order entries in \eqref{eq:mass}
+contribute strictly less than
+$8\cdot2^{-(b-2)}\le 2^{-(a+4)}$ since at most four entries
+can occur at one order. The low-order contribution is a multiple
+of $2^{-(a+4)}$. Thus carrying cannot cross the gap.
+In either encoding increasing the gap by $2m$ inserts $2m$ zero
+symbols after position $a+4$. Trailing zeros can be discarded.
+Working from right to left makes the insertions independent.
+
+\subsection{Counting without multiplicity}
+For each gap it suffices to consider the representatives
+$0,1,\ldots,8,9,10$, marking 9 and 10 for expansion by any even
+nonnegative number. Record the nonzero symbols and, if their
+positions are $v_1<\cdots<v_l$, the vector
+\[
+             (v_1,\ v_2-v_1,\ldots,v_l-v_{l-1}).
+\]
+These data recover the image or the measure uniquely. Each
+representative and its marks describe a Cartesian product.
+Each coordinate is a singleton or a progression $w+2\Z_{\ge0}$.
+Several marks within one gap between symbols still give just
+one progression. Allowing common scaling adds an arbitrary
+nonnegative integer to the first coordinate, which can be
+treated as two progressions. A shift by an odd number exchanges
+the two parity rows automatically.
+
+Different symbol sequences or parity vectors give disjoint groups.
+Within a group, form the union of the Cartesian products.
+One method partitions each coordinate at every allowed value
+through the largest starting point and uses a single progression
+thereafter. Recursion on the remaining coordinates gives disjoint
+pieces. Alternatively apply inclusion-exclusion, since every
+nonempty intersection is again such a product. In either method
+a piece with minimum coordinate sum $s$ and $j$ free coordinates
+contributes
+\[
+                             t^s/(1-t^2)^j
+\]
+to the series by last occupied position. There are at most $r-1$
+free coordinates before common scaling, and at most $r$ thereafter.
+For the measure shift the last position $v$ to $\max(0,v+1)$.
+The only correction beyond multiplication by $t$ is at $6d=4$.
+For the image, the least finite table entry uniquely determines
+the common scaling, giving the unrestricted multiplier in
+Theorem~\ref{thm:images}. The finite evaluation is described
+in Section~\ref{sec:checks}.
+
+\subsection{Other local fields}
+Let $K$ be a fixed non-archimedean local field of characteristic
+different from two with valuation ring $R_K$, uniformizer $\pi$,
+normalized valuation $v_K$ and residue field of order $q$. Put
+$\nu=[R_K^\times:R_K^{\times2}]$, $N=2\nu$, $r'=\min(n,N)$.
+For the measure record the last occupied position of the finite
+base-$q$ expansion of $\nu(q+1)d/q$, shifted by
+$\lceil\log_q N\rceil$ to ensure a nonnegative index.
+
+\begin{thm}\label{thm:field}
+For the two counts in this convention the series can be written
+with denominator $(1-t^2)^{r'-1}$ for primitive forms and
+$(1-t^2)^{r'}$ for arbitrary integral forms. The coefficients
+are eventually polynomial on each parity class. The numerators
+are computable given the finite quotient arithmetic of $R_K$.
+\end{thm}
+\begin{proof}
+Use \cite[Theorem 5.1]{CY} to reduce the rank to $r'$ and obtain
+the finite list of relevant primitive block tables. Primitivity is
+detected by a unit value. Let $h=2v_K(2)+1$ and choose a positive
+integer $C$ with $q^C>N$. Each finite block minimum $c_i$ is at
+most $h+1$. In the general minimum rule the relative orders
+satisfy $0\le h_i\le h-1$, the minimum is
+$M=\max_i(a_i+c_i-h_i)$ with all these integers of the same
+parity, and the cancellation offsets are at most $h+1$.
+After a gap $a<b$, every class attained on the left is thus
+attained by $a+2h+2$. Every pattern involving the right has
+order at least $b-h+1$.
+
+For $b-a\ge3h+1+C$ the two groups are separated. Increasing
+the right exponents by an even integer preserves the parity,
+unit conditions and offsets. It shifts exactly the second group.
+By \cite[Theorem 2.2]{CPRT} the normalized measure is
+$\sum_{s:T_s<\infty}q^{-T_s}$. The high part is at most
+$Nq^{-(b-h+1)}<q^{-(a+2h+2)}$. This proves separation of digits
+as well. The preceding Cartesian product argument works with
+any finite alphabet, here using digits from zero to $q-1$ or
+subsets of the unit square classes. Expanding the resulting rational
+functions proves the last assertion about polynomial behavior.
+\end{proof}

@@ -1,0 +1,75 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Sharp bounds for the numbers of element orders in symmetric and alternating groups},
+  pdfsubject={Permutation groups and the distribution of element orders},
+  pdfkeywords={symmetric group, alternating group, permutation order, generating function, Lean}}
+\title[Sharp bounds for permutation order counts]{Sharp bounds for the numbers of element orders in symmetric and alternating groups}
+\author{Chen Yanxi}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 20B30. Secondary 05A15, 68V20}
+\keywords{permutation orders, symmetric groups, alternating groups, prime powers, formal verification}
+
+\begin{document}
+\begin{abstract}
+Let $s(n)$ and $a(n)$ count the distinct element orders of the symmetric
+and alternating groups of degree $n$. We prove
+$s(n)\le 3025^{\sqrt{n/66}}$ and $a(n)\le 9074^{\sqrt{n/87}}$
+for every positive integer $n$. Equality holds precisely at $66$ and $87$,
+respectively. The first bound answers a question of Bors, Giudici and
+Praeger and proves their conjecture on the optimal constant. We also
+determine the second largest normalized logarithm in each family.
+An elementary estimate for a finite product treats every $n\ge5184$.
+The remaining comparisons use integer arithmetic. The proof is
+formalized in Lean, including the finite computations.
+\end{abstract}
+\maketitle
+
+\section{Two extremal problems}\label{sec:first}
+
+For a finite group $G$ write $\mathcal O(G)=\{\ord(g):g\in G\}$.
+With natural logarithms, put
+\[
+ s(n)=|\mathcal O(S_n)|,\qquad a(n)=|\mathcal O(A_n)|,\qquad
+ c_n=\frac{\log s(n)}{\sqrt n},\qquad
+ d_n=\frac{\log a(n)}{\sqrt n}.
+\]
+We use $n\ge1$ for the ratios and set $s(0)=a(0)=1$ in generating
+functions. Thus each order contributes once, regardless of its
+multiplicity in the group.
+
+Bors, Giudici and Praeger \cite[Question 1.3.5]{BGP} asked if
+$s(n)\le\exp(\sqrt n)$ for all $n\ge1$. In the documentation of
+their GAP code \cite[\S 2.6]{GAP} they made a more precise conjecture,
+that $c_n$ is maximized at $66$. They verified this up to $25\,000$.
+The following theorem determines both the largest and second largest
+values, including their multiplicities.
+
+\begin{thm}\label{thm:main}
+For each of $c_n$ and $d_n$, the two largest values are the entries
+in the corresponding row below. Each occurs at a unique degree,
+given by the radicand in its denominator.
+\[
+ \begin{array}{c@{\qquad}cc}
+ \toprule
+ &\text{Largest}&\text{Second largest}\\
+ \midrule
+ c_n&\log(3025)/\sqrt{66}&\log(2083)/\sqrt{60}\\
+ d_n&\log(9074)/\sqrt{87}&\log(6588)/\sqrt{81}\\
+ \bottomrule
+ \end{array}
+\]
+In particular, for every positive integer $n$,
+\begin{equation}\label{eq:sharp}
+       s(n)\le3025^{\sqrt{n/66}}<\exp(\sqrt n),\qquad
+       a(n)\le9074^{\sqrt{n/87}}.
+\end{equation}
+The two non-strict bounds in \eqref{eq:sharp} are attained precisely
+at $n=66$ and $n=87$, respectively.
+\end{thm}
+
+\input{criterion}
+\input{tail}
+\input{finite}
+\input{verification}
+\input{references}
+\end{document}

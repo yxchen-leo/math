@@ -1,0 +1,98 @@
+\section{Grouping and the sharp constant}\label{sec:statement}
+
+Let a finite source have probabilities $p_1\ge p_2\ge\cdots\ge0$,
+extended by zeros. For an integer $B\ge1$ replace each consecutive
+group of $B$ symbols by one symbol. Write $G_Bp$ for the resulting
+probability vector, so
+\[
+ (G_Bp)_j=\sum_{i=(j-1)B+1}^{jB}p_i .
+\]
+This prescribed map arises in the soft guessing problem of Saito
+and Joudeh \cite{SJ}. A different
+question is to choose the map to optimize the entropy of a given
+number of output symbols, as in the majorization bounds of
+Sason \cite{Sason}.
+
+All logarithms have base two. Fix $\rho>0$ and $0\le\eps<1$, and put
+\[
+ d=1+\rho,\qquad \alpha=1/d,\qquad h=1-\alpha,\qquad s=1-\eps.
+\]
+In the smoothing convention of \cite[Eq.~(19)]{SJ}, set
+\begin{align}
+ H^\eps_\alpha(p)&=\frac{1}{1-\alpha}
+       \log\min_{0\le q\le p,\ \sum q_i\ge s}\sum_i q_i^\alpha,
+       \label{eq:H}\\
+ F_\eps(p)&=2^{\rho H^\eps_\alpha(p)}
+    =\min_{0\le q\le p,\ \sum q_i\ge s}
+          \Big(\sum_i q_i^{1/d}\Big)^d .\label{eq:F}
+\end{align}
+The order on vectors in these formulas is coordinatewise. The retained
+mass is positive, and compactness gives each minimum. We will also
+use the power expression at zero mass without taking its logarithm.
+
+In the guessing problem the distortion threshold $D$ specifies the
+group size $B=\lfloor 2^D\rfloor$. For $B=2$, Saito and Joudeh prove
+\begin{equation}\label{eq:86}
+ F_\eps(G_Bp)\le s+(2/B)^\rho F_\eps(p)
+\end{equation}
+in \cite[Proposition~3, Eq.~(86)]{SJ}. Their conclusion asks about
+the extension to general group sizes. The following theorem determines
+precisely which parameters permit that extension.
+
+\begin{thm}[Sharp grouping inequality]\label{th:sharp}
+Put $k=B^{-h}$ and
+\begin{equation}\label{eq:C}
+ C_{B,\rho}=\frac{k^d}{\big(1-(1-k)^{1/h}\big)^{d-1}}.
+\end{equation}
+For every fixed $\eps$ the least real $c$ such that
+\begin{equation}\label{eq:sharp}
+ F_\eps(G_Bp)\le s+cF_\eps(p)
+\end{equation}
+for all finite probability vectors in decreasing order is $C_{B,\rho}$.
+The supremum of the ratio $(F_\eps(G_Bp)-s)/F_\eps(p)$ is never attained
+on a finite alphabet. In particular, \eqref{eq:86} holds for every $p$
+if and only if
+\begin{equation}\label{eq:condition}
+ B^{-h}+2^{-h}\ge1.
+\end{equation}
+\end{thm}
+
+For $B=1,2$ the condition always holds. For each $B\ge3$ the left
+side of \eqref{eq:condition} decreases strictly from $2$ to $B^{-1}+1/2$
+as $h$ increases from zero to one. At $\rho=1$ we get
+$C_{B,1}=1/(2\sqrt B-1)$, and the threshold is
+$B\le 6+4\sqrt2$, or $B\le11$ for integer $B$.
+
+The failure of \eqref{eq:condition} at $B=3$ and $\rho=5$ can
+already be seen on an alphabet just large enough for a second group.
+
+\begin{exmp}[Four letters]\label{ex:four}
+Take $D=\log 3$, so that $B=3$, and choose $\rho=5$, $\eps=0$ and
+\[
+ p=\frac{(531441,1,1,1)}{531444},\qquad
+ G_3p=\frac{(531443,1)}{531444}.
+\]
+Since $531441=9^6$, multiplying \eqref{eq:86} by $531444$ gives on the left
+$(531443^{1/6}+1)^6>10^6$ and on the right
+\[
+ 531444+(2/3)^5\,12^6=924660.
+\]
+Thus the extended inequality fails. The example uses $B=3$ and leaves
+the stated range of Proposition~3 in \cite{SJ} intact.
+\end{exmp}
+
+\head{Organization}
+In Section~\ref{sec:blocks} we first truncate the ordered probabilities.
+A comparison between consecutive blocks then reduces the problem to
+maximizing a function of one variable. Three nonnegative terms measure
+how far a source falls short of the maximum. We use them to identify
+all extremizing sequences and, in Section~\ref{sec:finite}, to
+quantify the deficit under an alphabet bound. Section~\ref{sec:side}
+applies the block estimate separately at each value of the side
+information. Section~\ref{sec:verification} describes the formal proofs.
+
+\head{Conventions and notation}
+Throughout, $I_j=\{(j-1)B+1,\dots,jB\}$, $k=B^{-h}$ and
+$x_+=\max(x,0)$. We use zero padding, including in the final block.
+A decreasing sequence may have ties. We keep the retained masses
+unnormalized.

@@ -1,0 +1,29 @@
+{
+  "slug": "triangles-of-prescribed-area",
+  "title": "Triangles of prescribed area in measurable planar sets",
+  "short_title": "Triangles of prescribed area",
+  "area": "Geometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For T positive, the manuscript gives the explicit area threshold 74T for a measurable planar set to contain three vertices of a triangle of area T. The two merged Lean proofs concern the unit-area case.",
+  "summary_zh": "对 T > 0，稿件给出面积达到 74T 的平面可测集含有面积恰为 T 的三角形三个顶点的论证。两道题共享同一数学结果。",
+  "coverage": "Erdős 352 的 Lean 题面用面积 ≥ 74，MO 版用 > 74。一般存在性已有 HumanFIA 的工作。此处记录方法与显式界，未主张最优性。",
+  "references": {
+    "problem": "MO 218508 · Erdős 352",
+    "pull_requests": [
+      303892,
+      304214,
+      304275
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/triangles-of-prescribed-area/paper.pdf",
+    "local_source": "preprints/triangles-of-prescribed-area/tex/PrescribedArea.tex",
+    "pages": 8,
+    "paper_sha256": "6f460fefda6a26ed5f7ae112496b2743b3f4edbc91b1147fa1f6f425d637d52f",
+    "materials": "preprints/triangles-of-prescribed-area/materials.json"
+  }
+}

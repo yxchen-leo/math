@@ -1,0 +1,92 @@
+\section{An explicit bound for the supporting parameter}\label{exponent}
+For a supporting power \(P(x)=Cx^{1+\eps}\) the derivative is
+\((1+\eps)P(x)/x\). Robin's bound at a supporting point \(n\), with
+\(L=\log n\), controls \(P(n)/n\) by \(K\log L\). To bound the
+additional term \(K\eps\log L\) by \(3K/(2L)\), we must control
+\(\eps\) as well. We do so by deleting a single prime factor from
+\(n\).
+
+For a prime \(p\) and an integer \(a\ge1\), define
+\begin{equation}\label{rpa}
+ r_{p,a}=\frac{\log(1+1/(p+\cdots+p^a))}{\log p}.
+\end{equation}
+Write \(\nu_p(n)\) for the exponent of \(p\) in \(n\). Multiplicativity and
+\(\sigma(p^a)=p\sigma(p^{a-1})+1\) give
+\begin{equation}\label{layers}
+ y_n-\eps s_n
+ =\sum_{p\mid n}\ \sum_{a=1}^{\nu_p(n)}(r_{p,a}-\eps)\log p.
+\end{equation}
+For fixed \(p\) these rates decrease strictly to zero, and \(r_{p,1}\)
+decreases strictly with \(p\). Thus only finitely many terms can be
+nonnegative at a given \(\eps>0\). If \(\eps<r_{2,1}\), a maximizer takes
+all positive terms, any subset of the zero terms and no negative terms.
+These choices form an initial segment for each prime. If
+\(\eps\ge r_{2,1}\), the unique maximizer among integers at least \(2\) is
+\(2\), since the first contribution \(\log(1+1/p)-\eps\log p\) decreases
+strictly with \(p\), and every later contribution is negative.
+
+To see which prime to delete, consider the last term at each \(p\)
+in \eqref{layers}. If \(n>2\) is a maximizer, this term must be
+nonnegative. It therefore gives
+\(\eps\le1/(p^{\nu_p(n)}\log p)\). We need one large denominator.
+We count the contributions to \(\log n\) by exponent, as in the proof
+of \cite[Lemma~3(i)]{CNS}, keeping explicit constants.
+
+\begin{lemma}\label{bigprime}
+If \(L=\log n\ge 65536\), some prime \(p\mid n\) satisfies
+\[
+ p^{\nu_p(n)}\log p>\tfrac23 L\log L .
+\]
+\end{lemma}
+\begin{proof}
+We use \(\vartheta(x)=\sum_{p\le x}\log p\le x\log4\) for \(x\ge1\).
+Indeed, \(P(r)=\prod_{p\le r}p\le4^r\) by induction. This is clear for
+\(r=1,2\) and \(P(r)=P(r-1)\) for even \(r\ge4\). For \(r=2j+1\), the
+primes in \((j+1,2j+1]\) have product dividing \(\binom{2j+1}{j}\le4^j\),
+since the two central coefficients are equal. Multiply by \(P(j+1)\)
+to finish the induction, then set \(r=\floor{x}\).
+
+Let \(Y=\sqrt L\). We have \(Y\ge256\), \(10<\log L\le 3Y/64\) and
+\(\log4<1.39\), using \(0.690<\log2<0.695\) and the decrease of
+\((\log L)/\sqrt L\). Suppose \(p^a\log p\le(2/3)L\log L\) whenever
+\(p^a\Vert n\), where \(a=\nu_p(n)>0\). Then
+\[
+ p\le 7L/10,\qquad
+ p\le 6Y/5\ \ (a\ge2),\qquad
+ p\le Y/5\ \ (a\ge3).
+\]
+For the first bound use \(\log(10/7)\le3/7\) and
+\(0.7(\log L-3/7)>(2/3)\log L\).
+Failure of the second would give \(p^2>4L/3\) and
+\(\log p>(\log L)/2\). Failure of the third would give
+\(p^3>Y^3/125>2L\) and \(\log p>(\log L)/3\), since \(Y>125\).
+
+Also \(p^a\le L^2\) by \(\log p>1/2\) and \(\log L\le L/2\).
+Bound the first two occurrences of each prime using \(\vartheta\), and
+the remaining occurrences by \(2\log L\) for each of at most \(Y/5\) primes.
+Then
+\begin{align*}
+ L&\le\vartheta(7L/10)+\vartheta(6Y/5)+(2Y/5)\log L\\
+ &\le\left[1.39\left(\frac7{10}+\frac6{5\cdot256}\right)
+           +\frac25\cdot\frac3{64}\right]L
+ =0.998265625\,L<L ,
+\end{align*}
+a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cap}
+If \(n\in\CA\) and \(L=\log n\ge65536\), then every supporting
+parameter \(\eps\) of \(n\) satisfies
+\begin{equation}\label{epsest}
+ \eps L\log L<3/2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Choose \(p\) as in Lemma~\ref{bigprime}, and put \(a=\nu_p(n)\).
+By the last selected term at \(p\) in \eqref{layers},
+\[
+ \eps\log p\le\log\left(1+\frac{1}{p+\cdots+p^a}\right)
+ \le p^{-a}.
+\]
+Thus \(\eps L\log L\le L\log L/(p^a\log p)<3/2\).
+\end{proof}

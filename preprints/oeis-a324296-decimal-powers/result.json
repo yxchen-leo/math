@@ -1,0 +1,24 @@
+{
+  "slug": "oeis-a324296-decimal-powers",
+  "title": "Adjacent equal digits in powers",
+  "short_title": "Adjacent equal digits in powers",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For every base from 2 to 200 an exponent from 1 to 16 gives adjacent equal digits in the ordinary decimal expansion of the power.",
+  "summary_zh": "对每个 2 到 200 的底数给出一个 1 到 16 的指数，使相应的幂在实际十进制位中含有相邻相同数字。",
+  "coverage": "这覆盖 H1 的有限区间。底数没有上界的原猜想仍需证明。",
+  "references": {
+    "problem": "OEIS A324296",
+    "pull_requests": [
+      302900
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a324296-decimal-powers/notes/01.md",
+    "materials": "preprints/oeis-a324296-decimal-powers/materials.json"
+  }
+}

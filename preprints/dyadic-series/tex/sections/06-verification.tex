@@ -1,0 +1,84 @@
+\section{Formal verification and provenance}\label{s:lean}
+
+The \href{https://github.com/yxchen-leo/dyadic-series}{source repository}
+contains two Lean proofs of \eqref{eq:values}. The first uses
+\eqref{eq:double} directly. The second follows the Hermite argument
+in Section~\ref{s:digits}. Neither proof takes numerical bounds
+from the Python program as hypotheses.
+
+\subsection*{Two ways to cover the interval}
+The module \tx{ProfileDigits.lean} writes $x=c+rz$ on each subinterval, with $c$ its midpoint, $r$ its radius and $|z|\le1$. It uses $F(x)=F(64x)$ with $0\le R(64x)<10^{-24}$. For the last estimate, $2^h64x\ge64+2h$ and $1+2^h64x\le129\cdot 2^h$ give a geometric bound $2\cdot129/(2.7)^{64}$. Starting at $u=x/2^{14}$, it encloses $1\le B(u)\le1+1/8192$ and uses 20 iterations of
+\[
+ (E,B)\longmapsto (E^2,1+(1-E)B),\qquad E=\ee^{-u}.
+\]
+At each stage the enclosure is a cubic in $z$ plus $z^4$ times
+a bounded remainder. The proof propagates these bounds by arithmetic rules with rounding on a grid of mesh $10^{-50}$. Induction on a binary tree checks
+131 intervals with depth at most 28. This calculation uses the
+exact rational witnesses $1.6393337362476138$ and $1.1591839018252066$.
+
+The second proof bounds the truncation error by $3\cdot10^{-25}$
+and the fourth derivative by $7692$. Both suffice for
+Lemma~\ref{l:error}. Four applications of Rolle's theorem give the
+Hermite error, and \eqref{eq:bern} reduces the range check to four
+coefficient bounds on each interval. The module \tx{DyCover.lean}
+checks the 173 intervals of Section~\ref{s:digits} at depth at most
+27. The arithmetic in Lean uses its own rounding rules.
+The module \tx{DyPoints.lean} checks the two witnesses rounded
+down to multiples of $2^{-160}$ as in that section.
+
+\subsection*{What the formal statements cover}
+The comparison file lists 27 statements. The first ten include
+the identity and summability at $s=1$, the value $S(0)=1$,
+summability for every integer and the bounds of
+Theorem~\ref{t:bounds}. They also give the best uniform constant
+as an infimum, the enclosures \eqref{eq:values}, both estimates in
+Proposition~\ref{p:margin} and the entire interval of subsequential
+limits. The proof relates that interval to the extrema of $F$ on
+$[1,2]$.
+
+The remaining statements include the product formula for $F$,
+the factor replacement in Lemma~\ref{l:replace}, the expansion in
+Theorem~\ref{t:expansion}, the limits in Corollary~\ref{c:two},
+the six bounds in the table and the Hermite calculation. In
+particular, the proof of the expansion is uniform in $s$. The
+proof of convergence of the scaled residual along
+$\lfloor2^nx\rfloor$ works for every fixed $x>0$.
+For independent Poisson or binomial counts we prove that the first
+empty position has mean $B(x)$ or $S(s)$, respectively.
+The binomial marginals alone do not give independence when all
+positions share one sample.
+
+The formal proof of the upper bound in Proposition~\ref{p:margin}
+uses $S(s)-B(s)\le18/s$ and $R(s)\le8/s$. To see the first
+estimate, put $e_k=s(T_k(s)-P_k(s))$, $C_k=(1+s2^{-k})e_k$ and
+\[
+ V(y)=(18+18y+6y^2+2y^3)\ee^{-y}.
+\]
+For $y\ge0$ the cubic Taylor lower bound for $\ee^y$ gives
+$0\le V(y)\le18$ and
+$V(y)-V(2y)\ge2(1+y)y^2\ee^{-y}$. For $y=s2^{-(k+1)}$
+put $a=1-(1-y/s)^s$. Expanding the last factor gives
+\[
+ e_{k+1}=ae_k+s\delta_s(y)P_k(s)\le ae_k+2y^2\ee^{-y}.
+\]
+Since $a\le\min(1,y)$, we have $(1+y)a\le2y$. Hence
+$e_k+C_{k+1}\le C_k+V(y)-V(2y)$. Summation gives
+$\sum_{k<N}e_k\le18$, since $C_0=0$ and $C_N\ge0$.
+
+\subsection*{Attribution and computational assistance}
+The question~\cite{problem} concerns arbitrary integers. The
+\href{https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean\#L19}{Left to Solve statement for MO94143}
+asks only for the product identity and summability at $s=1$.
+Before the work in~\cite{formal}, sturdy4days reported a proof
+of the bounds
+\[
+ \logtwo\!\left(\frac{s}{1-\ee^{-s/2}}\right)
+ \le S(s)\le\logtwo s+2\qquad(s\ge1,\ s\in\Z)
+\]
+in the opening post of~\cite{discussion}. We make no priority
+claim for a logarithmic lower bound.
+
+OpenAI Codex (GPT-6) was used extensively for research, proof
+development, Lean formalization, calculation, verification and
+writing. OpenAI Codex (\tx{gpt-6.3-astra}) assisted with the
+additional formal proofs, verification and revision.

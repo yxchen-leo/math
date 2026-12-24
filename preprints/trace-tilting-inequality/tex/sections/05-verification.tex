@@ -1,0 +1,34 @@
+\section{A rank-one example and formal verification}
+
+A pair of rank-one matrices illustrates both alternatives for equality in Theorem~\ref{t:strong} and the strict improvement when $X$ and $Y$ do not commute. Take $s=1/2$, $A=\operatorname{diag}(1,0)$, $B=I-A$ and
+\[
+ C=\begin{pmatrix}p&q\\q&p\end{pmatrix},\qquad
+ p\ge q\ge0,\quad p>0 .
+\]
+Here $X=uu^*$ and $Y=vv^*$, for the columns $u,v$ of $C$. Write $r=p^2+q^2$ and $d=2pq$. Both nonzero eigenvalues, one from each matrix, equal $r$, while $\norm{S}_{\op}=r+d=:M$. Since $u^*v=d$,
+\[
+ \tr(XB)=q^2,\qquad \tr(XY)=d^2,\qquad
+ \norm{[X,Y]}_{\hs}^2=2d^2(r^2-d^2).
+\]
+Since $X^\alpha=r^{\alpha-1}X$ and $Y^\alpha=r^{\alpha-1}Y$ for $\alpha>0$, multiplying \eqref{eq:strong} by $\sqrt r$ gives
+\[
+ r q^2+\frac{r d^2(r^2-d^2)}{12 M^3}\le\frac{d^2}{2}.
+\]
+For $0<q<p$ we have $0<d<r$, so the remainder is positive. At $q=0$ we have $XY=0$, and at $q=p$ we have $X=Y$. These are precisely the equality cases in this family. Both $X$ and $Y$ are singular even when $0<q<p$ and $C$ is invertible.
+
+\subsection*{Scope of the formalization}
+
+In the \href{https://github.com/yxchen-leo/trace-tilting-inequality}{Lean proofs}, Theorem~\ref{t:unit} holds for any finite index type. Its complex traces are real and the order compares their real parts with equal imaginary parts. We also verify the diagonal case from Left to Solve~\cite{formal} separately.
+
+The \href{https://github.com/yxchen-leo/trace-tilting-inequality/blob/main/docs/theorem-map.md}{theorem map} covers all numbered results and formulas. Lean proves \eqref{eq:dcut} by integrating the two bounds in Step~2. It proves Lemma~\ref{lem:weight} by finite increments and recovers \eqref{eq:mixture} and \eqref{eq:finish} by inverting the parameter. The rank-one calculation holds for real $p\ge q\ge0$, $p>0$.
+
+Both Lean and Python check \eqref{eq:res} and its equality case $XY=0$ on $5{,}940$ rational inputs
+\[
+ A=\tfrac14\begin{pmatrix}i&h\\h&j\end{pmatrix},\quad
+ C=\begin{pmatrix}a&b\\ b&c\end{pmatrix},\quad
+ t\in\{1/7,1,11/2\},\quad B=I-A .
+\]
+We take all integers $0\le i,j\le4$, $|h|\le2$, $0\le a,c\le3$, $|b|\le3$ with $0\preceq A\preceq I$, $C\succeq0$. Both checks also verify the scalar inequality and its equality cases for the $3{,}320$ integer pairs $1\le p\le80$, $0\le q\le p$. Python checks the commutator norm on this grid.
+
+\subsection*{Computational assistance}
+We used OpenAI Codex (GPT-6) extensively for proofs, Lean code, examples, literature searches and writing. Further work with \tx{gpt-6.3-astra} included revision, formalization and verification.

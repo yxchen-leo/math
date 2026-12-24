@@ -1,0 +1,58 @@
+\section{Two stationary laws}\label{sec:intro}
+
+Fix an integer $d\ge 1$. Independently at each site $x\in\mathbb Z^d$, a rate-one Poisson clock rings. A ring at $x$ replaces the height there by
+\[
+ \max\bigl\{h(x)+1,\ \max_{\|y-x\|_1=1} h(y)\bigr\}
+\]
+and leaves the other heights unchanged. Write $w_t(x)=h_t(x)-h_t(0)$ for the pinned configuration. Its state space is
+\[
+ \mathcal X_d=\{w\in\mathbb Z^{\mathbb Z^d}:w(0)=0\}
+\]
+with the product topology of discrete coordinates and the Borel sigma field. Chatterjee proved that this Markov process has an invariant probability measure and conjectured that it has more than one \cite[Conjecture~1.4]{Chatterjee}.
+
+For $a=0,1$ start at $h_0(x)=a x_1$ and denote the time-averaged law by
+\[
+ \Pi_{a,T}=\frac1T\int_0^T \mathcal L_a(w_t)\,dt\qquad(T>0).
+\]
+Here and below a limit point of such a family means a subsequential weak limit as $T\to\infty$.
+
+\begin{theorem}\label{thm:main}
+Each of $(\Pi_{0,T})$ and $(\Pi_{1,T})$ has a limit point, and all such limit points are invariant probability measures. Every limit point of the first family differs from every limit point of the second. In particular, the pinned process has multiple invariant probability measures for every $d\ge 1$.
+\end{theorem}
+
+\subsection{A comparison that survives weak convergence}
+
+The mean difference between adjacent sites in the first coordinate direction is one for the tilted process at any finite time. Weak convergence need not preserve this unbounded observable. Instead, take a fresh interval of clocks of length $s$. The largest reward $U_s$ of a path leading to the origin and the largest first coordinate $D_s$ of a possible starting site give two ways of testing a common limiting law. Subtracting the current height at a site attaining $D_s$ from the future optimum gives a nonnegative observable. Truncation and the symmetries of the flat law then force
+\[
+ \mathbb E U_s+\mathbb E D_s\le s v_d,
+\]
+where $v_d$ is the speed from unit slope. If $u_d,c_d$ are the respective limiting speeds for $U_s,D_s$, it suffices to show
+\begin{equation}\label{eq:gap}
+                         v_d<u_d+c_d .
+\end{equation}
+The speed-based strategy and high-dimensional estimates are related to the two public reductions by \texttt{dzako} \cite{ReductionOne,ReductionTwo}. We supply the argument from the clock construction through the strict comparison. All proofs needed from those reductions are included here.
+
+\subsection{Plan of the proof}
+
+The lower bounds use the clock process run in reverse from the observation site. A clock broadcasts an old score to neighbors and increases the score at its own site. A projection shows that $c_d\ge u_{d-1}$ for $d\ge2$. To bound $u_d$ from below we keep track of selected sites at a few heights just below the current maximum. Interior edges measure how much two broadcasts can overlap. Near the critical dimensions we retain the deficits between upper bounds on these edge counts and their actual values.
+
+For upper bounds on $v_d$ we work in chronological order. If several predecessors supply the same height, we choose the one that attained its height first. Competing paths then rule out certain rings during the intervals between consecutive steps in the ancestry. In dimension three it helps to specify the direction of the next step before integrating over the other clocks.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Dimensions & Main estimates & Section\\
+\midrule
+All & Occupation laws and projection & \ref{sec:speedcomparison}\\
+$1$ and $d\ge170$ & Exponential moments & \ref{sec:speedbounds}\\
+$31\le d\le169$ & Two score levels & \ref{sec:twolayers}\\
+$8\le d\le30$ & Three levels and short paths & \ref{sec:threelayers}\\
+$6,7$ & Lattice compression & \ref{sec:refinedlayers}\\
+$5$ & Edges between consecutive sets & \ref{sec:crossedges}\\
+$2,4$ & Four levels and local clocks & \ref{sec:fourlevels}\\
+$3$ & Direction-dependent clock estimates & \ref{sec:dimensionthree}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sections~\ref{sec:speedbounds}--\ref{sec:dimensionthree} use finite computations. Every inequality used to decide the sign of a margin is checked with integers or rational numbers. A floating-point calculation in some of the upper bounds proposes positive vectors. Their validity is then tested after rounding by clearing denominators in every row. The complete programs and the results of a local run are part of the accompanying repository \project. See Section~\ref{sec:scope} for the scope of these checks.

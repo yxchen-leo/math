@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "对称图的临界群何时为循环群",
+      "bytes": 9774,
+      "sha256": "46ebec50588fd6f923ee324ab38bd4fdf65e3886ad6bbbe72c5ece1ed49951fd"
+    },
+    {
+      "file": "02.md",
+      "title": "对称图的循环沙堆群猜想",
+      "bytes": 5831,
+      "sha256": "cdc2157130b2e006d71f219c469cbcd34e60d81370562b5793fe26860f6dfda4"
+    }
+  ],
+  "index": "d38818b10ee139fc2e0b675282e08d03cb2c343d003cd67d7ed59e2820f5b742",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "a69a9c158619fdf6114e58c9a297acc8c196a4b7bb96c339a00f5ec6ee279d10",
+    "lean": 3,
+    "module_headers": 2,
+    "bytes": 32638,
+    "imports": [
+      "OMAStatements.S_gillibert_cyclic_sandpile"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "54b4e5ec901642734e76f62ecb209b87093d09e13474e25379a01f8c2250abc4",
+      "lean/CheckSandpile.lean": "83378626bed8efc329627aec2a9fa2a6862a3992e8ec40a4a6f96a3920048dc0",
+      "lean/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lean/Math/Library/Combinatorics/CyclicSandpile.lean": "fb720e1502bfad69678837cd3438b4a69ff84f1c339d9e66a19520c2fbb22ae9",
+      "lean/NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/proofs/gillibert-cyclic-sandpile.lean": "2aad9b64bfea09741c1049afaaec43e274c139a55827182a8a62c34236355a21"
+    }
+  },
+  "guide": "a27d15ecddc590b1030372a4a8f63846c785ff957cdb764581f1e123f82c482b"
+}

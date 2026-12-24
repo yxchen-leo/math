@@ -1,0 +1,31 @@
+{
+  "slug": "markov-set-spatial-counts",
+  "title": "A strong approximation for the spatial counts of a Markovian set",
+  "short_title": "A Markovian set of points",
+  "area": "Probability",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Each step inserts a uniform point in the unit interval and, after the first step, removes the least point above an independent uniform threshold when possible. The centered counts have a uniform Gaussian coupling in space and time.",
+  "summary_zh": "每步插入一个均匀点，首步之后再删除超过独立均匀阈值的最小点，若不存在则保留。对初始子区间上的中心化计数构造时空一致的高斯耦合。",
+  "coverage": "对任意 0 < a < 3/16，至第 n 步的几乎处处一致误差为 O(√n/(log n)^a)。固定时刻的空间极限与总数的时间极限分开给出。",
+  "references": {
+    "problem": "MO 102188",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "ad49122995ce4177b594f5e855c1eb786d153896",
+        "branch": "codex/research-mo-102188"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/markov-set-spatial-counts/paper.pdf",
+    "local_source": "preprints/markov-set-spatial-counts/tex/main.tex",
+    "pages": 11,
+    "paper_sha256": "54185ee357830d2c6b04643d1dc84aedf2716344f72fc43b1188388d5ab3649b",
+    "materials": "preprints/markov-set-spatial-counts/materials.json"
+  }
+}

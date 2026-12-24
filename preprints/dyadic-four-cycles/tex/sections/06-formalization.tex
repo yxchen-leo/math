@@ -1,0 +1,99 @@
+\section{What the formal proofs establish}
+The rank and construction arguments for a fixed split and the
+asymptotic obstruction for varying splits use different inputs.
+We describe the obstruction first, since its error hypothesis
+differs from \eqref{eq:atg}.
+
+\head{The input for Theorem~\ref{th:lean}(1)}
+Write $\mathrm{TP}(T,p)$ for the price bound in
+\cite[\texttt{Price.lean}, lines 69--81]{Robust}. For every $\eta>0$ and every sufficiently
+large $l$, the tensor $T^{\otimes l}$ is a sum of at most
+$2^{\eta l}$ local linear images of wire products, each of cost
+at most $(p+\eta)l$. Here the scalars are complex. The special
+case of the obstruction in \cite{Robust} used for the diamond
+placement is as follows. Let $K,v_0\in\N$, $g>0$, $h\ge0$ and
+$Kh<v_0g$. For all sufficiently large $N$, no pair $Z,G$ satisfies
+\[
+ \begin{gathered}
+ \mathrm{TP}(Z,(4-g)N),\qquad \mathrm{TP}(G,(4+h)N),\\
+ Z\in2^{-KN}\Z,\qquad G\in2^{v_0N}\Z,\qquad
+ \sum_x|Y(x)-Z(x)-G(x)|\le2^{-N},
+ \end{gathered}
+\]
+where the grid conditions hold entrywise.
+
+Assume the approximation in Theorem~\ref{th:lean}(1) exists.
+Then $J\ge1$ and each summand of $Z$ costs at most $2\sqrt2 N$.
+By \cite[\texttt{width\_quad}, \texttt{TP.sum}]{Robust}, a common
+term index among four sites costs at most their half-perimeter
+times $\log J$, here $2\sqrt2\log J$. Hence we may
+take $g=4-2\sqrt2(1+\delta)>0$. We can represent any $G$ by
+connecting each site to the origin with one wire of $N$ bits and
+putting its entries at the origin. Thus $h=0$ suffices and
+$Kh=0<v_0g$. The two grid conditions follow from the exponent
+bound and the modulus. The sum of absolute errors is at most
+$2^{4N}2^{-5N}=2^{-N}$. This proves Theorem~\ref{th:lean}(1)
+using the obstruction.
+
+\head{Statements and dependencies}
+For Theorem~\ref{th:iff} the project reproduces the five definitions
+in \cite[lines 11--30]{ACL} and imports the definitions in \cite{Patch}.
+The conversions do not use an obstruction theorem. Separately,
+from the OpenAI proof of $\neg\mathsf X$ and the conversion
+$\neg\mathsf X\Rightarrow\mathsf L$ we obtain $\mathsf L$.
+The table lists the main declarations, omitting common namespaces.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Result & Lean declaration (namespace omitted)\\
+\midrule
+Theorem~\ref{th:iff} & \texttt{cycle\_iff}\\
+Lower bound via \cite{Patch} & \texttt{cycle\_lower\_bound\_via\_openai}\\
+Theorem~\ref{th:lean}, part 1 & \texttt{no\_resolves}\\
+Theorem~\ref{th:lean}, part 2 & \texttt{dyadic\_rate}, \texttt{two\_fifths}\\
+Theorem~\ref{th:lean}, part 3 & \texttt{real\_rate}\\
+Theorem~\ref{th:euclid} & \texttt{Optimum.sharp\_geometry}\\
+Theorem~\ref{th:line} & \texttt{Line.line\_geometry}, \texttt{Line.line\_error}\\
+Regular polygon in \eqref{eq:poly} & \texttt{Polygon.width\_formula}, \texttt{Polygon.geometric\_eq}\\
+Theorem~\ref{th:threshold} & \texttt{Polygon.placement\_threshold}\\
+Theorem~\ref{th:price}, exact case & \texttt{Fixed.optimal}, \texttt{Fixed.construct}\\
+Theorem~\ref{th:price}(2) & \texttt{Fixed.packed}, \texttt{Fixed.single}\\
+Independent input length & \texttt{Fixed.wide\_optimal}, \texttt{Fixed.wide\_packed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For Theorem~\ref{th:price} the formal proof includes the determinant
+argument and the construction for every $P\ge1$. Both cover the
+alphabet of size $2^{u+v}$ and extend to size $2^N$ whenever
+$N\ge2\min(u,v)$. At positive error Lean verifies the upper bound. The lower bound
+\eqref{eq:trade}, Proposition~\ref{prop:free},
+Corollary~\ref{cor:matching} and Theorem~\ref{th:fixedgraph} are
+proved on paper. The same holds for the finite spectral and entropy
+estimates in Section~2 and the general graph bounds in Section~3,
+including Corollary~\ref{cor:200}.
+
+\head{Placements}
+The formalization of Section~4 starts with the Gaussian width
+itself. It treats all finite dimensions in Theorem~\ref{th:euclid}
+and all nonconstant periodic line placements in Theorem~\ref{th:line}.
+The line proof includes attainment, the explicit remainder bound and
+the $18$-site example. For the regular polygon the proof derives the
+projection identity, integrates it, and checks the maximum chord and
+the equality $(D-mc)/\Delta=P_{m,r}$. Theorem~\ref{th:threshold}
+then compares normalized objectives for the placements themselves.
+The proof includes the cyclotomic argument excluding ties and the
+rounding of both coefficient columns. These are comparisons of the
+leading coefficients in the graph bound.
+
+\head{Reproduction}
+The project uses Lean 4.35.0 and Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{\texttt{56a005855ea1}}.
+It includes 119 modules from \cite{ATG}, with compatibility changes
+in three files. The statement file imports only Mathlib. We compare
+49 declarations against these statements with \texttt{Lake.Check}
+and check 112 further declarations in the solution. Their axiom
+dependencies are contained in \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The verification scripts replay the exported solution and its
+dependencies with \texttt{leanchecker --from-export}.

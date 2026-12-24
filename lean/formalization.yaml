@@ -1,0 +1,2450 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Math",
+    "authors": [
+      "Chen Yanxi"
+    ],
+    "license": "Apache-2.0",
+    "description": "Catalogue of the Lean results in this collection. For a single verification use its own metadata under Palomar/."
+  },
+  "sources": [
+    {
+      "title": "Torsion in algebraic tensor products of completed group rings",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/completed-group-ring-torsion/blob/cf579e4a84c028cb15285ac6f66f562e30757a5a/output/pdf/GroupRingTorsion.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Sharp logarithmic bounds and oscillations in a dyadic product series",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/dyadic-series/blob/6d84a0524a741422f195ccb4a64033b326021306/output/pdf/DyadicSeries.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "The optimal infimum of a planar cosine sum",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/planar-cosine-sums/blob/0e9431de23ba65028102552ed44c67ac06bf0908/output/pdf/PlanarCosineSums.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "The sharp norm deficit of the finite skew Hilbert matrix",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/skew-hilbert-norm/blob/27e5de0507995a5d33ed21a2eb8bf8aee35db026/output/pdf/SkewHilbertNorm.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Four-cycle obstructions, edge widths and the size of local coefficients",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/output/pdf/FourCycles.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Non-D-finiteness for permutations avoiding 1234 and 1324",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/55a7aa9630a631befa192bdf7ffcb1ddd04c0d91/output/pdf/PermutationAvoidance.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Sharp triangle area ratios in lobes of real-rooted polynomials",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/polynomial-lobe-triangles/blob/5161c11ffeab5d3c4a2f5ffc900a286dc434ccbb/output/pdf/LobeTriangles.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Record indices for congruence classes of lattice triangles",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/record-lattice-triangles/blob/83683e7df64af412d6ef00c9f7e4d7dc617d508d/output/pdf/RecordLatticeTriangles.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Entropy of partial circulant products and binary Toeplitz matrices",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/circulant-entropy/blob/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef/output/pdf/CirculantEntropy.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Sharp constants for grouping smooth Rényi entropy",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/smooth-renyi-grouping/blob/cfa890068b687441dd914c19ae1efab235557db4/output/pdf/SmoothGrouping.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "A coefficient inequality for finite-cover Bethe permanents",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5/output/pdf/ConstantMarginInequality.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "A trace inequality for positive matrices and a commutator remainder",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/trace-tilting-inequality/blob/5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603/output/pdf/TraceTilting.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "Parameter-free traces on finitely generated multiplicative monoids",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/powers-of-two-traces/blob/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3/output/pdf/PowersOfTwo.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
+      "title": "The Riemann hypothesis and the Lagarias difference on colossally abundant numbers",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/output/A279609.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    }
+  ],
+  "status": {
+    "main_results": [
+      {
+        "declaration": "GroupRingTorsionClaim.counterexample",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.balance_span",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.torsion_criterion",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.comparison",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.binary_family",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.direct_sum",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.catalogue_iff_original",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.original_false",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "GroupRingTorsionClaim.actual_torsion",
+        "file": "Math/Algebra/GroupRingTorsion/Main.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "TensorBalance.ring_presentation",
+        "file": "Math/Algebra/GroupRingTorsion/TensorUniversal.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "TensorBalance.relation_space",
+        "file": "Math/Algebra/GroupRingTorsion/TensorUniversal.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "TensorBalance.prime_test",
+        "file": "Math/Algebra/GroupRingTorsion/TensorUniversal.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "IntegralGrid.binomial_remainder",
+        "file": "Math/Algebra/GroupRingTorsion/IntegralGrid.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "IntegralGrid.entry_identities",
+        "file": "Math/Algebra/GroupRingTorsion/IntegralGrid.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "IntegralGrid.annihilation",
+        "file": "Math/Algebra/GroupRingTorsion/IntegralGrid.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "IntegralGrid.direct_sum",
+        "file": "Math/Algebra/GroupRingTorsion/IntegralGrid.lean",
+        "comparator_config": "ComparatorChallenges/GroupRingTorsion.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.all_integers",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.best",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.improved",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.fluctuation",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.catalogueExample",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.zero",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.infimum",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.profile",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.comparison",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "DyadicSeriesClaim.limitPoints",
+        "file": "Math/Analysis/DyadicSeries/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.product_profile",
+        "file": "Math/Analysis/DyadicSeries/DyProfile.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.grid_bound",
+        "file": "Math/Analysis/DyadicSeries/DyComparison.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.logarithm_bounds",
+        "file": "Math/Analysis/DyadicSeries/DyComparison.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.delta_bounds",
+        "file": "Math/Analysis/DyadicSeries/DyComparison.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.replacement",
+        "file": "Math/Analysis/DyadicSeries/DyReplace.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.first_correction",
+        "file": "Math/Analysis/DyadicSeries/DyLarge.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.sharper_error",
+        "file": "Math/Analysis/DyadicSeries/DyComparison.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.rounded_limit",
+        "file": "Math/Analysis/DyadicSeries/DyLimits.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.two_limits",
+        "file": "Math/Analysis/DyadicSeries/DyLimits.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.no_scaled_limit",
+        "file": "Math/Analysis/DyadicSeries/DyLimits.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.table_rows",
+        "file": "Math/Analysis/DyadicSeries/DyRows.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.truncation_bounds",
+        "file": "Math/Analysis/DyadicSeries/DyFourth.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.hermite_range",
+        "file": "Math/Analysis/DyadicSeries/DyCover.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.hermite_witnesses",
+        "file": "Math/Analysis/DyadicSeries/DyPoints.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.shared_sample",
+        "file": "Math/Analysis/DyadicSeries/DyDependence.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.poisson_model",
+        "file": "Math/Analysis/DyadicSeries/DyLaws.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "MO94143.Dyadic.Correction.binomial_model",
+        "file": "Math/Analysis/DyadicSeries/DyLaws.lean",
+        "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.optimum",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.hexagon",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.second_moment",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.no_minimum",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.pointwise",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.attainment",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.comparison",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.max_of_minima",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.max_guarantee",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "PlanarCosineSumsClaim.fourier_share",
+        "file": "Math/Analysis/PlanarCosineSums/Main.lean",
+        "comparator_config": "ComparatorChallenges/PlanarCosineSums.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.norm_limit",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.spectral_edge",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.eigenvalue_limit",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.catalogue_solution",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.size_one",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.positive_endpoint",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.imaginary",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.largest_modulus",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.endpoint_eq",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.source_iff",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.unique_constant",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.minimum",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.parseval",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.entry",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.quadratic",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.first_moment",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.smoothing",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.backward",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.rectangle",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.evacuation",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.increment_bound",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.sample_energy",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.factor_bound",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.sampling_identity",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.sampling_lemma",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.phase_regular",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.phase_mass",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.phase_norm",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.moment_recursion",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.mass_limit",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.fourier_decay",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.part1",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.part2",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.part3",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "SkewHilbertClaim.part4",
+        "file": "Math/Analysis/SkewHilbert/Main.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.phase_speed",
+        "file": "Math/Analysis/SkewHilbert/HilbertConcentration.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.speed_min",
+        "file": "Math/Analysis/SkewHilbert/HilbertConcentration.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.center_variance",
+        "file": "Math/Analysis/SkewHilbert/HilbertConcentration.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.mass_away",
+        "file": "Math/Analysis/SkewHilbert/HilbertConcentration.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.concentration",
+        "file": "Math/Analysis/SkewHilbert/HilbertConcentration.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.contour_constant",
+        "file": "Math/Analysis/SkewHilbert/HilbertAngle.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.constant_limit",
+        "file": "Math/Analysis/SkewHilbert/HilbertAngle.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.fixed_angle_iff",
+        "file": "Math/Analysis/SkewHilbert/HilbertAngle.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.FiniteSigns.all_minors",
+        "file": "Math/Analysis/SkewHilbert/SignMinors.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "HilbertEdge.FiniteSigns.all_rows",
+        "file": "Math/Analysis/SkewHilbert/SignResults.lean",
+        "comparator_config": "ComparatorChallenges/SkewHilbert.json"
+      },
+      {
+        "declaration": "FourCyclesClaim.equivalence",
+        "file": "Math/Combinatorics/DyadicFourCycles/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "FourCyclesClaim.lowerBound",
+        "file": "Math/Combinatorics/DyadicFourCycles/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "FourCyclesClaim.rate",
+        "file": "Math/Combinatorics/DyadicFourCycles/Main.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.exists_digits",
+        "file": "Math/Library/NumberTheory/SignedDigits.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.pieces",
+        "file": "Math/Combinatorics/DyadicFourCycles/CycleExpansion.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.size_loss",
+        "file": "Math/Combinatorics/DyadicFourCycles/CycleEquivalence.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Diamond.gap",
+        "file": "Math/Combinatorics/DyadicFourCycles/DiamondBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Diamond.no_resolves",
+        "file": "Math/Combinatorics/DyadicFourCycles/DiamondBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Diamond.two_fifths",
+        "file": "Math/Combinatorics/DyadicFourCycles/DiamondBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Diamond.real_rate",
+        "file": "Math/Combinatorics/DyadicFourCycles/RealCycleBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.rank_half",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedExact.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.construct",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedExact.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.optimal",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedExact.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.packed",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedPacking.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.single",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedPacking.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.width_lower",
+        "file": "Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.width_symmetric",
+        "file": "Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.sharp_geometry",
+        "file": "Math/Combinatorics/DyadicFourCycles/TerminalBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.first_line",
+        "file": "Math/Combinatorics/DyadicFourCycles/TerminalBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.second_line",
+        "file": "Math/Combinatorics/DyadicFourCycles/TerminalBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.square",
+        "file": "Math/Combinatorics/DyadicFourCycles/TerminalBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.all_splits",
+        "file": "Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Optimum.fixed_split",
+        "file": "Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.path_bound",
+        "file": "Math/Combinatorics/DyadicFourCycles/LinePath.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.find_crossing",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.grid_le",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineBound.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.folded_value",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineRealizer.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.width_eq_range",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineGeometry.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.line_geometry",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineGeometry.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.line_error",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineGeometry.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.line_table",
+        "file": "Math/Combinatorics/DyadicFourCycles/LineGeometry.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.line_rounded",
+        "file": "Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Line.eighteen",
+        "file": "Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.polygon_table",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonTable.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.polygon_bounds",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.polygon_wins",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.polygon_tie",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.line_wins",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.first_line_advantage",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.coefficient_ne_rat",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonSeparation.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.separation_increases",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.threshold",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonThreshold.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.wide_optimal",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedExact.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Fixed.wide_packed",
+        "file": "Math/Combinatorics/DyadicFourCycles/FixedPacking.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.projection_variation",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.width_formula",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.normalized_objective",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.geometric_eq",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "CycleComparison.Polygon.placement_threshold",
+        "file": "Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean",
+        "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.no_recurrence",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.no_polynomial_rhs",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.not_d_finite",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.no_field_recurrence",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.original",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.dfinite_iff",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.eventual_iff",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.polynomial_rhs",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.complement",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.quadratic_mod_two",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.quadratic",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "PermutationAvoidanceClaim.hankel",
+        "file": "Math/Combinatorics/PermutationAvoidance/Main.lean",
+        "comparator_config": "ComparatorChallenges/PermutationAvoidance.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.value",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.not_attained",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.fixed",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.limit",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits48",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.rounding",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.range",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.range_fixed",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.range_slice",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.eventual",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.normalized",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.normalized_family",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.transfer",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.catalogue",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.root",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.location",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.contact",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.small",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.shape",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.uniform",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.profile_limit",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.near",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.exponents",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.optimal10",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.optimal100",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.optimal1000",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.row188",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.row18800",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.row18803",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.row1880001",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.row1880215",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.gaussianDerivative",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.gaussianBounds",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.trialBounds",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.curvatureBound",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.strictConcavity",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits25_188",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits25_18800",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits25_18803",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits25_1880001",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "LobeTrianglesClaim.digits25_1880215",
+        "file": "Math/Geometry/LobeTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/LobeTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.box",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.gram",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.initialTable",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.initialRecords",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.divisorReplacement",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.conditionalRecords",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.projection_interval",
+        "file": "Math/Geometry/RecordTriangles/DirectionGram.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.thin_lengths",
+        "file": "Math/Geometry/RecordTriangles/DirectionGram.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.count_lower",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.records_infinite",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.nth_strictMono",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.nth_record",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.nth_rank",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.nth_inverse",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.indexed_iff",
+        "file": "Math/Geometry/RecordTriangles/Sequence.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.grid_eq_ray",
+        "file": "Math/Geometry/RecordTriangles/GridToRay.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.grid_records",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.grid_rank",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.fifth",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.thirty_second",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.past_prefix",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.tail_iff",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1.from_comparison",
+        "file": "Math/Geometry/RecordTriangles/AssembleRecords.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1_H2_R1.scale_gain",
+        "file": "Math/Geometry/RecordTriangles/RangeBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1_H2_R1.compare_counts",
+        "file": "Math/Geometry/RecordTriangles/RangeBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "OMA.R_oeis_a372916_R1_H2_R1.finite_strict",
+        "file": "Math/Geometry/RecordTriangles/RangeBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.strict_transfer",
+        "file": "Math/Geometry/RecordTriangles/RecordResults.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.original_of_strict",
+        "file": "Math/Geometry/RecordTriangles/RecordResults.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.indexed_of_strict",
+        "file": "Math/Geometry/RecordTriangles/RecordResults.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.strict_conditional",
+        "file": "Math/Geometry/RecordTriangles/RecordResults.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.conditional_indexed",
+        "file": "Math/Geometry/RecordTriangles/RecordResults.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "RecordTriangleClaim.isoscelesFormula",
+        "file": "Math/Geometry/RecordTriangles/Main.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.side_identity",
+        "file": "Math/Geometry/RecordTriangles/IsoArithmetic.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.iso_factors",
+        "file": "Math/Geometry/RecordTriangles/IsoArithmetic.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.no_equilateral",
+        "file": "Math/Geometry/RecordTriangles/IsoArithmetic.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.split_norm",
+        "file": "Math/Geometry/RecordTriangles/IsoData.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.realize_norm",
+        "file": "Math/Geometry/RecordTriangles/IsoFit.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.iso_param",
+        "file": "Math/Geometry/RecordTriangles/IsoCount.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.iso_injective",
+        "file": "Math/Geometry/RecordTriangles/IsoCount.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.iso_image",
+        "file": "Math/Geometry/RecordTriangles/IsoCount.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.iso_count",
+        "file": "Math/Geometry/RecordTriangles/IsoCount.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.iso_bound",
+        "file": "Math/Geometry/RecordTriangles/IsoCount.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.norm_product",
+        "file": "Math/Geometry/RecordTriangles/IsoProduct.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.divisor_lower",
+        "file": "Math/Geometry/RecordTriangles/IsoSharp.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.divisor_equality",
+        "file": "Math/Geometry/RecordTriangles/IsoSharp.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.count_with_product",
+        "file": "Math/Geometry/RecordTriangles/IsoSharp.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.corrected",
+        "file": "Math/Geometry/RecordTriangles/IsoBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.original_geometry",
+        "file": "Math/Geometry/RecordTriangles/IsoBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.precise_of_old",
+        "file": "Math/Geometry/RecordTriangles/IsoBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.precise_finite",
+        "file": "Math/Geometry/RecordTriangles/IsoBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.precise_strict",
+        "file": "Math/Geometry/RecordTriangles/IsoBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.precise_records",
+        "file": "Math/Geometry/RecordTriangles/IsoBridge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.ratio_mul",
+        "file": "Math/Geometry/RecordTriangles/WeightMass.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.reciprocal_sum",
+        "file": "Math/Geometry/RecordTriangles/WeightBounds.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.average_formula",
+        "file": "Math/Geometry/RecordTriangles/WeightAverage.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.increment",
+        "file": "Math/Geometry/RecordTriangles/WeightIncrement.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.average_range",
+        "file": "Math/Geometry/RecordTriangles/WeightMain.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.growth",
+        "file": "Math/Geometry/RecordTriangles/WeightGrowth.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.exchange",
+        "file": "Math/Geometry/RecordTriangles/WeightTransfer.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.replacement",
+        "file": "Math/Geometry/RecordTriangles/WeightTransfer.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Weight.lower",
+        "file": "Math/Geometry/RecordTriangles/WeightMain.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.H_formula",
+        "file": "Math/Geometry/RecordTriangles/LatticeCorrection.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.H_lower",
+        "file": "Math/Geometry/RecordTriangles/MarkedConversion.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.H_upper",
+        "file": "Math/Geometry/RecordTriangles/MarkedConversion.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.adjusted_exact",
+        "file": "Math/Geometry/RecordTriangles/MarkedConversion.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.conversion",
+        "file": "Math/Geometry/RecordTriangles/MarkedConversion.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.uniform_errors",
+        "file": "Math/Geometry/RecordTriangles/UniformCutoff.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.error_cutoff",
+        "file": "Math/Geometry/RecordTriangles/UniformCutoff.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.grid_error",
+        "file": "Math/Geometry/RecordTriangles/MarkedEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.uniform_of_marked",
+        "file": "Math/Geometry/RecordTriangles/MarkedEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.main_gain",
+        "file": "Math/Geometry/RecordTriangles/MarkedEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.large_of_marked",
+        "file": "Math/Geometry/RecordTriangles/MarkedEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.comparison_of_marked",
+        "file": "Math/Geometry/RecordTriangles/MarkedEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.records_of_marked",
+        "file": "Math/Geometry/RecordTriangles/MarkedEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Primitive.inv_zeta_sum",
+        "file": "Math/Geometry/RecordTriangles/ZetaInv.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Primitive.zeta_tail",
+        "file": "Math/Geometry/RecordTriangles/ZetaInv.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Primitive.inversion",
+        "file": "Math/Geometry/RecordTriangles/PrimitiveInversion.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Primitive.region_area",
+        "file": "Math/Geometry/RecordTriangles/WindowArea.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Primitive.tiling",
+        "file": "Math/Geometry/RecordTriangles/PrimitiveTiling.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Primitive.count_error",
+        "file": "Math/Geometry/RecordTriangles/PrimitiveTiling.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Squares.valid",
+        "file": "Math/Geometry/RecordTriangles/SquareGauge.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Squares.frame_comparison",
+        "file": "Math/Geometry/RecordTriangles/SquareArea.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Squares.lower_area",
+        "file": "Math/Geometry/RecordTriangles/SquareArea.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Squares.upper_area",
+        "file": "Math/Geometry/RecordTriangles/SquareArea.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Squares.primitive_discrepancy",
+        "file": "Math/Geometry/RecordTriangles/SquareArea.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.Marks.direction_estimate",
+        "file": "Math/Geometry/RecordTriangles/DirectionEstimate.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.area_estimate",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.geometry",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.finite_sieve",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.precise_sieve",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.uniform_estimate",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.strict_comparison",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.record_conjectures",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.record_tail",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "LatticeTriangles.indexed_records",
+        "file": "Math/Geometry/RecordTriangles/RecordTheorem.lean",
+        "comparator_config": "ComparatorChallenges/RecordTriangles.json"
+      },
+      {
+        "declaration": "CirculantClaim.conditional_bound",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.matrix_exists",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.matrix_average",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.correlation",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.entropy_bits",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.entropy_matrix",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.real_agrees",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.cutoff",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.catalogue_iff_all",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.catalogue_solution",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.original_of_catalogue",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.original",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.real_bound",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.parity_range",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.middle_range",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.collisions",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.all_heights",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.cjs",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.width_pow",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.power_matrix",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.simultaneous",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.two_bits",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.online",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.row_count",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "CirculantClaim.block_count",
+        "file": "Math/InformationTheory/CirculantEntropy/Main.lean",
+        "comparator_config": "ComparatorChallenges/CirculantEntropy.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.optimum",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.criterion86",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.nonattainment",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.thresholdOne",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.fourLetters",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.extremizing",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.finiteTail",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.exampleFit",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "SmoothGroupingClaim.conditional",
+        "file": "Math/InformationTheory/SmoothGrouping/Main.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.slack_decomposition",
+        "file": "Math/InformationTheory/SmoothGrouping/LossTerms.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.loss_decomposition",
+        "file": "Math/InformationTheory/SmoothGrouping/LossTerms.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.endGain_strict",
+        "file": "Math/InformationTheory/SmoothGrouping/LossTerms.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.singleton_max",
+        "file": "Math/InformationTheory/SmoothGrouping/Singleton.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.example_constants",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.zero_100",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.zero_10000",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.zero_1000000",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.zero_100000000",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.quarter_100",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.quarter_10000",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.quarter_1000000",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FourLetterTable.quarter_100000000",
+        "file": "Math/InformationTheory/SmoothGrouping/Illustration.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FiniteCap.optimum_attained",
+        "file": "Math/InformationTheory/SmoothGrouping/CapDomain.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FiniteCap.finite_alphabet_asymptotic",
+        "file": "Math/InformationTheory/SmoothGrouping/CapLaw.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FiniteCap.power_law",
+        "file": "Math/InformationTheory/SmoothGrouping/CapRates.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "EntropyGrouping.FiniteCap.four_letter_limit",
+        "file": "Math/InformationTheory/SmoothGrouping/CapRates.lean",
+        "comparator_config": "ComparatorChallenges/SmoothGrouping.json"
+      },
+      {
+        "declaration": "MatchingSlot.contract",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatchingSlot.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "ForestCharge.component",
+        "file": "Math/LinearAlgebra/ConstantMargins/ForestCharge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "ForestCharge.residual",
+        "file": "Math/LinearAlgebra/ConstantMargins/ForestCharge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "ForestCharge.four_rows",
+        "file": "Math/LinearAlgebra/ConstantMargins/ForestCharge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "ForestCharge.curvature",
+        "file": "Math/LinearAlgebra/ConstantMargins/ForestCharge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "CoverMass.profile",
+        "file": "Math/LinearAlgebra/ConstantMargins/CoverMass.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "TailLimit.log_limit",
+        "file": "Math/LinearAlgebra/ConstantMargins/TailLimit.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.positiveDenom",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.symmetric",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.profileSum",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.comparison",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.unique_matrix",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.expansion",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.pointwise",
+        "file": "Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.perm_equality",
+        "file": "Math/LinearAlgebra/ConstantMargins/SmallOrders.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.totalTwo",
+        "file": "Math/LinearAlgebra/ConstantMargins/SmallOrders.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.orderTwo",
+        "file": "Math/LinearAlgebra/ConstantMargins/SmallOrders.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.smallOrders",
+        "file": "Math/LinearAlgebra/ConstantMargins/SmallOrders.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.numericalSmall",
+        "file": "Math/LinearAlgebra/ConstantMargins/SmallOrders.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.decompose",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.zero_eval",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.evaluated_sharp",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.sharpSmall",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.evaluated_small",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.scaled_coeff",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.matching_bound",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.positive_iff",
+        "file": "Math/LinearAlgebra/ConstantMargins/Support.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.from_coefficients",
+        "file": "Math/LinearAlgebra/ConstantMargins/CoverLimit.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.limit_small",
+        "file": "Math/LinearAlgebra/ConstantMargins/CoverLimit.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.from_limsup",
+        "file": "Math/LinearAlgebra/ConstantMargins/CoverLimit.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Tilt.product_ceiling",
+        "file": "Math/LinearAlgebra/ConstantMargins/TiltProduct.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Tilt.complement_product",
+        "file": "Math/LinearAlgebra/ConstantMargins/TiltComplement.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Tilt.one_exception",
+        "file": "Math/LinearAlgebra/ConstantMargins/TiltOne.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Tilt.one_column",
+        "file": "Math/LinearAlgebra/ConstantMargins/TiltTranspose.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Tilt.numerical",
+        "file": "Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Tilt.limit",
+        "file": "Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Cross.cell_values",
+        "file": "Math/LinearAlgebra/ConstantMargins/CrossRange.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Cross.loss_exact",
+        "file": "Math/LinearAlgebra/ConstantMargins/CrossLoss.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Cross.normalized_gap",
+        "file": "Math/LinearAlgebra/ConstantMargins/CrossDouble.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Cross.gap_of_double",
+        "file": "Math/LinearAlgebra/ConstantMargins/CrossEquality.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Cross.equality_of_double",
+        "file": "Math/LinearAlgebra/ConstantMargins/CrossEquality.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "Margin.Cross.evaluation_of_double",
+        "file": "Math/LinearAlgebra/ConstantMargins/CrossEquality.lean",
+        "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.log_gap",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.inequality",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.equality",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.commutator_bound",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.stability",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.optimal_coefficient",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.resolvent",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.weighted_integral",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.matrix_example",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.matrix_reduction",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.rank_one",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.diagonal",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.diagonal_trace",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.spectral_resolvents",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.cutoff_derivative",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.cutoff_sign",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.cutoff_order",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.resolvent_derivative",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.cutoff_row",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.trace_kernel",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.reciprocal_means",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.logarithmic_step",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.exchange_identity",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.spectral_commutator",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.strict_remainder",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.mixture_bounds",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.rational_resolvent",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "TraceTiltingClaim.rank_rational",
+        "file": "Math/LinearAlgebra/TraceTilting/Main.lean",
+        "comparator_config": "ComparatorChallenges/TraceTilting.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.conservative",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.withParameters",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.countablePredicate",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.quotientMonoid",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.quotientAction",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.obstruction",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.finiteLifts",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "PowersOfTwoClaim.unitEquation",
+        "file": "Math/Logic/PowersOfTwo/Main.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.trace_iff_sums",
+        "file": "Math/Logic/PowersOfTwo/TraceCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.extends_uniquely",
+        "file": "Math/Logic/PowersOfTwo/FieldExtension.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.generators_orbit",
+        "file": "Math/Logic/PowersOfTwo/OrbitFormula.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.trace_iff_minimal_cover",
+        "file": "Math/Logic/PowersOfTwo/FiniteCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.finite_unit_criterion",
+        "file": "Math/Logic/PowersOfTwo/FiniteCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.finite_criterion",
+        "file": "Math/Logic/PowersOfTwo/FiniteCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.trace_iff_ultra",
+        "file": "Math/Logic/PowersOfTwo/UltraCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.trace_iff_sequences",
+        "file": "Math/Logic/PowersOfTwo/SequenceTest.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.parameters_iff",
+        "file": "Math/Logic/PowersOfTwo/ParameterCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.rigid_iff_pointwise",
+        "file": "Math/Logic/PowersOfTwo/RigidCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.parameters_iff_rigid",
+        "file": "Math/Logic/PowersOfTwo/RigidCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.parameters_iff_pointwise",
+        "file": "Math/Logic/PowersOfTwo/RigidCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.mann_finite_units",
+        "file": "Math/Logic/PowersOfTwo/RigidCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.Mann.finite_ratios",
+        "file": "Math/Logic/PowersOfTwo/UnitEquation.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.projective_criterion",
+        "file": "Math/Logic/PowersOfTwo/ProjectiveCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.mann_criterion",
+        "file": "Math/Logic/PowersOfTwo/ProjectiveCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.binary_criterion",
+        "file": "Math/Logic/PowersOfTwo/BinaryCriterion.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.independent_directions",
+        "file": "Math/Logic/PowersOfTwo/IndependentDirections.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.dyadic_all",
+        "file": "Math/Logic/PowersOfTwo/DyadicPowers.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.laurent_submonoid",
+        "file": "Math/Logic/PowersOfTwo/LaurentMonoids.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "MonoidTrace.boundary_separation",
+        "file": "Math/Logic/PowersOfTwo/BoundaryTwist.lean",
+        "comparator_config": "ComparatorChallenges/PowersOfTwo.json"
+      },
+      {
+        "declaration": "A279609Registry.criteria",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.all_pairs",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.shifted",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.nonnegative",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.robin_criterion",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.excursions",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.growth",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.exception",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.inputs",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.values",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.deficit",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.first_scaled_drop",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "A279609Registry.scaled_failure",
+        "file": "Math/NumberTheory/OEISA279609/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent"
+      }
+    ],
+    "notes": "Each result records the model attribution and earlier contributions in its own metadata."
+  },
+  "review": {
+    "status": "unchecked",
+    "notes": "This index has no collective review. See individual sources."
+  }
+}

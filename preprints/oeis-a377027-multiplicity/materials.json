@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A377027 中有无穷多个数达到任意给定的重复次数",
+      "bytes": 10174,
+      "sha256": "822be0181e121cfd2b86ae1525bca809292da894a3ab02894f0486b942c6dcbf"
+    }
+  ],
+  "index": "eb990e4f8ff84996e718eb8af20c00612a410c405eff19193c1f9836acaf5452",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "06f7072cedf362dca620448b50c88bd8e4a9208a3ad1763534d607690dd8ac00",
+    "lean": 5,
+    "module_headers": 0,
+    "bytes": 29782,
+    "imports": [
+      "OMAReductions.R_oeis_a377027_R1_H1_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A377027.lean": "d267e75f39dbc4c3765a6e3779db4ed7f25fe01ffc27dd32f293cb0b391910fe",
+      "Audit.lean": "fe58f17dd81e86617e8e0c69acfe4c64b0fe7509cc9c58096df247173cfb815c",
+      "CheckSequence.lean": "01351585180294e9c490d9d8e39c7276760ad91d9708cc1989ef991d1f25a016",
+      "INDEX.txt": "cc7f1edbb78bebbc7e0901693276de637de99e501d87184b83025f756cfe9f07",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "Sequence.lean": "f9205d0b855b720ae0bd4578bc0f9a00b5488428477bd5c3f61b32c0e28f8595",
+      "oeis-a377027.R1.H1.R1.H1.lean": "2979a4c33260f998d10238ca8e393886cb9bb96ccae92c27c9e2ec3223831bd9"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "b525681846e15fd7a7e61b23c5b798dbd26b49925adaa71dfccf84b93093c542"
+    },
+    "packed": {}
+  },
+  "guide": "25a5408bf11bdb047946b76d44fd65839c8f9a69a1c291bac4ba24a9f6fd7e2d"
+}

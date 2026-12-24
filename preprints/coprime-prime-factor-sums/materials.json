@@ -1,0 +1,45 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "指定素因子和的整数有多少个",
+      "bytes": 18966,
+      "sha256": "70faaddf26cb2043a0427cc683d44f1af1c0374e0f471293c631897a82f00140"
+    },
+    {
+      "file": "02.md",
+      "title": "指定素因子和并避开给定整数",
+      "bytes": 5483,
+      "sha256": "fc012b4eb444d56956b4e43292d38e2839b9312d50332415332a611714170bc5"
+    }
+  ],
+  "index": "c43da6cf38851d9521d4bd2b2806a1de31c71083cffd222ce269b58cec7aec10",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "dfe062dcf9127fe7251f9f2de8c7148b1c6bb12c18b69539f9d8562bd02acdde",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 12360,
+    "imports": [
+      "OMAReductions.R_oeis_a370500_R1_H1_R3"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "4307292dbf1e54ee734ac7a9fa43e0f488e6114038aa07da0739da08085813ca",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/oeis-a370500.R1.H1.R3.H3.R1.lean": "0fe2727c0a87cb0ef36371c8a2b9e7599316cc1e59dbabb13dd88b5554493ae4",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "count.py": "a64718d3858ae4092d8c16e8812e904bb40f8d9d1022c5277261229aec4de518",
+      "samples.json": "5b2c133b804a4e58940b3a6495849d8588c992c89d1dd93b8f2437246d36f117"
+    },
+    "packed": {}
+  },
+  "guide": "108a395cdcbebf0beeb63efd9b3d13204df11451b32ed50ff60c64ecc329bd9c"
+}

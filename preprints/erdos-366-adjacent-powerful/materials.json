@@ -1,0 +1,232 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Erdős 366 的张量估计与三次下降",
+      "bytes": 9596,
+      "sha256": "0d200290a778efbee54b403b675216437b4a13416d94a47f5c694dabf6cc9229"
+    },
+    {
+      "file": "02.md",
+      "title": "从相邻满数到三次 Thue 方程",
+      "bytes": 8929,
+      "sha256": "7b95ecc6aa179c34a9abf99210dc7bd42f7dc645e5a77dc2ad3f7ab417b8d221"
+    },
+    {
+      "file": "03.md",
+      "title": "Erdős 366 的两个探测矩阵与一个反例",
+      "bytes": 15694,
+      "sha256": "da108dfecfa695ccace83aa92d1e50bc9b958806a2a4dadc057f82a1f7102548"
+    },
+    {
+      "file": "04.md",
+      "title": "从 Pell 指数到素数三次同余",
+      "bytes": 29604,
+      "sha256": "1c534d9544bcae1fdc39b9de3557a8ea5e3d51b684de301c028944da740319e8"
+    },
+    {
+      "file": "05.md",
+      "title": "相邻整数的两坐标探测多项式",
+      "bytes": 14866,
+      "sha256": "2e9355a042b5933949cde50f87d84a1a1c5557832d935775977490e19248e0dc"
+    },
+    {
+      "file": "06.md",
+      "title": "一个从四次幂降到三满、四满数对的构造",
+      "bytes": 9994,
+      "sha256": "5564f740c98ed57a4a5f69804ca3061f246e0bfb1e35c07b8da7532a6756eca2"
+    },
+    {
+      "file": "07.md",
+      "title": "基本单位的限制与整锥检验",
+      "bytes": 5523,
+      "sha256": "7f4624c51328eff7900b8e8102eadc9a13c77e42a982f7b6084eec232efab4f1"
+    },
+    {
+      "file": "08.md",
+      "title": "两端为幂时的下降与高次同余",
+      "bytes": 7430,
+      "sha256": "ca5fe808fefce233ffefce3c9faec2ef70058928aaf749d457376a1d0634a965"
+    },
+    {
+      "file": "09.md",
+      "title": "用有方向差异的消失阶改进相邻整数的根基下界",
+      "bytes": 10513,
+      "sha256": "90715488837b0876c5e6350e0825d6d6798a5b0059bc8668352503e7662b4832"
+    },
+    {
+      "file": "10.md",
+      "title": "虚二次理想格、实三次数域和相邻满数",
+      "bytes": 15944,
+      "sha256": "e09f0f5ee9b702e16c940a902a27ce69a33ed16986d22a40bda573ff969838c9"
+    },
+    {
+      "file": "11.md",
+      "title": "直接检查右端三满数的有限筛法",
+      "bytes": 7305,
+      "sha256": "49411fc530d96432af71451a5bc32879399ef13c239e2ec08534bcff77841a00"
+    },
+    {
+      "file": "12.md",
+      "title": "类群、Pell 方程与模方法对 Erdős 366 的联合限制",
+      "bytes": 8641,
+      "sha256": "fde6cfc080e10b57cd12ae251ee21e2095af083d9678d1dc02f7b08b90c1b681"
+    },
+    {
+      "file": "13.md",
+      "title": "任一端为素数幂时，如何同时利用两个二次域",
+      "bytes": 7445,
+      "sha256": "f568e0e4cd8d3d4c05da084322be337e2fb1d0203c1f8da1db51e25de5348edb"
+    },
+    {
+      "file": "14.md",
+      "title": "从一个 Pell 下标产生多条互不相交的素数链",
+      "bytes": 8252,
+      "sha256": "229605ee78fab2d7b5fa25954a9afa6bfc72d0ef0981e25ee83d7449ae90340f"
+    }
+  ],
+  "index": "ee332aeda9b87f7a040636a5fb8e9fffcba480b295dd56a9cdb177077d443c67",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "94f544499e2f46ed8efede43678544dbec1946bf7fb557424d58f3d6dfca9d35",
+    "lean": 46,
+    "module_headers": 9,
+    "bytes": 131272,
+    "imports": [
+      "FormalConjecturesForMathlib.Data.Nat.Full",
+      "OAI.NumberTheory.ABC.Certificate",
+      "OAI.NumberTheory.ABC.Count.Concentration",
+      "OAI.NumberTheory.ABC.Count.Encoding",
+      "OAI.NumberTheory.ABC.Count.Main",
+      "OAI.NumberTheory.ABC.Count.PullBounds",
+      "OAI.NumberTheory.ABC.Count.Recipe",
+      "OAI.NumberTheory.ABC.Effective.Bounds",
+      "OAI.NumberTheory.ABC.Effective.Criterion",
+      "OAI.NumberTheory.ABC.Effective.Line.DegreeBound",
+      "OAI.NumberTheory.ABC.Effective.Line.DegreeRestoration",
+      "OAI.NumberTheory.ABC.Effective.Line.Denominator",
+      "OAI.NumberTheory.ABC.Effective.Line.DerivativeEstimate",
+      "OAI.NumberTheory.ABC.Effective.Line.DirectionalLoss",
+      "OAI.NumberTheory.ABC.Effective.Line.Division",
+      "OAI.NumberTheory.ABC.Effective.Line.FrobeniusComparison",
+      "OAI.NumberTheory.ABC.Effective.Line.FrobeniusExtraction",
+      "OAI.NumberTheory.ABC.Effective.Line.GenericSpan",
+      "OAI.NumberTheory.ABC.Effective.Line.Nonvanishing",
+      "OAI.NumberTheory.ABC.Effective.Line.SpanIdentity",
+      "OAI.NumberTheory.ABC.Effective.Line.Specialization",
+      "OAI.NumberTheory.ABC.Effective.Line.ValuedZeroEstimate",
+      "OAI.NumberTheory.ABC.Effective.Main",
+      "OAI.NumberTheory.ABC.Effective.OneTarget",
+      "OAI.NumberTheory.ABC.Effective.Rational.Certificates",
+      "OAI.NumberTheory.ABC.Effective.Rational.Replacement",
+      "OAI.NumberTheory.ABC.Rational.Agreement",
+      "OAI.NumberTheory.ABC.Rational.ProbesArch",
+      "OAI.NumberTheory.ABC.Rational.ProbesDimensions",
+      "OAI.NumberTheory.ABC.Rational.ProbesDivisor",
+      "OAI.NumberTheory.ABC.Rational.ProbesMain",
+      "OAI.NumberTheory.ABC.Rational.Residual",
+      "OAI.NumberTheory.ABC.Rational.ResidualBounds",
+      "OAI.NumberTheory.ABC.Rational.Split",
+      "OAI.NumberTheory.ABC.Rational.Transfer",
+      "OAI.NumberTheory.ABC.Residual.Extract",
+      "OAI.NumberTheory.ABC.Residual.Substitute",
+      "OAI.NumberTheory.ABC.Vanishing.Stability",
+      "OAI.NumberTheory.ABC.Witt.Determinant",
+      "OAI.NumberTheory.ABC.Witt.TranslateBounds",
+      "OAI.NumberTheory.ABC.Witt.WeightsBasic",
+      "OAI.RingTheory.LogValuation.Trivial"
+    ],
+    "tooling": [
+      "Lean",
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "Binary366.lean": "1342d8bcb6d10010e8a04f1a43da26e38a2e50bf53b1b31020926f822ae27b23",
+      "Ceiling366.lean": "e1f80089fe179d1e0d3aed119a493326a7bfbaa1f74ff7ac449daa145f9f4d0f",
+      "Count366.lean": "af6388c2aca8e126a0492c1c5181a1418644b9f2168affe3181701cd58fea53a",
+      "Counter366.lean": "4d473d185b1a875484c226d77e7086ace88e29edccf73f55af883169af74b5da",
+      "Erdos366Effective.lean": "1b08286a502b1c30c17f3e7cb6d3e7f2d74100e99d8b1db0403a6d71708801e7",
+      "Erdos366FinitePrimes.lean": "6d5a738bb528ae0ed93c347f4fbe81aaee01f4265bd447b12eff5a7a08176c13",
+      "Height366.lean": "31089cfad8746fc83451507c12d972b7a33e0a576fc9fbf735218def4db2add5",
+      "INDEX.txt": "bedc92fc77ad0d2c263c8a65b47fbc97d8a9a4fea32390a088c84136ff71c4b0",
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "Line366.lean": "54db90eed4971423e31ec319bed1a31d1526b9a2254ddd1754cb9f5ab5c4d5c5",
+      "Matrix366.lean": "2c414d4ebd9fbf67a90451fe904a5aecfdebd13a61a5dff2cb7539b4cc953e20",
+      "Merge366.lean": "6192de9e548460b11e791cc7817b2f189337cba1758627dac2ad593e200758d8",
+      "NOTICE": "9057c5fc6ea7a7f09b34912a697a265ae49afe46ec7f25176d891a27425ae4cd",
+      "Probe366.lean": "62715daaa5d5fd2eed0fbba0eff2d97d1413b578ca9c30cc66925ccab487a08f",
+      "Target366.lean": "ddefde38846c283b558c5ba044a33f83221d08644f9d584cfe32d42a75c45d28",
+      "Twist366.lean": "aea3aa9ed1db551daee7a666a32717da1aa92de33ee26199d95e9f4066760f5b",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "Weighted366.lean": "db523c3d2edf65afe5dbf3e7553ac70513802e9399e9e6b9c59530a49a849313",
+      "综合研究/Asymmetric366.lean": "5459fb2eced8e6a321caf55077085f716b73c24389c9ce00e321a56ad62506e3",
+      "综合研究/Bound366.lean": "d492183459fcd251d3ec4afbc8ff8216f68ab078997a6442d6c72c0b91c44351",
+      "综合研究/Cauchy366.lean": "9d61a32053fe2735f6c6a84a34347f6d86916b21916e6d6114e70649b2d9899c",
+      "综合研究/Channel366.lean": "fff32c3f81dbc72a6e6268afb32f6bb34a2c07058f02c3c00e905643eb19b01b",
+      "综合研究/Cofactor366.lean": "7543596b8d15719e48d0cf0edbe24f398ea7612fd18d24a1a0ba4704cb377d8e",
+      "综合研究/Farey366.lean": "4b24b6740d9cb3eee6650c3876b873b72a41d3a46dc4fa78999168312a9826c3",
+      "综合研究/Fermat366.lean": "1b81f1f330a0679d4f8f70ae99ebb424bbe645ba9c175a24256d5b5de07328b9",
+      "综合研究/FermatPrimes366.lean": "946f6dbcc3adbded94f0a2ef7b3ed65c91ee483d43588405e701fb050d27eb7b",
+      "综合研究/FermatRows366.lean": "d8887a59a6852602ac105cde911de65b7237caafd37e4fb99e2b3daf69bfa414",
+      "综合研究/FourthDescent366.lean": "62f1efe27419a1f838447bf7141d3f1aa5f9c1b0db87914f0eb3c83f3563e211",
+      "综合研究/Harmonic366.lean": "784267169e388cbf170917322ef1ed0dad87db021cffe8a466db7fa5d446565f",
+      "综合研究/Inputs366.lean": "5855726053542c3d0b3cd51834be53f05706d99024798d8ab40d07981c9a3150",
+      "综合研究/Lucas366.lean": "d2f33c5798aaf546f91e58cafec53536262e60ecd0963a4fd21b4f1f48dbff56",
+      "综合研究/Mersenne366.lean": "909de125796daa2ac044289ef3702a3961f735ff0b787ae3678de3d27da1f7b0",
+      "综合研究/Moments366.lean": "4db9ca4a61ae40145b9b850a1bbc33dc3f8c750eda795dc0b4adf0db22ce91fc",
+      "综合研究/OddSteps366.lean": "82a0b8511abd002466046f3b711ff0ec5176a655b3fbba4bfdc50c79715d868c",
+      "综合研究/PadeIdentity366.lean": "1c16d52e18be9ddd688cf5bf3b0f216371fe52b5e0e8f7dfe238fbc1e2f757db",
+      "综合研究/PadePair366.lean": "e394118acea763ecad40e9a08d04ec46ddf6372e6eed6fc9695ac1badf2211bc",
+      "综合研究/PellRadical366.lean": "e7f0d6857c5ce36d2a3949f688562ceaf93146563121437a3f6457f2764360c4",
+      "综合研究/Powers366.lean": "5d1dc7b96e2a76be4bd4cd7dcdad84d2766f124e118acae77a799ff9f0ecc69a",
+      "综合研究/Regions366.lean": "a9b1cac4031cccbacccaf05b4e4c8ce5bda8c9773424d423dec6f419960bb4b0",
+      "综合研究/Representatives366.lean": "5701685aaf5d9f69996c8b974c6343fe00672df72f1672fc83cadfd055b3068b",
+      "综合研究/Result366.lean": "f3a8018c14785a9fb5c2d5c65c4735c2f33a1336c8e65b345144487438680b73",
+      "综合研究/Rigidity366.lean": "21acbb2ab26a4567e6a0f4e582e1fb2f818866b5392b9da549032605d0e7f390",
+      "综合研究/SevenNinths366.lean": "554fa75787f29a61c9362704c26a2e9fea0fcdc9a67d2df268e15805d453f106",
+      "综合研究/Sizes366.lean": "c4e9c37a48e1be30aefb7f224ef2069bd8a1709cad20f527331ad9a42f8efc35",
+      "综合研究/Spaced366.lean": "69f13ae09cf3b63ecb834a91448aeff39c462cf1c49a35482dc07935dc86263d",
+      "综合研究/SquareClass366.lean": "8f799a2c6f7deb515b5d47b26feb146d2a1dc3a8c7ea019e24b9752c74835d16",
+      "综合研究/Threshold366.lean": "dc6b652787734a80834c18f45ae4d9d2382961d3a0244784d99fee385a6ca000",
+      "综合研究/Transfer366.lean": "86f3238f384239e63c1906452b57e5de7cf4b9b9794e27d1083fe499a0095a04",
+      "综合研究/UnitTable366.lean": "b2cf5e1d560a60398b0a42e149ff6eb229964ba624548d1d50e531896e567953",
+      "综合研究/Wieferich366.lean": "00e34bdd508b06d1b3b58e94b8ad6209051e4df9ee50ed80c12874f45339aa8c"
+    }
+  },
+  "computation": {
+    "files": {
+      "audit_descent.py": "e6dadd5d8cb474b0a7408a51ecdeddd70516f9ca5655e1dbf9c483e64c95af9a",
+      "综合研究/audit_bulk.py": "6bba409cb45a970d1cb71e738e6089f7b29337bbeac450780bc0aa15e7843431",
+      "综合研究/audit_cases.py": "7f6a7d57a0570150dd438a46e98b60ff0bb62e18ca88e9cec9c1df4913fda9fb",
+      "综合研究/bands.py": "004ec1e344adc00896e749e61772cc8df99ddcb70e9817bcfc9a9e8c16c2ab8a",
+      "综合研究/class_number.py": "b8f7e5fc61c56c83f0b09f126a1d10207ffdee8dfe8d756c634340e5f2262c3b",
+      "综合研究/gen_farey.py": "d420366ef8369ee3d1a41d4c4eab871ace176f9660bb7884d946f98ad2bc8cbf",
+      "综合研究/gen_fermat.py": "3dc1ad21c4e584a1f7f53fdbb5c6967352e7edf481f174f8119cdecb1e7f49f7",
+      "综合研究/pade.py": "16e4ca7d20b8d28bc5e77636b1eaa6c922cb2f0c4ef476c5f6a8a23f6f4a29e6",
+      "综合研究/pell_audit.py": "9c244e9f73beff104ea6cb33403159653d38cea70e0872b6ce53686d8d2f9fbf",
+      "综合研究/pell_closure.py": "a4cb70c80df0b8952fed3db6649cd11e1ac5f9b4b37b4c25ac8bc303f0427f64",
+      "综合研究/period_audit.py": "a09f475ee28edd19eb4abbc1c82da959c6b39a9733ff3b3d2c152452a5346056",
+      "综合研究/prime_endpoint.py": "29fa041d462cc9c7ab3fbcfc93a0c8b5fa9c8f3a2968f517917d3fef6a19c32b",
+      "综合研究/unit_sieve.py": "2d615abe5209758410b7c135bb83c54b788110a80d98c572a8c3b756f427b225",
+      "综合研究/validate.py": "c9ec80149d5a8ad4c0a698cce9673e01b783982d7bc760680ed2459377664000",
+      "综合研究/validate_axes.py": "1fb2b5ae0ab86e753bfdb2799f5caeb997e61dc596b671c5d30d95ba28b8d450",
+      "综合研究/verify_powers.py": "b8ce370ac1012a81d5f9125e7f7043f5c517d0f4bdfb8599fe62145d55388675",
+      "综合研究/axes.c": "a40ec511c86e7333db86e1ca63999ec903af232efc15de89a9603609bc072a58",
+      "综合研究/hybrid.c": "e87b3ab34daed56be3c2b274fe486884fcb8bffa48ef46b19ed05d3ca03aca9f",
+      "综合研究/ideals.c": "6222b6c76427260fedb6dd27b5178b749bd8a3b096926a672a735ba0e64b0391",
+      "综合研究/moments.c": "1094bce2a30517916c092e16f70b240e7d091d3de92cc9ce83a5992af955a64f",
+      "综合研究/pell.c": "ea7b88e7f97999f8e16f77cb94a0d375b4600c8ee6329d8621f35b3e6b95cc66",
+      "综合研究/period.c": "35177ca22074a3814f7eee0ea0aba5450a75b1c02ef4016d53309567f8355c0f",
+      "综合研究/sections.c": "9957acc397f716f806b67ac257ae7cf98df732eb1f0ec9ebc58f1fee27bb2cbf",
+      "adjacent.json": "885e2b0b3ce5e2b55853571fb38c9e4321ab44d30ae1cff1541be5c937f18813",
+      "calibration.json": "ba8049306da33f71fc678012d9c7e109329e32d0ab6cb0949a2e3de43540c763",
+      "mordell.json": "4b412f3fc32022dff800fd3e629ac0b464a9c0d9f3da7e19181c274e0fbcfeed",
+      "support.json": "296e683307b69339c192a36ac6c1d3cdc6c156345fd9105550602bf5d27af16e",
+      "thue.json": "d5653abb85ce26be151cf7eab8fff7c12d78b402e220f82a84d2e015ec48a55c",
+      "综合研究/证书/factor-tests.json": "9a5ab535896ab465de336c3246e3b5d5885288897873d5b13457dcc849792fdb"
+    },
+    "packed": {}
+  },
+  "guide": "b9aa4d1a7dc9b345315698b87b49b9da8f729e5af8c0254ee91cc3472e90423a"
+}

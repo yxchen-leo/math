@@ -1,0 +1,80 @@
+\section{Introduction}
+
+The octahedral numbers are the values
+\[
+ P(x)=\frac{2x^3+x}{3},\qquad x=0,1,2,\ldots.
+\]
+They begin $0,1,6,19,44,85,146,231,344$. In his work on extensions
+of the polygonal number theorem, Pollock \cite{Pollock} conjectured
+that seven summands suffice. The coefficient of $z^n$ in
+$(\sum_{x\ge0}z^{P(x)})^7$ counts ordered representations. The
+conjecture in this form appears in OEIS A282349 \cite{OEIS}.
+
+\begin{thm}\label{thm:main}
+Every $n\in\NN$ has a representation
+\begin{equation}\label{eq:target}
+             n=P(x_1)+\cdots+P(x_7),\qquad x_1,\ldots,x_7\in\NN.
+\end{equation}
+For every $n\ge251$ all seven indices can be taken positive.
+The bound seven on the number of summands and the threshold $251$
+for seven positive summands are both best possible.
+\end{thm}
+
+Indeed, the only positive values at most $17$ are $1$ and $6$,
+and $17=6+6+1+1+1+1+1$ needs all seven terms. The obstruction at
+$250$ will follow from a small finite calculation in
+Section~\ref{sec:finite}.
+
+Brady \cite[Theorem~3]{Brady} proved the positive assertion for
+$n>\exp(10^7)$. We follow his use of the symmetric-pair identity,
+a choice of scale, and a family of diagonal ternary quadratic forms.
+In particular, the use of different centres already occurs in
+\cite{Brady}. The sign restriction on the indices is important.
+Allowing negative indices gives a different problem, for which five
+summands suffice \cite{Generalized}. Other results on Pollock's
+conjectures include the icosahedral and dodecahedral cases of
+Basak, Dong, Saettone and Zaharescu \cite{BDSZ}.
+
+\subsection*{The size of the gap}
+Our construction takes effect at $2^{80}$. This threshold is chosen
+so that a grid of denominator $2^{25}$ can be used with an even
+integral scale factor. On the other side of the argument, an
+interval of five-sums of length close to $2^{38}$ gives an interval
+of seven-sums extending beyond $2^{80}$. The overlap is essential.
+A bound for sufficiently large $n$ with an ineffective constant
+would leave the main question unanswered.
+
+\subsection*{The covering argument}
+For $c,X\in\Z$ one has
+\begin{equation}\label{eq:pair}
+ P(c+X)+P(c-X)=2P(c)+4cX^2.
+\end{equation}
+Let $f=(f_1,f_2,f_3)$ have positive integer entries, and write
+\[
+ a=\min_i f_i,\quad D=\sum_i f_i^3,\quad U=\sum_i f_i,\quad
+ F_f(\mathbf X)=\sum_i f_iX_i^2.
+\]
+For two positive integers $t,u$ define
+\begin{equation}\label{eq:M}
+ M=\frac{n-P(u)-2\sum_i P(f_it)}{4t}.
+\end{equation}
+If $M=F_f(\mathbf X)$ for $\mathbf X\in\Z^3$ and $0\le M<a^3t^2$,
+then $f_i X_i^2\le M<f_i^3t^2$. Thus $u$ and the six indices
+$f_it\pm X_i$ are positive, and \eqref{eq:pair} proves
+\eqref{eq:target}.
+
+We vary $f,t,u$ together. The real constraints for
+\eqref{eq:M} reduce to a pair of monotone cubic inequalities on a
+rectangle. The integer constraints reduce to a choice of residue
+classes at three primes. We allow $F_f$ to contain a diagonal
+rescaling of a regular form. The same rescaling must work at all
+three primes. This requirement leads to a small Boolean tensor
+for each $f$. Intersections over missing digits let us use the
+tensors without enumerating an entire product of residue spaces.
+
+Section~\ref{sec:local} gives the local criterion. We state the finite
+covering lemma in Section~\ref{sec:cover} and apply it in
+Section~\ref{sec:reduction}. Sections~\ref{sec:params}
+and~\ref{sec:check} prove the covering lemma, including the
+computational part. The last section describes replication and
+the exact boundary of the Lean proofs.

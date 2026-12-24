@@ -1,0 +1,53 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Misère octal games 0.734 and 0.735",
+      "bytes": 3324,
+      "sha256": "0f8a03c16448943e03c2b321bd4e30aa4863883f51b3f468cdeb57b4a9b2382b"
+    }
+  ],
+  "index": "8ac811f8733e7fa6f9522c517bab79a49517c7d659eed94851c8ccaae8c40d97",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "082131c4da01ac22f766393f7bf4a82deab81745c7ad2d57fe4ea76dca1a2102",
+    "lean": 9,
+    "module_headers": 1,
+    "bytes": 37314,
+    "imports": [
+      "OMAStatements.S_misere_octal_0552_0553_algebraic_periodicity"
+    ],
+    "tooling": [
+      "Init",
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "85a459d6c200c600f4fa6ad1850073f1f61f224ab95777bcba36ed4254bcd217",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/Bridge.lean": "2aaa74c942ad26d42272d398b6b03dd7ad0a36ce23b6c26fc592b58ddc3130cc",
+      "lean/Octal55.lean": "972bc44d150d49fce0620e91b7d99b561dce5a696ea99ad0a5987fdde237b4f8",
+      "lean/Octal73.lean": "24103b07b63454ab81f0dd950f60834e6a75ebf43dd8efe3151a8bcff7361549",
+      "lean/Parameters55.lean": "b62f6f6c145777734bb0ecbf12a4bf72820d927cdbab2a13d832029ec5c825a2",
+      "lean/Parameters73.lean": "bd34d367d63cc722ba6c1c54769ca2abf83c2437927e5e886bfd37919da279aa",
+      "lean/Quotient73.lean": "73b604e2bc6b060cbc54f37ea020b357aba1407b74f290826ba6b02570268abe",
+      "lean/Sorted73.lean": "b945cad37989bd31b4b7d19f0e775a27e1e1b21657f54436304fffdf51031963",
+      "records/0734-0735/OctalPair.lean": "b1557f2e92cd3410c1e9982a7dde6f7a99f44b1aa52a2ea4498057f1c2332056",
+      "submission/proofs/misere-octal-0552-0553-algebraic-periodicity.lean": "22ccff1acecab6f8b088a4cb3b5e07da85b641f7f0ab7f24972c042b9fddb99c"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/monoid.py": "686f4cc04b32473c675cbd095f728b0878f34629be26a386accbf61d660733ad",
+      "checks/positions.py": "38ae64426c4774859699ad0c7ead985beb36c4711e32b783bf1d24d5aaf42ac8",
+      "checks/quotients.py": "66b0297623c3be2a896f89e64e2ea85c530dd945cc58244440783dea2ef86830",
+      "checks/positions.csv": "ed78a9091b0c863ea8b640a93fe7d4c3cc696de96cf5c0d56a2a4003b06fc0b7",
+      "checks/quotients.csv": "f797347a7d80a3e4bb698e6fc7d32c31350302ddea7590fab889c33fb96f19f1"
+    },
+    "packed": {}
+  },
+  "guide": "3bf18127c2b311524e0bc6d2c71bcfea3ac2c93e69e0e7b2e2f530260898748b"
+}

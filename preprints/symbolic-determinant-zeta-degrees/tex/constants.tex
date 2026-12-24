@@ -1,0 +1,83 @@
+\subsection{Evaluation of the correction}
+
+Write $\alpha=(2m-1)/m^4$. By~\eqref{eq:close},
+$a=\alpha\mathbf1+O(m^{-5})$ coordinatewise and
+$\norm{a-\alpha\mathbf1}=O(m^{-3})$. Since $P\mathbf1=\mathbf1$,
+$\norm P_{\rm op}=1$ and $n=m^4+O(m^2)$,
+\[
+ \sum_e a_e^2=n\alpha^2+O(m^{-4})
+     =\frac4{m^2}-\frac4{m^3}+O(m^{-4}),\qquad
+ a^\tr P a=n\alpha^2+O(m^{-4}).
+\]
+In the cubic sum the replacement of $P$ by~\eqref{eq:flat} costs
+$O(m^{-4})$. Indeed $\sum_{e,f}P_{ef}^2=d$ and the sum for $P^0$ on
+the actual edges is at most the sum $d$ on the larger uniform graph.
+Use~\eqref{eq:close} and $|x^3-y^3|\le 2|x-y|(x^2+y^2)$.
+Returning to the uniform multiplicities also costs $O(m^{-4})$.
+Every ordered pair of cells has its multiplicity changed by a relative
+$O(m^{-2})$ and the uniform sum of absolute cubes is $O(m^{-2})$ by
+the maximum entry times the sum of squares. The signed sum for the
+uniform graph, according as the two edges have two, one or zero common
+ends, is
+\[
+ \frac{(2m-1)^3+2(m-1)^4-(m-1)^2}{m^6}
+ =\frac2{m^2}-\frac1{m^4}.
+\]
+Consequently
+\begin{equation}\label{eq:central}
+ (2\pi)^{d/2} g(0)=1+\frac1{3m^2}-\frac1{m^3}+O(m^{-4}).
+\end{equation}
+
+\begin{proof}[Completion of Theorem~\ref{thm:support}]
+Use~\eqref{eq:volume}, $s=n-d$ and Stirling's formula to obtain
+\begin{align*}
+ \frac{s!\,V_m}{m^{s+1}/(2\pi h)^{m-1}}
+ &=(2\pi)^{d/2}g(0)\,
+   (1-4/h^2)^{-(m-1)/2}  \\
+ &\quad{}\cdot (1-d/n)^{1/2}
+       \exp\!\big(d+(n-d)\log(1-d/n)\big)
+       \big(1+O(m^{-4})\big).
+\end{align*}
+The factor involving $4/h^2$ is $1+O(m^{-5})$. The logarithm of
+the square root times the exponential in the second line is
+\[
+ \frac{d^2-d}{2n}+O(m^{-5})
+ =\frac2{m^2}-\frac3{m^3}+O(m^{-4}).
+\]
+Here the cubic remainder after multiplication by $n$ is
+$O(d^3/n^2)$. Combining with~\eqref{eq:central} gives the result.
+\end{proof}
+
+In particular the ratio between the support volume and the upper
+bound using rows alone is
+\[
+ V_m(h-m)!\,((h-1)!)^{m-1}
+  =\sqrt m\,(2\pi h)^{-(m-1)/2}(1+O(m^{-1})).
+\]
+This follows either directly by Stirling's formula or by noting that
+$(h-m)!\,((h-1)!)^{m-1}=(2\pi h)^{m/2}h^s e^{-n}
+(1+O(m^{-1}))$. The largest factorial shift contributes $O(m^2/h)$
+to the logarithmic error.
+
+\subsection{Two exact small volumes}
+For $m=2$ the aggregate cell sums are $u,1-u,1-u,u$. Integrating
+over the individual simplices gives
+\[
+ 9!\,V_2=\frac{9!}{(3!)^2}\int_0^1u^6(1-u)^2\dd u=40.
+\]
+For a reproducible computation let $n_{ij}$ be the edge multiplicities
+and put
+\[
+ L(t)=\sum_{B}\prod_{i,j}\binom{B_{ij}+n_{ij}-1}{n_{ij}-1},
+\]
+where $B$ runs through nonnegative integer matrices with all margins
+$t$. This counts the lattice points of $t\cP_m$ by stars and bars.
+The polytope is integral by the matching decomposition, so Ehrhart's
+theorem gives $\Delta^s L(0)=s!\,V_m$, with $\Delta$ the forward
+difference. At $m=3$ only the top left $2$ by $2$ block is free.
+The accompanying integer computation gives
+\[
+ 64!\,V_3=582843859106026360351647600.
+\]
+It evaluates $L(0),\ldots,L(s+1)$ and checks both available differences.
+These small computations play no role in the asymptotic proof.

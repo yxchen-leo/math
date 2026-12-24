@@ -1,0 +1,4 @@
+PASS n=2 terms=2 prefix_orbits=1 tested=2 covered=2 zero=1 min_positive=1
+PASS n=3 terms=11 prefix_orbits=1 tested=24 covered=24 zero=7 min_positive=1
+PASS n=4 terms=47 prefix_orbits=15 tested=3840 covered=20736 zero=139 min_positive=2
+PASS n=5 terms=197 prefix_orbits=557424 tested=2854010880 covered=309586821120 zero=109861 min_positive=1

@@ -1,0 +1,24 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "How many base dimensions does a gradient almost Ricci soliton need?",
+      "bytes": 9406,
+      "sha256": "92beb449cf7060e5c86d98946127df9ff8715ae899ef1668e003ccd548d3db1e"
+    },
+    {
+      "file": "02.md",
+      "title": "MO492460 的两组完备反例",
+      "bytes": 3421,
+      "sha256": "59daa540dca6a2e0f11e5462c7ebea65633dec4f4052e8ab8dfeb8a64adfe8dd"
+    }
+  ],
+  "index": "3ec0c71bd1f7e9c8e2e5b43f79fa03b9b836a37ec4448cb28ae383ff12abf220",
+  "computation": {
+    "files": {
+      "checks/coordinates.py": "44ecf06137aacfadcb5e0cc5a13adee5f7ffde0d4c89a3f1ccf5d3f82adfcf36"
+    },
+    "packed": {}
+  },
+  "guide": "b2c5607b46ce6e5b92dcd23565259c0c1e2634b3e443c1d154f8ec20709e43ae"
+}

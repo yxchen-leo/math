@@ -1,0 +1,83 @@
+\section{The maximizing shape at fixed diagonal hook lengths}
+
+Let $\lambda$ be a partition of $n$, let $\lambda'$ be its transpose,
+and write $f^\lambda$ for the number of standard Young tableaux of
+shape $\lambda$. Equivalently $f^\lambda$ is the degree of the
+corresponding irreducible complex representation of the symmetric
+group $S_n$. We consider the shapes attaining $\max_{\lambda\vdash n}
+f^\lambda$. The logarithmic asymptotics of this maximum were studied
+by Vershik and Kerov and more recently by Aggarwal and Elboim
+\cite[Theorem~1]{AE}. Here we study a finite optimization problem for
+each possible list of diagonal hook lengths.
+
+The largest symmetric subdiagram of $\lambda$ is
+$\lambda\cap\lambda'$. Duzhin and Smirnov-Maltsev
+\cite[\S3, pp.~42--43]{DSM} conjectured that for a maximizing diagram
+all boxes outside this subdiagram lie on one side of the diagonal,
+with at most one extra box per row or per column according to the
+side. They proved a comparison under an additional condition on
+the extra boxes in rows and columns \cite[\S3, p.~36]{DSM}.
+
+Suppose that $\lambda$ has $r$ diagonal boxes. Its Frobenius
+coordinates and diagonal hook lengths are
+\begin{equation}\label{eq:ab}
+ a_i=\lambda_i-i,\qquad b_i=\lambda'_i-i,\qquad
+ h_i=a_i+b_i+1\quad(1\le i\le r).
+\end{equation}
+The arm lengths $a_i$ and the leg lengths $b_i$ each decrease
+strictly and are nonnegative. The diagonal hooks partition the
+diagram, so $\sum_i h_i=n$ and $h_i-h_{i+1}\ge2$.
+The following choice of arms and legs maximizes the dimension
+for fixed $h_i$.
+
+\begin{theorem}\label{thm:bal}
+Let $\bal$ have Frobenius coordinates
+\begin{equation}\label{eq:balanced}
+ a_i^\ast=\left\lfloor\frac{h_i}{2}\right\rfloor,\qquad
+ b_i^\ast=\left\lfloor\frac{h_i-1}{2}\right\rfloor .
+\end{equation}
+Then $f^\lambda\le f^{\bal}$. Equality holds precisely when
+$\lambda=\bal$ or $\lambda=(\bal)'$.
+\end{theorem}
+
+The conjectured shape condition follows for all maximizing diagrams.
+We give the statement with the column coordinate increasing to the
+right.
+
+\begin{corollary}\label{cor:shape}
+If $f^\lambda=\max_{\mu\vdash n} f^\mu$, then, after transposing
+$\lambda$ if necessary,
+\[
+ 0\le\lambda_i-\lambda'_i\le1\qquad(1\le i\le r).
+\]
+All boxes of $\lambda\setminus(\lambda\cap\lambda')$ have column
+index greater than row index, with at most one such box in each row.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:bal} we can take $\lambda=\bal$, so
+$a_i-b_i\in\{0,1\}$. In each diagonal hook the intersection with
+the corresponding hook in $\lambda'$ has both lengths
+$\min(a_i,b_i)$. Thus the only possible extra box is the end of
+the arm, in row $i$.
+\end{proof}
+
+The sizes of the individual diagonal hooks remain fixed throughout.
+For example, the lists $a=(4,0)$ and $b=(2,1)$ give
+$\lambda=(5,2,2)$ with $h=(7,2)$. The choice \eqref{eq:balanced}
+gives $a^\ast=(3,1)$ and $b^\ast=(3,0)$. Thus
+$\bal=(4,3,1,1)$, and the number of tableaux increases from
+$120$ to $216$.
+
+\par\noindent\textbf{Organization.}
+In Section~\ref{sec:proof} we group the factors in the hook formula
+by individual diagonal hooks and by pairs of such hooks. The two
+types of factors have compatible maxima, which proves
+Theorem~\ref{thm:bal}. In Section~\ref{sec:uses} we analyze the
+one-sided change of \cite[\S3]{DSM} and express the global maximum
+using only the $h_i$.
+
+\par\noindent\textbf{Conventions and notation.}
+Rows and columns start at one. The arm and leg of a box exclude
+the box itself. Empty lists describe the empty diagram and empty
+products equal one.

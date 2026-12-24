@@ -1,0 +1,576 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={A change of length for one-dimensional actions with subexponential orbits},
+ pdfsubject={Topological conjugacy and regularization of Radon--Nikodym cocycles}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Dom}{\operatorname{dom}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title[Changing length for one-dimensional actions]{A change of length for one-dimensional actions\\ with subexponential orbits}
+\date{Proof manuscript for independent review, 21 December 2026}
+\begin{abstract}
+A countable action by homeomorphisms of an interval or circle is
+topologically conjugate to a $C^1$ action if the orbit of each point
+has subexponential growth under each finite set of group elements.
+The growth assumption need only hold almost everywhere for some
+diffuse probability of full support. The conjugated logarithmic
+derivatives are simultaneous uniform limits of continuous
+coboundaries. The construction first produces a quasi-invariant
+length with uniformly sublinear distortion from nonuniform growth
+at individual points. A second change of length, within the same
+measure class, makes the logarithmic derivatives continuous. The
+same argument applies to countable families of local homeomorphisms.
+\end{abstract}
+\maketitle
+
+\section{The conjugacy problem}
+
+Let $M$ be the unit interval $[0,1]$ or the circle $\T$, and write
+$gx$ for a continuous action of a countable discrete group $G$ by
+homeomorphisms of $M$. We allow orientation reversal. For finite
+symmetric $S\subset G$ containing the identity, write
+\[
+  B_S(x,n)=\{gx:g\in S^n\}.
+\]
+Only distinct images enter this count.
+
+\begin{theorem}\label{thm:main}
+Suppose there is a nonatomic Borel probability $\eta$ of full support
+on $M$ such that for $\eta$-almost every $x$, for each such $S$,
+\begin{equation}\label{eq:sg}
+  \lim_{n\to\infty}\frac{\log |B_S(x,n)|}{n}=0.
+\end{equation}
+There exists an orientation-preserving homeomorphism $h$ of $M$
+such that $a_g=hgh^{-1}$ is a $C^1$ diffeomorphism for every $g$.
+There are continuous real functions $b_j$ on $M$ such that
+\begin{equation}\label{eq:closure}
+  \lim_{j\to\infty}\big\|\log|Da_g|+b_j\circ a_g-b_j\big\|_\infty=0
+  \qquad(g\in G).
+\end{equation}
+The probability assigning to each interval or arc the length of its
+image under $h$ is equivalent to $\sum_{g\in G}\lambda_g g_*\eta$
+for any positive summable weights $\lambda_g$.
+\end{theorem}
+
+In particular the theorem applies to pointwise subexponential
+growth of orbits in the sense of Kim, Matte Bon, de la Salle and
+Triestino \cite[Definition~2.1]{K}. Their Corollary~3.3 produces
+a $C^1$ action by blowing up a dense countable set of orbits. The
+question after their Corollary~1.2 asks for topological conjugacy
+when every finitely generated subgroup has subexponential growth.
+The bound $|B_S(x,n)|\le |S^n|$ gives an affirmative answer by
+Theorem~\ref{thm:main}. Parkhe \cite{P} established conjugacy in
+the finitely generated virtually nilpotent case for
+orientation-preserving actions.
+
+The conjugacy here preserves orbit order and has singleton fibers.
+The absolute values of
+derivatives at fixed points of individual elements must be one in
+the resulting coordinates by \eqref{eq:closure}. On a noncompact
+connected one-manifold one can first adjoin missing ends to get a
+closed interval. The action extends, possibly interchanging two
+ends, and the added points have measure zero. The increasing $h$
+fixes both ends and restricts to the required conjugacy. The
+derivative assertion in this case refers to the compactified
+coordinates.
+
+\subsection*{Two separate changes of length}
+The issue with orbit averaging is that the pullback densities it
+gives can be merely measurable. The initial length in
+Section~\ref{sec:length} has a more flexible property. Its logarithmic
+distortion over words of cost $n$ is $o(n)$, uniformly in their
+starting points outside one invariant null set. We obtain this
+uniform estimate even when the convergence in \eqref{eq:sg} is
+highly nonuniform. In Section~\ref{sec:correction} we split a sequence
+of bounded measurable transfers into continuous functions and errors.
+The continuous functions have summably small differences on each
+fixed set of edges after finitely many stages. The errors have an
+absolutely convergent sum with exponential moments. Changing the
+length by the exponential of that sum gives continuous distortion.
+
+\section{Obtaining uniformly sublinear distortion}\label{sec:length}
+
+We work in slightly greater generality. Let $P$ be a locally compact
+second countable metrizable space, and let $s_1,s_2,\ldots$ be
+homeomorphisms between open subsets, allowing repetitions. Include
+the inverse when using any generator. A word is defined where all
+its successive maps are defined. For $m\ge1$ let $B_m(x,n)$ consist
+of the points reachable by at most $n$ applications of the first
+$m$ generators and their inverses. The equivalence class $[x]$ of
+$x$ is the union of these sets. Assume that $\eta$ is a nonatomic
+Borel probability of full support and that
+\begin{equation}\label{eq:localgrowth}
+ n^{-1}\log |B_m(x,n)|\longrightarrow 0
+ \quad\text{for every }m,\quad\eta\text{-almost everywhere}.
+\end{equation}
+For a group action one can simply enumerate all the elements of $G$.
+
+\begin{lemma}\label{lem:cost}
+There are strictly increasing positive integer costs $L_i$ for the
+generators, with the same cost for an inverse, such that the shortest
+path cost $d$ on each class satisfies
+\[
+   \lim_{n\to\infty}n^{-1}\log |B_d(x,n)|=0
+   \quad\text{for }\eta\text{-almost every }x.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose the costs successively so large that
+\[
+ \eta\{x:\text{some }n\ge L_m\text{ satisfies }
+             \log|B_m(x,n)|>n/m\}<2^{-m}.
+\]
+This follows from \eqref{eq:localgrowth}. At radii $L_m\le n<L_{m+1}$
+one has $B_d(x,n)\subset B_m(x,n)$. The first Borel--Cantelli lemma
+proves the assertion. Each ball count is Borel by enumeration of
+the finitely many applicable words with the indicated bound,
+discarding duplicate images.
+\end{proof}
+
+\begin{lemma}\label{lem:gauge}
+For any sequence $f(n)\ge0$ with $f(n)=o(n)$ and any $a>0$,
+there is a finite nonnegative increasing concave majorant $H$ on
+$[0,\infty)$ with $H(t)=o(t)$ and
+\[
+  0\le H(t+r)-H(t)\le H(r)-H(0)\le ar
+  \qquad(t,r\ge0).
+\]
+Here increasing allows constant intervals.
+\end{lemma}
+
+\begin{proof}
+For $0<q\le a$ put $C_q=\sup_{n\ge0}(f(n)-qn)$, which is finite
+and at least $f(0)$. Take $H(t)=\inf_{0<q\le a}(C_q+qt)$.
+The infimum of these affine majorants is concave and has slopes
+between $0$ and $a$. Each fixed $q$ bounds $\limsup H(t)/t$ from
+above, and concavity gives the increment inequality.
+\end{proof}
+
+\begin{proposition}\label{prop:mu}
+There is a finite nonatomic, full-support Borel measure $\mu$ on $P$
+and a nondecreasing function $\omega(r)=o(r)$ such that for every
+word $w$ of cost $r$ and Borel $A\subset\Dom w$,
+\begin{equation}\label{eq:dist}
+ e^{-\omega(r)}\mu(A)\le \mu(wA)\le e^{\omega(r)}\mu(A).
+\end{equation}
+A Borel set is $\mu$-null exactly when its saturation under all the
+words is $\eta$-null.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:cost} and Egorov's theorem take a countable Borel
+partition $(E_j)_{j\ge1}$ of a conull set on each member of which
+the convergence for the weighted balls is uniform. One can take
+sets losing at most $2^{-j}$ of the measure and successively
+subtract the previous sets. Empty sets may be ignored. For each
+remaining $j$, apply Lemma~\ref{lem:gauge} with $a=1/j$ to
+\[
+  f_j(n)=\sup_{x\in E_j}\log |B_d(x,n)|+2\log(1+n).
+\]
+These suprema are finite by the bound on the number of words at
+fixed cost, and $f_j(n)=o(n)$. Write $H_j$ for the resulting
+majorant. Define
+\begin{equation}\label{eq:average}
+ \mu(A)=\sum_j\int_{E_j}
+       \sum_{y\in[x]}\ind_A(y)\exp(-H_j(d(x,y)))\,\dd\eta(x).
+\end{equation}
+The sums are Borel by the same word enumeration as before, using
+the smallest cost of each image. The mass in the shell of integer
+radius $n$ at any contributing root is at most $(1+n)^{-2}$.
+In particular $\mu$ is finite. All weights are positive. Thus the
+null-set assertion follows immediately by considering which roots
+meet $A$, and implies full support and absence of atoms, since
+each class is countable.
+
+The crucial bound is
+\[
+   \omega(r)=\sup_j \big(H_j(r)-H_j(0)\big)=o(r).
+\]
+Indeed for $j>J$ the quotient by $r$ is at most $1/J$, and for each
+of the finitely many other $j$ it tends to zero. For fixed root
+$x\in E_j$, pair each $y\in A\cap[x]$ with $wy$.
+This is a bijection onto $wA\cap[x]$. The two distances to $x$
+differ by at most $r$, so their weights differ by a factor between
+$e^{-\omega(r)}$ and $e^{\omega(r)}$ by the increment bound.
+Integration proves \eqref{eq:dist}.
+\end{proof}
+
+The choice of gauge in \eqref{eq:average} depends on the \emph{root}
+of the averaging procedure. No set $E_j$ has to be invariant.
+In particular a single orbit may meet infinitely many of the sets.
+
+\section{Regularization of the logarithmic cocycle}\label{sec:correction}
+
+Write $\Delta b(x,y)=b(y)-b(x)$, and let $P_0$ be an invariant
+conull Borel subset of $P$ on which the log densities
+\begin{equation}\label{eq:cdef}
+    \mu(wA)=\int_A \exp c(x,wx)\,\dd\mu(x)
+\end{equation}
+give a Borel function of the pair, with
+\begin{equation}\label{eq:coc}
+   c(x,y)+c(y,z)=c(x,z),\qquad |c(x,y)|\le\omega(d(x,y))
+   \qquad(y,z\in[x]).
+\end{equation}
+For clarity, take Borel versions of the logarithms of the
+Radon--Nikodym derivatives for all words. On the coincidence set
+of two words their pullbacks agree on every Borel subset, so the
+versions agree almost everywhere on that set. The chain rule for
+the densities gives the first identity for each composable pair of
+words almost everywhere. Remove all exceptional sets here and in
+the word bounds from \eqref{eq:dist}, together with all their word
+images. This removes only a null set, since there are countably
+many words, all nonsingular in both directions. Minimizing word
+cost now gives \eqref{eq:coc}.
+
+Exhaust the generating graphs by symmetric compact sets
+$\Gamma_1\subset\Gamma_2\subset\cdots$ with $\Gamma_0=\varnothing$.
+At step $n$, use compact restrictions of the first $n$ generators
+and their transposes, keeping all earlier restrictions. Require
+that every compact subset of a generator domain eventually be
+included for that generator. Such exhaustions exist under our
+hypotheses on $P$. For global maps on a compact $P$, at stage $n$ use the entire
+graphs of the first $n$ maps and their inverses.
+
+\begin{lemma}[Measurable transfers]\label{lem:transfer}
+For any positive summable sequence $(\epsilon_n)_{n\ge1}$ there are
+bounded Borel functions $u_n:P_0\to[0,B_n]$ with $B_n<\infty$ such
+that, on pairs in $P_0$,
+\begin{align}
+ r_n&=c+\Delta\sum_{i=1}^n u_i,
+ & |r_n|&\le\epsilon_n \quad\text{on }\Gamma_n,\label{eq:rn}\\
+ &&|\Delta u_n|&\le\epsilon_{n-1}+\epsilon_n
+                    \quad\text{on }\Gamma_{n-1}\quad(n\ge2).\label{eq:small}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Suppose $u_1,\dots,u_{n-1}$ have been constructed, taking $r_0=c$.
+Write $d_n$ for the unweighted shortest path distance using only
+$\Gamma_n$, with infinite distance across components. Put
+\[
+ u_n(x)=\sup_{d_n(x,y)<\infty}
+        \{r_{n-1}(x,y)-\epsilon_n d_n(x,y)\}.
+\]
+The supremum is Borel by enumeration of restricted words.
+The empty path shows $u_n\ge0$. At $d_n$-distance $k$ the expression
+is bounded above by
+\[
+  \omega(L_n k)+2\sum_{i<n}B_i-\epsilon_n k,
+\]
+whose supremum over $k\ge0$ is finite. For an edge $(x,z)$, using
+paths via $z$ and additivity yields
+\[
+ u_n(x)\ge r_{n-1}(x,z)+u_n(z)-\epsilon_n.
+\]
+The inequality for the reverse edge supplies the other side of
+\eqref{eq:rn}. Subtract the successive residuals on the smaller
+graph to get \eqref{eq:small}.
+\end{proof}
+
+The next lemma prevents the loss of the edge estimates in passing
+from measurable to continuous functions.
+
+\begin{lemma}[Approximation preserving an edge bound]\label{lem:approx}
+Let $\Gamma\subset P\times P$ be a compact symmetric set of edges
+with $P_0$ invariant. Let $u:P_0\to[0,B]$ be Borel and suppose
+$|\Delta u|\le\delta$ on $\Gamma\cap(P_0\times P_0)$, where
+$\delta>0$. For all $\epsilon,b>0$ there is a continuous
+$w:P\to[0,B]$ with
+\[
+    |\Delta w|\le\delta\text{ on }\Gamma,\qquad
+    \mu\{x\in P_0:|u(x)-w(x)|>\epsilon\}\le b .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lusin's theorem take a nonempty compact $K\subset P_0$ on which
+$u$ is continuous, with $\mu(P\setminus K)\le b$. Fix a compatible
+bounded metric $\rho$ on $P$. For $A>0$ define $D_A$ as the
+infimum of costs of finite paths allowing ordinary jumps at cost
+$A\rho$ and special jumps along $\Gamma$ at cost $\delta$.
+
+For all sufficiently large $A$ we have
+\begin{equation}\label{eq:short}
+   D_A(p,q)\ge |u(p)-u(q)|-\epsilon \qquad(p,q\in K).
+\end{equation}
+Otherwise take $A\to\infty$ with violating paths whose costs
+are strictly less than the corresponding right hand sides.
+Their numbers of special edges are at most $B/\delta$. Pass to a
+subsequence with a fixed number $k$ of special edges, both endpoints
+convergent in $K$, and all $k$ special edges convergent in $\Gamma$.
+The ordinary jumps have total $\rho$-length at most $B/A$. Hence
+the limiting edges form an exact chain from the limiting $p$ to
+the limiting $q$, with $p=q$ if $k=0$. Every point of this chain
+lies in $P_0$ by invariance. The assumed edge bound gives
+$|u(p)-u(q)|\le k\delta$ at the limiting endpoints. On the other
+hand the costs of the violating paths are at least $k\delta$, so
+continuity on $K$ gives $|u(p)-u(q)|\ge k\delta+\epsilon$.
+
+Now use such an $A$ and set
+\[
+   w(x)=\min\{B,\inf_{p\in K}(u(p)+D_A(p,x))\}.
+\]
+The path inequality makes $w$ Lipschitz with constant $A$ for
+$\rho$ and gives the prescribed bound on every special edge.
+On $K$, inequality \eqref{eq:short} and the empty path yield
+$u-\epsilon\le w\le u$.
+\end{proof}
+
+\begin{theorem}[Continuous density correction]\label{thm:cor}
+Suppose a positive finite Borel measure $\mu$ is quasi-invariant
+for our family of partial homeomorphisms, with log densities
+satisfying \eqref{eq:coc} for a nondecreasing sublinear bound
+$\omega$. There is a finite equivalent measure $\nu=e^v\mu$,
+with $\int e^{p|v|}\dd\mu<\infty$ for every finite $p>0$, such that
+the log pullback density for each generator $s$ is continuous on
+its domain. More precisely there is one sequence of continuous
+functions $W_j$ on $P$ for which the log densities equal
+\begin{equation}\label{eq:logseries}
+   -\lim_{j\to\infty}(W_j(sx)-W_j(x))
+\end{equation}
+locally uniformly on each generator domain. The identities of
+densities mean equality almost everywhere with these continuous
+versions.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:transfer} with $\epsilon_n=2^{-n}$.
+For each $n$ apply Lemma~\ref{lem:approx} to $u_n$ on
+$\Gamma_{n-1}$ with $\delta_n=3\cdot2^{-n}$ (no constraint when
+$n=1$), error $\epsilon_n$ and exceptional measure
+\[
+          b_n=2^{-n}\exp\Big(-n\sum_{i\le n}B_i\Big).
+\]
+Write $w_n$ for the continuous approximation and $v_n=u_n-w_n$.
+Then $|v_n|\le B_n$ on $P_0$, and $|v_n|\le\epsilon_n$ outside
+the corresponding exceptional set. By Borel--Cantelli the series
+$v=\sum_n v_n$ converges absolutely almost everywhere. Extend by
+zero on the remaining null set. On the set with last exceptional
+index $n$, of measure at most $b_n$, we have
+$|v|\le 1+\sum_{i\le n}B_i$. Elsewhere, apart from a null set,
+if there is no exceptional index then $|v|\le1$. Thus for $p>0$,
+\[
+    \int_P e^{p|v|}\dd\mu
+       \le e^p\left(\mu(P)+\sum_{n\ge1}
+                 2^{-n}\exp\Big((p-n)\sum_{i\le n}B_i\Big)\right)
+       <\infty .
+\]
+In particular $\nu$ is finite and equivalent to $\mu$.
+
+Set $W_j=\sum_{n\le j}w_n$. For each $s$ the series
+$\sum_n(w_n(sx)-w_n(x))$ converges locally uniformly because on
+each compact subset of its domain all sufficiently late summands
+are bounded by $\delta_n$. Nonsingularity gives convergence of
+$\sum_n v_n$ at both ends of almost every edge of $s$. On these
+edges we have
+\[
+ \begin{split}
+    c(x,sx)+v(sx)-v(x)
+      &=\lim_{j\to\infty}
+          \bigl(r_j(x,sx)-W_j(sx)+W_j(x)\bigr)\\
+      &=-\lim_{j\to\infty}\bigl(W_j(sx)-W_j(x)\bigr)
+ \end{split}
+\]
+by \eqref{eq:rn}. The left hand side is the log pullback density
+for $\nu$ by \eqref{eq:cdef}. The right hand side gives the claimed
+continuous version.
+\end{proof}
+
+The functions $W_j$ themselves need not approach a limit. It is
+their edge differences that converge. Only the measurable errors
+are summed as functions on $P$.
+
+\section{From measures to derivatives}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $P=M$ and enumerate the group elements. Apply
+Proposition~\ref{prop:mu}, then Theorem~\ref{thm:cor}, and normalize
+$\nu$ to be a probability. It is nonatomic and has full support.
+The null sets of the weighted sum in Theorem~\ref{thm:main} are
+exactly the sets with $\eta$-null saturation, as required.
+
+On the interval put $h(x)=\nu([0,x])$. On the circle use the
+corresponding degree-one coordinate by integrating from a basepoint
+in the positive direction. In both cases $h$ is an increasing
+homeomorphism carrying $\nu$ to length. Write $C_g$ for the
+continuous log pullback density in \eqref{eq:logseries}. For any
+sufficiently short interval $I$ in the new coordinates,
+\[
+      |a_g(I)|=\nu(gh^{-1}I)=\int_I e^{C_g(h^{-1}y)}\,\dd y.
+\]
+Let $\sigma_g$ denote the orientation sign. By the fundamental
+theorem of calculus,
+\[
+     Da_g(y)=\sigma_g\exp C_g(h^{-1}y).
+\]
+This holds everywhere, with one-sided derivatives at endpoints.
+The derivative is continuous and nonzero.
+Finally use $b_j=W_j\circ h^{-1}$ in \eqref{eq:logseries}. Since the
+generator graphs are compact, this gives \eqref{eq:closure} uniformly.
+\end{proof}
+
+\begin{corollary}\label{cor:partial}
+Suppose $P$ is a countable disjoint union of open intervals and
+the $s_i$ are homeomorphisms between open subintervals satisfying
+\eqref{eq:localgrowth} for a nonatomic probability of full support.
+There are increasing coordinates on the original intervals in
+which every $s_i$ is a $C^1$ diffeomorphism on its open domain.
+\end{corollary}
+
+\begin{proof}
+Use the same measure construction, now with compact restrictions.
+Use cumulative $\nu$-length from a basepoint on each interval,
+without normalizing the individual masses. The interval calculation
+above applies locally, also to edges joining different intervals.
+\end{proof}
+
+\begin{corollary}\label{cor:isom}
+In Theorem~\ref{thm:main} the $C^1$ closure of the conjugacy class
+of $(a_g)$ under $C^1$ conjugacies contains an action by isometries,
+with the topology of convergence on finite subsets of $G$. For
+orientation-preserving actions the limit action is trivial on the
+interval and consists of rotations on the circle.
+\end{corollary}
+
+\begin{proof}
+Take the increasing $C^1$ diffeomorphism $k_j$ with derivative
+$e^{b_j}/\int_M e^{b_j}\dd y$, fixing an origin. The chain rule
+gives
+\[
+ \log |D(k_j a_g k_j^{-1})|\circ k_j
+      =\log|Da_g|+b_j\circ a_g-b_j.
+\]
+The right hand side tends uniformly to zero for each $g$.
+After a common diagonal extraction the images of the origin converge
+for every $g$ by compactness and countability. The derivatives tend
+uniformly to the orientation signs. On the circle one may use lifts
+with convergent values at zero for each $g$. Thus all maps converge
+in $C^1$ to isometries and their multiplication laws pass to the
+limit.
+\end{proof}
+
+\begin{corollary}[A near-identity variant]\label{cor:lip}
+Suppose $G$ acts on the interval or circle by bi-Lipschitz maps,
+and for each finite symmetric $S$ containing the identity,
+\begin{equation}\label{eq:lips}
+      \max_{g\in S^n}\log \operatorname{Lip}(g)=o(n).
+\end{equation}
+There is a conjugacy to a $C^1$ action with
+\eqref{eq:closure} for which both the conjugacy and its inverse
+belong to $W^{1,p}$ for every finite $p\ge1$. Given a finite $p$
+and a tolerance, both maps can simultaneously be chosen within
+that tolerance of the identity in $W^{1,p}$.
+\end{corollary}
+
+\begin{proof}
+For the first $m$ elements and their inverses choose a threshold
+$L_m$ beyond which the bound in \eqref{eq:lips} is at most $n/m$,
+with the thresholds strictly increasing positive integers. Assign
+these costs as in Lemma~\ref{lem:cost}. A word of cost at most $n$
+has both log Lipschitz constants, direct and inverse, bounded by
+$n/m$ if $L_m\le n<L_{m+1}$. Their running maximum is a
+nondecreasing $o(n)$ bound. Length itself therefore satisfies
+\eqref{eq:dist} and gives \eqref{eq:coc} on a conull invariant set
+by the same coincidence-set argument. Apply
+Theorem~\ref{thm:cor} directly with $\mu$ equal to length.
+
+Write $f=e^v/\int_M e^v\dd y$ for the final normalized density.
+The length homeomorphism $h$ has derivative $f$ almost everywhere,
+and its inverse is absolutely continuous since $f>0$ almost everywhere.
+By change of variables,
+\[
+ \int_M |(h^{-1})'-1|^p\dd y
+       =\int_M |1-f|^p f^{1-p}\dd y .
+\]
+All integrals are finite by the exponential moment bound. To make
+both maps close to the identity, repeat Lemma~\ref{lem:approx}
+with error $\tau 2^{-n}$ and exceptional measure
+$\tau 2^{-n}\exp(-n\sum_{i\le n}B_i)$, $0<\tau<1$. Keep the same
+measurable transfers, hence the same $B_i$. Where no exception
+occurs, $|v|\le\tau$. On the union of the exceptional sets the
+integral of $e^{q|v|}$ is $O_q(\tau)$ for every fixed $q>0$, by
+the same last-index estimate. In particular $\int e^v\to1$.
+These bounds show that both the displayed integral and
+$\int |f-1|^p$ tend to zero. The maps fix the origin, so the
+assertion follows by integration, using normalized lifts for
+the circle.
+\end{proof}
+
+\section{An example separating the growth assumptions}
+
+\begin{example}\label{ex:nonuniform}
+Two orientation-preserving homeomorphisms of $[0,1]$ can have
+polynomial growth of each individual orbit although the supremum
+of the ball cardinalities over all starting points grows
+exponentially.
+\end{example}
+
+\begin{proof}
+Take disjoint open intervals $I_m=(2^{-m},2^{1-m})$, $m\ge1$.
+Identify each $I_m$ increasingly with the line and subdivide that
+line at all integers. Use a fixed increasing coordinate $t\in\RR$
+on each open unit cell, obtained by translating the same chart on
+$(0,1)$. Write a point of a cell as $(k,t)$, where $k$ is its left
+integer endpoint. Define
+\[
+       A(k,t)=(k+1,t),\qquad B(k,t)=(k,t+k^m).
+\]
+On the integers take $A(k)=k+1$ and $B(k)=k$. The cell definitions
+join continuously as the coordinate tends to either infinity.
+Both maps preserve each $I_m$ and extend by the identity on the
+complement of their union. They are increasing bijections of the
+whole closed interval.
+
+For a given $(k,t)$ in $I_m$, a word of length at most $n$ in $A^{\pm1}$,
+$B^{\pm1}$ ends in a cell with index between $k-n$ and $k+n$.
+It changes $t$ by an integer of absolute value at most
+$n(|k|+n)^m$. The number of points in the ball is therefore at most
+$(2n+1)(2n(|k|+n)^m+1)$. Integer
+vertices and fixed endpoints also satisfy the claim.
+
+On the other hand, for any $n$ choose $m$ large enough that
+$j^m>\sum_{i<j,\ i\ge1}i^m$ for every $2\le j\le n$. Start in
+cell zero of $I_m$. Successively apply $A$ to visit cells
+$1,\ldots,n$, optionally applying $B$ once in each. Within $2n$
+steps this gives $2^n$ distinct sums in the last cell, by the strict
+inequalities. Thus even the group has exponential growth, whereas
+Theorem~\ref{thm:main} applies pointwise. The coordinate changes of
+the theorem retain the entire orbit structure of this example.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{K}
+S.-h. Kim, N. Matte Bon, M. de la Salle and M. Triestino,
+\emph{Subexponential growth and $C^1$ actions on one-manifolds},
+Int. Math. Res. Not. IMRN \textbf{2025} (2025), no.~13,
+\href{https://doi.org/10.1093/imrn/rnaf202}{rnaf202}.
+Numbering as in \href{https://arxiv.org/abs/2410.02614}{arXiv:2410.02614}.
+\bibitem{P}
+K. Parkhe,
+\emph{Smoothing nilpotent actions on 1-manifolds},
+\href{https://arxiv.org/abs/1403.7781}{arXiv:1403.7781}.
+\end{thebibliography}
+\end{document}

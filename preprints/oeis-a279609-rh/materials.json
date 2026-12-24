@@ -1,0 +1,26 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A279609 的单调性与黎曼猜想等价",
+      "bytes": 26698,
+      "sha256": "92dd466b75080bab99693612103c7e139a82e83d0e7f3963d9fd45977b2b5b87"
+    },
+    {
+      "file": "02.md",
+      "title": "A279609 的 H1 有限路径逐步证明",
+      "bytes": 11211,
+      "sha256": "0c9138645b7bfb5fc57f715982110726ead624d42803960755f7e80fe50de985"
+    },
+    {
+      "file": "03.md",
+      "title": "A279609 的单调性与黎曼猜想",
+      "bytes": 11016,
+      "sha256": "5001668d15888e409497ebd86b6c8da1b8d55d84f8161708d72277689dcf9bb0"
+    }
+  ],
+  "images": {
+    "figures/01.png": "2de234d6c4f262ab8e2273bcd02857577c531565d4bd23f066cdcbcc4bdf103b"
+  },
+  "index": "ae2eca0a708338534da9f14e1757b09c316f0e39be63c54e5a46ab2ef72d3517"
+}

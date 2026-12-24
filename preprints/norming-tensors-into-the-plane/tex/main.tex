@@ -1,0 +1,326 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Reweighting norming tensors for real operators into the plane},
+ pdfsubject={Partial result on MathOverflow 346877}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\NA}{\operatorname{NA}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\title[Reweighting norming tensors]{Reweighting norming tensors for\\ real operators into the plane}
+\date{Partial result for independent review, 21 December 2026}
+\begin{abstract}
+Suppose a real norm-one operator into the Euclidean plane is outside
+the closure of the norm-attaining operators. We construct nearby
+operators with norming projective tensors whose two singular
+directions behave quite differently. If the smaller eigenvalue of
+the associated positive trace-one matrix is $\lambda$, the
+corresponding tensor column must be larger than
+$\sqrt\lambda/\log(e/\lambda)^{3/2+\epsilon}$ along a suitable sequence.
+At the same time all limiting angular measures are supported on a
+shrinking pair of arcs. The estimates follow by deleting tails and
+tilting finite convex decompositions. This gives a necessary condition
+for failure of density. It leaves the existence of such a failure open.
+\end{abstract}
+\maketitle
+
+\section{Question and notation}
+Let $X$ be a real Banach space and let $H=\RR^2$ with the Euclidean norm.
+The density problem in \cite{mo} asks whether $\NA(X,H)$ is always
+dense in $\mathcal L(X,H)$. Here a norm-attaining operator $T$
+has $\norm{Tu}=\norm{T}$ for some $u\in S_X$. We work in the nonzero
+case. The question concerns the real field. Results for complex-linear
+operators on complex spaces, such as the Hardy quotient example
+in \cite{complex}, have different hypotheses. For recent positive
+results on real renormings see \cite{c0}.
+
+Use the real projective tensor product
+$Z=X\widehat\otimes_\pi H$. Identify $Y\in Z$ with a map $H\to X$,
+where $u\otimes v$ sends $a$ to $\langle v,a\rangle u$.
+In an orthonormal basis the two columns of $Y$ belong to $X$.
+The infimum of $\sum_j\norm{u_j}\norm{v_j}$ over representations
+$Y=\sum_j u_j\otimes v_j$ is its projective norm.
+This norm dominates the operator norm and is bounded by the sum
+of the column norms, so the space of pairs of columns is already
+complete. The dual is isometric to $\mathcal L(X,H)$ under
+\[
+ \langle T,Y\rangle=\operatorname{tr}(TY).
+\]
+Indeed any bounded functional defines a bounded bilinear form on
+$X\times H$, hence an operator into $H$, and testing simple tensors
+gives equality of norms.
+
+Write
+\[
+ \Gamma=\{(T,Y):\norm T=\norm Y_\pi=1,\quad
+                       \operatorname{tr}(TY)=1\}.
+\]
+It is a complete metric space for the sum of the two norm distances.
+In this note a norming tensor means just such a $Y$ for $T$.
+No optimal decomposition of $Y$ is assumed.
+
+\begin{theorem}\label{main}
+Fix $a>0$. If a norm-one operator $T_0$ is outside
+$\overline{\NA(X,H)}$, there are pairs $(T_j,Y_j)\in\Gamma$ with
+$T_j\to T_0$ such that $T_jY_j$ is positive semidefinite of trace
+one, its smaller eigenvalue $\lambda_j$ is positive and tends to
+zero, and for any unit eigenvector $e_j$ for $\lambda_j$,
+\begin{equation}\label{conclusion}
+ c_a\frac{\sqrt{\lambda_j}}{\log(e/\lambda_j)^{3(1+a)/2}}
+  \le \norm{Y_je_j}\le\sqrt{\lambda_j}
+\end{equation}
+for all sufficiently large $j$, with $c_a>0$ depending only on $a$.
+For each such $j$, every limiting angular measure of $Y_j$, defined
+below, is supported on
+\begin{equation}\label{concentration}
+ \{v\in S_H:\ \abs{\langle v,e_j\rangle}
+     \le C_a\sqrt{\lambda_j}\log(e/\lambda_j)^{(1+a)/2}\}.
+\end{equation}
+\end{theorem}
+
+For example, a local bound $\norm{Ye}\le C\lambda^{1/2+\eta}$
+for some $\eta>0$ on all norming pairs with small positive
+$\lambda$ and $T$ near $T_0$ implies approximability of $T_0$.
+The same holds with $C\sqrt{\lambda}/\log(e/\lambda)^b$ for any
+$b>3/2$, by taking $a>0$ small enough. The assertion concerns a
+uniform bound over the indicated pairs.
+
+\section{Angular measures and two standard principles}
+For each $Y\in S_Z$ choose finite convex combinations
+\begin{equation}\label{rep}
+ Y_n=\sum_i p_{ni}u_{ni}\otimes v_{ni}\longrightarrow Y,\qquad
+ u_{ni}\in S_X,\quad v_{ni}\in S_H
+\end{equation}
+in projective norm. Such combinations follow by dividing successively
+better finite decompositions by their total cost. Any weak limit along
+a subsequence of $\sum_i p_{ni}\delta_{v_{ni}}$ is called a limiting
+angular measure of $Y$. Subsequential limits exist by compactness of
+the circle. We allow every choice in \eqref{rep}.
+
+\begin{lemma}\label{mom}
+For $(T,Y)\in\Gamma$ and any limiting angular measure $\mu$,
+\[
+ TY=\int vv^{\tr}\,d\mu(v),\qquad
+ \norm{Ye}^2\le\langle TYe,e\rangle\quad(e\in H).
+\]
+Consequently $TY$ is symmetric positive semidefinite of trace one.
+If the smaller eigenvalue $\lambda(T,Y)$ vanishes, then $T$ attains
+its operator norm.
+\end{lemma}
+\begin{proof}
+The average of $1-\langle Tu_{ni},v_{ni}\rangle$ tends to zero.
+The average squared distance from $Tu_{ni}$ to $v_{ni}$ is bounded
+by twice that average. Thus we may replace $Tu_{ni}$ by $v_{ni}$
+in the matrix limit, also when the summands are multiplied by
+uniformly bounded weights. The column bound follows from
+Cauchy--Schwarz applied to \eqref{rep}. If $\lambda=0$, let $e$
+be a unit eigenvector for eigenvalue one. Then $TYe=e$ and
+$\norm{Ye}\le1$, proving attainment.
+\end{proof}
+
+We use the Bishop--Phelps--Bollob\'as theorem \cite{bp} on the real space $Z$,
+in the following sequential form. If $W_n\in B_Z$, $T\in S_{Z^*}$
+and $\langle T,W_n\rangle\to1$, then there are
+$(S_n,V_n)\in\Gamma$ with
+$\norm{S_n-T}+\norm{V_n-W_n}_\pi\to0$. Indeed, first normalize
+$W_n$, which costs $o(1)$, and apply the theorem on the two unit
+spheres. In particular any limiting matrix $TW_n$ is the limit
+of $S_nV_n$. We also use Ekeland's variational principle \cite{ekeland} on
+$\Gamma$. For a continuous nonnegative function $P$ and an initial
+pair with $P$ tending to zero, we can move by $o(1)$ to a pair
+$(T,Y)$ with no larger value and
+\begin{equation}\label{ek}
+ P(T,Y)-P(S,V)\le \norm{T-S}+\norm{Y-V}_\pi
+ \quad((S,V)\in\Gamma).
+\end{equation}
+This is the usual principle with slope one and permitted displacement
+equal to the initial value if positive. At value zero nothing needs
+to be changed.
+
+\section{A quantitative estimate at one pair}
+Suppose \eqref{ek} holds for $P(T,Y)=\rho(\lambda(T,Y))$,
+where $\rho$ is nonnegative, increasing, continuous and concave on
+$[0,1/2]$, with $\rho(0)=0$.
+Work at a pair with $0<\lambda<1/2$ and $D=\rho'(\lambda)>0$.
+Choose an orthonormal eigenbasis with
+\[
+ TY=\begin{pmatrix}1-\lambda&0\\0&\lambda\end{pmatrix},\qquad
+ Y=(x,z).
+\]
+Write $v=(c,s)$ in this basis. Concavity gives, for any comparison
+pair, the lower bound
+$D(\lambda-\lambda(S,V))\le P(T,Y)-P(S,V)$.
+
+\begin{lemma}\label{tail}
+Every limiting angular measure of $Y$ is supported on
+$s^2\le R^2:=\lambda+2/D$.
+\end{lemma}
+\begin{proof}
+If there is mass above this threshold, choose $b>R^2$ with
+$\mu\{s^2>b\}=p>0$ and $\mu\{s^2=b\}=0$. We have $p<1$ since
+$\int s^2\,d\mu=\lambda$. In \eqref{rep}, along the defining
+subsequence, delete all terms with $s^2>b$ and normalize the
+remaining weights to sum to one. The resulting $W_n$ satisfy
+$\limsup\norm{W_n-Y}_\pi\le2p$ by the triangle inequality. The
+average norming deficit still tends to zero, since the retained
+mass tends to $1-p>0$. By the sequential principle the new
+matrices are approximated by those of exact pairs. The lower
+right entry of their limit is at most $(\lambda-pb)/(1-p)$,
+which bounds its smaller eigenvalue from above. Thus
+\[
+ 2p\ \ge\ D\left(\lambda-\frac{\lambda-pb}{1-p}\right)
+       =\frac{Dp(b-\lambda)}{1-p}>2p,
+\]
+a contradiction. The limit computations use only integration
+against bounded functions continuous away from a $\mu$-null set.
+\end{proof}
+
+\begin{lemma}\label{tilt}
+If $R\le1/2$, then
+\begin{equation}\label{bound}
+ \norm z+4\lambda\ge \frac{D\lambda^2}{2R}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix one limiting angular measure $\mu$. By
+Lemma~\ref{tail}, $|c|\ge\sqrt{1-R^2}$ on its support.
+Choose a continuous function $b$ on the circle equal to $s/c$
+when $|s|\le R$ and bounded by $R/\sqrt{1-R^2}$ everywhere.
+For example, clip $sc/\max(c^2,1-R^2)$ to the stated interval. Put $m=\int b\,d\mu$. On
+the support we have
+\[
+ \int bc^2\,d\mu=\int cs\,d\mu=0,\qquad
+ \int bcs\,d\mu=\lambda,\qquad
+ m=\int bs^2\,d\mu,\qquad |m|\le2R\lambda .
+\]
+Choose $t$ equal to $1/(2R)$ or $-1/(2R)$ so that $tm\le0$.
+The weights $1+tb$ are strictly positive. Their limiting mass
+$A=1+tm$ lies in $[1-\lambda,1]$.
+
+Form $W_n$ by multiplying the weights in \eqref{rep} by $1+tb$
+and renormalizing. The average deficit still goes to zero. By
+Lemma~\ref{mom} and the preceding integrals,
+\[
+ TW_n\longrightarrow M_t=\frac1A
+ \begin{pmatrix}1-\lambda&t\lambda\\
+ t\lambda&\lambda+tm\end{pmatrix}.
+\]
+The lower right entry is at most $\lambda$, since $tm\le0$.
+Writing $\lambda_t$ for the smaller eigenvalue, the characteristic
+equation gives
+\[
+ (M_{t,11}-\lambda_t)(M_{t,22}-\lambda_t)
+     =t^2\lambda^2/A^2,\qquad
+ \lambda-\lambda_t\ge t^2\lambda^2/A^2.
+\]
+Here $M_t$ is positive semidefinite of trace one, so the first
+factor on the left is at most one.
+
+To compare the tensors, put
+$U_n=\sum_i p_{ni} b(v_{ni})u_{ni}\otimes v_{ni}$.
+Its first column tends in norm to $z$. In fact
+$\int|bc-s|\,d\mu=0$ and the integrand is continuous.
+The upper limit of the norm of its second column is at most
+$\int|bs|\,d\mu\le2\lambda$. We therefore have
+\[
+ \limsup_n\norm{W_n-Y}_\pi
+ \le\frac{|t|}{A}(\norm z+2\lambda+|m|)
+ \le\frac{|t|}{A}(\norm z+4\lambda).
+\]
+This step requires no norm limit for the second column.
+Pass to exact pairs at vanishing cost as in Lemma~\ref{tail}.
+Using \eqref{ek} and concavity gives
+\[
+ D t^2\lambda^2/A^2
+ \le D(\lambda-\lambda_t)
+ \le \frac{|t|}{A}(\norm z+4\lambda).
+\]
+Since $A\le1$, this proves \eqref{bound}.
+\end{proof}
+
+\section{Choice of the penalty and conclusion}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $u_j\in S_X$ with $\norm{T_0u_j}\to1$ and put
+$v_j=T_0u_j/\norm{T_0u_j}$ after discarding any zero terms.
+The simple tensors $u_j\otimes v_j$ almost norm $T_0$. The sequential
+principle gives exact pairs arbitrarily close to these data as
+$j\to\infty$. Their smaller eigenvalues tend to zero since
+$T_0(u_j\otimes v_j)$ has rank one and trace tending to one.
+
+For all sufficiently small $l>0$ let
+$\rho(l)=\log(e/l)^{-a}$ and put $\rho(0)=0$. In this range
+\[
+ \rho'(l)=\frac{a}{l\log(e/l)^{1+a}},\qquad
+ \rho''(l)=\frac{a}{l^2\log(e/l)^{1+a}}
+             \left(\frac{1+a}{\log(e/l)}-1\right)<0.
+\]
+Extend it by the tangent line at a sufficiently small positive
+argument up to $1/2$. The extended function satisfies all the
+conditions above. Eigenvalue continuity on $\Gamma$ gives continuity
+of $P$. Apply Ekeland's principle to the exact pairs just obtained.
+This gives \eqref{ek} for new pairs $(T_j,Y_j)$ with
+$T_j\to T_0$ and $\lambda_j\to0$. Since the complement of
+$\overline{\NA(X,H)}$ is open, Lemma~\ref{mom} gives $\lambda_j>0$
+after discarding finitely many indices.
+
+Write $L_j=\log(e/\lambda_j)$. We now have
+\[
+ R_j^2=\lambda_j(1+2L_j^{1+a}/a)\longrightarrow0.
+\]
+Lemma~\ref{tail} gives \eqref{concentration}. For large $j$ the right
+side of \eqref{bound} is bounded below by a positive constant depending
+only on $a$ times $\sqrt{\lambda_j}L_j^{-3(1+a)/2}$. The term
+$4\lambda_j$ is of smaller order. The upper estimate in
+\eqref{conclusion} is Lemma~\ref{mom}.
+\end{proof}
+
+\section{What the estimates leave open}
+There is a simple reason to keep the lower and upper bounds in
+\eqref{conclusion} separate. Take $X=\ell_1^2$ with canonical
+vectors $u_+,u_-$, and let $T$ send them to the unit vectors
+$v_\pm=(\sqrt{1-l},\pm\sqrt l)$ for $0<l<1/2$. Then
+$Y=(u_+\otimes v_+ + u_-\otimes v_-)/2$ is a norming tensor,
+$TY=\operatorname{diag}(1-l,l)$ and
+$\norm{Ye_2}=\sqrt l$. Thus small eigenvalues and narrow arcs can
+coexist with the largest allowed transverse column in individual
+pairs, even when attainment holds. The necessary condition must
+be applied near a fixed operator. To resolve the general question
+one would need a further argument ruling out the required sequences
+in the absence of attainment, or a space where non-approximation
+can be established directly.
+
+The proof uses the real circle and only finite tensor combinations
+before passing to limits. It does not identify a point of the
+bidual with a vector of $X$. No formal verification or priority
+is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mo} \emph{Norm-attaining operators with values in a
+2-dimensional Hilbert space},
+\href{https://mathoverflow.net/questions/346877}{MathOverflow 346877},
+also \href{https://lefttosolve.com/p/mo-346877}{Left to Solve}.
+\bibitem{complex} T.~B.~Hughes, \emph{Norm-attaining operators from complex
+$L^1(\mathbb T)/H^1_0$ into strictly convex spaces have rank at most one},
+\href{https://doi.org/10.5281/zenodo.25467592}{Zenodo, version 3}.
+\bibitem{c0} M.~Han, M.~Mart\'in and D.~L.~Rodr\'iguez-Vidanes,
+\emph{Norm-attaining operators on renormings of $c_0$},
+\href{https://arxiv.org/abs/2611.28352}{arXiv:2611.28352}.
+\bibitem{bp} B.~Bollob\'as, \emph{An extension to the theorem of
+Bishop and Phelps}, Bull. London Math. Soc. \textbf{2} (1970), 181--182.
+\bibitem{ekeland} I.~Ekeland, \emph{On the variational principle},
+J. Math. Anal. Appl. \textbf{47} (1974), 324--353.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+{
+  "slug": "positive-trace-early-note",
+  "title": "A sharp trace inequality for positive semidefinite matrices",
+  "short_title": "Sharp trace inequality · early note",
+  "area": "LinearAlgebra",
+  "authors": [
+    "yxchen-leo"
+  ],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "This earlier note treats the sharp factor and equality for a trace inequality on positive semidefinite matrices. A stronger inequality appears in Cheng and Liu, Sharp Tilting Inequalities, Proposition 5.",
+  "summary_zh": "早期推导给出非交换半正定矩阵迹不等式的最优常数和等号条件。Cheng 与 Liu 的 Sharp Tilting Inequalities 命题 5 已给出更强结果。",
+  "coverage": "保留早期推导和原署名，同题的正式版本及其 Lean 范围另见 trace-tilting-inequality。此稿不单列为新解。",
+  "references": {
+    "problem": "MO 431996",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "2d587124cbbe45ac7a3f588fcdef7306888d702f",
+        "branch": "codex/mo-431996-original-20261214"
+      }
+    ]
+  },
+  "credit": "yxchen-leo, with OpenAI Codex (GPT-6)",
+  "related": [
+    "trace-tilting-inequality"
+  ],
+  "source": {
+    "local_paper": "preprints/positive-trace-early-note/paper.pdf",
+    "local_source": "preprints/positive-trace-early-note/tex/SharpTrace.tex",
+    "pages": 4,
+    "paper_sha256": "8bf0508d3d8e159687ea491cef4a9234d47bef7d4e17d7feaf26daa372caced3",
+    "materials": "preprints/positive-trace-early-note/materials.json"
+  }
+}

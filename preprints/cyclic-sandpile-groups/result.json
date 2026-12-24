@@ -1,0 +1,27 @@
+{
+  "slug": "cyclic-sandpile-groups",
+  "title": "Cyclic critical groups of transitive graphs",
+  "short_title": "Cyclic critical groups of transitive graphs",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For every finite connected vertex- or edge-transitive simple undirected graph, the critical group is cyclic exactly when the edge count is at most the vertex count, equivalently when any two simple cycles have the same unoriented edge set.",
+  "summary_zh": "对任意有限连通、顶点传递或边传递的简单无向图，临界群为循环群当且仅当边数不超过顶点数，也等价于任意两个简单环有相同的无向边集。",
+  "coverage": "包括树与单点图，平凡群计作循环群。原稿和平台的等价表述单独对照。",
+  "references": {
+    "problem": "Gillibert · critical groups",
+    "pull_requests": [
+      348356
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Combinatorics.CyclicSandpile"
+  ],
+  "source": {
+    "local_paper": "preprints/cyclic-sandpile-groups/notes/01.md",
+    "materials": "preprints/cyclic-sandpile-groups/materials.json"
+  }
+}

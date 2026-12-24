@@ -1,0 +1,157 @@
+\section{A direct proof for the two real operator estimates}\label{sec:estimates}
+
+The separation for the real example uses only two consequences of
+classical theorems. This section proves both by the same finite
+inequality argument. It works with real scalar functions throughout.
+
+Let $B$ be either $C(H,\R)$, for a compact Hausdorff space $H$,
+or $\ell^\infty(\N,\R)$. For $T:B\to c_0$ write
+$\mu_i(f)=(Tf)(i)$ and fix $C>0$ with $\norm T\le C$.
+We first identify an obstruction to weak compactness. Then we use
+averages of squares to turn it into a sequence of functions whose
+absolute values have bounded pointwise sum.
+
+\begin{lemma}\label{lem:triangle}
+For any real Banach space $B$, a bounded $T:B\to c_0$ fails to be
+weakly compact if and only if for some $d>0$ and some infinite
+$M\subset\N$, each finite $F\subset M$ admits $v\in B_B$ with
+\begin{equation}\label{eq:triangle}
+                    \mu_i(v)\ge d \quad(i\in F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a bounded ball of $c_0$ the coordinate and weak topologies
+coincide. Indeed, an $\ell^1$ functional on the ball is uniformly
+approximated by its finite truncations. The product closure $P$ of
+$T(B_B)$ in $[-C,C]^{\N}$ is compact. Thus $T$ is weakly compact
+exactly when $P\subset c_0$. In one direction use the equality of
+topologies on bounded sets. In the other the weakly compact closure
+maps to a compact, hence closed, set in the product.
+A point of $P$ outside $c_0$ has, after a possible sign change, an
+infinite set $M$ of coordinates greater than $2d$ for some $d>0$.
+Approximation on finite sets gives \eqref{eq:triangle}. Conversely
+the closed conditions $x(i)\ge d$ for $i\in M$ have the finite
+intersection property on $P$, yielding a point outside $c_0$.
+\end{proof}
+
+\begin{proposition}\label{prop:rows}
+For $B=C(H,\R)$ or $\ell^\infty(\N,\R)$, if
+\eqref{eq:triangle} holds as in Lemma~\ref{lem:triangle}, there are
+strictly increasing $i_k\in M$ and functions $h_k\in B$ satisfying
+\begin{equation}\label{eq:abs}
+      \sum_{k=1}^\infty |h_k(t)|\le1 \quad\text{at every }t,
+      \qquad \mu_{i_k}(h_k)>d/8 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each $i$ choose $w_i\in B_B$ such that
+$\mu_i(w_i)>\norm{\mu_i}-\eps_i$, where $\eps_i=1/(i+1)$.
+For $g,r\in B$ with $|g|\le r\le 1$, the function
+$w_i(1-r)+g$ lies in $B_B$, and hence
+\begin{equation}\label{eq:almost}
+        \mu_i(g)<\mu_i(w_i r)+\eps_i.
+\end{equation}
+Fix a free ultrafilter $\mathcal D$ on $\N$ containing $M$.
+Define $\rho(f)=\lim_{i\to\mathcal D}\mu_i(w_if)$.
+This is a bounded linear form with norm at most $C$.
+Taking $g=0$ in \eqref{eq:almost} gives positivity on functions
+between zero and one, hence everywhere on the positive cone by scaling.
+
+We show that for every $e>0$, all sufficiently large $i\in M$ admit
+a $g\in B_B$ with
+\begin{equation}\label{eq:small}
+       \mu_i(g)\ge d/4,\qquad \rho(|g|)<e .
+\end{equation}
+For a finite $F\subset M$ let $D_F$ be the set of vectors in $B_B$
+satisfying \eqref{eq:triangle} on $F$. These are nonempty convex sets.
+Write
+\[
+       a=\sup_{F\subset M,\ F\text{ finite}}\ 
+                     \inf_{v\in D_F}\rho(v^2).
+\]
+Here $0\le a\le C$. Given $\eta>0$ choose $F$ with
+$\inf_{D_F}\rho(v^2)>a-\eta$ and $v\in D_F$ with
+$\rho(v^2)<a+\eta$. Since $Tv\in c_0$, for every sufficiently large
+$i\in M$ one has $|\mu_i(v)|<d/2$. Choose
+$w\in D_{F\cup\{i\}}$ with $\rho(w^2)<a+\eta$.
+For $g=(w-v)/2$ the first inequality in \eqref{eq:small} holds.
+Also $(w+v)/2\in D_F$, so
+\[
+ \rho(g^2)=\tfrac12\bigl(\rho(w^2)+\rho(v^2)\bigr)
+            -\rho\bigl(((w+v)/2)^2\bigr)<2\eta .
+\]
+Set $t=e/C$. Positivity applied to $(|g|-t)^2$ gives
+$2t\rho(|g|)\le\rho(g^2)+t^2C$. Choosing $2\eta<te$
+proves \eqref{eq:small}.
+
+To obtain \eqref{eq:abs}, start with $R=0$ and maintain
+$R=\sum_{j<k}|h_j|\le1$ and $\rho(R)<d/8$. Choose
+$i=i_k\in M$ larger than previous indices, sufficiently large for
+\eqref{eq:small} with $e=d/8-\rho(R)$ and satisfying
+$\mu_i(w_iR)+\eps_i<d/8$. Such indices form a member of
+$\mathcal D$. With $g$ as in \eqref{eq:small} put
+\[
+ b=\max(-R,\min(g,R)),\qquad h_k=g-b .
+\]
+By \eqref{eq:almost}, $\mu_i(b)<d/8$, and hence
+$\mu_i(h_k)>d/8$. Pointwise,
+$R+|h_k|=\max(R,|g|)\le 1$ and
+$\rho(R+|h_k|)\le\rho(R)+\rho(|g|)<d/8$.
+The induction proves both assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:uc}
+Every unconditionally converging operator $C(H,\R)\to c_0$ is weakly
+compact.
+\end{corollary}
+\begin{proof}
+If it failed weak compactness, \eqref{eq:abs} would yield a weakly
+unconditionally Cauchy series $\sum h_k$. Indeed every finite sum
+with arbitrary signs has norm at most one, so for every functional
+$\phi$ its absolute scalar sums are bounded by $\norm\phi$.
+Unconditional convergence of the image series would force
+$\norm{Th_k}\to0$, contrary to \eqref{eq:abs}.
+\end{proof}
+
+\begin{lemma}\label{lem:phil}
+If $S:\ell^\infty\to c_0$ is bounded, $\norm{Se_j}\to0$ for the
+coordinate vectors $e_j$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Since for every fixed $i$ the finite sums of
+$|(Se_j)(i)|$ are bounded by $\norm S$ by choice of signs, we can
+pass to distinct columns and strictly increasing rows, and relabel
+the columns by an isometric coordinate injection. We may thus suppose
+that for some $a>0$ and strictly increasing $i_j$,
+$|\lambda_j(e_j)|>3a$ with $\lambda_j(u)=(Su)(i_j)$.
+
+Given a selected finite set $F$ and an infinite reserve of indices,
+choose $j$ in the reserve greater than all of $F$ with
+$|\lambda_j(\one_F)|<a$, using $S\one_F\in c_0$. Partition the
+remaining larger indices of the reserve into $m$ infinite sets with
+$ma>\norm S$. In at least one part $P$ we have
+$|\lambda_j(\one_A)|<a$ for every $A\subset P$. Otherwise signed
+indicators of disjoint witnesses in the $m$ parts would sum to a
+function in the unit ball whose value under $\lambda_j$ is at least
+$ma$. Retain $P$ as the next reserve and add $j$ to $F$.
+For the final set $D$ of all selected indices, every selected $j$
+has $|\lambda_j(\one_D)|>a$, by splitting $D$ at $j$.
+This contradicts $S\one_D\in c_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:gro}
+Every operator $\ell^\infty(\N,\R)\to c_0$ is weakly compact.
+\end{corollary}
+\begin{proof}
+Otherwise \eqref{eq:abs} yields a contraction $A:\ell^\infty\to
+\ell^\infty$ given by $(Ax)(t)=\sum_k x(k)h_k(t)$.
+Each scalar sum converges absolutely. No convergence in the
+supremum norm of these truncations is needed. Since $Ae_k=h_k$,
+the operator $S=TA$ contradicts Lemma~\ref{lem:phil}.
+\end{proof}
+
+For either real example, restrict a given unconditionally converging
+operator into $c_0$ to the kernel, apply Corollary~\ref{cor:uc},
+extend by Lemma~\ref{lem:extend}, and apply Corollary~\ref{cor:gro}
+to the remaining factor on $\ell^\infty$. Thus the separation also
+follows without invoking the two general operator theorems.

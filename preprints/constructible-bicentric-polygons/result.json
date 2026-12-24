@@ -1,0 +1,24 @@
+{
+  "slug": "constructible-bicentric-polygons",
+  "title": "Constructible bicentric polygons and real elliptic torsion",
+  "short_title": "Bicentric polygons and torsion",
+  "area": "Geometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The paper derives a real elliptic torsion criterion for constructible nonregular convex bicentric polygons and gives constructions for 15, 21 and 33 sides.",
+  "summary_zh": "给出尺规可作非正则凸双心多边形的实椭圆曲线扭点判据，以及 15、21、33 边形的构造。",
+  "coverage": "代数与点阶有精确复核。尚未对所有边数完成分类，平台的 15 边形版本已有其他解答。",
+  "references": {
+    "problem": "MO 386051"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/constructible-bicentric-polygons/paper.pdf",
+    "local_source": "preprints/constructible-bicentric-polygons/tex/BicentricTorsion.tex",
+    "pages": 16,
+    "paper_sha256": "b7c18cbbf57962a5ec8ddf6a8a709b014cea429cc25c1b73b9009cb5ac0a121e",
+    "materials": "preprints/constructible-bicentric-polygons/materials.json"
+  }
+}

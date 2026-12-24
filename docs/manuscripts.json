@@ -1,0 +1,1088 @@
+{
+  "affine-lattice-primes": {
+    "pages": 14,
+    "entry": "tex/GaussianLattices.tex",
+    "files": {
+      "paper.pdf": "6821900afd9471180fe525a7750335da768752474a748be3da409ca3851d04d5",
+      "tex/GaussianLattices.tex": "81a0e0b796e9804cf05e3b4eca6512b09bdcef24560b2ffb241e6cd7367018fd"
+    },
+    "check": "recompiled"
+  },
+  "ballistic-deposition": {
+    "pages": 33,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "d1975b53be3705167260320badce598b4d74cbae096d53ed9f7f0bd898942b1a",
+      "tex/macros.tex": "4f5b99b1d6dc37caaa2beb4dfc9d637261884e66f79f3ed6a2e2b0a0bb2b1af0",
+      "tex/main.tex": "fb51bdf604250d9364af010e48a881e89725a82be518105b83d9953ae89999c8",
+      "tex/references.tex": "724d1d1bcf5c1cb65e61ad0fc418146157acbf626aa97f3f959a7e67794b9c91",
+      "tex/sections/conclusion.tex": "d48f19f1d52d259f69773377c3763f3ed391ea12a5875080fe5763262bf6475e",
+      "tex/sections/crossedges.tex": "7818943091c9145f7d5ef5019d9befb46faf2c9e47b64106b10a48dc0d09cddd",
+      "tex/sections/dimensionthree.tex": "fe585b19439ea68d2fda5fe812c3acc7de291f2311e5ff4d08f75ce10c664887",
+      "tex/sections/fourlevels.tex": "8b9c7d763767c06a0cf0df86c9d1d7dda6ee03b4f8b139a752ddd32c3e454062",
+      "tex/sections/intro.tex": "b3d48dbec43568e076391847632ea02c7e54fa72e8558ed6d87f88d5857aac4c",
+      "tex/sections/refinedlayers.tex": "4328ce0f2eae0e3e195eb443a4d074d7515d69769e386f01fa1d8bb34bec0aa7",
+      "tex/sections/speedbounds.tex": "93c6c49a5595890b4a30f2db249a3c3e3a43fca4d0abb56df2cf8a29f3ec3699",
+      "tex/sections/speedcomparison.tex": "42fb0f62644f8d62f21506e4cd2390fd342ca46a3570a4cfa7c5dea20cc0c047",
+      "tex/sections/threelayers.tex": "6b8dff9e3f9c806fc13b36bcef1f451241b1cae1de71d2f0a324a937a7b6df28",
+      "tex/sections/twolayers.tex": "66f6968d497132733cfd76d766149b48cf2654399c1fb8cf608bef6963404825"
+    },
+    "check": "recompiled"
+  },
+  "binary-hermitian-forms-and-immersions": {
+    "pages": 13,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "5ee50bcd029fef18b9533ca9daf79b570a06c8c53eff662a4d24d08df10b0ad8",
+      "tex/main.tex": "b6894d3e9db99f34d79b9d276f481a7725abd00daf94bdb1af87529c08860c6f"
+    },
+    "check": "recompiled"
+  },
+  "circulant-entropy": {
+    "pages": 15,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "d2a3e49022ec7a524c945267d25408e55be06d2359bc7d7a85c8d3bd6677a5d2",
+      "tex/macros.tex": "a66f201894b8c47ea91861b0d0d23b798f6ecde2749f82cec5c1bfd2056c8f4b",
+      "tex/main.tex": "bbd90ae220632789648f22c6a279750a799406702e3acfb5a543580a4f1473a6",
+      "tex/references.tex": "9f7686cc8afb2884ed24766dc514170c3867e9d641469acb8ba900a6427bb66a",
+      "tex/sections/01-correlations.tex": "74113a7aaed1b56d91448185d3cf6dc9a3d40e2071c08334d934bceb0ed57f4a",
+      "tex/sections/02-finite-ranges.tex": "b48344948d034e43c1c412938d25d2d384d82a4c71c4141a2f3a64f09a8995e0",
+      "tex/sections/03-projection.tex": "8fa8a58ba892131e84722d411806dda2342df7100000d238130713d461b8b139",
+      "tex/sections/04-gaussian-mass.tex": "9074f0963f9bc755ec8d90fe41e2b9a0d52f6db703cda11477bc9f3f2f96e874",
+      "tex/sections/05-exceptional-frequencies.tex": "fbfc506e482b72472afc8b86da7e75033500fbaf583e06b04714c4e47c9cdb8c",
+      "tex/sections/06-entropy-bound.tex": "380714fbbeb6ba00b8591fe4d79a39f6c7a909a684cdb434e96cda729d355bba",
+      "tex/sections/07-toeplitz.tex": "ca217d8726b958c791c3cfe76ecd9913e09fb3192b3c207f0d0f4274f72d0065",
+      "tex/sections/08-verification.tex": "9029c12781703e27ca5fcb92022a97881078f7b28c088398e9fa7851edf305d4"
+    },
+    "check": "recompiled"
+  },
+  "coideal-projection-gaps": {
+    "pages": 13,
+    "entry": "tex/CoidealGaps.tex",
+    "files": {
+      "paper.pdf": "9918725a6276814f3e59a24973e35f665b105fdad03cec0d856ce25f758d246b",
+      "tex/CoidealGaps.tex": "f8c6263f66bea0a5e3138206015fd819f245937a4d2c0b16f45854726f7d1567"
+    },
+    "check": "recompiled"
+  },
+  "commutative-equivalence-maximal-codes": {
+    "pages": 7,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "8ae49283edecc26fb70097840b906d8f4866acd84ff049fcffe939bbb1e3bb9b",
+      "tex/main.tex": "2e01d2afaaab370c8ab9db761d67e9fdd92be165268eba35f1a0d30764cb933b"
+    },
+    "check": "recompiled"
+  },
+  "compact-convolution-identification": {
+    "pages": 5,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "5ac273256347410c5fd672155c3939efb3f2ff518860db2e7da10b0dafda6ee3",
+      "tex/main.tex": "50989083ad5d28f83155f0b0dbaf5059b23d3e9b5c052d5455b6954dbff0992e"
+    },
+    "check": "recompiled"
+  },
+  "completed-group-ring-torsion": {
+    "pages": 21,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "c5ded0f510c39ada32071a1f9efd5dbdac2f2033ee920720d995eebd47047196",
+      "tex/macros.tex": "819db47861cc5a73d1318605972267e2ff3b797bbad63e2f41cd8ee42584e11a",
+      "tex/main.tex": "4cd8a62d2e95a4a0c5d111720aacae1dea3c3ee77a8576f23a7b6944c61a5ac4",
+      "tex/references.tex": "715f51487bd66a3b9cb6b60accef52924fc4466f0e70f4fde2517bd071ca9d05",
+      "tex/sections/01-introduction.tex": "ad036652cd4fbf97b0bc86a7b5da09d0c4c7ad1678a68897b514bac4d9edc6f1",
+      "tex/sections/02-direct.tex": "39f56269763d98cb3d15ebb172bb7664898f379a29f582334c7221f61b4faad9",
+      "tex/sections/03-support.tex": "932f74e66709b2164e336ab4b7e0a1631b50e23067e900b8a4342f5ea11e0c03",
+      "tex/sections/04-local.tex": "5d037cf178dcc17ea72a7fdd72547c2ece61cc4afbac73b58b1f92143d4c16a1",
+      "tex/sections/05-examples.tex": "1ea6aea81518c36c8a05bf3cab76d4f24d67af846c0f19e5f37a1ea43023a98d",
+      "tex/sections/06-generators.tex": "b57efd95aeba569cf709bef487d3d0c842c006353e290706e9c5841f4a810223",
+      "tex/sections/07-verification.tex": "d7ca3935d2973231508ae5fa7fe61b85b07e368ce8e37633cd718c98991083f8"
+    },
+    "check": "recompiled"
+  },
+  "completed-torsion-early-manuscript": {
+    "pages": 26,
+    "entry": "tex/IntegralTorsion.tex",
+    "files": {
+      "paper.pdf": "f84c58635f0f868fedd804e7d6095b31c6cfcf628de7b007d463b58a18155eb0",
+      "tex/grid.py": "60716047272e3ef35a0fe2222ed070172f46c91af5be282fc38f889eb99ac26d",
+      "tex/IntegralTorsion.tex": "7c326bdb51ae448482d615167c541d42eb72514323d509be29fc40e18ec01ef8",
+      "tex/TorsionGrid.pdf": "4c59f2ecc948c0daeed112a2d9c26cba58342ece9f337c543174325edb6ec7a7"
+    },
+    "check": "recompiled"
+  },
+  "completely-continuous-quotients": {
+    "pages": 6,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "280651c8fc9dea3250024a6771b3304c104243079b7625e763b8154db4c9c2cb",
+      "tex/binary.tex": "c445da6441a567354491f0999192051d3b337f39d3024db66213985d7e0db330",
+      "tex/estimates.tex": "6ebfcab32565e7e6a5abe92f22440fcaf2bfb8ad1490724745dabc0d9b72912e",
+      "tex/main.tex": "98ff0d45c87406741e3de4836bf43faaa5618e9cb2734708377c2df7b572c3d8",
+      "tex/operators.tex": "8bd0d872b51cd34df8763d4011ea71a16a6a3469cd998b6da955f31897e61dc4",
+      "tex/quotient.tex": "0b417843cc20e4934ec16b2db75252e92d1ce40ba1680edc00c5a3e9ed41dff8",
+      "tex/references.tex": "72dffc61a3c1d0d073ef4809cfbfe2ffb3b4ef6e7d6824bbce6b01802e4ec859"
+    },
+    "check": "recompiled"
+  },
+  "constant-margin-matrix-inequality": {
+    "pages": 22,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "e842a9ba92259641ccbd697a5c35c1e488e1ff89fe109f2887db75bde22a988c",
+      "tex/figures/cycle.tex": "d665db7fd7df333b07ad211cf838e723a537d3f751bce819e415cde6945794cc",
+      "tex/macros.tex": "9cdac977ddd976f3701b681af762c9cbe168eb101937d12b7c3a652bd122fd4d",
+      "tex/main.tex": "dcdafeb4234ab75b99fa537aa109c89466c1626322fb828d534aab4d29ad7131",
+      "tex/references.tex": "b3209e5b4b0747bccac4eb912bc5357769b761189382fc785a181292c719b5d9",
+      "tex/sections/01-result.tex": "5870244b597a5d0e6e7eeeb7fc513113010d8e0b95cf5db909df2ef4d86ca179",
+      "tex/sections/02-slots.tex": "10d8399a3c6605e64aef542ed43e7ba49ad856d4d6384ec748f9c0ad6fcfa229",
+      "tex/sections/03-costs.tex": "aceb7f7ab72c1d7f927202e5f310a80325a11413db31ac3e18d74e352e342fff",
+      "tex/sections/04-forest.tex": "eb0a95dff00be3ab82a68b33ea7c300c8f7b2668aeb4e0282a564551410ad099",
+      "tex/sections/05-order-three.tex": "b5587f7320f4d07c103cca64df9ba68e5ff4d60e06bfb434a065c5d60ecbf792",
+      "tex/sections/06-order-four.tex": "a4b2538e18ce9ff73a9ff38ec4f88d62cfad8b823ca2cc3579aa6d676b780b0e",
+      "tex/sections/07-finite.tex": "1bbf647e2d893efaa58e5f7e4080ee78ba192ae71c4ce77ea8b0f249fc2710d5",
+      "tex/sections/08-cover.tex": "bc7e798fe033a51dfac0586615bb9087c1b4ff8688ab42d1b442119695604ad8",
+      "tex/sections/09-row.tex": "1abae2e81dece563e593642c584850950ce8933ed2ce4f6c0b46d64bcacddda3",
+      "tex/sections/10-switch.tex": "3e5e9e257baf8825e47d5098d5db88fe1a00cd2c75bb81a590be0b0d34e62355"
+    },
+    "check": "recompiled"
+  },
+  "constructible-bicentric-polygons": {
+    "pages": 16,
+    "entry": "tex/BicentricTorsion.tex",
+    "files": {
+      "paper.pdf": "b7c18cbbf57962a5ec8ddf6a8a709b014cea429cc25c1b73b9009cb5ac0a121e",
+      "tex/BicentricTorsion.tex": "d0e292deb3bdf69a4c9b63ddf6f5d4421372a75c2414e4a6027300dd63d9f9bc"
+    },
+    "check": "recompiled"
+  },
+  "continuous-factors-with-a-common-cut": {
+    "pages": 9,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "7eb2f395bbe5c343a40dffcaf74b6e6db292a31b7313d1913698a066f9c07d84",
+      "tex/boundary.tex": "6510499a3e14752ea6f626acff0a6c627ce6bd2803642e702bdb6bb62e6c45d8",
+      "tex/construction.tex": "4a936d5242b6e14fee2f9470003480f3b83831e67f050b8d9369216cb383bc75",
+      "tex/main.tex": "b287fec0729a625d315eef4e3931376728cc5d093b5961259ad3aa00d59c6b2d",
+      "tex/modulus.tex": "02d082faf9cb85873001343238782bc6305b4c46a1f7002c9636e501d1670f59",
+      "tex/references.tex": "f0485b54faa6fca4c5f22b70c0d376231b12553e05d80ec2690a4c1b073cf531",
+      "tex/tables.tex": "f37031c0614f32ba2ea10c12b4955de25a89e7192719a676694d2dc36f28a99f"
+    },
+    "check": "recompiled"
+  },
+  "dense-random-subtensors": {
+    "pages": 13,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "1fbdb15feecb8ef6c0fc3ed6ca4099d53a0dcddb0ff95a222f22acf699e3d4bd",
+      "tex/alignment.tex": "c80b13f6cfe9176fc3000389d06cd40705efba9b333bbdb09cde595d6b74b8a7",
+      "tex/blocks.tex": "25e7207313f9cd195862f4eb67c2df43c1bebb8418d3fa3086028810aca5a417",
+      "tex/endpoints.tex": "2ddb1deccc528c6f6e1befa1a5b145e4c5ce4b9b246cba43b9a8ea979ccc5478",
+      "tex/introduction.tex": "45c02cf98035ab69e4ee590265a09436f07401679917dd9f24d85120dd2bf4c6",
+      "tex/macros.tex": "2cf3be24fe76876d5199daa6b35aea8d5d5940a180fc1154d670749eacee193d",
+      "tex/main.tex": "4421901d8cf9d13ec938cf9396b37f101ea0b263977cdf480b6927a71374da87",
+      "tex/references.tex": "0f12963d281a73d4dfc6116d18454b1692d7f6bc9b6f37e1e912c61391c3516d",
+      "tex/replacement.tex": "b2719cc42d1fa9c71e05760f9ecbf542931b1a570e2316e888213f14c0d248b1",
+      "tex/types.tex": "84d3611d4e5dc2bec995757e71f0db3e1be4867c80a47a90cb7924f16d014f2d"
+    },
+    "check": "recompiled"
+  },
+  "distinct-partitions-residues": {
+    "pages": 4,
+    "entry": "tex/reading.tex",
+    "files": {
+      "paper.pdf": "1867094275390f212edba0c29eeb92f387dfab9c1c66c4cc03a0b08cac5d9853",
+      "tex/original.tex": "9b7bf5c62f8c9c11aa69251ed09517937a17016f98a7aed05dd1d1f565126b22",
+      "tex/reading.tex": "0dd3b7f0aa8a7d200824e99edb436486c4c95c1dd4fd63ca729faf0ce5d9ff4d"
+    },
+    "check": "recompiled",
+    "layout": "reading-copy"
+  },
+  "distinct-partitions-windows": {
+    "pages": 3,
+    "entry": "tex/reading.tex",
+    "files": {
+      "paper.pdf": "95d96e97b10cfbc2a71773f42513b201bf11d9dab9481cd3ba2b28e94454a6cd",
+      "tex/original.tex": "8b9e0e09a3fab0eaa0e010f490a6cd53a86d257b8b97b2111b0f06658068523b",
+      "tex/reading.tex": "91b040702bdfbdbccc452852d39e4c2a0ffe49f5a63ae0fbefd065559af7c9fc"
+    },
+    "check": "recompiled",
+    "layout": "reading-copy"
+  },
+  "dyadic-four-cycles": {
+    "pages": 18,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "6d24f414b33e84a0510b820cce17b79a79a1605a79edbd89eeb503750d785fca",
+      "tex/figures/network.tex": "643d08c6e7b1545ce83d5d0f3a19b820fdfdcd51de9f745595945a6fe65480f2",
+      "tex/macros.tex": "7dccdaf13ae06be7953e8fab9f8f69b018051543b41c6cd1cfb21cde1f38dc60",
+      "tex/main.tex": "3915b9bd7165c69fe4a491e9bd22dd184bb62912237476c6add14d01c7aeba51",
+      "tex/references.tex": "54859427fd210fb4b99d7132d6b700af3889576094c2f88b9bc81d9ccd91fe74",
+      "tex/sections/01-conversion.tex": "994f188800fe2ff4aebf7923303229034c8913240624f846cc155e8dbc2a37c8",
+      "tex/sections/02-modular-estimate.tex": "9159b10c10681cbb5ea8d5d5e9fa5126cb27d8b255e4fee59922cbf4aaea0293",
+      "tex/sections/03-cycles.tex": "d889fb98b9f5092990ce938b218e574f7a5caae162435067bb04016f9a73c130",
+      "tex/sections/04-placements.tex": "d5cef7961ece2d5690d3421d60377fa374ed638fe20b493ad4f129d6f3047ce8",
+      "tex/sections/05-heights.tex": "a1317e7d53bfb8d8692b0d9b0e67ae856f4418c24f920998a4f226ac8dafe471",
+      "tex/sections/06-formalization.tex": "27e2b0d123c756e7086d8115a6bc9f0e8ebc58b5f0fd27e6a4116d9d040b2d60"
+    },
+    "check": "recompiled"
+  },
+  "dyadic-quadratic-value-sets": {
+    "pages": 12,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "a09b821a2c9c4f3069f5ac8e3ebdeab85eb47a5dfa9a37c3a465e30763b50bd0",
+      "tex/checks.tex": "dba2455e21f350b7e8bd5a33a7837e5c493e373fa157b8599a965a9a8a42cec4",
+      "tex/macros.tex": "eef980db0d2a946cb0116282a003fe20662364ecb22d511571bec14ee31a8edc",
+      "tex/main.tex": "1f09cab82309b4bf8826fe34fe214a0c8fd65c6eaed9f4845dee2db428e9b201",
+      "tex/overlaps.tex": "fa93b3a473f1e841b4c0d24178fbf6d617f1ab93374dffe4accafc3c96bacc4e",
+      "tex/overview.tex": "4667e5198804f3a07a7bd09f3219a289bd3152ecb3187c8c4e087af03430f46e",
+      "tex/quaternary.tex": "55f41b419a16e290ed8ca91bcf9f596af0645b6c4cee5f30fff79dd7cced774a",
+      "tex/references.tex": "29723b096b679df60b77f5e4f220e94d426ae820b16c949463a705abe2d5ff15",
+      "tex/series.tex": "1b9ab468e8716a161f802a787dbe205d614474ad1afdf2d9b0ca8738c55b1a3a",
+      "tex/ternary.tex": "971d5ab4c8fb65a35d0f70b734dfd92e22cd8650e3e86376e03d9b145efa4f8a"
+    },
+    "check": "recompiled"
+  },
+  "dyadic-series": {
+    "pages": 10,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "b954984bbfc56856db71a540cc4b1d15efee96d7576b23795563383741e80666",
+      "tex/macros.tex": "71a9492d5d33df8bca34a5320ca2878bdec74ae09abe42e87da8f8b4dec4e5b2",
+      "tex/main.tex": "1a6552b9f9395dff09d0c0a67bc63f55d8775d47861480f7796ba80015f1f171",
+      "tex/references.tex": "551f3b2b50747a3efde62e083fc3dacce78cf556275c491a535ad89574156f05",
+      "tex/sections/01-bounds.tex": "8dd30acf6ef864490ba1946467e9cc2d7fc78b5763de056b89c54c0e08af091d",
+      "tex/sections/02-doubling.tex": "80c8fb7ec4a4f53fb272c7075ce4aa6fd9f217057ef0841103f054cf9721696f",
+      "tex/sections/03-comparison.tex": "7e361565eff216bf10af49083c60d12d3b7ac9cbc32a331cda13c29c91edcdc6",
+      "tex/sections/04-first-correction.tex": "08b8a7c66d7f533252f2e6cf264c858d0d87f26093e560c0b72c42ba2f551ec3",
+      "tex/sections/05-extrema.tex": "1553eabbf7f0484223ee3d8da9a177e4426636757132678b1a297fa805a8307b",
+      "tex/sections/06-verification.tex": "835c6c4dedaa685697b627fa89b5310ed2e41731253de31b8df138c341d6dbad"
+    },
+    "check": "recompiled"
+  },
+  "entropy-and-the-asymptotic-spectrum": {
+    "pages": 43,
+    "entry": "tex/Spectrum.tex",
+    "files": {
+      "paper.pdf": "3aab867d663afc9276e6585110165401d81eec60a91bb57588f5475c6afc35e7",
+      "tex/bookmarks.py": "c2c9b6447cdf85f87cab76f05bafd4b390d07382f047d01f77277c3a0e1a552d",
+      "tex/boundary.pdf": "0d9b989b0a84c5f3705efb34d9540293c4d4766bf96835fff2271f95b0a52052",
+      "tex/budget.pdf": "032ea4e26ff2386e0d8eaa5963834740d246912bbf9d37d5550a15e028b28aaa",
+      "tex/coinlimits.pdf": "3db9f0a0d322b0e9fea64800093f8af4f6fdbefe775bfd28045ad5c82fb1f805",
+      "tex/edgeprofile.pdf": "fbb69b4167fb003b6384f79d07cf989d747a22b004c41ee47c3d1906fc8caf8f",
+      "tex/lattice.pdf": "8b28ca4074666fe620299fa31ced81b53f8905504179b64000ab8e240c5ac514",
+      "tex/reflection.pdf": "e3f3a9101ba130b8922670de25a85c2902f7433eb09fd93183136c5f19f59af8",
+      "tex/specline.pdf": "53408073750010a11900c7553619e0a444e27af1e4c38341640b2ef3a3271ed6",
+      "tex/Spectrum.tex": "6a4f86c7b9fd949323e5226e01c0e71a0c71fd46092382ae2856f0977682dcf5",
+      "tex/stairs.pdf": "8dce2095da3a939184fe178eac3b6ad61ad853d3f6b5e64732874ae44f5952c6",
+      "tex/tailcompare.pdf": "c0bcf6a8c736cce9fbc84b0456af2bc7df0fbd1efd1034cd15b656eab66f3944"
+    },
+    "check": "recompiled",
+    "after": "tex/bookmarks.py"
+  },
+  "erdos-137-simple-prime-factors": {
+    "pages": 42,
+    "entry": "renderer/longbook137.py",
+    "files": {
+      "paper.pdf": "dcce03b8f8356f2adf0df0b1516fb0f734c854f05abf66b65854d4e7a9c70f4a",
+      "renderer/addition.py": "fb2c6f38dba7fc2a2b291b96a08b823c2cb45014fce1ee262f1fd4edc118bf27",
+      "renderer/draw.py": "decd89defce49e32f9c813174b944658ace1601cb591b59135a97e384766db9e",
+      "renderer/font.py": "3f6eeddfe0d264819e1187f7efb885e09287e6d7d1ca4f38152c9b633fffda3e",
+      "renderer/longbook137.py": "54c93fb29888f1ead1fed7d83d58806f961d1343b4839267449571e0ab1ae0f4",
+      "renderer/prime_weights.py": "a9f6ca374785f0fd5dc9f7b4a27efe59c77b19e209d9260f5434d013711925e8",
+      "renderer/square_note.py": "a43f5e08986adf547c9809b114f68cbd505ffcfe933d2efe3929005d91200dbd",
+      "renderer/supplement137.py": "d97af7074a702d7dba113ceccaf9a34610db77f49211d32a9687f3dec917ebb8",
+      "renderer/threshold_examples.json": "f5806f8a1bb29bad9c19419d4f2843276fcdc3d827b3d71d1df2a47d4349b554"
+    },
+    "check": "recompiled"
+  },
+  "exact-powers-on-pointed-curves": {
+    "pages": 7,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "5ddd69ba4ff8960d62fe612921ee08f65384d3108d80c22247a157be4cd6fb33",
+      "tex/main.tex": "5f727e9f93f7dcda607c0320c85add9b140943cea10fea49df51a14811d42333"
+    },
+    "check": "recompiled"
+  },
+  "exterior-product-mass": {
+    "pages": 10,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "2759059f2961ced0983eb64e7f5a1e025056c33f64f9e74aa954582cb4f27bef",
+      "tex/example.tex": "63aeb41682536b0c4c38d21c2c9d39479d2f29fdc554c75307567e8b1ea7d709",
+      "tex/macros.tex": "963ba060f085c2dc46f3cc24369511335a5421bf980e91fc7c300adafe7a8656",
+      "tex/main.tex": "fab21ab92d27aba8c4721c617c2f9e12321b2ff2d2744706c5320457b512ff39",
+      "tex/polarization.tex": "d0df1544c295b688d21012d3a81f8904a5fcd3c32d6fec9e1afd09e9d3b6c35e",
+      "tex/random.tex": "3a7cb21914bd1522b101a2c98b478d9ad7603c5791ed655ffb366cbdf69d0efb",
+      "tex/references.tex": "7aa69db5a913f5875941a6cd7f7a0a814ef86c7f073d5b3856ead786947e1f19"
+    },
+    "check": "recompiled"
+  },
+  "filtered-coordinate-decompositions": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "e0f6b9aab8bbc246a95dfb84e0f6b1d68bd01d99ba29553bcbc052bcfef3ba56",
+      "tex/main.tex": "e300bb34d9162a5db87934bdd6ca212615a03386087ad87db423fd34cec56695"
+    },
+    "check": "recompiled"
+  },
+  "five-variable-laurent-obstruction": {
+    "pages": 9,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "006f5e5fc5d3b01ccf23c22aa90a16d3dfc013eb1aa100a46f98419f4ea5d201",
+      "tex/main.tex": "6ac1b10226416f0ae6071961e2a5fb503c4f21da66eca6ebba5aa1673fcbf20a"
+    },
+    "check": "recompiled"
+  },
+  "four-cycle-comparison-note": {
+    "pages": 10,
+    "entry": "tex/CycleComparison.tex",
+    "files": {
+      "paper.pdf": "e735a6324b37f895dd68b2dd9b0ddc66f26699ad7fc62a1511c478c1cc83160b",
+      "tex/CycleComparison.tex": "fb7804e1e97579f9ecef75d8fa56cd2fe4353a0cc8d640b1911cb87416f604f9"
+    },
+    "check": "recompiled"
+  },
+  "gassmann-mixed-tensor-products": {
+    "pages": 19,
+    "entry": "tex/MixedProducts.tex",
+    "files": {
+      "paper.pdf": "3760f505e8e631f0c3dfbfa52d59d3820287633dc3c71d2978729b579a5b1fc2",
+      "tex/MixedProducts.tex": "1ac394797976d2ab12369a0e8c3a97469b9bc5cfdbda2de32cc8a0da21b9ac7c"
+    },
+    "check": "recompiled"
+  },
+  "genus-two-sixteen-sheeted-covers": {
+    "pages": 11,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "2b5883e4fac76647fec2d57acafb78ca6146849b54d967454614838b941a3525",
+      "tex/main.tex": "056734f8b63dbbfaaedb734694591f23ed1fb16c46fea7de4b2f4f4dbc117329"
+    },
+    "check": "recompiled"
+  },
+  "geodesic-slices-and-contact-angles": {
+    "pages": 10,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "92cf064d3163b057c26877e4829cfa2a9396895910c5b8aaf49832c3ae95e6ee",
+      "tex/ends.tex": "4f8a84e55f69f3cd85ee078cb1078c61dcb9e1bb7e1bc88b793383592c036eff",
+      "tex/main.tex": "38926e21fe2342ea80dac395942f7e87f688330e5d0e11654e8c527a797bef97",
+      "tex/surface.tex": "7589780658ac6ea6ead61760efcfa39dc44035945caf702d05d2c8229f1c3e18"
+    },
+    "check": "recompiled"
+  },
+  "hermite-moment-continuation": {
+    "pages": 13,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "40cd56aa17da4c408c692e841c62a982af8b14fa07c2bb4edcb0be26d6c45454",
+      "tex/macros.tex": "10779bac223be06aa823ee58cfba224e089cd29bfe00cd788b32dd5d5467d5ae",
+      "tex/main.tex": "174a131df7f7ff8f5bdfaefecca460f52f12a48eb3cc8bf34758b02439ba709a",
+      "tex/sections/comparison.tex": "5b2c8b4784fecb83f13c20693e09dadfcc63caaecdc0b8d4ce0594662e987e2d",
+      "tex/sections/continuation.tex": "34adafeedf8901b70737f0fb4a80042bdb6deba44c2e45a25e3ff7cb1f8d621c",
+      "tex/sections/finite.tex": "4aae970330f13cb714c6795be6d046587308149ccea0b55c7ea845fb3b50af21",
+      "tex/sections/modes.tex": "431cd400905fb6684aff4ae643644cc325c25c56afaa55e8cec5165d2c108a00",
+      "tex/sections/notes.tex": "d2d8a8bcd2dc3195f051523dfe4f4b5f12a9c5526d55cc0a72b6d24fe3dcaf58",
+      "tex/sections/problem.tex": "837a664a91370a04175617848c0e2b557c94891b3e6f647df958bc6592e74ebd",
+      "tex/sections/uniform.tex": "8659e6bfb667ad8891a9e79fceaf5bf0d6924ea9cc0895ba1ed4a15a290a6169",
+      "tex/sections/vertical.tex": "cca4164a438d29a026fced9d3a0483662490ccce9df9e075490a31bf656fd42a"
+    },
+    "check": "recompiled"
+  },
+  "hofstadter-fixed-energies": {
+    "pages": 7,
+    "entry": "tex/Flux.tex",
+    "files": {
+      "paper.pdf": "06d925cc5203b9d842f81631a41bc2c1c25bf7bbd76a9ec67917a399cbfcb74e",
+      "tex/bands.pdf": "b817d550ba968eaa8e7c145deb3bb6e802f049ed764e9fc4eddc742e9da0c04a",
+      "tex/bookmarks.py": "a2bfdb113119c5634061b10bb9c8f10b5689c263434a6192fdc25f83befe59b4",
+      "tex/Flux.tex": "d20299cfec7af626e10d4b02403843dfd0d2a9015ec83b3810425141950c49e5"
+    },
+    "check": "recompiled",
+    "after": "tex/bookmarks.py"
+  },
+  "hopf-trajectory-lifts": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "4b808fbc0e5815422e2074a38a5a5249e64f3949356a00fa5857095bbfbba4cc",
+      "tex/main.tex": "d388efa24424596917438bf03d286b4089c8cbf21e3c03bd15b98746e17b1886"
+    },
+    "check": "recompiled"
+  },
+  "klee-second-embedding": {
+    "pages": 5,
+    "entry": "tex/KleeTrick.tex",
+    "files": {
+      "paper.pdf": "e6ab0b8f3beb9783bb62399b2ccce1c8e1364c5d89180c14dd41b8c7fd7e638d",
+      "tex/KleeTrick.tex": "ae6ea7b79575d069da556644b6af7d05c7b8daaaf9dd18a5fae8568a1ff7ac3e"
+    },
+    "check": "recompiled"
+  },
+  "locally-injective-cw-maps": {
+    "pages": 6,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "6b9ac578d42234d9a937437938c07a449392140a2491c4ae0239dfe0a3d762c4",
+      "tex/main.tex": "cd1dfacbe5307ef5c8d536c930cbf47025510570698e63485a33be335278e430"
+    },
+    "check": "recompiled"
+  },
+  "logarithmic-cosine-degrees": {
+    "pages": 8,
+    "entry": "tex/CosineDegree.tex",
+    "files": {
+      "paper.pdf": "fd17fc60e04a1598b621507a275a3c986b0d394da32172103869ad7712beeab5",
+      "tex/CosineDegree.tex": "56209504591ed8a8ff7b66801e8137a3e2a29100d265fb8ebbaba1b52ef079d3"
+    },
+    "check": "recompiled"
+  },
+  "markov-set-spatial-counts": {
+    "pages": 11,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "54185ee357830d2c6b04643d1dc84aedf2716344f72fc43b1188388d5ab3649b",
+      "tex/coupling.tex": "17e71bc1b8b706d190088493fb6916af2c6991ddb5db1322e053085eed8e483c",
+      "tex/cuts.tex": "5cdeecbcc1d11b8746c47a54c96b2b9eb9c6fe350e0af78e2c6f4f05eee10439",
+      "tex/finite.tex": "f18105ec1656cacdec288774f2efbcc86adb10a774f67c1430faa1e39d81a938",
+      "tex/limits.tex": "3cbaa2d1226e4df502796a988c9f6be9f162b69f3fe5bb7df5fb1b6e88163d80",
+      "tex/local.tex": "422f5a5b3c769f088070ad48a8740c8864887df7625459fa643df16471be2691",
+      "tex/main.tex": "9943187806fcf88aa6a46db3b52ecaa5d790057cdd25c7e95fcba654869dffbc",
+      "tex/references.tex": "ef7cda98fbd8dbed35bd00bc7d2412f5d725f9f04f6f63eb9084ab77f44d6228",
+      "tex/width.tex": "96b4b9ed72bb78dd93008824c40a44173b84914470aa312a586574c552dab32a"
+    },
+    "check": "recompiled"
+  },
+  "misere-octal-outcomes": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "58147e5b2674c8d92838708367f1a280b0311fdddd5e226d32dae09e6b031256",
+      "tex/algebra.tex": "72521c6d744ee06e09bbaef5a8ecea0cf27494eb0fb88d4a24f0fdca1019dbb0",
+      "tex/infinite.tex": "0329a5d3e87053f6c2edcd5d20a8e115988012aa29c56e655f2d0224a2a25b3e",
+      "tex/main.tex": "0274f57571378ba92b75889e41296921833280dc615031fe703f464e5da28840",
+      "tex/verification.tex": "596e09ee07b3a9f4ef920a6700a221c321e42e562e31bf9719a502721448c1c8"
+    },
+    "check": "recompiled"
+  },
+  "non-baire-bounded-flows": {
+    "pages": 13,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "2a427253b835a2eb398bc6b8668c14ff4ec2d0d6caa8556bfb675caec5432a70",
+      "tex/attainable.pdf": "39513d2afb734d8c789a20e8b98994838b9b1cd0740aedd424bdf409e7090f36",
+      "tex/gaps.pdf": "ef1a7ad03e28cfb0d368de8323932d1406731209ab90d0fcddcb329fe6d4a61e",
+      "tex/links.pdf": "bb0f93edc0207cf2414cef437ea130e735cd0caf8f645881e0207098c721c55c",
+      "tex/main.tex": "8e2cffb3afff4a14ab4d476c1dc001015e39f95daa93cf6fd0bbe680cbcb67dd"
+    },
+    "check": "recompiled"
+  },
+  "non-baire-flows-in-three-dimensions": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "cdea769dccecff01ed0404f6b69dccaae032c86ca3840857c634d026d270c2b3",
+      "tex/crossings.pdf": "bbec7682334a865130118f48ca0468e4e5353f62bfa5f8d99f3284978cecc680",
+      "tex/main.tex": "b5a225467f2eceead2757db2f9129f9a26d3cc544701fa8dc56fdb41a53b0ce1",
+      "tex/middle.tex": "30f7f49415996c238d931e9e041809c8f0c648218ccc12b919127d872195d822",
+      "tex/sections.pdf": "70f24dfd16182c0c21b1cca90d4da3259ecd57fe85ed0fbdbdc490c6180dce39"
+    },
+    "check": "recompiled"
+  },
+  "norming-tensors-into-the-plane": {
+    "pages": 4,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "c32fd25f313517893754a88c3f3624fa7916cb8c4725cf2de4264d40f52f9c54",
+      "tex/main.tex": "b812eb1bcc78e669d0c7ebb3e2483955bec4a5bcd50d1c3413b4bd044d08efe7"
+    },
+    "check": "recompiled"
+  },
+  "oeis-a194697-dyadic-rows": {
+    "pages": 11,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "da1a16c6d6cd094084a4c2af8dbf3bfb963e415d870b4bda1cb0c5dfd31d8af9",
+      "tex/contact.tex": "8d24205199fb9fc70cf06a5b9176bddd0ae98998fb8cd30430eacf3197e763f7",
+      "tex/front.tex": "3549b384d8b22333b6e6252561ab3a8587448e31247e308e2e3fa15188c21f74",
+      "tex/geometry.tex": "bcf7531c45d5dae63f8ce51ff00cff29d786dd0684f8f69186e20360318255f7",
+      "tex/main.tex": "c635c79052bec54baa2b11a37d16ef630b1a24b27ab9edc5f1a7dbb04a01477b",
+      "tex/stairs.tex": "a2af176fd4e49fc780396f29a65b6794640e50d62a0c2557e89db407f059b6ae",
+      "tex/tensors.tex": "be9b1191ced992c24cf63520b66a0c68289fd0fb93285973a83446dab73fa230",
+      "tex/verification.tex": "81fb43d7d3c1dd001f7d4a8abf752464e94ec0c9f11803bc6c6aca2adb4b34cb"
+    },
+    "check": "recompiled"
+  },
+  "oeis-a279609-rh": {
+    "pages": 17,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "aceee9919ef0ff69bd219be408b425d54d91f96dcd7100db3dd9f1cb1c3143c2",
+      "tex/figures/support.tex": "7e403df0a765ebd5b6c8002e24ee2e69541be2627b43526c41aea6ab1ba46699",
+      "tex/macros.tex": "8171c86fe0dd7bd215bcc89e65a424ca397b633a7e9d9d39071f90cdc0533dc9",
+      "tex/main.tex": "9d6376a0ff9e20e4175769a387d341121bdabb0221cdde21e8fdc18870290112",
+      "tex/references.bib": "2097e6910a27ce70206389d272513c81708c874ca1efe13da9709348286bb0ab",
+      "tex/references.tex": "ec0a6461ddda3e5a61218ab23f4e365cc9a0cc4e93b8e5ad69610408c8d7aa8b",
+      "tex/sections/01-introduction.tex": "fa61d7d6eb9306bd22f93999fa2f6a1bb67b0fc18e47f6a4bce13080d9db99e4",
+      "tex/sections/02-support.tex": "d75cb9bc4e5f3f6d69c36b27aeb1a07787281cc0974a8ce65877e146dd2dfefe",
+      "tex/sections/03-converse.tex": "2352744aef620f0c0edf78b61d520001c7a78931a0d6d18579092f004e450363",
+      "tex/sections/04-exponent.tex": "07ff1ddc5606943ffcc19b2db799be3fb507727a09e7723eed46d7d827db3241",
+      "tex/sections/05-derivatives.tex": "4bc0ddc533c20e30801aba5812fc92999afd03b81eecd010c570622d8cf31579",
+      "tex/sections/06-finite.tex": "231890a853f607efd83c123a585ae747e208e854659357726027336282bb5b3b",
+      "tex/sections/07-intervals.tex": "bd836f8b5d586dabb4a919d280051a706b9ab23e3c6003fb6d4037251e7b1159",
+      "tex/sections/08-formalization.tex": "4faed4dd9ae85ad63b433b0852a2c5bef0dc9ee82788217c1dfe14ae7baea8ef",
+      "tex/sections/appendix.tex": "fbb5427f07514569b97d5e06f7f34a8e63cc85eb66c1b265be47c1848665cc29",
+      "tex/support.pdf": "5b1b412215ddf875fb10e8051718415ffd33cb7f017094c32af25e7b4b8ac6b8"
+    },
+    "check": "recompiled"
+  },
+  "oeis-a307804-graph-recurrences": {
+    "pages": 4,
+    "entry": "renderer/make.py",
+    "files": {
+      "paper.pdf": "2d5b5a42b603f86bb43e48d2c5499fd05e2403014d85afad55ea3188270cfa4a",
+      "renderer/make.py": "2f73d842d4ccd60cf7bd6140272205fcbba49ec5b68065be728beb60daf33415"
+    },
+    "check": "recompiled"
+  },
+  "permutation-element-orders": {
+    "pages": 7,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "38c6986557f02e8f5669be72980d8d66ef96e0d7d6f6ad650e49a6c7c8d7a944",
+      "tex/criterion.tex": "d667469fe73992f8523266fa480c282ac78ee55f1e1b313bbe001803283da8b0",
+      "tex/finite.tex": "34351306c4cb260a47ddcbfbf8dac5e25f179c96a8149394d35afa149b256314",
+      "tex/macros.tex": "7c07c49117056970aaab5f6dd77b472e0221729ef34644b375b59abb2f08abd4",
+      "tex/main.tex": "d3e31abb84fcdb2b8950c023f8ebf91013d9cc276a07966ac06aa3cf69cbfff3",
+      "tex/references.tex": "66686555090d90303e3ac2f7407be470dd47dd1049af83e4580ad8211a7abc3f",
+      "tex/tail.tex": "1932692c355c33b33e54652e70ab8357358b3957ecab3cc01035159abfda1d51",
+      "tex/verification.tex": "e67035c94ac19e7bdb13ccf23a044c799f9b662e75305bc7039cd2c6c23a6639"
+    },
+    "check": "recompiled"
+  },
+  "permutation-non-d-finiteness": {
+    "pages": 18,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "6982fefae895f7602a6a41469b31ed713d1ae268b83dd8475c4d2f634f60a890",
+      "tex/macros.tex": "8c9d62189bfa3c523fd34f35e0c8748a34349ecd0701b677c9e9905ee8843af9",
+      "tex/main.tex": "562215177bfcae322adf132649991042042e8acf0cc00f264d39d288f4715945",
+      "tex/references.tex": "c9079a69be0f59cf8aba087687d5ce855b0336d31d69386cfd8c8235cf3de2b5",
+      "tex/sections/01-statement.tex": "ca9c51f083d94da575301c61519bbf785a213da717ee8390450a497227a26dfc",
+      "tex/sections/02-paths.tex": "cc81096102270e0aa624b719d6cc20bbfc34c21ad151cb72a725841df5dde09b",
+      "tex/sections/03-transform.tex": "362bcebef06669423e6d828117270fc08303d677883238964ebbf6f5c784fdf3",
+      "tex/sections/04-parity.tex": "ecbbc07705bfc2d3d0441660c8cf43e0d352e7ff58ac7c8ed9c7a6de06b98ce7",
+      "tex/sections/05-layers.tex": "59be4384e331edd2b84efcaa7175f4d0ec768ba40d2ae278a9bbd40fcaa07993",
+      "tex/sections/06-columns.tex": "0db9b06e4ed40474ae0be56481f2a509d853d2effc3620993d838cd41a49bc24",
+      "tex/sections/07-roots.tex": "aa88602d2233dfacef0d0120fdf3a3e76d40b600e5c5bf5e0746d412e5e59814",
+      "tex/sections/08-determinants.tex": "f75e0b7bf5048943dae0e893e9f2cf6543286c586624aa92fb81e27ad76c04c4",
+      "tex/sections/09-conclusion.tex": "34c0a941cb9b65dae960d17f3dc23c3a8b9f5769bcc9efa04ad80c92afbf16d2",
+      "tex/sections/10-formalization.tex": "2a768adedfe9edb6e02c4f268ecb5a25118303158276be2c4af844ba7b0dd706"
+    },
+    "check": "recompiled"
+  },
+  "planar-cosine-sums": {
+    "pages": 11,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "195860c2c180458e21dacec3472617f175444c7d35f59abfa394aab01999b8fa",
+      "tex/macros.tex": "f90e2e882a129d4708e0e35d4df0b10abd543606c930f6328e7619f8d3635fef",
+      "tex/main.tex": "30be29806037a23a8d6572aedabbfa95575d82c73527f7fb4c343e76d543c6ed",
+      "tex/references.tex": "6644b80ccaaa51b2dddd934d6897687be026ec094c746f538092fd32dc64807a",
+      "tex/sections/01-extremum.tex": "40e7ace288107819fe963bd2092fd40d10a9ec4cd9bc2eca09a9fa13ba41df47",
+      "tex/sections/02-gradient.tex": "0c9e7d26b35d0f75455c9f78bbecde1177d24c9efe63ac74127ab6927edf9da7",
+      "tex/sections/03-period-lattice.tex": "ad0c7962fd7955f0a85efb3e63eabcfa191805b7c9b484fdeda9960a009a3a8a",
+      "tex/sections/04-two-points.tex": "4cc83bff882d8bace777797ce97f4f9cb102488d17380a1d16eff6b88ba9cdfc",
+      "tex/sections/05-large-class.tex": "516229a240240cd8a22d504897beada87f11758a969336e3e72fbddba5f430be",
+      "tex/sections/06-moments.tex": "129f7fbbecfbfbd50b1e377112fcc727397fde52bf7ff09586a9c90e0ac133de",
+      "tex/sections/07-arithmetic.tex": "5c56ef25fad40e075fb65cef0d3c6aa0fa67d5efb14a11af8aa7bb64e697065f",
+      "tex/sections/08-formalization.tex": "5ae66d7d49521e2daf112820b9b6047c23229adb3f8bfd5edac2ff14d455196a"
+    },
+    "check": "recompiled"
+  },
+  "poisson-hop-counts": {
+    "pages": 24,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "252fe270491f1f1de735dd0c87a71617f919755f4ea2491a31fda48a0348a85c",
+      "tex/macros.tex": "48663ed7be561c45c7f1742dec1a1803c3e6bd7c6b06877f861b10235422b691",
+      "tex/main.tex": "dfaa69db14a4a6c551b6bd3b11a88bf7f7a6c811f11960fed9b492da0860eb29",
+      "tex/sections/barrier.tex": "75091035a3ff824dde37033a2b407023fe362367dd2364480865ab4dc714f477",
+      "tex/sections/exits.tex": "b2d2bfb22d598c9af5d4ba7ae85110f30d87131cb675239b3f217864284be6ae",
+      "tex/sections/geodesics.tex": "7018d67902c454e221f4ff5a13a695b6eef8f803db7a39324d98b9eebf96eb9d",
+      "tex/sections/grid.tex": "f83c934b9d7c41fc3a98aef06d817676faf6b9b72e4893309594e489c33c44e0",
+      "tex/sections/introduction.tex": "80fc64da74454d3ae1ef52a9e03e16d452b548d5b75177acd94a9cbe7a66f01f",
+      "tex/sections/mesh.tex": "1ceffeb973ef9b0ab4824e4b518c431111ece7e1db076e522b232265f6c845b7",
+      "tex/sections/moment.tex": "19de2412e800f294d2825cc1da52297b190067364abbc6103ea52a9b3b95a643",
+      "tex/sections/prescribed.tex": "844a373874d05ac4aa2e76799db3dee2ffc1a164dcc75136d3e0603b18155f30",
+      "tex/sections/rectangle.tex": "df5c8ace90e8a6bb7b946c46ec03431b5c2ce1fdad0251e73a6578db654a493c",
+      "tex/sections/references.tex": "35f2b8d469fd2f6bdd36a1998573484d0099b84c8f28ba70ada94b72a153fbde",
+      "tex/sections/tilt.tex": "75b96d5b011fb656d4eef2e605a88a96bdfae2b1e12c9a6fd8da3b04f9da9f97",
+      "tex/sections/tree.tex": "7362e195ceb3f1fc688635d2d433f3972031b9340c756a1e1e2b60ef304770be"
+    },
+    "check": "recompiled"
+  },
+  "pollock-octahedral-conjecture": {
+    "pages": 15,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "863f88745e008bcf57c90a604971eac97fc9df890e24d3ec51b4ae4f43d1e550",
+      "tex/macros.tex": "31e8526b6879d72bd4bb9025b1aeabe78e97f6cd3808b6ae18a788ce007a03d2",
+      "tex/main.tex": "aaaac0a341e961c26fd507ae2b5b809df318fd0a3a5c71e3a5d20facbb8136ae",
+      "tex/references.tex": "d02b483677c49d018f2f1b493a244bf5d0fb0c9b1484e8cd16acdea789b9e1e0",
+      "tex/sections/01-introduction.tex": "4dc32828c7dd55f6efe855a12a96ca01156b2ab1836f2a88b53458db993b5c67",
+      "tex/sections/02-finite.tex": "01c95e942727b9581dbf6d78ed8513a10783e9e71af5131406fd3047c9d64eb3",
+      "tex/sections/03-regular.tex": "afca07fbf16107395194a16a48f0bb88247095379266922f823ca136178bee13",
+      "tex/sections/04-cover.tex": "81cd92432d2257c82f768b9574819b125654aee722517160945d4de30a55826f",
+      "tex/sections/05-reduction.tex": "a2e7220299467a675d131a96d3d175890ef62ac90f4edde2d050148b475d6fe4",
+      "tex/sections/06-parameters.tex": "0cdd6911ec33a74cae65fb54f30d54f5f89fc3bbe7ff189f59daecf007b15d0e",
+      "tex/sections/07-algorithm.tex": "da6a06d26df54e59d33bceea33bcf85dc61aee081c4e4a9d5700dd10e25d1b54",
+      "tex/sections/08-audit.tex": "b72c696ca77d66570b8ebdf6806f8fa3be3299acd8cd96c914bff70de59bc868",
+      "tex/sections/counts.tex": "20b9086d7f2056d0474a70a8ab30383f38e49b09cd40fd2372b284fef617204f"
+    },
+    "check": "snapshot"
+  },
+  "polynomial-lobe-triangles": {
+    "pages": 22,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "fa749ae0e387ae8859ff86daf4f67784e529e70f2f65fcde5019d39e2cad98f9",
+      "tex/macros.tex": "a97df3fede8305bdfc6284c122220281f7bf53a36bb6d3988a407e06de9f0f0d",
+      "tex/main.tex": "832279b83f0ed19d9d59335b732ecf3c744d5d3276e0bb0249b4ddaebeecbbd7",
+      "tex/references.tex": "89e6d9436de88dd5c7df78be6d9dd6c6633aeb723be8175488217a51f98a124c",
+      "tex/sections/01-problem.tex": "7006dc3f3aae6375f52655b91775ae1b52607c76d30d3b13ec1a27882686c9ab",
+      "tex/sections/02-contact.tex": "20316a899daf0c90d4937a413f9d0f68e167caa7ca890965e854d8b975d04bc2",
+      "tex/sections/03-family.tex": "1b103c9404018b8f981d3537612aeff6aaee37ccba267ea1747a009c745ee561",
+      "tex/sections/04-window.tex": "80a554ece8ebb9690661e1115e56326a8fcc9fe007dad91a316f10ef5c0d768c",
+      "tex/sections/05-logarithms.tex": "c75c4022a6f552329d09427498625005225c30eb955ca815dbc3b2081d94554c",
+      "tex/sections/06-triangles.tex": "17365db86ff230d3dc35955c1bab1cf67360f1f0ab1ecd91e203f7dffa781774",
+      "tex/sections/07-central.tex": "ab27c6c41866252ea9ea01eacdd37d5337ef1826b2bdc354154badabedb62631",
+      "tex/sections/08-cover.tex": "fe8925cd7ae65cd0071659913ed7bedde9db2ab61e4f98bc315c2d79e8267f11",
+      "tex/sections/09-attainment.tex": "db128ea387ef821f60a393157cb78eca00b1fc18bac508569d6cb2c14ac5f7dc",
+      "tex/sections/10-exponents.tex": "a82634e58d4da5cbe9376217fc961eb0891b1169160f44b9d9aa71671c2ce500",
+      "tex/sections/11-scope.tex": "b9782e7d684a7e38725cd53fad3fba16404e5a8099119d8db53d065363df66e6"
+    },
+    "check": "recompiled"
+  },
+  "positive-trace-early-note": {
+    "pages": 4,
+    "entry": "tex/SharpTrace.tex",
+    "files": {
+      "paper.pdf": "8bf0508d3d8e159687ea491cef4a9234d47bef7d4e17d7feaf26daa372caced3",
+      "tex/bookmarks.py": "65db36c9e3c801dbb227ad43f4a2788d22aad42c08cdb7bb333cf850bb8fdd6a",
+      "tex/SharpTrace.tex": "793b5dc70d8c7eb028fc99ec5af746c6074c53e6311a705a25f2b9d107386082"
+    },
+    "check": "recompiled",
+    "after": "tex/bookmarks.py"
+  },
+  "powers-of-two-traces": {
+    "pages": 15,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "e7726b20a8c8fe0f1d185da3554aedb7718f58c30f9743cace32aae15af8aa46",
+      "tex/macros.tex": "c78e554c23101b30dd05e066e819f7d8688b24415dd6c9899b40d813fbfac2be",
+      "tex/main.tex": "04c751f891abe213c1f162285565d266c5c475fa24c76df5f76af7328b050ca0",
+      "tex/references.tex": "a15baddf9eed3e2d6bbd7497e55e6272aed6cb0006dacb79b1c0acf54968c44a",
+      "tex/sections/01-criterion.tex": "ae516910161b78f187186c425aab8e43b8bf8295a7e179c676ecca6d8685bf75",
+      "tex/sections/02-boundedness.tex": "c7160029c959a7509f35f9281d37c4e1d6a8f1f9ebc83ce7ffb3d36e45300051",
+      "tex/sections/03-symmetries.tex": "ef79a8a1ba9b14eeb34d8af482bc70420a046aa6ced61891d400568c7e2d59e8",
+      "tex/sections/04-proof-examples.tex": "8b6c3dede9f8ff33e719cea05e722b395238f93a23d6e43c2aa3f4edada0c513",
+      "tex/sections/05-tests.tex": "e0911eb014627729106ec3563616f25eb24ed3a5d73e0c03c1e56b5c7bf26a97"
+    },
+    "check": "recompiled"
+  },
+  "practical-polygonal-sums": {
+    "pages": 12,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "32cda42fc02cf4bcfe0e115fefa097c460fb254f44c2d150a802de0529563a8c",
+      "tex/conditional.tex": "879882c57afc63b31e722a1b6b341db47b755c732e8cb926471e6b1514dfb5cb",
+      "tex/count.tex": "1d8c111364a3d04fb2b91e2f0dcebd9ffca09a720c1aeda2d840b04e2612f0ec",
+      "tex/finite.tex": "b115cd8e620a6e17dd5c59c7c6f5046d17234f6e0c76231f6917fae9816a1de9",
+      "tex/kernels.tex": "2469279a714425ce3b0e87ca571582da3f0ebf47a7f222cd701aa1bdd807a6f3",
+      "tex/local.tex": "32968b60fd548894cfbf8346016eabdfc79b13143ad08ffa34d411eb5b4953dd",
+      "tex/macros.tex": "7c07c49117056970aaab5f6dd77b472e0221729ef34644b375b59abb2f08abd4",
+      "tex/main.tex": "de2ca2492423414a6bb52e5cca8f1cb77f48184779861473115b4fc689e9558d",
+      "tex/references.tex": "56d1919c8f9529e01b79df3a8e4b540a07e7ee413252b2febb07776fbc4aab2a",
+      "tex/rotation.tex": "50133aaf318d36708979685c8456ad84369a4efc99a5be7b478c0f3a5beb42f3",
+      "tex/split.tex": "ba54b581de77e89bcfb47cbadd63961bb9888b0110872d3ef9b6f4c5f60cf85d"
+    },
+    "check": "recompiled"
+  },
+  "random-plane-wave-fluctuations": {
+    "pages": 14,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "5ccb68178a842794fcbd15f35b3be883cdd230473cf2f8421a6b1e35381f8eb7",
+      "tex/covariance.tex": "9bae7c4f9ed28e473bde5e065e1289de6c1f785f66b22b9cc49b86488add874a",
+      "tex/field.tex": "b279b5d8acb85ef4cae40e88d9bf8fcc898e4f353f4ab691b0924efb7dabc7b9",
+      "tex/fourthmoment.tex": "014e44c9100633a244a0a9bd2e81fde0d58ab588c6c739f51f2d11f5f97e2f33",
+      "tex/introduction.tex": "e8c01165a8342ec87bb7cddceebf0227cb37d780bbdd31a23a959494c49ffb15",
+      "tex/limit.tex": "9244569bf9605194cdb1c7f50981df6f5fcd89d2205b2a4c656d925e4b325dd1",
+      "tex/macros.tex": "e25a727a387ad5e33f85d7f48262d754710c44588f372d86b57c59b31a0d60bc",
+      "tex/main.tex": "dac23441de7be8c0a122c4e1c032c8f42f1f674d6ecd6f1a2017a0874b08eabd",
+      "tex/maximal.tex": "c9775b40b704dac3556da45231ed759a44f79bcc58f831db44d15e90a7fea841",
+      "tex/references.tex": "5a3e2ba0b483bdea769d79ce3cdffc88efd7b79c3df8299a6645599d2b172f3b"
+    },
+    "check": "recompiled"
+  },
+  "record-lattice-triangles": {
+    "pages": 19,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "13e71f4bef56ac4dbd90bac414c8a82a3cdda859099481c2cd8a346e548b26cb",
+      "tex/figures/corner.tex": "50c7290ae802cb8ea0c67a34efd735b2f8fc3431c9b7705e861e6f226614b634",
+      "tex/macros.tex": "11d46c89c06365308558b54facdababdca2aa3a8e67e0e3daeb55e1d3c1a1b60",
+      "tex/main.tex": "924d86d60d1ca6da687ea934c165ed0d7dbd38b25779f2fb8da29d496ce8ff45",
+      "tex/references.tex": "b8c6bd9fb2de4858b88a44410c6545ba38598ef1af103e876ef664c563cf3530",
+      "tex/sections/01-records.tex": "7b6323df8290b499e7ae52d975961c5de7409659db9363c38acf3147a73f9d60",
+      "tex/sections/02-directions.tex": "ee2b8c96c275a9489504c11c7cb0ea5db2f64e4ffffb0ecfebdd8238af3ccac0",
+      "tex/sections/03-rotations.tex": "2ca92b174d0411ad352dc88a980812c5724524212eeb4140755696dfe7425144",
+      "tex/sections/04-estimate.tex": "8e04bea55b01e61783d9829ce0b586f27ccbfc95b3bc2977025e7457f2691cd6",
+      "tex/sections/05-comparison.tex": "79f335981b3d025acd431ad686135c1e54af7c8ac1f5f5f13bb00338d706630f",
+      "tex/sections/06-finite.tex": "afab81e64c7abeeed0099f6b1b40728060398d8b123b03ecdc8a2008e4982313",
+      "tex/sections/07-divisibility.tex": "6a2bacc392820249a1e15bcf474f25434dc66e9c7f4fc8a822259a5236f48974",
+      "tex/sections/07-verification.tex": "0850acae6100a1de8a19b2fc0501eeb7bbf240d19f4b9c708a4e93476e16f090"
+    },
+    "check": "recompiled"
+  },
+  "roots-of-unity-product-limits": {
+    "pages": 17,
+    "entry": "tex/CyclicLimits.tex",
+    "files": {
+      "paper.pdf": "5b91ba5a5d5ec74753367b18972dadffff7a41782dc17a21d3d1e526c56217c8",
+      "tex/CyclicLimits.tex": "669b51cf2a81914d4e66f3730908e31867687f757c2f716d244fe1c369c1d98e"
+    },
+    "check": "recompiled"
+  },
+  "separated-lattice-covers": {
+    "pages": 5,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "42120c92ebc8e4044091568d0cccbdb00bab34ec98e3156fbd64494f807d67a2",
+      "tex/main.tex": "fc29e5da83f69afd407fad2810228efb962b6b290f4a48d5cea6c8688a76b84a"
+    },
+    "check": "recompiled"
+  },
+  "separated-permutation-cycles": {
+    "pages": 13,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "69a3a70c0d8b028b16d8293c783396db34055af7fdf660ead92b310be2f2b2ae",
+      "tex/boundary.tex": "eb3e4e67ab5379c1b0d749f90e51a66e8b5bf40adf61b16723aae4ddac078bfa",
+      "tex/graphs.tex": "b69b704f83352a16796143c5705549be117f6975bc55c730613d36e79f05f4f8",
+      "tex/limits.tex": "eba50393eb0b5d3185b746b0187eae8d5c4627c30e1ca22891bdbd8bb6d9778a",
+      "tex/main.tex": "e88bacbf29a0792d13b15a07b64692adf602181a97eaa8075539b49f4e77539f",
+      "tex/references.tex": "ff3c7533497e1e35286bbcfa3b68700e82631fb715eaa49d68818f70c00f6d08",
+      "tex/tensor.tex": "aeeb9899c1978300148de8f2f7172fcbe7b9a4459fe3859733d2dbbe29a8f869"
+    },
+    "check": "recompiled"
+  },
+  "shifted-mean-curvature": {
+    "pages": 14,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "822e7e94002cf93f812ed068fe11e547d825ba2735b0096e30f21d4b3fef3a93",
+      "tex/affine.tex": "2ffb4495028a670ae0e40ef375a2f8f088ff6460be48eb027ca252109a7f151f",
+      "tex/caps.tex": "1503ceb1bbc9e1d580901243324f9f00e07576016c6752d4a77e8827e8140d6e",
+      "tex/introduction.tex": "77fadaa485a6a12bf00239e9e3c8dcb2a99cced3e860c865a38388bf26263463",
+      "tex/macros.tex": "350244b16bfd29c8b19aacdf4008102361bb38de6a62d4789da3fe58c66f6b0b",
+      "tex/main.tex": "fa0785e66c86c9021257b875327022e59b4dae00a8107340fb1d3d4ab6209580",
+      "tex/reach.tex": "98e4b42569605b010654b77c664bc2ebed7128b9747a2d1fb3ffdfd7bad5fb2a",
+      "tex/references.tex": "eaf67fd01568f81414b48f501d21c77e2821ef560ded175700ed06b01962df4a",
+      "tex/sections.tex": "67a5e04630dedf248e7f953778b70973df85803d5d33401bb91d414c4619f9d1",
+      "tex/shadow.tex": "6a94464c2952a74b29fd70ed498919a1c4ec4fe1f7a36976d3ee48a17856d61f",
+      "tex/weighted.tex": "d79fcc75dc7037c0fe200770827a83a62ce91b7abd4a079496e4a26487439b57"
+    },
+    "check": "recompiled"
+  },
+  "skew-hilbert-norm": {
+    "pages": 10,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "30fa61310b60c30f858269f3c316d3b44150ff855b587ad4ae4bc1f6325ba0c9",
+      "tex/macros.tex": "4843677a278e20d20775169dcf4dd2307e4053e04a7d3bb2b1434ed10d133ea7",
+      "tex/main.tex": "ae48b665e69ca78924912fc347aea97aec41c7d53dd7eac46f5de37a84a9e45f",
+      "tex/references.tex": "c30ca75e8725613a67a9cc9a5e1349c3e89b886e1334dfeaf5b8fcbd5ee42c87",
+      "tex/sections/01-norm-and-moment.tex": "6b39afb7b3b9f8b6190dd178b0f42ee23c8467d1d66dca974529eac652ddc275",
+      "tex/sections/02-lower-bound.tex": "e21b5e62c042fbe34fa97e7c1542931016d250e13625697c73a1a2f816a8c3f4",
+      "tex/sections/03-logarithmic-phase.tex": "8e6675bad274b60f3e2d2a2ff40f13e62efbfbbdbcb6a5a06e701744663ad6a7",
+      "tex/sections/04-verification.tex": "6dd29a6c21a58d01c8b4008fe31f72b490744d4ca00d3573062e44af319eeeb8"
+    },
+    "check": "recompiled"
+  },
+  "small-fibres-and-embeddings": {
+    "pages": 7,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "a5ac276cb07e65ac498dff1cd34283c514b3b53ad0fe38ccbadea7d97f5c3f3c",
+      "tex/main.tex": "b4502d0fc2ce52350176d2dd7c09d33898596633ddf6b02615f5826e537c3202"
+    },
+    "check": "recompiled"
+  },
+  "smooth-renyi-grouping": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "a4aadeb1e8005b58d877e3f35438f23ae05f29d28d9932a360f1121d5e102a1b",
+      "tex/macros.tex": "c78e554c23101b30dd05e066e819f7d8688b24415dd6c9899b40d813fbfac2be",
+      "tex/main.tex": "3bfa0c0f7d0ffb17a1b5f4e53626087a5d77f0c2e450eebd8804e9f721d25143",
+      "tex/references.tex": "d83fa6d0d7a20a6a78c2425b439e79b7c544466d251999bd202c5fd7fd87465a",
+      "tex/sections/01-grouping.tex": "8fa76ebefc96b455dbe211d4160b3139d8e00e3a8d8f39d0b646ec356a651e4b",
+      "tex/sections/02-proof.tex": "488d75fe10cfce00223627d94604eac34618ab25a0157cdabb8207a5b34ce0df",
+      "tex/sections/03-finite-size.tex": "f1b0c9d06a2e37746344320edb1d24014f42115edc177789a57e57668187ae1e",
+      "tex/sections/04-conditional.tex": "159afe2527fa1fb67f2b6b2fa0522037724ed53db718a8da2261566d45114dfb"
+    },
+    "check": "recompiled"
+  },
+  "smooth-selection-of-isometric-embeddings": {
+    "pages": 6,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "66340c3c0b546b4b48dcd8e764498065adf10ed8bf44c7443326d21276b31b9f",
+      "tex/consequences.tex": "54ddaf0338b0ae689bc3a8fd06aa7312e52af1fa82007742d1bdc1cd17119e80",
+      "tex/construction.tex": "95b2a17eebd48049a44447633851099781bf2982d6f3271594c3fb2ed442ffb2",
+      "tex/fixed.tex": "6c47163e3026f7082c15efdc6832771dab14297d3d29c253d9915e5132723f85",
+      "tex/main.tex": "ec2068b9297f2b56e90d98e6821a850d0583b69169a0dfeb709b394a153dc233"
+    },
+    "check": "recompiled"
+  },
+  "smoothing-one-dimensional-actions": {
+    "pages": 7,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "72bab871bf9b7a824545b1551783040a5da376b82f3c0a623085f56c076d8663",
+      "tex/main.tex": "848234d6448234384e915a496fda84030d427e7bc3e7ce94906ab5392bde0c25"
+    },
+    "check": "recompiled"
+  },
+  "smoothing-open-surface-flows": {
+    "pages": 13,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "fda5cfaeedb1bae414786501f4f15ba5910cd86a4c96e188606b812580b0a8e4",
+      "tex/first.tex": "dbd6898b61e85f54135887f940bb4de5c569350003848edf2aee102d062f484e",
+      "tex/higher.tex": "fdc6875a0d8e433a515a0187e3528dffc2efd6415f7778efb55c484732499def",
+      "tex/main.tex": "80f858546c86842c559858866f4aa0eef531a1af43bf1710b8f1b78dc04d1d2f"
+    },
+    "check": "recompiled"
+  },
+  "spherical-conformal-factors": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "68f02bca98ed432625d3817c1f2e21e47b017b22a5b96b8d485e7ce916d8ab40",
+      "tex/checks.tex": "31e68430ab6364a23751cb7596b95628a85cda2fa5a60db1a3a427bf82ea5c0b",
+      "tex/converse.tex": "53a611ca1d6b0ff6c7b9e5d3c4dceac4700bea7f25154d7680d1c3a5bae10c91",
+      "tex/geometry.tex": "4ceafda963b472df2c74734a6984c553fc7a0f83a6218dddf0e619b9f7b4230c",
+      "tex/high.tex": "10815f7d0a995b85d517d50a1d04c3a6b88689ed1d16836bee74a4804be65089",
+      "tex/low.tex": "df24dd9b3308a11454cb7352e0c7cb3460a5f6b78560e903323b1cfa0bf060b7",
+      "tex/main.tex": "d01a5db57af201286f4b7047f693f6d110a2f7630955888279cfc7649a515be5",
+      "tex/references.tex": "ac890a2a452d3f28167476d84f7d42c6c82b8cf07c1b88976149c18ff08adcc2",
+      "tex/tensors.tex": "5fe2f171a85a47513a7c10d487f0606f6a8609dd0ada90fa147de01ba7128619"
+    },
+    "check": "recompiled"
+  },
+  "spirals-and-winders": {
+    "pages": 14,
+    "entry": "tex/Spirals.tex",
+    "files": {
+      "paper.pdf": "a089647f682fc2f9aed2ebf271076a7a6ff4bc54780716df50a5c28bacdfda10",
+      "tex/bookmarks.py": "6fe887f51350a1e6039ad4dc54450813a45fdb4a9741025a691442c81412ea20",
+      "tex/counts.pdf": "b6ef59879daee5922d4e0d637827d8db385e342c45554ad9ff3e94476bce02f3",
+      "tex/cubic.pdf": "5383b2e77eeaea0411a55ba8cefdb2e8c6a67c168ed3ea4d84d2825ee15a9e4e",
+      "tex/curves.pdf": "4d969397ef0515691a1e7ef874f981985fd80fbdd96c72d9571c67e94f8943d0",
+      "tex/Spirals.tex": "6f8ce13799aefd666df737179b4828cdc9cd9ae5fd03265cdb849e74904d8209"
+    },
+    "check": "recompiled",
+    "after": "tex/bookmarks.py"
+  },
+  "symbolic-determinant-zeta-degrees": {
+    "pages": 12,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "a7344bed0794ea932695dd59f7406e2c2f8a95a3537cbaaa488fc6da28fea9a0",
+      "tex/constants.tex": "ba88994a34bc3c4c2963666425f8726334731b865276937b19e4da3d7b251136",
+      "tex/geometric.tex": "c834b6fd9284e113f10460080b9134a6bce4519211e0e0fafcbacffbbdca6e45",
+      "tex/lines.tex": "eb299c979de240f0d1818b54154718ffa1f0583a747f1bc443476ebd6740bb50",
+      "tex/main.tex": "5bf357b0ba2dcc00d17d83118d519ea17e68ed229851505718b14102f4b29796",
+      "tex/problem.tex": "2a588cee63b2e7a1914915cc83ebe6df8e3de1b250848827361456baa15b16db",
+      "tex/quadrics.tex": "f7c2cb96c54b7bdd25959214aa056136f2d83cc360093aa4547ade1fac64b3a4",
+      "tex/references.tex": "62a764dc32fb09ffd74e392a48a607008812d687bfc2852b6f5668d7543e62f7",
+      "tex/slice.tex": "1c52ae9f7bfd248a2a2920ba1c5fdb89fbe44635f3510b94684b4c6768c525d5",
+      "tex/tensors.tex": "ba79aa1e042f3ea01295ef50256a0340c7860fbab74f27a717cbbcac4460065b",
+      "tex/volume.tex": "6d31a6ba5aaaa65f816a93263522114d78afa7b155d78eee4c3965f22ede7272"
+    },
+    "check": "recompiled"
+  },
+  "symmetric-differentials-on-surfaces": {
+    "pages": 8,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "4f18923897106c929b673a662e588e120d83ed990e44b85d24bebaf6acc1ecb3",
+      "tex/main.tex": "ea53a3d9778373024cd2151a0a18aa80ec40052922e441798467f4ce5c0fc0c9"
+    },
+    "check": "recompiled"
+  },
+  "tensor-restriction-over-rings": {
+    "pages": 58,
+    "entry": "tex/SpectralRestriction.tex",
+    "files": {
+      "paper.pdf": "9213850e86ebfa05c637cf08e8f5386caa75160cfd58fe8e2e2a565261458991",
+      "tex/CriticalExample.pdf": "ce34604d03232694213d5072b2e92fbcbb8cb777d22fd04b37353edb43ab5cf8",
+      "tex/SpectralRestriction.tex": "86cd4cd51be7184d43df652f762d005ae2f87f60f061d7400d499c24121bec62",
+      "tex/spectrum_figure.py": "9609835d5ca585dfe8b828770cbaac6cf2cf2a389b7003bf3c3fc63728dea595"
+    },
+    "check": "recompiled"
+  },
+  "ternary-quadratic-density": {
+    "pages": 12,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "083559b89601eef430b7496a59e8007be380d76249f30e06b2b2825d15caa4ec",
+      "tex/bounds.tex": "8edc55453533eaf32c9c6f6ff11b618ec038f72fa644645d5ecd42af46cf77fa",
+      "tex/dyadic.tex": "0f58c144e7ae6edeedd6c2bd5687dde39fd2d01665976aca1df33e34476b428f",
+      "tex/endmatter.tex": "ae5ff5c1339385d0a4a109c5a343e5ca5c76e1f51c3eb2c0fc61cbc3c78d3ac7",
+      "tex/global.tex": "1d6b855bc01ee60c530f311a35c52477bc726214981e4ab11415980e8bc6f6a5",
+      "tex/inverse.tex": "06a088ac4d8434a534556e7ea6d4b4643ae16b151146a3d4d778695d6bede38f",
+      "tex/local.tex": "f3160a0cbebc38a5fecb593555a7c96d8975b8ae978b30796bac1026a02a1982",
+      "tex/macros.tex": "eef980db0d2a946cb0116282a003fe20662364ecb22d511571bec14ee31a8edc",
+      "tex/main.tex": "be7ba50b7ec2840c1cdd61af9ea26c2fa9e2916890ea29be6fd9c6c1ada0e646",
+      "tex/references.tex": "8c7940c9150e51b11bbfa4139b639edf1ab85644145932392b27b4f72de5e575"
+    },
+    "check": "recompiled"
+  },
+  "three-slice-secant-dimensions": {
+    "pages": 18,
+    "entry": "tex/ThreeSliceSecants.tex",
+    "files": {
+      "paper.pdf": "8d29513a0db754dc8a0a7bae56de60c6453f41895cbd024f1722300786b11cc0",
+      "tex/ThreeSliceSecants.tex": "f96b24d3123a6cacd98b01f79d68e9ea96c101e8277f8a2152a6bffd2b5e1617"
+    },
+    "check": "recompiled"
+  },
+  "trace-tilting-inequality": {
+    "pages": 9,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "251342b9dccf4d6d104bf2a60fc0a06810300ac2f1c20f61a3290953e48e6958",
+      "tex/macros.tex": "d3921de8d86290175ca5e8e0d861a1192c909204cb79515d2bf1cc545e2037d3",
+      "tex/main.tex": "04342fa288bd3c5462f127b2af25ee84580adfff9c5f1ae7f314ab13d5b033cf",
+      "tex/references.tex": "82e0a7b8d8415dd64ad7a68acc5f11f69060777a678643d6f5dc17aed0e4b603",
+      "tex/sections/01-statements.tex": "4fe29b3f8325fe149e0bff6a54dbcfdb205d3a272b3937eef1b438705ed6e020",
+      "tex/sections/02-resolvents.tex": "1e9e26ac3ce79cfd6e3f03ed3f17990b6910e10518450fdfdde13b2df1aa0f62",
+      "tex/sections/03-spectral-cutoff.tex": "4facb73ab3fdfbb21595d37d28a7531a141b5edc1c6f39c8d5578d61a6b92230",
+      "tex/sections/04-commutator.tex": "aa227905d2b7360ed52cd6e4c944febced7a8d8b9868f8a982486935a6f0b377",
+      "tex/sections/05-verification.tex": "6ed6f6d7a7d46eaf4422b086ea87331ceef716afa0307e87df6da038959c429d"
+    },
+    "check": "recompiled"
+  },
+  "triangles-of-prescribed-area": {
+    "pages": 8,
+    "entry": "tex/PrescribedArea.tex",
+    "files": {
+      "paper.pdf": "6f460fefda6a26ed5f7ae112496b2743b3f4edbc91b1147fa1f6f425d637d52f",
+      "tex/PrescribedArea.tex": "892c6b0aa22f0d482dfaee5c9d2b950d3de7026e1274c049b567ea78a91455e9"
+    },
+    "check": "recompiled"
+  },
+  "two-variable-laurent-factor": {
+    "pages": 4,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "a9ab0cc2b6ca8b56637e5ddc16093bbaedef3cba924c448aa0468750adbcd3dc",
+      "tex/main.tex": "a818e4ba1f28ff6f1b666facde9a7441abdbcbe6f0c4cfa5f7f3b0a746d43f43"
+    },
+    "check": "recompiled"
+  },
+  "weak-limits-of-elementary-tensors": {
+    "pages": 11,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "6cbdaffd9e03f63f5c13bd9e6015b870605b2ec9b77a213004e0d9588c27533e",
+      "tex/averages.tex": "b0020c19703fff7076862a7450506e4f4d6913368dc2cee2555d480e735ba12c",
+      "tex/closure.tex": "38e6e74fce76481e972d1aea65b5208c66c71884e5fd2e7e6e33ddb194991a37",
+      "tex/cubes.tex": "cb25aaf68d5045f61f63c7131c3bebd16b2c4b334516e55fad71e7f632e8a9a8",
+      "tex/introduction.tex": "a376ce35c487c3620802551fd06e77a9ab712dca79c2be3cc06277a817212f8e",
+      "tex/lp.tex": "e8566552779bd04b76105f7c905a39d31d20ffa02e62b4e7e8e2271b26108fa9",
+      "tex/main.tex": "ac108de8e859cd1c009ad013082397d8eaeb7351a82c740d4be1561ebdba1c17",
+      "tex/operators.tex": "e62bd13c85dd28f68ef4181de7cf0eaec3276ae20833bef725873de6250616dd",
+      "tex/references.tex": "e9398e39fded66d9ebf84e8e3c90ee67293afe3c9b4dbf968b398da73a29deb4",
+      "tex/words.tex": "b82bc1c5e950318c700dfb4c26aa0337e32c35426eaf5940f4c28b975a7f8157"
+    },
+    "check": "recompiled"
+  },
+  "weighted-bernoulli-entropy": {
+    "pages": 27,
+    "entry": "tex/Entropy.tex",
+    "files": {
+      "paper.pdf": "b1c371857358111245f6263f51d1817b22571a72f420e76628c3cf4ff51931f1",
+      "tex/blockflow.pdf": "ad486d3a64dda149d41e1ad9db4579f7d6714be7817c2ca580cd467941e9d80f",
+      "tex/bookmarks.py": "3b6e45eb1b1d913c8d96127633b117ab24eac52ccc409a61d61735a57e8de0a5",
+      "tex/densesums.pdf": "0c137846759afab8c42ad9c08794d9e1fc81ea281794fa0f7bfd84c60b625b6d",
+      "tex/Entropy.tex": "0074467f109e1637318ece87d59f711644822c7722614d3aa6f73a34ffd5a7ae",
+      "tex/sums.pdf": "239555a76573bcda45dd06b2be5aa1af1b1aa3bb7567e54ce7121e91efc2749e"
+    },
+    "check": "recompiled",
+    "after": "tex/bookmarks.py"
+  },
+  "young-diagonal-hooks": {
+    "pages": 4,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "88d4dcd54f735478ad3e75b59ecf8715dfff9c9020586043f95854bd150d934f",
+      "tex/applications.tex": "cec8311e6f99f6aeed95a5c62b3c4bc53dce6340f96cddff7d389e046cc04ff5",
+      "tex/balance.tex": "ef4dbb7c38f9ebbbd4fe1ad45a89f0ac665f8ec186f0f4c32d073161eef0017e",
+      "tex/introduction.tex": "0211571f60a5bea848fca68bbf492c879a022a28b7bdc1ed04c7e99a01538df5",
+      "tex/macros.tex": "de1c29b07754fcaa2cdbfc16f04a110cd80c8c19b65671b11f7feb1a37f460d6",
+      "tex/main.tex": "2e1ccaa7c197ae451a25d2bed69a59d41d1bbeb31ce1caf743f25cb5e282738a",
+      "tex/references.tex": "b7072681e61797e0096091e08cbaa1751f4df3c466e668cc7c6b0b557f23e50e"
+    },
+    "check": "recompiled"
+  },
+  "young-extension-counts": {
+    "pages": 20,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "8d311a28096f7bca5fd242666551936d5ff32ca18a245aa6281d1d36ce4cf27e",
+      "tex/applications.tex": "88557376a0e11f6f1378f9c91cf20d6d80a163d6504317a2c0e3b301c27852f1",
+      "tex/binary.tex": "d9c8d7484cf1aaf8ae9d2ada4b5628d07270cda03b9c60028f8523a498b6cf60",
+      "tex/core.tex": "f3fe4494515214b8be0449967167526e2c801f2ab80c806421efba0eb7b6a3bd",
+      "tex/dilations.tex": "46c3008464a1d2724eafa02eb62d45dc8f20b44052b95bc0a46c43e187bf3a87",
+      "tex/independence.tex": "a0d218d09b07291a8209326f94d492659a4876e0a8b754748d7f4bf5f2a36a6e",
+      "tex/largeScales.tex": "2c47cfa06a4cee2f4be9009f94a1489e6ab89d9f764bf4bfa01dae03d3864a3b",
+      "tex/main.tex": "79d939ecc8faef2f335f60235bf2dc7787ea85f01119d44a1fad9fc5c1137f14",
+      "tex/obstruction.tex": "7f8acd31d6ba73def1c553b631a319ecd4bbec9e1a0035cebcd5fa90623fdcff",
+      "tex/operators.tex": "6e2605ff07453f7165d8e53035eae1e0b86f3da686c774fd04d98888c50a7c5d",
+      "tex/references.tex": "ed4be7e76ed71a4eabb63b862c8183c88cd0f031f5ae55ada1239da0c5037511",
+      "tex/tests.tex": "5c83eadbe62a94af76e0564ec16daadf1817f1f85d1db9c0e52ad0b21778fe18"
+    },
+    "check": "recompiled"
+  },
+  "young-schur-maxima": {
+    "pages": 16,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "416ded5bda0693bd0eab84d70812cd67f69740082f4759fc314e7e8c6065de66",
+      "tex/boundary.tex": "3149b9ffdb3c8a67f6f8620dc685dc5120e2f4734e24d2bf5c2ca780f5e4357a",
+      "tex/construction.tex": "34e1d1cbef9a782704cdedce7a91466f25da989d1fd831c541a62441b0609c6b",
+      "tex/energy.tex": "ee9b1ca6d3676eca6cf20b972dc5d7030ee959b6b2c29705e76cd0bca9cdf802",
+      "tex/evaluation.tex": "fd7ea0c56efd86ab01639168d55cc794e1b3647b3d1a949847de7889989e5470",
+      "tex/introduction.tex": "da0fa8169ec06fcbcbd0dddfab43f33e6e6e88c864e4c457e02cdbf481503269",
+      "tex/macros.tex": "cc2a3592e7ea03ad2535018b5d38dbec7dd3e72b602c2177d7fbcdbd2a43cb89",
+      "tex/main.tex": "5e3ce69f0401fec71a2e48e83a3184464a207a2cc34204fd8ce724898794f1a8",
+      "tex/maxima.tex": "6e4204acdc455ad7b54472f8f58e7d7b386bc003a40139f91587721d58863e0c",
+      "tex/references.tex": "871b14e6b55210d6a3dd3cd6d608a91d24dee699fd91861386e981fd3741829d",
+      "tex/rounding.tex": "25816282824abc2ff9cb36fea2b312dd84b8149dbeaf78c2e6d450fbf134f922",
+      "tex/words.tex": "3e209937103b877f056aa855aa4ba8061c8f50298c3978df93a74a7b0e951f52"
+    },
+    "check": "recompiled"
+  }
+}

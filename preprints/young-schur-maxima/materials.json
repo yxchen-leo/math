@@ -1,0 +1,46 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Young 图与 Schur 图的最大维数",
+      "bytes": 5406,
+      "sha256": "5f9e055b3ff886159e8529dfcb3833fa72c48ff36759fb429966c783989dcc30"
+    }
+  ],
+  "index": "0efdcbe26086f2f47a9485e431a98d017bf9f9a9c1c7a9f9c19811203621c1a0",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "9d8fc5af4f3ac4ea3f748331c2f83740d53c85cd5df6d254bb95d4e4c275acb4",
+    "lean": 7,
+    "module_headers": 0,
+    "bytes": 32267,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "07ffd6f391b76d1b191cf4a14d037b6e9ef93cc3b655fe750f6e61059c4f68b6",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/DiagramHooks.lean": "c8076a3967e6f8c6a4b7f5e326e88416ccc1f7f63da77f14d5635782174a5543",
+      "lean/DoubleHooks.lean": "a88d2e167b11e17c7a4d407a67a81781b6cc551a9d57923fbb0ab2e04af88e3a",
+      "lean/DoubledDiagrams.lean": "1e2de1542a234e291a3c59af9fd8acc1c4e922f0c6cbb0f4b57092fcb561fef2",
+      "lean/FrobeniusBalance.lean": "aa80341644593e48953607eb9019cd64c8803ef7d0f877a1b3c68d8f732a6c04",
+      "lean/LimitTransfer.lean": "735b9c99c1e0fd5dd79b4e955b793cfab50d7c49afd8d4d29f3af177a2af6a56",
+      "lean/OrdinaryLevel.lean": "672cc29b8e0e39b7b6b8227d65eee9e49496bb8d80c2a3ab965f2e3ed02e5c1f",
+      "lean/SchurLevel.lean": "2eb7fc34ace6d6981e5751518b7fd7b3bbd951ed44efd4f3ef040cf7fa1461e6",
+      "verification/LICENSE-upstream.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/arb_crosscheck.py": "5c1661d2366a144ff41ffe506c2d54714c259118640b644b84dc475579fa9894",
+      "computations/constants.py": "079163bc16ba298918f8d203c943c33de50d274326a9d93baf949f1d15ffd1be",
+      "verification/check_hooks.py": "8f7875649deb4e3b873a18cd758fef760ce52b0905cdc6218521687cf403ae02",
+      "verification/check_windows.py": "6300b884ed8613dcdeb25546a21665771b9964e6437c5a1a30eb41b0f2ad8358",
+      "verification/check_words.py": "5e790cd5775f312f0fbc8312408ff3b91606c25e9f1a84dd60c06bf4a0198b10"
+    },
+    "packed": {}
+  },
+  "guide": "f50549d77ce9854eb37f0e240f02a01efa01b08bc991d2e866000b53a8ad9539"
+}

@@ -1,0 +1,31 @@
+\section{Completion of the entropy estimate}\label{s:finish}
+
+To prove \eqref{e:target} we choose the largest admissible power
+of two in the projection. This keeps the exceptional volume small
+while leaving enough disjoint groups of bits for the first term
+of \eqref{e:project}.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} for $\log n>250$]
+Put $L=\log n$ and take the largest power of two $m$ with $22m\le s_1(n)$.
+Then $m\ge2$ and
+\[
+ m\le\frac{15n}{44L}<\frac n{600},
+ \qquad n<\frac{88}{15}m L.
+\]
+For the strict inequality on the right use $s_1(n)<44m$ and integrality of $44m$.
+For $L\ge250$, $\log((88/15)L)\le4L/125$, as is seen at $250$ and then by comparing derivatives. Thus $\log m>(121/125)L$ and
+\[
+ m\left(\tfrac12\log m-18\right)>
+ \tfrac{103}{250}m L>\tfrac7{100} n.
+\]
+For $r=\fl{n/(24m)}$ we have $2mr>n/12-2m\ge 2n/25$.
+Propositions~\ref{p:projection} and~\ref{p:exception} give
+\[
+ \cc_s\le 2\ee^{-7n/100}\le 2^{-n/10}\ee^{-n/20000},
+\]
+using $\log 2<0.694$ and $n>2000$.
+By \eqref{e:jensen} this gives $H(Y_s\mid V)\ge n/10$.
+Reflection gives $H(Y_s\mid X)=H(Y_s\mid V)$, and conditioning
+cannot increase entropy. Thus \eqref{e:main} holds for all
+$s\ge s_1(n)$ in this range.
+\end{proof}

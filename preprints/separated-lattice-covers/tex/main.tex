@@ -1,0 +1,401 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.00in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Sublinear bounds for separated covers of integer lattices},
+ pdfsubject={Partial result on MathOverflow 37529}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\title[Separated covers of integer lattices]{Sublinear bounds for separated covers\\ of integer lattices}
+\date{Partial result for independent review, 21 December 2026}
+\begin{abstract}
+For an integer $r\ge1$, consider covers of the integer lattice of rank $k$
+by families of bounded sets, with distinct sets of the same family
+at $\ell_1$ distance greater than $r$. We give a bound of order
+$(kr)^{2/3}(\log(2k))^{1/3}$ on the number of families. At fixed $r$
+the diameters in this construction are $O_r(k^{5/3}(\log k)^{1/3})$.
+We use a collection of orthogonal sign bases indexed by linearized
+polynomials over a finite field. Its Gram matrix, after subtracting a
+scalar matrix and rescaling, has a bounded inverse over the reals and a
+small image modulo a power of two. We also prove that the exponent $2/3$
+is optimal for one specific first-moment estimate. The question of a
+bound independent of $k$ remains open here.
+\end{abstract}
+\maketitle
+
+\section{The covering problem}
+Write $Q_r(k)$ for the least positive integer $q$ such that one can
+color $\ZZ^k$ with $q$ colors so that each monochromatic component for
+steps of $\ell_1$ length at most $r$ has diameter at most $D$, with a
+common finite $D$. Taking these components as sets gives the cover in
+MathOverflow 37529 \cite{mo}. Conversely, assigning each point to any
+covering set and using its family as color works, since two points of
+the same color within distance $r$ must have chosen the same set.
+For a required separation $\lambda>1$ the relevant value is
+$r=\lceil\lambda\rceil-1$. The question asks whether $Q_r(k)$ stays
+bounded as $k$ varies for each fixed $r$. See also Dranishnikov and
+Sapir \cite{ds}, who use a dimension convention that counts one less
+than the number of colors.
+
+For $r=1$, parity of the sum of coordinates gives two colors.
+In general $k+1$ colors suffice. Divide every integer coordinate line
+into periods of $(k+1)r$ sites. For each of the $k+1$ colors, forbid
+a distinct block of $r$ consecutive residues at the same place in all
+coordinates. Each point has at most $k$ forbidden colors. In a
+monochromatic component each coordinate is trapped between successive
+forbidden blocks. Our main estimate improves the dependence on $k$
+when $r$ is small compared with $\sqrt{k/\log(2k)}$.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that, for all integers $k,r\ge1$,
+\[
+ Q_r(k)\le \min\{k+1,\ C(kr)^{2/3}(\log(2k))^{1/3}\}.
+\]
+For fixed $r$ and all sufficiently large $k$, the second bound is
+achieved with diameter at most $C' r^{2/3} k^{5/3}(\log(2k))^{1/3}$,
+where $C'$ is absolute.
+\end{theorem}
+
+Here and below $\log$ denotes the natural logarithm. The proof starts
+with an integer change of coordinates. Its rows impose cuts at
+congruent offsets, one cut per color and row. The gain comes from
+counting how few residue vectors can occur simultaneously in all rows.
+Section~\ref{tensor} gives a first implementation by a tensor power.
+The sharper bound uses a rectangular array of signs to produce a
+square integer matrix with different behavior over $\RR$ and modulo
+an integer. The final sections describe the limits of the counting
+argument and an independent local restriction on arbitrary covers.
+
+\section{Periodic cuts and an image count}
+Let $A$ be a nonsingular $N$ by $N$ integer matrix with
+$\abs{A_{ij}}\le B$, where $B\ge1$ is an integer. For $M>Br$ put
+\[
+ w=Br,\qquad
+ \mathcal C_M(A)=\{Ax\bmod M:x\in\ZZ^N\},\qquad
+ R_M(A)=|\mathcal C_M(A)|.
+\]
+For an integer $a$, we use the least nonnegative residue $[a]_M$.
+
+\begin{lemma}\label{cuts}
+Suppose there are offsets $b_1,\ldots,b_N$ such that each word
+$u\in\mathcal C_M(A)$ satisfies
+\begin{equation}\label{hit}
+ \#\{j:[u_j-b_j]_M<w\}<q.
+\end{equation}
+Then $Q_r(k)\le q$ for $1\le k\le N$. The diameter bound
+$N\,\norm{A^{-1}}_{2\to2}\,(qM-w-1)$ suffices.
+A sufficient condition for the offsets, for $1\le q\le N$, is
+\begin{equation}\label{test}
+ R_M(A)\binom Nq\left(\frac{w}{M}\right)^q<1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to color $\ZZ^N$, since we can restrict to the isometric
+copy of $\ZZ^k$ obtained by appending zeros. Set $T=qM$ and $y=Ax$.
+Declare color $c\in\{0,\ldots,q-1\}$ forbidden at $x$ if
+\[
+ [y_j-b_j-cM]_T<w
+ \quad\text{for some }1\le j\le N.
+\]
+A row forbids at most one color. It forbids one precisely when that
+row is counted in \eqref{hit}. Use the first color still available.
+
+A step of length at most $r$ changes each $y_j$ by at most $w$.
+The allowed intervals for a fixed row and color have $T-w$ integer
+sites each. To pass from one to another takes a change of at least
+$w+1$. Thus throughout a component the range of each $y_j$ has
+diameter at most $T-w-1$. For two points in it,
+\[
+ \norm{x-x'}_1\le\sqrt N\,\norm{A^{-1}}_{2\to2}\,\norm{y-y'}_2
+ \le N\,\norm{A^{-1}}_{2\to2}\,(T-w-1).
+\]
+For the existence of offsets, take them independently and uniformly
+modulo $M$. For a fixed word, any specified $q$ rows are counted with
+probability $(w/M)^q$. The expected number of pairs consisting of a
+word and such a set of rows is the left side of \eqref{test}.
+\end{proof}
+
+A convenient consequence of $\binom Nq\le(eN/q)^q$ is that we
+can always take
+\begin{equation}\label{soft}
+ q=\left\lceil e^2 Nw/M+\log R_M(A)+1\right\rceil.
+\end{equation}
+If this exceeds $N$, every vector of offsets works. Otherwise the
+left side of \eqref{test} is at most $R_M(A)e^{-q}<1$.
+
+\section{A tensor product and a small explicit cover}\label{tensor}
+For $N=2^m$ let $H_m$ be the $m$-fold tensor power of
+$\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$.
+Integral invertible row and column operations on this two-by-two
+factor give $\operatorname{diag}(1,2)$. Tensoring the two changes of
+basis gives integral invertible operations in rank $N$. Hence
+\[
+ \log_2 R_{2^\ell}(H_m)=
+ \sum_{i=0}^m\binom mi(\ell-i)_+.
+\]
+For any $p>0$ the inequality $u_+\le 2^{pu}/(ep\log 2)$ bounds this
+sum by $2^{p\ell}(1+2^{-p})^m/(ep\log 2)$.
+Taking $p=7/4$ and $\ell=\lceil(1-\alpha)m\rceil$, where
+\[
+ \alpha=\frac{\log_2(1+2^p)}{1+p}<0.773,
+\]
+balances the two contributions in \eqref{soft} for fixed $r$.
+This gives $Q_r(k)=O_r(k^\alpha)$ by taking $N$ the next power
+of two. We improve this exponent in the next section.
+
+For an explicit example take $m=4$, $r=2$, $M=4$. Index rows and
+columns by binary four-tuples, so $H_4(u,v)=(-1)^{u\cdot v}$.
+Set
+\[
+ b_u=2(u_1u_2+u_3u_4\bmod 2).
+\]
+For any integer input, $(H_4x)_u$ modulo four is a constant plus
+twice a binary linear form in $u$. The forbidden condition
+$[(H_4x)_u-b_u]_4<2$ asks for equality of the indicated quadratic
+form and an affine Boolean form. They agree on either six or ten
+inputs. Indeed the sum of the sign of their difference factors
+into two sums of the form
+$\sum_{a,b\in\{0,1\}}(-1)^{ab+ca+db}=2(-1)^{cd}$, up to an overall
+sign. Lemma~\ref{cuts} therefore gives $Q_2(16)\le11$.
+As $H_4H_4^{\tr}=16I$, the resulting component diameter is at most
+$16(44-2-1)/4=164$.
+
+\section{A matrix made from orthogonal bases}
+The following construction gives both a small entry bound and a
+factorization through a much smaller module after reduction. No
+assumption of invertibility in the residue ring is needed.
+
+\begin{proposition}\label{matrix}
+Let $s\ge4$ be a power of two, $d=s^2$, $2\le L\le s^2$ and $N=Ld$.
+There is a nonsingular symmetric integer matrix $A$ of size $N$ with
+\[
+  \max_{i,j}|A_{ij}|\le2,\qquad \norm{A^{-1}}_{2\to2}=1/s,\qquad
+  R_s(A)\le s^d.
+\]
+If $L\le s$, the entry bound can be taken to be one.
+\end{proposition}
+
+\begin{proof}
+Let $F$ be the field of $s$ elements and choose a nontrivial additive
+character $\chi:F\to\{1,-1\}$. Choose $L$ distinct pairs $(a,b)\in F^2$,
+all with $b=0$ when $L\le s$. For each pair take the $d$ rows
+\[
+ v_{a,b,c,e}(x,y)=\chi\big((ax+bx^2)y+cx+ey\big),\qquad
+ (c,e)\in F^2,\quad(x,y)\in F^2.
+\]
+For a fixed pair the rows are orthogonal sign vectors by character
+orthogonality. If the two pairs differ, use $a',b',c',e'$ for the
+parameter differences in a scalar product. Summing first over $y$
+gives
+\[
+ s\sum_{x:\,a'x+b'x^2+e'=0}\chi(c'x).
+\]
+There are at most two roots since $(a',b')\ne(0,0)$, and at most
+one when $b'=0$. These scalar products are multiples of $s$.
+
+Stack the rows into an $N$ by $d$ matrix $V$. We claim that
+\[
+ A=\frac{VV^{\tr}}s-sI_N
+\]
+has all the stated properties. Its diagonal blocks vanish. The
+other blocks are integral with the required entry bounds by the
+preceding calculation. Each block of $d$ rows is an orthogonal
+basis scaled by $\sqrt d$, so $V^{\tr}V=Ld I_d$. The two eigenvalues
+of $A$ are $(L-1)s$ on the image of $V$ and $-s$ on its orthogonal
+complement.
+
+Finally $A+sI_N$ is an \emph{integer} matrix of real rank $d$.
+Its image on $\ZZ^N$ is a free abelian group of rank $d$, hence is
+generated by $d$ vectors. Reducing those generators modulo $s$ gives
+at most $s^d$ possible sums, proving the last claim. This argument
+avoids division by $s$ in the residue ring.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $h=\log(2k)$. It suffices to treat large $k$ with
+$r\le\sqrt{k/h}$, since otherwise the elementary $k+1$ bound
+suffices after adjusting the absolute constant. Take $s$ to be the
+smallest power of two at least $(kr/h)^{1/3}$. Then
+\[
+ (kr/h)^{1/3}\le s<2(kr/h)^{1/3},\qquad
+ s^2\le 4k/h,\qquad s^4\ge k
+\]
+for large $k$, uniformly in this range. Hence $s\ge4$ and
+$L=\lceil k/s^2\rceil$ lies between $2$ and $s^2$.
+In particular $k\le N=Ls^2\le 2k$.
+If $s\le 2r$, then $k\le8r^2h$. In this range the elementary
+bound already has the claimed order.
+
+For $s>2r$ apply Proposition~\ref{matrix} and Lemma~\ref{cuts} with
+$M=s$, $B=2$. Equation~\eqref{soft} gives a cover using
+\[
+ q\le 2e^2 Nr/s+s^2\log s+2
+       \ll (kr)^{2/3}h^{1/3}
+\]
+colors. The diameter bound is less than $Nq$ by the inverse norm
+estimate. For each fixed $r$, this last construction applies for all
+sufficiently large $k$.
+\end{proof}
+
+\section{A limitation of the first-moment test}
+
+There is a cost to counting every residue word with the same
+probability bound. A minor estimate shows that the power $2/3$ in
+Theorem~\ref{main} cannot be reduced by merely finding a matrix with
+a smaller residue image in \eqref{test}.
+
+\begin{proposition}\label{limit}
+If \eqref{test} holds with the hypotheses of Lemma~\ref{cuts}, then
+\[
+ q\ge c\min\{N,(Nr)^{2/3}\}
+\]
+for an absolute constant $c>0$. This is a necessary condition on
+the test alone.
+\end{proposition}
+\begin{proof}
+Write $a=M/B>r$. For $1\le m\le N$ choose a nonsingular $m$ by $m$
+minor $U$. The image of $U$ modulo $M$ has size at least
+$M^m/|\det U|$, since the index of $U\ZZ^m+M\ZZ^m$ in $\ZZ^m$ is
+at most $|\det U|$. Restricting input coordinates and projecting
+output coordinates shows that $R_M(A)$ is at least this large.
+Hadamard's inequality gives
+\[
+ R_M(A)\ge (a/\sqrt m)^m.
+\]
+On the other hand, $\binom Nq\ge(N/q)^q$ in \eqref{test} gives
+\begin{equation}\label{both}
+ m\log(a/\sqrt m)\le\log R_M(A)<q\log(qa/(Nr)).
+\end{equation}
+In particular $q>Nr/a$. This suffices if $a<2$. For
+$2\le a\le2\sqrt N$ set $m=\lfloor a^2/4\rfloor\ge a^2/8$.
+Using $\log z\le z^2$ for $z>0$ yields
+\[
+ (a^2/8)\log2 < q^3 a^2/(Nr)^2.
+\]
+If $a>2\sqrt N$, take $m=N$. Write $t=q/N$, $b=a/\sqrt N>2$ and
+$u=r/\sqrt N$. Dividing \eqref{both} by $N$ gives
+$(1-t)\log b<t\log(t/u)\le t^3/u^2$. Either $t\ge1/2$ or
+$t^3>u^2(\log2)/2$. Both give the stated bound.
+\end{proof}
+
+The estimate does not apply to specially chosen offsets verified
+directly by \eqref{hit}. In particular, it gives no lower bound on
+$Q_r(k)$ for arbitrary covers.
+
+\section{A local necessary condition for any coloring}
+Here is a separate constraint at $r\ge2$. Restrict a $q$-coloring
+to a Boolean cube on any set of coordinates and take its monochromatic
+components for Hamming steps of length at most two, inside the cube.
+For each such component $C$ let $J_C$ be the set of coordinates
+constant on $C$, and let $P_C$ be the smallest face containing $C$.
+Thus $P_C$ is obtained by prescribing the bits in $J_C$.
+
+\begin{proposition}\label{local}
+Every vertex $x$ belongs to a face $P_C$ with
+$|J_C|\le(q-1)^2$. In addition, for $X$ uniformly distributed on
+the cube and $C(X)$ its component,
+$\EE |J_{C(X)}|\le q-1$.
+\end{proposition}
+
+\begin{proof}
+Write $C^i$ for the copy of $C$ with bit $i$ flipped. For fixed
+$C$ the sets $C$ and $C^i$ for $i\in J_C$ are pairwise disjoint.
+Their union lies in the radius-one neighborhood of $C$. For
+different components of the same color these neighborhoods are
+disjoint, since otherwise two vertices of the same color are at
+distance at most two. Hence for any probability measure $\mu$,
+\[
+ \sum_C\sum_{i\in J_C}\mu(C^i)\le q-1.
+\]
+The uniform choice gives the second assertion. For the first, fix
+$x$ and let $m=\min\{|J_C|:x\in P_C\}$. The minimum exists because
+$C(x)$ qualifies. Suppose $m\ge1$ and choose bits independently,
+with odds $1/\sqrt m$ of disagreement with $x$ in each bit.
+If $x\in P_C$, every fixed bit agrees with $x$, so
+$\sum_{i\in J_C}\mu(C^i)=|J_C|\mu(C)/\sqrt m\ge\sqrt m\,\mu(C)$.
+Otherwise at least one fixed bit disagrees and its flip alone has
+measure $\sqrt m\,\mu(C)$. Summing gives $\sqrt m\le q-1$.
+\end{proof}
+
+The component whose hull covers $x$ need not contain $x$. In
+particular the proposition controls neither the diameter of that
+component in a larger box nor the number of colors as $k$ grows.
+
+\section{Finite checks and scope}
+The table applies Proposition~\ref{matrix} with $r=2$.
+Here $L=N/s^2\le s$ so $w=2$. Each displayed value of $q$ passes
+the integer inequality
+\[
+ \binom Nq 2^q s^{s^2}<s^q .
+\]
+The choices are upper bounds only.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Input rank $k$ & Extended rank $N$ & Field order $s$ & Colors $q$\\
+\midrule
+512&512&8&333\\
+1\,024&1\,024&16&661\\
+4\,096&4\,096&16&1\,672\\
+10\,000&10\,240&32&3\,693\\
+16\,384&16\,384&32&4\,876\\
+32\,768&32\,768&32&7\,739\\
+65\,536&65\,536&64&15\,132\\
+131\,072&131\,072&64&22\,047\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying \texttt{checks/frames.py} enumerates the $64$
+words for the explicit Walsh cover, with $32$ words giving each
+of the two hit counts. It checks the root formula for the sign
+bases over fields of orders $4,8,16$, also computing the original
+double sums for orders $4$ and $8$. For the displayed first-moment
+bounds the script uses logarithms only to locate candidates, followed
+by exact integer comparisons. None of the asymptotic claims uses
+these finite checks.
+
+The construction separates two issues in \cite{mo}. The real inverse
+controls the diameters, which may vary with the rank. The residue
+image controls a sufficient number of colors, which still increases
+with rank. The estimates neither give a constant palette nor rule
+out its existence.
+
+\subsection*{Context}
+The Left to Solve discussion \cite{board} includes a diameter
+obstruction by \texttt{DTitovAI} (note 1823477), work on families
+of parallelotopes by \texttt{mariebks} (notes 2609767 and 2609838)
+and finite reformulations by \texttt{mariebks} and \texttt{vavo}
+(notes 2610074 and 2623775). The bounds here concern a growing number
+of colors. No claim of priority or formal verification is made.
+
+\begin{thebibliography}{9}
+\bibitem{ds} A.~Dranishnikov and M.~Sapir,
+\emph{On the dimension growth of groups}, revised preprint,
+\href{https://arxiv.org/abs/1008.3868}{arXiv:1008.3868}, Section 3.
+\bibitem{mo}\emph{Covers of $\ZZ^k$},
+\href{https://mathoverflow.net/questions/37529}{MathOverflow question 37529}.
+\bibitem{board}\emph{Covers of $\ZZ^k$},
+\href{https://lefttosolve.com/p/mo-37529}{Left to Solve, mo-37529},
+discussion consulted 21 December 2026.
+\end{thebibliography}
+\end{document}

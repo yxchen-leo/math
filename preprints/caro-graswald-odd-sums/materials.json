@@ -1,0 +1,49 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "The sharp sum of the largest arithmetic and geometric means",
+      "bytes": 5280,
+      "sha256": "684eabbbd153639be1906fb3e4142b2d2871fd8cef8bab84c00412311bd4f4bd"
+    },
+    {
+      "file": "02.md",
+      "title": "两个均值矩阵的奇数项最大和",
+      "bytes": 4877,
+      "sha256": "2e6c88413d90296fb702b566fc63718ab2f6e30cbb3e7da3d6c9b65609245dd6"
+    },
+    {
+      "file": "03.md",
+      "title": "任意奇数选项的锐界与全部取等向量",
+      "bytes": 4437,
+      "sha256": "201b5d88152802266fd1a1dd80ddc13e689d09e15c717162648b2ec68ccfc605"
+    }
+  ],
+  "index": "277b112dc7fd45a67681b9b4a1aebb2352739398e5f84525b469580c6b569abf",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "0e715d37373ba4134d0b18723c9f9583afcb4d4cefe9a7872f97d4cd7d694fe4",
+    "lean": 3,
+    "module_headers": 2,
+    "bytes": 24640,
+    "imports": [
+      "OMAStatements.S_caro_graswald_sharp_mean_sums"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "Hiphex",
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "953019e4a2c34d46f77cfbb76ea3a10f8e25a18982851ad4780ef389f7544c7c",
+      "lean/CheckSharpMeans.lean": "a40467698b7d2d0f435cceb7e134f5cd0d48beb8c8a7d574765acc46ddfc63c8",
+      "lean/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lean/Math/Library/Analysis/SharpMeans.lean": "9abb1f06d5e1f609d7fe267194fdcfacef2f2db630813e6351006da3808e0e8d",
+      "lean/NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/proofs/caro-graswald-sharp-mean-sums.lean": "3319c3aa3ecc217837e58ebe36dc87cebb895480582475788f14b7aba99264e2"
+    }
+  },
+  "guide": "c1ef3cdb13a802cf719567dc178d8f6e9945b3edde4f0691cbe4d04b9f6e28a4"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "exact-powers-on-pointed-curves",
+  "title": "Counting exact powers on pointed curves",
+  "short_title": "Counting exact powers on curves",
+  "area": "AlgebraicGeometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For g ≥ 2 and m ≥ 3 dividing 2g, the paper gives a positive coefficient formula for maps on a general pointed complex curve with a prescribed fibre and 3g further branch points of index m + 1.",
+  "summary_zh": "设 g ≥ 2、m ≥ 3 且 m 整除 2g。对一般带标记复曲线，给出具有指定纤维和另外 3g 个指数为 m + 1 的分歧点的映射计数公式，并证明正性。",
+  "coverage": "推广到任意亏格仍保留一般曲线这一限制，不能据此去掉原问题的全称量词。",
+  "references": {
+    "problem": "MO 293768 · higher genus"
+  },
+  "byline": "unlisted",
+  "related": [
+    "genus-two-sixteen-sheeted-covers"
+  ],
+  "source": {
+    "local_paper": "preprints/exact-powers-on-pointed-curves/paper.pdf",
+    "local_source": "preprints/exact-powers-on-pointed-curves/tex/main.tex",
+    "pages": 7,
+    "paper_sha256": "5ddd69ba4ff8960d62fe612921ee08f65384d3108d80c22247a157be4cd6fb33",
+    "materials": "preprints/exact-powers-on-pointed-curves/materials.json"
+  }
+}

@@ -1,0 +1,27 @@
+Parameter-free traces on finitely generated multiplicative monoids
+Version 1.2.0
+
+Copyright 2026 Chen Yanxi for the new material.
+
+The original Lean code, Python programs, build and verification scripts,
+and workflow are licensed under the Apache License, Version 2.0. See LICENSE.
+The manuscript, including its TeX sources, any figures and the PDF, is
+excluded from the software license. Copyright 2026 Chen Yanxi.
+All rights reserved for the manuscript.
+
+The first paper build script adapted Chen Yanxi's earlier Apache-2.0 software
+from planar-cosine-sums, with the output name and source date changed.
+The build and verification tools in v1.2.0 adapt scripts from
+trace-tilting-inequality, copyright 2026 Chen Yanxi, Apache-2.0.
+Mathlib is a separately licensed external dependency and is not bundled.
+
+This project adapts source code from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The upstream notice is reproduced in lean/UPSTREAM-NOTICE.txt and describes
+the original distribution. Contributor credits and changes are given in
+the Lean modules and docs/contributions.md.
+
+The v1.2.0 port generalizes the boundedness proof and adds a proof with
+complex parameters, the unit equation and the exponent maps. Sources
+adapted include the statement by deepqntm and proof by yxchen-leo.
+See verification/provenance.json for their revisions and upstream hashes.

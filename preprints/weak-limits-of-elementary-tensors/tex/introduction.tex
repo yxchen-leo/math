@@ -1,0 +1,87 @@
+\section{The sequential question}
+
+Let $\K$ be $\R$ or $\C$. All duals consist of continuous linear
+functionals. Given Banach spaces $X,Y$ write $X\pt Y$ for the completion
+of their algebraic tensor product in the norm
+\[
+ \norm w_\pi=\inf\left\{\sum_i\norm{x_i}\norm{y_i}:
+       w=\sum_i x_i\otimes y_i\right\}.
+\]
+Its continuous dual consists of all bounded bilinear forms on $X\times Y$.
+Rodr\'iguez and Rueda Zoca \cite[Question 3.9]{rz} asked whether weakly
+null $x_k$ and $y_k$ must have weakly null products whenever the sequence
+of products converges weakly. Onur Oktay \cite{mo} phrased the question
+in terms of bilinear forms. The distinction from weak Cauchy convergence
+is essential. The limit must be represented by an element of the
+completed product.
+
+\begin{theorem}\label{thm:main}
+There exists a separable reflexive Banach space $E$ with weakly null
+unit vectors $f_k\in E^*$ and $x_k\in E$ such that
+\[
+ f_k(x_k)=1,\qquad f_k\otimes x_k\wto z\quad\text{in }E^*\pt E,
+ \qquad \norm z_\pi=1 .
+\]
+One can take either scalar field. In this example each bounded operator
+on $E$ is $\lambda I+K$ with $K$ compact, and $z$ evaluates that operator
+at $\lambda$.
+\end{theorem}
+
+A product of two scalar functionals always sees limit zero. When either
+factor has the approximation property this is enough, as reflected in
+Petitjean \cite[Proposition 1.2 and Corollary 1.3]{pet}. The factor
+spaces in Theorem~\ref{thm:main} escape that hypothesis. Our main
+external input is Wang and Zhu \cite[Theorem 1.2]{wz}, a recent
+preprint. We use their construction with an explicit choice of
+eligible labels. Their theorem for real subspaces suffices. We make
+no assumption about operators on arbitrary complex subspaces.
+
+The proof has three steps. Section~\ref{sec:criterion} characterizes
+the needed tensor by a compact approximation obstruction.
+Section~\ref{sec:cubes} finds uniformly controlled finite cubes inside
+the Wang--Zhu construction. Section~\ref{sec:averages} combines the
+cubes by an adjacent-layer construction in the spirit of Enflo and
+Davie, compare Szankowski \cite{sz}. Each tensor average has trace
+one and the successive differences are summable in projective norm.
+All operators can then be tested on a single pair of vectors per layer.
+
+Here are two further conclusions. Write $\cR_r(X,Y)$ for sums of
+at most $r$ elementary tensors, $r\ge1$. Write $\scl A$ for the set of
+limits of weakly convergent sequences in $A$. Define
+\[
+ c_{X,Y}:X\pt Y\longrightarrow\cL(X^*,Y),\qquad
+ c_{X,Y}(x\otimes y)(f)=f(x)y.
+\]
+This contraction extends by the projective norm.
+
+\begin{theorem}\label{thm:preview}
+For arbitrary $X,Y$ the weak closure of $\cR_r(X,Y)$ equals
+\[
+ \{w:\rank c_{X,Y}(w)\le r\}
+       =\cR_r(X,Y)+\ker c_{X,Y}.
+\]
+For the space $E$ of Theorem~\ref{thm:main} the sequential formula is
+\[
+ \scl\cR_r(E^*,E)=\cR_r(E^*,E)+\K z.
+\]
+The right hand side is itself weakly sequentially closed.
+\end{theorem}
+
+\begin{theorem}\label{thm:lp}
+Let $1<p,q<\infty$, with $Y\subset\ell_p$ and $Z\subset\ell_q$
+closed subspaces. Then $\cR_r(Y^*,Z)$ is weakly sequentially closed
+for every $r$. For each $1<p<\infty$ other than $2$ there is such
+a $Y$ and a unit tensor
+$z_p\in Y^*\pt Y$ with $\pair{z_p}{I}=1$, attained as a weak limit
+of a net $f_\alpha\otimes x_\alpha$ with both factors weakly null
+unit vectors and $f_\alpha(x_\alpha)=1$. No sequence of tensors
+of uniformly bounded rank converges weakly to $z_p$.
+\end{theorem}
+
+The weak closure assertion and Theorem~\ref{thm:lp} are independent
+of the Wang--Zhu input. In particular the last distinction already
+occurs for subspaces of a classical sequence space and persists with
+a unit norm constraint on each factor. The exception at $p=2$ is
+necessary since every closed subspace is Hilbert and has the
+approximation property. Section~\ref{sec:words} gives explicit matrices
+for the examples on both sides of $2$.

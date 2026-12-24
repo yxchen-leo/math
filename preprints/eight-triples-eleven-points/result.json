@@ -1,0 +1,32 @@
+{
+  "slug": "eight-triples-eleven-points",
+  "title": "Eight triples on at least eleven points",
+  "short_title": "Eight triples on at least eleven points",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "If every eight distinct triples cover at least eleven vertices, the number m of edges satisfies m + n√n/16384 ≤ 3n(n−1)/16 for every n ≥ 7.",
+  "summary_zh": "若任意八条相异三元边的并集至少有十一点，则每个 n ≥ 7 均满足 m + n√n/16384 ≤ 3n(n−1)/16。",
+  "coverage": "给出上界及有限二阶改进，保留 Liu 与 Wang 的早期渐近上界出处。对应的下界需要另一构造。",
+  "references": {
+    "problem": "arXiv 2506.01739",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "494fa290a94f8e5f5e53a38cc3f6ecbb7c0f5202",
+        "branch": "codex/research-arxiv-2506.01739"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Combinatorics.SparseTripleSystems",
+    "Math.Library.Combinatorics.TripleDeficit"
+  ],
+  "source": {
+    "local_paper": "preprints/eight-triples-eleven-points/notes/01.md",
+    "materials": "preprints/eight-triples-eleven-points/materials.json"
+  }
+}

@@ -1,0 +1,366 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Small fibers and embeddings of manifolds with boundary in equal dimension},pdfsubject={A local argument in all dimensions with a controlled homotopy}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\raggedbottom
+\begin{document}
+\title[Small fibers and embeddings]{Small fibers and embeddings of manifolds with boundary in equal dimension}
+\date{Proof manuscript for independent review, 21 December 2026}
+
+\begin{abstract}
+We show that a continuous map from a fixed compact smooth
+manifold, possibly with boundary, to a boundaryless manifold
+of the same dimension is homotopic to an embedding if all its
+fibers have sufficiently small diameter. Every point can be
+kept in the original image of an arbitrarily prescribed small
+ball about it. The threshold is independent of the target.
+We use Ferry's local theorem in dimensions at least five and
+Jakobsche's low-dimensional handle results. In dimension four
+we apply the local theorem in dimension five, then cut out a
+region with two controlled deformations and use the local
+controlled $h$-cobordism theorem.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+All manifolds are Hausdorff and second countable. A metric on
+a compact manifold is assumed to induce its topology.
+Write $B(x,\rho)$ for an open metric ball in the source.
+
+\begin{theorem}\label{main}
+Let $M$ be a compact smooth $n$-manifold, possibly disconnected
+and possibly with boundary. Given $\rho>0$, there is $a>0$
+with the following property. For every boundaryless smooth
+$n$-manifold $N$ and every continuous map $g:M\to N$ with
+\[
+           \operatorname{diam}g^{-1}(y)<a\qquad(y\in N),
+\]
+there exists a homotopy $g_t:M\to N$ such that $g_0=g$, $g_1$
+is a topological embedding and
+\begin{equation}\label{control}
+        g_t(x)\in g(B(x,\rho))\qquad(0\le t\le1,\ x\in M).
+\end{equation}
+\end{theorem}
+
+In particular, there is no pair as in \cite{mo,lts}.
+For a fixed $M$, even allowing the target to vary with the fiber
+bound cannot supply counterexamples. For example, a torus minus
+an open disk has no such sequence of maps to the plane, since
+it contains a nonplanar graph. The observation in the comments
+of \cite{mo} by Moishe Kohan that Ferry's closed-manifold result
+is relevant led us to the local version. We explain how to handle
+the missing boundary behavior and keep track of dimensions.
+Our use of local approximation allows arbitrary continuous maps.
+The estimate \eqref{control} measures displacement before applying
+$g$, so no uniform modulus of continuity is needed. It also
+bounds each intermediate fiber diameter by $2\rho+a$,
+by the triangle inequality.
+
+\subsection{Reduction to the interior}
+The empty source is immediate. Compactness gives only finitely
+many connected components. They have positive pairwise separation,
+so their images are disjoint for sufficiently small fibers.
+The homotopies in \eqref{control} can be built componentwise,
+since they remain in the respective images. We may assume $M$
+is connected. Changing the metric on the compact source only
+requires adjusting the bounds, by uniform equivalence.
+
+Suppose the assertion fails at some radius $\rho$. Take a
+sequence of counterexamples $g_j:M\to N_j$ with all fiber diameters
+less than $\eta_j\to0$. Dimension zero is immediate. We handle
+dimension one below. If $n\ge2$, let $X=\operatorname{int}M$.
+Use an inward compression along a collar to obtain an isotopy
+of embeddings $c_t:M\to M$, from the identity to a map with
+compact image $K\subset X$, moving points by less than $\rho/3$.
+For instance on a sufficiently thin closed collar compress
+the normal interval affinely toward its inner endpoint, fixing
+that endpoint. For a closed component use the identity.
+
+It suffices along some subsequence to homotope $g_j|_K$ to
+an embedding, keeping each $w\in K$ in $g_j(B(w,\rho/3))$.
+Indeed, first use $g_jc_t$, then compose the homotopy on $K$
+with $c_1$. We work throughout with fixed compact neighborhoods
+in $X$, each contained in the interior of the next. When $M$
+is closed all of these may equal $M$.
+For an open cover $\beta$ a $\beta$-map is one whose nonempty
+fibers each lie in a member of the cover. On a fixed compact
+restriction $g_j$ is eventually a $\beta$-map for every fixed
+open cover, by the Lebesgue number lemma.
+
+\subsection{Dimension one}
+Use coordinates with source $[0,1]$ or $\RR/\mathbb Z$,
+and take $0<d<1/4$ so small that the coordinate $d$-neighborhood
+of each point is in its $\rho$-ball. For large $j$ any coincidence
+has coordinate distance less than $d$.
+
+On an interval the image can be put in a line coordinate. Indeed,
+if the target component is a circle and a real lift has range of
+length at least one, there is a subinterval with endpoint values
+differing by one. Its length is less than $d$ but it covers the
+whole circle under the map. Some point at distance greater than
+$d$ from that interval would have the same image as a point in it,
+a contradiction. Write $u$ for the map in a line coordinate.
+On the connected triangle $0\le x\le y\le1$, $y-x\ge d$,
+the difference $u(y)-u(x)$ is nonzero. After choosing orientation
+it is positive. Extend $u$ constantly beyond both ends and put
+\[
+                 w(x)=\frac{1}{2d}\int_{-d}^d u(x+s)\,\dd s.
+\]
+Its derivative is positive, since the clamped endpoints of the
+averaging interval are at distance at least $d$.
+
+On a circle the target component must be a circle by the
+antipodal intermediate value argument. Write $u$ for a real
+lift, $u(x+1)=u(x)+k$. For every $x$ and $d\le s\le1-d$,
+$u(x+s)-u(x)$ lies in a single fixed component of
+$\RR\setminus\mathbb Z$, by connectedness. Its mean in $x$
+over a period is $ks$, which belongs to the same interval.
+Thus $k\ne0$ and $|k|(1-2d)<1$. Choose orientation so $k=1$.
+The same average $w$ has degree one and positive derivative.
+In both cases straight interpolation in the coordinate or lift
+from $u$ to $w$ gives \eqref{control}. The interval of values
+over the averaging window contains the whole interpolation.
+\section{The local theorem in dimensions at least five}
+
+We use Ferry~\cite[Theorem 4.2, pp.~577--578]{f}. Here is the part needed. In an ambient boundaryless $m$-manifold take compact sets $C_1\subset\operatorname{int}C_2$. Given an open cover $\alpha$ of $C_2$, a sufficiently fine proper $\beta$-map $G:C_2\to V^m$ to a boundaryless manifold yields a homeomorphism onto its image $h:C_1\to V$ with
+
+\[
+  h(w)\in G(\operatorname{St}(w,\alpha)).
+\]
+
+In fact the theorem gives a homotopy from the restriction of $G$ to $h$ satisfying this same inclusion throughout. The star is the union of cover members containing $w$. It holds for $m\ge5$ in this use. In dimension five the condition on the part of the ambient boundary is vacuous, since both ambient boundaries are empty. The frontier of $C_2$ in the ambient source is a different set. Properness holds by compactness. If a connected-source convention is used, apply the result componentwise in disjoint open target neighborhoods of the respective compact images, shrinking only the targets.
+
+Apply this with $C_1=K$ and with $C_2$ a larger compact neighborhood in $X$. Choose $\alpha$ of mesh smaller than $\rho/3$. This proves the required homotopy assertion for $n\ge5$. We also use this theorem in Section 4 for a product of a four-dimensional problem with a line.
+
+\section{The surface and three-dimensional cases}
+
+We give details to specify exactly the local approximation input. A controlled equivalence $p:P\to X$ over a compact set $C$ has an inverse candidate $s:C\to P$, with $ps$ homotopic to inclusion on $C$ and $sp$ homotopic to inclusion on $p^{-1}C$. Control means that the tracks of the first homotopy, and the images by $p$ of the tracks of the second, are small in $X$. For a controlled domination only the first homotopy is required. These are the notions used by Ferry~\cite[Definition 3.8 and Theorem 3.9]{f} and by Chapman and Ferry~\cite[p.~587]{cf}.
+
+\subsection{Obtaining local equivalences}
+
+Take fixed compact neighborhoods with margins in $X$,
+
+\[
+  K\subset\operatorname{int} C,\quad C\subset\operatorname{int} C_1,\quad
+ C_1\subset\operatorname{int} C_2,\quad C_2\subset\operatorname{int}D.
+\]
+
+Choose $D$ by a collar so it is a compact manifold. On $g_j(D)$ there are maps $p_j:g_j(D)\to X$ with $p_jg_j|_D$ uniformly close to inclusion, with error tending to zero. Indeed, embed a neighborhood of $D$ smoothly into Euclidean space with a tubular retraction near $D$. For each point of $g_j(D)$ pick a point in its fiber in $D$. Its nearby fibers in $D$ are within $2\eta_j$ of that chosen point, by compactness. Average the chosen representatives in Euclidean coordinates with a finite partition of unity subordinate to these neighborhoods and apply the retraction. This gives the assertion by uniform continuity. Short geodesics provide homotopies of vanishing track diameter.
+
+By Ferry~\cite[Proposition 4.1]{f}, for all large $j$ the image of a fixed compact neighborhood of $C_2$ in $\operatorname{int}D$ is contained in $P_j=\operatorname{int}_{N_j}g_j(D)$. Indeed, cover this neighborhood by finitely many smaller concentric coordinate balls whose larger closed balls are inside $D$, and apply the proposition on the latter. That proposition is dimension independent.
+
+Restrict $p_j$ to $P_j$. The restriction is proper over $C_2$ because its full inverse image there in $g_j(D)$ is compact and lies in $P_j$, by the margin and the estimate on $p_jg_j$. On $C_2$ a right inverse up to small homotopy is $s_j=g_j|_{C_2}$. Also
+
+\[
+  p_j^{-1}(C_1)\subset g_j(C_2).
+\]
+
+Indeed, choose a representative in $D$ of any point on the left. This representative is within the uniform error of $C_1$. Thus Ferry's local Theorem 3.9 applies to the proper dominations over $C_2$ and shows that $p_j$ are eventually equivalences over $C$ with arbitrarily small prescribed control. All maps used in the data over these compact sets and the homotopies there are proper, by compactness of their domains. If desired, restrict the target to an open neighborhood of $C_2$ just inside the fixed larger margin and the source to its inverse image so the entire map is proper. The equivalence over $C$ only uses a smaller neighborhood.
+
+\subsection{The local homeomorphism step}
+
+We recall the precise chart version and why it is available here. Chapman and Ferry~\cite[Lemma 5.2]{cf} treats a proper map to an open subset of Euclidean space, with control over a compact neighborhood of the compactum in question. One can change the map by an arbitrarily small amount to be a homeomorphism over the compactum, given sufficiently good equivalence control over that neighborhood. The lemma is obtained by running their handle argument only on the handles meeting the compactum, all contained in the controlled region. The following are the dimensional inputs to this same lemma.
+
+\begin{itemize}
+\item In dimension two, Jakobsche~\cite[pp.~7--8]{j2} specifically obtains the versions of Lemmas 5.1 and 5.2 for an orientable source. The source for a small chart here is orientable. Choose nested coordinate balls well inside $C$. Every loop in the inverse image of the smaller open ball contracts in $P_j$ for large $j$. Use the controlled homotopy to $sp$ and then apply $s$ to a contraction of the projected loop in the ball. Thus the orientation character vanishes on this open inverse image.
+\item In dimension three, Jakobsche~\cite[p.~158 and Theorem 2.1]{j3} gives the handle lemma over the indicated subregion and specifies that the subsequent Chapman--Ferry arguments apply. This includes the finite handle induction of Lemma 5.2. The no-fake-3-cell condition holds by the three-dimensional Poincaré theorem and the Schoenflies theorem for a collared sphere. In particular, doubling a homotopy 3-cell gives a 3-sphere and either half is a ball.
+\end{itemize}
+
+In applying the chart lemma restrict $p_j$ to the full inverse image of the chart. Compactly nested sets and small track control ensure the inverse and its homotopies for the inner compacta stay over the chart. This restriction is proper, as checked above.
+
+\subsection{Gluing the local inverses}
+
+For clarity, take a finite cover of $K$ by compact coordinate pieces lying inside $\operatorname{int} C$ with margins. Passing to a subsequence, the inverses of the chart approximations give open embeddings $e_{i,j}$ of fixed neighborhoods of the pieces into $P_j$ such that $p_j e_{i,j}$ tends uniformly to inclusion. The images contain all of $p_j^{-1}$ of a smaller fixed neighborhood of each piece. This follows because the approximating chart map is close to $p_j$ and is a homeomorphism over a larger compact neighborhood.
+
+Here are details of the finite gluing argument of Chapman and Ferry, p. 598. Merge two such embeddings $e_j,e'_j$ around compacta $A,B$. On a fixed neighborhood of $A\cap B$ the transitions $e_j^{-1}e'_j$ are defined for large $j$ by the coverage just noted, and converge uniformly to the identity since both coordinate maps followed by $p_j$ do. The local deformation theorem for embeddings (for example Freedman and Quinn~\cite[Lemma 8.1B]{fq}) extends their restrictions on a smaller closed neighborhood of the overlap to self-homeomorphisms tending uniformly to the identity, supported in the transition region. Precompose $e_j$ by these homeomorphisms. Now the embeddings agree near the overlap. Use slightly smaller fixed neighborhoods of $A,B$, with compact closures intersecting only where there is agreement on an open neighborhood. The glued maps are eventually injective. Otherwise points of the two neighborhoods with equal images have a subsequence converging to a common point of both closures, by the estimate after $p_j$, contradicting injectivity in the agreement region. The coverage property persists on further slightly smaller fixed neighborhoods. Indeed a preimage under the old embedding of a point with $p_j$-coordinate in a smaller compact set differs from that coordinate by a quantity tending uniformly to zero, also after the small precomposition. This proves the induction, including disjoint compacta where no deformation is needed. We obtain embeddings $e_j$ on a fixed neighborhood of $K$ into $P_j\subset N_j$, with $p_je_j$ tending uniformly to inclusion.
+
+\subsection{Control of the homotopy}
+Use the equivalence data over $C$, writing $s$ for its controlled inverse candidate. Choose the controls tending to zero along the subsequence. Both $p_j e_j$ and $p_j g_j|_K$ take values in $C$ and are uniformly close to inclusion. Homotope $e_j$ on $K$ to $s p_j e_j$, then to $s p_j g_j|_K$ by applying $s$ to short paths between the two maps into $C$, and finally to $g_j|_K$ by the inverse homotopy. The $p_j$-coordinate of every track stays uniformly close to its starting base point $w$, using $p_js$ close to inclusion also for the middle step. Each point $y$ of these tracks lies in $P_j$, so $y=g_j(u)$ for some $u\in D$. Since $p_jg_j(u)$ is uniformly close to $u$, every such $u$ is in $B(w,\rho/3)$ for large $j$. This is the desired control.
+
+\section{Dimension four}
+
+We spell out the local stabilization argument because a theorem for small equivalences of closed four-manifolds alone would leave a boundary issue. Stabilization followed by controlled $h$-cobordism is the method of Ferry and Weinberger~\cite[Theorem 4]{fw}. We use the local form of controlled $h$-cobordism in Freedman and Quinn~\cite[pp.~108--110]{fq}, in the original numbering.
+
+\subsection{A controlled five-dimensional embedding}
+
+Take fixed compact neighborhoods $D_1,D_2$ of $K$ in $X$ with $D_1\subset\operatorname{int}D_2$. Take open sets $U,\Omega$ with
+
+\[
+  K\subset U,\qquad \overline U\subset\Omega,\qquad
+        \overline\Omega\subset\operatorname{int}D_1 .
+\]
+
+Apply Section 2 in ambient $X\times\mathbb R$ with $C_1=D_1\times[-1,3]$, $C_2=D_2\times[-2,4]$, $V=N_j\times\mathbb R$, to $G_j=g_j\times\operatorname{id}$. Its fibers on $C_2$ have diameters tending uniformly to zero in the product metric. By taking covers of mesh tending to zero and passing to a subsequence, we obtain embeddings
+
+\[
+  E_j(x,t)=(z_j(x,t),s_j(x,t))\quad ((x,t)\in C_1)
+\]
+
+such that $|s_j(x,t)-t|\le b_j$ and $z_j(x,t)=g_j(x')$ for some $x'$ with $d(x',x)\le b_j$, where $b_j\to0$. The representatives $x'$ need not be continuous. In particular
+
+\[
+  z_j(x,t)=z_j(y,u)\quad\Longrightarrow\quad
+ d(x,y)\le c_j=2b_j+\eta_j.
+\]
+
+We take a fixed relatively compact open neighborhood $L$ of $\overline U$ with $\overline L\subset\Omega$. For large $j$, if $(x,t)\in L\times[0,2]$, the vertical target segment from $E_j(x,t)$ to any $(z_j(x,t),v)$ with $1/3\le v\le 3/2$ lies in the image of the interior of $C_1$. In fact the segment misses the image of the frontier by the last two estimates and the margins. The image of $C_1$ is closed by compactness and its interior part is open by invariance of domain. This proves the assertion by connectedness of the segment. During its lift the first coordinate stays within $c_j$ of $x$, hence in $\Omega$ for large $j$.
+
+\subsection{The cobordism and the two deformations}
+
+Use the following region and control map, suppressing $j$ in $W$ and $r$:
+
+\[
+  W=\{(x,t)\in\Omega\times[0,2]:s_j(x,t)\le1\},\qquad r(x,t)=x.
+\]
+
+It is a topological five-manifold with two boundary parts $M_0=\Omega\times\{0\}$ and $M_1=\{s_j=1\}$ in the indicated cylinder. Indeed it contains all heights up to $1-b_j$, misses heights above $1+b_j$, and near the upper boundary $E_j$ is a chart change to a product cut by a horizontal slice. The map $r$ is proper since $W$ is relatively closed in the cylinder with compact height interval.
+
+Over $L$ we have the two deformations in $W$ required for a controlled $h$-cobordism. Each is fixed on its respective boundary part.
+
+\begin{enumerate}
+\item To reach $M_0$, at fixed target coordinate $z_j$ lower $s_j$ linearly to $\min(s_j,1/2)$ using $E_j^{-1}$. In the original cylinder the resulting height is at most $1/2+b_j$. Now lower $t$ to zero at the new fixed horizontal coordinate.
+\item To reach $M_1$, first raise $t$ linearly to $\max(t,1/2)$ at fixed $x$. Where this moves points it stays below the upper boundary. Next raise $s_j$ linearly to $1$ at fixed $z_j$ using $E_j^{-1}$.
+\end{enumerate}
+
+The vertical-segment assertion applies whenever a lift is needed. In both deformations the $r$-track has radius at most $c_j$ about its starting point. These are deformations of $r^{-1}L$ into the indicated boundary parts in $W$, precisely the local convention of Freedman--Quinn, p. 109. No product is assumed at the ends of $\Omega$.
+
+\subsection{Applying the local controlled theorem}
+
+Apply Freedman--Quinn~\cite[Theorem 7.2C]{fq} in TOP, with reference map $\operatorname{id}:\Omega\to\Omega$, desired product over $U$, and already specified region empty. Choose the positive control $\epsilon$ so small that $U^{2\epsilon}$ has closure in $L$ and product tracks starting over $K$ stay over $U$ within $\rho/6$ of their starting base points. This can be done by a small constant bound, by the fixed margins. The theorem supplies a positive continuous $\delta$ on the fixed control space. Its minimum on $\overline L$ is positive. We check the hypotheses explicitly.
+
+\begin{itemize}
+\item The identity of the triangulable open manifold $\Omega$ is a simplicial neighborhood deformation retract in the terminology of \S7.2. Its local groups are trivial. The obstruction group vanishes by the Whitehead and lower $K$-group calculation on p. 109, which applies to the open control region as well.
+\item For large $j$ the two deformations above give the required $\delta$-control over $U^{2\epsilon}$. They also give controlled $1$-connectivity there. In the relative $2$-complex lifting test of \cite[pp.~89--90]{fq}, lift the given map by the bottom section. On the specified subcomplex deform this lift to the prescribed lift by reversing the first deformation, taking the base map to have image in $U^{2\epsilon}$. Extend that homotopy by the homotopy extension property. To keep control, run the extension to full time on the subcomplex and to time zero outside a neighborhood on which all tracks still satisfy the strict bound. Such a neighborhood exists by continuity and compactness of the time interval, and the time cutoff exists by normality of the complex. The resulting map is the required extension.
+\item The topological immersion lemma is available by Chapter 9. A relative TOP handlebody structure on $(W,M_0)$ exists by \cite[p.~135]{fq}. It may be taken as small as required. The smallness needed here is in the control space, as in the subdivision used on p. 135--136. To recall the refinement, take a thin initial collar and subdivide the individual standard handles relative to their attaching regions. In the model $D^k\times D^{5-k}$ use a fine relative triangulation with the attaching region a subcomplex, and the relative handle decomposition by thickening the successive simplices, with the handles in small stars. Collars and corner adjustments can be chosen within the same prescribed open cover. Transport this refinement by the handle chart, using a cover pulled back from the control space. At each step the attaching map is topological and the subsequent handles attach to the resulting outgoing boundary. No triangulation of the whole topological manifold is involved. Refinements are finite on each original handle and locally finite. The initial collar can be chosen thin by shrinking it and treating any intervening product by the same relative subdivision.
+\end{itemize}
+
+The theorem thus gives a small topological product structure over $U$. By the definition on p. 109, this gives an open embedding of a neighborhood of $U\times\{0\}$ in $M_0$ times the unit interval into $W$, equal to inclusion at the bottom. The other endpoints over $K$ are boundary points of $W$ by invariance of boundary. They cannot be in $M_0$ because their control coordinates are still in $U$, already occupied at the bottom, and the product is injective. Hence they embed $K$ into $M_1$. Applying $E_j$ puts this embedding into $N_j\times\{1\}$.
+
+
+\subsection{Control after removing the extra coordinate}
+Use the homotopy of Section 2 restricted to $(w,0)$ with $w\in K$,
+and project to $N_j$. This joins $g_j|_K$ to $z_j(w,0)$.
+The cover meshes can be taken so small that all tracks at
+this step lie in $g_j(B(w,\rho/3))$. Next follow the product
+arcs just constructed and apply $z_j$ along them. At any point
+$(x,t)$ of such an arc, $d(x,w)<\rho/6$ and $z_j(x,t)=g_j(x')$
+with $d(x',x)\le b_j$. Hence for large $j$ this second step
+has the same control. Its endpoint is the embedding obtained above.
+This proves the theorem in dimension four as well.
+\hfill$\square$
+
+\section{Localization and two consequences}
+
+\begin{corollary}\label{local}
+Let $n\ge2$ and let $A\subset\operatorname{int}_X D$ be compact
+sets in a boundaryless smooth $n$-manifold $X$, where $D$ carries
+a compatible metric. Given $\rho>0$ there is $a>0$ such that for
+every smooth $n$-manifold $N$, possibly with boundary, and every
+continuous $g:D\to N$ with fiber diameters less than $a$, the
+restriction $g|_A$ is homotopic to an embedding in $N$. The track
+of $w\in A$ lies in $g(B_D(w,\rho))$.
+\end{corollary}
+\begin{proof}
+First take the target boundaryless. For any counterexample
+sequence, use $K=A$ in Sections 2--4, without the initial collar
+compression. All auxiliary compact neighborhoods can be taken
+in $\operatorname{int}_X D$. In Section 3 the compact manifold
+used for the partition of unity may be taken to be a compact
+smooth neighborhood strictly between $A$ and the frontier of
+$D$. Such neighborhoods exist by taking a regular superlevel
+of a compactly supported bump equal to one near $A$.
+If several components are involved, a fixed compact neighborhood
+of $A$ can be covered by finitely many connected coordinate
+neighborhoods and the proof uses only finitely many compact
+pieces. The gluing step does not assume that $K$ itself is a
+manifold. The same holds for the endpoint restriction of the
+product structure in Section 4.
+
+For a target with boundary take an embedding $b:N\to\operatorname{int}N$
+by pushing in a collar, using the identity away from it. Apply
+the result to $bg$, which has the same fibers. The full homotopy
+lies in $bg(D)$, by the track control, so applying $b^{-1}$
+there proves the claim. This argument also allows targets with
+boundary in Theorem~\ref{main}, in every dimension.
+\end{proof}
+
+\begin{corollary}
+Suppose $D$ is a compact subset of a smooth $n$-manifold without
+boundary, $n\ge2$, with a topological embedding
+$u:D\to\operatorname{int}D$. There is a positive threshold for
+the fiber diameters of maps of $D$ into smooth $n$-manifolds
+below which an embedding of $D$ exists.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{local} to $A=u(D)$ with any fixed radius
+and precompose the resulting embedding with $u$.
+No regularity of the frontier of $D$ is required.
+\end{proof}
+
+\subsection{A finite-cover consequence}
+For the formulation proposed in the
+\href{https://github.com/lefttosolve2/open-math-agents/pull/257636}
+{reduction of mo-483864}, take a finite cover of $M$ by closed balls
+of radius $r$. Suppose continuous maps on them agree on intersections
+and disjoint balls have disjoint images. They glue continuously.
+For any two points of a fiber choose two covering balls, one at
+each point. They must intersect, so the distance between the
+points is at most $4r$ by passing through the two centers and
+a common point. Thus, once $4r<a$, any such compatible family
+already gives an embedding up to the controlled homotopy of
+Theorem~\ref{main}. This rules out the proposed nonembeddable
+example independently of the choice of the centers.
+
+\begin{thebibliography}{9}
+\bibitem{mo} M.~Kvalheim, \href{https://mathoverflow.net/questions/483864}
+{Maps with small fibers between manifolds of equal dimension},
+MathOverflow, 2024.
+\bibitem{lts} Left to Solve,
+\href{https://lefttosolve.com/p/mo-483864}{mo-483864}.
+The \href{https://github.com/yxchen-leo/open-math-agents/tree/85f9fa19742f6e764be0bbd4463264f4c66b6400/research/mo-483864}
+{companion proof record} treats the embedding conclusion.
+\bibitem{f} S.~Ferry,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/ferryhom.pdf#page=11}
+{Homotoping $\epsilon$-maps to homeomorphisms},
+Amer. J. Math. \textbf{101} (1979), 567--582.
+\bibitem{cf} T.~A. Chapman and S.~Ferry,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/chapferr.pdf#page=17}
+{Approximating homotopy equivalences by homeomorphisms},
+Amer. J. Math. \textbf{101} (1979), 583--607.
+\bibitem{j2} W.~Jakobsche,
+\href{https://matwbn.icm.edu.pl/ksiazki/fm/fm118/fm11811.pdf#page=4}
+{Approximating homotopy equivalences of surfaces by homeomorphisms},
+Fund. Math. \textbf{118} (1983), 1--9.
+\bibitem{j3} W.~Jakobsche,
+\href{https://matwbn.icm.edu.pl/ksiazki/fm/fm130/fm130111.pdf#page=2}
+{Approximating homotopy equivalences of 3-manifolds by homeomorphisms},
+Fund. Math. \textbf{130} (1988), 157--168.
+\bibitem{fw} S.~C. Ferry and S.~Weinberger,
+\href{https://doi.org/10.1007/BF01232272}{Curvature, tangentiality, and controlled
+topology}, Invent. Math. \textbf{105} (1991), 401--414.
+\bibitem{fq} M.~H. Freedman and F.~Quinn,
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/4789/1/FreedmanQuinn-TopologyOf4Manifolds-PMS39.pdf#page=115}
+{Topology of 4-Manifolds}, Princeton Mathematical Series 39, Princeton
+University Press, 1990. References are to the original numbering.
+\end{thebibliography}
+\end{document}

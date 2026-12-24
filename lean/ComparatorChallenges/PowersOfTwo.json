@@ -1,0 +1,41 @@
+{
+  "challenge_module": "ComparatorChallenges.PowersOfTwo",
+  "solution_module": "Math.Logic.PowersOfTwo.Main",
+  "theorem_names": [
+    "PowersOfTwoClaim.conservative",
+    "PowersOfTwoClaim.withParameters",
+    "PowersOfTwoClaim.countablePredicate",
+    "PowersOfTwoClaim.quotientMonoid",
+    "PowersOfTwoClaim.quotientAction",
+    "PowersOfTwoClaim.obstruction",
+    "PowersOfTwoClaim.finiteLifts",
+    "PowersOfTwoClaim.unitEquation",
+    "MonoidTrace.trace_iff_sums",
+    "MonoidTrace.extends_uniquely",
+    "MonoidTrace.generators_orbit",
+    "MonoidTrace.trace_iff_minimal_cover",
+    "MonoidTrace.finite_unit_criterion",
+    "MonoidTrace.finite_criterion",
+    "MonoidTrace.trace_iff_ultra",
+    "MonoidTrace.trace_iff_sequences",
+    "MonoidTrace.parameters_iff",
+    "MonoidTrace.rigid_iff_pointwise",
+    "MonoidTrace.parameters_iff_rigid",
+    "MonoidTrace.parameters_iff_pointwise",
+    "MonoidTrace.mann_finite_units",
+    "MonoidTrace.Mann.finite_ratios",
+    "MonoidTrace.projective_criterion",
+    "MonoidTrace.mann_criterion",
+    "MonoidTrace.binary_criterion",
+    "MonoidTrace.independent_directions",
+    "MonoidTrace.dyadic_all",
+    "MonoidTrace.laurent_submonoid",
+    "MonoidTrace.boundary_separation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

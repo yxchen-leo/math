@@ -1,0 +1,59 @@
+{
+ "totals": {
+  "poisson_rows": 109,
+  "finite_rows": 357095,
+  "exceptional_parameters": 6,
+  "matrices": 64768,
+  "classes": 221
+ },
+ "cases": [
+  {
+   "n": 4,
+   "m": 2,
+   "divisor": 2,
+   "matrices": 282,
+   "classes": 5,
+   "min_strict": "3"
+  },
+  {
+   "n": 6,
+   "m": 3,
+   "divisor": 2,
+   "matrices": 2008,
+   "classes": 12,
+   "min_strict": "3"
+  },
+  {
+   "n": 9,
+   "m": 3,
+   "divisor": 3,
+   "matrices": 2008,
+   "classes": 12,
+   "min_strict": "1911/500"
+  },
+  {
+   "n": 8,
+   "m": 4,
+   "divisor": 2,
+   "matrices": 10147,
+   "classes": 43,
+   "min_strict": "3"
+  },
+  {
+   "n": 12,
+   "m": 4,
+   "divisor": 3,
+   "matrices": 10147,
+   "classes": 43,
+   "min_strict": "4"
+  },
+  {
+   "n": 10,
+   "m": 5,
+   "divisor": 2,
+   "matrices": 40176,
+   "classes": 106,
+   "min_strict": "3"
+  }
+ ]
+}

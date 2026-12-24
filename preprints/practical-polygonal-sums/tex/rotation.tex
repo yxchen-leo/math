@@ -1,0 +1,202 @@
+\section{Root positions from several varying moduli}\label{sec:pair}
+
+This section treats small squarefree parts $m$. The issue is to put
+at least one root in a short initial interval, uniformly in the
+residue of $n$ at a large power of $2$ or $3$. In the main case
+we use two statistics. One measures the displacement from changing
+the sign at the first odd modulus. The other measures the reflection
+obtained by changing both signs. The initial root itself can remain
+entirely uncontrolled. With more factors we can prescribe several
+displacements and one reflection.
+\subsection{A differencing estimate}
+
+We give the estimate used to separate the two statistics.
+If $I$ is an interval of $N$ integers, $|f|,|g|\le1$ and $g$
+has period $P$, then for $2\le H$ and $HP\le N$,
+\begin{equation}\label{eq:vd}
+ \left|\frac1N\sum_{v\in I}g(v)f(v)\right|^2
+ \ll \frac1H+\frac1H\sum_{h=1}^{H-1}
+ \left|\frac1N\sum_{v,v+hP\in I} f(v+hP)\overline{f(v)}\right|.
+\end{equation}
+To see this, extend $f$ by zero outside $I$ and average the sum over
+shifts $jP$, $1\le j\le H$. Use Cauchy--Schwarz to remove $g$
+on an interval of length at most $2N$, then expand the square.
+In particular, a mask of nonunits in $g$ creates no additional
+terms.
+
+\begin{lem}\label{lem:mix}
+Fix a positive integer $k$ and positive exponents $u_0<b_0<v_0$.
+Let $U=X^{u_0}$, $V\asymp X^{v_0}$ and $L\asymp X^{b_0}$ with
+$L$ a positive integer.
+For $1\le i\le k$ take sets $\mathcal U_i\subset[U,2U]$
+of odd squarefree integers, and take a set of integers
+$\mathcal V\subset[V,2V]$, all prime to $L$.
+Suppose the number of pairwise coprime tuples
+$(u_1,\ldots,u_k,v)$ is at least $U^kV X^{-o(1)}$.
+For each $u\in\mathcal U_i$ take $(c_{i,u},u)=1$, and suppose
+$(a,L)\ll1$. Write $P=u_1\cdots u_k$.
+On these tuples the points of $\TT^{k+1}$ with coordinates
+\begin{equation}\label{eq:mix}
+ \frac{c_{i,u_i}\inv{(P/u_i)v}}{u_i}\quad(1\le i\le k),\qquad
+ \frac{a\inv{Pv}}{L}
+\end{equation}
+are equidistributed as $X\to\infty$, uniformly in the data.
+\end{lem}
+\begin{proof}
+Fix a nonzero integer frequency $(j_1,\ldots,j_k,l)$.
+If some $j_i$ is nonzero, renumber so that $j_1\ne0$.
+Fix pairwise coprime $u_2,\ldots,u_k$, write $P_0=u_2\cdots u_k$,
+and vary $u=u_1$ with $(u,P_0)=1$. Denote the Fourier phase by
+$f_u(v)$, extended by zero when $(v,LP_0u)>1$.
+Cauchy--Schwarz in $v$ bounds the squared sum on these pairs by
+\[
+ O(V)\sum_{u,u'}
+ \left|\sum_{V\le v\le 2V} f_u(v)\overline{f_{u'}(v)}\right|.
+\]
+It is enough to save a fixed power of $X$ over $U^2V$ in the
+double sum, uniformly in the fixed coordinates. Indeed the remaining
+outer sum costs only $O(U^{k-1})$ after taking square roots.
+
+If all $j_i=0$, the product phase on units is
+$\mathrm e_L(t\inv v)$ with
+$t=la\inv{P_0}(\inv u-\inv{u'})$.
+For $u\ne u'$ we have $(t,L)\ll_l U$.
+Use inclusion--exclusion over divisors $r$ of $P_0uu'$ and put $v=rw$.
+Each resulting sum has a complete mean bounded by
+$(t,L)/L$, by the Ramanujan sum bound and $(r,L)=1$.
+The incomplete period costs $O(L)$.
+There are $X^{o(1)}$ divisors, so the bound per pair is
+$\ll X^{o(1)}(VU/L+L)$.
+The diagonal contributes $O(UV)$, proving the required saving.
+
+Now $j_1\ne0$. Pairs with $g=(u,u')>U^{1/2}$ number
+$O(U^{3/2})$ by summing $(2U/d)^2$ over larger $d$.
+For the other pairs set $R=u/g$. Then
+$R\ge U^{1/2}$ and $(R,P_0u'L)=1$ by squarefreeness.
+The product in the inner sum factors into functions bounded by one
+of periods
+\[
+ L,\quad u_2,\ldots,u_k,\quad u',\quad R .
+\]
+Indeed $g\mid u'$ absorbs the common component. The last
+factor is
+\[
+ w(v)=\mathbf1_{(v,R)=1}\mathrm e_R(c\inv v),\qquad (c,R)\mid |j_1|.
+\]
+Take $H=\lfloor X^\xi\rfloor$ with
+$0<\xi<\min(v_0-b_0,u_0/(4(k+1)))$.
+Apply \eqref{eq:vd} successively to remove all factors except $w$.
+At each stage the factors at the other periods retain those periods
+after differencing. All shifts together cost $o(V)$ in length.
+Thus it remains to bound sums on intervals of length $\asymp V$
+of the mixed difference of $w$ with $k+1$ shifts $a_i=h_iP_i$,
+where $P_i$ are the removed periods and $1\le h_i<H$.
+
+This last summand is $R$-periodic. At any prime $p\mid R$ with
+$p>k+1$ and $p\nmid j_1\prod h_i$ its phase is given, up to a
+nonzero scalar, by the rational function
+\[
+ \sum_{S\subseteq\{1,\ldots,k+1\}}
+ \frac{(-1)^{|S|}}{x+\sum_{i\in S}a_i}.
+\]
+There is a simple pole even if some of the subset sums coincide.
+Indeed the coefficients at the possible poles, grouped by the
+subset sums modulo $p$, are encoded by
+$\prod_i(1-Z^{a_i})$ modulo $Z^p-1$ over $\mathbb F_p$.
+Each $a_i$ is nonzero modulo $p$, so the product has order of
+vanishing $k+1<p$ at $1$. It is nonzero modulo
+$Z^p-1=(Z-1)^p$. This proves the pole assertion.
+For $k=1$ one can simply look at the coefficient at zero, which
+is either $1$ or $2$.
+
+The Weil bound for rational functions \cite{Weil} is $O_k(\sqrt p)$
+here. A simple pole excludes the Artin--Schreier exceptional form.
+Omission of at most $2^{k+1}$ forbidden positions is harmless.
+At the other primes use the trivial bound. Multiplying complete
+sums by the Chinese remainder theorem, the normalized mean is
+\[
+ \ll_k C_k^{\omega(R)}R^{-1/2}(R,j_1\textstyle\prod h_i)^{1/2}
+ \ll_{k,j_1} X^{o(1)}H^{(k+1)/2}U^{-1/4}.
+\]
+The cost of the last incomplete period after normalization
+is $O(R/V)$. Both estimates save a power of $X$ uniformly in
+the shifts. Since $k$ is fixed, the applications of \eqref{eq:vd}
+and Cauchy--Schwarz retain a power saving. The lower bound on
+the number of tuples and Weyl's criterion finish the proof.
+\end{proof}
+\subsection{Placing a root}
+
+\begin{prop}\label{prop:small}
+Let $k\ge1$, $A<2\cdot4^{k+1}$, and $0<\alpha<2/(k+2)$.
+For fixed $K$, every sufficiently large $n$ with
+$m\le K n^\alpha$ has a representation by a practical number and $F$.
+\end{prop}
+\begin{proof}
+Suppose there are arbitrarily large exceptions. We can assume $m>1$
+by Lemma~\ref{lem:fewsplit}. Write $X=n$ and $N=2^{k+1}$.
+Choose $1<c<2$, $0<\eta<1$ and $t$ such that
+\begin{equation}\label{eq:width}
+ \frac1N<t<\min\left(\frac12,\frac{\sqrt{c/A}}{(1+\eta)^{k+1}}\right).
+\end{equation}
+Such choices exist since $A<2N^2$. Choose exponents satisfying
+\[
+ \alpha/4<u_0<b_0<v_0<b_0+ku_0,\qquad
+ ku_0+b_0+v_0=1/2 .
+\]
+Indeed take $b_0=1/(2(k+2))$, $u_0=b_0-\epsilon'$ and
+$v_0=b_0+k\epsilon'$ with $\epsilon'>0$ small.
+For $k=1$ and $\alpha=1/2$ one could also take
+$(u_0,b_0,v_0)=(13,17,20)/100$.
+
+Take $U=X^{u_0}$, choose $B$ as above with $B\asymp X^{b_0}$,
+and put
+\[
+ V=\frac{\sqrt{n/c}}{BU^k}\asymp X^{v_0},\qquad L=AB.
+\]
+Use the sets of squarefree products of split primes coprime to
+$2AdB$ in $[U,(1+\eta)U]$ and $[V,(1+\eta)V]$.
+Lemma~\ref{lem:supply}, applied successively and adding the already
+chosen factors to the banned product, gives at least
+$U^k V X^{-o(1)}$ pairwise coprime tuples.
+
+For each such tuple $M=BPv$ is practical. Indeed $u_i\le B$ and
+$v\le BP$ for large $n$. Since $\sigma(M)/M\ge c$ and
+$\sqrt{n/c}\le M\le(1+\eta)^{k+1}\sqrt{n/c}$, we have both
+$M\sigma(M)\ge n$ and $tM<T$.
+Fix the root $j_B$ modulo $B$.
+At each $u_i$ choose a unit square root $z_{u_i}$ of $D$ depending
+only on $u_i$, and at $v$ choose one analogously.
+In \eqref{eq:disc} use the two signs independently at each of
+these odd moduli, keeping $j_B$ fixed. On dividing by $M$, the
+roots, starting with all negative signs, include the points
+\begin{equation}\label{eq:four}
+ x+w_S,\qquad h-x-w_S,\qquad
+ w_S=\sum_{i\in S}w_i,\qquad S\subseteq\{1,\ldots,k\},
+\end{equation}
+where $x$ comes from an initial choice of signs and
+\[
+ w_i=\frac{z_{u_i}\inv{AB(P/u_i)v}}{u_i}\pmod1 .
+\]
+Indeed the $w_i$ change one sign at a time. For the reflection
+change all signs, including the one at $v$.
+The sum $s_0$ of opposite unnormalized roots satisfies
+$s_0\equiv 2j_B\pmod B$ and $As_0+b\equiv0\pmod{Pv}$.
+Writing $As_0+b=r Pv$ gives
+\[
+ h=\frac{s_0}{M}\equiv
+ \frac{(2Aj_B+b)\inv{Pv}}{AB}-\frac b{ABPv}\pmod1 .
+\]
+The numerator $2Aj_B+b$ has gcd at most $2$ with $AB$,
+including in case (ii). The second term tends uniformly to zero.
+Lemma~\ref{lem:mix} with $c_{i,u}=z_u\inv{AB}\pmod u$ therefore
+gives equidistribution of $(w_1,\ldots,w_k,h)$.
+
+For a point of \eqref{eq:four} to lie in $[0,t)$, it suffices
+that $x$ belong to the union of the corresponding arcs of
+length $t$. At $w_i=2^{-i-1}$ and $h=1/2+t$, their left endpoints
+are $-w_S$ and $1/2-w_S$. These form the grid of step $1/N$.
+Since $t>1/N$, even the interiors cover the circle.
+This persists in a fixed open neighborhood of the specified point.
+Some tuple therefore works regardless of the initial $x$,
+giving a root $0\le j<tM$. This contradicts \eqref{eq:template}.
+\end{proof}

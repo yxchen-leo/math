@@ -1,0 +1,224 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "OEIS A399492 研究成果总览",
+      "bytes": 12469,
+      "sha256": "46bd515a4a730421beddc16b6d333368e4554e5a90c77d227ee6e13e3df09ad5"
+    },
+    {
+      "file": "02.md",
+      "title": "OEIS A399492　两条线性估计与跨尺度证明",
+      "bytes": 14230,
+      "sha256": "677187e1f2efddc2ad72ac377196901a4422e817c14b9f87fb448066e1ad039d"
+    },
+    {
+      "file": "03.md",
+      "title": "OEIS A399492　只用迟出现计数推出频率尾和上界",
+      "bytes": 17008,
+      "sha256": "c97cfeac8f1e06a1129da3eb3105d7a0e037d310874324d401e120844a9952d9"
+    },
+    {
+      "file": "04.md",
+      "title": "OEIS A399492 的窄区间缺失量与跳号行数",
+      "bytes": 8117,
+      "sha256": "3b34f5cfc60f5d0838c3fa79a326bce151ce0ae1a7e629a269318a3b3780d9b7"
+    },
+    {
+      "file": "05.md",
+      "title": "OEIS A399492　从高频行到大差值的逐层公式",
+      "bytes": 16263,
+      "sha256": "1ea90d0626caac434a97c51cfe6be4c9c7edfc1be5b7f9d34013d5388e8b7855"
+    },
+    {
+      "file": "06.md",
+      "title": "OEIS A399492　任意前缀的尺度估计与二次密度",
+      "bytes": 12481,
+      "sha256": "5f3b4c113ac7f10139b5a9b9f895b0d6b41b535d0758187f0025ae56788d3848"
+    },
+    {
+      "file": "07.md",
+      "title": "OEIS A399492　前驱后继分别排序的对数计数",
+      "bytes": 10367,
+      "sha256": "67205e16f1f2a03b97a43c6e022ecdeb1b46c7671f8ed9776b1d8c95e93d7a7d"
+    },
+    {
+      "file": "08.md",
+      "title": "OEIS A399492　同一时刻的多步与后续单步",
+      "bytes": 19188,
+      "sha256": "61992827903245753c529e4e7a7e8cbef6872a8dfce3b113797f83def0038fed"
+    },
+    {
+      "file": "09.md",
+      "title": "OEIS A399492　后继越过本行频数的次数",
+      "bytes": 9499,
+      "sha256": "7241fda15f372e8bf72d73918d7b2b7eab0670f207ae6480683d869b578565bd"
+    },
+    {
+      "file": "10.md",
+      "title": "OEIS A399492　从大幅下降到小差值平方和",
+      "bytes": 18016,
+      "sha256": "408e0c933138e0325084b3105bab6dd91e5921656abcf4dd345f10e3ab93a901"
+    },
+    {
+      "file": "11.md",
+      "title": "OEIS A399492　大频率行的互反性与除数下界",
+      "bytes": 16032,
+      "sha256": "eb00f10e51bd9c058bba9d5d1873a0db038e7b3a6591e86033951673f3d4268a"
+    },
+    {
+      "file": "12.md",
+      "title": "OEIS A399492　实际跳号与频率尾和",
+      "bytes": 13531,
+      "sha256": "12ceafa4ccef34fbf83bd0e50077e9f1a2b964a3db8635fe9b6fe7747add094c"
+    },
+    {
+      "file": "13.md",
+      "title": "OEIS A399492　截断递推与原式的区别",
+      "bytes": 6553,
+      "sha256": "d07f96b4258f4768293922242e0966f13e9fad900f634279f116f1178c532441"
+    },
+    {
+      "file": "14.md",
+      "title": "OEIS A399492　截止前的行高与迟出现的相邻对",
+      "bytes": 62560,
+      "sha256": "740eed7b534ef3921949d4dd0a0b9b60805dd3be8bba89709c1c00ae8cb15910"
+    },
+    {
+      "file": "15.md",
+      "title": "OEIS A399492　无条件的稀疏前缀限制与两个更弱的充分条件",
+      "bytes": 17139,
+      "sha256": "7509c945c78ee2721a8f00f78183a8b592666d689ee2e26cea2f05b8b806a6ba"
+    },
+    {
+      "file": "16.md",
+      "title": "OEIS A399492　从最后一次小差值出发的证明",
+      "bytes": 29914,
+      "sha256": "7ca0bbc7d4c1de58f78ba48f2ec9aeeda12286dece4d86e5a609fedae1344c20"
+    },
+    {
+      "file": "17.md",
+      "title": "OEIS A399492　有限前缀的线性计数与高频行",
+      "bytes": 12574,
+      "sha256": "1f64f6e22c72c9ed7894897d48b8586a2ca7724fcc5b9d89c2f9b69dfb9c3f4a"
+    },
+    {
+      "file": "18.md",
+      "title": "OEIS A399492　相邻和倒数的无条件幂次下界",
+      "bytes": 23661,
+      "sha256": "2a430042873d8f39cc79c1f73d36abb214c56827e91d8e17ec9092c8928b3aad"
+    },
+    {
+      "file": "19.md",
+      "title": "OEIS A399492　近二次的相邻和计数与频率尾和",
+      "bytes": 8751,
+      "sha256": "40d19202f00a881c436937f540fb81b187d800ce5837df1b96a6454b1786e8b6"
+    },
+    {
+      "file": "20.md",
+      "title": "OEIS A399492　频率尾和与跨纪录比较",
+      "bytes": 16079,
+      "sha256": "1edcdd407ba897ae7eed6dffd0bdee31b672351307ec8244accf9aad98b23d7f"
+    },
+    {
+      "file": "21.md",
+      "title": "OEIS A399492　首达时间与相邻和出现时机的等价条件",
+      "bytes": 11590,
+      "sha256": "e259df3d655592e731f84671d1802921679538fbc036cc0e6eb14588ff2bcf66"
+    }
+  ],
+  "index": "735c9a4625de3d7572619c58555e7d306eb1c77f38a7ef05142b82a9a8ee5257",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "ced231ede06f5f398ae55dce1d16ffb8b3e0aa2b51e76d7acf46f5cb8b8101ab",
+    "lean": 64,
+    "module_headers": 0,
+    "bytes": 179481,
+    "imports": [
+      "OMAStatements.S_oeis_a399492"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A399492Activity.lean": "a442f17397df40a267dadf75394b0085b44e013eebf106c387de1a425162f5c1",
+      "A399492Alternation.lean": "7f794f97c460762145075a0474a755cfb02d7c3fa964646e38936d5381b8286c",
+      "A399492BusyCriterion.lean": "a6356af11873de33e2e732e0c071fa2b00f8e71414dd450a65b0f0e29af4fc16",
+      "A399492BusyRows.lean": "242a7d48d9e9791784c6841823a57d02ebfadd2a6e9248a3b81951293f3bbed5",
+      "A399492CappedRows.lean": "b6ccfa2f9d76a33a6c78ac8c513cd9ad21e555ca81767a5abddd898f9804bdd8",
+      "A399492CommonPressure.lean": "c67f0c901bdfd2ebf579216ef05641842f2235156993253f28b7ac6325dabfa7",
+      "A399492CommonTime.lean": "4e926207c6cb7f334f570f507d792dce8c580db9a392d53fe75d3f6be45d4978",
+      "A399492CrossingSize.lean": "011e6b0414a28a94655806c59b45f5c1ac8d8ad7eb59cdf70c41025a6ab87397",
+      "A399492CutCriterion.lean": "eecfbcd6fdb7abeb916bfa829b82a14d95ad7cfd327e094bf263225e79a4c08c",
+      "A399492Drops.lean": "99878dc07668f2ca9b33ff3e0d3897aefa8addd7c6045c7773325805d4bf5a90",
+      "A399492EarlyMass.lean": "48bbdb34d580a64a9fc8fc7cc60991280dfa68d76ee15bb4b1300c3251445326",
+      "A399492EdgeCost.lean": "a82c3b04701f96256c3f86a608162c8b06c3d9138eb385be61f1991d66dc484a",
+      "A399492FarCount.lean": "1ea16b345413cf1b807effb84c0d4e756be7d6ee4440a50c9e5f7e588779f664",
+      "A399492FrequencyAudit.lean": "12a87cb6d45d32fa01b83c9192dce54bd72e66c2aa2983b515a2add6d523c163",
+      "A399492Frontier.lean": "5d849a35f74862c2aa13d29c6fd367e84c8fe71543f2ed95834d14045c4b719a",
+      "A399492HalfScale.lean": "8bc662f0e33c90690cf1a1b4ed95d02a30fa2d76c8fe9b034cd9c4fc970d8042",
+      "A399492HighVisits.lean": "228e27881584fb2eaa0c0c1b2ce264fa251e7a1f6441c119c9cac47bb6ea3e2a",
+      "A399492InnerCut.lean": "79bf101684c5849b1d1e57e189ec257858c19f322f47f89b22e078c8858d6938",
+      "A399492IntervalCount.lean": "b6673370bd68174b2ef58df5606fff8eaed01c2790eb9f73a6ea1ebea1223d51",
+      "A399492Intervening.lean": "3b09286b8a37fb66eef93bb7302f37cabd7f7f0b86afa75f9f79d86cb0e7a024",
+      "A399492JointDensity.lean": "d561df74100a2422657c4a506fd3378e534a398d4a735b22235b900db5ace88c",
+      "A399492JointWindows.lean": "3725efd8eafc46e83f110671eaeecc251f232b79b257a140e1a3d067797798b6",
+      "A399492LargeTurns.lean": "c3649d6d48421868170ee4fd6c735375a07beb8334aef90b10679a38f3eb52a2",
+      "A399492LateWindows.lean": "2fcf6e7a0ee9e653a084fc3894ddf74221fd418e5f343bad03b0c26d3ef1287d",
+      "A399492LevelCounts.lean": "e73cdf9386e492baee0bdcb5bf3286f41457f910e82d0e2a8ab45431fca334e0",
+      "A399492LoadedRows.lean": "b1b4f860d6d132a58d7c859d12b479d7584bf0bee9a086ee6a49d82b2e0d8c8f",
+      "A399492LocalCharge.lean": "f6d108f54ef134f6a850e23056c76f5afb59837768ea563d1aa52bcbc844fd82",
+      "A399492LongCount.lean": "28f68bc1457a3843c6f7e3655a1424153eb72abdf9ed6585c7810a505750d55b",
+      "A399492LowReplies.lean": "fbdc9334b0017496636ba8c11285d594ffa1e23f187449ab11c44f0babed845f",
+      "A399492MedianTime.lean": "c90fc09cdb1ff859e4cae5e9a49ad09c5051c3b0b339f711059d627ea8b6a4dc",
+      "A399492MiddleTail.lean": "448c90b83a1c9f44a7792a2aed060418710b5b361448fbaf50a16b33b347111a",
+      "A399492NecessaryDensity.lean": "2e4ed0d98d03ce82afa470d30cd59077b81226b4304d6d85e8a1ac79bac28d6f",
+      "A399492Overlap.lean": "ac85ea690682aab4230663d681a2541ea667b37ff24a029f915190a6b53824fe",
+      "A399492PairedTargets.lean": "2d7ae1d0191aaf86250be66d4127c1ddeae145cc390dbe9926bd1e58e2f79626",
+      "A399492Progressions.lean": "f833c1dd3f92eb701a073f46a9362fdb84be03ae90b9563f833d6369257d7e72",
+      "A399492QuadraticDensity.lean": "a93a55cc81da8231117c108ba94febd74a3573ce36ffc15e0a0842fc0f2bbc1c",
+      "A399492QueryLoss.lean": "496c3ae062a21e5be7ff9c763264e689c38def8a0a0d0e680071f51341222c0a",
+      "A399492RankCriterion.lean": "2e9fb37c516c0e06f987262d157e5709e5663720466f82aee3914fe817e123a7",
+      "A399492RankWalk.lean": "119070bf510ec1ff64f94e77b7ad46ba169d2c75e93d2dda55e8e0e689672c0e",
+      "A399492ReciprocalProfile.lean": "49b75d89523f7445ed6a59a4ab66e13ea5fc688cdfc2ad71ec5d3fc8a960482c",
+      "A399492Reciprocity.lean": "e2d6760f8b3ba9440fa6e75197b4aa07d749930cc1654e5ca914269cd6c72e67",
+      "A399492RecordBounds.lean": "51fb1183cbcfc12210bb1c1d137376cf9f9e5f2fb27eae929c7365d231b67d81",
+      "A399492RecordPressure.lean": "136419156e2321248c4be7641b301d5ab11d33268efd977ac24be4217acd1d6a",
+      "A399492RegularBand.lean": "cab687ef70b06ba2cf9465ad12a94ee5a7267d35c6cd632f099ce1529c99739f",
+      "A399492RepeatPairs.lean": "07e168f2ed484c6eeb84b6df2e42020245cf82bc179115a8824c32289692253d",
+      "A399492ReplyCut.lean": "191a758ebd0b7bea6ad8af6d29fb29dbb80de1f8c48696b60c9131289b89cf93",
+      "A399492ReplyDensity.lean": "05fc5108fbc7d42a9e44a2af9b6e4fa37125971f83e29ae80d9b4564d810af56",
+      "A399492ReplyRank.lean": "dd0089bf0b891f74bb55215a43bff9758388823533c74a2c2336141b0ea191ab",
+      "A399492ReturnCost.lean": "66f35c835a5b0307e9cbbca8241adeac8c15e4c5112725aeed5115523d7ad47d",
+      "A399492ScaleGrowth.lean": "6753476a9bd22b2af29f640e7cff28dec45b3f666c6c4286b1f570c1785a8709",
+      "A399492SeparatedPairs.lean": "4b1423c4e4b49ba949e0c8c9d755d6a190831b08167e5bce6d324d0c7e67ff6a",
+      "A399492SeparatedWindows.lean": "2378dfaf1ed3833e1b70c28f1ed69b436a96b8a02abfce290b66616ba1cc78eb",
+      "A399492ShellComparison.lean": "ddcaee3a08e41d99eec872d271efc16bf2cdc4381f69c739ffe5ad9ea6bcfbb5",
+      "A399492ShellScale.lean": "9c4f234ba0c26ac719f6423c19b398e1620a3ae55ae5a939d2ef06245ba216f2",
+      "A399492SimultaneousReplies.lean": "6ab377d73615b4e42c6c9769d66f7e296fe3e9ebdb92a4daf1d2128abf7f74dd",
+      "A399492SpareValues.lean": "354cb6b841356b0851808911e869b75e265215da9aef7af4ee764b3c5eaf58b5",
+      "A399492SparsePrefix.lean": "1829e9b3093a0a47483b526628b8878e28e225af3dfa5c672321a94b3b927dd5",
+      "A399492SparseRun.lean": "332901cf35b1d21fa403e696f6a262efb0a3bd61059c636b959e336d425af633",
+      "A399492TailFromQueries.lean": "dff17a0b3ff39174ece2d33082762093188597738697bcc2c72f7b60e5e38ca9",
+      "A399492TailIdentity.lean": "e2212669b35113e21fc9a5c0aec236dffaecf3b1b74fd0439725a3219c843b05",
+      "A399492WeightedMoment.lean": "cd3d95eb00ff01a50bc5420970d7202f63605f2f73487d7d979f7119a86cd937",
+      "A399492WideTargets.lean": "488b37a23d27b17438d56e882928d4c1396491c28dea0c050b6c02f30d43abcf",
+      "A399492WidthStep.lean": "0047055b6ec3b33209fbd64493f0634c225e62d0a96be709df8613eb21e14344",
+      "ATTRIBUTION.txt": "cec75374ced8a853a57427c27a26b06cb0b77def0bed22995c26ace0cf7ce660",
+      "INDEX.txt": "30e6fb553fb2d9b99f1312586d854924a95f3bff0e662a9d2a3589634d63320f",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/OriginalR1.lean": "feca623c0b9aef08382e41c0db8bb76fd376eebfd7fedcba0b3857a90dcbc58c"
+    }
+  },
+  "computation": {
+    "files": {
+      "A399492CommonCheck3000.json": "ed68828e0482e4ecb294cf291874feee88585b8a126502cd285d15bc84865d80",
+      "A399492DropScales75000.json": "cff59dc798506e052d586992350344eb43fb9143839dc402d849830ea191968d",
+      "A399492FrequencyRecords350000.json": "a5cbd80a913a43f55f5e4ddb11f40bead4df17e2f99cd0b44609e8e47d2fe25d"
+    },
+    "packed": {}
+  },
+  "guide": "f8de866ea548f3bf9e4ca9329d5dacfd0add415ed531d46c8b6bbf8c78521ea3"
+}

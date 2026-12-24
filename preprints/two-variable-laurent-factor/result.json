@@ -1,0 +1,27 @@
+{
+  "slug": "two-variable-laurent-factor",
+  "title": "A square spectral factor in two Laurent variables",
+  "short_title": "A two-variable square factor",
+  "area": "Algebra",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Every positive definite Hermitian Laurent polynomial matrix in two variables whose determinant is a unit admits a square Laurent polynomial spectral factor. The matrix size is unrestricted.",
+  "summary_zh": "二变量 Hermitian Laurent 多项式矩阵若在环面上正定且行列式为单位，就存在方阵 Laurent 多项式谱因子。矩阵阶数不限。",
+  "coverage": "变量数固定为二。不能把另一份材料中的矩形因子结论直接用作方阵分解的一般证明。",
+  "references": {
+    "problem": "MO 514693 · two variables"
+  },
+  "byline": "unlisted",
+  "related": [
+    "five-variable-laurent-obstruction"
+  ],
+  "source": {
+    "local_paper": "preprints/two-variable-laurent-factor/paper.pdf",
+    "local_source": "preprints/two-variable-laurent-factor/tex/main.tex",
+    "pages": 4,
+    "paper_sha256": "a9ab0cc2b6ca8b56637e5ddc16093bbaedef3cba924c448aa0468750adbcd3dc",
+    "materials": "preprints/two-variable-laurent-factor/materials.json"
+  }
+}

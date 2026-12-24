@@ -1,0 +1,123 @@
+\section{Exact quotas in random blocks}\label{sec:blocks}
+We first take $X=G$. We shall approximate the maximum by a maximum over a product of identical finite alphabets. The approximation depends on $L$ and is uniform in the number of complete blocks up to an error from the remainder.
+
+\subsection{A fixed alphabet}
+We recall the consequence of \cite[Theorem~1.1 and (1.1)--(1.3)]{Ho} that we use.
+Let $P$ be a compactly supported probability measure on $\R^D$.
+For each $m$ let $U_m$ be a centered Gaussian process on all real $D\times m$ matrices with covariance
+\[
+ \E U_m(\sigma)U_m(\tau)=m\,\xi(\sigma\tau^\top/m).
+\]
+Suppose $\xi$ is a polynomial vanishing at zero and $\xi(\sigma\sigma^\top/m)$ is the same constant on the support of $P^{\otimes m}$ for all $m$.
+Then for every $\beta>0$ the sequence
+\begin{equation}\label{eq:ho}
+ \frac1m \E\log\int\exp(\beta U_m(\sigma))\,dP^{\otimes m}(\sigma)
+\end{equation}
+converges. Indeed, at zero path and $t=\beta^2/2$ the auxiliary field vanishes, and the self-overlap correction in the exponent is a constant times $m$.
+
+Fix $L\ge1$ and put $b_j=\lfloor L\alpha_j\rfloor$.
+For $N=mL$ divide each axis into $m$ consecutive blocks.
+In block $i$ take the $d$ membership vectors of length $L$ as the $i$th column of $\sigma$.
+Each column has the uniform distribution on
+\[
+ \prod_{j=1}^d\{x\in\{0,1\}^L:\ \textstyle\sum_{\ell=1}^L x_\ell=b_j\}.
+\]
+Let $B_N$ be the maximum of the raw sum under these block restrictions.
+
+\begin{lemma}\label{lem:block}
+For each $L$, $\E B_N/N^{(d+1)/2}$ has a finite limit as $m\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $x_j\in\R^N$ be the concatenation of the $j$th vectors of $\sigma$ in block order and define
+\[
+ U_m(\sigma)=N^{-(d-1)/2}
+   \sum_{\boldsymbol i\in[N]^d}G_{\boldsymbol i}\prod_{j=1}^d x_j(i_j).
+\]
+For a second matrix $\tau$ denote the corresponding vectors by $y_j$.
+Write $R=\sigma\tau^\top/m$ and let $R_{jj}$ be its $j$th diagonal block of size $L$.
+Since $\langle x_j,y_j\rangle=m\operatorname{tr}(R_{jj})$, for arbitrary real spins
+\[
+ \E U_m(\sigma)U_m(\tau)=
+ N^{1-d}\prod_{j=1}^d\langle x_j,y_j\rangle
+ =m L^{1-d}\prod_{j=1}^d\operatorname{tr}(R_{jj}).
+\]
+Thus $\xi(R)=L^{1-d}\prod_j\operatorname{tr}(R_{jj})$ and its value on self-overlaps in the support is $L^{1-d}\prod_j b_j$.
+Now every allowed configuration has probability at least $2^{-dN}$.
+Consequently
+\[
+ 0\le\frac{\E B_N}{N^{(d+1)/2}}-
+   \frac1{\beta N}\E\log\int e^{\beta U_m}\,dP^{\otimes m}
+ \le \frac{d\log2}{\beta}.
+\]
+By \eqref{eq:ho} the second term has a limit for each $\beta>0$.
+Letting $\beta$ tend to infinity proves the assertion.
+\end{proof}
+
+\subsection{Comparison with fixed total sizes}
+Write $n=mL+r$ with $0\le r<L$.
+Independently and uniformly permute the indices on each axis before imposing the quotas.
+Select no index in any remainder. The constrained maximum has the law of $B_{mL}$.
+We compare its expectation to that of $M_n$.
+
+For a deterministic array write $X(I)$ for the sum over the box $S_I$ and $W$ for the largest absolute box sum with arbitrary sizes.
+Suppose $I'_j$ is obtained from $I_j$ by a random operation, independent across axes, with common retention probability $u_j$ on $I_j$ and common inclusion probability $w_j$ outside.
+For $\eta\in\{0,1\}^d$ let $I^\eta$ complement $I_j$ exactly when $\eta_j=1$.
+Taking expectations over the operations gives
+\begin{equation}\label{eq:expansion}
+ \E X(I')=\sum_{\eta\in\{0,1\}^d}X(I^\eta)
+            \prod_{\eta_j=0}u_j\prod_{\eta_j=1}w_j.
+\end{equation}
+Since $u_j,w_j\in[0,1]$, the coefficient of $X(I)$ differs from one by at most $\sum_j(1-u_j)$.
+Each other coefficient is at most $\sum_jw_j$. Hence
+\begin{equation}\label{eq:edit}
+ |\E X(I')-X(I)|\le 2^d W\sum_j(1-u_j+w_j).
+\end{equation}
+This estimate applies after the optimizer has been chosen, provided the random operations are still independent across axes.
+
+\begin{lemma}\label{lem:compare}
+For $\avec\to\al\in(0,1)^d$, $1\le L\le n$ and all sufficiently large $n$,
+\[
+ \frac{|\E M_n-\E B_{mL}|}{n^{(d+1)/2}}
+ \le C_{d,\al}\big(L^{-1/2}+L/n+\|\avec-\al\|_\infty\big).
+\]
+\end{lemma}
+\begin{proof}
+Fix the array and an optimizer for $M_n$ before drawing the partitions.
+On each full block of axis $j$ we uniformly delete excess indices or add missing ones to obtain exactly $b_j$.
+A block count has hypergeometric distribution, mean $La_j$ and variance at most $L$.
+As $|La_j-b_j|\le1+L|a_j-\alpha_j|$, the expected total number of changed indices on this axis is at most
+\[
+ D_j=m\big(\sqrt L+1+L|a_j-\alpha_j|\big)+L.
+\]
+All original members have equal retention probabilities by permutation symmetry, and all nonmembers have equal inclusion probabilities.
+Therefore
+\[
+ k_j(1-u_j)+(n-k_j)w_j\le D_j,\qquad
+ 1-u_j+w_j\le\frac{D_j}{\min(k_j,n-k_j)} .
+\]
+The rounded sum is bounded by the constrained maximum.
+Applying \eqref{eq:edit} gives one direction after averaging over the array.
+
+Conversely, after drawing the partitions choose a constrained optimizer.
+The discrepancy $|mb_j-k_j|$ is at most $m+L+n|a_j-\alpha_j|$.
+We add or delete that many indices uniformly on the whole axis to attain $k_j$.
+For $L$ large enough in terms of $\al$ and $n\ge2L$, both $mb_j$ and $n-mb_j$ are bounded below by a positive constant times $n$.
+Thus \eqref{eq:edit} gives the other direction with the same order of error.
+For bounded $L$ or $n<2L$ the trivial difference bound $2W$ suffices.
+Finally, the Gaussian exponential moment bound for at most $2^{dn+1}$ signed sums of variance at most $n^d$ gives
+\[
+ \E W\le\sqrt{2n^d(dn+1)\log2}.
+\]
+Dividing by $n^{(d+1)/2}$ proves the estimate.
+\end{proof}
+
+Since $mL/n\to1$ for fixed $L$, Lemmas~\ref{lem:block} and \ref{lem:compare} bound the difference of the upper and lower limits of $m_G(\A)$ by $2C_{d,\al}/\sqrt L$.
+Letting $L\to\infty$ gives a limit depending only on $\al$.
+To see positivity, fix the last $d-1$ sets.
+The $n$ slice sums along the first axis are independent centered Gaussians of variance $\prod_{j>1}k_j$.
+Choose the better slice in each of $h=\min(k_1,n-k_1)$ disjoint pairs, and choose $k_1-h$ further fixed slices.
+Since the expected maximum of two independent standard normals is $1/\sqrt\pi$,
+\begin{equation}\label{eq:positive}
+ g_d(\al)\ge\min(\alpha_1,1-\alpha_1)
+           \sqrt{\pi^{-1}\prod_{j>1}\alpha_j}>0 .
+\end{equation}

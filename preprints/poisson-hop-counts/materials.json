@@ -1,0 +1,39 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO 179717 · 高密度平面首达渗流中的最短时间路径",
+      "bytes": 3393,
+      "sha256": "90d577f7d6c1c0e5d0e0afdd8d3dc69b40e34c879abb3e8e82948354fd56a01f"
+    }
+  ],
+  "index": "1075028e7d5fa18c097037f573a21a1baca284df95155d4f32500d22cdd02f2f",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "312ffe067d8076caca10021b7c2ef344c7495ff88b07489d152ea0a1580b4404",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 12364,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "deepqntm"
+    ],
+    "files": {
+      "INDEX.txt": "ab65b50f62ea2bc5f2c07c2a71de6b5b731df99ed37146bda73b0958c9960f40",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/HopBounds.lean": "bf587ae2c1538302c5ea185ca9aa457837d466fd35e7861b7209df4367c14b6a",
+      "lean/HopBridge.lean": "75cd95a7b885b3a721308c7e71953b811fba4e0ed4982528e78065e3ee9597d8",
+      "lean/LICENSE-upstream.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/constants.py": "5dffc4d365903ce17cded45d2911c5c9cd04868288df876d6e8913b854afaffe"
+    },
+    "packed": {}
+  },
+  "guide": "c159c5742609d508e2c9dee93cac517da32c87223937d1f1864f76708ad9eabd"
+}

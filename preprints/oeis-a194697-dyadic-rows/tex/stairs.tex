@@ -1,0 +1,121 @@
+\section{The shortest guaranteed staircase}\label{sec:stairs}
+
+We compare a short staircase of length $m$ with a long one of length
+$\ell>n$. The argument is local and needs no information on the narrow
+triangle. All coordinates here are in the corner.
+
+\begin{lemma}\label{lem:covered}
+Through time $t\le\ell$ with $3t\le4m+7$ the two histories of added
+edges agree. All their endpoints of height at most zero satisfy $v\le2m$.
+When $t<\ell$ under the same bound the next layers agree too.
+\end{lemma}
+\begin{proof}
+Suppose the histories and the stated coverage agree through $t<\ell$.
+Every possible active low source of either process has $u=0$ or $-1$.
+Among points on these levels with $x\le2y$ and $v\le2m$, all are on
+the short staircase. The endpoint $P_m$ is inactive in the short
+model and already has two neighbors in the long one. Hence the only
+possible low source is the origin. Its initial neighborhood and those of
+all positive-height points agree. The stairs contain no diagonals.
+Thus the free sets and the next layers agree.
+
+To propagate the coverage condition itself, assume $3t\le4m+4$.
+Any positive-height source satisfies $v\le2m$ by~\eqref{eq:speed}.
+A step landing at $u\le0$ must lower the height. Such a step increases
+$v$ by at most one, and in the case of increase it is west with a
+target of height zero. There $v$ is even, so $v\le2m$ still holds.
+Both possible turns from the origin satisfy the same bound. Starting
+at $t=0$ and propagating coverage only as far as required proves the
+lemma, including the extra step where only equality is needed.
+\end{proof}
+
+Taking $t=n-1$ proves the first assertion of Theorem~\ref{thm:stairs}.
+For instance $C_4(9)=15$ and $C(9)=13$, so even for counts a bound
+with constant 11 would fail. We now determine all early failures.
+
+\begin{lemma}\label{lem:two-low}
+For $a\ge0$ the two lowest odd heights in the fastest row satisfy
+\[
+ b_{2a}(1)=\ind_{\{a\in B\}},\qquad
+ b_{2a}(3)=\ind_{\{a=0\text{ or }a=2^j-1\ (j\ge2)
+                                 \text{ or }a=2^j-3\ (j\ge3)\}} .
+\]
+\end{lemma}
+\begin{proof}
+Write $x\mathbin{\&}y$ for bitwise intersection. By factoring
+$(1+z)^n$ into $1+z^{2^i}$ at its set bits over $\FF_2$, the parity
+of $\binom{n}{h}$ is odd precisely when $h\mathbin{\&}(n-h)=0$.
+By Lemma~\ref{lem:pascal}, the first coefficient is
+$\binom{2a}{a-1}+\binom{2a}{a+2}$ modulo two, with out-of-range terms
+zero. For $a=2l+1$ this reduces to $\binom{2l+1}{l}$, which is odd
+exactly for $l=2^j-1$ with $j\ge0$. For $a=2l$ only the second term
+can contribute and its value is $\binom{2l}{l+1}$ modulo two. This
+requires $l\ge1$ and $(l-1)\mathbin{\&}(l+1)=0$, so
+$l=2^j-1$ with $j\ge1$. These give $B$.
+
+The second coefficient is $\binom{2a}{a}+\binom{2a}{a+3}$ modulo two.
+The central term is odd only at zero. The second term can contribute
+only if $a=2l+3$ with $l\ge0$. Its parity condition becomes
+$l\mathbin{\&}(l+3)=0$. For even $l=2c$ this says
+$c\mathbin{\&}(c+1)=0$, giving $l=2(2^j-1)$ for $j\ge0$.
+For odd $l=2c+1$ it says $c\mathbin{\&}(c+2)=0$, giving
+$l=4(2^j-1)+1$ for $j\ge0$. These are the claimed families.
+\end{proof}
+
+\begin{proof}[Proof of the early-error classification]
+A difference in the layer at $n$ requires a difference in free sources
+after time $n-1$. Until that happens the only candidates for extra
+sources in the short model are hits on the two low levels beyond the
+last stair, with $v>2m$. Indeed the neighbor and crossing argument in
+Lemma~\ref{lem:covered} applies elsewhere. We check the first possible
+such hits, with $t=n-2$ the time \emph{before} their arrival. At
+each stage only the new births need be inspected. The long corner
+can always be taken with $\ell>n$.
+
+\smallskip\noindent
+\emph{Excess 11.} Here $m=3a+1$ and $t=4a+3$. The maximal transverse
+coordinate is $2m+1$. The incoming edges are diagonal, so a low
+arrival beyond the short staircase requires a west step from height one
+at that maximum. Its source is the northwest continuation of the
+fastest row at time $4a+2$, so this occurs exactly for $b_{2a}(1)=1$.
+The hit at $(u,v)=(0,2m+2)$ is unique. In the short process its west
+arrival gives northwest and southwest turns. Both are free. The
+opposite diagonal for the first needs a vertex at $v=2m+3$, and for
+the second it needs a low vertex at that same transverse coordinate.
+No such point is present. The new source thus adds two edges.
+
+\smallskip\noindent
+\emph{Excess 12.} Now $m=3a$, $t=4a+2$, and the maximum is again
+$2m+1$. A southwest step from height one at the maximum is the
+only possibility. Such an exposed point exists exactly when
+$b_{2a}(1)=1$. Its arrival must have been west, because a north
+arrival would have come from height zero. The resulting hit
+$(-1,2m+1)$ in $(u,v)$ is unique and gives the short process two
+axial continuations, west and south.
+
+\smallskip\noindent
+\emph{Excess 13.} Here $m=3a+2$, $t=4a+5$. A turn is axial. A low
+hit would need a source of height one, whereas all free sources have
+even height by Lemma~\ref{lem:phase}. There is no error.
+
+\smallskip\noindent
+\emph{Excess 14.} Return to $m=3a+1$ with no earlier error, so
+$b_{2a}(1)=0$. In particular the earlier possible low hit did not
+occur. At $t=4a+4$ the maximal $v$ is $2m+2$ and all free sources
+have even height. The only possible hit is by a southwest step
+from height two at that maximum. Its incoming edge must be west
+from height three, and the competing arrival from height one is
+absent. Hence the hit occurs exactly when $b_{2a}(3)=1$.
+It arrives at $(0,2m+2)$ in $(u,v)$ and likewise gives west and
+south continuations.
+
+Before each first hit just described all earlier low vertices in the
+active side were covered, by Lemma~\ref{lem:covered} and the preceding
+case checks. The extra axial turns have targets strictly below the
+source, and the two extra diagonal turns at excess 11 have targets
+of height zero or minus two. None can be proposed in reverse from a
+positive-height source. No other source changes, and
+Lemma~\ref{lem:phase} excludes cancellation. This proves the asserted
+two-edge differences. Substitution of Lemma~\ref{lem:two-low} now
+gives the table.
+\end{proof}

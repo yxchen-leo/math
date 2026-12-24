@@ -1,0 +1,21 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A nonzero weak limit of elementary tensors of two weakly null sequences",
+      "bytes": 14709,
+      "sha256": "4c64399a27ca37cc8e1ffa7777ec118f09e681b890bd0ca1ffb3e8e466b881d4"
+    }
+  ],
+  "index": "54086064beae251f64d4df28195a5946ed7c0fdce698bc7ea418d9de32410e16",
+  "computation": {
+    "files": {
+      "checks/averages.py": "6e88094e1ce35a6f3d37b38c5d1482c46b903a2fea7f37f1452e5f35d11c8edc",
+      "checks/words.py": "42ee8a7ef490d30aef53b265a127048dd376cb762a5e51079f02960684b049cc",
+      "checks/averages.json": "d6a0f25a509b58e6ea6e9b3eb53438f167df390a2ed2906afb4f8a2aec9348fa",
+      "checks/words.json": "615176d6163aa567b60129714331bc89e02a00c33f08b865b11b14075dcd05c0"
+    },
+    "packed": {}
+  },
+  "guide": "9b30857426936cda03829c447be7840945842f99d13cf4b0f3e054de890bdef9"
+}

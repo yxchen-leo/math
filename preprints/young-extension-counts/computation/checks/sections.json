@@ -1,0 +1,55 @@
+{
+  "precision": 512,
+  "corners": 127,
+  "bands": [
+    {
+      "q": 1,
+      "b_rank": 2,
+      "j_rank": 1,
+      "trace_rank": 2,
+      "order": 1
+    },
+    {
+      "q": 2,
+      "b_rank": 3,
+      "j_rank": 2,
+      "trace_rank": 4,
+      "order": 3
+    },
+    {
+      "q": 4,
+      "b_rank": 5,
+      "j_rank": 4,
+      "trace_rank": 8,
+      "order": 7
+    },
+    {
+      "q": 8,
+      "b_rank": 9,
+      "j_rank": 8,
+      "trace_rank": 16,
+      "order": 15
+    },
+    {
+      "q": 16,
+      "b_rank": 17,
+      "j_rank": 16,
+      "trace_rank": 32,
+      "order": 31
+    },
+    {
+      "q": 32,
+      "b_rank": 33,
+      "j_rank": 32,
+      "trace_rank": 64,
+      "order": 63
+    },
+    {
+      "q": 64,
+      "b_rank": 65,
+      "j_rank": 64,
+      "trace_rank": 128,
+      "order": 127
+    }
+  ]
+}

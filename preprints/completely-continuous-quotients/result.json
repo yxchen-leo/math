@@ -1,0 +1,34 @@
+{
+  "slug": "completely-continuous-quotients",
+  "title": "Completely continuous quotients and two properties of Banach spaces",
+  "short_title": "Two properties of Banach spaces",
+  "area": "Analysis",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The paper constructs completely continuous quotients onto any Banach space. Applying the construction to ℓ∞ gives a real Banach space with Räbiger's property (V₁) and without Pełczyński's property (V).",
+  "summary_zh": "构造到任意 Banach 空间的完全连续商映射。以 ℓ∞ 为目标可得具有 Räbiger 性质 (V₁) 而没有 Pełczyński 性质 (V) 的实 Banach 空间。",
+  "coverage": "合并的 Lean 反例针对实数题面。一般实、复空间的构造和相应刻画另见正文。",
+  "references": {
+    "problem": "MO 391112",
+    "pull_requests": [
+      328335
+    ],
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "f167b93c7558399d4eae2aa5b87daafc2e54ccf9",
+        "branch": "codex/research-mo-391112"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/completely-continuous-quotients/paper.pdf",
+    "local_source": "preprints/completely-continuous-quotients/tex/main.tex",
+    "pages": 6,
+    "paper_sha256": "280651c8fc9dea3250024a6771b3304c104243079b7625e763b8154db4c9c2cb",
+    "materials": "preprints/completely-continuous-quotients/materials.json"
+  }
+}

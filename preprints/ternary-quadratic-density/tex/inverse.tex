@@ -1,0 +1,234 @@
+\section{The inverse problem over the dyadic integers}\label{sec:inverse}
+
+For a form over $\Zt$ let $\V(F)$ denote its image including zero.
+Lemma~\ref{lem:blocks} lets us work with an ordered list of lines
+and binary blocks. We call $a$ in $2^a U$ the exponent of a block,
+and put the blocks in nondecreasing order of exponent.
+
+\begin{thm}\label{thm:cut}
+Let $F$ have rank at least four over $\Zt$. There is a direct summand
+of rank four of its underlying module on which the restriction is
+nondegenerate and has the same value set as $F$. The set of possible
+representation tables is therefore the same in every rank $n\ge4$.
+It differs from the set in rank three. In fact the possible value sets
+in ranks $n\ge4$ are precisely
+\begin{equation}\label{eq:sets}
+                    \V(B)+2^a\Zt ,
+       \qquad a\ge0,\quad B\text{ a nondegenerate ternary form}.
+\end{equation}
+\end{thm}
+
+The direct summand in Theorem~\ref{thm:cut} is a module summand.
+The construction can select a line inside a binary block.
+
+\subsection{The last exponent}
+
+\begin{lem}\label{lem:four}
+A rank-four sum of blocks with exponents in $\{0,1\}$, at least
+one of exponent zero, represents every unit. If every exponent
+is zero, the form also represents every element of order one.
+\end{lem}
+
+\begin{proof}
+For units it suffices to cover the four odd residues modulo eight.
+A binary block of exponent zero suffices by itself. A binary block
+of exponent one supplies at least $0,2,6$ modulo eight. In this
+case, if there is no unscaled binary block, take a unit line at an
+odd coordinate. The remaining line can supply either $0,4$ or
+$0,2u$ for $u$ odd. Both choices give all four odd residues after
+addition of the block.
+
+Suppose all four blocks are lines. With one unit coefficient, the
+three others supply subset sums of three signed twos modulo eight.
+The corresponding subset sums of three signed ones cover all
+residues modulo four. With two or three unit coefficients, fix one
+odd coordinate on a unit line. A spare unit line can add four and a
+line of exponent one can add twice an odd number. With four unit
+coefficients, if both classes modulo four occur then either one
+can be selected. If all agree, select one or three odd coordinates
+to obtain both classes. A spare even coordinate can still add four.
+
+Suppose now that all exponents are zero. For a target of order one
+and a binary block, take a unit value on the remaining coordinates
+and use the block for the unit difference. With four lines choose
+two coefficients equal modulo four. Put both coordinates equal
+to one, giving a sum of order one. A spare coordinate can add four
+times an odd number. Changing one of the chosen coordinates to
+three adds eight modulo sixteen. This gives all four residues of
+order one, as required.
+\end{proof}
+
+\begin{lem}\label{lem:conductor}
+Let $G$ have rank four and largest block exponent $a$. Then
+$\V(G)+2^a\Zt=\V(G)$.
+\end{lem}
+
+\begin{proof}
+First take a target of order $v\ge a$. If some block exponent
+has the parity of $v$, scale the coordinates in each block by a
+power of two so that its new exponent is $v$ or $v+1$. At least
+one is $v$. Divide through by $2^v$ and apply Lemma~\ref{lem:four}.
+If no exponent has that parity, all are at most $v-1$, and they
+can be moved to $v-1$ simultaneously. The second assertion of
+Lemma~\ref{lem:four} applies. Thus $2^a\Zt\subseteq\V(G)$.
+
+Now start from a represented value of order $v<a$. In a fixed
+representation let $m$ be the minimum order of the nonzero block
+values, so $m\le v$. We have to add an arbitrary multiple of $2^a$.
+If $m\le a-3$, put the entire change into a block of order $m$.
+The ratio of its new and old values lies in $1+8\Zt$, so a common
+unit scaling of its coordinates suffices.
+
+If $m=a-2$, first reset a block of exponent $a$ either to zero
+or to $2^a$ times a unit to match the target modulo $2^{a+1}$.
+This block is distinct from one attaining $m$. The latter absorbs
+the remaining change as above.
+
+Finally if $m=a-1$, we have $v=a-1$. If any block exponent has
+the parity of $a-1$, move all exponents to $a-1$ or $a$ and use
+the first assertion of Lemma~\ref{lem:four}. Otherwise a block
+attaining $m$ must be of type $H$, since the other types only
+give orders of the parity of their exponent. This block alone
+gives every value of order $a-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cut}, except for sharpness]
+Use the first four dimensions in the ordered decomposition. If the
+fourth dimension falls inside a binary block that would bring the
+rank to five, take a primitive vector of unit value before scaling
+in that block. It extends to a basis of the binary module. The
+restriction $G$ obtained in this way is nondegenerate. Let $a$
+be the exponent of the last block used. Modulo $2^a$, all values
+of $F$ depend only on the blocks of exponent strictly below $a$.
+They have been retained in full. Lemma~\ref{lem:conductor} now
+gives $\V(F)\subseteq\V(G)$, and the reverse inclusion is immediate.
+
+Conversely, one may pad $G$ by any number of lines of exponent
+at least $a$. Remove the last block of $G$ and if necessary add a
+line of exponent $a$ to obtain a ternary form $B$. Reduction modulo
+$2^a$ and Lemma~\ref{lem:conductor} give \eqref{eq:sets}. In the
+other direction $B\perp2^aH$ realizes the indicated set in rank
+five. Restrict it to rank four as just proved.
+\end{proof}
+
+\begin{cor}
+The dyadic local measure in any rank at least four is a rational
+with denominator a power of two.
+\end{cor}
+\begin{proof}
+By \eqref{eq:sets} the image is a union of classes modulo $2^a$.
+\end{proof}
+
+\subsection{Sharpness}
+The form $x^2+2y^2+8zw$ represents all even elements and precisely
+the odd elements congruent to $1$ or $3$ modulo eight. This follows
+by reduction modulo eight, followed by setting $w=1$. Its table is
+\[
+                         (0,0,2,2,1,1,1,1).
+\]
+A ternary form with this image cannot have a binary block of exponent
+zero. Two unit lines would give a unit and the class obtained by
+adding four to it modulo eight. Thus the form must be
+$ux^2+2B(y,z)$ with $u$ odd. The binary form $B$ must take precisely
+zero and one odd residue modulo four. By Lemma~\ref{lem:blocks} this
+forces $B=vy^2+2^{c-1}wz^2$ in suitable coordinates, with $v,w$
+odd and $c\ge3$. Indeed an unscaled binary block would give both
+odd residues. A second unit line would give either the other odd
+class or two, and a line of exponent one would give two.
+
+For an element of order one we must have $x$ even and $y$ odd.
+After division by two, at most two unit classes occur if $c\ge4$.
+Thus $c=3$. At order two both $x$ and $y$ must be even. Division by
+four gives $uX^2+2vY^2+2wz^2$. Its odd residues modulo eight lie in
+$u+\{0,2v\}+\{0,2w\}$, a set of size at most three. This contradiction
+proves sharpness.
+
+\subsection{An inverse test with boundedly many scale choices}
+
+We first give an explicit minimum formula for the table of a list
+of blocks $2^{a_i}U_i$. Choose a nonempty set of active blocks.
+For each of them choose a relative order $h_i\in\{0,1,2\}$, with
+at least one $h_i=0$, and an allowed unit residue $w_i$ modulo
+eight. A line prescribes its coefficient residue. A binary block
+allows any odd residue. Choose a parity $\eta\in\{0,1\}$ and
+require $a_i-h_i\equiv\eta\bmod 2$ except for blocks of type $H$.
+Let
+\[
+   M=\min\{m\in\Z:m\ge\max_i(a_i-h_i),\ m\equiv\eta\bmod2\},
+   \qquad R=\sum_i2^{h_i}w_i\bmod8 ,
+\]
+where the indices run over active blocks. In particular $M\ge0$.
+For the class $(\epsilon,u)$ take the minimum of $M+j$ over all
+these choices and all $j$ satisfying
+\begin{equation}\label{eq:min}
+ 0\le j\le4,\qquad M+j\equiv\epsilon\bmod2,\qquad
+             2^ju\equiv R\bmod8 .
+\end{equation}
+An empty minimum is $\infty$.
+
+To verify the formula, take a representation, divide by the minimum
+block order and omit the terms now divisible by eight. The relative
+orders are as above. If the total order exceeds the minimum by at
+least three, $R=0$ and one of $j=3,4$ suffices. The resulting minimum
+is therefore no larger than the true table entry. Conversely, set the
+minimum order equal to $M$, use the prescribed block residues, and
+set inactive blocks to zero. The error in matching $2^{M+j}u$ is
+divisible by $2^{M+3}$. One active block of order $M$ absorbs the
+error by a unit square scaling. This proves the formula, including
+the possibility of cancellation.
+
+\begin{thm}\label{thm:inverse}
+Let $T$ be a proposed table, with at least one finite entry, all finite
+entries nonnegative and of the required parity. Let $L$ be its largest
+finite entry. To test realizability in rank $n\ge1$, it suffices to
+form all block lists of total rank $\min(n,4)$ with block exponents
+in the set
+\begin{equation}\label{eq:scales}
+ \{L+3,L+4\}\ \cup\
+ \bigcup_{T_s<\infty}\bigl([T_s-5,T_s+2]\cap\Z_{\ge0}\bigr).
+\end{equation}
+Thus each exponent has at most $66$ candidates, independently of
+the sizes of the table entries.
+\end{thm}
+
+\begin{proof}
+Theorem~\ref{thm:cut} reduces the rank. Given a realization,
+replace any block exponent above $L+2$ by the member of $\{L+3,L+4\}$
+of the same parity. This preserves all residues modulo $2^{L+3}$,
+hence all table information through order $L$. It also preserves
+the square classes represented over $\Qt$ by a change of coordinates
+over the field. A class occurs integrally exactly when it occurs over
+the field, since denominators may be cleared. Missing classes
+therefore stay missing.
+
+Fix one minimizing choice in \eqref{eq:min} for each finite entry
+$T_s$. For every block it uses we have
+$a_i\le T_s-j+h_i$. Increase each used exponent, preserving parity,
+to the largest value allowed by all its chosen bounds. Each such
+exponent is the smallest of its bounds or one less. Each unused
+exponent can be raised to $L+3$ or $L+4$ with the same parity.
+All chosen representations remain possible at the same orders.
+Raising an exponent by two can only shrink the block image. No
+smaller order or new class can appear. This gives \eqref{eq:scales}.
+\end{proof}
+
+\begin{cor}\label{cor:measure}
+There is a terminating test for whether a given rational is the dyadic
+local measure of an integral form of specified rank. In the affirmative
+case a realizing form can be recovered.
+\end{cor}
+
+\begin{proof}
+Given $d\in(0,1]$, first require $6d$ to be dyadic. Take its binary
+expansion with finitely many nonzero digits. By \eqref{eq:dyadic},
+we seek expressions of $6d$ as a sum of at most eight powers
+$2^{-v}$ with nonnegative integers $v$. Any such sum can be
+converted to the binary expansion by carrying equal powers in pairs.
+Reverse these operations, replacing one power by two equal halves
+until at most eight terms have been considered. Retain decompositions
+with only nonpositive exponents, and assign their orders to distinct
+square classes of matching parity. Fill the remaining entries with
+$\infty$ and apply Theorem~\ref{thm:inverse}. If the reduced denominator
+of $6d$ is $2^N$, the largest finite order in this search is at most
+$N+7$.
+\end{proof}

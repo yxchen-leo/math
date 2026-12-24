@@ -1,0 +1,44 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A335898 的二次幂后相邻数对",
+      "bytes": 5260,
+      "sha256": "57045ef28c03a08d17d54b13bd941090e10fc4b028afdf6b040b4d92f95a64b7"
+    },
+    {
+      "file": "02.md",
+      "title": "二次幂后相邻数对的出现次数",
+      "bytes": 8699,
+      "sha256": "e014aae0a8967402097b621e73a82eaad7a09a3908541cefda7bd4316145be22"
+    }
+  ],
+  "index": "0d9215199cd6366161f31b213af885494f63f3425079e6c88e97d844aae6d821",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f6318611411f7bfe727ed877039016e6eaae308b2aa56069469c3c011a0926a0",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 16604,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A335898.lean": "c6e03e05c3bc466f33bb721566398d37ea1a3d36344f7f08321b4b13b1778401",
+      "Audit.lean": "fd7d02ea31f08064da5c095433f92b516d7ff6b9d89b916cf4c37d4495551548",
+      "INDEX.txt": "e2e4049b1b5755ed66a998f930e388d003182f69e4b59a0e958e8f36bccb5ad4",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "c830706428615f6c94f68f367ad3ed2e1805c9958bec69a61036ab00e80b1373",
+      "examples.json": "3e9d559d758590562a6a40a1d121143ecaa53d72db2325904a40d24b3ac6ae49"
+    },
+    "packed": {}
+  },
+  "guide": "0393cb66b0b1049e408401de6e7bb7a9b9f8b3f4a46d474f31bdca0815348e32"
+}

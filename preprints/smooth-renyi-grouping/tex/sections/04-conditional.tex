@@ -1,0 +1,74 @@
+\section{An extension with side information}\label{sec:side}
+
+We return to arbitrary finite alphabets. Suppose the grouping rule
+can use side information $Y$ and the source has joint law
+$p_{iy}=\Pr(X=i,Y=y)$. We call the vector indexed by $i$ at fixed
+$y$ a row. Within each row we relabel the symbols in decreasing
+order of mass. Let $Z$ be the index of the block containing $X$
+in the order chosen for the observed value of $Y$.
+
+We use Kuzuoka's conditional smooth entropy with a single budget
+\cite[Eqs.~(1)--(4)]{Kuzuoka}. Its power form is
+\[
+ F_\eps(X\mid Y)=2^{\rho H^\eps_\alpha(X\mid Y)}
+ =\min_{\substack{0\le q\le p\\ \sum_{i,y}q_{iy}\ge s}}
+           \sum_y\Big(\sum_i q_{iy}^{1/d}\Big)^d .
+\]
+For instance, we may discard the entire row at $y$ if
+$\sum_i p_{iy}\le\eps$. Despite this freedom to distribute the
+error among rows, the optimal coefficient stays the same.
+
+\begin{cor}\label{cor:side}
+For every fixed error level,
+\[
+ F_\eps(Z\mid Y)\le s+C_{B,\rho}F_\eps(X\mid Y).
+\]
+The coefficient is optimal over all finite joint laws.
+\end{cor}
+\begin{proof}
+By compactness and monotonicity we can choose a minimizer of total
+mass $s$. Fix its retained row masses $s_y=\sum_iq_{iy}$. For each
+$y$ we replace the row by the truncation of $(p_{iy})_i$ at mass
+$s_y$, as in \eqref{eq:retain}. Each replacement minimizes that row's
+contribution at fixed $s_y$, so the resulting array $q$ is still optimal.
+
+If $s_y>0$, we normalize the $d$th roots of the retained entries by
+their sum. Equation~\eqref{eq:ratio}, the bound \eqref{eq:slack}
+and $f(a)\le C_{B,\rho}$ then give
+\[
+ \left(\sum_j\left(\sum_{i\in I_j}q_{iy}\right)^{1/d}\right)^d
+ \le s_y+C_{B,\rho}\left(\sum_i q_{iy}^{1/d}\right)^d.
+\]
+For $s_y=0$ both sides vanish. The grouped entries
+$\sum_{i\in I_j}q_{iy}$ are bounded by $\Pr(Z=j,Y=y)$ and have
+total mass $\sum_y s_y=s$. They form a feasible competitor for
+$F_\eps(Z\mid Y)$. Summing the inequalities over $y$ proves the
+bound. For constant $Y$ we recover Theorem~\ref{th:sharp}, so the
+coefficient is optimal.
+\end{proof}
+
+\section{Formal proofs and their scope}\label{sec:verification}
+The Lean proofs use arrays with a whole number of blocks. Padding
+$p$ with zeros leaves both $F_\eps(p)$ and $F_\eps(G_Bp)$ unchanged,
+since the extra positions have zero capacity. The declarations below
+belong to the namespace \texttt{EntropyGrouping}.
+
+For Theorem~\ref{th:sharp}, \texttt{entropy\_least} and
+\texttt{entropy\_strict} give the best coefficient in \eqref{eq:sharp}
+and nonattainment. The proof of \texttt{equation\_86\_iff} gives
+the equivalence of \eqref{eq:86} for all sources and \eqref{eq:condition}.
+The declaration \texttt{retain\_minimizes} proves optimality of
+\eqref{eq:retain} by transferring mass between pairs of entries.
+The four-symbol violation in Example~\ref{ex:four} is
+\texttt{violates\_86}.
+
+The declaration \texttt{retained\_extremizing\_iff} proves
+Proposition~\ref{prop:stable} for the retained arrays, and
+\texttt{joint\_least} proves Corollary~\ref{cor:side} in power form.
+For the alphabet bound, \texttt{FiniteCap.optimum} maximizes over
+sources supported on the first $N$ positions, before truncation.
+The theorem \texttt{FiniteCap.finite\_alphabet\_asymptotic} proves
+\eqref{eq:asymp} in the variables $B,\rho,\eps$, and
+\texttt{FiniteCap.power\_law} gives the positive leading coefficient
+at each error level. The declarations in \texttt{FourLetterTable}
+verify all eight rounded entries in Example~\ref{ex:finite}.

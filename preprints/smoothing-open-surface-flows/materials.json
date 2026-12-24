@@ -1,0 +1,17 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Oriented smoothing of continuous flows on open surfaces",
+      "bytes": 21312,
+      "sha256": "606ee9fdd7979df0b14cc018d6aaf1c152d64ba50fa1eb00dac172f014f4016b"
+    },
+    {
+      "file": "02.md",
+      "title": "The higher smoothness alternatives for open surfaces",
+      "bytes": 27988,
+      "sha256": "5899c1ec03e49f00f2babfbc7c067873694ae58bf57a388c885e07355be276d1"
+    }
+  ],
+  "index": "0f5a9fdee7153dc7e19f71e860dda7b76fc6d0c699fa2f9ecf4679676723d1f2"
+}

@@ -1,0 +1,92 @@
+\section{Introduction}
+\label{sec:intro}
+For a convex body with smooth boundary and fixed volume, the integral of the mean curvature is least on a ball.
+This follows from the Alexandrov--Fenchel inequalities, or from the classical isoperimetric inequalities for quermassintegrals \cite[Theorem~1.1]{MY}.
+We use the convention that the mean curvature $H$ is the sum of the principal curvatures with respect to the outward normal, positive on a round sphere.
+
+A spherical hole of radius $r$ contributes $-(n-1)/r$ per unit area to this integral.
+Mooney \cite{Mooney} asked whether one can retain a sharp inequality by adding $(n-1)/r$ to $H$ when every boundary point admits an exterior tangent ball of radius $r$.
+We answer this question using a local curvature hypothesis.
+Let $\omega_j$ denote the volume of the unit ball of $\R^j$, with $\omega_0=1$.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge 2$, $r>0$, and let $\Omega\subset\R^n$ be a bounded open set with smooth boundary and volume $\omega_n R^n>0$.
+Suppose that every principal curvature of $\partial\Omega$ is at least $-1/r$.
+Then
+\begin{equation}\label{eq:main}
+\int_{\partial\Omega}\left(H+\frac{n-1}{r}\right)\dd A
+ \ge n(n-1)\omega_n\left(R^{n-2}+\frac{R^{n-1}}r\right).
+\end{equation}
+Equality holds precisely for balls.
+The hypothesis holds if at every boundary point there is an open ball of radius $r$ tangent there and disjoint from $\Omega$.
+In the comparison with the ball of equal volume, no smaller constant than $n-1$ can multiply $1/r$ on both sides for all such sets.
+\end{theorem}
+
+A planar section explains both terms of \eqref{eq:main}.
+The total signed curvature of each outer boundary curve is $2\pi$.
+After averaging over sections this gives a lower bound in terms of the mean volume of the projections of $\overline\Omega$ onto $(n-2)$-planes.
+The same outer curves must account for enough area to give the second term.
+For this, at a boundary point we choose a direction in the section plane with density proportional, after averaging over planes, to the positive part of its scalar product with the normal.
+A ray in this direction that misses $\overline\Omega$ certifies that the point lies on an outer curve.
+We then count the last point on each line by the area formula.
+
+For compact $K\subset\R^n$, write $P_L$ for orthogonal projection onto a linear subspace $L$ and set
+\begin{equation}\label{eq:shaddef}
+\sh_j(K)=\int_{\Gr(n,j)} |P_L K|\dd L .
+\end{equation}
+Here $dL$ is invariant probability and the volume in the integrand is $j$-dimensional.
+For nonempty $K$ we set $\sh_0(K)=1$.
+After identifying nearby planes by rotations, the projection volume is upper semicontinuous in $L$ by compactness and continuity from above of the volumes of closed neighborhoods.
+
+Karasev, Petrunin and Plakhov \cite[Theorem~1.1 and Corollary~1.2]{KPP} give the mean shadow comparison
+\begin{equation}\label{eq:shadintro}
+ \sh_j(K)\ge \omega_j (|K|/\omega_n)^{j/n}
+ \qquad (1\le j<n).
+\end{equation}
+We give a direct proof of \eqref{eq:shadintro} in arbitrary codimension by extending their argument with supporting caps \cite[Lemmas~3.1 and~3.2]{KPP}.
+In particular we can treat $j=n-2$ without passing through intermediate projections.
+In such a passage the exponent $(n-2)/(n-1)$ is less than one, so a lower bound on a mean alone need not give a lower bound on the mean of this power.
+Our proof uses the total Gaussian curvature of convex sections and averages of complementary minors.
+
+We also ask how small the projections of $K$ can be in different directions simultaneously.
+Put
+\[
+ b_K(e)=|P_{e^\perp}K|,\qquad e\in\Sd^{n-1}.
+\]
+A zonoid centered at the origin is a Hausdorff limit of finite Minkowski sums of segments centered at the origin.
+Our second main result compares every direction with a single such convex body.
+
+\begin{theorem}\label{thm:dom}
+Let $K\subset\R^n$ be compact with $|K|>0$ and $n\ge 2$.
+There is an origin-symmetric zonoid $Z$ with
+\[
+ |Z|=|K|,
+ \qquad b_Z(e)\le b_K(e)\quad\text{for all }e\in\Sd^{n-1}.
+\]
+\end{theorem}
+
+To obtain Theorem~\ref{thm:dom}, we first allow a nonnegative weight on the directions of projection in the cap argument.
+For each finite list of directions we can then choose the segment lengths by maximizing the volume of a zonotope under one linear constraint.
+A compactness argument gives the simultaneous comparison.
+
+Milman and Yehudayoff \cite[\S 8.1]{MY} discuss Gardner's problem of extending the affine quermassintegral inequalities to compact sets.
+For projections onto lines, they construct a convex body using symmetric slabs \cite[Theorem~8.1]{MY}.
+Theorem~\ref{thm:dom} treats hyperplanes and gives the sharp negative moment of order $-n$ in that case.
+The distinction between $b_K$ and an integral counting the number of boundary crossings is essential here.
+For example, in the definition of the projection body for sets of finite perimeter \cite[(1.1)]{Lin}, the support function in direction $e$ is half the integral of the absolute normal component over the reduced boundary.
+For a round annulus, that integral divided by two counts the projections of both spheres, whereas $b_K(e)$ is just the volume of the projection of the outer ball.
+
+\noindent\textbf{Organization.}
+In Section~\ref{sec:sections} we deduce Theorem~\ref{thm:main} from \eqref{eq:shadintro} and the equality statement of \cite[Theorem~1.1]{KPP}.
+Sections~\ref{sec:caps} and~\ref{sec:shadow} give the supporting cap construction and the proof of \eqref{eq:shadintro}.
+We prove the weighted estimate in Section~\ref{sec:weighted} and Theorem~\ref{thm:dom} and its consequences in Section~\ref{sec:affine}.
+Section~\ref{sec:reach} gives the parallel volume formulation of \eqref{eq:main} for compact sets of positive reach.
+
+\noindent\textbf{Conventions and notation.}
+Throughout $n\ge2$ and $m=n-1$.
+Volume $|\cdot|$ refers to Lebesgue measure in the ambient space indicated by the argument, and $dA$ denotes surface area.
+We use the normalized rotation-invariant measure on each Grassmannian $\Gr(n,j)$.
+On spheres $d\sigma$ denotes area and $d\bar\sigma$ denotes probability.
+The closed unit ball in $\R^n$ is $B$, and $K_s=K+sB$.
+For a symmetric operator $D$ on a Euclidean space and a subspace $L$, the notation $D[L]$ means the compression $P_L D|_L$.
+An empty determinant is one.

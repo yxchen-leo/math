@@ -1,0 +1,128 @@
+\section{Cancellation at the limiting contact}\label{sec:center}
+Assume both signs are present. We need a test near the triangle with
+base $[-W,W]$ and apex $(0,1)$. Put
+\[
+ h=(t-s)/2-W,\qquad a=(s+t)/2,\qquad p_*=(h,a,y).
+\]
+In this section $h$ denotes the change in half-width. For the trial
+specified below, the lower bound in \eqref{eq:lower} vanishes at
+$p_*=(0,0,0)$. On any box containing this point we must first
+cancel the constant and linear terms to obtain a useful interval
+estimate. Our central box is
+\begin{equation}\label{eq:central}
+             \abs h,\abs a\le1/1000,\qquad 0\le y\le2/1000 .
+\end{equation}
+Use $P=1+q_*$ and $l=-T+f_l$, $r=T+f_r$, $c=\eta=y$, where
+\begin{align*}
+ q_*(x)&=\tfrac{17h}{4}(x^2-Z)
+       +(\tfrac a4+\tfrac{5y}2)x+(\tfrac{23a}4-\tfrac{71y}{20})x^3,\\
+ f_l&=(-6h+4a+2y)/5,\qquad f_r=(6h+4a+2y)/5.
+\end{align*}
+\subsection{The logarithm test near zero}
+Let $\gamma=M((x-l)(x-r)(x-y))$. Choose masses matching the first two
+conditions of \eqref{eq:rule} and satisfying $Q(x^2)=m_2+14\gamma^2$.
+Explicitly,
+\begin{align*}
+ u&=\frac{m_2+14\gamma^2-(r+y)m_1+ry m_0}{(y-l)(r-l)},\\
+ v&=\frac{m_2+14\gamma^2-(l+y)m_1+ly m_0}{(r-y)(r-l)},\qquad e=m_0-u-v .
+\end{align*}
+The cubic vanishes at all the nodes, so
+$m_3-Q(x^3)=\gamma-14(l+r+y)\gamma^2$. Consequently the first two
+coefficients in \eqref{eq:row} give
+\[
+ H_\sg(b)=7\gamma^2+\gamma \tau b+b^2 S(b),\qquad
+ \tau=\sg\left(\tfrac13+14\gamma(\tfrac y6-\tfrac{l+r}3)\right).
+\]
+For $0\le b\le1/8$ complete the square in $\gamma$. For $1/8\le b\le1$
+use $1/b\le8$ if $\gamma\tau<0$. Thus it suffices to check that
+\begin{equation}\label{eq:three}
+           28S(b/8)-\tau^2,\qquad S(b),\qquad S(b)+8\gamma\tau
+\end{equation}
+are nonnegative on $[0,1]$. We use one prefix-sum test on each.
+
+\subsection{A quadratic lower bound for the gain}
+The identity $Dm_2=DQ(x^2)-14D\gamma^2$ combines the subtractions in
+\eqref{eq:score} into $-Q(\log K)$. Denote the two triples
+$(f_l,a-h,y)$ and $(-f_r,-a-h,-y)$ by $t_l,t_r$. Define
+\[
+ \LC(f,H,b)=\log\frac{W-T+f-H}{W+b-H}-\log K(-T+f).
+\]
+Use the edges of the triangle at $l,r$ and $F(y)\ge0$. Since
+$-\log K(y)\ge(1+D)y^2$, we obtain
+\begin{equation}\label{eq:lower}
+\begin{aligned}
+ G\ge{}&C-14D\gamma^2-m_0\log(1+h/W)+e(1+D)y^2\\
+       &{}+u\LC(t_l)+v\LC(t_r).
+\end{aligned}
+\end{equation}
+For $x>-1$ set
+\[
+ U(x)=\tfrac16+\frac1{3(1+x)},\qquad V(x)=\frac1{2+4x/3}.
+\]
+We have $x-U(x)x^2\le\log(1+x)\le x-V(x)x^2$. For example,
+differentiating the gaps (logarithm minus lower bound, and upper bound
+minus logarithm) gives respectively
+$x^3/(3(1+x)^2)$ and $x^3/((1+x)(3+2x)^2)$, and both gaps vanish at
+zero.
+
+Put $i=(f-H)/(W-T)$ and $j=(b-H)/W$. Apply the lower bound to the
+numerator logarithm and the upper bounds to the logarithms being
+subtracted. Equations~\eqref{eq:contact} cancel the constant term and
+the first power of $f$. The result is $\LC\ge L_*+N_*$ with
+\begin{align*}
+ L_*(f,H,b)&=-\frac{T H}{W(W-T)}-\frac bW,\\
+ N_*(f,H,b)&=-U(i)i^2+V(j)j^2\\
+ &\quad+f^2\left(D+\frac{V(-f/(1+T))}{(1+T)^2}
+                        +\frac{V(f/(1-T))}{(1-T)^2}\right).
+\end{align*}
+Set $\omega=Z/(2T^2)$, $\delta_l=u-m_0\omega$,
+$\delta_r=v-m_0\omega$. Since $Z=T(W-T)$,
+$\omega(L_*(t_l)+L_*(t_r))=h/W$. Substituting in \eqref{eq:lower}
+gives $G$ bounded below by
+\begin{equation}\label{eq:form}
+\begin{aligned}
+ &-\tfrac23\Ex[q_*^2(3+q_*)]-14D\gamma^2
+       +m_0 V(h/W)h^2/W^2+e(1+D)y^2\\
+ &\qquad+\delta_l L_*(t_l)+uN_*(t_l)
+          +\delta_r L_*(t_r)+vN_*(t_r).
+\end{aligned}
+\end{equation}
+
+\subsection{How to form the matrix}
+For each fixed $p_*$ write \eqref{eq:form} as a quadratic form evaluated
+at $p_*$. Its coefficients may depend on $p_*$. This distinction permits
+tight estimates even on a cell containing the origin.
+Write $B_j=\Ex[x^j(2+q_*)q_*]$,
+treating only the last $q_*$ as a linear form in the three coordinates.
+Then $m_j=\Ex x^j+B_j$ when evaluated at $p_*$. In particular
+$m_0=1+B_0$ and $m_2=Z+B_2$. In the same way $\gamma$ is represented by
+\[
+ B_3-(f_l+f_r+y)m_2+(lr+(l+r)y)B_1-y\,lr m_0 .
+\]
+Here $B_3,f_l+f_r+y,B_1$ and the final factor $y$ carry the linear
+dependence. Write $(o,d,g_*)=(r,y-f_l,y-l)$ for the left mass and
+$(l,f_r-y,r-y)$ for the right. For either $\delta$ use
+\[
+ \frac{B_2+14\gamma\,\widehat\gamma-(o+y)B_1+y\,o m_0
+       -\omega\bigl(m_0(d(r-l)+(f_r-f_l)T)+2T^2B_0\bigr)}{g_*(r-l)},
+\]
+where $\widehat\gamma$ is the linear expression just given. The displayed
+$B_j,\widehat\gamma$, the $y$ in $y\,o m_0$, $d$ and $f_r-f_l$ are
+linear factors. All other occurrences are evaluated as coefficients.
+The identity follows by subtracting $2T^2$ from each mass denominator
+and using $2T^2\omega=Z$. In the first expectation of \eqref{eq:form}
+keep both factors of $q_*^2$ linear and freeze $3+q_*$.
+
+For coefficients $(a_1,\ldots,a_6)$ of $h^2,ha,hy,a^2,ay,y^2$, check
+the successive pivots
+\[
+ a_1,\qquad b_2=a_4-a_2^2/(4a_1),\qquad
+ a_6-\frac{a_3^2}{4a_1}
+       -\frac{(a_5-a_2a_3/(2a_1))^2}{4b_2}.
+\]
+Positive pivots imply nonnegativity by completing squares twice.
+We divide each coordinate interval of \eqref{eq:central} into four
+equal closed pieces. On all 64 cells we check these pivots together
+with $P\ge-1$, $s<l<y<r<t$, interior nodes, positive masses and the six
+tests in \eqref{eq:three} for the two signs. Section~\ref{sec:cover}
+gives the arithmetic and bounds.

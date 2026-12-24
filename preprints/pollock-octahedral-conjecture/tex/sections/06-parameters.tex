@@ -1,0 +1,138 @@
+\section{Parameters for verifying the cover}\label{sec:params}
+
+In this section the inputs \eqref{eq:inputs} are arbitrary. In
+particular $s$ need not be a power of two. We derive sufficient
+tests for a witness to Lemma~\ref{lem:cover}. The computation may
+discard candidates at any stage. It may discard an input only
+after finding a witness for it.
+
+\subsection{Rectangles and integer endpoints}
+Choose
+\[
+ q=3^b,\quad v=2^d,\quad 0\le b\le13,\quad 0\le d\le25,\quad
+ \alpha=q/v<2 .
+\]
+For a positive integer $j$ let
+\begin{equation}\label{eq:choice}
+         w=Rq/v,\qquad J=Rj/v,\qquad j\equiv2U\pmod4 .
+\end{equation}
+Then $w,J$ are integers and $w\mid C$. Consider a closed rectangle
+\[
+ \mathcal R=[Y_0,Y_1]\times[Z_0,Z_1]\ \subset\
+ [29/16,117/32]\times[0,8].
+\]
+Put $V_0=j/v-Z_1$, $V_1=j/v-Z_0$. Keep a candidate $(f,b,d,j)$
+only if
+\begin{equation}\label{eq:corners}
+ 0\le V_0\le V_1\le Y_0,\qquad
+ F(Y_0,V_0)\ge2^{-46},\quad F(Y_1,V_1)\le6a^3\alpha^3.
+\end{equation}
+Here $F$ is the cubic defined in the proof of
+Proposition~\ref{prop:large}. Its monotonicity makes these tests
+valid on every subrectangle. In particular, if $\mathcal R$ contains
+\begin{equation}\label{eq:micro}
+          [y/R,(y+1)/R]\times[z/R,(z+1)/R],
+\end{equation}
+then taking $c=y+z-J$ gives \eqref{eq:lower} and
+\eqref{eq:upper}. Also $z+1\le J\le y+z$. The inequality
+$2D\alpha^3<Y_0^3$ implies $f_iw<117R/32$. Thus all geometric
+conditions hold. The grid lines in the computation are multiples
+of $1/R$, so a rectangle \eqref{eq:micro} is never split in its
+interior.
+
+For fixed $f,b,d$, the first cubic test is a lower bound on $j$
+and the second is an upper bound. One can find the ends of this
+interval by comparing integer cubes, then move the first endpoint
+up to the required class modulo $4$. The calculation multiplies
+lengths by $R$ and cubes by $R^3$. It rechecks
+\eqref{eq:corners} at both ends of every interval used.
+
+\subsection{The congruence at two}
+Set $S=Rs$, $W=S/v$ and $A=6x^2+1$. For convenience define
+$n_*=P(x)-8Se$. We use $P$ on $\Z$ here. Its values are integral
+since $x^3\equiv x\bmod3$. Put
+\[
+ M_*=\frac{n_*-P(x-jW)-2\sum_i P(f_iqW)}{4qW}.
+\]
+There is no sign restriction on this auxiliary rational number.
+Expansion gives
+\begin{equation}\label{eq:direct}
+     12qM_*=-24ve+jA-2Uq-6xj^2W+(2j^3-4Dq^3)W^2 .
+\end{equation}
+In particular its denominator has no primes other than $2$ and $3$,
+even if $s$ has other prime factors. If $M_*$ is integral,
+$r=M_*\bmod B$ satisfies \eqref{eq:congruence} by multiplying
+\eqref{eq:direct} by $R/v$.
+
+The integer $j$ is even. Since $q,A$ are odd,
+$jA-2Uq\equiv0\bmod4$. After division by $4$ the first term on
+the right in \eqref{eq:direct} vanishes modulo $2^{1+d}$.
+The last two vanish modulo $2^{27-d}$, as $2^{26-d}\mid W$,
+$2\mid j$ and $52-2d\ge27-d$. In particular
+$M_*\in\Z_2$ and
+\begin{equation}\label{eq:two}
+ M_*\equiv\left(\frac{jA-2Uq}{4}\right)(3q)^{-1}\pmod {2^\lambda},
+ \qquad \lambda=\min(1+d,27-d,J_2).
+\end{equation}
+Here $J_2$ is the table precision, either $6$ or $8$. The value
+of $A$ modulo $2^{J_2+1}$ suffices since $j$ is even. We enumerate
+the image of $x\mapsto 6x^2+1$ modulo this power, obtaining $12$
+and $44$ classes respectively.
+
+\subsection{Local coordinates at three and five}
+For either odd prime under consideration define
+\[
+  L=-8e/S^2,\qquad G=(S^{-2}-1)/3,\qquad H=x/S,\qquad
+  T=qM_*/S^2.
+\]
+All three parameters $L,G,H$ are integral at both primes since
+$S$ is a unit there and $S^2\equiv1\bmod3$.
+Substituting in \eqref{eq:direct} gives
+\begin{equation}\label{eq:odd}
+\begin{aligned}
+ T={}&\frac v4 L+\frac{j-2Uq}{4}G-\frac{j^2}{2v}H+\frac j2H^2\\
+    &+\frac{j-2Uq+2(j^3-2Dq^3)/v^2}{12}.
+\end{aligned}
+\end{equation}
+The numerator in the second line vanishes modulo $3$ since
+$D\equiv U\bmod3$, $v^2\equiv1\bmod3$ and $t^3\equiv t\bmod3$.
+So $T$ is $3$-integral. The condition
+\begin{equation}\label{eq:integral}
+                           T\equiv0\pmod {3^b}
+\end{equation}
+makes $M_*$ integral at $3$, hence in $\Z$.
+We test the form at $3,5$ with local target $T/q=M_*/S^2$.
+Multiplication by $S^2$ preserves the tests at those primes.
+
+Modulo $5$ we have $S^{-2}\in\{1,4\}$ and $G\in\{0,1\}$.
+We therefore keep all $50$ possibilities
+\begin{equation}\label{eq:states}
+         (L,G,H)\in\mathbb F_5\times\{0,1\}\times\mathbb F_5 .
+\end{equation}
+A subset of them fits into a $50$-bit mask. At $3$ we allow
+every triple modulo $3^k$, increasing $k$ as needed. This includes
+all actual parameters, regardless of their dependence on $x,s,e$
+or each other.
+
+\subsection{A filter for the shifts}
+For $b=0$ condition \eqref{eq:integral} is automatic. For $b\ge1$
+define
+\[
+ \Phi(Y')=3L+(1+3G+6H^2)Y'-6H(Y')^2+2(Y')^3 .
+\]
+All three residues modulo $3$ are roots and $\Phi'\equiv1\bmod3$.
+Each root lifts uniquely to every higher power of $3$.
+By \eqref{eq:odd},
+\[
+ 12T/v\equiv\Phi(j/v)-2Uq/v\pmod {3^{b+1}},
+\]
+because $3^{b+1}$ divides both $3q$ and $q^3$. Taylor expansion
+modulo $3^{b+1}$ at $j/v$ identifies the right side with
+$\Phi((j-2Uq)/v)$. Thus \eqref{eq:integral} is equivalent to
+\begin{equation}\label{eq:filter}
+  j\equiv v\rho+2Uq\pmod {3^{b+1}},
+  \qquad \Phi(\rho)\equiv0\pmod {3^{b+1}}.
+\end{equation}
+Knowing $L,G,H$ modulo $3^b$ determines this filter, since their
+coefficients in $\Phi$ have a factor of $3$.
+We also test the divisibility of $T$ directly before using the quotient.

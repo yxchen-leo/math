@@ -1,0 +1,541 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.14in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{0,88,100}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Counting exact powers on pointed curves}}
+\setlength{\emergencystretch}{1.45em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OC}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\divis}{\operatorname{div}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\begin{document}
+\title[Exact powers on pointed curves]{Counting exact powers on pointed curves}
+\date{Manuscript for independent review, 21 December 2026}
+\begin{abstract}
+Let $m\ge3$ divide $2g$, with $g\ge2$. On a general pointed
+complex curve of genus $g$ we count maps to the line with one
+fibre of type $((m-1)^n,1)$, where $n=3g-2g/m$ and the simple
+point is the marking. All other ramification consists of $3g$
+points of index $m+1$ with distinct images. We obtain a coefficient
+formula for each $m$th root of the twisted canonical bundle.
+A decomposition into intervals of weights for tensor products
+proves strict positivity. The monodromy group is alternating for
+even $m$ and symmetric for odd $m$.
+\end{abstract}
+\maketitle
+
+\section{The enumerative problem}
+
+Fix integers $g\ge2$ and $m\ge3$ such that $m\mid 2g$. Write
+\[
+ l=2g/m,\qquad q=m-1,\qquad n=3g-l,\qquad d=qn+1.
+\]
+A point of $\MM_{g,1}$ is a smooth connected projective complex curve
+$C$ of genus $g$ with a marking $p$. Choose a line bundle $L$ of
+degree $l$ with $L^m\simeq K_C(2p)$. There are $m^{2g}$ choices
+of $L$ by the multiplication map on the Jacobian. We count maps
+on this fixed source up to postcomposition by automorphisms of
+the target. Put the distinguished fibre over infinity.
+
+\begin{theorem}\label{t:main}
+For a general $(C,p)$ and every such $L$, there are exactly
+\begin{equation}\label{e:main}
+ N_{g,m}=m^{2g-1}[y^n]\,
+ \frac{(1-my)(1+qy)(1-my+mqy^2)^g}{(1-y)^{qn+2}}>0
+\end{equation}
+maps $f:C\to\PP^1$ satisfying
+\begin{align*}
+ (f)_\infty&=p+q D,&
+ \divis(df)&=mE-mD-2p,&
+ \OC_C(E-D)&\simeq L .
+\end{align*}
+Here $D,E$ are reduced effective divisors of degrees $n$ and
+$3g$, their supports and $p$ are pairwise disjoint, and the values
+of $f$ on $E$ are distinct. The monodromy group is $A_d$ for even
+$m$ and $S_d$ for odd $m$.
+\end{theorem}
+
+Here and below a general pointed curve means every point of
+a nonempty Zariski open subset. The indices at $D$ and $E$ are
+$m-1$ and $m+1$. These account for all the ramification, since
+$n(m-2)+3gm=2d+2g-2$. In particular the distinguished fibre
+is intrinsic. No ordering of either divisor is included in the count.
+For $g=2$ and $m=4$ we obtain $155\,904$ degree-sixteen maps per
+fourth root. This answers the general-curve version of
+\cite{MO}, including its condition on the common value. The question
+for every curve is open in this work.
+
+The construction is motivated by the exact powers method for
+prescribing ramification, in particular the exact squares of
+Artebani and Pirola \cite{AP}. The alternating Catalan numbers of
+Farkas, Moschetti, Naranjo and Pirola \cite{FMNP} concern the
+enumeration of odd covers with one triple point over each branch
+value. In the present problem the power controls both a distinguished
+fibre and the other ramification points. Compactifying the pole
+divisor introduces an extra family. Its normal multiplicity is
+$m-1$. After its removal, the remaining coefficient can be tested
+using the elementary interval identity underlying the
+Clebsch--Gordan rule for $\mathrm{SL}_2$.
+
+\section{Exactness with a moving divisor}
+
+Put $B=\Sym^n C$ and write $\Delta$ for the universal divisor
+on $C\times B$, with projection $\pi$ to $B$. Line bundles
+from $C$ are denoted by the same letters after pullback. For
+$e=0,1$, define
+\begin{align*}
+ W_e&=\pi_* L(\Delta-ep),\\
+ A_e&=\pi_* K_C(m\Delta+(2-2e)p),\\
+ B_e&=\pi_* \OC_C(q\Delta+(1-e)p).
+\end{align*}
+All fibre degrees exceed $2g-2$. Indeed $n\ge 7g/3$, and the
+degrees for the first bundle are $3g-e$. Cohomology and base
+change and Riemann--Roch give the ranks
+\[
+ 2g+1-e,\qquad r_e=mn+g+1-2e,\qquad s_e=qn+2-g-e .
+\]
+Relative differentiation gives an $\OC_B$-linear map $B_e\to A_e$
+even on diagonals. If $v$ cuts out $\Delta$ and $u$ cuts out
+$(1-e)p$, differentiation of $w/(u v^q)$ has numerator
+\[
+ uv\,d_Cw-wv\,d_Cu-qwu\,d_Cv
+\]
+over $u^2v^m$. Its kernel on each fibre consists of constants.
+The cokernel $Q_e$ is a bundle with class $[A_e]-[B_e]+[1]$ in
+the Grothendieck group.
+
+Use the convention that $\PP(W_e)$ parametrizes lines. Let
+$Y_e=\PP_B(W_e)$ with tautological line $\ell_e$. The power
+map followed by projection defines a section of
+\[
+ \cE_e=Q_e\otimes\ell_e^{-m},\qquad
+ \operatorname{rank}\cE_e=\dim Y_e=n+2g-e.
+\]
+For $e=1$, the inclusion $K_C((2-m)p+m\Delta)\subset K_C(m\Delta)$
+is used. Denote the zero scheme by $Z_e$. At a point of $Z_0$
+with section $s$ and divisor $D$, there is a nonconstant primitive
+\begin{equation}\label{e:primitive}
+ df=s^m,\qquad f\in H^0(C,\OC_C(p+qD)).
+\end{equation}
+The section $s$ is viewed in $H^0(C,L(D))$ and the power is taken
+using a fixed isomorphism $L^m\simeq K_C(2p)$. If $E$ is the divisor
+of $s$ in $L(D)$, the divisor of the meromorphic differential is
+$mE-mD-2p$. On $Y_1$ we include the removed copy of $p$ in $E$.
+
+Conversely a map as in Theorem~\ref{t:main} yields the unique
+projective section with divisor $E$ in $L(D)$. Its power is
+proportional to $df$. A change of scale of $s$ and a choice of
+primitive account precisely for the affine changes of target
+coordinate. The same description holds on the open part of
+$Z_1$ with $p$ a simple point of $E$ and disjoint from $D$,
+where the degree is $d-1$.
+
+\section{Boundary, multiplicity and separability}
+
+\begin{lemma}\label{l:generic}
+For a general pointed curve the schemes $Z_e$ are finite for all
+roots. The points of $Z_0$ are precisely the desired ones and those
+of $Z_1$. At the latter, $p$ is a simple point of $E$ and has
+index $m-1$ over a finite value. Both types have $3g$ distinct
+finite branch values.
+\end{lemma}
+
+\begin{proof}
+For any solution write $D=D'+F$, $E=E'+F$ with $F$ the
+greatest common divisor. A finite ramification point is exactly
+a point of $E'$ since $m>2$. In particular $p$ is either a pole
+or a ramification point, by the order of the derivative modulo $m$.
+The number $b$ of finite branch values is at most $3g$.
+
+For a given configuration of $b$ finite values and the marked value
+infinity there are finitely many covers of degree at most $d$
+up to isomorphism by the monodromy description in the Riemann
+existence theorem. The possible markings $p$ are finite.
+The corresponding locus of marked source curves has dimension at most
+$b-2$, allowing target changes, even if infinity is unbranched.
+There are at least three values in the configuration by
+Riemann--Hurwitz. These are algebraic dimension bounds, using the
+finite-type Hurwitz spaces with specified branch profiles and marked
+fibres as in \cite[Section 2.3]{Lian}. Equivalently one may use
+the schemes of graphs on the universal source on local moduli charts,
+mark the fibres and normalize three distinct values. The fixed-degree
+graphs have fixed Hilbert polynomial and the prescribed orders are
+locally closed conditions. The finite-fibre argument then gives
+the same bound.
+
+Since $\dim\MM_{g,1}=3g-2$, all cases with $b<3g$ miss a dense open
+subset. For $b=3g$ the covers are finite over a general pointed
+source, by the same dimension bound and finiteness of its
+automorphism group. Then $E$ is reduced and $F=0$. At a point of
+$D$ of multiplicity $a$ away from $p$ the pole order $ma-1$ is at
+most $qa$, so $a=1$. At $p$, a positive multiplicity would require
+$ma+1\le qa+1$, impossible. This is where keeping the pole bound
+on the primitive over the diagonals is essential.
+
+The alternatives are now $p\notin E$ and $p\in E$. In the second
+case the primitive is regular at $p$ and the point belongs to
+$Z_1$. The converse follows by the inclusion of sections and
+primitives into the first problem. In either case the cover
+determines $D,E$, the root and the projective section.
+\end{proof}
+
+\begin{lemma}\label{l:mult}
+At any point of $Z_1$ for a general pointed curve, the length of
+$Z_0$ is $q$ times that of $Z_1$ in the respective local rings.
+\end{lemma}
+\begin{proof}
+Work on $p\notin D$. The map $Q_1\to Q_0$ is injective since a
+primitive whose derivative is regular at $p$ must be regular there.
+The quotient is the residue line at $p$. Indeed $A_0/A_1$ consists
+of the two principal-part coefficients, by the vanishing of
+$H^1(C,K_C(mD))$. The extra simple-pole coefficient in $B_0$
+maps to the double-pole coefficient with zero residue.
+
+Choose a local parameter $z$ at $p$ and a frame of $L$ whose
+$m$th power is $dz/z^2$. After trivializing the tautological line
+write $s=u+vz+O(z^2)$ in this frame. The residue of $s^m$ equals
+$mu^qv$. The function $v$ is a unit at the point by reducedness
+of $E$. Evaluation at $p$ is surjective, so $u=0$ cuts out
+$Y_1\subset Y_0$ scheme-theoretically. Split off the residue
+component locally and denote the remaining equations by
+$g_1,\ldots,g_{N-1}$, where $N=\dim Y_0$. Their restrictions to
+$u=0$ are precisely the equations of $Z_1$. The regular local
+ring of $Y_0$ is Cohen--Macaulay. By finiteness,
+$g_1,\ldots,g_{N-1},u$ are a system of parameters and hence a
+regular sequence. Modulo the first $N-1$ equations the quotient
+by $u^q$ has $q$ graded pieces each isomorphic to the quotient by
+$u$. This proves the multiplicity.
+\end{proof}
+
+\begin{lemma}\label{l:red}
+On a dense open subset in the pointed moduli space, the degree-$d$
+part of $Z_0$ and the scheme $Z_1$ are reduced.
+\end{lemma}
+\begin{proof}
+Work over an \'etale atlas of the smooth moduli stack of pointed
+curves with its finite \'etale choice of a root in the relative
+Picard variety. We use the standard facts that this stack is
+Deligne--Mumford of dimension $3g-2$ and has a universal curve
+\cite{Stacks}. The section $p$ permits normalization of line
+bundles, and a root identification can be chosen locally.
+The construction commutes with base change. On the two strata
+in question label the distinct points locally and normalize
+the first two finite critical values to $0$ and $1$. This
+normalization is algebraic since a primitive modulo constants
+is the inverse image under the induced bundle isomorphism onto
+the image of differentiation.
+
+In each stratum the tangent map to the remaining $3g-2$ critical
+values is injective. In fact take a deformation over
+$\CC[\epsilon]/(\epsilon^2)$ fixing all branch values.
+At a finite critical point the relative derivative is a unit
+times the given power of a parameter centered on the moving
+point. Integration shows that the function minus the critical
+value has the prescribed order with unit leading coefficient.
+At a pole the reciprocal has the required order by the pole
+bound and the unit leading coefficient of the primitive.
+Taking the appropriate root of a unit in local analytic
+coordinates gives the power model of the covering also over
+the dual numbers.
+
+Off the ramification points the map itself gives a unique local
+identification with the constant deformation over the target,
+reducing to the identity. At a ramification point choose the
+root of the unit compatibly with the central fibre. This extends
+the identification across that point, by uniqueness on the
+punctured neighborhood. These identifications glue. Thus the map
+and marked source are infinitesimally trivial. The marking is
+recovered as a labelled point of a fibre, $D,E$ remain fixed,
+the root lifts uniquely and the projective section is determined
+by its relative Cartier divisor. Indeed two such sections differ
+by a global unit, constant on the proper connected source over
+the dual numbers. Analytic coordinates compute the same tangent
+spaces as the algebraic schemes. This proves the injection.
+
+A component dominating the source parameter space has dimension
+at least $3g-2$. The tangent bound forces generic smoothness
+of the total scheme along it. The generically finite projection
+is separable in characteristic zero and hence \'etale on a
+dense open set there. The images of its remaining proper
+subvarieties and of nondominating components are not dense.
+Removing their closures proves the assertion for all roots.
+\end{proof}
+
+\section{Intersection theory and a single coefficient}
+
+Write $I_e=\int_{Y_e}c_{\dim Y_e}(\cE_e)$. Finiteness in
+Lemma~\ref{l:generic} ensures that the sections are regular
+at their zeros and their lengths are $I_e$, by the top Chern
+class formula for a zero scheme of the expected codimension.
+By Lemmas~\ref{l:mult} and \ref{l:red}, the desired count is
+\begin{equation}\label{e:diff}
+ I_0-q I_1 .
+\end{equation}
+We compute it with rational cohomology classes.
+
+Let $J=\Pic^n C$. Use a Poincar\'e bundle $\cP$ on $C\times J$,
+normalized over a fixed point of $C$. For a line bundle $M$ on
+$C$ and an integer $k$ with $\deg M+kn>2g-2$, put
+$V(M,k)=\pi_{J*}(M\otimes\cP^k)$. With $r=\deg M+kn+1-g$
+and $\theta$ the principal polarization, we have
+\begin{equation}\label{e:ch}
+ \ch V(M,k)=r-k^2\theta,\qquad
+ c(V(M,k))=\exp(-k^2\theta),\qquad \int_J\theta^g=g! .
+\end{equation}
+Indeed $c_1(\cP)=n\eta+\gamma$, with $\eta$ the point class
+on $C$ and $\gamma$ in $H^1(C)\otimes H^1(J)$. In symplectic
+coordinates the mixed term is the universal pairing.
+Writing $\gamma$ as $\sum_i(a_i\otimes u_i+b_i\otimes v_i)$
+in corresponding bases gives
+$\pi_{J*}(\gamma^2/2)=-\sum_i u_i v_i=-\theta$ by the graded
+sign in the tensor product. Grothendieck--Riemann--Roch for the
+projection now gives \eqref{e:ch} by integrating the exponential
+of the line bundle class times $1+(1-g)\eta$.
+
+The Abel map exhibits $B$ as $\PP_J(V(\OC_C,1))$. Its universal
+divisor line is $\cP\otimes\OC_B(1)$. Consequently $Y_e$ is
+the fibre product of this projective bundle and
+$\PP_J(V(L(-ep),1))$. Let $x,h$ be the two hyperplane classes
+of these normalized factors. Then $c_1(\ell_e^{-1})=h-x$.
+The fibre dimensions are $a=n-g$ and $b=2g-e$, respectively.
+The projective bundle formula gives
+\begin{equation}\label{e:push}
+ \int_{Y_e} x^{a+i}h^{b+j}\theta^k=\frac{g!}{i!j!}
+ \quad(i+j+k=g,\quad i,j,k\ge0).
+\end{equation}
+Smaller exponents than the two fibre dimensions give zero.
+
+By \eqref{e:ch}, twisting $V(M,k)$ by a line of first Chern class
+$z$ gives a bundle with total Chern class
+\[
+ (1+z)^r\exp\left(-\frac{k^2\theta}{1+z}\right).
+\]
+In $\cE_e$ the three terms from the differential bundle, the
+primitive bundle and the constants carry twists $mh,mh-x$ and
+$mh-mx$. Put $U=1+mh$. The resulting total Chern class is
+\begin{equation}\label{e:total}
+ \frac{U^{r_e}(U-mx)}{(U-x)^{s_e}}
+ \exp\left(-\frac{m^2\theta}{U}+\frac{q^2\theta}{U-x}\right).
+\end{equation}
+
+For the extraction put $y=x/U$ and
+$F(y)=-m^2+q^2/(1-y)$. The coefficient of $x^{a+i}\theta^k$
+in \eqref{e:total} is
+\[
+ \frac{U^{b+j}}{k!}
+ [y^{a+i}]\frac{1-my}{(1-y)^{s_e}}F(y)^k
+\]
+whenever $i+j+k=g$. The coefficient of $h^{b+j}$ in the
+power of $U$ is $m^{b+j}$. Multiplying by \eqref{e:push}
+and using the multinomial theorem gives
+\begin{align*}
+ I_e
+ &=m^b[y^a]\frac{1-my}{(1-y)^{s_e}}
+           \big(y^{-1}+m+F(y)\big)^g\\
+ &=m^{2g-e}[y^n]
+   \frac{(1-my)P(y)^g}{(1-y)^{qn+2-e}},
+ &P(y)&=1-my+mqy^2.
+\end{align*}
+We used $y^{-1}+m+F(y)=P(y)/(y(1-y))$ and $a+g=n$.
+Taking the difference in \eqref{e:diff} produces the additional
+factor $m-q(1-y)=1+qy$ in \eqref{e:main}.
+
+\section{Strict positivity by tensor product intervals}
+
+We give a uniform proof of the sign of \eqref{e:main}. Use a
+formal variable $t$ and set
+\[
+ R(t)=1-\frac{q-1}{q}t+t^2,\qquad
+ H(t)=R(t)(1+t/q)^{3q-1},\qquad
+ J(t)=R(t)(1+t/q)^{3q-2}.
+\]
+In this section $J(t)$ denotes a polynomial. The coefficient
+change $y=t/(q+t)$ gives
+\[
+ [y^n]A(y)=q^n[t^n](1+t/q)^{n-1}A\big(t/(q+t)\big),
+\]
+by a formal residue substitution. Under this change
+$P(y)=R(t)/(1+t/q)^2$. The exponent of $1+t/q$ in the transformed
+expression after extracting the linear factors is
+$mn-2g-1=(3q-1)g-1$. Hence
+\begin{equation}\label{e:interval}
+ \frac{N_{g,m}}{m^{2g-1}q^n}
+   =[t^n](1-t)H(t)^{g-1}\big(H(t)+tJ(t)\big).
+\end{equation}
+
+For integers $0\le a\le b$ write $[a,b]_t=t^a+\cdots+t^b$,
+with center $(a+b)/2$. Multiplication obeys
+\begin{equation}\label{e:cg}
+ [a,b]_t[c,d]_t=\sum_{i=0}^{\min(b-a,d-c)}
+               [a+c+i,b+d-i]_t .
+\end{equation}
+This is the weight-interval form of the Clebsch--Gordan rule.
+It follows directly by counting pairs of indices with given sum.
+In particular the centers add in every summand. A nonnegative
+linear combination of intervals centered at or to the right of
+$u$ has nondecreasing coefficients through degree $\lfloor u\rfloor$.
+
+\begin{lemma}\label{l:interval}
+Let $D=5$ when $q=2,3$, and $D=6$ when $q\ge4$. The polynomial $H$ is a nonnegative combination of intervals with centers at
+least $D/2$ and includes $[0,D]_t$ with coefficient one.
+The polynomial $J$ is a nonnegative combination of intervals
+with centers at least two.
+\end{lemma}
+\begin{proof}
+For a finite polynomial with nonnegative coefficients $a_i$,
+it suffices to have $a_i$ nondecreasing up to $\lfloor D/2\rfloor$
+and $a_{D-i}\ge a_i$ for $0\le i<D/2$.
+Indeed subtract
+\[
+ \sum_{i=0}^{\lfloor D/2\rfloor}
+        (a_i-a_{i-1})[i,D-i]_t,\qquad a_{-1}=0 .
+\]
+The remainder is a nonnegative combination of singletons to the
+right of the center. For $J$ we use this test with $D=4$.
+
+Write $H_i,J_i$ for the coefficients. Both are given by
+\[
+ A_i-(1-1/q)A_{i-1}+A_{i-2},
+ \qquad A_j=\binom{3q-u}{j}q^{-j},
+\]
+where $u=1,2$ respectively and out-of-range binomials vanish.
+For $i\ge4$ we have $A_{i-2}\ge A_{i-1}$ by consecutive ratios.
+The initial coefficients are
+\begin{align*}
+ (H_0,H_1,H_2,H_3)&=
+ \left(1,2,\frac{5q-1}{2q},\frac{3q-1}{q}\right),\\
+ (J_0,J_1,J_2)&=
+ \left(1,\frac{2q-1}{q},\frac{5q^2-5q+2}{2q^2}\right).
+\end{align*}
+They are nondecreasing for $q\ge2$.
+For $q=2$ and $3$ the pairs $(H_4,H_5)$ are
+$(35/16,9/8)$ and $(70/27,140/81)$, respectively.
+For the remaining comparisons the table lists the coefficients
+of each scaled difference in descending powers of $z$. The
+substitution is $q=z+4$ for $H$ and $q=z+2$ for $J$.
+All entries follow from the displayed binomial formula.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Scaled difference & Coefficients\\
+\midrule
+$8q^3(H_4-H_2)$ & $7,\ 70,\ 221,\ 214$\\
+$20q^4(H_5-H_1)$ & $23,\ 278,\ 1133,\ 1638,\ 320$\\
+$80q^5(H_6-H_0)$ & $109,\ 1685,\ 9805,\ 25835,\ 27686,\ 5200$\\
+$2q^3(J_3-J_1)$ & $2,\ 7,\ 9,\ 4$\\
+$8q^4(J_4-J_0)$ & $19,\ 110,\ 229,\ 186,\ 40$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparisons hold for $z\ge0$. This also verifies
+nonnegativity of $J_3$ and completes the interval test.
+\end{proof}
+
+\begin{proof}[Positivity in Theorem~\ref{t:main}]
+The intervals of $tJ$ have centers at least three. By
+\eqref{e:cg} the product in \eqref{e:interval} before multiplication
+by $1-t$ has a nonnegative interval expansion with centers at least
+$gD/2$. We have $n/g=3-2/m\le D/2$, including the two small
+cases. The difference of coefficients at $n$ and $n-1$ is
+therefore nonnegative term by term.
+
+The summand $[0,D]_t^g$ gives strict positivity. For $g=2$ its
+coefficients increase strictly through the center. For the induction
+step let $u_i$ be the coefficients for exponent $g-1$, extended by
+zero. The difference at $i$ for exponent $g$ is $u_i-u_{i-D-1}$.
+For $1\le i\le gD/2$ the index $i$ lies in the support and is
+strictly closer to $(g-1)D/2$ than $i-D-1$, since $2i<gD+1$.
+Symmetry and induction give strict positivity, as required.
+\end{proof}
+
+\section{Monodromy and examples}
+
+\begin{proof}[Monodromy in Theorem~\ref{t:main}]
+The finite branch cycles are single $(m+1)$-cycles. They generate
+a transitive group since the loop at infinity is the inverse
+of their ordered product and the cover is connected.
+Suppose there were a nontrivial block system with blocks of size
+$b>1$. The branch cycle at infinity has a unique fixed point,
+and the block containing it is invariant under that cycle.
+It is a union of this point and at least one orbit of size $m-1$,
+so $b\ge m$. Moving a block by a finite branch cycle would move
+at least $2b>m+1$ letters. Thus all generators preserve every
+block, contradicting transitivity.
+
+The group is primitive. A finite branch cycle fixes
+$d-m-1=qn-m\ge3$ letters. By Jones \cite[Corollary 1.3]{Jones}
+the group contains $A_d$. The signs of the generators give the
+asserted group. This completes the proof of Theorem~\ref{t:main}.
+\end{proof}
+
+For orientation, here are the first examples of \eqref{e:main}.
+The last column counts maps for one fixed root.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$g$ & $m$ & $n$ & $d$ & $N_{g,m}$\\
+\midrule
+$2$ & $4$ & $5$ & $16$ & $155\,904$\\
+$3$ & $3$ & $7$ & $15$ & $1\,872\,072$\\
+$3$ & $6$ & $8$ & $41$ & $411\,195\,191\,040$\\
+$4$ & $4$ & $10$ & $31$ & $958\,569\,381\,888$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying script \texttt{exact\_powers.py} compares a
+multinomial evaluation of the intersection, the one-variable
+formula and the tensor product evaluation in a finite range.
+It also reproduces the polynomial comparisons of
+Lemma~\ref{l:interval} by exact interpolation. The uniform sign
+proof is independent of the finite range checks.
+
+\begin{corollary}
+For every marked curve and root as above the compactified
+equations \eqref{e:primitive} have a solution which is a limit
+of degree-$d$ solutions on general pointed curves.
+\end{corollary}
+\begin{proof}
+Work on a local moduli chart with the choice of root. Such a choice
+extends locally in the analytic topology since multiplication by
+$m$ is \'etale on the relative Jacobian. The symmetric power and
+the projective bundle are proper over the chart and the zero
+condition is closed. Theorem~\ref{t:main} and specialization give
+the claim.
+\end{proof}
+
+A collision of zeros or poles can change the degree or indices of
+the limiting map. This is exactly the issue left by applying this
+corollary to the universal question in \cite{MO}.
+
+\begin{thebibliography}{9}
+\bibitem{Stacks} J. Alper,
+\emph{Stacks and Moduli}, \href{https://sites.math.washington.edu/~jarod/moduli-versions/moduli-11-15-23.pdf}{15 November 2023 version},
+Theorem 5.4.14.
+\bibitem{AP} M. Artebani and G. P. Pirola,
+\emph{Algebraic functions with even monodromy},
+\href{https://arxiv.org/abs/math/0312025}{arXiv:math/0312025}.
+\bibitem{FMNP} G. Farkas, R. Moschetti, J. C. Naranjo and G. P. Pirola,
+\emph{Alternating Catalan numbers and curves with triple ramification},
+\href{https://arxiv.org/abs/1906.10406}{arXiv:1906.10406}.
+\bibitem{Jones} G. A. Jones, \emph{Primitive permutation groups containing a cycle},
+\href{https://arxiv.org/abs/1209.5169}{arXiv:1209.5169}.
+\bibitem{Lian} C. Lian, \emph{Non-tautological Hurwitz cycles},
+\href{https://doi.org/10.1007/s00209-021-02903-7}{Math. Z. (2022)}.
+\bibitem{MO} \emph{Some rational functions on genus two curves},
+\href{https://mathoverflow.net/questions/293768}{MathOverflow 293768}.
+\end{thebibliography}
+\end{document}

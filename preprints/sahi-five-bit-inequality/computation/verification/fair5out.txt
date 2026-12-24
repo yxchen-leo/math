@@ -1,0 +1,8 @@
+PASS n=3 orbits=5625 expanded=528800 tested=2237066 zeros=1528042 min_positive=1 magnitude_bound=1458
+PASS n=4 orbits=7107 expanded=703905 tested=6014413 zeros=3377551 min_positive=1 magnitude_bound=186624
+PASS n=5 orbits=4429 expanded=436266 tested=6837613 zeros=3220098 min_positive=1 magnitude_bound=12000000
+PASS n=6 orbits=1532 expanded=140834 tested=3868992 zeros=1557167 min_positive=1 magnitude_bound=172800000
+PASS n=7 orbits=328 expanded=24710 tested=1248313 zeros=438272 min_positive=1 magnitude_bound=2419200000
+PASS n=8 orbits=49 expanded=2335 tested=263201 zeros=81911 min_positive=6 magnitude_bound=38707200000
+PASS n=9 orbits=6 expanded=110 tested=44963 zeros=12316 min_positive=840 magnitude_bound=580608000000
+PASS n=10 orbits=2 expanded=2 tested=19932 zeros=4974 min_positive=6720 magnitude_bound=11612160000000

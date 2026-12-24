@@ -1,0 +1,40 @@
+{
+  "challenge_module": "ComparatorChallenges.TraceTilting",
+  "solution_module": "Math.LinearAlgebra.TraceTilting.Main",
+  "theorem_names": [
+    "TraceTiltingClaim.log_gap",
+    "TraceTiltingClaim.inequality",
+    "TraceTiltingClaim.equality",
+    "TraceTiltingClaim.commutator_bound",
+    "TraceTiltingClaim.stability",
+    "TraceTiltingClaim.optimal_coefficient",
+    "TraceTiltingClaim.resolvent",
+    "TraceTiltingClaim.weighted_integral",
+    "TraceTiltingClaim.matrix_example",
+    "TraceTiltingClaim.matrix_reduction",
+    "TraceTiltingClaim.rank_one",
+    "TraceTiltingClaim.diagonal",
+    "TraceTiltingClaim.diagonal_trace",
+    "TraceTiltingClaim.spectral_resolvents",
+    "TraceTiltingClaim.cutoff_derivative",
+    "TraceTiltingClaim.cutoff_sign",
+    "TraceTiltingClaim.cutoff_order",
+    "TraceTiltingClaim.resolvent_derivative",
+    "TraceTiltingClaim.cutoff_row",
+    "TraceTiltingClaim.trace_kernel",
+    "TraceTiltingClaim.reciprocal_means",
+    "TraceTiltingClaim.logarithmic_step",
+    "TraceTiltingClaim.exchange_identity",
+    "TraceTiltingClaim.spectral_commutator",
+    "TraceTiltingClaim.strict_remainder",
+    "TraceTiltingClaim.mixture_bounds",
+    "TraceTiltingClaim.rational_resolvent",
+    "TraceTiltingClaim.rank_rational"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

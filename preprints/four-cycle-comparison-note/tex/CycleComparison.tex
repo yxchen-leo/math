@@ -1,0 +1,776 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={The four-cycle obstruction, width and coefficient size},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Four-cycle comparison\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries ARITHMETIC TENSOR GEOMETRY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} The four-cycle obstruction, edge widths\\[2pt]
+and the size of local coefficients\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+\begin{abstract}
+Two recent formal libraries use different tests for simulating a pair of
+crossing equality constraints on a cycle. We give explicit conversions
+in both directions. A planar estimate from arithmetic tensor geometry
+then gives quantitative lower bounds, even with real coefficients and
+a different graph in each summand. We determine the best Euclidean
+bound obtainable by a common maximum-cost estimate on four points and
+the best line bound for powers of an even cycle. For a fixed split of
+the four edge widths we obtain the exact number of summands in the
+absence of error. With error, a positional encoding trades summands for
+large real coefficients. The tradeoff has a matching exponential rate
+at sufficient precision, including the balanced binary case. We
+separate the Lean-checked results from the arguments on paper.
+\end{abstract}
+\section{Two crossing tests}
+All logarithms are to base two unless written $\ln$. Let $[d]=\{0,\ldots,d-1\}$.
+The four outputs $x_i$ belong to $[2^N]$. Write
+\[
+ Y(x_0,x_1,x_2,x_3)={\bf1}_{x_0=x_2}{\bf1}_{x_1=x_3}.
+\]
+A summand has an internal index on each side of the square.
+The indices on $01,23$ have size $2^u$ and those on $12,30$ have
+size $2^v$. A contraction is
+\begin{equation}\label{eq:cycle}
+ W(x)=\sum_{a,c\in[2^u]}\ \sum_{b,d\in[2^v]}
+ A_0(x_0,a,d) A_1(x_1,a,b) A_2(x_2,c,b) A_3(x_3,c,d).
+\end{equation}
+Each summand chooses its own split and arrays. Our convention
+$|F-G|\le\eta\bmod M$ means that for some integer array $U$ we have
+$|F-G-MU|\le\eta$ at every entry. No bound is imposed on $U$.
+Natural numbers include zero.
+
+\head{The dyadic lower bound $\mathsf L$ \cite{ACL}}
+There are $\delta>0$ and $C\in\N$ such that for infinitely many $N$
+there is no representation
+\begin{equation}\label{eq:dyadic}
+ \left|2^{-CN}Y-\sum_{j=1}^{J}2^{-h_j} W_j\right|
+       \le 2^{-2CN}\bmod 1,\qquad J\le 2^{\delta N},
+\end{equation}
+where $u_j+v_j=N$, the arrays have entries in $\{-1,0,1\}$, and
+$h_j\in\N$ are unrestricted.
+
+\head{The crossing rule $\mathsf X$ \cite{Patch}}
+For every $A\in\N$ and positive integer $D$ there is $K\in\N$ such
+that for all sufficiently large $N$ there is a representation
+\begin{equation}\label{eq:cross}
+ \left|Y-\sum_{j=1}^{J}2^{e_j} W_j\right|
+       \le 2^{-AN}\bmod 2^{AN},\qquad J\le 2^{\floor{N/D}},
+\end{equation}
+with $u_j+v_j\le N$, integer arrays of absolute value at most
+$2^{KN}$ and integer exponents $|e_j|\le KN$.
+The assertion called \texttt{NoCrossing} is $\neg\mathsf X$.
+
+\begin{thm}[Conversion]\label{th:iff}
+$\mathsf L$ is equivalent to $\neg\mathsf X$.
+\end{thm}
+\begin{proof}
+Assume $\mathsf L$ fails. Fix $A,D$ as above, choose $C=A+1$,
+$\delta=1/(2D)$ and write $M=CN$. For all sufficiently large $N$
+there is an approximation \eqref{eq:dyadic}. Multiply by $2^M$.
+The ambiguity becomes an integer multiple of $2^{AN}$ and the error
+is at most $2^{-M}$. Every unweighted sign contraction has absolute
+value at most $2^{2N}$ by counting its internal assignments.
+Drop all terms with $h_j>2M+3N$. As $J\le 2^N$, their scaled
+contribution has magnitude at most
+$2^N 2^{2N}2^{-M-3N}=2^{-M}$. The combined error is at most
+$2^{-AN}$ for $N\ge1$. The remaining exponents $M-h_j$ obey the
+bound with $K=2C+3$, as do the entries. Eventually
+$N/(2D)\le\floor{N/D}$. This proves $\mathsf X$.
+
+Conversely, fix $\delta>0$ and $C\in\N$ and suppose $\mathsf X$.
+Take $A=C$ and $1/D<\delta/2$, and let $K$ be the resulting height
+rate. Pad unused indices by zero entries to achieve $u+v=N$.
+Express every integer entry in signed binary, using its sign times
+each digit of its magnitude, with $KN+1$ places. Expand all four
+arrays by multilinearity, producing at most $(KN+1)^4$ terms per
+original term. Divide \eqref{eq:cross} by $2^{CN}$. Terms with
+nonnegative net exponent are integral and can be included in the
+ambiguity. All other terms have the required form. The error is at
+most $2^{-2CN}$ and eventually
+\[
+ 2^{\floor{N/D}}(KN+1)^4\le 2^{\delta N}.
+\]
+This disproves $\mathsf L$ with the correct order of quantifiers.
+\end{proof}
+
+The conversion is elementary. In particular it uses neither proof
+of a crossing obstruction. It identifies one common assertion in
+the comparison raised in \cite{MO}. It makes no assertion about
+equivalence of the full Diophantine arguments.
+
+
+\section{The arithmetic estimate and a checked consequence}
+Here is the input used for the estimates on paper. Put wires on a
+finite Euclidean configuration $S$ containing at least two distinct
+points. A wire of alphabet size $d$ between points $x,y$ is the
+identity tensor with value $\|x-y\|\log d$. Independent wires have
+additive value. Outputs belonging to the same point are grouped.
+A wire of length zero is a local tensor. With $g$ a standard Gaussian
+vector, write
+\[
+ \Delta(S)=\sqrt{2\pi}\ \mathbb E\max_{x\in S}\langle g,x\rangle .
+\]
+In the plane this is half the perimeter of the convex hull. For a
+segment it is the length \cite{ATG}.
+
+Let $Y$ be a product of wires of total value $w$ whose segments
+have a common point. Let $\cP$ be the supremum of the ordinary
+logarithmic values on the whole flat over $\R$. We use the modular
+approximation theorem for shared labels of \cite{ATG}, with base two.
+Existence of the requisite modular spectral flats is a theorem there.
+For
+\begin{equation}\label{eq:data}
+ Y=Z+G+L,\quad Z\in 2^{-B}\Z,\quad G\in2^q\Z,\qquad
+ B\in\N,\quad q\in\N,\quad q\ge1,
+\end{equation}
+where the membership conditions hold entrywise, set
+\[
+ \eps=\|L\|_F/\|Y\|_F,\qquad \alpha=\log(1+3\eps),\qquad
+ t=\frac q{B+q},\qquad
+ E(t,\alpha)=\frac{\mathsf h(t-\alpha,\alpha,1-t)}{t-\alpha}.
+\]
+Here $\mathsf h$ denotes Shannon entropy in bits with $0\log 0=0$.
+For $\alpha<t$ the cited theorem yields
+\begin{equation}\label{eq:atg}
+  \cP(Z)\ \ge\ w-\Delta(S) E(t,\alpha).
+\end{equation}
+Indeed, connecting all wire ends to the common point costs exactly
+$w$. The two possible excess costs in that theorem vanish. At
+$\alpha=0,t=1$ the loss is zero. This includes every integral $Z$
+congruent to $Y$ modulo $2^q$.
+
+For the upper bound let $Z$ be a sum of local linear images of wire
+products of costs $d_j$. The local images include arbitrary local
+arrays, and an overall scalar can be placed in one array. For each
+ordinary spectral system form the direct sum of the wire products,
+then map the blocks to their common output space. Monotonicity under
+local maps and direct-sum additivity before taking logarithms give
+\begin{equation}\label{eq:sum}
+ \cP(Z)\le\Delta(S)\log\sum_{j=1}^J 2^{d_j/\Delta(S)}
+ \le\max_j d_j+\Delta(S)\log J .
+\end{equation}
+The right sides hold uniformly over the systems, so they apply to
+their supremum. This is the direct-sum argument in \cite{ATG}.
+
+\begin{lem}[Entropy estimates]\label{lem:h}
+For $\alpha<t$ put $\lambda=\alpha/t$. Then
+\[
+ E(t,\alpha)=\frac{h_2(t)/t+h_2(\lambda)}{1-\lambda}
+ \le\frac{\log(1/t)+\log e+1}{1-\lambda}.
+\]
+In particular if $\alpha\le t/2$ then $E(t,\alpha)<R(t)$ where
+$R(t)=2\log(1/t)+5$.
+\end{lem}
+\begin{proof}
+Group the first two cells in the entropy. Use the bounds
+$h_2(\lambda)\le1$ and $-(1-t)\ln(1-t)\le t$, with the endpoint
+interpreted by continuity.
+\end{proof}
+
+\head{The diamond placement}
+Take $(1,0),(0,1),(-1,0),(0,-1)$ in cyclic order. The per-bit
+target cost is four. The half-perimeter is $2\sqrt2$ and a term in
+\eqref{eq:cycle} with $u+v\le N$ costs at most $2\sqrt2 N$. For
+$J\le 2^{\delta N}$ the resulting gap per bit is
+\[
+  g=4-2\sqrt2(1+\delta)>0\qquad(0\le\delta<\gap).
+\]
+
+\begin{thm}[Checked rates]\label{th:lean}
+Fix $0\le\delta<\gap$ and use $J\le2^{\delta N}$. The following
+statements hold for all sufficiently large $N$.
+\begin{enumerate}
+\item Fix integers $K\ge0$ and $v_0\ge1$. Integer contractions with
+$u_j+v_j\le N$ and integer exponents $e_j\ge-KN$ cannot approximate
+$Y$ modulo $2^{v_0N}$ to error $2^{-5N}$. The integer entries and
+the exponents have no upper bound.
+\item For every fixed integer $C\ge6$, \eqref{eq:dyadic} is impossible.
+\item For fixed integers $C\ge1$, $b_0\ge0$, real contractions with
+$u_j+v_j\le N$ and entries of absolute value at most $2^{b_0N}$
+cannot approximate $2^{-CN}Y$ modulo $1$ to error $2^{-(C+6)N}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For the first part, write $Z=\sum_j 2^{e_j}W_j$. Then $B=KN$ is
+allowed in \eqref{eq:data} and $q=v_0 N$. The Frobenius error ratio
+is at most $2^{N}2^{-5N}$, so $E(t,\alpha)$ is bounded for large
+$N$. This contradicts the linear gap. The Lean proof uses the
+asymptotic interface \cite{Robust} instead. The total $\ell^1$
+error there is at most $2^{4N}2^{-5N}=2^{-N}$. Routing the four output
+letters to the origin costs $4N$, so the excess rate for an arbitrary
+integral ambiguity is zero.
+
+For the second part scale by $2^{CN}$ and apply the truncation in
+Theorem~\ref{th:iff}. The error is at most $2^{1-CN}\le 2^{-5N}$.
+For the third part truncate entries toward zero at
+$H=(C+3b_0+11)N$ binary fractional places. Telescoping the four
+factors bounds each product error by $4\cdot 2^{3b_0N-H}$.
+There are at most $2^N$ terms with at most $2^{2N}$ products each.
+After scaling by $2^{CN}$ the rounding error is at most $2^{-6N}$
+for $N\ge1$. The original scaled error has the same bound. The
+rounded terms have integer arrays and exponents $CN-4H$. Apply
+the first part with $v_0=C$.
+\end{proof}
+
+
+\section{Even cycles and changeable graphs}
+Index vertices by $\Z/(2m)$ with $m\ge2$. The inputs have $N\ge1$
+bits, and $Y$ enforces $x_i=x_{i+m}$ for $0\le i<m$. Put $M=mN$.
+Each term may choose a different graph, including isolated vertices
+and parallel edges. An edge $e$ carries $d_{j,e}\ge1$ choices.
+We assume
+\begin{equation}\label{eq:size}
+ \sum_e\log d_{j,e}\le M,\qquad
+ T_j(x)=\sum_{(i_e)_e}\prod_{\nu=0}^{2m-1}
+     A_{j,\nu}(x_\nu,(i_e)_{e\ni\nu}).
+\end{equation}
+A sign term may also have a scalar $2^{-h_j}$, $h_j\in\N$.
+The circular step of every edge is at most $r$, $1\le r\le m$.
+We ask for
+\begin{equation}\label{eq:goal}
+ \left|2^{-q}Y-\sum_{j=1}^J T_j\right|\le2^{-q-a}\bmod1,
+ \qquad q\in\N,\quad q\ge1,\quad a>0 .
+\end{equation}
+A diagonal entry rules out $J=0$.
+
+Use a placement $p_0,\ldots,p_{2m-1}$ in which all $m$ demand
+segments have a common point. Coincident sites are allowed, and
+$\Delta=\Delta(\{p_i\})>0$. Set
+\[
+ D=\sum_{i=0}^{m-1}\|p_i-p_{i+m}\|,\qquad
+ c=\max_{\operatorname{step}(i,j)\le r}\|p_i-p_j\|.
+\]
+The diameter is at most $\Delta$, by monotonicity of Gaussian width.
+
+\begin{thm}[Truncation and placement]\label{th:general}
+In \eqref{eq:goal}, use either of these two rules for $B$.
+\begin{enumerate}
+\item For sign terms with scalars as above take $B=3M$.
+\item For real local entries bounded in absolute value by $2^b$,
+$b\in\N$, take
+\[
+ H=q+3M+(2m-1)b+\ceil{\log(2m)},\qquad B=2mH-q .
+\]
+\end{enumerate}
+Let $t=q/(B+q)$. If there is an integer $0\le k<N$ with
+\begin{equation}\label{eq:condition}
+  6\cdot2^{m(N-k)/2}(2^{-a}+2^{-M})\le t/2 ,
+\end{equation}
+then
+\begin{equation}\label{eq:bound}
+ \log J>\frac{(N-k)D-cM}{\Delta}-R(t).
+\end{equation}
+With exact equality modulo one, arbitrary real entries, and no
+precision or height hypotheses, $\log J\ge (ND-cM)/\Delta$.
+\end{thm}
+\begin{proof}
+If $J>2^M$ then \eqref{eq:bound} holds since $D\le m\Delta$.
+Otherwise multiply \eqref{eq:goal} by $2^q$. We construct a sum
+$Z$ on the indicated grid with
+$|Z-2^q\sum_j T_j|\le 2^{-M}$ entrywise.
+
+For sign terms delete $h_j>q+3M$. At most $2^M$ terms, each with
+at most $2^M$ assignments, contribute at most
+$2^{2M}2^{-3M}$ in total. The retained terms lie on the required
+grid. For real arrays truncate entries toward zero at $H$ binary
+fractional places. The product error is at most
+$2m\,2^{(2m-1)b-H}$ by telescoping. The scaled total is at most
+$2^{q+2M}2m\,2^{(2m-1)b-H}\le 2^{-M}$. A product has $2m$ factors,
+so $B$ suffices. Both operations preserve the permitted graphs.
+
+Restrict each output to the same $2^{N-k}$ letters, without changing
+the internal alphabets. The target has $2^{2m(N-k)}$ entries, of
+which $2^{m(N-k)}$ equal one. In \eqref{eq:data} the scaled integral
+ambiguity gives $G$ and the remaining error has
+$\eps\le 2^{m(N-k)/2}(2^{-a}+2^{-M})$. Thus
+$\alpha\le (3/\ln 2)\eps\le 6\eps\le t/2$. The target costs $(N-k)D$
+and each term costs at most $cM$. Apply \eqref{eq:atg},
+Lemma~\ref{lem:h} and \eqref{eq:sum}. If the approximation is exact
+then $Z=2^q\sum_j T_j$ itself is integral, and we apply the same
+bounds with $k=B=\alpha=0$.
+\end{proof}
+
+For a finer comparison with $J\le 2^M$ retain the individual costs
+$d_j^*=\sum_{e=vw}\|p_v-p_w\|\log d_{j,e}$ in \eqref{eq:sum}.
+Then $\sum_j 2^{d_j^*/\Delta}>2^{(N-k)D/\Delta-R(t)}$.
+The exact version replaces $>$ by $\ge$ and drops $k$ and $R(t)$.
+
+\head{Regular polygon}
+Place the points in order on the unit circle and put
+$s=\sin(\pi/(2m))$, $s_r=\sin(r\pi/(2m))$. Then $D=2m$,
+$c=2s_r$ and $\Delta=2ms$. Thus
+\begin{equation}\label{eq:poly}
+ \log J>\frac{1-s_r}{s}N-\frac{k}{s}-R(t).
+\end{equation}
+For instance, with sign terms, $r=1$, $q,a\ge M/2$ and $N\ge9$,
+take $k=8$. Then $t\ge1/7$, and the left side of
+\eqref{eq:condition} is at most $12\cdot2^{-4m}<1/14$.
+The bound becomes $(1/s-1)N-8/s-11$.
+
+\begin{cor}[Two explicit four-cycle tests]\label{cor:200}
+Let $N\ge200$. On the square, each term may use arbitrary side
+alphabets of product at most $2^{2N}$ and real local entries in
+$[-1,1]$. Approximating either $2^{-N}Y$ or $Y/2$ modulo one to
+error $2^{-2N}$ requires $J>2^{N/4}$.
+\end{cor}
+\begin{proof}
+Here $m=2$, $r=1$, $H=q+6N+2$. For $q=N$, $a=N$,
+$t=N/(28N+8)\ge1/32$. With $k=10$ the left side of
+\eqref{eq:condition} is at most $12/1024<1/64$. Formula
+\eqref{eq:poly} gives
+\[
+ \log J>(\gap)N-10\sqrt2-15\ge (2/5)N-30\ge N/4 .
+\]
+For $q=1$, $a=2N-1$, $t=1/(24N+12)$ and $k=0$ the left side of
+\eqref{eq:condition} is $18\cdot2^{-N}$. We have
+$36(24N+12)\le2^N$ at $N=200$ and thereafter by induction. Hence
+\[
+ \log J>(\gap)N-2\log(24N+12)-5>N/4 .
+\]
+For the last step at $200$ use $\sqrt2>7/5$ and $4812^2<2^{25}$.
+Thereafter the logarithmic term increases by at most
+$2/(N\ln 2)<3/N<3/20$ per step.
+\end{proof}
+
+The original sign tables are covered by incorporating their scalar
+into the first local array. In particular the first test gives
+$(\delta,C)=(1/4,1)$ in \eqref{eq:dyadic}. The second concerns a
+fixed target scale as the required accuracy improves.
+
+
+\section{Two geometric optimizations}
+We now optimize the coefficient of $N$ in \eqref{eq:bound} when
+$k$ and the entropy loss are negligible compared with $N$. The
+optimizations concern the bound that uses the largest permitted
+summand cost. Retaining the number of summands of each cost can
+give additional inequalities.
+
+\subsection{All Euclidean placements of four terminals}
+Suppose $u+v=N$ with $u/N$ in a nonempty set $I\subseteq[0,1]$,
+and let $p_-=\inf I$, $p_+=\sup I$. Write
+\[
+ \begin{aligned}
+ A&=\|p_0-p_1\|+\|p_2-p_3\|,& B'&=\|p_1-p_2\|+\|p_3-p_0\|,\\
+ D&=\|p_0-p_2\|+\|p_1-p_3\|,&
+ F&=\sup_{\rho\in I}\{\rho A+(1-\rho)B'\}.
+ \end{aligned}
+\]
+Here $NF$ replaces $cM$. Ignore any penalty for lack of concurrence
+of the demands. This relaxation is harmless for the optimum.
+
+\begin{thm}[Sharp geometry for the common cost bound]\label{th:euclid}
+Over Euclidean placements in arbitrary dimension with $\Delta>0$,
+\[
+ \max\frac{D-F}{\Delta}
+    =\max\{\sqrt2-1,\ 2p_-,\ 2(1-p_+)\}.
+\]
+Each candidate value has a placement with concurrent demand segments.
+\end{thm}
+\begin{proof}
+For a positive gap put $a=(p_0-p_2)/2$, $b=(p_1-p_3)/2$ and
+replace the four points in order by $a,b,-a,-b$. This preserves
+$D$. The new $A=2\|a-b\|$ and $B'=2\|a+b\|$ are no larger than
+the originals by the triangle inequality. For every Gaussian
+direction the maximum projection of the new points is bounded by
+half the range of the old projections. Symmetry of the Gaussian
+then shows that $\Delta$ does not increase. The new configuration
+is nonconstant since $D>0$.
+
+These four points lie in a plane. The half-perimeter is
+$(A+B')/2$, also in the collinear limit. Cauchy--Schwarz and the
+parallelogram law give
+\[
+ D^2=4(\|a\|+\|b\|)^2\le8(\|a\|^2+\|b\|^2)=A^2+(B')^2 .
+\]
+With $z=(A-B')/(A+B')$ the ratio is at most
+\[
+ \sqrt{2(1+z^2)}-1-\sup_{\rho\in I}(2\rho-1)z.
+\]
+On each of $[-1,0]$ and $[0,1]$ this is a convex function, so its
+maximum is attained at $-1,0$ or $1$. The corresponding values
+are realized by $a=b\ne0$, by orthogonal unit vectors $a,b$, and by
+$a=-b\ne0$, respectively. All these segments contain the origin.
+\end{proof}
+
+For arbitrary splits the square is optimal in this calculation.
+For a fixed split one of the two line placements always does at
+least as well, giving $2\max(u,v)/N$. No conclusion of optimality
+for arbitrary decompositions with freely changing splits follows
+from the first assertion.
+
+\subsection{Optimal line placements on a power of a cycle}
+Take the graph of all allowed edges of circular step at most $r$,
+and $D,c,\Delta$ from Theorem~\ref{th:general}.
+
+\begin{thm}[Line optimum]\label{th:line}
+For $2m$ terminals on a line the largest value of $(D-mc)/\Delta$ is
+\begin{equation}\label{eq:line}
+ L_{m,r}=\max_{1\le\ell\le\ceil{m/r}}
+  \left(m-\frac{m+r\floor{\ell^2/2}}{\ell}\right),
+ \qquad \ell\in\Z.
+\end{equation}
+There is a maximizing placement for which all demand intervals
+contain the midpoint of the range.
+\end{thm}
+\begin{proof}
+Normalize the range to $[0,1]$ and fix two distinct vertices at $0$
+and $1$. For this choice maximize
+$\sum_{i<m}|x_i-x_{i+m}|-mc$ over the polytope
+\[
+ 0\le x_i\le1,\quad 0\le c\le 1,\qquad
+ |x_i-x_j|\le c\quad\text{on all allowed edges}.
+\]
+This convex function has a maximum at some vertex. Necessarily $c>0$
+by connectivity. When $c=1$ the objective is at most zero, the
+candidate $\ell=1$.
+
+Assume $0<c<1$ at a vertex. In the graph of tight edges
+$|x_i-x_j|=c$, every component contains a vertex at $0$ or $1$,
+since otherwise one can translate that component a little both
+ways. Some component contains both. Indeed, if each component
+has just one boundary value $a\in\{0,1\}$, then throughout the
+component $x_i=a+n_i c$ for integers $n_i$. Vary $c$ slightly in
+both directions using these formulas. All tight equations and
+fixed coordinates are preserved, while every strict inequality
+stays strict for sufficiently small changes. This contradicts
+extremality. A tight path between the two boundary values now gives
+$c=1/\ell$ for an integer $\ell$, and every coordinate is a multiple
+of $1/\ell$. Any two vertices are linked by at most $\ceil{m/r}$
+allowed edges, hence $\ell\le\ceil{m/r}$.
+
+Deleting any one of the intermediate levels $h/\ell$ separates
+the $0$ vertices from the $1$ vertices. Such a separator has at
+least $2r$ vertices. Otherwise there could be at most one gap
+of $r$ or more deleted consecutive vertices in cyclic order, and
+edges between successive survivors across the other gaps would
+keep the survivors connected. For $d(x)=\min(x,1-x)$ we have
+$|x-y|\le1-d(x)-d(y)$ on $[0,1]$. Consequently
+\[
+ D\le m-\sum_i d(x_i)
+ \le m-\frac{2r}{\ell}\sum_{h=1}^{\ell-1}\min(h,\ell-h)
+ =m-\frac{r}{\ell}\floor{\ell^2/2}.
+\]
+
+For equality, put $m-r(\ell-1)\ge1$ consecutive zeros on the
+first half of the cycle, followed by $r$ copies of each successive
+level $1/\ell,\ldots,(\ell-1)/\ell$. On the second half put
+$x_{i+m}=1-x_i$. Any arc of at most $r$ steps changes level by
+at most one, since an intermediate plateau contains $r$ vertices.
+Thus $c=1/\ell$ and all inequalities for $D$ are equalities.
+The case $\ell=1$ uses only the two endpoints. Maximizing over
+the choices of boundary vertices proves the claim.
+\end{proof}
+
+For fixed $r$ and $m\to\infty$, formula \eqref{eq:line} gives
+$L_{m,r}=m-\sqrt{2mr}+O_r(m^{-1/2})$. Indeed, the loss is
+$m/\ell+r\ell/2+O(r/\ell)$, and a minimizing $\ell$ has order
+$\sqrt{m/r}$ by comparison with the nearest integer to
+$\sqrt{2m/r}$. Rounding that real minimum changes the first two
+terms by $O_r(m^{-1/2})$. Thus the line can improve on the
+regular polygon for large $m$, although the square wins at $m=2$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Vertices & Steps $r$ & Regular polygon & Best line & One optimal $\ell$\\
+\midrule
+4 &1&0.4142&0&1\\
+8 &1&1.6131&1.3333&3\\
+18&1&4.7588&4.8000&5\\
+20&1&5.3925&5.6000&5\\
+40&1&11.7455&13.7143&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns compare the coefficient of $N$ before the entropy and
+alphabet losses. The line column is optimal among line placements.
+
+
+\section{The price of real coefficients}
+Exact equality modulo one and pointwise approximation modulo one
+lead to different answers. This section quantifies the distinction.
+An entry bound $2^b$ permits arbitrary real numbers including very
+small nonzero values. Thus $b$ bounds only the logarithm of the
+largest absolute value.
+
+\begin{prop}[Changing widths]\label{prop:free}
+In the square model of Corollary~\ref{cor:200}, allow absolute values
+up to $2^b$, $b\in\N$. Suppose the target is $Y/2$, the pointwise
+error modulo one is at most $2^{-2N}$ and $N\ge24$. Then
+\[
+ J(24N+12b+12)>2^{(\gap)N-3}.
+\]
+In particular, $J\le 2^{(\gap-\eta)N}$ with fixed $0<\eta<\gap$
+forces $b>2^{\eta N}/96-2N-1$.
+\end{prop}
+\begin{proof}
+Put $T=24N+12b+12$. Since $J\ge1$, the result follows immediately
+if $T\ge 2^{N/2}$ or $J>2^{2N}$. Otherwise use the rounding in
+Theorem~\ref{th:general} with $q=1$, $a=2N-1$ and $k=0$. It gives
+$t=1/T$ and $\alpha\le18\cdot2^{-N}$. Thus
+$\lambda=\alpha/t\le18\cdot 2^{-N/2}$. Since
+$(N/2+3)18\cdot2^{-N/2}<1/2$ for $N\ge24$ and $\log e<3/2$,
+Lemma~\ref{lem:h} gives
+\[
+ E(t,\alpha)\le\frac{\log T+\log e+1}{1-\lambda}
+       <\log T+3 .
+\]
+Apply the two spectral inequalities at the diamond placement.
+\end{proof}
+
+\subsection{A fixed split}
+Fix $u,v\in\N$ with $u+v=N\ge1$ for all terms in \eqref{eq:cycle}.
+Write
+\[
+ h=\min(u,v),\qquad d=2(N-h),\qquad R=2^d .
+\]
+In particular $N\le d\le2N$ and $d\ge2$. Take $P\in\N$,
+$P\ge N+d$, and consider
+\begin{equation}\label{eq:fixed}
+ \left|Y/2-\sum_{j=1}^J W_j\right|\le 2^{-P}\bmod1 .
+\end{equation}
+
+\begin{thm}[Fixed widths and real heights]\label{th:price}
+The minimum number of terms for exact equality modulo one is $R$,
+even with unrestricted real arrays. It is attainable with sign
+arrays and a single scalar $1/2$ per term. For \eqref{eq:fixed}
+the following quantitative bounds hold.
+\begin{enumerate}
+\item If local absolute values are at most $2^b$, $b\in\N$, then
+\begin{equation}\label{eq:trade}
+  J\cdot4(P+4N+3b+2)\ \ge\ \frac{2^d}{48d}.
+\end{equation}
+\item For every integer $0\le f\le d$, there is an approximation
+with $J=2^f$ and $b=P(2^{d-f}-1)$. At $f=d$ it is exact.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Rotate the four-cycle if necessary so that $v=h$. Flatten the tensor
+as a matrix with rows $(x_0,x_1)$ and columns $(x_2,x_3)$. The target
+$Y$ is the identity of order $2^{2N}$. Each summand has rank at most
+$2^{2h}$ by fixing the two indices on $12$ and $30$. If the
+representation is exact modulo one then $2\sum_j W_j$ is an integral
+matrix equal to the identity modulo two. Its determinant is odd,
+so it is invertible over $\R$. This proves $J\ge R$ in the exact
+case.
+
+For the approximate lower bound, $J>2^{2N}$ is immediate, so
+suppose $J\le 2^{2N}$. Multiply by two and truncate each entry of
+each local array toward zero at $H=P+4N+3b+2$ binary places.
+The scaled rounding loss is at most
+$2\cdot 2^{4N}\cdot4\cdot2^{3b-H}=2^{1-P}$. Adding the original
+scaled error gives $2^{2-P}$. With $q=1$, $B=4H-1$, $T=4H$ in
+\eqref{eq:data}, the rounded sum has
+\[
+ t=1/T,\qquad \alpha\le 24\cdot2^{N-P}\le24/R .
+\]
+If $T\ge R/(48d)$ we are done. Otherwise
+$\lambda=\alpha/t\le1/(2d)$ and $\log T\le d$. Lemma~\ref{lem:h}
+gives $E(t,\alpha)\le\log T+4$, since
+$(\lambda\log T+\log e+1)/(1-\lambda)\le4$ for $d\ge2$.
+Place $0,1$ at one endpoint of a unit segment and $2,3$ at the
+other. The target costs $2N$, the half-perimeter is one and every
+term costs $2h$. Equations \eqref{eq:atg} and \eqref{eq:sum} give
+$\log J\ge d-\log T-4$, which more than suffices.
+
+For the construction split $x_0$ and $x_2$ into blocks of lengths
+$h,h,N-2h$. Check equality of the first blocks along $0,1,2$ and
+of the second blocks along $0,3,2$. Each path uses $h$ bits on
+each of its two edges. The first and last arrays on a path
+enforce the indicated local block on their incident index, and
+the middle array enforces equality of its two indices. Use just
+the first $2^h$ choices on a wider edge, padding by zeros.
+Thus there is exactly one surviving internal assignment if these
+two checks pass, and none otherwise.
+
+Concatenate the remaining $N-2h$ bits at vertex $0$ with the $N$
+bits at $1$ into a word $s$ of length $d$. Form $s'$ at $2,3$
+in the same way. Use one term per $f$-bit prefix. In that term,
+require both prefixes to equal the chosen prefix. Each vertex checks
+only the bits it holds. Conditional on the path checks and a
+common prefix, precisely one term contributes. Let $i,i'$ be the
+integers represented by the two suffixes of length $d-f$.
+Set $Q=2^P$ and multiply the surviving contribution by
+\begin{equation}\label{eq:packing}
+                 \tfrac12 Q^{\,i-i'} .
+\end{equation}
+This multiplier is local. The integer $i$ is a sum of its bits
+times their positional weights, split between vertices $0,1$.
+Place the corresponding nonnegative powers of $Q$ there, and
+the negative powers for $i'$ at $2,3$, with $1/2$ at one vertex.
+No entry exceeds $2^{P(2^{d-f}-1)}$ in absolute value.
+
+For $i=i'$ this gives $1/2$. For $i>i'$ it is an integer since
+$Q$ is even, and for $i<i'$ it lies in $[0,2^{-P-1}]$. Failures
+of the path or prefix checks yield zero and have $Y=0$.
+This proves \eqref{eq:fixed}. When $f=d$ no suffix remains and
+the path and prefix checks alone give the exact representation.
+\end{proof}
+
+\begin{cor}[Matching exponential rate]\label{cor:matching}
+Let $N\longrightarrow\infty$ with $N+d\le P=O(N)$. For an allowed
+height exponent $b\in\N$ let $J_{\min}$ be the least $J$ in
+\eqref{eq:fixed}. Uniformly in the split and in $b$,
+\[
+  \log J_{\min}=\max\{0,d-\log(1+b)\}+O(\log N).
+\]
+In particular when $N$ is even, $u=v=N/2$ and $P=2N$, a budget
+$b=2^{\beta N+o(N)}$ with $\beta\ge0$ gives rate
+$\lim N^{-1}\log J_{\min}=\max(0,1-\beta)$.
+\end{cor}
+\begin{proof}
+The lower bound follows from \eqref{eq:trade}, $d\le2N$ and
+$J_{\min}\ge1$. Choose
+$f=\max\{0,d-\floor{\log(1+b/P)}\}$ in the construction. This
+meets the budget and differs from $\max\{0,d-\log(1+b)\}$ by
+at most $\log P+1$.
+\end{proof}
+
+A bounded number of approximate terms can therefore require
+doubly exponential absolute values. The exact obstruction holds
+with no entry bound at all. For freely changing widths the lower
+rate $\gap$ from the plane and the upper rate one from the balanced
+construction still leave a gap for bounded entries.
+
+
+\subsection{Fixed internal dimensions on a cycle power}
+The construction has a counterpart for \eqref{eq:size}. Suppose
+every term must use the same graph with the same internal alphabet
+sizes. The graph may be optimized once. This condition is important
+because the minimizing cut below must apply to the whole sum.
+
+\begin{thm}[Fixed graph]\label{th:fixedgraph}
+Let $1\le r<m$, $M=mN$ and $d=(m-r)N$. For arbitrary permitted
+fixed graphs an exact representation of $Y/2$ modulo one requires
+at least $2^d$ terms. If $r$ divides $m$ and $N$ is even, equality
+can be attained. Moreover, for accuracy $2^{-P}$ with integer
+$P\ge M/2+d$, local bound $2^b$ and $d\ge2$, one has
+\[
+ J\cdot 2m\big(P+2M+(2m-1)b+\ceil{\log(2m)}\big)
+ \ \ge\ \frac{2^d}{48d}.
+\]
+When $r$ divides $m$ and $N$ is even, one may use $J=2^f$ and
+$b=P(2^{d-f}-1)$ for any integer $0\le f\le d$.
+\end{thm}
+\begin{proof}
+Use the $m$ distinct cuts with $m$ consecutive vertices on each
+side. An edge of circular step $s\le r$ crosses exactly $s$ such
+cuts. Hence the mean total number of internal bits crossing a
+cut is at most $rM/m=rN$. Fix a cut achieving at most this cost.
+Its target flattening is a permutation matrix of order $2^M$.
+The integral determinant argument in Theorem~\ref{th:price}
+gives the exact lower bound.
+
+For approximation suppose $J\le2^M$, since otherwise the claim
+is immediate. Round as in Theorem~\ref{th:general} with
+$H=P+2M+(2m-1)b+\ceil{\log(2m)}$. After multiplying by two,
+the rounding error is at most $2^{1-P}$, so the total error is
+at most $2^{2-P}$. This gives $t=1/(2mH)$ and
+$\alpha\le24\cdot 2^{M/2-P}\le24\cdot2^{-d}$. Placing the two
+sides of the fixed cut at distance one, the entropy calculation
+of Theorem~\ref{th:price} applies with $2mH$ in place of $4H$.
+
+For attainability, take all edges of step $r$, each with $N/2$
+bits. There are $r$ disjoint cycles of length $2m/r$. On each
+cycle select one antipodal pair, sending half of its bits along
+each of the two arcs to test equality. Every edge is used once.
+The other $m-r$ pairs contribute $d$ bits on either side.
+Concatenate the first letters of those pairs in a fixed order
+and likewise the second letters. Apply the prefix checks and
+\eqref{eq:packing} to the two concatenations. The exponent is
+still a sum of local bit contributions. At $f=d$ the construction
+is exact.
+\end{proof}
+
+
+\section{Scope of verification}
+The accompanying Lean project uses Lean 4.34.1 with Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b723b8}}.
+It reproduces the five definitions in lines 11--30 of \cite{ACL} and
+imports the actual crossing module \cite{Patch}. For
+Theorem~\ref{th:iff} no obstruction result is imported as a premise.
+A separate module derives the first library's lower bound from the
+assembled OpenAI obstruction. For Theorem~\ref{th:lean} we use the
+assembled robust obstruction, with no new axioms. The checked
+statements are as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Result & Lean declaration (namespace omitted)\\
+\midrule
+Theorem~\ref{th:iff} & \texttt{cycle\_iff}\\
+Lower bound via \cite{Patch} & \texttt{cycle\_lower\_bound\_via\_openai}\\
+Theorem~\ref{th:lean}, part 1 & \texttt{no\_resolves}\\
+Theorem~\ref{th:lean}, part 2 & \texttt{dyadic\_rate}, \texttt{two\_fifths}\\
+Theorem~\ref{th:lean}, part 3 & \texttt{real\_rate}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local check rebuilt the 119 required OpenAI modules and 15 local
+modules and replayed \texttt{CycleAudit} with
+\texttt{leanchecker --fresh}. The six declarations use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The remaining results are arguments on paper. In particular the
+explicit starting point in Corollary~\ref{cor:200}, the optimization
+over placements and the real coefficient tradeoff are outside the
+formal verification. The source manifest and replay script are
+included for independent checking.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ACL}
+L. Alp\"oge, an anonymous collaborator and Claude,
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/}{released formal projects},
+project 11,
+\href{https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean#L11-L34}{\texttt{DyadicFourCycleTable.lean}, lines 11--34}.
+Revision \texttt{91ea0fd91b5f}.
+
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry},
+11 December 2026. See the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2030-L2064}{modular approximation theorem for shared labels},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1275-L1282}{existence of modular spectral flats},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L822-L834}{Gaussian normalization},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L285-L301}{direct-sum bound}
+and \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2492-L2524}{opposite coordinate terminals}.
+Revision \texttt{0a7d702ba75d}.
+
+\bibitem{Patch} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean#L28-L81}{\texttt{PatchCrossing.lean}, lines 28--81},
+in the Lean sources at the revision of \cite{ATG}.
+
+\bibitem{Robust} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Tensor/Robust/Spec.lean#L43-L66}{\texttt{Robust/Spec.lean}, lines 43--66},
+in the Lean sources at the revision of \cite{ATG}.
+
+\bibitem{MO} MathOverflow, \href{https://mathoverflow.net/questions/519718}{Question 519718}, on the relationship between
+two approaches to Diophantine problems. Consulted 17 December 2026.
+\end{thebibliography}
+\end{document}

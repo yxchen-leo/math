@@ -1,0 +1,63 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO 129710 的球面几何解法",
+      "bytes": 9399,
+      "sha256": "7b398ae6adc2023f4abe6b9f03be69fe43d4e85ed2f20b1052b87689c4800944"
+    },
+    {
+      "file": "02.md",
+      "title": "有理角的余弦判别式在最大阿贝尔扩张中的平方类",
+      "bytes": 8006,
+      "sha256": "a2b59ec1506b4cf83e199590cec19f80e5137a48b09caad5d45ede233eebc3e6"
+    },
+    {
+      "file": "03.md",
+      "title": "MO 129710 全部有理参数之间的代数关系",
+      "bytes": 14204,
+      "sha256": "1363ef91593b618ed8d6e4688c8cec3000609842e6da875bda9ded5d9e2c14fe"
+    },
+    {
+      "file": "04.md",
+      "title": "MO 129710 在整个实定义区间内的取值分类",
+      "bytes": 8837,
+      "sha256": "ddd31a4d6db9055945d28b15e4aff976d6c8711ccccf85b9930dbcc435c22d57"
+    }
+  ],
+  "index": "059eeb9279f7573354fa9c87002efa17df44579283e243a3bf65297f79c58e69",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "2d04bbf21e602af82680f699ceaeacaebe49e10a52fc58f433ec790ce62e4b10",
+    "lean": 8,
+    "module_headers": 8,
+    "bytes": 18468,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "AngularIntegral.lean": "06e87fb4ac4506052f8afca04013200deb0cba216894c335f0883a295b0f1f9c",
+      "ChamberArithmetic.lean": "b679e7b07c03961147383c2186426e741a948e762cbeac0d5e3f257511fea2af",
+      "ChamberDerivative.lean": "2d42effe5c82943de59cf45c653b7614796e79c6c8274be7eda2e30beb7b5dd1",
+      "ChamberGram.lean": "05b74f3fb26dc198038d646274593031058188b428eb8102418b173900c187ed",
+      "ChamberIdentity.lean": "6e5f9346dc2613c6ea092cab8c170f51bec6f96680e10e020c542cbc59ba21c0",
+      "INDEX.txt": "6b552598c316e6789f7e9027aaf9d22985a7c822f073b29384a893f8af7ec8ba",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MO129710.lean": "53d5120f8000afdc81f2bba05e635e8f8e76e227ccd271154b3334473ade69a6",
+      "MO129710Classification.lean": "92b40ed9ae06f1e47af2b974dcce064322acb46794e86666dc3c3d7239abd261",
+      "SphericalAngle.lean": "295db97f6194cd249e0fc1147a93b645817d2b51801aaa2bb23df4571244b0f7",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "chambers.py": "05053bf34653514f6a252d0c3b8416e4e1ba869ff731034222f6b9ccb15b4d3c",
+      "sign_separation.py": "dc2c5c8700c3864a2560ac6a8d9631c35cb8928e44fa54fc576492c776557618",
+      "verify.py": "f55afb713940f8ecb35dae2ae61da12727112cd4c581e1ed955e874f535704e5"
+    },
+    "packed": {}
+  },
+  "guide": "4342d1057be8b70738b05fc8dbb21aac5d963d76acf36982cf290ea3a60e7966"
+}

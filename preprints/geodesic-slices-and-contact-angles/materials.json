@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Totally geodesic slices with a prescribed boundary angle",
+      "bytes": 10077,
+      "sha256": "dd1340776a6eac754c599260c4d64a9000ef73585f440b538eba8030652c66af"
+    }
+  ],
+  "index": "6c164792797451962ef0cedbb42cbc3435c7855299a82ef6357a7a384e853de8",
+  "computation": {
+    "files": {
+      "checks/mixed_collar.py": "b2461d8cbe7390d43bffd6fef811e751b7d0a0ae0fdc3c9b9d98d7d230c98867"
+    },
+    "packed": {}
+  },
+  "guide": "394a6a8398b55f6da29ab97ee3a3a3313702af052c7f8907fa15a7257dd08574"
+}

@@ -1,0 +1,240 @@
+\section{The exit map and the obstruction}
+Set $X=N/dt(N)$, so $dt(X)=1$. Write $\Phi_s^X$ for its flow
+as long as it remains in the manifold. For vectors $V,W$ tangent
+to a time slice we have
+\[
+ (\mathcal L_XG)(V,W)=
+ \frac{G(\nabla_V N,W)+G(V,\nabla_W N)}{dt(N)}=0
+\]
+by total geodesy. Fixed-time flow maps preserve the horizontal
+tensors, since they carry horizontal vectors to horizontal vectors.
+We use local extensions across boundary charts for the usual
+differentiability assertion at transverse endpoints.
+
+\begin{lemma}\label{lem:exit}
+Let $M$ be compact and connected. Suppose on $t\ge T$ that a
+boundary component $P$ has $G(N,B)\ge c>0$, and every other
+component has either $G(N,B)\ge0$ or $G(N,B)\le0$ throughout.
+If $G$ is complete, every point of every slice $M_s$, $s\ge T$,
+reaches $P\times\R$ along $X$ in finite forward time, counting
+immediate exit as time zero. All other components have
+$G(N,B)\le0$, and each has points with $G(N,B)<0$ at arbitrarily
+large times.
+\end{lemma}
+
+\begin{proof}
+Fix $s$ and let $O\subset M_s$ consist of the points with such
+an exit. On a boundary component with $G(N,B)\le0$ a trajectory
+can start on the side but cannot hit it from the interior in
+finite forward time. On one with $G(N,B)\ge0$ it cannot move
+from the side to the interior going forward. Indeed, for a local
+inward defining function $\rho\ge0$, smoothness gives
+$X\rho\ge-C\rho$ in the first case and $X\rho\le C\rho$ in
+the second, on compact parts of the collar. Integrate the
+differential inequalities. In the first case the region is
+also forward invariant locally, as follows by extending the
+field and using the same bound on the negative part of $\rho$.
+
+A segment reaching $P$ therefore avoids all the other
+nonnegative components and cannot leave through the nonpositive
+ones. Compactness
+of every finite slab excludes other finite-time failures of
+continuation. Transversality makes $O$ relatively open and the
+exit point and time smooth there. This includes immediate exit
+at an outgoing starting point, by taking a local extension
+and solving the equation for the hitting time.
+
+Let $E:O\to S$ be the exit map. If $V$ is a vector tangent to
+$M_s$, the horizontal projection of $dE(V)$ is its fixed-time
+transport. Indeed the variation in travel time contributes only
+a multiple of $X$. Thus for $Y=dE(V)$,
+\begin{equation}\label{eq:length}
+ |V|^2=|Y|^2-G(Y,N)^2\ge c^2 |Y|^2,
+\end{equation}
+where $Y\perp B$ was used. If $O$ were proper, join a point of
+$O$ to one outside it by a piecewise smooth finite-length path,
+stopping at its first point outside. The image of the half-open
+path by $E$ has finite length by \eqref{eq:length}. Completeness
+would give it a finite limit, in particular a finite limiting exit
+time.
+
+To check the endpoint assertion, take a sequence tending to the
+first point outside along this path. The travel times are bounded.
+All segments lie in a fixed compact slab. Extend $X$ across its
+boundary locally and use a compactly supported extension on a
+larger manifold. Continuous dependence for this extension puts
+the limiting segment in the original closed slab, with endpoint
+on an outgoing side. It cannot have crossed an outgoing side
+earlier because that would take it outside. This puts the first
+point outside $O$ in $O$, a contradiction.
+
+Consequently the exit map is defined on the entire slice.
+A point on any other nonnegative component cannot reach $P$.
+Thus no such component exists, including any component on which
+the angle becomes identically right on a later tail. For the
+last assertion one may increase $T$ arbitrarily.
+\end{proof}
+
+If the first test of \eqref{eq:ends} fails with $C=\partial M$,
+then for all sufficiently large times the entire side is uniformly
+outgoing, since $G(N,B)=k/\sqrt{1+k^2}$. The exit times from the
+slice at $T$ have a finite upper bound by Lemma~\ref{lem:exit}
+and compactness. Yet from arbitrarily late times the backward
+flow reaches $T$, as it points inward and the finite slabs are
+compact. This is impossible. Time reversal replaces $k(y,t)$ by
+$-k(y,-t)$ and proves necessity of the second test.
+
+\section{Constructing a complete metric}
+We now prove sufficiency of the separate tests on each component,
+in particular sufficiency in Theorem~\ref{thm:complete}.
+The boundary is compact with finitely many components. Fix an
+auxiliary boundary metric for first-derivative estimates. We
+will arrange that a curve of finite length has a convergent
+spatial projection but must cross infinitely many time intervals
+on which the lapse has large integral near that limit.
+
+\subsection{Changing the parametrization}
+For each component $C$ choose finitely many coordinate balls $V$
+covering $C$, each with closure inside a larger concentric coordinate
+ball $W$ whose closure lies in the same chart. Fix smooth
+$0\le \zeta_V\le1$ equal to one on $V$, supported in $W$.
+For any point $p\in C$ one can find a diffeomorphism $\psi$ isotopic
+to the identity which maps $\overline W$ as close to $p$ as
+desired, with derivative as small as desired there. First move
+the center of the chart to $p$ by a diffeomorphism isotopic to
+the identity. Such a motion follows a piecewise smooth path in
+finitely many coordinate balls, using translations cut off
+away from each short segment. Precompose this motion with a
+contraction about the center in the chart, produced by flowing
+the inward radial field cut off outside a slightly larger ball.
+On $\overline W$ the contraction is linear of arbitrarily small
+positive factor. The same assertion is immediate for a one-point
+component, with the derivative condition vacuous.
+
+For a sign $\epsilon=\pm1$ write $s=\epsilon t$ on the corresponding
+end, and on $C$ set
+\[
+ k_\epsilon(y,s)=\epsilon k(y,\epsilon s).
+\]
+The two hypotheses say that each of these functions has
+$\liminf_{s\to+\infty}\min_C k_\epsilon\le0$.
+Choose a sequence $\eta_j>0$ with
+$\sum_j\eta_j<\delta/4$. For each component and end separately
+choose times $s_j\to\infty$ in increasing order, with gaps
+greater than three, $s_1>3$, such that
+$\min_C k_\epsilon(\cdot,s_j)<\eta_j/4$.
+Assign the balls $V$ to the indices cyclically, so every ball
+occurs infinitely often.
+
+At each selected time one of two constructions applies.
+All functions below on an interval $I_j$ are restricted to a
+sufficiently small interval about $s_j$ with radius less than
+one. Let $A_j$ be a smooth nonnegative bump supported in $I_j$
+of integral one.
+\begin{enumerate}
+\item If $\max_C k_\epsilon(\cdot,s_j)<-\eta_j/4$, use the identity
+on the boundary. Take $I_j$ so that $k_\epsilon<0$ on its closure,
+choose $M_j\ge1+\sup_{C\times I_j}|k_\epsilon|$, and set
+\[
+ b_j(y,\epsilon s)=\frac{M_j A_j(s)}{-k_\epsilon(y,s)} .
+\]
+In the outward time variable $s$ the contribution to the radial
+velocity is $-M_j A_j(s)$, constant in space. Also $b_j\ge A_j$.
+\item Otherwise connectedness gives $p\in C$ with
+$|k_\epsilon(p,s_j)|\le\eta_j/4$. Choose the above diffeomorphism
+$\psi$ for the assigned ball so that throughout $W\times I_j$
+\[
+ |k_\epsilon(\psi(y),s)|\le\eta_j,\qquad
+ |d_y(k_\epsilon(\psi(y),s))|\le\eta_j.
+\]
+This follows by first compressing at $s_j$, using boundedness of
+the derivative on $C$ and strict margins, and then shrinking $I_j$.
+Set
+\[
+ b_j(y,\epsilon s)=A_j(s)\zeta_V(y).
+\]
+The radial velocity contribution is
+$A_j(s)\zeta_V(y) k_\epsilon(\psi(y),s)$.
+Its absolute value is bounded by $\eta_j A_j(s)$, and the
+spatial derivative by $C_0\eta_j A_j(s)$ with a fixed constant
+from the finite list of cutoffs. On $V$ we have $b_j=A_j$.
+\end{enumerate}
+
+Extend each $b_j$ by zero past its interval. Use a smooth boundary
+isotopy $\psi_t$ equal to the prescribed diffeomorphism throughout
+each bump support, returning to the identity between successive
+intervals. This is possible by going out and back along the chosen
+isotopies with smooth time cutoffs. The choices are locally finite
+and can be made independently on different components. In particular
+$\psi_0=\id$. Put $\widetilde k(y,t)=k(\psi_t(y),t)$.
+
+\subsection{Controlling the moving side}
+Choose a positive smooth baseline $b_0(t)$ so small that
+\[
+ \int_{\R} b_0(t)\left(1+\sup_{\partial M}
+ (|\widetilde k|+|d_y\widetilde k|)\right)\,dt<\delta/4 .
+\]
+For instance minorize a sufficiently small positive multiple of
+$e^{-t^2}$ divided by the parenthesis by a positive smooth
+function, using a locally finite partition of unity with smaller
+positive constants on bounded intervals. Write $b=b_0+\sum b_j$,
+with the terms from both ends on each component, and set
+\[
+ q(y,t)=\int_0^t b(y,u)\widetilde k(y,u)\,du .
+\]
+When traveling from time zero towards either end, terms of
+the first type change $q$ only downwards and have zero spatial
+derivative. The second type and the baseline have summable bounds
+for both $q$ and its derivative. Thus $q<\delta$ everywhere and
+$\sup|d_yq|<\infty$. We have imposed no lower bound on $q$.
+In particular $K$ in \eqref{eq:cot} is uniformly bounded above
+by the product structure on the exterior and compactness on
+the remaining strip.
+
+On the ambient cylinder and collar choose $0\le\xi(r)\le1$,
+one for $r\le\delta$ and zero for $r\ge1/2$, with smooth
+transition. Define in image coordinates
+\[
+ B_0(t)=1+\sum_{C,\epsilon,j} A_j(\epsilon t),\qquad
+ \ell(c(y,r),t)=
+   \xi(r)\frac{b(y,t)}{K(y,t)}+(1-\xi(r)) B_0(t).
+\]
+Here each $A_j$ belongs to its indicated component and end.
+Use $\ell=B_0$ elsewhere. At $r=q(y,t)$ the lapse equals $b/K$,
+giving $\cot\theta_{\rm image}=\widetilde k$.
+
+Reparametrize $M$ by a diffeomorphism $\Psi_t$ restricting to
+$\psi_t^{-1}$ on the boundary. In the collar it suffices to use
+$(y,r)\mapsto(\psi_{\chi(r)t}^{-1}(y),r)$ and elsewhere the identity.
+Pull back the metric by
+\[
+ (x,t)\longmapsto (H_t(\Psi_t(x)),t).
+\]
+This restores precisely the desired $k$ and leaves the central
+slice metric $g$ unchanged.
+
+\subsection{Completeness}
+Suppose a curve in $\Omega$ escapes every compact set with finite
+length. Finite slabs in $\Omega$ are compact by the parametrization,
+so time must tend to one end. The spatial projection has finite
+$h$-length and therefore converges in $\whM$. If its limit lies
+in the exterior or in the collar with $r\le1/2$, choose a ball
+$V$ containing its boundary coordinate. For all sufficiently late
+events assigned to $V$ at the escaping end, the spatial projection
+has boundary coordinate in $V$ during the event. On this part of
+the curve $\ell\ge c_0 A_j(\epsilon t)$ with fixed $c_0>0$,
+by the uniform upper bound on $K$ and the two alternatives
+above. Elsewhere, if the limit is outside that closed region,
+the curve eventually has $\ell=B_0$ and we can use any
+component's events. Crossing one complete interval costs at least
+$c_0$ in length, by integrating $\ell |dt|$ and using
+$\int A_j=1$. The intervals used are disjoint and time need not
+be monotone. Infinitely many crossings contradict finite length.
+
+For clarity, incompleteness would give such a curve. From a
+nonconvergent Cauchy sequence select a subsequence with consecutive
+distances below $2^{-l}$ and join each successive pair by curves
+of length below $2^{1-l}$. The resulting curve leaves every
+compact set, since otherwise its tail lengths tend to zero and
+compactness would give convergence. This finishes the proof of
+Theorem~\ref{thm:complete}.

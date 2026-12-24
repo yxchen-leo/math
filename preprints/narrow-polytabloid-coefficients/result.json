@@ -1,0 +1,21 @@
+{
+  "slug": "narrow-polytabloid-coefficients",
+  "title": "Polytabloid coefficients for two narrow shapes",
+  "short_title": "Polytabloid coefficients for two narrow shapes",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For shapes with at most two rows or at most two columns, coefficients in the standard basis expansion of any tableau are bounded by 2(4n)^(nHₙ/2), with a path-dependent refinement.",
+  "summary_zh": "对至多两行或至多两列的形状，给出任意填表在标准基展开中的系数界 2(4n)^(nHₙ/2)，另有依赖路径的改进。",
+  "coverage": "界为 n^O(n log n)，即使在这两族中也没有达到题目要求的 n^(Cn)。",
+  "references": {
+    "problem": "MO 86067"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/narrow-polytabloid-coefficients/notes/01.md",
+    "materials": "preprints/narrow-polytabloid-coefficients/materials.json"
+  }
+}

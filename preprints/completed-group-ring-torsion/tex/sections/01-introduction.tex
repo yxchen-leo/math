@@ -1,0 +1,80 @@
+\section{Introduction}\label{sec:intro}
+Let $D=\Z_p$ and let $\G$ be a finitely generated dense subgroup of a pro-$p$
+group $G$. We take finite generation in the abstract group sense. In 2018 Andrei Jaikin asked whether
+\[
+             M(G,\G)=D[[G]]\otimes_{D[\G]}D[[G]]
+\]
+is torsion-free as an abelian group \cite{MO}. The tensor product here is
+algebraic, with the right action of $D[\G]$ on the first factor
+and the left action on the second. We give a negative answer even for
+a torsion-free abelian group $G$.
+
+\begin{thm}\label{th:exist}
+For every prime $p$ and every $m=p^e$ with $e\ge1$, there is a dense
+$\G\simeq\Z^6$ in $G=\Z_p^2$ such that $M(G,\G)$ contains a direct sum
+of countably many cyclic groups of order $m$.
+\end{thm}
+
+For the plane we compute the full torsion subgroup of $M(G,\G)$
+in Theorem~\ref{th:formula}. Only lines $\ell\subset\Q_p^2$ with
+$\rk_{\Z}(\G\cap\ell)\ge3$ can contribute relations in the
+exterior square of a finite free $D$-module. A single such line
+gives a direct summand, so torsion requires at least two lines
+and hence rank at least six. We exhibit algebraic parameters for which
+only the two axes contribute. In this example the direct sum in
+Theorem~\ref{th:exist} accounts for all the torsion.
+
+When we vary the ambient group the minimum number of generators
+drops to two. In Theorem~\ref{th:two} we obtain every order $p^e$
+by varying the dense subgroup in one fixed torsion-free group for each $p$.
+
+\head{The role of the tensor product}
+In the plane let $x=[e_1]-1$ and $y=[e_2]-1$, where
+$[e_i]$ is the unit of $D[[G]]$ corresponding to the $i$th
+coordinate vector. Balancing uses finite sums,
+so this quotient need not be separated for the $(x,y)$-adic filtration.
+We exploit divisibility by arbitrarily high powers of $x$ and $y$
+to construct classes $T_{jk}\in M(G,\G)$ for $j,k\ge1$ with
+\[
+ xT_{j+1,k}=T_{jk},\qquad yT_{j,k+1}=T_{jk},\qquad
+ xT_{1,k}=yT_{j,1}=0.
+\]
+One coefficient calculation gives
+$\operatorname{ann}_{D/mD}(\overline T_{11})=0$ in $M/mM$, where
+$M=M(G,\G)$. Applying powers of $x,y$ to any finite relation then
+proves independence over $D/mD$ for the entire family.
+The same multiplication rules hold for the negative monomials
+in the second local cohomology module used in the classification.
+
+\head{Prior work}
+The formal statement in \cite{OMA} tests saturation of a submodule
+by each positive integer. It suffices to test injectivity of multiplication
+by $p$ on the quotient, as observed by \texttt{@isaiahadams7}
+\cite{Reduction}. A separate reduction by \texttt{@para1lel}
+in \cite{Reduction} assumes injectivity before balancing and the
+lifting of relations among the balancing generators from characteristic
+$p$ to $D$. For the classification we adapt the descending sequence
+of fields in the proof of \cite[Proposition~3.2]{Kowalski}.
+
+\head{Organization}
+In Section~\ref{sec:direct} we prove Theorem~\ref{th:exist} by
+countable avoidance. For the full calculation, Section~\ref{sec:formula}
+identifies the homology supported at the origin and bounds transcendence
+degrees on curves. Section~\ref{sec:local} computes the contribution
+from each line and proves Theorem~\ref{th:formula}. We deduce the
+minimum rank and compute the orders for explicit generators in
+Section~\ref{sec:examples}. The two-generator construction of
+Section~\ref{sec:two} needs only Theorem~\ref{th:exist} and the
+open-subgroup lemma of Section~\ref{ss:19}. Section~\ref{sec:verification}
+compares the original problem with the Lean proof \cite{Lean} and
+describes the further formal results.
+
+\head{Conventions and notation}
+A subscript $f$ on a module denotes localization by powers of $f$.
+We write $[g]$ for the unit represented by a group element $g$,
+$M=M(G,\G)$ and $M[m]=\ker(m:M\to M)$.
+The variables of a localization or a Koszul
+support calculation act on the left copy unless specified otherwise.
+The symbol $\mu$ denotes multiplication on the two copies of
+a commutative ring. The terms \emph{integral} and \emph{reduction}
+refer to $D$ and $D/p^aD$, respectively.

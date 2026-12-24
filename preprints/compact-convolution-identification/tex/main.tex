@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Identification by averaged dilates after a compact convolution},pdfsubject={Partial answer to MathOverflow 359854}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\title[Identification by averaged dilates]{Identification by averaged dilates\\ after a compact convolution}
+\date{Partial result for independent review, 21 December 2026}
+\begin{abstract}
+Suppose all translates and positive dilates of an integrable
+probability density pair absolutely with a measurable function
+$f$, and the corresponding convolutions tend in $L^2(\RR)$ to
+$g$ at small scales. We prove $f=g$ almost everywhere whenever
+some nonzero compactly supported distribution convolved with $f$
+is tempered. This includes all tempered $f$, with no polynomial
+bound on the absolute mass. The argument averages over intervals
+of scales selected by Baire category and then divides a compact
+convolution equation. We also allow finite chains of weighted
+affine differences. The unrestricted measurable case is left open.
+\end{abstract}
+\maketitle
+\section{The result and its scope}
+Write $K_s(x)=s^{-1}K(x/s)$ for $s>0$. The small parameter $s$
+is the reciprocal of the dilation parameter in
+\href{https://mathoverflow.net/questions/359854}{MathOverflow 359854}.
+Use the absolute-integral convention of
+\href{https://lefttosolve.com/p/mo-359854}{Left to Solve}.
+Suppose $K\in L^1(\RR)$ is positive almost everywhere with integral
+one. Let $f$ be measurable and suppose
+\begin{align}
+  &\int_\RR K_s(x-t)|f(t)|\,\dd t<\infty
+                    &&(x\in\RR,\ s>0),\label{eq:abs}\\
+  &\norm{K_s*f-g}_{L^2}\longrightarrow0
+                    &&(s\downarrow0),\qquad g\in L^2(\RR).\label{eq:lim}
+\end{align}
+A locally integrable function is called tempered here if its
+distribution on compactly supported smooth tests extends continuously
+to the Schwartz space. All distributions may be complex.
+
+\begin{theorem}\label{thm:criterion}
+Under \eqref{eq:abs} and \eqref{eq:lim}, $f$ is locally integrable.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $f=g$ almost everywhere.
+\item $f$ is tempered.
+\item For some nonzero compactly supported distribution $T$, the
+convolution $T*f$ is tempered.
+\end{enumerate}
+\end{theorem}
+
+Condition 3 is additional information. The proof shows that any
+counterexample to the unrestricted problem would remain outside the
+tempered distributions after \emph{every} nonzero compact convolution.
+Section~\ref{sec:affine} gives a further extension. In particular the
+proof never assumes absolute integrability of $f$ against all
+Schwartz tests. That would exclude, for example, the distributional
+derivative of the bounded smooth function $\sin(e^x)$.
+
+The local integrability assertion has also been formalized in
+\href{https://github.com/lefttosolve2/open-math-agents/pull/310665}{PR 310665}.
+Here is the short argument. Take a bounded set $E$ of positive measure
+where $(K*|f|)(x)$ is bounded, using \eqref{eq:abs}. The function
+$t\mapsto\int_E K(x-t)\,\dd x$ is continuous by $L^1$ translation
+continuity and everywhere positive. Its infimum on each compact
+interval is positive, so Tonelli proves the assertion.
+
+\section{Averaging scales with absolute control}\label{sec:good}
+
+\begin{lemma}\label{lem:good}
+There is an open dense set $U\subset(0,\infty)$ of scales with this
+property. For each compact interval $J\subset U$ and $\rho\ge0$
+smoothly supported in its interior with integral one, put
+\[
+ H(t)=\int_J\rho(s)K_s(t)\,\dd s .
+\]
+There exist $\delta>0$ and a nonnegative measurable $W$ such that
+$\int |f(t)|W(t)\,\dd t<\infty$ and
+\begin{equation}\label{eq:envelope}
+ H(x-t)\le W(t)\qquad
+ (|t|\text{ sufficiently large},\quad |x|\le\delta |t|).
+\end{equation}
+In particular for every compact $Q\subset\RR$,
+$\int_Q (H*|f|)(x)\,\dd x<\infty$. The same conclusions hold
+for $g$ and $f-g$, with a common $U$ and common bounds.
+\end{lemma}
+
+\begin{proof}
+Put $q=|f|+|g|$. The extended function
+\[
+    (y,r)\longmapsto \int_\RR K_r(y-t)q(t)\,\dd t
+\]
+is lower semicontinuous, since one may increase bounded compact
+truncations of $q$ and each truncated pairing is continuous by
+$L^1$ continuity of translations and dilations. For $|f|$ alone
+this function is finite everywhere. Its closed integer sublevel
+sets cover the plane of parameters $\RR\times(0,\infty)$, so the
+union of their interiors is dense open by Baire's theorem.
+Project this union to the scale axis to get $U$.
+
+For each point of $U$ choose a bounded open rectangle $Y\times I$
+about a point over that scale with the $|f|$ pairing bounded.
+The integral over the rectangle for $|g|$ is finite by Young's
+inequality and Cauchy--Schwarz in $y$. Thus
+\[
+  W_{Y,I}(t)=\int_Y\int_I K_r(y-t)\,\dd r\,\dd y
+\]
+has finite integral against $q$. Cover $J$ by finitely many
+smaller intervals $I'\Subset I$ from such rectangles, all with
+$\overline I$ compact in the positive axis. For $s\in I'$ and
+$y\in Y$, make the substitution
+\[
+      r=s\,\frac{y-t}{x-t}.
+\]
+For large $|t|$ and small enough $\delta$ this multiplier is positive
+and uniformly close enough to one that $r\in I$ whenever
+$|x|\le\delta |t|$. We have $\dd r/r=\dd s/s$ and
+$(y-t)/r=(x-t)/s$. Integrating the resulting bound in $y$ gives
+\[
+  \int_{I'} K_s(x-t)\,\dd s
+       \le |Y|^{-1} W_{Y,I}(t).
+\]
+A finite sum times $\norm{\rho}_\infty$ gives $W$. The local
+integrability conclusion follows from this tail bound and
+$H\in L^1$ on the remaining bounded region by Tonelli.
+\end{proof}
+
+For intervals $J$ sufficiently close to zero, the averaged
+convolution $H*f$ agrees almost everywhere with the average of
+$K_s*f$, by the local absolute control. In particular $H*f\in L^2$.
+Define $u=f-g$. The ordinary approximate identity theorem on
+$L^2$ gives
+\begin{equation}\label{eq:small}
+ \norm{H*u}_2\le
+ \sup_{s\in J}\norm{K_s*f-g}_2+
+ \sup_{s\in J}\norm{K_s*g-g}_2\longrightarrow0
+       \quad(\sup J\to0).
+\end{equation}
+There is no requirement on how the widths of $J$ approach zero.
+For a compact finite measure $\sigma$ supported in $[-R,R]$ put
+$v=\sigma*u$. Fubini on bounded sets, using the lemma on a slightly
+enlarged set, gives
+\[
+   H*v=\sigma*(H*u),\qquad
+   \norm{H*v}_2\le \norm{\sigma}_{\rm TV}\norm{H*u}_2 .
+\]
+Moreover for large $L$ and $|x|\le\delta L/2$,
+\begin{equation}\label{eq:tail}
+ \int_{|t|>L} |v(t)|H(x-t)\,\dd t
+ \le\norm{\sigma}_{\rm TV}\int_{|y|>L-R}|u(y)|W(y)\,\dd y=o(1).
+\end{equation}
+Indeed put $y=t-b$ for $b$ in the support of $\sigma$ and apply
+\eqref{eq:envelope} with $x-b$ in place of $x$.
+
+\section{Testing away from the zero frequency}
+
+\begin{lemma}\label{lem:temp}
+For $v=\sigma*u$ as above, if $v$ is tempered then $v=0$.
+\end{lemma}
+
+\begin{proof}
+Fix any one of the averaged kernels with $J$ sufficiently close to
+zero. Its Fourier transform is smooth on $\RR\setminus\{0\}$.
+Indeed on a fixed half-axis, substitution in
+\[
+  \widehat H(\xi)=\int_J\rho(s)\widehat K(s\xi)\,\dd s
+\]
+places every derivative on the smooth factor
+$|\xi|^{-1}\rho(\cdot/\xi)$ in a locally compact integration range.
+Consequently for a Schwartz test $\phi$ whose Fourier transform
+is smooth and compactly supported away from zero,
+$\check H*\phi$ is Schwartz, where $\check H(x)=H(-x)$.
+
+We claim
+\begin{equation}\label{eq:test}
+   \langle H*v,\phi\rangle=\langle v,\check H*\phi\rangle .
+\end{equation}
+The pairing on the right is that of tempered distributions.
+Simply interchanging the integrations on the entire plane could
+require unavailable bounds on $|v|$. Instead take a smooth cutoff
+$\chi$ with values in $[0,1]$, equal to one on $[-1,1]$ and zero
+outside $[-2,2]$, and put $\chi_L(t)=\chi(t/L)$ and
+$\phi_L(x)=\phi(x)\chi(4x/(\delta L))$. Fubini for the compact
+test $\phi_L$ and \eqref{eq:tail} yield
+\[
+  \langle H*v,\phi_L\rangle
+      =\langle v,\chi_L(\check H*\phi_L)\rangle+o(1).
+\]
+The error is bounded by $\norm{\phi}_1$ times the bound in
+\eqref{eq:tail}. The left side tends to the desired pairing by
+$L^2$ convergence of the tests. On the right,
+$\chi_L(\check H*\phi)$ tends to $\check H*\phi$ in the Schwartz
+topology. For every fixed $j,N$,
+\[
+   \big\|\partial^j(\check H*(\phi_L-\phi))\big\|_\infty
+   \le \norm{H}_1\norm{\partial^j(\phi_L-\phi)}_\infty=O_{j,N}(L^{-N}).
+\]
+Multiplication by $\chi_L$ now gives convergence of this error to
+zero in every Schwartz seminorm, proving \eqref{eq:test}.
+
+Thus $\widehat{H*v}=\widehat H\,\widehat v$ on the punctured line
+as distributions, with the Fourier convention $e^{-2\pi i x\xi}$.
+On every compact frequency interval away from zero, $\widehat H$
+is uniformly close to one when $\sup J$ is small, by continuity of
+$\widehat K$ at zero. Choose such intervals $J$ tending to zero
+using the open dense set of Lemma~\ref{lem:good}. Dividing by
+$\widehat H$ on the fixed frequency interval gives a local $L^2$
+representative of $\widehat v$ of norm at most $2\norm{H*v}_2$.
+The latter tends to zero by \eqref{eq:small}. Therefore
+$\widehat v$ is supported at zero. The point-support theorem for
+distributions implies that $v$ is a polynomial.
+
+If this polynomial is nonzero of degree $d$, local absolute
+integrability of the convolution with any of the chosen $H$ gives
+$\int |y|^dH(y)\,\dd y<\infty$, by considering one point of
+absolute convergence. Since $\int H=1$, the convolution has the
+same nonzero leading coefficient. This contradicts $H*v\in L^2$.
+\end{proof}
+
+\section{Removing a compact convolution}
+
+We give the details of the one-dimensional exponential
+extraction argument used below. For compactly supported $p$ write
+$\mathcal Lp(z)=\int e^{-zt}p(t)\,\dd t$ and $D=\dd/\dd t$.
+
+\begin{lemma}\label{lem:lower}
+If $A$ is a nonzero entire function with
+$|A(w)|\le C_0 e^{C_0|w|}$, there is a constant $C$ such that
+for every sufficiently large $r=|z|$ there is a circle centered at
+$z$ of radius between $r/8$ and $r/4$ on which $|A|\ge e^{-Cr}$.
+\end{lemma}
+
+\begin{proof}
+Remove any zero at the origin by division by a power of the variable.
+This preserves the hypotheses and suffices for the desired estimate
+far from the origin. Jensen's formula in a disk of radius $8r$ shows
+there are at most $C_1 r$ zeros in $|w|\le4r$, counted with
+multiplicities. Choose $3r<R<4r$ with no boundary zeros. Divide
+$A$ by the finite product of disk Blaschke factors
+\[
+   \prod_{|a|<R}\frac{R(w-a)}{R^2-\overline a w}
+\]
+over its zeros there, obtaining $A_0$. The product has modulus one
+on the boundary. Hence $\log|A_0|\le C_2r$ there and throughout the
+disk. At the origin $\log |A_0(0)|\ge\log|A(0)|$. Harnack's
+inequality for $C_2r+1-\log|A_0|$ gives
+$\log |A_0(w)|\ge-C_3r$ on $|w|\le2r$.
+
+On $|w-z|=t\in[r/8,r/4]$, each factor has modulus at least
+$|t-|a-z||/(8r)$. The average over $t$ in that interval of
+$\log(8r/|t-|a-z||)$ is bounded above by a universal constant,
+by rescaling and the local integrability of the logarithm.
+Summing and choosing a radius with sum at most its average gives
+the bound on the whole circle.
+\end{proof}
+
+\begin{lemma}\label{lem:extract}
+Let $p\in C^\infty_c(\RR)$ be nonzero. If $u\in L^1_{\rm loc}(\RR)$
+is nonzero and $p*u=0$, then some $q\in C^\infty_c(\RR)$ satisfies
+$q*u(x)=e^{\lambda x}$ for all $x$ and some $\lambda\in\CC$.
+\end{lemma}
+
+\begin{proof}
+Let $u_+=u\ind_{[0,\infty)}$, $u_-=-u\ind_{(-\infty,0)}$.
+The common convolution $p*u_+=p*u_-$ is a compactly supported
+smooth function $b$ since its support is bounded on both sides.
+Write $A=\mathcal Lp$, $B=\mathcal Lb$.
+
+First suppose $B/A$ has a pole at $\lambda$, with $A$ vanishing to
+order $m$ there. Then $p=(D-\lambda)^m a$ for a compactly supported
+smooth $a$. For one division integrate $e^{-\lambda t}p(t)$ from
+$-\infty$ to $x$ and multiply by $e^{\lambda x}$. The vanishing
+moment gives compact support, and the transform divides by
+$z-\lambda$, so the procedure iterates. The function $a*u$ cannot
+vanish identically. Otherwise $a*u_+=a*u_-$ would be compactly
+supported, implying that $B$ vanishes to order at least $m$.
+Since $(D-\lambda)^m(a*u)=0$, applying a suitable lower power and
+rescaling gives a pure exponential, with these operations performed
+on $a$.
+
+It remains to exclude an entire quotient $Q=B/A$ when $u\ne0$.
+The preceding lemma and the maximum principle on its circles give
+$|Q(z)|\le C e^{C|z|}$ since $B$ is of exponential type.
+In the cones $|\operatorname{Re}z|\ge |z|/2$, we claim $Q(z)\to0$.
+Indeed put $\supp p\subset[-d,d]$, enlarging $d$ if necessary to
+contain $\supp b$ as well. For a fixed large $T>2d$, the compact
+function $b-p*(u\ind_{[0,T]})$ vanishes to the left of $T-d$.
+On the circle of Lemma~\ref{lem:lower} about a point in the right
+cone we thus have
+\[
+ \left|Q(w)-\int_0^T e^{-wt}u(t)\,\dd t\right|
+       \le C_T\exp\big(Cr-(T-d)r/4\big),
+\]
+since $\operatorname{Re}w\ge r/4$. Choose $T$ so large that the
+exponent tends to $-\infty$. The maximum principle gives the
+same estimate at $z$, and the truncated integral tends to zero
+there by dominated convergence. In the left cone use
+$-u\ind_{[-T,0)}$ and the upper support bound $-T+d$ instead.
+
+The two intervening sectors each have opening $\pi/3$.
+Phragmén--Lindelöf bounds $Q$ on them by the boundary bounds since
+the growth is of exponential type. Equivalently, rotate each sector
+onto the positive real axis symmetrically and multiply by
+$\exp(-\epsilon z^2)$ in the rotated coordinate, then let
+$\epsilon\downarrow0$. Liouville's theorem and the cone limits
+give $Q=0$. Hence $b=0$. The \href{https://arxiv.org/abs/2011.05420}{Titchmarsh convolution support theorem}
+applied to $p*u_+$ and $p*u_-$ gives $u_+=u_-=0$. For the
+half-line version one can first truncate the second factor past any
+fixed observation interval and use the endpoint formula for
+compact supports. This contradiction proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+The first condition implies the second since $g\in L^2$. For the
+next implication take $T=\delta_0$. Conversely, if condition 3
+holds, convolve $T$ with a compact smooth test so as to obtain a
+nonzero $p\in C_c^\infty$ (use a smooth approximate identity).
+Then $p*u$ is tempered because compact smooth convolution preserves
+temperedness and $g\in L^2$. By Lemma~\ref{lem:temp} it vanishes.
+
+If $u\ne0$, take $q$ and $\lambda$ from Lemma~\ref{lem:extract}.
+For each averaged $H$ in Section~\ref{sec:good} with small scales,
+the local absolute control justifies
+\[
+ H*(q*u)=q*(H*u)\in L^2.
+\]
+In particular $H*e^{\lambda\,\cdot}$ converges absolutely almost
+everywhere. It is a constant times $e^{\lambda x}$, which is never
+in $L^2(\RR)$, so
+\begin{equation}\label{eq:exp}
+ \int H(t)e^{-\lambda t}\,\dd t=0,\qquad
+ \int H(t)e^{-\operatorname{Re}\lambda\,t}\,\dd t<\infty .
+\end{equation}
+By the second assertion for just one such average and Tonelli,
+there is an $s_0>0$ with
+$\int K(y)e^{-s_0\operatorname{Re}\lambda\,y}\,\dd y<\infty$.
+For $0<s\le s_0$ the integrand of
+$\int K(y)e^{-s\lambda y}\,\dd y$ is dominated in absolute value by
+$K(y)(1+e^{-s_0\operatorname{Re}\lambda\,y})$.
+Thus this integral tends to one as $s\downarrow0$. Its averages
+over intervals tending to zero must also tend to one, contradicting
+\eqref{eq:exp}.
+\end{proof}
+
+\section{Weighted affine differences}\label{sec:affine}
+
+The reduction
+\href{https://github.com/lefttosolve2/open-math-agents/pull/321446}{mo-359854.R1.H2.R1}
+asks about centered one-sided averages following ordinary affine
+differences. The next result uses a two-sided distributional
+condition with free scalar weights. It does not assume a centered
+growth bound on either individual sign.
+
+\begin{corollary}
+For a finite list of triples $(a_j,b_j,c_j)$ with $a_j>0$,
+$(a_j,b_j)\ne(1,0)$ and $c_j\in\CC$, set
+\[
+   D_j v(x)=v(a_jx+b_j)-c_jv(x).
+\]
+If \eqref{eq:abs} and \eqref{eq:lim} hold and
+$T*D_m\cdots D_1 f$ is tempered for a nonzero compactly supported
+distribution $T$, then $f=g$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+For $a>0$, acting on $f(ax+b)$ changes the convolution to
+$(K_{as}*f)(ax+b)$. Consequently the simultaneous transformations
+of $f,g$ preserve the hypotheses by linearity and change of
+variables in $L^2$. Theorem~\ref{thm:criterion} gives equality
+after the last operation. To go back one step write $v$ for the
+difference of the two functions at the preceding step. Then
+$v(ax+b)=cv(x)$ almost everywhere. The case $c=0$ is immediate.
+
+If $a=1$, the nonzero compact distribution $\delta_{-b}-c\delta_0$
+annihilates $v$, so the theorem applies to the preceding pair.
+Otherwise translate the fixed point to zero and, if needed, invert
+the equation so $a>1$. For the translated function $w$ and the
+correspondingly changed constant $c'$,
+\[
+  \int_{|x|\le a^j}|w(x)|\,\dd x
+       =(a|c'|)^j\int_{|x|\le1}|w(x)|\,\dd x \qquad(j\ge0).
+\]
+This bounds absolute mass by a polynomial on expanding intervals,
+hence $v$ is tempered. Again the theorem gives equality at the
+preceding step. Induction finishes the proof.
+\end{proof}
+
+\medskip
+\noindent\textbf{Remaining issue.}
+The original assumptions give the dense set of good scales without
+any growth condition. The passage to a Schwartz pairing in
+Lemma~\ref{lem:temp} is where temperedness enters. No estimate above
+establishes that some compact convolution or some finite sequence
+of affine differences of an arbitrary admissible $f$ must have
+that property.
+\end{document}

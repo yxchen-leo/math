@@ -1,0 +1,153 @@
+\section{Primitive ternary forms}\label{sec:three}
+
+Let $\mP$ be the set of measures when a plane or at least two lines
+are unscaled, and let $\mQ$ be the set when there is just one
+unscaled line. In the latter case let $\B$ denote the subset
+obtained when the next exponent is one. Put
+\[
+ a_j=\tfrac12+2^{-j},\quad \beta_j=\tfrac12+5/(3\cdot2^j),\quad
+ c_j=\tfrac12+7\cdot2^{-j},\quad
+ e_j=\tfrac23+1/(3\cdot2^j),\quad f_j=\tfrac23+2^{-j}.
+\]
+Write $C=\{c_j:j\ge4\}$. These letters will only denote measures
+in Sections~\ref{sec:three} and~\ref{sec:overlaps}.
+
+\begin{prop}\label{prop:three}
+The primitive ternary measures are $D_3=\mP\cup\mQ$, where
+\begin{align*}
+ \mP&=\{1,5/6\}\cup\{a_j,\beta_j:j\ge2\}
+                     \cup\{e_j,f_j:j\ge4,\ j\text{ even}\},\\
+ \B&=\{1,5/6,7/8\}\cup\{\beta_j:j\ge2\}\cup C,\\
+ \mQ&=\bigsqcup_{i\ge0} R^i\bigl(\B\sqcup S(\mP)\bigr).
+\end{align*}
+\end{prop}
+
+\begin{proof}
+\emph{An unscaled plane.}
+A summand $H$ gives measure one. Let $d_b$ be the measure of
+$E+2^b v z^2$ with $v$ a unit. At $b=0$ all units occur and any
+even target minus $v$ is a unit, so $d_0=1$. At $b=1$ all units
+occur and even values require both coordinates in $E$ to be even.
+Dividing those values by two gives $2E+v z^2$. The latter form
+takes the three odd residues $v,v+2,v+6$ modulo eight. Dividing
+its even values by two gives the original form. Thus
+$d_1=G(W(d_1))=11/12$ and $W(d_1)=5/6$. For $b\ge2$ the even
+values are divisible by four and $d_b=1/2+d_{b-2}/4$, whence
+$d_b=e_b$ for $b$ even and $d_b=f_{b+1}$ for $b$ odd.
+
+\emph{Three unit lines.}
+Two coefficients agree modulo four. Take the two corresponding
+coordinates odd and the third even. Changing one odd coordinate
+from one to three adds eight modulo sixteen, and changing the even
+one from zero to two adds four times a unit. Thus all classes of
+order one occur. If two coefficients differ modulo four, one odd
+coordinate and a spare even coordinate give all units. Otherwise
+one odd coordinate gives two residues in one class modulo four,
+and three odd coordinates give one residue in the other. Divisibility
+by four requires all coordinates even in this last case. We obtain
+one or the solution of $d=5/8+d/4$, namely $5/6$.
+
+\emph{Two unit lines.}
+Write the form as $x^2+u y^2+2^b v z^2$, $b\ge1$. First take
+$u\equiv1\bmod4$. An even target requires $x=y+2X$.
+Dividing the first two terms by two yields
+\[
+           w(y+X/w)^2+(u/w)X^2,\qquad w=(1+u)/2.
+\]
+Both coefficients remain units and their ratio is $1\bmod4$.
+For $b=1$ all odd residues occur and we apply $G$ to the measures
+of three unit lines. For $b\ge2$ the odd residues are $1,5\bmod8$,
+so apply $L$ to the preceding case. The two choices at each $b$
+are $a_b$ and $\beta_{b+1}$. Both occur already for $u=1$, by
+choosing $v=1,3$. If $u\equiv3\bmod4$, use \eqref{eq:plane}.
+For $u\equiv3\bmod8$ the first two terms together have image of
+type $E$. Otherwise they take the units and all multiples of four.
+Only the previously obtained values, $1$ and $3/4$, are needed
+in this last case. This proves the claim about $\mP$.
+
+\emph{One unit line.}
+Normalize to $x^2+2^a B(y,z)$ with $B$ primitive. For $a=1$
+a plane $H$ or $E$ gives one or $5/6$. For lines write
+$x^2+2u y^2+2^b v z^2$ with $b\ge1$. The even values divided by
+two give $u y^2+2X^2+2^{b-1}v z^2$. At $b=1$ the odd residues
+are $1+\{0,2u\}+\{0,2v\}\bmod8$, a set of size three. Thus apply
+$W$ to $\{1,11/12\}$, giving $7/8,5/6$. Both occur, for example with
+$(u,v)=(1,5),(1,1)$ respectively. At $b=2$ all odd residues occur.
+At $b\ge3$ there are two. Apply $G$ once and then $L$ repeatedly.
+The normalized parameter change $(u,v)\mapsto(u^{-1},v/u)$ is
+bijective on unit pairs. Thus for $b\ge2$ the possibilities
+are exactly $\beta_b,c_{b+2}$, proving the formula for $\B$.
+
+For $a=2$ the odd part contributes $1/4$, and the even values
+divided by four give $X^2+B$. Thus the measures are $S(\mP)$.
+Every value in $\mP$ has a realization with a unit line, since
+$x^2+3y^2$ has the same image as $E$ and three unit lines can
+give one. For $a\ge3$ the odd part contributes $1/8$, so apply
+$R$ to the case $a-2$. The starting sets lie in $(1/2,1]$ and
+$(3/8,1/2]$, while positive iterates lie in $(1/6,3/8]$. This
+proves disjointness and finishes the classification.
+\end{proof}
+
+Every indexed family in the proposition has height equal to its
+index. At an even height $j\ge4$, the offsets $2^j(d-1/2)$ for
+$a_j,\beta_j,c_j,e_j,f_j$ are
+\[
+         1,\quad 5/3,\quad 7,\quad (2^{j-1}+1)/3,\quad
+         2^{j-1}/3+1.
+\]
+The last two are $3,11/3$ at $j=4$ and both exceed seven at $j\ge6$.
+Comparing the remaining heights directly gives
+$\mP\cap\B=\{1,5/6\}\cup\{\beta_j:j\ge2\}$. Therefore, with
+$p=\GF{\mP}, b=\GF{\B}$,
+\[
+ p=1+t+\frac{2t^2}{1-t}+\frac{2t^4}{g},\qquad
+ b=1+t+t^3+\frac{t^2+t^4}{1-t}.
+\]
+On $\mP$ the map $S$ adds two to the height except $S(1)=1/2$.
+On $\mQ$ the values of heights zero and one are $1,1/3,5/6,1/2$.
+Indeed $2/3$ is excluded by the classification, and $1/6$ is the
+fixed point of $R$, absent from the starting sets. These four
+exceptional heights become $3,3,0,2$, respectively. Otherwise $R$
+adds two to the height. Hence
+\[
+ \GF{\mQ}=\frac{b+t+t^2(p-1)+1-t^2}{g},\qquad
+ \GF{D_3}=p+\GF{\mQ}-1-t-\frac{t^2}{1-t}.
+\]
+This gives the primitive row of Table~\ref{tab:measures} in rank three.
+
+In rank three the measure has dyadic denominator precisely when the
+form is isotropic over $\Qt$. All eight classes occur in that case
+and exactly seven otherwise \cite[Remark 2.1]{CPRT}. Reduce
+\eqref{eq:mass} modulo three. Each even order contributes $1$
+and each odd order $-1$, so cancellation occurs exactly in the
+eight-class case.
+
+\begin{cor}\label{cor:split}
+At every positive even height there is exactly one more distinct
+primitive ternary measure from isotropic forms than from anisotropic
+forms. At height zero and at every odd height the counts agree.
+\end{cor}
+\begin{proof}
+By the preceding criterion retain the measures of dyadic denominator.
+This property is preserved in both directions by $R$ and $S$.
+In the sets $\mP,\B$ the corresponding series are
+\[
+       p_0=1+t^2/(1-t)+t^4/g,\qquad b_0=1+t^3+t^4/(1-t),
+\]
+and their only common dyadic value is one.
+In the dyadic part of $\mQ$ only $1,1/2$ have height less than two.
+The exceptional shifts under $R$ cancel, since these two elements
+go to heights three and two. The isotropic counting series is thus
+\[
+     I=p_0-1+\frac{b_0+t+t^2(p_0-1)}{g}
+       =\frac{1+t+t^3+2t^4}{g^2}.
+\]
+Subtracting the anisotropic series gives $2I-\GF{D_3}=t^2/g$.
+\end{proof}
+
+For instance the three measures of height two are
+$1/4,3/4,11/12$. They occur for $x^2+16yz$,
+$x^2+7y^2+4z^2$ and $E+2z^2$ respectively. The first form has
+image given by the four square residues modulo sixteen. The second
+takes all odd values and all multiples of four, by \eqref{eq:plane}.
+Only the last form is anisotropic.

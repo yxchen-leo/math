@@ -1,0 +1,27 @@
+{
+  "slug": "three-slice-secant-dimensions",
+  "title": "Secant dimensions for three-slice tensors by interpolation on a nodal cubic",
+  "short_title": "Three-slice secant dimensions",
+  "area": "AlgebraicGeometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Candidate argument",
+  "scope": "candidate",
+  "summary": "The manuscript proposes a dimension formula at every secant order for complex three-slice tensors. A nodal cubic turns the rectangular interpolation problem into a compatibility equation.",
+  "summary_zh": "稿件提出复数域三切片张量各阶割线簇的维数公式。矩形情形用结点三次曲线处理行列插值的相容条件。",
+  "coverage": "全尺寸公式仍为候选证明。奇偶相邻尺寸、另一分支的归约及有限秩核验各自有独立范围。",
+  "references": {
+    "problem": "arXiv 0805.3777 · Conjecture 5.1",
+    "pull_requests": [
+      303457
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/three-slice-secant-dimensions/paper.pdf",
+    "local_source": "preprints/three-slice-secant-dimensions/tex/ThreeSliceSecants.tex",
+    "pages": 18,
+    "paper_sha256": "8d29513a0db754dc8a0a7bae56de60c6453f41895cbd024f1722300786b11cc0",
+    "materials": "preprints/three-slice-secant-dimensions/materials.json"
+  }
+}

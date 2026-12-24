@@ -1,0 +1,527 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{28,54,78}
+\definecolor{teal}{RGB}{4,93,100}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+  pdftitle={Triangles of prescribed area in measurable planar sets},
+  pdfsubject={A candidate proof of Erdos problem 352, research draft}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\m}{\mathcal M}
+\newcommand{\I}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\wh}{\widehat}
+\newcommand{\half}{\tfrac12}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{teal}\bfseries #1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{claim}[thm]{Claim}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Triangles of prescribed area\quad\textnormal{Draft for review}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\renewcommand{\theequation}{\arabic{equation}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{teal}\sffamily\bfseries RESEARCH DRAFT\enspace / \enspace ERD\H OS PROBLEM 352\enspace / \enspace 17 DECEMBER 2026\par}
+\vspace{4mm}
+{\LARGE\color{ink}\bfseries Triangles of prescribed area\\[3pt] in measurable planar sets\par}
+\vspace{3mm}
+{\small\itshape A proposed proof for independent verification\par}
+\end{center}
+\begin{abstract}
+We give a candidate proof that every Lebesgue measurable planar set of area at
+least $74T$ contains three points spanning a triangle of area exactly $T$, for
+every $T>0$. We divide each slice autocorrelation by the mass of the slice.
+This gives a weighted incidence integral whose value at zero area is the
+square of the mass of the set. A Fourier estimate for the normalized
+correlation bounds the change at positive area by a constant times the area
+parameter times the mass. We give all constants and a corollary for simplices.
+The optimal threshold is left open.
+\end{abstract}
+
+\section{The problem and the argument}
+For points $p,q,r\in\R^2$, write
+$\Aa(p,q,r)=\half|\det(q-p,r-p)|$.
+Lebesgue measure is denoted by $|\cdot|$.
+Erd\H os asked whether an absolute bound on the measure of a set
+avoiding triangles of area exactly one exists
+\cite{erdos,erdos83,bloom,mo}. Here is our proposed answer.
+
+\begin{thm}\label{thm:main}
+Put
+\begin{equation}\label{eq:C}
+ C_* =4\pi\sqrt5\left[
+  \left(\frac{2\pi^2}{3}\right)^{1/4}
+   +\frac{5^{1/4}}{\sqrt{2\pi}(1-6^{-1/2})}\right] <74.
+\end{equation}
+If $T>0$ and $A\subset\R^2$ is Lebesgue measurable with
+$|A|>C_*T$, there exist $p,q,r\in A$ with $\Aa(p,q,r)=T$.
+\end{thm}
+
+The distinction between a prescribed area and a lower bound on area is
+essential for disconnected sets. The disk provides the lower obstruction
+$4\pi/\sqrt{27}$ for the infimum of admissible constants
+\cite{bloom,mauldin}. Bulj and Kova\v c \cite[Theorem 2]{bk} proved that
+a measurable subset of $[0,R]^2$ avoiding area one has measure
+$O(R^2\sqrt{\log\log R/\log R})$ for $R\ge10$.
+The estimate proposed here is independent of the diameter.
+
+\head{Three steps}
+A chord of signed length $d$ gives two possible parallel lines for its
+third vertex, at normal offsets $\pm2T/d$. Averaging the two translates
+introduces a cosine. Next, normalization on each line allows us to
+estimate a nonlinear transform by two linear transforms. Finally,
+cutting a single oscillatory function at double zeros gives a summable
+series of test functions. The proof uses only Lebesgue integration,
+elementary calculus and Plancherel's theorem.
+
+\head{Conventions}
+Our Fourier transform is
+$\wh g(\xi)=\int g(x)\exp(-2\pi i x\cdot\xi)\dd x$.
+All scalar variables are real unless stated otherwise.
+All ratios with zero slice mass are assigned zero.
+Values on a zero chord or a zero frequency can be set to zero whenever
+the formula involves division by that variable.
+
+\newpage
+\section{A normalized incidence integral}
+Let $f\colon\R^2\to[0,\infty)$ be a bounded Borel function with
+compact support. Write $m=\norm f_1$ and $N=\norm f_2^2$.
+One may read the entire argument with $f=\mathbf 1_A$ for a compact $A$,
+in which case $m=N=|A|$. For $0\le\theta<\pi$ use the frame
+\[
+ n=(\cos\theta,\sin\theta),\qquad e=(-\sin\theta,\cos\theta).
+\]
+Suppressing $\theta$ in the notation, define
+\begin{equation}\label{eq:a}
+ F_s(u)=f(sn+ue),\qquad w(s)=\int_\R F_s(u)\dd u,\qquad
+ a(s,d)=\frac{\int_\R F_s(u)F_s(u+d)\dd u}{w(s)}.
+\end{equation}
+The nonnegativity of $f$ implies that $w(s)=0$ forces $F_s=0$ almost
+everywhere. Hence the numerator vanishes for \emph{each} $d$ on such
+a slice. In particular
+\[
+ 0\le a(s,d)\le\norm f_{\infty,\mathrm{pt}},\qquad
+ a(s,d)=a(s,-d),\qquad \int_\R a(s,d)\dd d=w(s),
+\]
+where the bound uses any pointwise upper bound for $f$.
+If $f$ vanishes outside the disk of radius $R$ about the origin,
+then $a$ vanishes unless $|s|\le R$ and $|d|\le2R$.
+All parameter-dependent functions here are measurable by integration
+of measurable functions.
+
+For $T\ge0$, set $\tau=2T/d$ when $d\ne0$ and put
+\begin{equation}\label{eq:I}
+ \I_T(f)=\int_0^\pi\!\int_\R\!\int_\R
+ |d|\,a(s,d)\,\frac{w(s+\tau)+w(s-\tau)}{2}
+ \dd d\dd s\dd\theta .
+\end{equation}
+The integrand is bounded and has support in the indicated rectangle
+in $(s,d)$. There is no singular integral at $d=0$.
+
+\begin{lem}\label{lem:mass}
+We have $\I_0(f)=m^2$. If $T>0$ and $\I_T(f)>0$, then
+$\{f>0\}$ contains the vertices of a triangle of area $T$.
+\end{lem}
+\begin{proof}
+Write the difference of an ordered pair as $de$. A half-circle
+of directions together with signed $d$ covers the plane once up to
+a null set, with Jacobian $|d|$. Writing the first point as $sn+ue$ gives
+\[
+ \iint f(x)f(y)\dd x\dd y
+ =\int_0^\pi\!\int_\R\!\int_\R\!\int_\R
+   |d| F_s(u)F_s(u+d)\dd u\dd d\dd s\dd\theta
+ =\I_0(f).
+\]
+If the integrand of \eqref{eq:I} is positive at $(\theta,s,d)$ with
+$d\ne0$, some $u$ satisfies $F_s(u)F_s(u+d)>0$ and on one of the two
+translated lines some $v$ satisfies $F_{s\pm\tau}(v)>0$. The base has
+length $|d|$ and the height is $2T/|d|$.
+\end{proof}
+
+\begin{prop}\label{prop:main}
+For all $T>0$,
+$\abs{m^2-\I_T(f)}\le C_* T N$.
+\end{prop}
+Theorem~\ref{thm:main} follows by taking a compact subset of $A$ of
+measure $>C_*T$ using inner regularity, also when $|A|=\infty$,
+and applying the proposition and Lemma~\ref{lem:mass} to its indicator.
+
+\newpage
+\section{An estimate for modulated projections}
+Write $W(s,z)=\int F_s(u)\exp(-2\pi iuz)\dd u$, so that
+$|W(s,z)|\le w(s)$ and $W(s,0)=w(s)$.
+By Fubini, with a hat on $W$ denoting only the $s$-transform,
+\begin{equation}\label{eq:slice}
+ \wh W(\xi,z)=\wh f(\xi n+ze),\qquad
+ \wh w(\xi)=\wh f(\xi n),\qquad
+ \int_0^\pi\int_\R |\xi|\,|\wh w(\xi)|^2\dd\xi\dd\theta=N .
+\end{equation}
+The last equality uses polar coordinates and Plancherel. The $d$-transform
+of $a(s,d)$ is $|W(s,z)|^2/w(s)$ by the autocorrelation formula.
+Introduce a correction independent of $z$,
+\begin{equation}\label{eq:H}
+ H(s,z)= w(s)+\frac{|W(s,z)|^2}{w(s)},\qquad
+ \wh H(\xi,z)=\wh w(\xi)+\wh a(\xi,z),
+\end{equation}
+where $\wh a$ denotes the joint transform in $(s,d)$.
+The correction will pair to zero against the test functions in
+Section~\ref{sec:test}.
+
+\begin{lem}\label{lem:lip}
+At fixed $\theta,z$, differences between any two values of $s$ satisfy
+\[
+ |\Delta H|^2\le 4|\Delta W|^2+|\Delta w|^2 .
+\]
+\end{lem}
+\begin{proof}
+On the convex cone $|Z|\le u$ in $\C\times\R$ consider
+$h(Z,u)=u+|Z|^2/u$, extended by zero at the origin.
+At $u>0$ put $r=|Z|/u$. The differential is
+\[
+ \dd h=2\operatorname{Re}(\overline Z\dd Z)/u+(1-r^2)\dd u .
+\]
+Cauchy--Schwarz gives
+$|\dd h|^2\le(r^2+(1-r^2)^2)(4|\dd Z|^2+|\dd u|^2)$.
+The first factor is at most one on $0\le r\le1$.
+Integrate along the line segment between the two points of the cone.
+Continuity at its vertex follows from $0\le h\le2u$.
+\end{proof}
+
+For $b>0$ define the nonnegative weight
+\[
+ Q_b(\xi,z)=\frac{\xi^2}{1+b^2\xi^2z^2},\qquad
+ \Q_b(G)=\int_0^\pi\!\int_{\R^2} Q_b(\xi,z)
+      |\wh G(\xi,z)|^2\dd\xi\dd z\dd\theta ,
+\]
+with the hat denoting the $s$-transform. View $w$ as constant in $z$.
+
+\begin{lem}\label{lem:weighted}
+For every $b>0$,
+$\Q_b(H)\le 4\Q_b(W)+\Q_b(w)\le5\pi N/b$.
+\end{lem}
+\begin{proof}
+At fixed $z\ne0$, put $a_0=bz$. The elementary Laplace integral
+\[
+ Q_b(\xi,z)=a_0^{-2}\int_0^\infty
+       \e^{-t}\bigl(1-\cos(a_0\xi t)\bigr)\dd t
+\]
+expresses the weight as a positive mixture of difference weights.
+Every $s$-function in question belongs to $L^2$, uniformly in $z$,
+since $|W|\le w$ and $0\le H\le2w$. By Plancherel the integral against
+$|\wh G|^2$ for this $z$ equals
+\begin{equation}\label{eq:diff}
+ \frac1{2a_0^2}\int_0^\infty\e^{-t}
+   \int_\R\left|G\left(s+\frac{a_0t}{2\pi},z\right)-G(s,z)\right|^2
+     \dd s\dd t .
+\end{equation}
+
+\noindent
+Lemma~\ref{lem:lip} and Tonelli now give the first inequality. The single
+value $z=0$ has no effect on the integral.
+
+For $w$, the $z$-integral of $Q_b(\xi,z)$ equals $\pi|\xi|/b$
+(including at $\xi=0$), so \eqref{eq:slice} gives $\Q_b(w)=\pi N/b$.
+For $W$, rotate $(\xi,z)$ to $v=\xi n+ze$ separately at each
+$\theta$. This change has Jacobian one. At a fixed $v$ of length $R$,
+the angular integral of the weight is
+\begin{align}
+ \int_0^\pi Q_b(v\cdot n,v\cdot e)\dd\theta
+ &= \int_0^\pi
+   \frac{R^2\cos^2\alpha}{1+(bR^2/2)^2\sin^2(2\alpha)}\dd\alpha
+ \notag\\
+ &= \frac{\pi R^2}{2\sqrt{1+b^2R^4/4}}\le\frac{\pi}{b}.
+ \label{eq:angle}
+\end{align}
+The first equality uses periodicity. For the second, average the
+numerator with its translate by $\pi/2$, which leaves the denominator
+unchanged. Use
+$\int_0^{\pi/2}(1+c^2\sin^2 t)^{-1}\dd t=\pi/(2\sqrt{1+c^2})$,
+obtained by $u=\tan t$. Thus $\Q_b(W)\le\pi\norm{\wh f}_2^2/b$,
+which proves the claim by Plancherel.
+\end{proof}
+
+\section{From the weighted estimate to an incidence bound}\label{sec:test}
+Fix $T>0$, put $L=4\pi T$ and let
+\[
+ K(x)=|x|\bigl(1-\cos(1/x)\bigr)\quad (x\ne0),\qquad K(0)=0 .
+\]
+Write $A_s(\xi,d)$ for the transform of $s\mapsto a(s,d)$ in
+$s$ alone. For a real even test function $\phi$ consider
+\begin{equation}\label{eq:J}
+ \J(\phi)=\int_0^\pi\!\int_\R\!\int_\R
+  A_s(\xi,d)\overline{\wh w(\xi)}
+  L|\xi|\,\phi\left(\frac{d}{L|\xi|}\right)\dd d\dd\xi\dd\theta .
+\end{equation}
+This pairing is real by reflection in $\xi$. Applying Plancherel in
+$s$ to the two translates of $w$ in \eqref{eq:I} gives
+\begin{equation}\label{eq:disc}
+ m^2-\I_T(f)=\J(K).
+\end{equation}
+Indeed $L|\xi|K(d/(L|\xi|))=|d|(1-\cos(4\pi T\xi/d))$,
+and the factor $4\pi$ includes the factor two in the height.
+The multiplier is bounded by $2|d|$. For fixed $\theta,d$,
+$\int |A_s(\xi,d)\wh w(\xi)|\dd\xi
+\le\norm{a(\cdot,d)}_2\norm{w}_2$. These norms are bounded uniformly,
+and the first vanishes for $|d|>2R$. Thus \eqref{eq:disc} is an
+absolutely convergent integral.
+
+\begin{lem}\label{lem:test}
+Let $\phi$ be real, even, continuously differentiable, with
+$\phi(0)=0$, $U=\norm{\phi}_2<\infty$, and $V=\norm{\phi'}_2<\infty$.
+For all $t>0$,
+\begin{equation}\label{eq:test}
+  2t|\J(\phi)|^2\le 5L^2N^2(U^2+t^2V^2).
+\end{equation}
+In particular $|\J(\phi)|\le\sqrt5\,LN\sqrt{UV}$.
+\end{lem}
+
+\newpage
+\begin{proof}
+Plancherel gives
+$\int (1+y^2)|\wh\phi(y)|^2\dd y=U^2+V^2/(4\pi^2)$, using the
+$L^2$ derivative rule. Hence $\wh\phi\in L^1$ by Cauchy--Schwarz.
+Fourier inversion agrees everywhere with the continuous representative,
+so $\phi$ is bounded. Continuous differentiability near zero and
+$\phi(0)=0$ give $|\phi(x)|\le C_\phi |x|$ globally.
+This justifies absolute convergence in \eqref{eq:J} as for $K$.
+
+At fixed $\theta$ and $\xi\ne0$ set $\rho=L|\xi|$. Plancherel in $d$
+transforms the inner integral in \eqref{eq:J} into
+\[
+ \overline{\wh w(\xi)}
+  \int_\R \wh a(\xi,z)\,\rho^2\wh\phi(\rho z)\dd z.
+\]
+Here $\wh\phi$ is real and even, and $A_s(\xi,\cdot)$ is bounded with
+compact support. Since $\int\rho^2\wh\phi(\rho z)\dd z
+=\rho\phi(0)=0$, we can replace $\wh a$ by $\wh H$ in this formula.
+This explains the correction in \eqref{eq:H}. It is introduced only
+after transforming in $d$.
+
+Apply Cauchy--Schwarz in $(\theta,\xi,z)$ with the weight $Q_b$.
+The square of the first norm is $\Q_b(H)\le5\pi N/b$.
+The square of the second is
+\begin{align*}
+ &\int_0^\pi\!\int_\R |\wh w(\xi)|^2
+   \int_\R\frac{\rho^4}{\xi^2}(1+b^2\xi^2z^2)
+                           |\wh\phi(\rho z)|^2\dd z\dd\xi\dd\theta\\
+ &\quad=L^3\int_0^\pi\!\int_\R |\xi|\,|\wh w(\xi)|^2\dd\xi\dd\theta
+      \int_\R \left(1+\frac{b^2y^2}{L^2}\right)|\wh\phi(y)|^2\dd y\\
+ &\quad=L^3 N\left(U^2+\frac{b^2}{4\pi^2L^2}V^2\right),
+\end{align*}
+where $y=\rho z$ and we used \eqref{eq:slice}. In particular the
+corrected pairing is absolutely convergent. Substituting $b=2\pi Lt$
+in the product of the two squared norms gives \eqref{eq:test}.
+Take $t=U/V$ for nonzero $\phi$. If either norm vanishes then $\phi$
+is identically zero.
+\end{proof}
+
+\section{Splitting the kernel at its zeros}\label{sec:kernel}
+The derivative of $K$ is highly oscillatory at zero, so we use
+Lemma~\ref{lem:test} on separate pieces. For $x\ne0$ write $y=1/|x|$.
+Let $\phi_0$ be the restriction of $K$ to $0<y<2\pi$, extended by
+zero. For $j=0,1,\ldots$ take $\phi_{j+1}$ to be the analogous
+restriction to
+\[
+ B_j<y<6B_j,\qquad B_j=2\pi\cdot 6^j.
+\]
+The cut points are double zeros, so the extensions are $C^1$.
+Each piece is zero near $x=0$. At infinity $\phi_0=O(1/|x|)$
+and $\phi_0'=O(|x|^{-2})$. Thus all these functions qualify.
+They are nonnegative and sum pointwise to $K$.
+
+\newpage
+Write $U_i=\norm{\phi_i}_2$ and $V_i=\norm{\phi_i'}_2$.
+On the corresponding interval $D_i$ of $y$,
+\begin{equation}\label{eq:uv}
+ U_i^2=2\int_{D_i}\frac{(1-\cos y)^2}{y^4}\dd y,
+ \qquad
+ V_i^2=2\int_{D_i}\sin^2 y\dd y .
+\end{equation}
+Indeed on the positive half-axis $K'(x)=1-\cos y-y\sin y$.
+The derivative formula follows from
+\[
+ \frac{(1-\cos y-y\sin y)^2}{y^2}
+   =\sin^2 y-\frac{\mathrm d}{\mathrm dy}\frac{(1-\cos y)^2}{y}
+\]
+and the boundary terms vanish, also as $y\downarrow0$.
+
+\head{The first interval}
+We have $V_0^2=2\pi$ and
+\[
+ U_0^2\le\int_\R\frac{(1-\cos y)^2}{y^4}\dd y=\frac{\pi}{3}.
+\]
+For the equality, set $g(t)=(1-|t|)_+$. Then
+$\wh g(y/(2\pi))=2(1-\cos y)/y^2$ by elementary integration,
+and $\norm g_2^2=2/3$. Applying Plancherel and changing the frequency
+variable proves the formula, including the factor $2\pi$.
+
+\head{The remaining intervals}
+Fix $B=B_j$. We have $V_{j+1}^2=5B$. On each full period
+$[2k\pi,2(k+1)\pi]$ in $[B,6B]$, let $c=(2k+1)\pi$. Pairing
+the two points $c\pm u$, $0\le u\le\pi$, gives a decreasing function
+$(1+\cos u)^2$ and an increasing weight $(c-u)^{-4}+(c+u)^{-4}$.
+Their mean product is at most the product of their means. This follows
+by integrating $(a(u)-a(v))(b(u)-b(v))\le0$ for oppositely ordered
+functions $a,b$. The mean of $(1+\cos u)^2$ is $3/2$. Consequently
+\begin{equation}\label{eq:tail}
+ U_{j+1}^2\le3\int_B^{6B}y^{-4}\dd y\le B^{-3},\qquad
+ (U_{j+1}V_{j+1})^2 \le \frac5{(2\pi)^2}\,36^{-j}.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+Partial sums of the $\phi_i$ lie between zero and $K$, so the
+integrable majorant following \eqref{eq:disc} justifies passage to the
+limit in \eqref{eq:J}. Lemma~\ref{lem:test} and \eqref{eq:tail} yield
+\begin{align*}
+ |m^2-\I_T(f)|&\le\sum_{i\ge0}|\J(\phi_i)|
+ \le\sqrt5\,LN\sum_{i\ge0}\sqrt{U_i V_i}\\
+ &\le 4\pi\sqrt5\,TN
+ \left[\left(\frac{2\pi^2}{3}\right)^{1/4}
+ +\frac{5^{1/4}}{\sqrt{2\pi}}\sum_{j\ge0}6^{-j/2}\right]=C_*TN.
+\end{align*}
+For an elementary rational check, $3.14<\pi<3.1416$ gives
+$4\pi\sqrt5<28.13$, $(2\pi^2/3)^{1/4}<1.61$,
+$5^{1/4}/\sqrt{2\pi}<0.6$ and $6^{-1/2}<0.41$.
+Thus $C_*<28.13(1.61+0.6/0.59)<74$.
+\end{proof}
+
+\newpage
+\section{Consequences and scope}
+\begin{cor}\label{cor:mixed}
+Let $f,g$ be nonnegative bounded Borel functions of compact support.
+Use $a_f$ from \eqref{eq:a} for the base and $w_g$ in place of the two
+translated lengths in \eqref{eq:I}, writing the result as $\I_T(f;g)$.
+Then
+\[
+ |\I_T(f;g)-\I_0(f;g)|\le C_* T \norm f_2\norm g_2 .
+\]
+\end{cor}
+\begin{proof}
+In Lemma~\ref{lem:weighted} use $f$ throughout. In the second
+Cauchy--Schwarz factor of Lemma~\ref{lem:test}, replace only $\wh w$
+by $\wh w_g$, giving $\norm g_2^2$ in place of $N$ by \eqref{eq:slice}.
+The added term $\wh w_f$ in $\wh H_f$ still pairs to zero.
+The kernel calculation is unchanged.
+\end{proof}
+
+For example, if $f$ is nonzero and $T<m^2/(C_*N)$, then its positive
+set determines area $T$. The statement concerns the weighted integral
+\eqref{eq:I}. It gives no lower bound on the ordinary six-dimensional
+Lebesgue measure of triples of exactly prescribed area, which is zero.
+
+\begin{cor}\label{cor:simplex}
+For each $k\ge2$, set
+$C_k=C_*(k!/2)(2\log 2)^{k-2}$.
+Every Lebesgue measurable $A\subset\R^k$ with $|A|> C_k T$, $T>0$,
+contains the vertices of a $k$-simplex of volume exactly $T$.
+\end{cor}
+\begin{proof}
+Theorem~\ref{thm:main} is the base case. Pass to a compact subset of
+the required measure. Its first coordinate has a minimum and a maximum,
+which by translation we may take to be $0$ and $H>0$. If the set
+avoids the target volume, then for each $s\in[0,H]$ the section at
+$s$ avoids a $(k-1)$-simplex of volume
+$kT/\max(s,H-s)$. Indeed a point of the set on the farther of
+the two extreme hyperplanes supplies the missing vertex. By induction
+and Fubini the measure of the set is at most
+\[
+ kT C_{k-1}\int_0^H\frac{\dd s}{\max(s,H-s)}
+   =2k(\log 2) C_{k-1}T=C_kT .
+\]
+This contradicts the strict measure hypothesis.
+\end{proof}
+
+\head{The lower obstruction}
+An open disk of radius $2\sqrt T\,3^{-3/4}$ has area
+$4\pi T/\sqrt{27}$ and contains no triangle of area $T$.
+Indeed, a triangle of maximum area in a closed disk has all its vertices
+on the circle, by maximizing the height above each opposite side.
+For circumradius $R$ and angles $\alpha,\beta,\gamma$ the area is
+$2R^2\sin\alpha\sin\beta\sin\gamma\le 3\sqrt3 R^2/4$
+by concavity of $\log\sin$ on $(0,\pi)$. Every triple in the open
+disk lies in a strictly smaller closed disk. Thus any claim at the
+conjectured sharp threshold would have to distinguish $>$ from $\ge$.
+
+\newpage
+\section*{Verification notes}
+\head{Formal statement}
+The Lean declaration for MathOverflow 218508 asks for some positive
+$c$ with the conclusion for measurable sets of measure $>c$ in
+$\R\times\R$. The separate Erd\H os declaration uses a Euclidean
+plane and measure $\ge c$. The margin $C_*<74$ yields both versions
+in the paper argument. The positive area forces affine independence.
+
+\head{Formalization boundary}
+The single-file Lean reduction
+\href{https://github.com/lefttosolve2/open-math-agents/pull/303892}{\texttt{mo-218508.R3}}
+is conditional. It verifies the empty-line implication for signed
+chords, the optimization and summation of the estimates, and compact
+inner approximation, given the following four inputs for $T=1$.
+The paper arguments for the inputs are located as follows.
+\begin{center}
+\begin{tabular}{@{}lp{0.76\linewidth}@{}}
+\hline
+\textbf{Input}&\textbf{Mathematical argument}\\
+\hline
+H1 & Polar integration for the zero-area identity in Lemma~\ref{lem:mass}.\\[2pt]
+H2 & The physical discrepancy equals a sum of real pairings, by
+\eqref{eq:disc} and dominated convergence. The integral in $t$ in
+the Lean expression takes the real part of the Fourier pairing.\\[2pt]
+H3 & The parameterized bound \eqref{eq:test}, from the slice formula,
+the cone inequality and the weighted estimate.\\[2pt]
+H4 & The one-dimensional decomposition and norm bounds in
+Section~\ref{sec:kernel}. Both norms are positive on every piece
+since no piece is constant.\\
+\hline
+\end{tabular}
+\end{center}
+
+\head{Provenance}
+This research draft was produced with Codex (model
+\texttt{gpt-6.3-astra}) for the contributor
+\texttt{yxchen-leo}. The
+\href{https://lefttosolve.com/api/desk/board?problem=mo-218508}{Left to Solve board}
+includes an earlier suggestion by \texttt{alinamuliak} to use X-ray
+transform energy. The normalized chord calculation was posted there
+in notes 2752727--2752728, followed by the shorter analysis in
+2752965--2752966. This is a candidate proof awaiting independent
+review. No claim of priority or optimality is made.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}\small
+\bibitem{bloom} T. F. Bloom. \href{https://www.erdosproblems.com/352}{Erd\H os problem 352}.
+Accessed 16 December 2026.
+\bibitem{bk} A. Bulj and V. Kova\v c.
+\href{https://arxiv.org/abs/2605.30033}{On hyperbolic corners and unit-area triangles in planar sets of large measure}.
+arXiv:2605.30033, 2026.
+\bibitem{erdos} P. Erd\H os. Set-theoretic, measure-theoretic, combinatorial,
+and number-theoretic problems concerning point sets in Euclidean space.
+\emph{Real Analysis Exchange} 4 (1978/79), 113--138, pp.~122--123.
+\bibitem{erdos83} P. Erd\H os.
+\href{https://doi.org/10.1007/BFb0072626}{Some combinatorial, geometric
+and set theoretic problems in measure theory}. \emph{Lecture Notes in Mathematics}
+1089 (1984), 321--327, p.~323.
+\bibitem{mo} J. Eliot.
+\href{https://mathoverflow.net/questions/218508}{Sets not containing the vertices of unit triangles}.
+MathOverflow 218508, 2015.
+\bibitem{mauldin} R. D. Mauldin.
+\href{https://doi.org/10.1007/978-3-642-39286-3_13}{Some problems and ideas of Erd\H os in analysis and geometry}.
+\emph{Erd\H os Centennial}, Bolyai Society Mathematical Studies 25 (2013), 365--376.
+\end{thebibliography}
+\end{document}

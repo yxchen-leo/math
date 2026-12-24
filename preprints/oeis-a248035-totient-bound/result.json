@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a248035-totient-bound",
+  "title": "The minimum in a totient divisibility problem",
+  "short_title": "The minimum in a totient divisibility problem",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Literature comparison",
+  "scope": "partial",
+  "summary": "A check of Ashtekar and Kapre’s counterexample at n = 482254 verifies feasibility and factorization and distinguishes a feasible solution from a minimum.",
+  "summary_zh": "核对 Ashtekar 与 Kapre 在 n = 482254 给出的反例，复算可行性与因式分解，并区分可行解和最小解。",
+  "coverage": "反例的最小性依赖原作者的穷尽排除。只否定二次上界，未否定处处有解。本文是已有结果对照。",
+  "references": {
+    "problem": "OEIS A248035"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a248035-totient-bound/notes/01.md",
+    "materials": "preprints/oeis-a248035-totient-bound/materials.json"
+  }
+}

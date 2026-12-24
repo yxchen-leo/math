@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Polynomials and punctured Johnson colorings",
+      "bytes": 17397,
+      "sha256": "8c483b3e67bbbcf17315944f7868c4f74774a68c0c23dd99a7193b8147a5518c"
+    }
+  ],
+  "index": "a3b3af626911ad010e5cc7f0000849e752ac6410c66b8b2a145f41d9f7a8a389",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "99b7d5b9956c50460eb1d06a380f7b0c713bed682aa53c0f42a77706c90831c3",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 11044,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "Erdos835PolynomialObstruction.lean": "56fe538ed4f090808393381136e75ac5ec1debf8f8e4a99bdebb690ca992ad52",
+      "INDEX.txt": "a61b957a73dd9b88e50c0971e7735683d1dec73213312239444c12dbaf3c0736",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "49b5fd114927473af23f97e5105817d42ee12fac0edf62ae6a199d8f5989f179"
+}

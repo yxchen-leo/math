@@ -1,0 +1,57 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Completely continuous quotients and two properties of Banach spaces},
+ pdfsubject={Research draft for MathOverflow 391112}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wto}{\rightharpoonup}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\VO}{\mathrm{(V_1)}}
+\newcommand{\VP}{\mathrm{(V)}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spanop}{span}
+\begin{document}
+\title[Completely continuous quotients]{Completely continuous quotients and the separation of
+properties \texorpdfstring{$\VO$ and $\VP$}{(V1) and (V)}}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+For every real or complex Banach space $X$ we construct a Banach space
+$E_X$ and a completely continuous linear map $q:E_X\to X$ taking the
+closed unit ball onto the closed unit ball. Its kernel is an isometric
+copy of a space of continuous functions. As a consequence,
+$E_X$ has R\"abiger's property $\VO$ exactly when $X$ is Grothendieck,
+and Pe{\l}czy\'nski's property $\VP$ exactly when $X$ is reflexive.
+Taking $X=\ell^\infty$ answers a question of Onur Oktay.
+The construction uses finite sets of coordinates in a compact cube.
+We give a binary version and a separate elementary proof of the
+operator estimates for the real example.
+\end{abstract}
+\maketitle
+\input{quotient}
+\input{operators}
+\input{binary}
+\input{estimates}
+\input{references}
+\end{document}

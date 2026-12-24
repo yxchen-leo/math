@@ -1,0 +1,1468 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The optimal infimum of a planar cosine sum
+  description: A normalized finite sum of cosines on the plane with distinct unoriented unit frequencies takes a value
+    at most minus the square root of three divided by two. For each N at least three the hexagonal triple realizes
+    the sharp bound. Every optimizer attains its minimum. Nonnegative shifts satisfy a sharp second-moment bound with
+    factor 5/3 and a one-sided Fourier bound of 1/5 at unit mean square.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: The optimal infimum of a planar cosine sum
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/planar-cosine-sums/blob/0e9431de23ba65028102552ed44c67ac06bf0908/output/pdf/PlanarCosineSums.pdf
+  type: paper
+  relationship: formalizes
+  location: Sections 1–8, including Theorem 1.1, Remark 1.2 and Corollaries 1.3 and 1.4
+  note: Companion manuscript, revision 1.2.0. The manuscript is outside the software license.
+- title: Why hexagons? The maximal minimum of a sum of cosines on the plane with frequencies on the unit circle
+  authors:
+  - Daniel Soudry
+  id: https://mathoverflow.net/questions/209236
+  type: web discussion
+  relationship: adapts
+  note: The question asks for one maximizer. The pointwise comparison applies even to competitors without a minimum.
+    Earlier examples, special cases and methods are credited in the manuscript and https://github.com/yxchen-leo/planar-cosine-sums/blob/0e9431de23ba65028102552ed44c67ac06bf0908/docs/contributions.md.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/125423
+  relationship: adapts
+  note: Problem statement by strickvl, with special cases and a lattice observation.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/281640
+  relationship: other
+  note: Finite averaging for an independent-frequency subproblem by alan008.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/292928
+  relationship: builds-on
+  note: The benchmark compares infima and establishes the hexagonal minimum. The 1.1 series added a pointwise comparison
+    and attainment for every optimizer.
+- id: https://github.com/yxchen-leo/open-math-agents/tree/344f1035f5f452ac63df7271c663255e13bd86f4/research/mo-209236
+  relationship: builds-on
+  note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof, updates the toolchain
+    and adds comparisons with the paper. See https://github.com/yxchen-leo/planar-cosine-sums/blob/0e9431de23ba65028102552ed44c67ac06bf0908/docs/contributions.md.
+- id: https://github.com/yxchen-leo/planar-cosine-sums/tree/b40a3270e5faf67ef2abd43aa6b40c6863cfd89b
+  relationship: builds-on
+  note: First repository edition. All four original interface statements are retained.
+- id: https://github.com/yxchen-leo/planar-cosine-sums/tree/4a5c1ca37f8cc30c78ec4d9b4cbe6bc480e0ec0b
+  relationship: builds-on
+  note: Version 1.1.1. All nineteen Lean project files, their manifests and the ten compared statements are unchanged.
+    Version 1.2.0 adds a separate manuscript check.
+- id: https://github.com/yxchen-leo/planar-cosine-sums/tree/0e9431de23ba65028102552ed44c67ac06bf0908
+  relationship: builds-on
+  note: The standalone development supplies these Lean proofs. The local copy reorganizes imports and records changes
+    and credits in notices/sources.json.
+classification:
+  arxiv:
+  - math.CA
+  - math.AP
+  msc2020:
+  - 42A05
+  - 26D05
+  - 35J05
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation,
+    verification and writing. See https://github.com/yxchen-leo/planar-cosine-sums/blob/0e9431de23ba65028102552ed44c67ac06bf0908/docs/contributions.md
+    for attribution. OpenAI Codex (gpt-6.3-astra) assisted with the 21 December revision, formal proofs and verification.
+    Earlier credits refer to the corresponding editions. OpenAI Codex (gpt-6.3-astra) assisted with integrating the
+    modules and preparing this local index.
+status:
+  scope: Theorem 1.1, Remark 1.2 and Corollaries 1.3 and 1.4. Ten independently compared statements, 285 supporting
+    results in the library and 28 additional lemmas in lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean. The independent
+    statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: PlanarCosineSumsClaim.optimum
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.hexagon
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.second_moment
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.no_minimum
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.pointwise
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.attainment
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.comparison
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.max_of_minima
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.max_guarantee
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PlanarCosineSumsClaim.fourier_share
+    file: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: A general competitor can lack a minimum. The pointwise statement requires an actual comparison point
+    and imposes no attainment hypothesis. A separate declaration maximizes only over attained minima. The infimum
+    and guaranteed lower bound formulations have the same maximum. Extra coefficients may be zero. No claim of uniqueness
+    is made. The formal proof of the comparison uses exact finite averages in place of limiting averages. The spatial
+    limits in Corollary 1.3 are proved separately. Only the ten claims in Solution are compared to independent specifications.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise snapshot
+    and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/PlanarCosineSums.lean
+  solution: lean/Math/Analysis/PlanarCosineSums/Main.lean
+  comparator: lean/ComparatorChallenges/PlanarCosineSums.json
+  statements:
+  - source: Theorem 1.1, optimal infimum at each allowed number of terms
+    lean: PlanarCosineSumsClaim.optimum
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Section 1, exact minimum of the hexagonal wave
+    lean: PlanarCosineSumsClaim.hexagon
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Corollary 1.3, two spatial limits and inequality
+    lean: PlanarCosineSumsClaim.second_moment
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Remark 1.2, example without a minimum
+    lean: PlanarCosineSumsClaim.no_minimum
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Theorem 1.1, actual point at or below the sharp level
+    lean: PlanarCosineSumsClaim.pointwise
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Theorem 1.1, every wave with optimal infimum attains it
+    lean: PlanarCosineSumsClaim.attainment
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Theorem 1.1, admissible hexagon and comparison against every hexagon value
+    lean: PlanarCosineSumsClaim.comparison
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Theorem 1.1, maximum over attained minima
+    lean: PlanarCosineSumsClaim.max_of_minima
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Section 1, largest pointwise guaranteed lower bound
+    lean: PlanarCosineSumsClaim.max_guarantee
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Corollary 1.4, sharp one-sided Fourier bound at unit mean square
+    lean: PlanarCosineSumsClaim.fourier_share
+    module: lean/Math/Analysis/PlanarCosineSums/Main.lean
+    status: proved
+  - source: Theorem 1.1, original benchmark with infima
+    lean: OMA.S_mo_209236.main
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 2, gradient estimate with a uniform margin
+    lean: HexWave.gradient
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 3, short vectors in the period calculation
+    lean: HexWave.small_pair
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Sections 4 and 7, positivity of the auxiliary cubic
+    lean: HexWave.cubic_pos
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Section 4, directional cosine estimate
+    lean: HexWave.dir_mean
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 5, minimum of the two remaining terms
+    lean: HexWave.min_two
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, score bound for a small class
+    lean: HexWave.class_small
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 5 and 6, class estimate with a maximal coefficient
+    lean: HexWave.max_score
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Sections 5 and 6, bound applied to every class
+    lean: HexWave.all_score
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 6, normalized lower bounds cannot exceed minus one
+    lean: HexWave.wave_bound
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Theorem 1.1, upper bound for every infimum
+    lean: HexWave.bottom_bound
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, hexagonal lower bound
+    lean: HexWave.hex_low
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, sharpness of the hexagonal example
+    lean: HexWave.hex_best
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Theorem 1.1, maximum of the infima at fixed N
+    lean: HexWave.Example.optimum
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Remark 1.2, valid parameters
+    lean: NonattainingWave.admissible
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, exact infimum of the example
+    lean: NonattainingWave.infimum
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, absence of a minimizer
+    lean: NonattainingWave.no_minimum
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Corollary 1.3, vanishing mean of the wave
+    lean: SquareWave.mean_wave
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, mean of the squared wave
+    lean: SquareWave.mean_square
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, identities for shifts and scalings
+    lean: SquareWave.moments
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, spatial second-moment bound
+    lean: SquareWave.sharp_bound
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, realization of equality
+    lean: SquareWave.equality
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Section 2, endpoint gradient estimate by scaling
+    lean: HexWave.gradient_weak
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 6, a point at level at most minus one for the normalized wave
+    lean: HexWave.wave_point
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Theorem 1.1, comparison at an actual point
+    lean: HexWave.exists_point
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Theorem 1.1, attainment from an optimal pointwise lower bound
+    lean: HexWave.optimizer_attains
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Theorem 1.1, attainment from the optimal infimum
+    lean: HexWave.inf_eq_implies_minimum
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Theorem 1.1, realization by padding with zero coefficients
+    lean: HexWave.Example.realization
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Theorem 1.1, comparison without an infimum operator
+    lean: HexWave.original_comparison
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Theorem 1.1, best attained minimum
+    lean: HexWave.max_of_minima
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Section 1, optimal guaranteed level
+    lean: HexWave.max_guarantee
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Section 1, comparison with any positive tolerance
+    lean: HexWave.near_upper_bound
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Section 4, obstruction for two balanced classes of equal mass
+    lean: HexWave.two_class_test
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Section 1, value of the hexagonal wave at the origin
+    lean: HexWave.hex_origin
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Section 1, lack of sign symmetry of the range
+    lean: HexWave.hex_not_sign_symmetric
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Section 1, two explicit periods of the hexagonal wave
+    lean: HexWave.hex_periods
+    module: lean/Math/Analysis/PlanarCosineSums/Attainment.lean
+    status: proved
+  - source: Corollary 1.4, squared amplitudes of one representative per pair
+    lean: HexWave.SingleRing.exact_share
+    module: lean/Math/Analysis/PlanarCosineSums/FourierShare.lean
+    status: proved
+  - source: Corollary 1.4, upper bound under the mean-square normalization
+    lean: HexWave.SingleRing.share_bound
+    module: lean/Math/Analysis/PlanarCosineSums/FourierShare.lean
+    status: proved
+  - source: Corollary 1.4, maximum and equality at each prescribed size
+    lean: HexWave.SingleRing.optimal_share
+    module: lean/Math/Analysis/PlanarCosineSums/FourierShare.lean
+    status: proved
+  - source: Corollary 1.3, recovering the infimum bound from the shifted inequality
+    lean: SquareWave.recover
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rt_sq
+    lean: HexWave.rt_sq
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rt_lo
+    lean: HexWave.rt_lo
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rt_hi
+    lean: HexWave.rt_hi
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_sym
+    lean: HexWave.dot_sym
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_add
+    lean: HexWave.dot_add
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, add_dot
+    lean: HexWave.add_dot
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_smul
+    lean: HexWave.dot_smul
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, smul_dot
+    lean: HexWave.smul_dot
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_neg
+    lean: HexWave.dot_neg
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, neg_dot
+    lean: HexWave.neg_dot
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_zero
+    lean: HexWave.dot_zero
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, zero_dot
+    lean: HexWave.zero_dot
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_nn
+    lean: HexWave.dot_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_eq
+    lean: HexWave.dot_eq
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_unit
+    lean: HexWave.dot_unit
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rot_neg
+    lean: HexWave.rot_neg
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rot_dot
+    lean: HexWave.rot_dot
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_rot
+    lean: HexWave.dot_rot
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rot2
+    lean: HexWave.rot2
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rot3
+    lean: HexWave.rot3
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rot_total
+    lean: HexWave.rot_total
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_rot2
+    lean: HexWave.dot_rot2
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, rot_inj
+    lean: HexWave.rot_inj
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_lagrange
+    lean: HexWave.dot_lagrange
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_sq_le
+    lean: HexWave.dot_sq_le
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, dot_bridge
+    lean: HexWave.dot_bridge
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, perp_sq
+    lean: HexWave.perp_sq
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, unit_antipodal
+    lean: HexWave.unit_antipodal
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, chord
+    lean: HexWave.chord
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_zero
+    lean: HexWave.ch_zero
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, zero_ch
+    lean: HexWave.zero_ch
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_add
+    lean: HexWave.ch_add
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, add_ch
+    lean: HexWave.add_ch
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_re
+    lean: HexWave.ch_re
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_im
+    lean: HexWave.ch_im
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, neg_ch
+    lean: HexWave.neg_ch
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_neg
+    lean: HexWave.ch_neg
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_norm
+    lean: HexWave.ch_norm
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 1 and 3, rotations, chords and characters, ch_neg_add
+    lean: HexWave.ch_neg_add
+    module: lean/Math/Analysis/PlanarCosineSums/Directions.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, cst
+    lean: HexWave.Mean.cst
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, scale
+    lean: HexWave.Mean.scale
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, sum
+    lean: HexWave.Mean.sum
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, nn
+    lean: HexWave.Mean.nn
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, nonpos_char
+    lean: HexWave.nonpos_char
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, shiftedMean_ch
+    lean: HexWave.shiftedMean_ch
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2, 3 and 8, positive finite averages that annihilate prescribed characters, mean_exists
+    lean: HexWave.mean_exists
+    module: lean/Math/Analysis/PlanarCosineSums/FiniteMeans.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, q_pos
+    lean: HexWave.q_pos
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, d_pos0
+    lean: HexWave.d_pos0
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, d_pos1
+    lean: HexWave.d_pos1
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, d_pos2
+    lean: HexWave.d_pos2
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, d_pos
+    lean: HexWave.d_pos
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, h_pos0
+    lean: HexWave.h_pos0
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, h_pos1
+    lean: HexWave.h_pos1
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, h_pos2
+    lean: HexWave.h_pos2
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, h_pos
+    lean: HexWave.h_pos
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, gap_pos0
+    lean: HexWave.gap_pos0
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, gap_pos1
+    lean: HexWave.gap_pos1
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, gap_pos
+    lean: HexWave.gap_pos
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, bnd_pos0
+    lean: HexWave.bnd_pos0
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, bnd_pos1
+    lean: HexWave.bnd_pos1
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, bnd_pos
+    lean: HexWave.bnd_pos
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, gp_end
+    lean: HexWave.gp_end
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Sections 2 and 7, polynomial comparisons for the gradient estimate, major_bnd
+    lean: HexWave.major_bnd
+    module: lean/Math/Analysis/PlanarCosineSums/PolynomialBounds.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, major_der
+    lean: HexWave.major_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, gp_der
+    lean: HexWave.gp_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, hpInt_der
+    lean: HexWave.hpInt_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, at_max_second
+    lean: HexWave.at_max_second
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, no_contact
+    lean: HexWave.no_contact
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, ch_der
+    lean: HexWave.ch_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, spec_der
+    lean: HexWave.spec_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, val_der
+    lean: HexWave.val_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, dif_comm
+    lean: HexWave.dif_comm
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, val_lap
+    lean: HexWave.val_lap
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, defect_der
+    lean: HexWave.defect_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, dd_der
+    lean: HexWave.dd_der
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, at_maximum
+    lean: HexWave.at_maximum
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, hull_compact
+    lean: HexWave.hull_compact
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, hull_trans
+    lean: HexWave.hull_trans
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, val_trans
+    lean: HexWave.val_trans
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, trans_dif
+    lean: HexWave.trans_dif
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, trans_smul
+    lean: HexWave.trans_smul
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, val_scale
+    lean: HexWave.val_scale
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, defect_trans
+    lean: HexWave.defect_trans
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, val_cont
+    lean: HexWave.val_cont
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Section 2, contact argument and passage to the endpoint, defect_cont
+    lean: HexWave.defect_cont
+    module: lean/Math/Analysis/PlanarCosineSums/Gradient.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, shift_index
+    lean: HexWave.shift_index
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, herm_dif
+    lean: HexWave.herm_dif
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, herm_trans
+    lean: HexWave.herm_trans
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, spec_real
+    lean: HexWave.spec_real
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, spec_trans
+    lean: HexWave.spec_trans
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, vtrans
+    lean: HexWave.vtrans
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mass_dif
+    lean: HexWave.mass_dif
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mass_trans
+    lean: HexWave.mass_trans
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mul_neg_herm
+    lean: HexWave.mul_neg_herm
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, norm_neg_herm
+    lean: HexWave.norm_neg_herm
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, orbit_sub
+    lean: HexWave.orbit_sub
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, orbit_neg
+    lean: HexWave.orbit_neg
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, shell_out
+    lean: HexWave.shell_out
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, not_opp
+    lean: HexWave.not_opp
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, sum_orbit
+    lean: HexWave.sum_orbit
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, bad_top
+    lean: HexWave.bad_top
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, cst
+    lean: HexWave.Harm.cst
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, sub
+    lean: HexWave.Harm.sub
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, chmul
+    lean: HexWave.Harm.chmul
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mul
+    lean: HexWave.Harm.mul
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, pow
+    lean: HexWave.Harm.pow
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, spec
+    lean: HexWave.Harm.spec
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, intPoly
+    lean: HexWave.Harm.intPoly
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, flux_mean
+    lean: HexWave.flux_mean
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, current_harm
+    lean: HexWave.current_harm
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, current_flux
+    lean: HexWave.current_flux
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, force_pos
+    lean: HexWave.force_pos
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_add
+    lean: HexWave.Mean.av_add
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_sub
+    lean: HexWave.Mean.av_sub
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_const
+    lean: HexWave.Mean.av_const
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_scale
+    lean: HexWave.Mean.av_scale
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_cong
+    lean: HexWave.Mean.av_cong
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_pos
+    lean: HexWave.Mean.av_pos
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_nn
+    lean: HexWave.Mean.av_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, av_mono
+    lean: HexWave.Mean.av_mono
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mul_spec
+    lean: HexWave.Mean.mul_spec
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, spec_prod
+    lean: HexWave.Mean.spec_prod
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, spec_mul
+    lean: HexWave.Mean.spec_mul
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mch0
+    lean: HexWave.Mean.mch0
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, sep_exists
+    lean: HexWave.sep_exists
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, lin
+    lean: HexWave.Separated.lin
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, bilin
+    lean: HexWave.Separated.bilin
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mean_zero
+    lean: HexWave.Separated.mean_zero
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mean_prod
+    lean: HexWave.Separated.mean_prod
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, sq_complex
+    lean: HexWave.Separated.sq_complex
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mean_sq
+    lean: HexWave.Separated.mean_sq
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mem_psums
+    lean: HexWave.mem_psums
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, stage_sep
+    lean: HexWave.stage_sep
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, weighted_pair
+    lean: HexWave.weighted_pair
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mom3
+    lean: HexWave.mom3
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, row4
+    lean: HexWave.row4
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, mom4
+    lean: HexWave.mom4
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, concentrated
+    lean: HexWave.concentrated
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Sections 2 and 6, frequency sums, moment identities and lower bound, sum_rot
+    lean: HexWave.sum_rot
+    module: lean/Math/Analysis/PlanarCosineSums/Moments.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, period_orbit
+    lean: HexWave.period_orbit
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, dual_eq
+    lean: HexWave.dual_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, dual_period
+    lean: HexWave.dual_period
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, dot_rot_form
+    lean: HexWave.dot_rot_form
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, dual_recover
+    lean: HexWave.dual_recover
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, lattice
+    lean: HexWave.lattice
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, lattice_norm
+    lean: HexWave.lattice_norm
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, lattice_small
+    lean: HexWave.lattice_small
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, orbit_unit
+    lean: HexWave.orbit_unit
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, outside_bad
+    lean: HexWave.outside_bad
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, outside_sep
+    lean: HexWave.outside_sep
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, restrict
+    lean: HexWave.Herm.restrict
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, split_val
+    lean: HexWave.split_val
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, av_shift
+    lean: HexWave.av_shift
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, av_shift_sq
+    lean: HexWave.av_shift_sq
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, av_shift_energy
+    lean: HexWave.av_shift_energy
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, conditional_low
+    lean: HexWave.conditional_low
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, shift_prod
+    lean: HexWave.shift_prod
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, conditional_pair
+    lean: HexWave.conditional_pair
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Section 3, period lattice, coset separation and conditional estimates, mass_out
+    lean: HexWave.mass_out
+    module: lean/Math/Analysis/PlanarCosineSums/PeriodLattice.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, derive_nn
+    lean: HexWave.derive_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err0_nn
+    lean: HexWave.err0_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err1_nn
+    lean: HexWave.err1_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err2_nn
+    lean: HexWave.err2_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err3_nn
+    lean: HexWave.err3_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err4_nn
+    lean: HexWave.err4_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err5_nn
+    lean: HexWave.err5_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err6_nn
+    lean: HexWave.err6_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err7_nn
+    lean: HexWave.err7_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err8_nn
+    lean: HexWave.err8_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err9_nn
+    lean: HexWave.err9_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err10_nn
+    lean: HexWave.err10_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err11_nn
+    lean: HexWave.err11_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err12_nn
+    lean: HexWave.err12_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, err13_nn
+    lean: HexWave.err13_nn
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, atR
+    lean: HexWave.atR
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, dir_cos
+    lean: HexWave.dir_cos
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, three_cos
+    lean: HexWave.three_cos
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, corr_sum
+    lean: HexWave.corr_sum
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, bounds_R
+    lean: HexWave.bounds_R
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, angle_cos
+    lean: HexWave.angle_cos
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, angle_sum
+    lean: HexWave.angle_sum
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, polar_bnd
+    lean: HexWave.polar_bnd
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 and 7, trigonometric bounds for the three displacements, angle_bnd
+    lean: HexWave.angle_bnd
+    module: lean/Math/Analysis/PlanarCosineSums/Displacements.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, real_pair
+    lean: HexWave.real_pair
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, form_exists
+    lean: HexWave.form_exists
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, same_orbit
+    lean: HexWave.same_orbit
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, orient
+    lean: HexWave.orient
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, set_pair
+    lean: HexWave.set_pair
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, signed_cos
+    lean: HexWave.signed_cos
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, extreme
+    lean: HexWave.extreme
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, spread
+    lean: HexWave.spread
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, align
+    lean: HexWave.align
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, align_vals
+    lean: HexWave.align_vals
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, cor_bound
+    lean: HexWave.cor_bound
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, agThree
+    lean: HexWave.agThree
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, lBound
+    lean: HexWave.lBound
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, big_lower
+    lean: HexWave.big_lower
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, big_spread
+    lean: HexWave.big_spread
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, big_deviation
+    lean: HexWave.big_deviation
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Sections 4 to 6, normalized weights, class mass and product bounds, class_large
+    lean: HexWave.class_large
+    module: lean/Math/Analysis/PlanarCosineSums/Orbits.lean
+    status: proved
+  - source: Section 6, summing the class estimates to force a point below or at the threshold, trivial_score
+    lean: HexWave.trivial_score
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 6, summing the class estimates to force a point below or at the threshold, amp_bd
+    lean: HexWave.amp_bd
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 6, summing the class estimates to force a point below or at the threshold, best_score
+    lean: HexWave.best_score
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 6, summing the class estimates to force a point below or at the threshold, rot_score
+    lean: HexWave.rot_score
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 6, summing the class estimates to force a point below or at the threshold, rot_part
+    lean: HexWave.rot_part
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 6, summing the class estimates to force a point below or at the threshold, sum_triple
+    lean: HexWave.sum_triple
+    module: lean/Math/Analysis/PlanarCosineSums/SharpBound.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, vec_unit
+    lean: HexWave.vec_unit
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, vec_inj
+    lean: HexWave.vec_inj
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, vec_neg
+    lean: HexWave.vec_neg
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, all_mem
+    lean: HexWave.all_mem
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, shell_all
+    lean: HexWave.shell_all
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, rot_all
+    lean: HexWave.rot_all
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, herm_all
+    lean: HexWave.herm_all
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, coeff_vec
+    lean: HexWave.coeff_vec
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, coeff_use
+    lean: HexWave.coeff_use
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, pol_sq
+    lean: HexWave.pol_sq
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, mass_all
+    lean: HexWave.mass_all
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, coeff_val
+    lean: HexWave.coeff_val
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, planar waves, the extremizing triple and infima, wave_bddBelow
+    lean: HexWave.wave_bddBelow
+    module: lean/Math/Analysis/PlanarCosineSums/Hexagon.lean
+    status: proved
+  - source: Section 1, realizing the triple at each permitted size, angle_small
+    lean: HexWave.Example.angle_small
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Section 1, realizing the triple at each permitted size, angle_large
+    lean: HexWave.Example.angle_large
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Section 1, realizing the triple at each permitted size, angle_mono
+    lean: HexWave.Example.angle_mono
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Section 1, realizing the triple at each permitted size, angles
+    lean: HexWave.Example.angles
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Section 1, realizing the triple at each permitted size, norm_eq
+    lean: HexWave.Example.norm_eq
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Section 1, realizing the triple at each permitted size, wave_eq
+    lean: HexWave.Example.wave_eq
+    module: lean/Math/Analysis/PlanarCosineSums/Optimum.lean
+    status: proved
+  - source: Remark 1.2, an admissible sum with no minimizing point, explicit
+    lean: NonattainingWave.explicit
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, an admissible sum with no minimizing point, obstruction
+    lean: NonattainingWave.obstruction
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, an admissible sum with no minimizing point, strict
+    lean: NonattainingWave.strict
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, an admissible sum with no minimizing point, approx
+    lean: NonattainingWave.approx
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, an admissible sum with no minimizing point, approached
+    lean: NonattainingWave.approached
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Remark 1.2, an admissible sum with no minimizing point, limit
+    lean: NonattainingWave.limit
+    module: lean/Math/Analysis/PlanarCosineSums/NoMinimum.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, congr
+    lean: RectMean.Has.congr
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, add
+    lean: RectMean.Has.add
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, scale
+    lean: RectMean.Has.scale
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, cst
+    lean: RectMean.cst
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, finite
+    lean: RectMean.finite
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, line
+    lean: RectMean.line
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, band_limit
+    lean: RectMean.band_limit
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, mean_ray
+    lean: RectMean.mean_ray
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, plain
+    lean: RectMean.plain
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, spatial limits over squares for finite frequency sums, pair
+    lean: RectMean.pair
+    module: lean/Math/Library/Analysis/RectMean.lean
+    status: proved
+  - source: Corollary 1.3, sharp bounds for nonnegative shifted waves, term_zero
+    lean: SquareWave.term_zero
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, sharp bounds for nonnegative shifted waves, orthogonal
+    lean: SquareWave.orthogonal
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, sharp bounds for nonnegative shifted waves, shift_lower
+    lean: SquareWave.shift_lower
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Corollary 1.3, sharp bounds for nonnegative shifted waves, scalar_bound
+    lean: SquareWave.scalar_bound
+    module: lean/Math/Analysis/PlanarCosineSums/SecondMoment.lean
+    status: proved
+  - source: Section 1, phase reduction for a single term with preservation of squared amplitude
+    lean: PlanarAudit.phase
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 1, simultaneous phase reduction preserving the whole wave and coefficient norm
+    lean: PlanarAudit.reduce_phases
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 1, two periods of the hexagonal sum and their nonzero determinant
+    lean: PlanarAudit.independent_periods
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 5, strict exclusion of a class with x at least 4/5 under the scalar hypotheses
+    lean: PlanarAudit.class_large_strict
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 6, strict upper bound 159/200 for the majorant J
+    lean: PlanarAudit.strict_majorant
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 6, strict upper bound 159/200 for the class contribution per unit mass
+    lean: PlanarAudit.class_small_strict
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, integer numerator for q
+    lean: PlanarAudit.rowQ_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, integer numerator for the contact polynomial D
+    lean: PlanarAudit.rowD_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, integer numerator for h
+    lean: PlanarAudit.rowH_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, integer numerator for the lower bound on the moment expression
+    lean: PlanarAudit.rowGap_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, integer numerator for the quotient in the upper bound on G
+    lean: PlanarAudit.rowBound_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, integer numerator for the cubic quotient in the displacement estimate
+    lean: PlanarAudit.rowCubic_eq
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, least floor for the cubic on the unit interval, 2099342
+    lean: PlanarAudit.cubic_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, first table row, 622878
+    lean: PlanarAudit.q_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, second table row, 3930
+    lean: PlanarAudit.contact_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, third table row, 72
+    lean: PlanarAudit.h_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, fourth table row, 6306
+    lean: PlanarAudit.gap_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, fifth table row, 12687
+    lean: PlanarAudit.bnd_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, Bernstein basis functions sum to one
+    lean: PlanarAudit.weight_sum
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, degree elevation by the left endpoint factor
+    lean: PlanarAudit.weight_left
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, degree elevation by the right endpoint factor
+    lean: PlanarAudit.weight_right
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, left endpoint term of the integer recurrence
+    lean: PlanarAudit.left_value
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, right endpoint term of the integer recurrence
+    lean: PlanarAudit.right_value
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, one Horner step in the Bernstein basis
+    lean: PlanarAudit.value_step
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, interpretation of the scaled integer recurrence at every degree
+    lean: PlanarAudit.horner_correct
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, length and least element test for the list of floors
+    lean: PlanarAudit.least_floor
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, lower bound for every coefficient and a witness below the next millionth
+    lean: PlanarAudit.floor_bounds
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+  - source: Section 7, evaluation of the original rational polynomial after rescaling
+    lean: PlanarAudit.interval_correct
+    module: lean/Math/Analysis/PlanarCosineSums/PaperChecks.lean
+    status: proved
+acknowledgements: Daniel Soudry proposed the problem and the hexagonal example. strickvl contributed the statement,
+  results through five directions and a lattice observation. brennanmceachran suggested the moment strategy in note
+  2499054. Earlier contributions include SirMacke and the separate finite averaging work of alan008.

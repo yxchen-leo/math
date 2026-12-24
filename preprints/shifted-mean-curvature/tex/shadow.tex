@@ -1,0 +1,113 @@
+\section{Mean projections in arbitrary codimension}
+\label{sec:shadow}
+To apply Lemma~\ref{lem:cap} we need a point with sufficiently large $D_g$.
+We first isolate the required threshold.
+The same argument will apply to directional weights on hyperplanes.
+
+\begin{lemma}\label{lem:threshold}
+Let $g$ be a positive continuous weight on $\Gr(n,d)$ and $C>0$.
+Suppose that for every compact set $K$ of positive volume and every
+\begin{equation}\label{eq:threshold}
+ 0<\lambda<\frac{\omega_n}{C\omega_d} W_g(K)^{1-n/d}
+\end{equation}
+some $\Gamma_s$ contains a point as in Lemma~\ref{lem:cap} with $D_g(u_0,A)>\lambda$.
+Then $|K|\le C W_g(K)^{n/d}$ for all compact sets.
+\end{lemma}
+
+\begin{proof}
+Suppose that $J(K)=|K|-(1+\delta)C W_g(K)^{n/d}>0$ for some $\delta>0$.
+Choose an inclusion-minimal compact subset $K'$ of $K$ with $J(K')\ge J(K)$.
+Indeed the intersection of any descending chain of candidates has volume equal to the infimum of their volumes, since any open neighborhood of the intersection contains a member of the chain.
+Its projection volumes can only decrease.
+Thus the intersection is a candidate, and we can apply Zorn's lemma.
+
+Rename the minimal set $K$.
+Every neighborhood of every point of $K$ meets $K$ in positive volume, since otherwise one could delete that neighborhood.
+Also $W_g(K)>0$ by Fubini's theorem.
+Choose $\lambda$ in \eqref{eq:threshold} so close to the upper endpoint that
+\[
+ (1+\delta) C\frac nd W_g(K)^{n/d-1}
+            \frac{d\omega_d}{n\omega_n}\lambda>1.
+\]
+For the subsets of Lemma~\ref{lem:cap} we have $|K(t)|<|K|$ and $W_g(K(t))\to W_g(K)$.
+Indeed, the increasing union loses only one point, whose projection has zero $d$-volume.
+The mean value theorem and \eqref{eq:loss} now give $J(K(t))>J(K)$ for small $t$, a contradiction.
+\end{proof}
+
+\subsection{A curvature integral on the contact set}
+For a symmetric operator $A$ on an $m$-space, let $P_j(A)$ be the $j$th elementary symmetric function of its eigenvalues divided by $\binom mj$, with $P_0(A)=1$.
+For a uniform $j$-plane $V$ in this space,
+\begin{equation}\label{eq:compress}
+ \E_V\det A[V]=P_j(A).
+\end{equation}
+In an eigenbasis, Cauchy--Binet expresses the determinant as a sum of products of $j$ eigenvalues times squared maximal minors of an orthonormal frame for $V$.
+The squared minors sum to one and by invariance have equal expectations.
+
+The normals of $\Gamma_s$ cover the unit sphere since every linear functional attains its maximum on $C_s$ at a point in $K_s$.
+The area formula for the Lipschitz normal therefore gives
+\begin{equation}\label{eq:gauss}
+ \int_{\Gamma_s}\det A_x\dd A(x)\ge n\omega_n.
+\end{equation}
+The next bound compares a lower order curvature integral on the same set with a mean projection of $K_s$.
+
+\begin{lemma}\label{lem:contact}
+For $c=n-d$ and $1\le d<n$,
+\begin{equation}\label{eq:contact}
+ \int_{\Gamma_s} P_{c-1}(A_x)\dd A(x)
+   \le \frac{n\omega_n}{\omega_d}\sh_d(K_s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be a uniform $c$-plane and project $\partial C_s$ onto $Q^\perp$.
+At $x\in\partial C_s$ put $q=|P_Q\nu(x)|$ and $V=Q\cap\nu(x)^\perp$.
+For fixed $x$, the $(c-1)$-plane $V$ is uniform in $\nu(x)^\perp$ independently of $q$ by invariance under the stabilizer of $\nu(x)$.
+The law of $q^2$ is $\mathrm{Beta}(c/2,d/2)$.
+In particular $b_{n,c}=\E q^{2-c}$ is finite.
+
+For $y$ in the interior of $P_{Q^\perp}C_s$, the affine plane $y+Q$ meets the interior of $C_s$.
+All its boundary intersections are transverse, since a normal orthogonal to $Q$ would support $P_{Q^\perp} C_s$ at $y$.
+The boundary of this convex section is $C^{1,1}$.
+At points of differentiability of the normal, the shape operator of the section is $A_x[V]/q$, by differentiating $P_Q\nu/q$ in $V$.
+The exceptional surface null set is negligible on almost every section by coarea.
+
+For $c\ge2$, the integral of the Gauss curvature of the section is $c\omega_c$.
+Indeed its Lipschitz Gauss map is onto and almost every normal has a unique support point by a.e.\ differentiability of the support function.
+The area formula gives the assertion.
+For $c=1$ we count the two endpoints of an interval and again obtain $c\omega_c$.
+Only sections meeting $K_s$ contribute to the integral on $\Gamma_s$.
+Since the curvature is nonnegative and the coarea Jacobian is $q$, we obtain
+\[
+ \int_{\Gamma_s} q^{2-c}\det A_x[V]\dd A(x)
+ \le c\omega_c |P_{Q^\perp}K_s|.
+\]
+We take the integrand to be zero where $q=0$.
+Averaging and using \eqref{eq:compress} gives the left side of \eqref{eq:contact} multiplied by $b_{n,c}$.
+For the unit ball with its entire boundary as contact set, the section estimate is an equality and $A_x=\Id$.
+Thus $n\omega_n b_{n,c}=c\omega_c\omega_d$, which proves \eqref{eq:contact}.
+\end{proof}
+
+\subsection{The volume comparison}
+We can now prove \eqref{eq:shadintro} without an iteration over the dimensions of the projections.
+This also gives the curvature estimate needed in Section~\ref{sec:sections} independently of the affine inequalities below.
+
+\begin{proof}[Proof of \eqref{eq:shadintro}]
+We may assume $|K|>0$.
+Set $d=j$, $c=n-d$, $g=1$ and $C=\omega_n\omega_d^{-n/d}$.
+Then $D_g(u,A)=P_c(A)$ by \eqref{eq:compress}, and \eqref{eq:threshold} asks for
+\[
+ 0<\lambda<(\sh_d(K)/\omega_d)^{-c/d}.
+\]
+By Maclaurin's inequalities for nonnegative eigenvalues,
+\begin{equation}\label{eq:mac}
+ \det A\le P_{c-1}(A)P_c(A)^{d/c}.
+\end{equation}
+Indeed $P_{c-1}\ge P_c^{(c-1)/c}$ and $\det A\le P_c^{m/c}$, with $c-1+d=m$.
+If $P_c(A_x)\le\lambda$ at almost all points of $\Gamma_s$ where $A_x$ is positive definite, then by \eqref{eq:gauss}, \eqref{eq:mac} and \eqref{eq:contact},
+\[
+ n\omega_n\le \lambda^{d/c}\frac{n\omega_n}{\omega_d}\sh_d(K_s).
+\]
+As $s\downarrow0$ we have $\sh_d(K_s)\downarrow\sh_d(K)$ by continuity from above of projected neighborhood volumes and dominated convergence.
+For small $s$ we have $\lambda^{d/c}\sh_d(K_s)<\omega_d$, a contradiction.
+We can choose a point of second order expansion as in Lemma~\ref{lem:threshold}, which proves the assertion.
+\end{proof}

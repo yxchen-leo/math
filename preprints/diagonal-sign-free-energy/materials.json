@@ -1,0 +1,24 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A positive edge expansion and a limit for the diagonal-sign model",
+      "bytes": 10313,
+      "sha256": "714d0122987e1fdf3e02e88c58db5aace9df18af1c194974a42e4e9bbb97d511"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 460013　随机对角符号扰动下的反循环矩阵",
+      "bytes": 2462,
+      "sha256": "5616f5aa2f94090a8d9c5275053cf8f4a381252c33d153133015b2aa235586db"
+    }
+  ],
+  "index": "04659062cf6024db7450b79c11ec4728323a3a510661e6700b104f3e713eedfc",
+  "computation": {
+    "files": {
+      "computations/hucht.py": "dc7f68e41298daf6441d944f8dd66402f1917659c9df541b3d4950a5bf87881e"
+    },
+    "packed": {}
+  },
+  "guide": "738e5be2ed73e613c5eab2442cf3523bf0d671322fa60c04595c63d38ea4d7f4"
+}

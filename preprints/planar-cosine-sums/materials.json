@@ -1,0 +1,46 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "The hexagonal sum maximizes the lower bound of a finite plane wave",
+      "bytes": 13040,
+      "sha256": "233c0bf420ae78b468005c47aa730929bad63fcbec0a28e643c3f336da63636f"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 209236　平面余弦和的最优下确界",
+      "bytes": 3883,
+      "sha256": "6429598a1b18032b500aaf3be9b52efaa066d0c0f7087099282f004bc2e4c94a"
+    }
+  ],
+  "index": "9c86ba39840be2bc8f26a2ade17a56527a951409b80982649d6714a260044638",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "c05fbde67c22c195d58445170b8d294e4eceaa74341a04fc532354d8749107e5",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 71184,
+    "imports": [
+      "OMAStatements.S_mo_209236"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "405b8b9238ae3529cf067895304b7ed6751ae56511870e49a46ef9e92b02ea08",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MO209236.lean": "ea83d44fcdb5c20704ba0177323f5522b828977917d586f24fe6dbd12fbc226c",
+      "Optimum.lean": "1f3c72171de2f908e1b5939f07414a05c04206efd893ac6a4e224ca2fa94fbfb",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "mo-209236.lean": "56ebd0d2fa082f8fab6410324ff83d2ad1f41ada4788c38c3183cb53e7d782f2"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "02dc1e02fdab5f7f41d67cc8161d633d3a0c22351830a775d5dfa9771f978ec9"
+    },
+    "packed": {}
+  },
+  "guide": "0d06ab4d5651b89c69199e5860de09d1aca01880c375f4048b35f3bb3cad9370"
+}

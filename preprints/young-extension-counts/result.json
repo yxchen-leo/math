@@ -1,0 +1,24 @@
+{
+  "slug": "young-extension-counts",
+  "title": "A two-candidate theorem for Young-diagram extension counts",
+  "short_title": "Two candidates for extension counts",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The numbers of extensions of a fixed standard tableau by all possible numbers of new entries determine its shape up to at most two candidates, modulo transposition. A putative collision obeys a reflection law for shifted power sums.",
+  "summary_zh": "固定标准杨表，记录每个新增格数对应的扩展数。忽略整体转置后，至多有两个分拆给出同一列计数。若碰撞发生，平移幂和必须满足反射关系。",
+  "coverage": "完整的唯一性问题仍开放。",
+  "references": {
+    "problem": "MO 444983"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/young-extension-counts/paper.pdf",
+    "local_source": "preprints/young-extension-counts/tex/main.tex",
+    "pages": 20,
+    "paper_sha256": "8d311a28096f7bca5fd242666551936d5ff32ca18a245aa6281d1d36ce4cf27e",
+    "materials": "preprints/young-extension-counts/materials.json"
+  }
+}

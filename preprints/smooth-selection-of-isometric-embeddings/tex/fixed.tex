@@ -1,0 +1,109 @@
+\section{Two fixed pieces of data}
+
+Use any auxiliary Riemannian metric, bundle metrics and connections to
+take norms. We take Sobolev norms $H^s$ of smooth sections on the compact
+base, for nonnegative integers $s$. This increasing family defines the
+smooth topology by Sobolev embedding. The following two choices will
+remain fixed throughout. Put
+\[
+ a=d(d+1)/2,\qquad r=a+2d,\qquad l=a+d.
+\]
+
+\begin{lemma}\label{lem:anchor}
+There are a metric $g_0$, a nonnegative integer $b$, a constant
+$\delta>0$ and a smooth map $\sigma$ on the neighborhood
+\[
+ \{g_0+z:\snorm{z}_{H^b}<\delta\}
+ \subseteq\Met(M)
+\]
+with values in the free smooth embeddings into $\R^r$ such that
+$P(\sigma(g_0+z))=g_0+z$. The uniform norms of these embeddings may
+be bounded by one constant $C_0>0$ on the neighborhood.
+\end{lemma}
+\begin{proof}
+Start with any smooth Euclidean embedding $w$ by Whitney's theorem.
+The map $W=(w,w\otimes w)$ is free. At a point $p$, translate the
+linear coordinates by $-w(p)$ and subtract from the tensor coordinates
+the constant and the terms linear in $w-w(p)$. This is an invertible
+affine change of target coordinates. In the quadratic block the first
+derivative now vanishes at $p$, while the second derivative on symmetric
+tensors is twice the symmetric square of $\dd w_p$. It is injective,
+as is $\dd w_p$.
+
+Some linear map from the target of $W$ to $\R^r$ preserves freeness
+and injectivity. Indeed the derivative spans form a smooth subbundle
+of rank $d+a$. Its unit sphere bundle has dimension $r-1$. The
+normalized secants are parametrized by $M^2$ minus the diagonal, of
+dimension $2d<r$. In each case let $v(y)$ be the corresponding unit
+vector. The map $(B,y)\mapsto Bv(y)$ is a submersion in the matrix
+variable. Thus the incidence set $Bv(y)=0$ has dimension strictly
+smaller than that of the matrix space. Its projection has measure
+zero by Sard's theorem, which applies also to the noncompact
+second countable secant parameter space. Choose $B$ outside both
+exceptional sets. Then $f_0=BW$ is a free injective immersion, hence
+an embedding by compactness. Put $g_0=P(f_0)$.
+
+To obtain the section, take as domain of $P$ the open subset of
+free embeddings in $\C(M,\R^r)$. Openness follows from $\C$
+openness of embeddings on a compact source and the rank condition
+on two-jets. Fix a torsion-free connection on $M$. Given a symmetric
+tensor $z$ and an embedding $f$ in this domain, solve
+\begin{equation}\label{eq:linear}
+ \langle \dd f,v\rangle=0,\qquad
+ \langle \nabla\dd f,v\rangle=-z/2
+\end{equation}
+for a map $v:M\to\R^r$. The bundle map $A_f$ on the left has full row
+rank by freeness, since the connection terms involve only the first
+derivatives. Use $A_f^*(A_f A_f^*)^{-1}$ on the displayed right side.
+Differentiating the first equation and using the second gives
+$\langle \partial_i f,\partial_j v\rangle=z_{ij}/2$, hence
+$DP(f)v=z$.
+
+The spaces of smooth sections over compact $M$ are tame Fréchet spaces.
+The operator $P$ is a smooth tame differential operator. The solution
+in~\eqref{eq:linear} is a smooth function of a two-jet of $f$ and a
+zero-jet of $z$ on the full-rank locus and is linear in $z$. Thus it is
+a smooth tame family of linear right inverses, using the smooth
+tameness of finite-order nonlinear differential operators on compact
+bases~\cite{hamilton}. The right-inverse version of Nash--Moser
+\cite[Theorem 2]{haller} gives a smooth local right inverse on a
+neighborhood of $g_0$. Shrink it by continuity to bound the uniform
+norm, then take a smaller Sobolev ball as asserted.
+\end{proof}
+
+\begin{lemma}\label{lem:span}
+There are $l$ fixed smooth real functions $u_j$ on $M$ for which
+\[
+ L_p:\R^l\longrightarrow\Sym^2 T^*_p M,\qquad
+ L_p(c)=\sum_{j=1}^l c_j(\dd u_j)_p^2
+\]
+is surjective for every $p$.
+\end{lemma}
+\begin{proof}
+Use $u_j=\ell_j\circ w$ for linear forms on the ambient space of the
+embedding $w$ above. The parameter $\ell=(\ell_1,\dots,\ell_l)$ is bad
+only if there is a unit contravariant symmetric tensor $T$ at a point
+$p$ with
+\[
+ Q_j(p,T,\ell_j)=T(\ell_j\circ \dd w_p,\ell_j\circ \dd w_p)=0
+ \quad (1\le j\le l).
+\]
+The pair $(p,T)$ ranges over a manifold of dimension $d+a-1=l-1$.
+For fixed $(p,T)$, each $Q_j$ is a nonzero quadratic form in its
+own block of parameters by injectivity of $\dd w_p$.
+
+At a regular zero in that block keep the equation $Q_j=0$. At a
+singular zero replace it by the vanishing of one first partial
+derivative in that block with nonzero gradient there. Such a choice
+exists because the block Hessian is nonzero. For each of these finitely
+many choices of equations restrict to the open locus where the selected
+block gradients are nonzero. Their independence gives a submanifold
+of codimension $l$ in the joint space. Together these manifolds cover
+the bad incidence set and each projects to a null set in the space of
+$\ell$ by Sard's theorem. This proves the claim.
+\end{proof}
+
+Fix $L$ as in the lemma. The differentials have no common nonzero
+kernel, so $g_1=\sum_j(\dd u_j)^2$ is positive definite. The bundle
+map $R=L^*(LL^*)^{-1}$ gives a smooth pointwise linear right inverse
+of $L$.

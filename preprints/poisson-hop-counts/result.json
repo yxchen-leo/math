@@ -1,0 +1,24 @@
+{
+  "slug": "poisson-hop-counts",
+  "title": "Hop counts in high-density planar first-passage percolation",
+  "short_title": "High-density hop counts",
+  "area": "Probability",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "In the high-density planar Poisson model with positive delays having a continuous positive density at zero, the hop count per unit distance along minimizing paths approaches 2.172476… . This disproves the proposed constant 2.",
+  "summary_zh": "在平面泊松图上，若独立正边延迟在零点的密度连续且为正，极小时间路径的单位距离跳数在高密度极限趋近 2.172476… 。第二问猜测的常数 2 因而不成立。",
+  "coverage": "先选误差容许量，再取高密度和远距离。论证无需假设每个固定密度下的跳数大数律。",
+  "references": {
+    "problem": "MO 179717 · second question"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/poisson-hop-counts/paper.pdf",
+    "local_source": "preprints/poisson-hop-counts/tex/main.tex",
+    "pages": 24,
+    "paper_sha256": "252fe270491f1f1de735dd0c87a71617f919755f4ea2491a31fda48a0348a85c",
+    "materials": "preprints/poisson-hop-counts/materials.json"
+  }
+}

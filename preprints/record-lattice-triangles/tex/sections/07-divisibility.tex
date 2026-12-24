@@ -1,0 +1,189 @@
+\section{Divisibility by growing integers}\label{sec:growing}
+
+The argument for the large indices has a further consequence. To make
+it uniform in the required divisor, we need a lower bound for the area
+gained when a split prime exponent increases.
+
+\begin{lem}\label{lem:corner}
+For a split prime $p$ and an integer $a\ge1$,
+\[
+  A(p^a)-A(p^{a-1})\ge \frac{1}{1024\,a\sqrt{p^a}}.
+\]
+\end{lem}
+\begin{proof}
+Write $p=\lambda\bar\lambda$ and put $B=[-1,1]^2$. The norm-$p^a$
+multipliers are $\lambda^{a-j}\bar\lambda^j$, $0\le j\le a$,
+up to units. Rotate the union so its $j=0$ square is $B$.
+With $\rho=\bar\lambda/\lambda$, membership in square $j$ now means
+$\rho^j z\in B$. The squares $1\le j\le a$ together form a rotation
+of $\Omega_{p^{a-1}}$. See Figure~\ref{fig:corner} for $p=5$, $\lambda=2+i$ and $a=2$.
+
+\input{figures/corner}
+
+For $1\le j\le a$, let $\theta_j\in[-\pi/4,\pi/4]$ be congruent to
+$j\arg\rho$ modulo $\pi/2$. Since $\lambda^j$ and $\bar\lambda^j$
+are nonassociate, $\theta_j\ne0$. For a suitable unit
+$\eta$ we have
+\[
+ |e^{i\theta_j}-1|
+ =\frac{|\eta\bar\lambda^j-\lambda^j|}{p^{j/2}}
+ \ge p^{-j/2}.
+\]
+Consequently $|\sin\theta_j|\ge 1/\sqrt{2p^a}$.
+Let $d_+$ and $d_-$ be the minima of $|\sin\theta_j|$ over the
+positive and negative angles respectively, with the empty minimum
+set to $1$. At least one of $d_+,d_-$ is at least $1/(2a)$.
+Indeed if both signs occur and the minima occur at
+$\theta_j>0$ and $\theta_k<0$, then
+\[
+  k\theta_j-j\theta_k\in(\pi/2)\Z_{>0}.
+\]
+Thus the larger absolute angle is at least $\pi/(4a)$.
+The bound on the larger sine follows from $\sin t\ge2t/\pi$ on
+$[0,\pi/2]$.
+
+Consider the corner rectangle $z=(1-x)+i(1-y)$ with
+$0\le x\le d_-/8$ and $0\le y\le d_+/8$. For an angle
+$\theta_j>0$ put $c=\cos\theta_j$, $s=\sin\theta_j$.
+We have $c+s-1\ge s/2$, since $(1-c)/s=\tan(\theta_j/2)<1/2$.
+The imaginary part of $e^{i\theta_j}z$ equals
+$c+s-cy-sx>1$ because $cy+sx\le s/4$. For a negative angle the
+real part exceeds $1$ by the same argument with $x,y$ exchanged.
+The rectangle is thus disjoint from the old union. Its area divided
+by four is $d_+d_-/256\ge 1/(512\sqrt2\,a\sqrt{p^a})$.
+\end{proof}
+
+By Lemma~\ref{lem:corner}, even the increase in area from a single
+split prime power can be bounded below in terms of that power. We
+will use this bound to rule out a record at an index missing any
+small prime power.
+
+\begin{thm}\label{thm:growing}
+For all sufficiently large strict record indices $n$,
+\begin{equation}\label{eq:all-small}
+ \operatorname{lcm}\bigl\{1,\ldots,
+  \floor{(\log n)^{2/3}/(1+\log\log n)^4}\bigr\}\mid n .
+\end{equation}
+In particular, for each $0<\theta<2/3$ all positive integers up to
+$(\log n)^\theta$ divide every sufficiently large record index $n$.
+Hence every fixed positive integer divides all sufficiently large
+record indices.
+\end{thm}
+\begin{proof}
+Put $Y=\log n$, $L=1+\log Y$ and $X=Y^{2/3}/L^4$.
+All estimates below are for large $n$, with absolute constants.
+Suppose a prime power $p^a\le X$ does not divide $n$.
+We will find a smaller index with strictly larger count.
+
+First, the primes of $n$ satisfy
+\begin{equation}\label{eq:empty}
+  \prod_{r\mid n,\ r\ {\rm prime}}(1-1/r)\gg L^{-3}.
+\end{equation}
+Indeed, put $z=1+1/\log Y$. For $r\le Y$, $r^{z-1}\le e<3$ and
+the integral test gives $\zeta(z)\le1+1/(z-1)=L$. Hence
+$\sum_{r\le Y,\ r\ {\rm prime}}1/r\le3\log\zeta(z)\le3\log L$
+by the Euler product. There are at most
+$Y/\log Y$ prime divisors exceeding $Y$, and
+$-\log(1-1/r)\le1/r+1/(r(r-1))$. This proves \eqref{eq:empty}.
+
+For every $b\mid n$ with $p\nmid n/b$, we have
+\begin{equation}\label{eq:gainp}
+ \frac{W(2bp)}{W(2b)}-1
+ \gg \frac{1}{a(p^a)^{3/2} L^3}
+ \gg \frac{L^2}{Y}.
+\end{equation}
+For a nonsplit $p$, the left side is
+$p^{-h}/\sig(p^{h-1})$, where $h=1+\nu_p(2b)$.
+Here $h\le a$ except that $h\le a+1$ for $p=2$, so the lower
+bound follows already from $1/(4p^a)$. For split $p$, we have
+$h\le a$. In the expectation in Lemma~\ref{lem:growth}, we restrict
+to the event
+\[
+  J_q=0\quad\text{for every prime }q\mid S(2b)\text{ with }q\ne p.
+\]
+All omitted changes are nonnegative. This event has probability
+at least the product in \eqref{eq:empty}. Its contribution to the
+increase in $G$ is this probability times
+$p^{-h}(A(p^h)-A(p^{h-1}))$. Lemma~\ref{lem:corner} and
+$G\le\pi/2$ now give the first inequality of \eqref{eq:gainp}.
+The last inequality of \eqref{eq:gainp} follows from
+$a=O(L)$ and $(p^a)^{3/2}\le Y/L^6$.
+
+We next choose $s\mid n$ with $p\nmid s$ such that
+\begin{equation}\label{eq:loss}
+ \frac{p}{s}=O(L/Y),\qquad
+ \frac{W(2n/s)}{W(2n)}\ge 1-O(L/Y).
+\end{equation}
+For any $s\mid n$, applying Lemma~\ref{lem:growth} to
+$2n/s\mid2n$ and taking reciprocals gives
+\[
+  \frac{W(2n/s)}{W(2n)}\ge \frac{\sig(2n/s)}{\sig(2n)}.
+\]
+We distinguish two cases according to the prime divisors of $n$
+above $R=Y/(5\log Y)$.
+
+\noindent\textbf{Case 1.} Suppose that two distinct prime divisors
+$q_1,q_2$ exceed $R$. They exceed $X$ for large $Y$, so
+$s=q_1q_2$ is coprime to $p$. Then $p/s\le X/R^2$ and
+\[
+ \frac{\sig(2n/s)}{\sig(2n)}
+ \ge \frac{q_1}{q_1+1}\frac{q_2}{q_2+1}\ge 1-\frac{2}{R}.
+\]
+These estimates give \eqref{eq:loss}.
+
+\noindent\textbf{Case 2.} If at most one prime divisor exceeds $R$,
+then $n$ has at most $R+1$ distinct prime divisors. Its largest exact
+prime power $Q=r^e$ satisfies $\log Q\ge Y/(R+1)\ge4\log Y$.
+Thus $Q\ge Y^4$ and $r\ne p$, since $p^{\nu_p(n)}<p^a\le X$.
+For $s=r^{\lceil e/2\rceil}$ we have $p/s\le X/Y^2$. Also,
+\[
+ \frac{\sig(2n/s)}{\sig(2n)}
+ \ge \frac{\sig(r^{\lfloor e/2\rfloor})}{\sig(r^e)}
+ \ge 1-r^{-\lfloor e/2\rfloor-1}\ge 1-1/\sqrt Q .
+\]
+The first inequality allows for the extra factor of two in $2n$
+when $r=2$. Thus \eqref{eq:loss} holds in this case as well.
+
+In both cases put $b=n/s$ and $m=bp\floor{s/p}$. Since $p\nmid s$
+and $p/s=o(1)$, we have $0<m<n$ and $m/n\ge1-p/s$.
+By Lemma~\ref{lem:growth}, $W(2m)\ge W(2bp)$ because $bp\mid m$.
+Using \eqref{eq:gainp} and \eqref{eq:loss}, we get
+\[
+ \frac{m^2 W(2m)}{n^2 W(2n)}
+ \ge (1-O(L/Y))^3(1+c L^2/Y)
+ \ge 1+c' L^2/Y
+\]
+for absolute $c,c'>0$ and sufficiently large $n$.
+Since $W(2n)\ge3/2$, the gain in the main term is at least a positive
+constant times $n^2L^2/Y$. The sum of the two error bounds in
+\eqref{eq:estimateT} is $O(n^{4/3}\log n)=o(n^2L^2/Y)$.
+Thus $T(m)>T(n)$. Every prime power at most $X$ must therefore
+divide a sufficiently large record index, proving \eqref{eq:all-small}.
+For each fixed $\theta<2/3$, $X/Y^\theta=Y^{2/3-\theta}/L^4\to\infty$.
+\end{proof}
+
+On $[\sqrt N,N]$ we obtain one divisor common to all record indices.
+Its size bounds the number of such indices.
+
+\begin{cor}
+For some absolute $c>0$, the number of record indices up to $N$ is
+\[
+ O\!\left(N\exp\!\left(-c\frac{(\log N)^{2/3}}
+ {(1+\log\log N)^4}\right)\right).
+\]
+\end{cor}
+\begin{proof}
+For large $N$ let $2h$ be the largest even integer at most
+$(\tfrac12\log N)^{2/3}/(1+\log\log N)^4$. Every record in
+$[\sqrt N,N]$ is divisible by $D=\operatorname{lcm}(1,\ldots,2h)$
+by Theorem~\ref{thm:growing}. For every prime $p$ we have
+\[
+ \nu_p\binom{2h}{h}
+ =\sum_{j\ge1}\left(\floor{2h/p^j}-2\floor{h/p^j}\right)
+ \le \#\{j\ge1:p^j\le2h\}=\nu_p(D),
+\]
+since each summand is zero or one. Thus $\binom{2h}{h}\mid D$.
+As $\binom{2h}{h}$ is the largest coefficient of $(1+x)^{2h}$,
+we have $D\ge4^h/(2h+1)$.
+There are at most $\sqrt N+1+N/D$ records, which gives the bound.
+\end{proof}

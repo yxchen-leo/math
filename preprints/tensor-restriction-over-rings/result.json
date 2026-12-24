@@ -1,0 +1,24 @@
+{
+  "slug": "tensor-restriction-over-rings",
+  "title": "Spectra and restriction of tensors over commutative rings",
+  "short_title": "Tensor restriction over commutative rings",
+  "area": "Algebra",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The manuscript studies feasibility of tensor restriction over a commutative ring, classifies matrix spectral values, and gives polynomial bounds over Noetherian rings. It separates content ideals from the cost of taking tensor powers.",
+  "summary_zh": "研究交换环上的张量限制可行性和矩阵谱值分类，对诺特环给出多项式上界。分别考察内容理想、半范数及张量幂所需的拷贝数。",
+  "coverage": "局部 Lean 模块覆盖一元公式、二元线性界和任意维上三角构造。一般谱定理与其余上界由长稿论证。",
+  "references": {
+    "problem": "Tensor restriction · commutative rings"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/tensor-restriction-over-rings/paper.pdf",
+    "local_source": "preprints/tensor-restriction-over-rings/tex/SpectralRestriction.tex",
+    "pages": 58,
+    "paper_sha256": "9213850e86ebfa05c637cf08e8f5386caa75160cfd58fe8e2e2a565261458991",
+    "materials": "preprints/tensor-restriction-over-rings/materials.json"
+  }
+}

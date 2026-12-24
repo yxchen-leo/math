@@ -1,0 +1,248 @@
+\section{Control near a perturbed return}
+
+We give the estimates that allow arbitrarily many returns without accumulating
+a fixed relative error at each passage. All closeness requirements in this
+section are on fixed compact subsets. When the return is sufficiently close to
+$D$ in $C^2$ on $[-1.8,1.8]\times[-0.45,0.45]$, its saddle point continues near
+zero. We can use coordinates $C^2$-close to the identity in which the point is
+zero and the local stable and unstable arcs are the horizontal and vertical
+axes.
+
+For precision, this straightening can be obtained as follows. Extend the
+difference from $D$ by a fixed cutoff equal to one on
+$[-1.6,1.6]\times[-0.40,0.40]$ and supported in the interior of the stated
+rectangle. The extended map $F$ is a global diffeomorphism close to $D$ in the
+sense of uniform differences through two derivatives. Indeed $D^{-1}F$ is
+identity plus a function of Lipschitz constant less than one, so the inverse is
+obtained by contraction. The fixed point exists near zero by the implicit
+function theorem. After translation to it write $F=D+(u,v)$ with $(u,v)(0)=0$
+and small $C^2$ norm. A decaying positive semiorbit with prescribed first
+coordinate $s$ at time zero satisfies, for $k\ge0$,
+\[
+ x_k=\lambda^k s+\sum_{j=0}^{k-1}\lambda^{k-1-j}u(x_j,y_j),
+ \qquad y_k=-\sum_{j=k}^{\infty}4^{k-1-j}v(x_j,y_j).
+\]
+This right side acts on the Banach space of null sequences with the supremum
+norm. It maps into that space and is a contraction by the geometric sums and
+small first derivatives. Its dependence on the sequence is $C^2$ by
+componentwise differentiation (the second derivatives are uniformly continuous
+on bounded sets). The fixed point depends $C^2$ on $s$ by the Banach implicit
+function theorem, with first and second derivatives tending uniformly on
+bounded $s$-intervals to those for $D$, by the same contraction bound and
+differentiation. Thus $y_0=S(s)$ is a small $C^2$ graph. The inverse map with
+the coordinates exchanged gives the unstable graph $x=U(y)$. Invariance follows
+by shifting the decaying sequences. The change $(x,y)\mapsto (x+U(y),y+S(x))$
+straightens the two arcs. On the segments of length up to $1.3$ along either
+positive or negative half-axis the forward stable or backward unstable iterates
+stay in the region where the original return or its inverse is used. For the
+latter, the first inverse image of a vertical coordinate of size at most $1.3$
+has size at most $1.3/4+o(1)<0.40$.
+
+In straightened coordinates the map has the form
+\[
+ (x,y)\longmapsto \big(x p(x,y), y h(x,y)\big),\qquad
+ p\longrightarrow \lambda,\quad h\longrightarrow 4\quad\text{in } C^1
+\]
+on $|x|\le1.4$, $|y|\le0.35$. This follows by integrating the corresponding
+first partial derivatives from the axes. Here and below convergence refers to
+allowing the finite collection of maps to tend to their reference maps. Put
+$a=p(0,0)$.
+
+Start with a vertical graph $x=f(y)$ on a fixed small interval $[-l,l]$, with
+$f\to1$ in $C^1$. After sufficiently many iterates there are graph pieces over
+$|y_n|\le 1.2$, and on these pieces
+\[
+ x_n=a^n(1+o(1))
+\]
+\emph{uniformly in the number $n$ of iterates}. To see existence, retain the
+part with $|y|\le0.35$ before each iteration, restricting the new graph to
+$|y|\le1.2$. The cone $|dx|\le |dy|$ maps strictly inside itself with expansion
+of the absolute vertical component by at least $3.8$, by $C^1$ closeness to
+$D$. The point with $y=0$ stays on this axis. Thus both vertical extents grow
+until they reach $1.2$, since $3.8\cdot0.35>1.2$. The horizontal coordinates
+contract by a factor below $0.3$. Consequently for the iterates used,
+\[
+ |x_j|\le 1.4(0.3)^j,\qquad |y_j|\le 1.2(3.8)^{j-n}\quad (0\le j\le n).
+\]
+The absolute value of $\log(x_n/(x_0 a^n))$ is bounded by $\|\nabla\log
+p\|_\infty\sum_{j<n}(|x_j|+|y_j|)=o(1)$, proving the estimate. The same graph
+argument starting from any short vertical interval with constant $|x_0|<1.3$
+gives pieces converging uniformly to the vertical axis under iteration, with no
+requirement that $x_0$ tend to one. This last assertion holds for each fixed
+sufficiently close map.
+
+\section{Forced passage at a nearby field}
+
+Use the maps just described for finitely many successive sections. All required
+maps and their indicated inverses persist on compact subwindows in the $C^2$
+topology of fields. This follows by smooth dependence on initial conditions and
+transversality to the sections. More explicitly, on a finite reference flight
+the flow and its first two spatial derivatives vary continuously in the $C^2$
+topology on a compact neighborhood of the flight by the integral equation and
+its first two variational equations. The implicit function theorem gives the
+corresponding hitting time. A finite cover of a compact subwindow suffices. If
+an inverse passage is used we apply this argument in backward time along the
+corresponding finite segment, where existence persists locally even without
+global backward completeness. This argument uses only finite flights, including
+for each individual return, regardless of how often we later iterate it.
+
+Take one link. From the vertical unstable arc of the continued saddle at $P_i$,
+the path into $A_i$ supplies, in straightened coordinates there, a graph
+$x=f(y)$ tending in $C^1$ to $1$ on $|y|\le 0.003$. Indeed the reference map
+sends $(0,1+y)$ to $(1,y)$ and this compact segment is in the interior of its
+window. In reverse time, the horizontal stable arc at $P_{i+1}$ supplies the
+same type of entry at $B_i$ since $(1+y,0)$ is taken back to $(1,y)$. We apply
+Section 4 to the forward return at $A_i$ and the backward return at $B_i$.
+
+Now send these pieces to $T_i$ from their respective sides. Fix $N$ large
+enough for Section 4 and for the pieces to be well inside the windows in
+horizontal coordinate. In the unperturbed coordinates the maps to $T_i$ are
+\[
+ (x,y)\mapsto (x,20(y-1)),\qquad
+ (x,y)\mapsto (q(20(y-1))x,20(y-1)).
+\]
+The maps from the perturbed straightened coordinates are $C^1$-close on, for
+example, $|x|\le0.01$ and $|20(y-1)|\le1.1$. Thus the graphs with slopes
+$|dx/dy|\le1$ map to graphs over an open neighborhood of $[-1,1]$ in $Y$, since
+the derivative of the $Y$ coordinate along them stays positive and the end
+values straddle this interval. Denote the images of the two vertical axes by
+$X=\alpha(Y)$ and $X=\beta(Y)$ respectively. For the other graphs subtract the
+corresponding axis image at the same $Y$.
+
+For clarity, if the map to $T_i$ is $(H(x,y),J(x,y))$, solve $J(x,y)=Y$ for
+$y=y(x,Y)$. The derivative in $x$ of $H(x,y(x,Y))$ tends uniformly to $1$ on
+the first side and to $q(Y)$ on the second. Thus by the mean value theorem and
+Section 4 the two graphs have first coordinates
+\[
+ \alpha(Y)+a^n(1+o(1)),\qquad
+ \beta(Y)+q(Y)b^m(1+o(1))
+\]
+uniformly for $n,m\ge N$ and $-1\le Y\le1$. Here $a,b$ are the respective
+contracting derivatives at the continued saddles. Since $\tau<e$, for a
+sufficiently small $C^2$ neighborhood these are precisely the estimates needed
+in Section 2, with $a,b\in I$. Both limiting graphs are uniformly as close to
+$X=0$ as required. We take strict margins in the bounds so that the same
+conclusions hold after sufficiently small additional perturbations.
+
+We may use an arbitrarily small perturbation within the connecting tube to
+ensure that the two displacements at $Y=-1,1$ are nonzero. Here are details for
+finite $r$. First approximate the field by one smooth on a neighborhood of the
+finitely many compact tube pieces needed, with arbitrarily small $C^r$ change
+supported in a slightly larger compact set. Convolution with a smooth mollifier
+followed by interpolation with a fixed cutoff gives this approximation. It
+preserves membership in $\mathcal B_r$ by Section 1. In the smooth region use
+flow coordinates just before $T_i$ on the incoming side, labeling by the
+terminal coordinates $(X,Y)$. The compact subwindow about $X=0$, $-1\le Y\le1$
+has a common short flow box, by transversality and compactness. Add to the
+straight field $\partial_s$ a term $t\chi(s)\partial_X$, cut off in the
+transverse directions outside a slightly larger subwindow. Here $\chi$ has
+compact support inside the time interval with integral one. For $|t|$ small
+this translates the incoming limiting graph by $t$ at both endpoints and leaves
+the outgoing limiting graph fixed. The perturbation tends to zero in $C^r$ as
+$t\to0$. All other selected section maps outside this part of the tube are
+unchanged. In particular, these changes can be made independently for any
+finite list of links, avoiding just two parameter values per link. The
+reference compact pieces used for the other flights are separated from the
+interior of this straight part. We choose the field neighborhood small enough
+that these separations persist.
+
+By Lemma~\ref{lem:cross} some finite forward image of the chosen unstable
+segment at $P_i$ crosses a finite backward image of the stable segment at
+$P_{i+1}$ in $T_i$, with \emph{strictly opposite endpoint signs}. No uniform
+upper bound on the two return counts is used.
+
+\section{Passing through a finite string of links}
+
+There is a small point about concatenation. An orbit lying on a stable arc at
+an intermediate section would itself stay near that saddle. Instead we
+propagate open sets of reachable points.
+
+Start with an open neighborhood in $P_0$ of its continued saddle, lying in a
+fixed compact ball $K$ independent of small perturbations. Suppose an open set
+of reachable points in $P_i$ meets the local stable arc there at a point with
+straightened $|x|<1.3$. This holds initially. It contains a short vertical
+interval about that point, since the stable axis has coordinate $y=0$. Section
+4 gives forward images of subintervals converging uniformly, as graphs, to the
+vertical unstable segment used at $P_i$.
+
+For this link keep the selected finite itinerary of Section 5 fixed. The subarc
+of the unstable segment used from $Y=-1$ to $Y=1$ is compact and each of its
+finitely many passages is inside an open window. Parametrize this subarc by its
+initial vertical coordinate. For sufficiently many preliminary returns at
+$P_i$, the nearby graphs restricted to that same parameter interval follow the
+same itinerary and their images are uniformly close to the crossing arc. The
+backward graph from $P_{i+1}$ is defined on a neighborhood of $[-1,1]$. The
+signed difference between the first coordinate and that backward graph
+evaluated at the second coordinate still has opposite signs at the two ends.
+The intermediate value theorem therefore gives an actual reachable point on the
+backward graph. Following it forward to $P_{i+1}$ gives a point of the
+specified stable arc, near $(1,0)$ in straightened coordinates. Each finite
+passage is a local diffeomorphism on the transverse sections by flow uniqueness
+and transversality. Thus the reachable set there contains a relatively open
+neighborhood of that point. This proves the induction.
+
+\section{The topology and the conclusion}
+
+Use the same reference boxes and arrows along the entire chain, with their
+supports and the compact flight neighborhoods for the local estimates locally
+finite and escaping to infinity. Choose a continuous positive tolerance on
+$\mathbb R^3$ small enough to impose all the $C^2$ closeness requirements of
+Sections 4 and 5 on every link. This is possible even for different tolerances
+on different compact sets. For example, take locally finite slightly larger
+neighborhoods with continuous cutoffs equal to one on the compact sets, and
+take the reciprocal of one plus the sum of the cutoffs divided by their
+respective tolerances. The resulting Whitney neighborhood through order $r$,
+restricted to $\mathcal B_r$, is a nonempty open set $\mathcal U$ since it
+contains the reference field.
+
+Given any field of $\mathcal U$, any relative neighborhood of it inside
+$\mathcal U$, and any $R$, select a finite string reaching a $P_j$ lying wholly
+outside the closed ball of radius $R$. Make the smoothing and the finitely many
+small translations of Section 5. These changes are compactly supported and can
+be made within the given neighborhood, since for each of finitely many defining
+inequalities the remaining slack on a compact support has a strictly positive
+minimum. Section 1 ensures that the resulting field still belongs to $\mathcal
+B_r$. Section 6 gives the desired trajectory from $K$ to $P_j$. This proves
+density and hence the theorem.
+
+The same example rules out density of fields having arbitrarily large compact
+trapping sublevels with a strictly inward field on each boundary. If such a
+field belonged to $\mathcal U$, choose a sublevel containing $K$ in its
+interior. Strict inward pointing persists on its compact level under small
+perturbations, by the strict derivative inequality, and no forward orbit from
+$K$ could leave. This contradicts density of escape beyond a ball containing
+that sublevel.
+
+\section{Scope and checks}
+The proposed reduction of KHudali17 \cite{reduction} uses a density
+premise H1 of precisely the trapping type excluded above. The obstruction
+concerns H1 and leaves the conditional deduction intact. The density
+issue also appears in the desk note of \texttt{@hooplajoop}
+\cite{density}. Failure of weak closedness, as discussed by
+\texttt{@perturbedmuffin} \cite{weak}, alone would not establish
+failure of the Baire property.
+
+The argument uses the classical finite-dimensional ODE existence,
+continuation and flow theorems, and the implicit function theorem.
+The companion calculation \texttt{margins.py} checks thirteen strict
+numerical bounds in rational arithmetic. It also checks the three
+choices in the crossing argument with worst-case endpoints in 648
+parameter tests. These checks are supplementary and the argument is
+independent of them. The full dynamical construction has not been
+verified in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{mo} MathOverflow, \emph{Is the space of $C^r$ vector fields
+inducing locally uniformly bounded trajectories Baire?}
+\href{https://mathoverflow.net/questions/162776}{Question 162776}.
+\bibitem{lts} Left to Solve,
+\href{https://lefttosolve.com/p/mo-162776}{mo-162776},
+Euclidean formulation by \texttt{deepqntm}.
+\bibitem{reduction} KHudali17, trapping-field reduction,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/c25c2a1ffef08d6b131324775f599a0cd3b5d42b/reductions/mo-162776.R1.lean}{Open Math Agents, PR 214810, proposed H1}.
+\bibitem{density} \texttt{hooplajoop}, density of robust bounds,
+\href{https://lefttosolve.com/api/desk/board?problem=mo-162776&since=1918192}{Left to Solve, note 1918193}.
+\bibitem{weak} \texttt{perturbedmuffin}, a weak-limit example,
+\href{https://lefttosolve.com/api/desk/board?problem=mo-162776&since=2799894}{Left to Solve, note 2799895}.
+\end{thebibliography}
+\end{document}

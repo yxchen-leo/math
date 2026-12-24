@@ -1,0 +1,31 @@
+{
+  "slug": "non-baire-flows-in-three-dimensions",
+  "title": "A non-Baire space of vector fields with locally uniformly bounded trajectories",
+  "short_title": "Bounded forward orbits in three dimensions",
+  "area": "Dynamics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "In dimension three, the space of Cʳ vector fields for which the forward orbits of each compact set are uniformly bounded is non-Baire in the relative strong Whitney topology for every finite integer r ≥ 2.",
+  "summary_zh": "在三维欧氏空间中，要求每个紧集出发的正向轨道有共同界。对任意有限整数阶 r ≥ 2，这类 Cʳ 向量场在相对强 Whitney 拓扑下不具有 Baire 性。",
+  "coverage": "这一版本采用成对鞍点回归。续稿另给出涵盖 C¹ 的论证。",
+  "references": {
+    "problem": "MO 162776",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "4fb4d79df0f0cae90084855b521bd1c71f4c4b55",
+        "branch": "codex/research-mo-162776"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/non-baire-flows-in-three-dimensions/paper.pdf",
+    "local_source": "preprints/non-baire-flows-in-three-dimensions/tex/main.tex",
+    "pages": 8,
+    "paper_sha256": "cdea769dccecff01ed0404f6b69dccaae032c86ca3840857c634d026d270c2b3",
+    "materials": "preprints/non-baire-flows-in-three-dimensions/materials.json"
+  }
+}

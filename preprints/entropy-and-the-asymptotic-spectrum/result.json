@@ -1,0 +1,28 @@
+{
+  "slug": "entropy-and-the-asymptotic-spectrum",
+  "title": "熵如何进入张量的渐近谱",
+  "short_title": "Entropy and the asymptotic spectrum",
+  "area": "InformationTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For a uniform input of size M copied at positions 0 and t and an output Y at position 1, the planar compatible spectral supremum is t log₂ M + (1 − t) Hₜ(Y) for 0 < t < 1.",
+  "summary_zh": "输入均匀取自 M 个值，0 和 t 处保留输入及其副本，1 处记录输出 Y。对 0 < t < 1，平面相容谱泛函的上确界为 t log₂ M + (1 − t) Hₜ(Y)。",
+  "coverage": "专题论文另讨论信息方差、分组与谱预算。计算例、已形式化的局部结论和其余书面论证分别看待。",
+  "references": {
+    "problem": "Tensor spectra · entropy"
+  },
+  "byline": "unlisted",
+  "credit": "OpenAI Codex · 研究工作稿",
+  "related": [
+    "two-errors-in-tensor-conversion"
+  ],
+  "source": {
+    "local_paper": "preprints/entropy-and-the-asymptotic-spectrum/paper.pdf",
+    "local_source": "preprints/entropy-and-the-asymptotic-spectrum/tex/Spectrum.tex",
+    "pages": 43,
+    "paper_sha256": "3aab867d663afc9276e6585110165401d81eec60a91bb57588f5475c6afc35e7",
+    "materials": "preprints/entropy-and-the-asymptotic-spectrum/materials.json"
+  }
+}

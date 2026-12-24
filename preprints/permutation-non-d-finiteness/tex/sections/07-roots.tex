@@ -1,0 +1,156 @@
+\section{Two roots and the field containing the series}\label{s:roots}
+
+The column decomposition in Lemma~\ref{l:columns} leaves the
+initial values unrestricted. To determine $Y_{0,0}$ we will sum the
+equation for $a=0$ in \eqref{eq:layer} at two roots of its characteristic
+polynomial. For $N\ge2$ the difference $E_0Y_{N,0}-C_N$ has constant
+multipliers across the five layers. Put
+\begin{align*}
+ \theta&=-1+2q+2q^2-q^3,&
+ \beta_g&=E_0\ind{g=2}-t_g,\\
+ p(z_0)&=\sum_{g=0}^4\beta_g z_0^{4-g}
+        =E_0 z_0^2-\sum_{g=0}^4 t_g z_0^{4-g}.
+\end{align*}
+Expansion of \eqref{eq:weights} gives
+\[
+ p(z_0)=-(1-(1+q^3)z_0+q^3 z_0^2)(1-\theta z_0+q^3 z_0^2).
+\]
+Besides $1$, a root in $\Sring$ is the unique solution $\alpha$ to
+$1-\theta\alpha+q^3\alpha^2=0$ with constant coefficient $-1$. Indeed $\theta$ is a unit and $\alpha=\theta^{-1}(1+q^3\alpha^2)$ determines successive coefficients. Put
+\begin{equation}\label{eq:disc}
+ d=\theta-2q^3\alpha,\qquad d^2=\theta^2-4q^3 .
+\end{equation}
+In particular $d\ne0$.
+
+\begin{proposition}\label{p:local}
+For every $0<r<1$, $H$ belongs to $\K_r(d)$.
+\end{proposition}
+
+\begin{proof}
+Fix $r$ and put $K=\K_r(d)\subset\fr(\Sring)$. By \eqref{eq:disc}
+we have $\alpha\in K$. Choose a $K$-linear projection
+$P\colon\fr(\Sring)\to K$ fixing $K$. For a nonzero common
+denominator $s\in\Sring$ of the finitely many $b_j-P(b_j)$ in
+Lemma~\ref{l:columns}, let $\pi=s(\mathrm{id}-P)$.
+Then $\pi$ is $K$-linear, $\ker\pi=K$ and $\pi(b_j)\in\Sring$.
+By the norm estimate in that lemma, $Z_j(N,a)\in\K_r\subset K$.
+Consequently
+\[
+ X'_{N,a}:=\pi(Y_{N,a})=\sum_j\pi(b_j)Z_j(N,a)\in\Sring.
+\]
+In \eqref{eq:layer} all multipliers belong to $K$ and commute
+with $\pi$. The additive term $(1-q^2)(1+q)q$ of $S_0$ belongs to
+$K$ and has image zero. Hence $X'$ satisfies \eqref{eq:layer} with
+$S_N$ replaced by $-\ind{N=0}q^4 X'_{0,0}$ and all occurrences
+of $Y$ replaced by $X'$. We call these equations the homogeneous
+system. Since $\pi$ need not be continuous, we must justify each use of
+$\pi$ on an infinite sum.
+
+\subsection*{Summation at contracted arguments}
+For $\lambda\in\{1,\alpha\}$, $z_m=q^m\lambda$ and a polynomial $u\in\Q[n]$ taking integer values at integers, write
+\[
+ M_z(u,U_a)=\sum_{n\ge0}z^n u(n)U_{n,a}.
+\]
+For $m\ge1$ and $z=z_m$ this converges formally for any array over $\Sring$. We claim
+\begin{equation}\label{eq:pass}
+ \pi\big(M_{z_m}(u,Y_a)\big)=M_{z_m}(u,X'_a)
+ \qquad(a\ge0,\ m\ge1).
+\end{equation}
+For $h\ge0$ the same identity holds with inputs shifted by $h$.
+Indeed, for $z=z_m$ we have
+\begin{equation}\label{eq:shift}
+ z^h\sum_{n\ge0} z^n u(n)U_{n+h,a}
+ = M_z(u(\,\cdot-h),U_a)-\sum_{i=0}^{h-1} z^i u(i-h)U_{i,a}.
+\end{equation}
+The shifted polynomial is integer-valued and $z^h\in K$ is nonzero,
+so the shifted case follows from \eqref{eq:pass} by cancellation.
+
+For all sufficiently large $m$, \eqref{eq:pass} follows by the finite decomposition in Lemma~\ref{l:columns}. In fact every sum $M_{z_m}(u,(Z_j)_a)$ belongs to $K$. For $\lambda=1$ this follows from the norm bound there. For $\lambda=\alpha$, write $b=q^3\alpha$. Then $b^2=\theta b-q^3$ and $b^n=P_n+Q_n b$ for integer polynomials with
+\[
+ \norm{P_n}_r+\norm{Q_n}_r\le C_1^n
+\]
+for a fixed $C_1\ge1$, by iterating the two-term multiplication rule. Use $z_m^n=q^{(m-3)n}b^n$ for $m>3$. Since $|u(n)|\le C_u 2^n$, the two resulting sums of integer series converge absolutely in the norm when $2CC_1 r^{2(m-3)}<1$. Each then represents an element of $\K_r$. The threshold for $m$ is independent of $a,u,j$. Applying $\pi$ to the finite combination is now legitimate.
+
+We descend from $m+1$ to $m\ge1$ simultaneously for all $u,a$.
+For an array $U$ put $A_n(U)=U_{n,0}$ and
+$R_a(U)_n=R_{n+2,a}(U)$. At $N=n+2$ the source in
+\eqref{eq:layer} vanishes, so for $U=Y,X'$ we have
+\begin{align}
+ \sum_{g=0}^4\beta_g A_{n+g}(U)
+    &=q^{n+2}R_0(U)_n,\label{eq:bulk}\\
+ E_0U_{n+2,a}&=Dq^2 U_{n+2,a-1}+q^{n+2}R_a(U)_n
+ \quad(a\ge1).\label{eq:bulk2}
+\end{align}
+By \eqref{eq:binomial} the only nonconstant multipliers in $R_a(U)_n$
+are linear combinations over $K$ of integer-valued binomial polynomials
+in $n$. The input indices are $n+g$ with $0\le g\le4$.
+Thus by induction and \eqref{eq:shift}, applying $\pi$ to the sum of
+$R_a(Y)_n$ with weights $z_{m+1}^n u(n)$ gives the corresponding sum
+for $X'$. Here $z_{m+1}=qz_m$, as required on the right of
+\eqref{eq:bulk} and \eqref{eq:bulk2}.
+
+Put $z'=z_m$. For $a=0$ multiply \eqref{eq:bulk} by $(z')^{n+4}u(n)$ and sum. Each term on the left is $\beta_g(z')^{4-g}$ times
+\[
+ M_{z'}(u,U_0)+M_{z'}(u(\,\cdot-g)-u,U_0)
+ -\sum_{i<g}(z')^i u(i-g) A_i(U).
+\]
+The polynomial $u(\,\cdot-g)-u$ has smaller degree or is zero.
+The finite correction commutes with $\pi$, and the coefficient of
+$M_{z'}(u,U_0)$ in the full equation is $p(z')$, with constant
+term $-1$. Induction on the degree, beginning with constant $u$,
+now gives \eqref{eq:pass} at $a=0$.
+
+For $a\ge1$ we sum \eqref{eq:bulk2} with weights $(z')^{n+2}u(n+2)$.
+For $j=a,a-1$ the sum over $U_{n+2,j}$ is
+\[
+ M_{z'}(u,U_j)-u(0)U_{0,j}-z'u(1)U_{1,j}.
+\]
+The two displayed corrections commute with $\pi$.
+We cancel $E_0\ne0$ and induct on $a$ to complete the descent.
+
+\subsection*{At the roots}
+For $U=Y$ the sum in \eqref{eq:bulk} with weight $\lambda^{n+4}$ still converges because $w^{3N}\mid Y_{N,a}$. The unshifted sum on the left is multiplied by $p(\lambda)=0$. Hence
+\begin{equation}\label{eq:root}
+ \lambda^4 q^2\sum_{n\ge0}(q\lambda)^n R_0(U)_n
+ +\sum_{g=0}^4\beta_g\lambda^{4-g}\sum_{i<g}\lambda^i A_i(U)=0 .
+\end{equation}
+The only remaining infinite sum has argument $q\lambda$. Equation \eqref{eq:pass} at $m=1$ thus gives \eqref{eq:root} for $U=X'$ too. We have never summed the sequence $X'_{n,0}$ at an uncontracted argument.
+
+\subsection*{Vanishing}
+Let $U$ be any array over $\Sring=\Z[[w]]$ satisfying the homogeneous
+system and both equations \eqref{eq:root}. Denote constant coefficients
+by bars. At $w=0$ the only nonzero $\beta_g$ are
+$\bar\beta_2=1$ and $\bar\beta_4=-1$. Since $\bar\lambda=\pm1$,
+the two equations give
+\[
+ \overline U_{2,0}+\overline U_{3,0}
+ =\overline U_{2,0}-\overline U_{3,0}=0.
+\]
+For $N>0$ we obtain $\overline U_{N,0}=\overline U_{N+2,0}$ and
+$\overline U_{N,a}=0$ for $a>0$ from \eqref{eq:layer}. Thus all
+positive rows have zero constant terms. At $N=0$ the only weight
+with nonzero constant term is $t_4=1$. The corresponding input row
+is row two. The terms involving row zero on the right are divisible
+by $q$, so $\overline U_{0,a}=0$ for every $a$.
+
+Every entry is therefore divisible by $w$. The array $U/w$ satisfies
+the homogeneous system and both root identities by linearity and
+formal convergence. By iteration each entry is divisible by every
+power of $w$, so $U=0$. Applying this conclusion to $X'$ gives
+$V_{00}=Y_{0,0}\in\ker\pi=K$. The proposition follows from
+\eqref{eq:recover}.
+\end{proof}
+We can use the same field generator for every radius in
+Proposition~\ref{p:local}.
+\begin{corollary}\label{c:global}
+With $\K=\bigcap_{0<r<1}\K_r$ we have $H\in\K(d)$.
+\end{corollary}
+\begin{proof}
+If $d\in\K$, Proposition~\ref{p:local} gives $H\in\K_r$ for every
+$r$. Otherwise choose $r_0$ with $d\notin\K_{r_0}$.
+For $r\ge r_0$ we have $\K_r\subseteq\K_{r_0}$.
+By Proposition~\ref{p:local} we may write $H=a+bd$ with
+$a,b\in\K_r$. Uniqueness over $\K_{r_0}$ gives the same $a,b$
+for all such $r$. Since $\K_{r_0}\subseteq\K_r$ for $r<r_0$,
+we have $a,b\in\K$.
+\end{proof}

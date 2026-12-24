@@ -1,0 +1,103 @@
+\section{An arithmetic lemma for differential systems}\label{s:hankel}
+
+To use Corollary~\ref{c:global} we need to know which elements of
+$\K$ can occur in a linear differential system. Write $\ddop=w\,\mathrm d/\mathrm dw$.
+The field $\K$ is closed under $\ddop$, since differentiation preserves
+the open disk of convergence and maps integer series to integer series.
+We begin with two facts about Hankel determinants, keeping track of
+the denominator for quotients.
+
+\begin{lemma}\label{l:hankel}
+Let $f=\sum_{j\ge0} f_jw^j\in\Q[[w]]$ and put $\Delta_n(f)=\det(f_{i+j})_{0\le i,j<n}$, with $\Delta_0=1$.
+\begin{enumerate}
+\item If $f=A_0/B_0$ with $A_0,B_0\in\Z[[w]]$ and $b=B_0(0)\ne0$, then $b^{2n}\Delta_n(f)\in\Z$.
+\item If $\Delta_n(f)=0$ for all sufficiently large $n$, then $f\in\Q(w)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) We multiply the Hankel matrix on the left by the lower triangular
+convolution matrix of $B_0$ and on the right by its transpose.
+Each triangular determinant is $b^n$. The entries of the product
+are integers by
+\[
+ B_0(x)B_0(y)\sum_{i,j\ge0} f_{i+j}x^iy^j
+ =\frac{x A_0(x)B_0(y)-y A_0(y)B_0(x)}{x-y}.
+\]
+The numerator vanishes at $x=y$, so each homogeneous part is divisible by $x-y$ over the integers.
+
+(2) Let $k$ be largest with $\Delta_k(f)\ne0$.
+Since the matrix of size $k$ is invertible, we can choose
+$c_0,\ldots,c_{k-1}\in\Q$ so that
+$r_i=f_{i+k}-\sum_{j<k}c_j f_{i+j}$ vanishes for $0\le i<k$.
+Suppose $m\ge k$ is the first index with $r_m\ne0$.
+In the matrix of size $m+1$ let $C_j$ denote the original columns.
+For $l=m-k,m-k-1,\ldots,0$, we replace $C_{k+l}$ by
+$C_{k+l}-\sum_{j<k}c_j C_{j+l}$. The new entries are $r_{i+l}$.
+The upper right block is zero, and the lower right block has zeros
+before its anti-diagonal and $r_m$ on it. Thus
+\[
+ \Delta_{m+1}(f)=\pm\Delta_k(f)r_m^{m+1-k}\ne0,
+\]
+contrary to the choice of $k$. This includes $k=0$ with an empty
+linear combination. Hence $r_i=0$ for every $i$, so
+$(1-\sum_{j<k}c_jw^{k-j})f$ is a polynomial.
+\end{proof}
+By Lemma~\ref{l:hankel}, a bound on $|\Delta_n(f)|$ that decays
+faster than every exponential will suffice. We obtain it from the
+differential system by reducing the size of half the rows.
+\begin{proposition}\label{p:arithmetic}
+Let a finite column $V$ have entries in $\K$. Suppose that $Q\ddop V=P V$ with $Q\in\Q[w]$ nonzero and $P$ a matrix over $\Q[w]$. Then every entry of $V$ is a rational function.
+\end{proposition}
+\begin{proof}
+Clear constant denominators, so that $P,Q$ are integral. Multiplication of $V$ by a common power $w^h$ adds $hQ I$ to $P$. We may assume the entries are power series.
+
+For every $r<1$ the entries are meromorphic on $|w|<r$, by their representations as quotients. These meromorphic functions agree on overlaps by uniqueness of their germs, and satisfy the differential system there. A pole away from zero and the zeros of $Q$ is impossible. Choose a component with maximal pole order there. Its derivative has strictly higher pole order than any term on the right. At zero the entries are regular. Since $Q$ has finitely many zeros, some $b\ge0$ makes $U=Q^b V$ holomorphic throughout the unit disk. The representations in $\K$ also show that each entry $f$ of $U$ is a quotient of integer power series with denominator nonzero at zero. Indeed any common initial power of $w$ can be cancelled.
+
+Put $V^{[j]}=Q^j V$ and $d_0=\max(1,\deg Q,\max_{i,k}\deg P_{ik})$. The product rule gives
+\begin{equation}\label{eq:coeff}
+ m\coeff{w^m}V^{[j]}=\coeff{w^m}\big((P+j(\ddop Q)I)V^{[j-1]}\big)
+ \qquad (j\ge1).
+\end{equation}
+There is a constant $C\ge1$ such that the sum of the absolute values of all polynomial coefficients in any row of the multiplier is at most $Cj$. Fix
+\[
+ 0<\eta<\min\{1/(8d_0),1/(16C)\},\qquad l=\lfloor\eta n\rfloor.
+\]
+For any $0<\rho<1$, Cauchy's estimate gives $M_\rho\ge1$ such that
+\begin{equation}\label{eq:cauchy}
+ \norm{\coeff{w^m}U}_\infty\le M_\rho\rho^{-m}\qquad(m\ge0).
+\end{equation}
+For $n$ sufficiently large we have
+\begin{equation}\label{eq:high}
+ \norm{\coeff{w^m}Q^lU}_\infty\le 2^{-l} M_\rho\rho^{-m}
+ \qquad (m\ge n/2).
+\end{equation}
+Indeed, iterate \eqref{eq:coeff} for $j=b+l$ down to $b+1$. At each step the current index is at least $n/2-ld_0>n/4$ and the ratio of the row bound to this index is at most $4C(b+l)/n<1/2$ for large $n$. All indices reached are at most the initial $m$, so the same bound $M_\rho\rho^{-m}$ applies at the bottom of the iteration.
+
+Take a component $f$ of $U$ and write $Q=w^a Q_0$ with $Q_0(0)\in\Z\setminus\{0\}$. In the size $n$ Hankel matrix of $f$ leave the first $\lceil n/2\rceil$ rows unchanged. On all later rows apply lower triangular convolution by $Q_0^l$ to the original rows. In row $i$ and column $j$ the result is
+\[
+ \coeff{w^{i+j}} Q_0^l f=\coeff{w^{i+j+al}} Q^l f .
+\]
+Since $\deg Q_0^l<n/2$, the full convolution fits in the matrix.
+The triangular row operation multiplies the determinant by
+$Q_0(0)^{l\lfloor n/2\rfloor}$, of absolute value at least one.
+All coefficient indices are below $3n$. By \eqref{eq:high} on the
+later rows and \eqref{eq:cauchy} on the first $\lceil n/2\rceil$
+rows we obtain
+\begin{equation}\label{eq:decay}
+ |\Delta_n(f)|\le n!\left(M_\rho\rho^{-3n}\right)^n 2^{-l\lfloor n/2\rfloor}.
+\end{equation}
+Choose $\rho$ near enough to one that
+$3\log(1/\rho)<\eta(\log 2)/4$.
+In the logarithm of the right side of \eqref{eq:decay},
+the terms $\log(n!)+n\log M_\rho$ are $o(n^2)$ and
+$l\lfloor n/2\rfloor/n^2\to\eta/2$.
+Thus $|\Delta_n(f)|\le\exp(-cn^2)$ for some $c>0$ and all large $n$.
+Writing $f=A_0/B_0$ as in Lemma~\ref{l:hankel}(1), we have
+\[
+ |B_0(0)|^{2n}|\Delta_n(f)|
+ \le |B_0(0)|^{2n}\exp(-cn^2)\longrightarrow0 .
+\]
+By part (1) each quantity on the left is a nonnegative integer.
+Hence $\Delta_n(f)=0$ for all large $n$, and part (2) gives
+$f\in\Q(w)$. Dividing out the common multipliers proves the proposition.
+\end{proof}

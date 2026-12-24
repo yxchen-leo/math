@@ -1,0 +1,32 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Ratios of prime logarithms",
+      "bytes": 2347,
+      "sha256": "335402b429b68199441f71dfdae3191b3e88b2d1170fc7f689dc148bed6b0ff1"
+    }
+  ],
+  "index": "cee90fe775768533019b1f0ee26dce6fcc53d7a63b372b859e744afad5eb3eac",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "bc2e3429bee4945708431a1f50365f204a1d9de8e5439737390e4c773a373087",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 9187,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.Proofs.EulerPi"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "62f79d660a33f7207c05589a31fc77776edb1caba8ea8a37f2273daf48131243",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "正式证明/LogLaurent.lean": "6962323f458f375ddeca71f70c4ef450e7a602dd2cde667559c9874bed26698e"
+    }
+  },
+  "guide": "a6bc66011588e9c3e12b698584bab8a213498b1f34e750b435b317b90e7561ac"
+}

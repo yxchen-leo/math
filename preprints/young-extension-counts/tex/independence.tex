@@ -1,0 +1,215 @@
+\subsection{Independence at all heights}
+The key step is to pass from the finite determinants to a pair
+of reciprocal series with interlocking coefficient ranges. All
+calculations in this subsection are over $\mathbb F_2$.
+
+\begin{theorem}\label{thm:unbounded}
+The polynomials $P^{\rm st}_m$ for $m\ge1$ are multiplicatively
+independent. In fact, for every power of two $Q\ge1$ the first
+$8Q-3$ positive coefficients of their logarithmic derivatives
+$t(P^{\rm st}_m)'/P^{\rm st}_m$ distinguish all linear combinations
+of the rows for $1\le m\le 2Q$ over $\mathbb F_2$.
+\end{theorem}
+
+Conjugate the matrix in Lemma~\ref{lem:toeplitz} by the diagonal
+change of basis with entries $t^i$ and abbreviate
+\[
+ T_l=F(t S)+tG(t S^{\mathsf T}),\qquad
+ p_l=\det T_l=P^{\rm st}_l,\qquad
+ h_l=t p_l'/p_l,\qquad p_0=1.
+\]
+Here $S$ has size $l$. The entry in position $(i,j)$ of $T_l$
+is $[z^{i-j}]M(z)$ with
+$M(z)=F(tz)+tG(t/z)$. Work in the subring of
+$\mathbb F_2[z,z^{-1}][[t]]$ where the coefficient of $z^i$ is
+divisible by $t^{|i|}$. It is closed under inversion of elements
+congruent to one modulo $t$. Write $f^*(z)=f(1/z)$ and let $v$
+denote the $t$-adic valuation, including $v(0)=+\infty$.
+
+\subsubsection{Finite sections}
+Identify a polynomial in $z$ of degree at most $m$ with its
+coefficient column, constant term first. Define $f_m,g_m$
+by the conditions
+\[
+ T_{m+1} f_m=\pi_m e_0,\qquad
+ T_{m+1}^{\mathsf T} g_m=\pi_m e_0,\qquad
+ \pi_m=p_{m+1}/p_m.
+\]
+All determinants involved are units. By cofactors both constant
+terms equal one. Expanding the inverse in powers of $I-T_{m+1}$
+shows that its $(i,j)$ entry has valuation at least $|i-j|$, by
+the triangle inequality along matrix products. Hence $f_m,g_m$
+lie in our subring. For $m\ge1$ put $u_m=[z^m]f_m$.
+
+\begin{lemma}\label{lem:refl}
+For $m\ge1$ one has $[z^m]g_m=t u_m$ and
+\begin{align}
+ f_m&= f_{m-1}+u_m z^m g_{m-1}^*,&
+ g_m&= g_{m-1}+t u_m z^m f_{m-1}^*,\label{eq:lrec}\\
+ \frac{p_{m+1}p_{m-1}}{p_m^2}&=1+t u_m^2,&
+ h_{m+1}+h_{m-1}&=\frac{t u_m^2}{1+t u_m^2}.\label{eq:hrec}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $L=F(tS)$ of size $m+1$, and $W=(LL^{\mathsf T}+tI)^{-1}$.
+Then $T_{m+1}^{-1}=L^{\mathsf T}W$. Its $(m,0)$ entry is
+$W_{m0}$. Its $(0,m)$ entry is $t W_{0m}$ since
+$e_0^{\mathsf T}L=e_0^{\mathsf T}$ and
+$LL^{\mathsf T}W=I+tW$. The symmetry of $W$ proves the first claim.
+For the first recurrence subtract $u_m z^m g_{m-1}^*$ from $f_m$.
+The result has degree below $m$, constant one, and the coefficients
+of degrees $1,\ldots,m-1$ after multiplication by $M$ vanish.
+For the subtracted term this follows by reversing the equations
+for $g_{m-1}$, as $T_m^{\mathsf T}$ has symbol $M^*$. These conditions
+specify $f_{m-1}$ uniquely. The second recurrence follows by exchanging
+the two systems.
+
+The determinant of the two-by-two corner submatrix of $T_{m+1}^{-1}$
+on indices $0,m$ is $p_{m-1}/p_{m+1}$ by the Schur complement of
+the central block. Both diagonal entries equal $1/\pi_m$, and the two
+others are $u_m/\pi_m,t u_m/\pi_m$. This gives the determinant
+identity. The last formula is its logarithmic derivative.
+\end{proof}
+
+\subsubsection{A reciprocal pair}
+Since $v(u_m)\ge m$, the recurrences give limits $f,g$ with constant
+terms in $z$ equal to one. Thus $M f$ has no positive powers of
+$z$, and $M^*g$ has no positive powers either. Consequently
+$M f g^*$ has only the constant power. Denote it by $\rho$.
+It is one modulo $t$. Comparing this equation with its reversal
+and using $M=(F(tz)F(t/z)+t)/F(t/z)$ gives
+\[
+ \frac{g}{F(tz)f}=\left(\frac{g}{F(tz)f}\right)^* .
+\]
+The left side has only nonnegative powers and constant one, so
+$g=F(tz)f$. Define
+\[
+ C=F(tz)F(t/z)+t,\quad
+ B(z)=\rho F(tz)/g(z)^2,\quad J(z)=1/B(z),\quad R=f/g^* .
+\]
+In this subsection $B$ denotes this factor, with coefficients
+$B_j=[z^j]B$, and $J_j,R_j$ are defined likewise. We obtain
+\begin{equation}\label{eq:rsplit}
+ B B^*=F\big(t(z+z^{-1})\big),\qquad
+ R=\frac{B^*}{C},\qquad
+ (1+z^{-1})R=B^*\big(G(tz)+z^{-1}G(t/z)\big).
+\end{equation}
+Indeed $g g^*=\rho F(tz)F(t/z)/C$. The first identity now follows
+from $C^2=F(tz)F(t/z)F(t(z+z^{-1}))$, obtained by squaring and
+using $F(x)^2=F(x)+x$. The last identity follows on multiplying
+$G(tz)+z^{-1}G(t/z)$ by $C$ and using $F(x)=1+xG(x)$.
+
+\begin{lemma}\label{lem:interlock}
+For each power of two $Q\ge1$ the following lists of coefficients
+are linearly independent over $\mathbb F_2$ in the indicated quotients:
+\[
+ B_0,\ldots,B_Q\pmod{t^{2Q}},\qquad
+ J_0,\ldots,J_{Q-1}\pmod{t^{2Q-1}}.
+\]
+\end{lemma}
+\begin{proof}
+Put $s=t(z+z^{-1})$. The first equation in~\eqref{eq:rsplit}
+gives $B=F(s)J^*$ and $J=G(s)B^*$. The constants $B_0,J_0$
+are units. For $Q=1$, also $B_1\equiv tJ_0\bmod t^2$, proving
+the base case. In the induction step,
+\[
+ B_j\equiv t^Q J_{Q-j}\pmod{t^{2Q}}
+ \qquad(Q/2<j\le Q).
+\]
+Indeed in $F(s)$ the positive powers of $z$ occur only in
+$t^d z^d$ for dyadic $d$. A relation reduced modulo $t^Q$
+therefore eliminates the lower block $B_0,\ldots,B_{Q/2}$ by
+induction. The upper block is independent by the result for $J$
+at $Q/2$, after dividing by $t^Q$.
+
+In $G(s)$ the term with exponent $Q-1$ of $t$ is
+$(z+z^{-1})^{Q-1}$, with all coefficients at steps of two equal
+to one. This follows by multiplying by $z+z^{-1}$. Thus
+\[
+ J_j\equiv t^{Q-1}
+   \sum_{\substack{0\le i\le Q-1-j\\ i\equiv Q-1-j\bmod 2}} B_i
+       \pmod{t^{2Q-1}}
+ \qquad(Q/2\le j<Q).
+\]
+Terms from smaller dyadic powers have too low a $z$-degree to
+contribute. Reduce a relation first modulo $t^{Q-1}$ to eliminate
+the lower block. After division by $t^{Q-1}$ the remaining sums
+are an invertible triangular transform of $B_0,\ldots,B_{Q/2-1}$
+modulo $t^Q$, which proves the second assertion by induction.
+\end{proof}
+
+\subsubsection{Returning to finite sections}
+For $m\ge1$ take the unique power of two $Q$ with $Q\le m<2Q$.
+Taking coefficients in the last identity of~\eqref{eq:rsplit} yields
+\[
+ R_j+R_{j+1}
+   =\sum_{\substack{d\ge j+1\\ d\text{ a power of two}}}
+     t^{d-1}B_{d-1-j}\qquad(j\ge1).
+\]
+Sum over $j\ge m$. Since $v(R_j)\ge j$ this telescopes, giving
+\begin{equation}\label{eq:rlead}
+ R_m\equiv t^{2Q-1}\sum_{i=0}^{2Q-1-m} B_i
+                  \pmod{t^{4Q-1}}.
+\end{equation}
+In particular $v(R_m)=2Q-1$, because $B_0$ is a unit and
+$v(B_i)\ge i$.
+
+The same congruence holds for $u_m$. To see this, sum the first
+recurrence in~\eqref{eq:lrec} from $m$ onwards and divide by $g^*$.
+The term $f_{m-1}/g^*$ has no coefficient at $z^m$. Replacing
+$g_{j-1}^*$ in the remaining terms by $g^*$ plus the tail of the
+second recurrence gives the exact error
+\[
+ R_m-u_m
+   = t\sum_{j\ge m}\sum_{k\ge j}u_j u_k
+       [z^{m+k-j}]\frac{f_{k-1}}{g^*}.
+\]
+The coefficient in brackets has valuation at least $m+k-j$.
+First use $v(u_j)\ge j$ to bound the error valuation below by
+$1+3m>2Q-1$. This proves $v(u_m)=2Q-1$ for every $m$ in its
+respective range. Now $v(u_j),v(u_k)\ge2Q-1$ throughout the sum,
+so the error has valuation at least $4Q-1+m$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unbounded}]
+By~\eqref{eq:rlead} and Lemma~\ref{lem:interlock}, the $Q$ series
+$u_m$ with $Q\le m<2Q$ are independent modulo $t^{4Q-1}$,
+since the prefix sums of $B_0,\ldots,B_{Q-1}$ are independent
+modulo $t^{2Q}$. By~\eqref{eq:hrec},
+\[
+ h_{m+1}+h_{m-1}\equiv t u_m^2\pmod{t^{8Q-2}}.
+\]
+These rows all begin in degree $4Q-1$ and are independent modulo
+$t^{8Q-2}$, by injectivity of squaring with the indicated change
+of precision. The next dyadic block starts in degree $8Q-1$.
+Hence the rows for $1\le m<2Q$ together with $h_1=t/(1+t)$
+are independent modulo $t^{8Q-2}$, by successive reduction to the
+end of each block, starting at degree one. They are a triangular
+change of basis from $h_1,\ldots,h_{2Q}$, as $h_0=0$.
+
+If a finite product relation held between the $p_m$ with some
+nonzero integral exponent, divide the exponents by their largest
+common power of two. This preserves the relation by injectivity
+of Frobenius in $\mathbb F_2(t)$. Logarithmic differentiation now
+contradicts the proved independence since an exponent is odd.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:faces}]
+The multiplicities of positive heights follow by Theorem~\ref{thm:unbounded}.
+The number of runners $q$ determines the multiplicity of height zero.
+The proof gives an algorithm. Bound the heights by the total degree
+using $\deg P^{\rm st}_m=m(m+1)/2$. Solve the linear system of
+logarithmic derivatives for the parities of the multiplicities.
+Divide the product by the factors of odd multiplicity once and
+take its unique polynomial square root. Iterate to recover all
+binary digits. The result gives a multiset at every level. The
+assignment of heights to individual runners is still unknown.
+\end{proof}
+
+As separate checks, \texttt{binary\_faces.py} computes the first
+1,024 logarithmic derivative coefficients by a matrix inverse
+recurrence for $1\le m\le256$. It finds 256 pivots, the last
+occupied column being 1,011. For $m\le7$ it compares all coefficients
+with direct deletion recursion. It also verifies~\eqref{eq:faceprod}
+on 43,289 faces, including degenerate ones, for diagrams through
+size 24 and each $q$ through the first dyadic power exceeding
+the size. These finite calculations are unnecessary for the proof.

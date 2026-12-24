@@ -1,0 +1,85 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Nonuniqueness of stationary laws for pinned ballistic deposition",
+      "bytes": 5983,
+      "sha256": "88f2caa0be31ae920ada1970dd37820257ff78bc5951ee1c3c01c1ec6eb07091"
+    },
+    {
+      "file": "02.md",
+      "title": "任意正整数维数下弹道沉积的平稳分布不唯一",
+      "bytes": 5360,
+      "sha256": "d39f9d1b0524e6bd32bf77ccac4440d9e733ae4b6e97583e325ec81595fa9d94"
+    },
+    {
+      "file": "03.md",
+      "title": "Dimension five",
+      "bytes": 9688,
+      "sha256": "ca7fbf3c1617882bce2fe57e95ab73a18633e6fc992977da96add3e9c381780b"
+    },
+    {
+      "file": "04.md",
+      "title": "The three-dimensional comparison",
+      "bytes": 18163,
+      "sha256": "16286b59ee883396ccd52643ee55434a1fa4387e1618edc847b24cc346144c01"
+    },
+    {
+      "file": "05.md",
+      "title": "Four levels, local clock comparisons and dimensions two and four",
+      "bytes": 19588,
+      "sha256": "5a3bbe4f318f7ee55ae08a0d818c06016b44237b50ae504b45e7d633f0820152"
+    },
+    {
+      "file": "06.md",
+      "title": "Dimensions six and seven",
+      "bytes": 9200,
+      "sha256": "6b5a5d7d2d0bbfa92f6f530074a464225dbfcfd2c1a3b845f992c93bcc62294e"
+    },
+    {
+      "file": "07.md",
+      "title": "Exponential estimates and the dimension tests",
+      "bytes": 7311,
+      "sha256": "890183b6cd7363ce157e5339457192579d3255814ec89d71c2c531ee65f4ebd1"
+    },
+    {
+      "file": "08.md",
+      "title": "Separation by propagation and deposition speeds",
+      "bytes": 10881,
+      "sha256": "2da5ae678094211ad3d75ae56742f880af643e02a7078c3c9c86e619d27e0840"
+    },
+    {
+      "file": "09.md",
+      "title": "Three score layers and short competing paths",
+      "bytes": 12311,
+      "sha256": "26403e6efb4a19d71a18067699a990b839f34aa2a2c2090d69e7c2d8e6c865f8"
+    },
+    {
+      "file": "10.md",
+      "title": "Two layers of the dual process",
+      "bytes": 6444,
+      "sha256": "b2db74f24347f9f6845d422bf4086fb9c42b6c203f899637858e13459ab703ec"
+    }
+  ],
+  "index": "b7857ab645a35ed3005be9a058f7abceb2d4d3f4f730a64d2aafded225bc0602",
+  "computation": {
+    "files": {
+      "verification/high_bounds.py": "192d8d3d904bde40290b34a7443078eefde66aad0eb9955cfb45283a69efa533",
+      "verification/line_bounds.py": "fb75f838ba43cdacba6132bf8e3b53e26074926df58fd5634ebadeeeebf0668d",
+      "verification/cross_edges.c": "2f17e2b3a255c2c45dcad3155b8f01acfe63722f4ee96ab5b280a98f79f25789",
+      "verification/cycle14.c": "afabf07497f4c12ed2013d71329e9ad847bdb0df0a8cff2408e75c08a8bf41f5",
+      "verification/far_clocks.c": "0f4faf4695294ba20e22eb809b615c9e852b2ff81390a5c9af71f123c5bb9350",
+      "verification/four_levels.c": "b7ae6c3ffd48a107e0fb65d79f3b2be17558a6c824ecd97ec626424fcb6d0399",
+      "verification/near_clocks.c": "f49ccb0bb7aeec57fbd7aafa5fa2181f9516ef2d073b0cfc179e0b1cd00c179b",
+      "verification/new_four.c": "238de982f8ed1097b97375319ddd441f27c066bdd78fb561a081b70ed679460e",
+      "verification/refined_layers.c": "007f2035dc3995f23e42e6fb526c544d565025454daa1a3f8a34e15efdfd06ab",
+      "verification/split_clocks.c": "b9762dff3a22b7cbe101f7fafdf6f91a3643f0fa2f96ee3db5e63e75e48d9724",
+      "verification/three_drift.c": "e97c8a5faf1e6875cd0fc9b1c5a313f784f0998448f0e75d7b75e4c9d1f7214e",
+      "verification/three_layers.c": "a0d97ccbaeb2a0c6cec6075681439ef1e219d91e5c729be5911e5b0ba4e49e5c",
+      "verification/three_lower.c": "85dc1319381dbf0595bc748759ae65c5b7b8a025989478366010a0e52d2408f0",
+      "verification/two_layers.c": "1b019cf7c82da8b28d09b101587b1a41154111afd7dfaf9ac487861cb7b9c535"
+    },
+    "packed": {}
+  },
+  "guide": "07aaa34f356a56fd25872fb52de528b37bd0f7384377e79f664081baaa5491e2"
+}

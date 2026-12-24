@@ -1,0 +1,175 @@
+\section{Frontier data and transport of the layers}
+
+Use local height $u=x+y$ and inward coordinate $v=y-x$. In a global
+graph write $U=X+Y$. The two placements are
+\[
+ R(x,y)=(2H+x,H+y),\qquad L(x,y)=(H+y,2H+x).
+\]
+We use the same letters for the induced maps on edges and graphs.
+The line $X=Y$ has equation $v=H$ in either chart, and $U=3H+u$.
+
+\begin{lemma}[Fresh sources]\label{lem:phase}
+In either model all free proposals are accepted. After stage $t$ any
+source of a free proposal has incoming edge axial for even $t$ and
+diagonal for odd $t$. Its height is congruent to $\lfloor t/2\rfloor$
+modulo two. After a growth step every such source is a new vertex.
+\end{lemma}
+\begin{proof}
+At the initial stage the sole possible source is $(1,1)$ in the narrow
+graph, or $(0,0)$ in the corner. The conclusions about type and color
+hold. Opposite diagonals of one square have opposite checkerboard colors,
+so two free proposals cannot cross. A source incident to an older edge
+would already have had that same unique neighbor and the same free
+proposal before the last update. That proposal was accepted and cannot
+be free now. Thus every new source is a fresh target. The two types of
+incoming edges alternate under a turn, and an axial step alone changes
+the color, giving the induction.
+\end{proof}
+
+\subsection{The global input}
+Only one inequality from the proof project~\cite{input} is needed per row.
+Its chamber decomposition rules out delayed births off the front and gives
+\begin{equation}\label{eq:input}
+ A(2^k)\le 2^k\qquad(k\ge4).
+\end{equation}
+We give a converse estimate using only the A194697 definitions.
+
+\begin{lemma}\label{lem:face}
+Let $H=2^{k-1}$, $k\ge1$. Then $A(2^k)\ge 2^k$. For each such $k$,
+the reverse inequality holds if and only if the entire layer at
+$N=2H$ consists of east and north steps from the $H$ points
+\[
+ (H+j,2H-1-j),\qquad 0\le j<H.
+\]
+\end{lemma}
+\begin{proof}
+At stage $t$ all vertices satisfy $U\le\lfloor(3t+1)/2\rfloor$ since
+the maximal axial gain is one and the maximal diagonal gain is two.
+Equality along an ancestral path requires equality at every step.
+
+At stage $2a+1$, the points on the top level $3a+2$ are
+\[
+ (a+1+j,2a+1-j),\qquad 0\le j\le a,\quad
+ \binom aj\equiv 1\pmod 2 .
+\]
+All have a unique northeast arrival. This is true at $a=0$. Both
+axial steps from each displayed point are possible and reach the new
+top level. All points in these two successive front rows lie in the
+active wedge. The possible axial targets are indexed by $0,\ldots,a+1$,
+and target $j$ receives from the old indices $j-1$ and $j$ when present.
+Two arrivals prevent exposure and exactly one allows the next northeast
+step. No other source can attain either new maximum. The northeast step
+is free because a crossing old diagonal would need two points above
+the old maximum. This proves the formula by Pascal addition.
+
+At $a=H-1$ every index occurs since
+$(1+z)^{H-1}=1+z+\cdots+z^{H-1}$ over $\FF_2$. The $2H$ distinct
+axial steps already give $A(2^k)\ge 2^k$. Equality means precisely that
+they exhaust the layer.
+\end{proof}
+
+Call the old graph $S$ a \emph{shell of size $H$} if it has the following
+properties.
+\begin{enumerate}
+\item All vertices have $U\le3H$. Both endpoints of each old diagonal
+have $U<3H$.
+\item In each chart the origin has the unique neighbor $(-1,0)$.
+Every $P_i,Q_i$ with $0\le i<H$ is joined by an edge in that chart.
+\item Only the two chart origins can make free proposals for the
+narrow activity rule.
+\end{enumerate}
+Lemma~\ref{lem:face} and the preceding height bound give the first two
+properties at stage $N$. Every point at $U=3H$ except the two extreme
+tips has two arrivals. The sources of that axial layer were old
+vertices, so Lemma~\ref{lem:phase} gives the last property.
+
+\subsection{A weighted speed}
+Let $D_t$ be the corner growth through time $t$, excluding the original
+stairs, with $t\le m$. For an edge $pq$ write $\alpha(pq)=1$ if it is
+axial and zero otherwise.
+
+\begin{lemma}\label{lem:speed}
+Each endpoint $p$ of an edge $pq$ of $D_t$ lies in $[-t,t]^2$ and satisfies
+\begin{equation}\label{eq:speed}
+ u(p)\ge-1,\qquad 2v(p)+\alpha(pq)\le3t-3.
+\end{equation}
+At time $t<m$, every free source is the origin or has $u>0$.
+The same endpoint estimates hold at time $t+1$ for all proposals then
+free, even before the simultaneous filter.
+\end{lemma}
+\begin{proof}
+The only active exposed point of the initial staircase is the origin.
+It can offer the two diagonals to $(1,\pm1)$, each satisfying the bounds.
+In the induction, any source touching an original stair must still be
+the origin since degrees cannot decrease. Any other source is in the
+box by induction. In the box the active points on $u=0,-1$ are all
+$P_i,Q_i$ with $0\le i\le t<m$. They already touch a stair. Hence
+a non-origin source has positive height, so its next target has
+height at least $-1$. The box expands by at most one in each coordinate.
+
+From an incoming axial edge the largest gain in $v$ is two and the
+charge $\alpha$ falls by one. From a diagonal the largest gain is one
+and the charge rises by one. Thus the left side of the second bound
+in~\eqref{eq:speed} increases by at most three at the new endpoint.
+At the source end the change is at most one. This proves both estimates.
+\end{proof}
+
+\begin{theorem}[Shell transfer]\label{thm:shell}
+Suppose $H\ge2$ and $S$ is a shell of size $H$. Run the narrow activity
+rule on $S$. For $1\le n\le m$ with $3n\le 2H+4$, the entire new layer is
+the disjoint union $R\C_m(n)\sqcup L\C_m(n)$.
+\end{theorem}
+\begin{proof}
+Induct on $n$. Before the step let $t=n-1$, so $t<H$ and $3t\le2H+1$.
+The graph is $S\cup R D_t\cup L D_t$. All endpoints of $D_t$ have
+$v<H$ by~\eqref{eq:speed}. Thus the two histories have disjoint
+vertices. In the box $[-t,t]^2$ the narrow activity rule pulls back
+to $x\le 2y$. Indeed the other side inequality follows from
+$y-2x\le3t<3H$, and neither the global origin nor the remote endpoint
+$P_m$ occurs.
+
+A free source touching $S$ was already a free source in $S$, because
+it still has its sole neighbor and all old obstructions persist.
+It must be a chart origin. For a source touching a placed history and
+of height $u\le0$ in that chart, the same box argument as in
+Lemma~\ref{lem:speed} puts it at an occupied $P_i$ or $Q_i$ of $S$.
+Thus all relevant sources on either side are the chart origin or
+positive-height points. Their full neighbor sets match the corner
+neighbor sets. At a positive-height point the old graph does not occur,
+and at the origin the stated neighbor condition applies.
+
+A turn never returns to the sole neighbor, so the proposed edge
+cannot repeat an old edge. For its endpoints $p,q$ one has
+$u(p)+u(q)\ge0$, including the two turns at the origin. The opposite
+diagonal has the same sum of endpoint heights. This rules out an
+old crossing from $S$ by the strict height condition, and the initial
+staircase has no diagonals. An opposite diagonal has both its endpoints
+within one unit of $v(p)$ in the transverse coordinate. They have
+$v\le H$ and therefore cannot be in the opposite history. Crossings
+against the same history match under the placement. This proves
+equality of the free sets before simultaneous filtering.
+
+Each new free edge has both endpoints at $v\le H$ by
+Lemma~\ref{lem:speed}, with its source strictly inside. The sum of
+$Y-X$ over its placed endpoints is therefore negative on the right
+and positive on the left. Switching diagonals preserves this sum.
+Consequently the copies neither duplicate nor cross one another.
+The simultaneous filter thus acts separately on the two copies,
+which proves the induction.
+\end{proof}
+
+For $k\ge4$ take $m=n+1$ to get the asserted prefix. Consequently even
+an eventual bound $A(2^k)\le2^k$ suffices for stabilization at each
+fixed positive offset, since $3n\le2^k+4$ then holds eventually as well.
+In the two small
+rows the successive counts through the first failure are
+\[
+\begin{array}{c|rrrrr}
+ N &1&2&3&4&5\\\midrule
+4&4&4&7&&\\
+8&4&4&8&12&8\\
+\text{twice the corner}&4&4&8&12&16
+\end{array}
+\]
+These values follow by the finite update rule, with a direct kernel
+calculation in \code{SmallRows.lean}.

@@ -1,0 +1,21 @@
+{
+  "slug": "stern-hankel-density",
+  "title": "Nonzero density of shifted Stern Hankel determinants",
+  "short_title": "Nonzero density of shifted Stern Hankel determinants",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The orders with nonzero Hankel determinant have lower natural density at least 7/8. Every fixed-precision truncation of the normalized 2-adic valuation is 2-automatic.",
+  "summary_zh": "证明非零阶数集合的下自然密度至少 7/8，且固定精度的正规化 2 进赋值截断为 2 自动序列。",
+  "coverage": "状态表经过精确运算。尚未排除剩余阶数中除 4 阶外的零点。",
+  "references": {
+    "problem": "Han 5.1"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/stern-hankel-density/notes/01.md",
+    "materials": "preprints/stern-hankel-density/materials.json"
+  }
+}

@@ -1,0 +1,18 @@
+* text=auto eol=lf
+*.lean text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
+
+# Preserve bytes in the pinned source editions.
+preprints/*/tex/** -text
+preprints/*/renderer/** -text
+preprints/*/rights/** -text
+preprints/*/computation/** -text
+*.gz binary

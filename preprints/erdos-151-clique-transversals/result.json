@@ -1,0 +1,21 @@
+{
+  "slug": "erdos-151-clique-transversals",
+  "title": "Clique transversals of K₄-free graphs",
+  "short_title": "Clique transversals of K₄-free graphs",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For a K₄-free graph the notes prove the proposed clique-transversal bound n − H(n) when H(n) ≤ 13 and when H(n) = 14 with n ≥ 70. Here H(n) is the least independence number of a triangle-free graph of order n.",
+  "summary_zh": "研究无四团图的团横截数上界 τ(G) ≤ n − H(n)。H(n) 是 n 点无三角形图的最小独立数。给出 H(n) ≤ 13 和 H(n) = 14、n ≥ 70 两段证明，并逐步分析更低阶数。",
+  "coverage": "69 点、68 点的后续论证使用书面证明和计算，67 点另有多项筛选。全阶结论未由这些材料解决。",
+  "references": {
+    "problem": "Erdős 151 · K₄-free variant"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/erdos-151-clique-transversals/notes/01.md",
+    "materials": "preprints/erdos-151-clique-transversals/materials.json"
+  }
+}

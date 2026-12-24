@@ -1,0 +1,48 @@
+\section{A separate finite computation}\label{sec:finite}
+
+For comparison with Table~1 of \cite{ST} we checked the complete
+range $1\le n\le 10^{10}$ with the ordinary index $t\ge0$ for
+every order in that table. The two scans below agree on all
+$3\,777$ pairs $(s,n)$. Their counts and maxima coincide with those
+reported up to $10^8$.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad\quad}rrr@{}}
+\toprule
+$s$ & $E_s(10^{10})$ & largest found & $s$ & $E_s(10^{10})$ & largest found\\
+\midrule
+5 & 13 & $2\,671$ & 11 & 68 & $105\,712$\\
+6 & 101 & $1\,332\,329$ & 13 &609 & $1\,612\,172$\\
+7 & 73 & $79\,445$ & 14 &79 & $106\,878$\\
+8 &414 & $4\,005\,819$ & 15 &767 & $1\,486\,748$\\
+9 &186 & $325\,808$ & 17 &106 & $9\,314$\\
+10 &341 & $13\,613\,213$ & 18 & $1\,020$ & $8\,541\,224$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first scan, \file{enumerate.c}, generates practical numbers
+recursively. At a prefix $v$ in an increasing prime factorization
+one may append any power of a new prime $p\le\sigma(v)+1$.
+Repeated multiplication proves sufficiency. If the inequality fails,
+every divisor of the full number beyond the divisors of $v$ is at
+least $p$, so $\sigma(v)+1$ is missing. This proves necessity.
+Starting from $1$ gives $582\,798\,892$ practical numbers up to the
+stated limit. Translating the resulting bit vector by all $P_s(t)$
+and taking their union gives the represented integers.
+
+The reverse scan, \file{verify_cover.c}, only certifies a subset
+of the practical numbers. For each $v\le240\,000$ it constructs
+a covered interval $[0,C(v)]$ by taking divisors in increasing order.
+It starts at $C=0$ and adds a divisor $e$ whenever $e\le C+1$.
+If $C(v)\ge v$, mark $vw$ for every $1\le w\le C(v)+1$, stopping at
+the search limit. These are practical by the multiplication lemma.
+The scan runs downwards in $n$ and uses first differences of $P_s$.
+
+Finally, \file{check_exceptions.py} tries every index with
+$P_s(t)<n$ for each surviving pair. For each remainder $v$ it
+enumerates divisors by trial division and finds a $y<v$ with
+$\sum_{e\mid v,\,e\le y}e<y$. Such a $y$ cannot be a subset sum.
+There are $314\,211$ trials and $159\,824$ distinct remainders.
+Thus even the sufficient-only cover together with this last test
+checks both directions of the finite assertion.
+The finite computations play no role in the asymptotic results.

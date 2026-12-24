@@ -1,0 +1,46 @@
+% Compile with pdfLaTeX. The release ZIP expands the local inputs.
+% This edition of the manuscript, TeX and PDF: Copyright 2026 Chen Yanxi.
+% All rights reserved. Existing CC BY 4.0 grants for earlier material continue.
+% Software, including the Python program in Appendix A: Apache-2.0.
+% https://github.com/yxchen-leo/A279609-RH/blob/main/NOTICE.md
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros.tex}
+\hypersetup{pdftitle={The Riemann hypothesis and the Lagarias difference on colossally abundant numbers},
+pdfsubject={A monotonicity criterion for the Riemann hypothesis},
+pdfkeywords={A279609, divisor sums, colossally abundant numbers, Riemann hypothesis}}
+\title[The Lagarias difference on colossally abundant numbers]{The Riemann hypothesis and the Lagarias\\ difference on colossally abundant numbers}
+\author{Chen Yanxi}
+\date{December 24, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved for this edition}
+\subjclass[2020]{Primary 11M26. Secondary 11A25, 11N37}
+\keywords{Riemann hypothesis, divisor sums, colossally abundant numbers, harmonic numbers}
+\begin{document}
+\begin{abstract}
+Gene Ward Smith conjectured that the integer part of the Lagarias
+difference is nondecreasing along the colossally abundant numbers.
+We prove that this conjecture for OEIS A279609 is equivalent to the
+Riemann hypothesis. On each consecutive pair \(m<n\), a power function
+majorizes the sum of divisors and agrees with it at both endpoints.
+For \(\log m\ge100\) and \(\log n\ge65536\), we use Robin's inequality
+at the endpoints and an explicit bound on the exponent to show that the
+harmonic expression in Lagarias's criterion grows faster than the power
+function throughout the interval. A verified priority queue enumerates
+the first \(6\,664\) colossally abundant numbers. Integer arithmetic
+checks the \(6\,663\) consecutive comparisons. Only the step from \(6\) to \(12\) decreases before
+rounding, and both floors are zero. Conversely, we transfer Robin's
+oscillations to the colossally abundant numbers. We also disprove
+Smith's stronger suggestion. The sequence of floors divided by \(2^j\) at
+position \(j\) first decreases from position 24 to 25.
+\end{abstract}
+\maketitle
+
+\input{sections/01-introduction.tex}
+\input{sections/02-support.tex}
+\input{sections/03-converse.tex}
+\input{sections/04-exponent.tex}
+\input{sections/05-derivatives.tex}
+\input{sections/06-finite.tex}
+\input{sections/07-intervals.tex}
+\input{sections/08-formalization.tex}
+\input{references.tex}
+\input{sections/appendix.tex}
+\end{document}

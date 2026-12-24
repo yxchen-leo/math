@@ -1,0 +1,101 @@
+\section{The first two dyadic layers}\label{sec:dyadic}
+
+We record a decomposition over $\Zt$ and an elementary gap for
+ternary forms. We will return to the full dyadic value set in
+Section~\ref{sec:inverse}.
+
+\begin{lem}\label{lem:blocks}
+Every nondegenerate integral quadratic form over $\Zt$ is an orthogonal
+sum of blocks $2^a U$ with $a\ge0$. Up to equality of value sets the
+possibilities for $U$ are as follows.
+\[
+\begin{array}{ll}
+u x^2,\quad u\in\{1,3,5,7\} & \text{one unit class and its even shifts},\\
+H=xy & \text{all of }\Zt,\\
+E=x^2+xy+y^2 & \text{zero and all elements of even order}.
+\end{array}
+\]
+The first line also represents zero. A binary block has a primitive
+vector whose value before scaling is a unit.
+\end{lem}
+
+\begin{proof}
+Remove the common power of two from the coefficients. If there is an
+odd mixed coefficient, the polar matrix on the corresponding pair has
+odd determinant. Hence the binary block splits off over $\Zt$. Its
+nonzero vectors modulo two are nonsingular. At least one of them has
+value $1$. If one also has value $0$, Hensel lifting gives the full
+image. Otherwise every primitive vector takes a unit value and every
+unit occurs. This gives the two binary rows.
+
+If all mixed coefficients are even, some square coefficient is a unit.
+Complete its square over $\Zt$ to split off a line. A unit coefficient
+may be taken modulo eight up to multiplication by a square. Iterate
+on the orthogonal complement. For the binary blocks only the stated
+properties of their images will be used.
+\end{proof}
+
+\begin{lem}\label{lem:gap}
+For a ternary form one has $d_2\notin(5/8,2/3]$. When $d_2>1/2$,
+one has $\val(d_2)\le0$. In that range $\val(d_2)=0$ forces
+$d_2=1$, while $\val(d_2)=-1$ forces $d_2=5/6$.
+\end{lem}
+
+\begin{proof}
+A common factor of two gives $d_2\le1/2$. In the primitive case
+let $A$ be the number of odd residues represented modulo eight, and
+$B$ the number of residues from $\{2,6,10,14\}$ represented modulo
+sixteen. With $w=2A+B$ we have
+\begin{equation}\label{eq:layers}
+                  \frac{w}{12}\le d_2\le\frac{w+4}{16}.
+\end{equation}
+The first inequality counts the square-class tails already present
+at orders zero and one. The second allows all multiples of four.
+If $w=8$, then $A+B=8-A\le6$. A nondegenerate ternary form over
+$\Qt$ represents at least seven square classes
+\cite[Remark 2.1]{CPRT}. Clearing denominators preserves the class,
+so the lower bound in \eqref{eq:layers} is strict in this case.
+
+It remains to rule out $w=7$. An unscaled binary block gives $A=4$.
+Otherwise we can scale by a unit to start with $x^2$. The counts are
+unchanged. For a remaining binary block $2^aH$ or $2^aE$, one has
+$B=0$ when $a\ge2$. At $a=1$ the respective possibilities are
+$A=4$ and $(A,B)=(3,4)$.
+
+For a diagonal form write the other terms as $2^a u y^2+2^b v z^2$
+with $u,v$ odd and $a\le b$. If $a\ge2$, then $B=0$. If $a=1$,
+the cases $b=1$, $b=2$ and $b\ge3$ give respectively
+$(A,B)=(3,4)$, $A=4$, and $A=2$ with $B\in\{2,4\}$.
+Indeed, at $b=1$ the odd residues are
+$1+\{0,2u\}+\{0,2v\}$ modulo eight. At order one, taking $x$ even
+and $y$ odd allows the other two coordinates to change the unit
+part by $2$ and $4$. For $b\ge3$, order one requires $x$ even and
+$y$ odd, and the third term can change the unit part modulo eight
+only when $b=3$.
+
+Finally suppose $a=0$. Two unit coefficients different modulo four
+give all odd residues by toggling an unused even coordinate between
+$0$ and $2$. If $b=0$ and all three agree modulo four, one or three
+odd coordinates give $A=3$, and $B=4$ follows by using two odd
+coordinates. Changing one from $1$ to $3$ toggles the value by
+$8\bmod16$, and the spare even coordinate can add $4$ times a unit.
+For $b=1$ we have $A=4$. For $b\ge2$ with $u\equiv1\bmod4$ we have
+$A=2$. Order one requires both $x,y$ odd, giving $B=4$ if $b=2$ and
+$B=2$ otherwise. This completes the exclusion of $w=7$.
+
+Now $w\le6$ gives $d_2\le5/8$ and $w\ge8$ gives $d_2>2/3$.
+The valuation statements follow from \eqref{eq:dyadic} by considering
+denominators dividing $3$ and $6$.
+\end{proof}
+
+The gap is sharp at both ends. The form $x^2+y^2+24z^2$ gives
+$5/8$. Indeed, at a unit target its image occupies the two classes
+$1,5\bmod8$. At order one it also occupies two unit classes, since
+$x,y$ must be odd. Every multiple of four is represented over $\Zt$,
+as setting $x=2X,y=2Y$ gives $4(X^2+Y^2+6z^2)$, whose parenthesized
+form is universal. This last assertion follows from its residues
+at orders zero and one. On the other side, $E+2^{2m}z^2$ represents
+every element of even order, no odd order below $2m$, and every
+element of order at least $2m$. For the last claim use
+$E+z^2$ after scaling the first two coordinates and dividing through.
+Its density is $2/3+2^{-2m}/3$.

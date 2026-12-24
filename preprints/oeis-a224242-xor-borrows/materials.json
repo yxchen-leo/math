@@ -1,0 +1,22 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "由一侧平方根反推整数系数，并处理跨块借位",
+      "bytes": 6563,
+      "sha256": "9fbff321d03b4a3f91050c967efbf35fbddcc88ced2d09184221a8b04fb6d5be"
+    }
+  ],
+  "index": "7380c94b0c5fa79a15f53f491d3684135caeccfdb61a78756cfe06806afea877",
+  "computation": {
+    "files": {
+      "幂次系数/check_lift.py": "9a797e3910e87d994164ddc491df0340d595439ad485aca4f293a8e5e629031c",
+      "幂次系数/check_tails.py": "c5ee7c109c2240a2a5a2d8689ec2cfe5ced9760399738e9b2d0da41816123824",
+      "幂次系数/lift.py": "4ba0870cd6b07d0c1a186cc04d9f6667cb56a04dcd8af80daafc930a71e916a7",
+      "幂次系数/tails.py": "0494b279fef48a3909c9d948b946653b9a937a9bf3b36c9ecc52289317681c58",
+      "幂次系数/profiles.json": "7c58fd98246c994ca07baf296f4ea4ed0aba1dc406defd7d8f0280ea9feb9df8"
+    },
+    "packed": {}
+  },
+  "guide": "c1cd95443c53ba6d2666d6ab3f35a8a5f29974bac74cf6dab331e3033d5d8afe"
+}

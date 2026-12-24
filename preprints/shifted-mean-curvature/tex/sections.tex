@@ -1,0 +1,142 @@
+\section{Outer curves of planar sections}
+\label{sec:sections}
+The volume comparison will enter only after we have estimated the curvature integral by two projection averages.
+Let $\Omega$ be a smooth bounded open set, $K=\overline\Omega$, $M=\partial\Omega$, and denote the outward unit normal by $\nu$.
+For a regular description $\Omega=\{\phi<0\}$ with $\nabla\phi\ne0$ on $\{\phi=0\}$, the implicit function theorem gives $M=\{\phi=0\}$ and $\nu=\nabla\phi/|\nabla\phi|$ there.
+The shape operator is $A_x=D\nu(x)|_{T_xM}$ and $\II_x(v,v)=\langle A_xv,v\rangle$.
+
+In particular, differentiation of the unit normal gives
+\[
+ H=\Div\nu
+ =\frac{|\nabla\phi|^2\Delta\phi-
+            D^2\phi(\nabla\phi,\nabla\phi)}{|\nabla\phi|^3}
+\]
+in this description. The component $\langle D_\nu\nu,\nu\rangle$ vanishes since the normal has unit length.
+
+\subsection{Curvature and area in a section}
+Let $Q\in\Gr(n,2)$ and $q=|P_Q\nu(x)|$.
+When $q>0$, let $v$ be a unit vector on the line $Q\cap T_xM$.
+For Haar distributed $Q$, at each $x$ we have $q>0$ almost surely.
+The line is uniform in $T_xM$ by rotational invariance, so
+\begin{equation}\label{eq:averageII}
+ \E_Q\II_x(v,v)=\frac{H(x)}m.
+\end{equation}
+For fixed $Q$ the coarea Jacobian of $P_{Q^\perp}|_M$ is $q$.
+Indeed, its square is the determinant on $Q^\perp$ of
+$\Id-P_{Q^\perp}\nu\otimes P_{Q^\perp}\nu$.
+
+Almost every affine plane $y+Q$, $y\in Q^\perp$, is transverse to $M$ by Sard's theorem.
+Its intersection with $M$ is a finite union of smooth simple closed curves if nonempty.
+Their outward normal in the section is $j=P_Q\nu/q$.
+Differentiating $j$ along $v$ gives the signed curvature
+\begin{equation}\label{eq:planeII}
+ \kappa=\langle D_vj,v\rangle=\II_x(v,v)/q.
+\end{equation}
+For $n=2$ the section is the whole plane and $q=1$.
+
+Assume $A_x\ge-a\Id$ for $a\ge0$.
+By the coarea formula and \eqref{eq:averageII}--\eqref{eq:planeII},
+\begin{equation}\label{eq:coareasect}
+ \int_M (H/m+a)\dd A
+ =\E_Q\int_{Q^\perp}\int_{M\cap(y+Q)}
+        (\kappa+a/q)\dd s\dd y.
+\end{equation}
+The integrand on the right is nonnegative.
+Each curve adjacent to the unbounded component of $(y+Q)\setminus K$ has total signed curvature $2\pi$ by the turning theorem.
+Every nonempty transverse section has at least one such curve.
+
+\subsection{A direction with the cosine law}
+We now estimate the contribution of $a/q$ on the outer curves.
+In a fixed plane through $x$ we will count a fraction of this term using rays that avoid the set.
+
+\begin{lemma}\label{lem:cos}
+Fix a unit vector $\nu$.
+There is a random pair $(Q,e)$ such that $Q$ is uniform in $\Gr(n,2)$, $e$ is a unit vector in $Q$, and the marginal law of $e$ is
+\[
+ \frac{\langle e,\nu\rangle_+}{\omega_m}\dd\sigma(e).
+\]
+\end{lemma}
+
+\begin{proof}
+For the sampled $Q$, write $q=|P_Q\nu|$, $j=P_Q\nu/q$ and choose $v$ uniformly among the two unit vectors in $Q\cap\nu^\perp$.
+Take an independent variable $T$ with beta distribution of parameters $n/2$ and $1/2$.
+Set
+\[
+ e=\sqrt T\, j+\sqrt{1-T}\,v.
+\]
+For $n>2$ we have $q^2\sim\mathrm{Beta}(1,(n-2)/2)$ by writing a uniform point of $\Sd^{n-1}$ as a normalized Gaussian.
+For $n=2$ we have $q^2=1$.
+In both cases
+\begin{equation}\label{eq:betacos}
+ \langle e,\nu\rangle^2=q^2T
+ \sim\mathrm{Beta}(1,(n-1)/2).
+\end{equation}
+For example, the $k$th moments of the factors are
+$(1)_k/(n/2)_k$ and $(n/2)_k/((n+1)/2)_k$,
+where $(b)_k=b(b+1)\cdots(b+k-1)$.
+The moments determine the law on $[0,1]$.
+
+For uniform area on the positive hemisphere the squared normal component has law $\mathrm{Beta}(1/2,(n-1)/2)$.
+Weighting by the normal component gives \eqref{eq:betacos}.
+The law of $e$ is invariant under the stabilizer of $\nu$ in the orthogonal group and is supported on that hemisphere.
+Projection of the hemisphere onto $\nu^\perp$ gives
+$\int\langle e,\nu\rangle_+\dd\sigma(e)=\omega_m$, as required.
+\end{proof}
+
+\subsection{Counting last points on lines}
+For $x\in M$ define $p(x,Q)$ to be the conditional probability in Lemma~\ref{lem:cos}, with $\nu=\nu(x)$, that $x+te\notin K$ for every $t>0$.
+This event is Borel since it suffices to test the distances from the compact segments with $1/i\le t\le i$ to $K$.
+We may set $p=0$ when $q=0$.
+
+\begin{proposition}\label{prop:slice}
+Under the hypothesis $A_x\ge-a\Id$ with $a\ge0$,
+\begin{equation}\label{eq:sliceres}
+ \int_M (H/m+a)\dd A
+ \ge 2\pi\sh_{n-2}(K)+a\frac{n\omega_n}{\omega_m}\sh_m(K).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In a transverse section, $p(x,Q)>0$ implies that the curve through $x$ borders the unbounded complement.
+Indeed a ray from $x$ remains in this complement for all positive times.
+We keep the full curvature integral on the outer curves and the fraction $p(x,Q)$ of their $a/q$ term.
+By nonnegativity on the discarded curves, \eqref{eq:coareasect} gives
+\[
+ \int_M(H/m+a)\dd A
+ \ge 2\pi\sh_{n-2}(K)+a\int_M \E_Q p(x,Q)\dd A(x),
+\]
+where we used coarea again for the second term.
+
+For fixed $e$ let $M_e$ be the set of points of $M$ from which the open ray in direction $e$ misses $K$.
+For almost every $z\in P_{e^\perp}K$ the last point of $K$ on $z+\R e$ is a regular point of the projection of $M$, with positive normal component.
+The area formula gives
+\[
+ \int_{M_e} \langle e,\nu(x)\rangle_+\dd A(x)=b_K(e).
+\]
+By Lemma~\ref{lem:cos} and Fubini's theorem we obtain
+$\int_M \E_Q p(x,Q)\dd A(x)=n\omega_n\sh_m(K)/\omega_m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $B_r(c)$ is an exterior ball tangent at $x$, then $c=x+r\nu(x)$.
+Along a unit speed curve on $M$ with velocity $v$ at $x$, the squared distance to $c$ has a minimum there.
+Its second derivative at $x$ is $2+2r\II_x(v,v)$.
+Hence $A_x\ge-\Id/r$.
+Taking $a=1/r$ in \eqref{eq:sliceres} and using \eqref{eq:shadintro} and $2\pi\omega_{n-2}=n\omega_n$ gives \eqref{eq:main}.
+When $n=2$ the first projection term uses $\sh_0(K)=1$.
+
+A ball attains equality.
+Conversely $1/r>0$, so equality requires $\sh_m(K)=\omega_mR^m$.
+By \cite[Theorem~1.1]{KPP}, a compact set with these mean shadow and volume values contains a closed ball of radius $R$ and the part outside that ball has volume zero.
+Since $K=\overline\Omega$, it equals this closed ball.
+The smooth one-sided boundary condition gives $\Omega=\operatorname{int}K$.
+
+To test a coefficient $\beta<m$, take the annulus $r<|x|<L$ with $L=(1+r^n)^{1/n}$.
+Its volume is $\omega_n$ and it has exterior tangent balls of radius $r$ on both spheres.
+For the integrand $H+\beta/r$, the difference from the unit ball, divided by $n\omega_n$, is
+\[
+ m(L^{n-2}-1)+\frac{\beta}{r}(L^{n-1}-1)
+          +(\beta-m)r^{n-2}.
+\]
+The first two terms are $O(r^{n-1})$ as $r\downarrow0$, so the difference is negative for all sufficiently small $r$.
+\end{proof}

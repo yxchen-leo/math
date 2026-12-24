@@ -1,0 +1,90 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "零指数参数的两层 Cantor 族",
+      "bytes": 4138,
+      "sha256": "820094a852f989a15b42a84babc1131dab2c2b1573289f20acc0f4298ddb35e8"
+    },
+    {
+      "file": "02.md",
+      "title": "有理相位的特征值包含多大的分圆子域",
+      "bytes": 7380,
+      "sha256": "4123aaa4d78a7d8ecddf62d02a9cf2a13bb9075426e201c02ab34625ed63eb83"
+    },
+    {
+      "file": "03.md",
+      "title": "宽度小于五十亿分之一的区间与可计算反例",
+      "bytes": 7632,
+      "sha256": "cc77e449d37ee4c3bcb6868e1f0c04337aa9d6c7f1aff6da05a580e49be45e6f"
+    },
+    {
+      "file": "04.md",
+      "title": "同时选择全部频率与参数，并保持代数无关",
+      "bytes": 6070,
+      "sha256": "b4abb5dadcda5fde23f81171d41e06e2e93da9020fd11ed41e7175119f9c9913"
+    },
+    {
+      "file": "05.md",
+      "title": "全部有理带边的精确分类",
+      "bytes": 4614,
+      "sha256": "a6544cf03a56c9d6a4ea386d69fd908e61092517e6976c2f724a87c037ed89bc"
+    },
+    {
+      "file": "06.md",
+      "title": "有理相位下全部有理特征值，以及有限海森堡图的整数谱",
+      "bytes": 9624,
+      "sha256": "4a2aa9088b66a9b5271b11ad1c6c154169ac7961faee08e6aa0e73e39a0ae7ff"
+    },
+    {
+      "file": "07.md",
+      "title": "固定能量截面与有理带边",
+      "bytes": 14329,
+      "sha256": "ffc8f54c8cdf47a2749c012da0ebaef5a8b0e2881cb6335b6174b6fde2c46535"
+    }
+  ],
+  "images": {
+    "figures/01.png": "1cb570a73b9a20fab1d283c102a84db883f70ce5fb4b0ff32966313715971ea3"
+  },
+  "index": "e55fbcd23efd1ab4da92c5bf1b9f566a148d98696c4eefe47d039fb3e051bdba",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "b822958e5b52b47a0dfb1a7fd3999ed5bb0d0d6a48db926936a2354db95e17b2",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 114765,
+    "imports": [
+      "OMAStatements.S_mo_390971"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "ATTRIBUTION.txt": "604515e3095185178c6bf99e0bcc0a5bec9eb550f50e8b4eb93ccae618971faa",
+      "INDEX.txt": "54c196ee3b2bad1f63720f260162dc502988934f121d76606fdaa895a9d4a396",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/Prior390971.lean": "6c3d31266dd7f747a479702d4c59c7fc3d3c6b68500f19f1ddef5cbd99af1b3e",
+      "lean/CantorParameters.lean": "607d1b96c4c916b80ef5e1befa63583432dfa64ac2c24292ab3ee9a05a4c74a6"
+    }
+  },
+  "computation": {
+    "files": {
+      "conductor.py": "59b13493526c6e82c45d856f7eccc99243b78a2ffd0acfb9f6cebf1c31803ad4",
+      "edge_audit.py": "77efdf20ee3db931d9272fdc8773d1a1ea1e77298667f6e573558a49c86c7884",
+      "edge_ramanujan.py": "03e15d06efd4407aa64f42d299fe2325df7cb9dd8b3f4cd1a9c9013274ffd0f9",
+      "floquet.py": "87eb9f38f5b3cb6d653284a9255f8d61444d1565a23d4b3aedd35b2ac8903970",
+      "floquet_independent.py": "30259e1a2916577862b06f8406552ef4dd53ed784876df79114e25af26c42cd6",
+      "half_period.py": "bda3550a534df2bcbe51ba4339e5c1619951f8833b4c973eabda44108812f3e0",
+      "narrow_interval.py": "102a25d6d7226a724201378b8c96fbedf39c4f088c88d9e1abd9548e1fb992af",
+      "data/conductor.json": "6ed9049620ff4b792a532d85496f84d8423a57f85e91b99ad5acad42354ca170",
+      "data/edge_audit.json": "9d2c92ccad6b3906b6731cefaf3f27df764a26ddf38bfa8aec4b04f1987f9a20",
+      "data/edge_ramanujan.json": "46411a19dfbbefc6e5c2e0bf086d393c1d9b2786140d143ba4737d4afc7f8d57",
+      "data/floquet.json": "3df3ffca1a3dab7e690865dda7a21cb0a29c996b6fa54559881d6cbf4f2dc3cd",
+      "data/floquet_independent.json": "a59f7f1e128aa27f1f2ecc5a3e0a9b3c321a7d8f5b7a7462f8e7983a524141c5",
+      "data/half_period.json": "d3f1115740dbadf337cc37a8bae9e231908fbab508a50845246bee35a9b8044a",
+      "data/narrow_interval.json": "490388dbe23b513c4b80f81acf81455ba8ecdb223a8be3886b75f9e36182b0c2"
+    },
+    "packed": {}
+  },
+  "guide": "1f0d6989f493a85926de7a45c6dae2b1de86e235c2843559e74b4fcd906bcb72"
+}

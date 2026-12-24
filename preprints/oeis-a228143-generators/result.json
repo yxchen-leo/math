@@ -1,0 +1,24 @@
+{
+  "slug": "oeis-a228143-generators",
+  "title": "Two generators for Apéry Hankel matrices",
+  "short_title": "Two generators for Apéry Hankel matrices",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For primes congruent to 11 or 19 modulo 40, two explicit generators over the algebraic closure relate split quaternions to Hankel matrices of Apéry numbers.",
+  "summary_zh": "对 p 模 40 为 11 或 19 的素数，在代数闭包上给出相关分裂四元数的两个具体生成元，联系 Apéry 数的 Hankel 矩阵。",
+  "coverage": "这是归约中的指定子题。父命题和先行恒等式见 xor2k 的证明，合并 PR 的贡献是生成元构造。",
+  "references": {
+    "problem": "OEIS A228143 · R1.H4.R1.H1",
+    "pull_requests": [
+      295475
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a228143-generators/notes/01.md",
+    "materials": "preprints/oeis-a228143-generators/materials.json"
+  }
+}

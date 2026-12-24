@@ -1,0 +1,1078 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Gassmann pairs under nonabelian tensor products},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Gassmann pairs and nonabelian tensor products\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ctr}{\operatorname Z}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\tin}{\otimes}
+\newcommand{\col}[2]{{}^{#1}\!#2}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ol}{\overline}
+\newcommand{\St}{\operatorname{St}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\pd}{\partial}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\cf}{\mathcal F}
+\newcommand{\ordr}{\mathcal R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sln}{\SL_n(q)}
+\newcommand{\psln}{\PSL_n(q)}
+\newcommand{\ben}{\begin{enumerate}}
+\newcommand{\een}{\end{enumerate}}
+\newcommand{\onet}{\mathbf 1}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries GROUP THEORY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} Gassmann pairs under nonabelian\\[2pt]
+tensor products\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+
+\begin{abstract}
+We construct Gassmann pairs using the Brown--Loday tensor product
+of two different groups with mutual conjugation. In a flag example
+inside $\PGL_6(7)$, the mixed image contains two elementary matrix
+directions that the two internal commutator subgroups respectively
+miss. We give a criterion for such directions in general block sizes.
+In the opposite direction, the tensor square can destroy equality
+of class intersections even for two elementwise conjugate embeddings
+of the same finite simple group generating a simple ambient group.
+The orders of the tensor images can have any prescribed integral
+ratio. A further example in dimension six has equal orders and
+identical liftability. A class test in the scalar center distinguishes
+the two mechanisms.
+We give a Lean verification of the abstract tensor and lifting
+arguments and exact computations for the concrete examples.
+\end{abstract}
+
+\section{Questions and conclusions}
+
+Two subgroups $V,W$ of a finite group $G$ form a \emph{Gassmann pair}
+if $|V\cap C|=|W\cap C|$ for every conjugacy class $C$ of $G$.
+The triple $(G,V,W)$ is also called a Gassmann--Sunada triple.
+The question in \cite{MO} asks about constructing such triples by
+tensor products of groups, and about the sense in which such a
+construction could be nontrivial.
+
+Here is our convention. Take normal subgroups $A,B$ of a common
+group acting by conjugation. Suppose $(A,V_A,W_A)$ and $(B,V_B,W_B)$
+are such triples. When the actions restrict to the indicated pairs
+of subgroups, form
+\begin{equation}\label{choice}
+ \left(A\tin B,\ \im(V_A\tin V_B\to A\tin B),\
+                   \im(W_A\tin W_B\to A\tin B)\right).
+\end{equation}
+The symbol $\tin$ denotes the nonabelian tensor product
+\cite{BJR}. The images avoid assuming that this functor preserves
+injections. We treat the square by setting both inputs equal, and
+write $T(G)=G\tin G$.
+
+\head{Three results}
+The example in Section~\ref{sec:example} gives a positive answer to
+the existence question under this convention. Sections~\ref{sec:lift}
+and~\ref{sec:criterion} give a lifting obstruction and a complete
+test for squares of perfect subgroups in perfect groups.
+Sections~\ref{sec:negative}--\ref{sec:equal} give counterexamples. The notion of nontriviality is left unspecified
+in \cite{MO}, so we give explicit tests for it. We make no claim
+that other meanings of group tensor product give the same conclusions.
+\newpage
+\section{The tensor product and its central maps}\label{sec:pair}
+Write $\col{x}{y}=xyx^{-1}$ and $[x,y]=xyx^{-1}y^{-1}$.
+The product $A\tin B$ has symbols $t(a,b)=a\tin b$ and relations
+\begin{align}
+ t(aa',b)&=t(\col{a}{a'},\col{a}{b})\,t(a,b),\label{left}\\
+ t(a,bb')&=t(a,b)\,t(\col{b}{a},\col{b}{b'}).\label{right}
+\end{align}
+We work only with actions arising by conjugation. Any pair of
+subgroups normalizing each other is normal in its join. Thus these
+definitions also apply to the subgroups in \eqref{choice}.
+
+\head{Conjugation rule}
+Expand $t(aa',bb')$ in the two orders and cancel the common
+initial and final factors. This gives
+\[
+ t(a,b)\,t(\col{ba}{a'},\col{ba}{b'})
+    =t(\col{ab}{a'},\col{ab}{b'})\,t(a,b).
+\]
+Consequently conjugation by $t(a,b)$ acts on the two entries
+by $[a,b]$. The commutator map $\pd:t(a,b)\mapsto[a,b]$
+is a homomorphism onto $[A,B]$, by the commutator identities.
+For any product $u$ of symbols and their inverses, conjugation
+by $u$ acts by $\pd(u)$ on the entries. In particular
+$\ker\pd$ is central.
+
+\begin{prop}[Brown--Johnson--Robertson {\cite[Prop.~7, Cor.~1]{BJR}}]\label{uce}
+For a perfect group $G$, $\pd:T(G)\to G$ is the universal
+central extension. For any central extension $\pi:L\to G$ the
+map over $G$ sends $t(x,y)$ to $[\widetilde x,\widetilde y]$ for
+arbitrary lifts. For a homomorphism $f:K\to G$, the image in
+$L$ of $T(K)$ under $T(f)$ followed by this map is
+\[
+ [\,\pi^{-1}(\im f),\ \pi^{-1}(\im f)\,].
+\]
+\end{prop}
+\begin{proof}
+The map $\pd$ is onto by perfectness. In the abelianization of
+$T(G)$ simultaneous conjugation on the entries has no effect, by
+the conjugation rule and surjectivity. By \eqref{left} the symbols
+are then multiplicative in their first variable. Perfectness kills
+them all. Thus $T(G)$ is itself perfect.
+
+The lifted commutator is independent of the lifts because their
+ambiguity is central. It satisfies \eqref{left}--\eqref{right}.
+Two homomorphisms from a perfect group into $L$ agreeing after
+$\pi$ agree on all commutators, hence everywhere. This proves
+universality. Varying both lifted entries gives the displayed image.
+\end{proof}
+
+\head{Perfect lifts}
+If a perfect subgroup $J\le L$ maps onto $\im f$, the image in
+Proposition~\ref{uce} is exactly $J$. Indeed
+$\pi^{-1}(\im f)=J\ker\pi$, whose commutator subgroup is $J$.
+\newpage
+\section{A lifting obstruction}\label{sec:lift}
+A homomorphism $f:K\to G$ \emph{lifts} to $\pi:L\to G$ if
+$\pi\widetilde f=f$ for some homomorphism $\widetilde f:K\to L$.
+
+\begin{thm}\label{obstruction}
+Let $f:K\to G$ and $g:H\to G$ be embeddings of perfect groups.
+Assume every element of $\im T(f)$ is conjugate in $T(G)$ to
+some element of $\im T(g)$. For any central extension $\pi:L\to G$,
+if $g$ lifts, then $f$ lifts.
+
+In particular, equal class intersections of the tensor images in
+a finite tensor square imply simultaneous liftability to every
+central extension of $G$.
+\end{thm}
+\begin{proof}
+Write $c:T(G)\to L$ for the lifted commutator map. Its existence
+does not require $G$ perfect. The diagram commutes,
+\[
+ \pi c T(f)=\pd_G T(f)= f\pd_K,
+\]
+and likewise for $g$, by applying both sides to pure tensors.
+We have the criterion
+\begin{equation}\label{liftcrit}
+ f\ \text{lifts}\quad\Longleftrightarrow\quad
+ \ker\pd_K\subseteq\ker(cT(f)).
+\end{equation}
+In fact a lift gives $cT(f)=\widetilde f\pd_K$ on pure tensors,
+and conversely the kernel containment descends $cT(f)$ to $K$
+because $\pd_K$ is onto.
+
+Take $u\in\ker\pd_K$. By hypothesis $T(f)u$ is conjugate to
+$T(g)v$ for some $v\in T(H)$. Applying $\pd_G$ shows $g\pd_H v=1$,
+so $v\in\ker\pd_H$ by injectivity of $g$. If $g$ lifts, then
+$cT(g)v=1$ by \eqref{liftcrit}. Its conjugate $cT(f)u$ is one as
+well, which proves the theorem.
+\end{proof}
+
+\begin{cor}\label{witness}
+Suppose also that $p:E\to K$ and $j:E\to L$ are homomorphisms
+with $E$ perfect and $\pi j=fp$. If some $z\in\ker p$ satisfies
+$j(z)\ne1$, then $f$ does not lift. In particular, if $g$ lifts,
+some conjugacy class meeting $\im T(f)$ misses $\im T(g)$.
+\end{cor}
+\begin{proof}
+A lift of $f$ would force $j=\widetilde f p$, since both maps agree
+after projection and $E$ is perfect. Evaluating at $z$ gives a
+contradiction.
+\end{proof}
+
+\head{Why the obstruction is stronger than comparing orders}
+In fact $\pi^{-1}(1)\cap c(\im T(f))$ is contained in the analogous
+subgroup for $g$ under the one-sided hypothesis, since all its
+elements are central in $L$. For two-sided coverage the two
+intersections must coincide as subgroups, even when they have
+the same order in advance.
+\newpage
+\section{A complete class-intersection test for squares}\label{sec:criterion}
+
+Let $G$ be finite perfect and put $S=T(G)$, $Z=\ker(\pd:S\to G)$.
+For each perfect subgroup $V_i\le G$ let $D_i$ be the tensor
+image in $S$ and put $B_i=D_i\cap Z$. By Proposition~\ref{uce},
+$D_i=[\pd^{-1}V_i,\pd^{-1}V_i]$ and $\pd D_i=V_i$.
+
+\begin{prop}\label{liftall}
+The inclusions of $V_1,V_2$ into $G$ lift to exactly the same
+central extensions of $G$ if and only if $B_1=B_2$.
+\end{prop}
+\begin{proof}
+Write $f_i$ for the inclusions. Naturality of $\pd$ and
+injectivity of $f_i$ give $B_i=T(f_i)(\ker\pd_{V_i})$.
+For any central extension $\pi:L\to G$ and lifted commutator
+map $c:S\to L$, criterion \eqref{liftcrit} says that $f_i$ lifts
+if and only if $B_i\le\ker c$. For the extension $S/B_j\to G$
+the map $c$ is the quotient map, by universality. Testing both
+$j$ gives the result.
+\end{proof}
+
+\head{Classes above a given class}
+For each class $C$ of $G$ fix $x\in C$ and a lift $X\in S$.
+Write
+\[
+ Z_C=\{z\in Z:zX\ \text{is conjugate to }X\text{ in }S\}.
+\]
+This is a subgroup, since $Z$ acts by multiplication on classes.
+The classes of $S$ above $C$ are precisely the classes of $zX$
+with $z$ running over $Z/Z_C$. Surjectivity of $\pd$ allows
+any lift above $C$ to be conjugated into the fiber over $x$.
+
+Suppose $B_1=B_2=B$. For each $v\in V_i\cap C$ choose a lift
+in $D_i$ and conjugate it in $S$ to $zX$. Record
+\[
+                     \eta_i(v)=z\bmod BZ_C .
+\]
+The choices have no effect. A different lift contributes a factor
+of $B$, and a different conjugation contributes a factor of $Z_C$.
+
+\begin{thm}\label{classtest}
+The tensor images $D_1,D_2$ form a Gassmann pair if and only if
+$B_1=B_2=B$ and, for every class $C$, the two multisets of labels
+$\eta_i(v)$ for $v\in V_i\cap C$ coincide.
+\end{thm}
+
+\begin{proof}
+The classes contained in $Z$ are singletons, forcing equality of
+the $B_i$. Once these agree, the exact formula is
+\[
+ |D_i\cap (zX)^S|=|B\cap Z_C|\,
+    \#\{v\in V_i\cap C:\eta_i(v)=z\bmod BZ_C\}.
+\]
+Indeed multiplying one lift by all of $B$ gives its whole fiber in
+$D_i$. The multipliers landing in the chosen conjugacy class form
+either the empty set or a coset of $B\cap Z_C$.
+\end{proof}
+\newpage
+\head{Computing with characters}
+Equivalently, for every complex character $\chi$ of the finite
+abelian group $Z/(BZ_C)$ one tests
+\[
+ \sum_{v\in V_1\cap C}\chi(\eta_1(v))
+   =\sum_{v\in V_2\cap C}\chi(\eta_2(v)).
+\]
+This is finite Fourier inversion. The trivial character is exactly
+the original class-intersection test. For example, when $BZ_C=Z$
+for every nonidentity class, two perfect Gassmann subgroups with
+common $B$ automatically pass the tensor test. The example in
+Section~\ref{sec:equal} shows that nontrivial characters can matter
+even when both embeddings lift to every central extension.
+
+\begin{cor}\label{coprimecase}
+If $V_1,V_2$ are perfect Gassmann subgroups and
+$\gcd(|V_1|,|Z|)=1$, then $D_1,D_2$ are a Gassmann pair.
+\end{cor}
+\begin{proof}
+Write $V=V_i$, $D=D_i$. For each $v\in V$ take a lift $s_v$.
+The map
+\[
+ a\longmapsto \prod_{v\in V}
+     s_{\pd(a)v}^{-1} a s_v,\qquad \pd^{-1}(V)\longrightarrow Z,
+\]
+is a homomorphism. Each factor is central, and the identity for
+$ab$ follows by inserting $s_{\pd(b)v}$ and reindexing.
+It sends $z\in Z$ to $z^{|V|}$ and kills the derived group $D$.
+Thus $D\cap Z=1$, so $D$ maps isomorphically onto $V$.
+
+For $v\in V$ of order $m$ the lift in $D$ is the unique lift
+of order $m$. Indeed any other is obtained by multiplication by
+$z\in Z$, and $z^m=1$ implies $z=1$. Conjugation preserves this
+uniqueness, so the label is fixed by the class of $v$ alone.
+Theorem~\ref{classtest} applies.
+\end{proof}
+
+\head{Boundary of this argument}
+The scalar order in the center and the orders of elements in the
+input groups need to be distinguished. In particular the two
+exceptional mechanisms below are logically separate. One changes
+the subgroup of the center detected by the tensor image.
+The other leaves this subgroup trivial but selects two different
+classes of lifts of the same element order. The latter is possible
+when the coprimality condition fails.
+\newpage
+\section{Products over a common perfect subgroup}\label{sec:mixed}
+
+Let $A,B,N$ be normal subgroups of an ambient group, with $N$
+perfect, $N\le A\cap B$ and $[A,B]\le N$. Write $R$ for the
+image of $T(N)\to A\tin B$.
+
+\begin{lem}\label{common}
+The subgroup $R$ is normal. The quotient $(A\tin B)/R$ is the
+ordinary tensor product over $\Z$ of the abelianizations of
+$A/N$ and $B/N$. In particular $R=A\tin B$ when $A/N,B/N$
+have coprime finite exponents.
+\end{lem}
+\begin{proof}
+The conjugation rule shows normality. In the quotient use $t$
+again for the symbols. We have $t(n,n')=1$ for $n,n'\in N$.
+By \eqref{right},
+\[
+ t(n,bn')=t(n,b),\qquad
+ t(n,n'b)=t(\col{n'}{n},\col{n'}{b}).
+\]
+The left sides agree after replacing the first $n'$ by
+$b^{-1}n'b$. The element $\col{n'}{b}$ belongs to $bN$. Thus the
+map $n\mapsto t(n,b)$ is unchanged under $N$-conjugation and
+\eqref{left} makes it an antihomomorphism. Its image is abelian by
+the conjugation invariance. Since $N$ is perfect, the map is trivial.
+Swap the variables and invert to obtain $t(a,n)=1$ as well.
+
+Both variables now descend to $A/N$ and $B/N$. In these quotients
+the mutual actions are trivial. In the tensor quotient the
+conjugation rule gives commutativity, since $[A,B]\le N$.
+To see additivity in the first entry, apply \eqref{left} in the
+form $t(a'a,b)=t(a',\col{a}{b})t(a,b)$, by writing
+$a'a=a(a^{-1}a'a)$. For the second entry use the analogous
+rewriting of \eqref{right}. This gives a map from the ordinary
+tensor product onto the quotient. The reverse map sends $t(a,b)$
+to the ordinary tensor of the two abelianized images. It respects
+both relations and the maps are inverse.
+\end{proof}
+
+\head{The central cover used below}
+For $n\ge5$ and a finite field $\F_q$, the standard map
+$\sln\to\psln$ is a universal central extension. Indeed
+$\St_n(\F_q)$ is centrally closed, and
+$K_2(n,\F_q)\cong K_2(\F_q)=1$ by stability and the finite-field
+calculation \cite[III, Prop.~5.5.1, Remark~5.5.2 and Cor.~6.1.1]{W}.
+Thus $\sln=\St_n(\F_q)$ is perfect and centrally closed. The
+recognition criterion \cite[III, Theorem~5.4]{W} applies. We use
+simplicity of $\psln$ and of $\PSL_2(p)$ for $p\ge5$ as in \cite{C}.
+\newpage
+\head{Linear groups}
+Set $P=\PGL_n(q)$, $N=\psln$, $S=\sln$, and $d=\gcd(n,q-1)$.
+The determinant modulo $n$th powers identifies $P/N$ with a cyclic
+group of order $d$. For $r\mid d$ write $A_r$ for the inverse
+image in $P$ of the subgroup of order $r$.
+
+\begin{prop}\label{prodmix}
+For $n\ge5$, $r,s\mid d$ and $e=\gcd(r,s)$, there is an isomorphism
+\[
+ A_r\tin A_s \ \simeq\ S\times C_e
+\]
+whose first component is the commutator of arbitrary general
+linear lifts and whose second component is the ordinary tensor
+of the quotient images in $C_r\tin_{\Z}C_s\simeq C_e$.
+\end{prop}
+\begin{proof}
+Both components respect the two tensor relations. The first
+component has determinant one and is independent of the choice of
+scalar lifts. On $T(N)$ it is precisely the isomorphism to $S$
+from Proposition~\ref{uce} and the standard cover, since lifts may be
+chosen in $S$. Thus $R$ maps isomorphically to $S\times1$. On the
+quotients the second component is the isomorphism of
+Lemma~\ref{common}. This proves both injectivity and surjectivity.
+\end{proof}
+
+\head{The hypotheses have content}
+If $e=1$ the tensor product is perfect and, for $r,s>1$, admits
+no surjection onto either input group. Neither input is perfect,
+as witnessed by the determinant quotient. When $r$ and $s$ are
+coprime and greater than one, the inputs are incomparable subgroups
+of $P$, and the product has larger order than either input.
+Nevertheless it is a central cover of the common subgroup $N$.
+The mixed behavior of the subgroups in \eqref{choice} will be
+important for distinguishing the construction from taking just
+the square of the intersection.
+
+\section{Flags with restrictions on determinants}\label{sec:flag}
+
+We continue with $n\ge5$ and assume $q\ge5$. Let
+$\nn=(n_1,\ldots,n_t)$ be a composition of $n$ with $t\ge2$.
+Use blocks of these sizes. The upper and lower block parabolic
+subgroups of $\GL_n(q)$ consist of the corresponding block
+triangular matrices. Denote their images in $A_r$ after intersection
+with the inverse image of $A_r$ by $P_r^+$ and $P_r^-$.
+
+Let $D_r$ be the inverse image of $A_r/N$ in $\F_q^\times$.
+On either parabolic the ordered determinants of the diagonal
+blocks define a surjection onto
+\[
+ \cD_r =
+ \{(a_1,\ldots,a_t)\in(\F_q^\times)^t:\textstyle\prod_i a_i\in D_r\}
+ \big/\{(\lambda^{n_1},\ldots,\lambda^{n_t}):\lambda\in\F_q^\times\}.
+\]
+\newpage
+Choose any subgroup $B_r\le\cD_r$ surjecting onto
+$A_r/N$ by the total determinant modulo $n$th powers. Denote
+its preimages in $P_r^+,P_r^-$ by $V_r,W_r$. For a second
+index $s$ use the same block sizes with a separately chosen
+$B_s$. Both upper subgroups are normal in the common upper
+parabolic of $P$ by the determinant characters, and likewise
+for the lower subgroups.
+
+\begin{lem}\label{flags}
+The pair $V_r,W_r$ is a Gassmann pair in $A_r$. Each has index
+\[
+ F_{\nn}(q)\,[\cD_r:B_r],\qquad
+ F_{\nn}(q)=\frac{\prod_{j=1}^n(q^j-1)}
+                       {\prod_{i=1}^t\prod_{j=1}^{n_i}(q^j-1)}.
+\]
+Together they generate $A_r$. If $\nn$ differs from its reversal
+the subgroups are nonconjugate.
+\end{lem}
+\begin{proof}
+The number of fixed cosets of $g$ in $G/V$ for finite $G$ is
+\begin{equation}\label{fix}
+ |(G/V)^g|=|C_G(g)|\,|g^G\cap V|/|V|.
+\end{equation}
+Count representatives $h$ with $h^{-1}gh\in V$. Thus equality
+of permutation characters is equivalent to equal class
+intersections.
+
+The map $A_r/V_r\to A_r/P_r^+$ has fibers of size $[\cD_r:B_r]$.
+The base is the set of flags with successive dimensions
+$n_1,\ldots,n_t$. The special linear group is transitive since
+an adapted basis can be adjusted to have determinant one. Counting
+adapted bases gives $F_{\nn}(q)$ flags. For each stable flag all
+or none of its fiber is fixed, by normality in $P_r^+$.
+All are fixed exactly when the successive quotient determinants
+give a tuple in $B_r$. This condition is independent of the
+choice of adapted basis and of the scalar representative of $g$.
+The count is therefore invariant under general linear similarity.
+
+Transpose exchanges the upper and lower tests, preserving the
+ordered block determinants. Explicitly, transpose
+$h^{-1}gh$ and replace the conjugator by $h^{-\tr}$. Every
+matrix is similar to its transpose, by the rational canonical
+form. This proves equality even if the similarity is not in
+$A_r$. The same proof applies in $S$ with no scalar quotient,
+using block determinant tuples of total product one.
+
+The two subgroups together contain the images of all elementary
+matrices, and the determinant condition generates $A_r/N$.
+Finally the proper nonzero invariant subspaces of the upper group
+are exactly the strict initial block sums. For a subspace take
+the last block on which it has a nonzero projection. The upper
+shears give every preceding block and the special linear group
+on the last block gives the whole projection, also for a singleton.
+For the lower group the sums are final. Their dimension lists
+differ unless $\nn$ is its own reversal.
+\end{proof}
+\newpage
+\section{Which elementary directions appear?}\label{sec:directions}
+
+In $S$ let $H^+$ and $H^-$ be the two block triangular groups
+with every diagonal block of determinant one. For adjacent singleton
+blocks $i,i+1$ the ratio $a_i/a_{i+1}$ is a well-defined character
+on both determinant groups. Let $J$ consist of the adjacent
+singleton pairs on which this ratio is identically one on
+\emph{both} $B_r$ and $B_s$.
+
+Define $H^+_J\le H^+$ by requiring the entry from block $i+1$
+to block $i$ to vanish for all $i\in J$. Put $H^-_J=(H^+_J)^{\tr}$.
+They are subgroups since each extra condition requires the induced
+matrix on a two-dimensional flag subquotient to be the identity.
+
+\begin{thm}\label{flagmix}
+Under Proposition~\ref{prodmix} the two images in \eqref{choice} are
+\[
+ H^+_J\times C_e,\qquad H^-_J\times C_e.
+\]
+They form a Gassmann pair, with common index
+\[
+                  F_{\nn}(q)\,(q-1)^{t-1}q^{|J|}.
+\]
+\end{thm}
+\begin{proof}
+For the upper case, a commutator of lifts has determinant one
+in every diagonal block. For $i\in J$ each of the two upper
+groups acts on the indicated two-dimensional subquotient by a
+scalar times an upper unipotent matrix. These matrices commute.
+The mixed commutators therefore have the required zero entries.
+
+Conversely, the special linear groups of the individual blocks
+occur in both subgroups through their projective images.
+For block size at least two they are perfect for $q\ge5$. In
+size two this follows by commuting a diagonal matrix
+$\diag(u,u^{-1})$, $u^2\ne1$, with the two unipotent root groups.
+All these internal commutators have trivial cyclic component.
+
+Write $E_{ij}(a)=I+a e_{ij}$ for an elementary matrix. An allowed
+off-block position with an intermediate block can be realized by
+\begin{equation}\label{elementary}
+          [E_{ik}(a),E_{kj}(1)]=E_{ij}(a)
+\end{equation}
+using that block. For adjacent blocks with one of size at least
+two, choose a second coordinate in that block for $k$. For
+adjacent singletons outside $J$ use a diagonal lift from one input
+whose ratio $\gamma$ differs from one and an elementary matrix
+from the other. The resulting parameter is $(\gamma-1)a$ or its
+negative, hence arbitrary. Each construction uses at least one
+element of determinant one, so the cyclic component is trivial.
+
+These elementary groups generate $H^+_J$. Remove the diagonal
+blocks, then clear the remaining entries in increasing order of
+distance above the diagonal. Clearing a position changes only
+positions of greater distance. The prohibited positions have
+distance one and are zero from the start.
+\newpage
+This proves containment of $H^+_J\times1$ in the image.
+The determinant projections of $V_r,V_s$ are surjective by
+hypothesis. Thus the projection to $C_e$ is also onto. Transpose
+gives the same result in the lower case.
+
+Both restricted groups in $S$ are normal in their respective
+general linear parabolics. Indeed the conditions on the induced
+blocks have determinant one, and the extra two-dimensional
+conditions prescribe the identity operator. Test fixed flags
+and their fibers as in Lemma~\ref{flags}. All these conditions
+are independent of the adapted basis, so transpose and general
+linear similarity again prove equality of class intersections.
+The $t-1$ independent determinants and the $|J|$ missing entries
+give the asserted index. The full cyclic factor acts trivially.
+\end{proof}
+
+\head{Faithfulness and nonconjugacy}
+When $J$ is empty, the invariant-subspace proof in Lemma~\ref{flags}
+applies also to $H^\pm$. Their joint generators include all
+elementary matrices. The kernel of the action of $S$ on $S/H^+$
+is the scalar group of order $\gcd(q-1,n_1,\ldots,n_t)$. Indeed
+an element fixing every flag fixes every subspace of dimension
+$n_1$ and hence every line, by intersecting such subspaces.
+A scalar belongs to $H^+$ exactly when its $n_i$th powers all
+equal one. Thus a sufficient set of conditions for a faithful,
+nonconjugate output is
+\[
+  e=1,\qquad J=\varnothing,\qquad
+  \gcd(q-1,n_1,\ldots,n_t)=1,\qquad
+  \nn\ne(n_t,\ldots,n_1).
+\]
+The group $S$ admits no nontrivial direct decomposition. Two
+commuting direct factors would have commuting normal images in
+the nonabelian simple group $N$. One factor would then be central,
+which is impossible for a nontrivial direct factor of a perfect
+group.
+
+\section{A genuinely mixed example}\label{sec:example}
+
+Take $n=6$, $q=7$, $\nn=(1,1,1,3)$, $r=2$ and $s=3$. Determinant
+itself is well defined in $P$, since $\lambda^6=1$ for every
+nonzero scalar. With $\mu_i$ the order-$i$ subgroup of
+$\F_7^\times$, write
+\[
+  \alpha=a_1/a_2,\qquad \beta=a_2/a_3,\qquad
+  \delta=a_1a_2a_3a_4 .
+\]
+These coordinates identify $\cD_i$ with
+$\mu_6^2\times\mu_i$. One can normalize $a_3$ to one, after
+which the ratios and the total determinant determine the other
+entries uniquely. Use the restrictions
+\[
+ B_2=\mu_2\times\{1\}\times\mu_2,\qquad
+ B_3=\{1\}\times\mu_3\times\mu_3.
+\]
+\newpage
+Here both adjacent ratios are nontrivial on one of the two
+inputs, so $J=\varnothing$. Propositions~\ref{uce} and~\ref{prodmix}
+and Theorem~\ref{flagmix} give
+\[
+ A_2\tin A_3\simeq\SL_6(7),\qquad
+ \im(V_2\tin V_3)=H^+,\qquad
+ \im(W_2\tin W_3)=H^-.
+\]
+All three triples have nonconjugate subgroups, and the two
+subgroups of each generate the indicated ambient group.
+The output action is faithful. Put $[j]_7=(7^j-1)/6$ and
+$F=[6]_7[5]_7[4]_7=21\,968\,803\,200$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Group & Order in units of $|N|$ & Fiber & Coset degree\\
+\midrule
+$A_2$ & 2 & 18 & $395\,438\,457\,600$ \\
+$A_3$ & 3 & 12 & $263\,625\,638\,400$ \\
+$S$ & 6 & 216 & $4\,745\,261\,491\,200$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The internal commutators of lifts from $V_2$ miss position
+$(2,3)$ because on those lifts $g\mapsto g_{23}/g_{33}$ is an
+additive homomorphism. Those from $V_3$ miss $(1,2)$ by the same
+test with $g_{12}/g_{22}$. The mixed commutators recover both
+using respectively $\beta=2$ and $\alpha=-1$. In particular,
+although the \emph{ambient} product is generated by the square of
+the common perfect subgroup, taking the square of $V_2\cap V_3$
+misses both positions in the subgroup image.
+
+\head{A smaller square}
+For comparison consider $G=\PSL_4(3)$, $S_0=\SL_4(3)$ and the
+stabilizers $H,K$ in $S_0$ of $e_1,e_1^*$ respectively. Take their
+images $V,W$ in $G$. The center of $S_0$ has order two, and the
+multiplier of $G$ has order two \cite{Atlas}. Proposition~\ref{uce}
+gives $T(G)\simeq S_0$. The subgroups $H,K$ are perfect by the
+$\SL_3(3)$ block and \eqref{elementary}. Thus the tensor images
+are precisely $H,K$. The degree rises from 40 to 80. The numbers
+of fixed nonzero vectors and covectors agree since
+$\dim\ker(g-I)=\dim\ker(g^{-\tr}-I)$. For the projective actions
+average the counts for $g$ and $-g$. Nonconjugacy follows since
+$K$ preserves no line. The square and the mixed example are also
+given in \cite{Issue}.
+\newpage
+\section{Failure for two copies of a simple group}\label{sec:negative}
+
+\begin{thm}\label{failure}
+For every integer $r\ge2$ there exist finite nonabelian simple
+groups $K,G$ and embeddings $f_0,f_1:K\to G$ such that
+\ben
+\item $f_0(k)$ and $f_1(k)$ are conjugate in $G$ for every $k\in K$,
+\item $\gen{f_0(K),f_1(K)}=G$, and
+\item $|\im T(f_0)|=|K|$ and $|\im T(f_1)|=r|K|$ in $T(G)$.
+\een
+In particular the inputs are nonconjugate and form a Gassmann
+pair. Some conjugacy class of $T(G)$ meeting the second tensor
+image misses the first one.
+\end{thm}
+
+\head{Construction}
+Choose a prime $p\ge5$ with $p\equiv1\bmod r$. Put
+\[
+ E=\SL_r(p),\qquad Z=\ctr(E),\qquad
+ K=E/Z=\PSL_r(p),\qquad m=|K|.
+\]
+Then $E$ is perfect, $Z$ is cyclic of order $r$, $K$ is simple
+and $m\ge60$. Take a prime $q\equiv1\bmod |E|$, an injective
+character $\chi:Z\to\F_q^\times$ and set
+\[
+ L=\SL_m(q),\qquad G=\PSL_m(q),\qquad \pi:L\to G.
+\]
+For the existence of arbitrarily large primes $1\bmod d$, $d>1$,
+take a large integer $a$ divisible by $d$ and by any finite list
+of excluded primes. A prime divisor of the cyclotomic value
+$\Phi_d(a)>1$ divides neither $d$ nor $a$. The polynomial $X^d-1$
+is separable modulo that prime, so $a$ has order exactly $d$
+there. This gives the required congruence.
+
+\head{Two monomial actions}
+Let $P_k$ be the permutation matrix of left multiplication by
+$k$ on $K$. For a section $\sigma:K\to E$ define
+\begin{equation}\label{twist}
+ M_u e_h=\chi\bigl(\sigma(\bar u h)^{-1}u\sigma(h)\bigr)
+                    e_{\bar u h},\qquad u\in E,\quad h\in K,
+\end{equation}
+where bars denote images in $K$. The argument of $\chi$ belongs
+to $Z$. Multiplying two such operators shows $M_u M_v=M_{uv}$
+by cancellation of the middle section values. For $z\in Z$,
+$M_z=\chi(z)I$. Thus $M$ is faithful. Both $P$ and $M$ take
+values in $L$ by perfectness of their domains.
+
+Let $D$ be an invertible matrix to be chosen. Define
+\[
+ f_0(k)=\pi(P_k),\qquad f_1(\bar u)=\pi(D M_u D^{-1}).
+\]
+Both are embeddings, since a scalar matrix has trivial underlying
+permutation. The second definition is independent of the lift $u$.
+\newpage
+\head{Elementwise conjugacy}
+Fix $u\in E$ and set $k=\bar u$, $a=\ord(k)$. Every cycle of
+the underlying permutation has length $a$. On every cycle the
+product of nonzero entries of $M_u$ is $\chi(u^a)$ since
+$M_u^a=\chi(u^a)I$. Choose $c\in\F_q^\times$ satisfying
+\[
+                         c^a\chi(u^a)=1 .
+\]
+Indeed $\ord(u^a)=\ord(u)/a$, so raising the cyclic group of
+order $\ord(u)$ in $\F_q^\times$ to the power $a$ suffices.
+All cycle products of $cM_u$ are one. Rescaling successive
+basis vectors around each cycle conjugates $P_k$ to $cM_u$.
+Moreover $c^m=1$ by taking determinants, hence $cI\in\ker\pi$.
+
+Thus some $J\in\GL_m(q)$ conjugates $P_k$ to $cD M_u D^{-1}$.
+Since $q$ does not divide $a$, one cycle splits as its fixed line
+plus the subspace of coordinate sum zero. Scaling that fixed line
+by $(\det J)^{-1}$ and fixing the complement gives a matrix of
+prescribed determinant commuting with $P_k$. Right multiplication
+by this correction gives a conjugator in $L$. Projection proves
+elementwise conjugacy in $G$, so there are equal class intersections.
+
+\head{The tensor images}
+By Proposition~\ref{uce} and the standard cover,
+$T(G)\simeq L$. The images of $T(f_0)$ and $T(f_1)$ are the
+perfect lifting groups $P(K)$ and $D M(E)D^{-1}$ respectively.
+Their orders are $m$ and $rm$. A nonidentity scalar $\chi(z)I$
+lies in the second image and is itself a central conjugacy class
+disjoint from the first. This is also the obstruction in
+Corollary~\ref{witness}. If the two input subgroups were conjugate,
+their full inverse images and hence their commutator subgroups
+would be conjugate in $L$, contradicting the different orders.
+
+It remains to choose $D$ to ensure joint generation. None of the
+preceding arguments placed any restriction on $D$ beyond
+invertibility.
+
+\section{Forcing generation by one transvection}\label{sec:gen}
+
+In $K$ write $x,y$ for the classes of
+$I+e_{12}$ and $I+e_{21}$ in $E$. Both have order $p$ and their
+displayed lifts have the same order. Write $Y=\gen y$. Choose
+the section in \eqref{twist} on each left orbit $Yh$ by lifting
+one point and extending by successive powers of the chosen lift
+of $y$. Thus $M_{\tilde y}=P_y$.
+\newpage
+\head{A second generator}
+For $r=2$ take $s=y$. Then $x$ and $s$ generate $K$ by
+elementary matrices over the prime field. For $r\ge3$ let $s$
+be the image of the monomial matrix cycling the basis vectors
+in order, with sign on the last image chosen for determinant one.
+Conjugation gives all adjacent elementary matrices along the
+directed cycle, since powers supply all parameters. Iterating
+\eqref{elementary} along simple paths gives every off-diagonal
+position. Thus $\gen{x,s}=K$ again.
+
+\begin{lem}\label{six}
+There exists $v\in K$ such that the following six left $Y$-orbits
+are pairwise disjoint.
+\[
+                  Y,\quad Yx,\quad Yx^2,\quad Yx^3,\quad Yv,\quad Yvs .
+\]
+\end{lem}
+\begin{proof}
+The first four are disjoint since $\gen x\cap Y=1$ and $p\ge5$.
+If $r\ge3$ take $v=x^4$. The fifth orbit is new for the same
+reason. The last one is outside the image of the upper-left
+$\SL_2$ block since $s$ is. For $r=2$ take the image of
+\[
+                     \begin{pmatrix}0&2\\-1/2&0\end{pmatrix}.
+\]
+Left multiplication by $Y$ preserves the first row up to sign.
+The first four rows have form $(1,i)$ with $0\le i\le3$, and
+the last two are $(0,2)$ and $(2,2)$. They are distinct even up
+to sign for every $p\ge5$.
+\end{proof}
+
+Let $\rho$ swap $Yx^2$ with $Yv$ and $Yx^3$ with $Yvs$, preserving
+the power of $y$ on each orbit. Fix the remaining points.
+It commutes with left $y$ and fixes $1,x$. For its permutation
+matrix $R$ put
+\[
+ B_u=R M_u R^{-1},\qquad
+ T_0=E_{1,x}(1),\qquad D=T_0R,\qquad
+ \Gamma=\gen{P(K),\,T_0 B(E)T_0^{-1}}\le L .
+\]
+Here the indices of elementary matrices run through $K$,
+and $1$ denotes the group identity. We prove $\Gamma=L$.
+
+\head{Isolating a single entry}
+We have $B_{\tilde y}=P_y$. For $\epsilon=\pm1$ form
+\[
+ U_\epsilon=T_0 P_{y^\epsilon}T_0^{-1}P_{y^\epsilon}^{-1}
+       = E_{1,x}(1) E_{y^\epsilon,y^\epsilon x}(-1)\ \in\Gamma.
+\]
+In the next commutator only the entries along $1,x,x^2$
+interact:
+\begin{equation}\label{isolate}
+                 [U_1,\ P_x U_{-1}P_x^{-1}]=E_{1,x^2}(1).
+\end{equation}
+\newpage
+Indeed the three label sets
+\[
+ \{1,x,x^2\},\qquad\{y,yx\},\qquad
+                  \{xy^{-1},xy^{-1}x\}
+\]
+are disjoint. In their upper-left two-by-two representatives
+the first set has lower-left entry zero, the second has that
+entry one and upper-left entry one, and the third has upper-left
+entry zero and lower-left entry minus one. This test is unchanged
+by nonzero scalar equivalence. Equation~\eqref{isolate} now
+follows from \eqref{elementary}.
+
+\head{Closing the graph}
+Conjugation by $P_h$ supplies the entries $h\to hx^2$ for every
+$h$. Along each $x$-cycle the step two generates the cycle since
+$p$ is odd. In particular, composing $(p+1)/2$ steps via
+\eqref{elementary} gives $T_0\in\Gamma$. Hence $B(E)\le\Gamma$.
+The underlying permutation of $B_{\tilde x^2}$ sends $(1,x)$
+to $(v,vs)$ by the definition of $\rho$. Conjugating $T_0$ gives
+$E_{v,vs}(b)$ for some $b\ne0$. Since $q$ is prime, powers give
+every field parameter. Translating on the left now supplies
+every entry of the forms
+\[
+                     h\longrightarrow hx,\qquad
+                     h\longrightarrow hs.
+\]
+This directed graph is strongly connected. Indeed $x,s$ generate
+$K$, and inverses are positive powers in a finite group.
+Applying \eqref{elementary} along simple directed paths gives
+every elementary matrix. Thus $\Gamma=L$. Projection to $G$
+proves the remaining claim of Theorem~\ref{failure}.
+\hfill$\square$
+
+\head{A small parameter choice}
+Take $r=2$, $p=5$. Here $K=\PSL_2(5)\simeq A_5$, $E=\SL_2(5)$,
+and $m=60$. One may take $q=13$, smaller than in the uniform
+choice above. Indeed every $a=\ord(k)$ is $1,2,3$ or $5$.
+The only possible values of $\chi(u^a)$ are $1$ and $-1$.
+For odd $a$ use the same sign as $c$. For $a=2$, $5^2=-1$
+in $\F_{13}$. Also $13\nmid a$. These are all the field conditions
+needed in the elementwise-conjugacy step, and the other arguments
+still hold. Thus there are two isomorphic subgroups of
+order 60 in $\PSL_{60}(13)$ that jointly generate this group. Their tensor images in $\SL_{60}(13)$ have
+orders 60 and 120.
+\newpage
+\section{Failure with equal orders and identical liftability}\label{sec:equal}
+
+\begin{thm}\label{equal}
+For every prime $q\ge7$ there are two elementwise conjugate
+embeddings of $A_5$ in $\PSL_6(q)$ whose images together generate
+the group. Both lift to every central extension. Their tensor images
+both have order 60, meet the scalar center trivially, and fail the
+Gassmann condition.
+\end{thm}
+\begin{proof}
+Take $K=\PSL_2(5)\simeq A_5$. Work over $\F_q$. Let $P$ denote
+the permutation representation on the six points of the projective
+line over $\F_5$. Let $U$ be the four-dimensional augmentation
+subspace in the permutation representation on five letters, and
+let $W=\bigwedge^2 U$. Both six-dimensional representations have
+determinant one by perfectness. Both projective images are faithful
+by simplicity and the eigenvalues below.
+
+\head{Classes and scalar factors}
+The possible nonidentity orders are 2, 3 and 5. In the six-point
+action an involution is a double transposition, by evenness. An
+element of order three has no fixed point since a point stabilizer
+has order ten. A five-cycle fixes just one point. Hence the cycle
+types are $1^2 2^2$, $3^2$, $1\,5$. The eigenvalues of $W$ are
+the six pairwise products of the four eigenvalues on $U$.
+With $\omega,\zeta$ of orders three and five, the calculation
+over an algebraic closure is as follows. Superscripts in parentheses
+are multiplicities.
+\[
+\begin{array}{c|c|c}
+  \ord(h)& U(h)&W(h)\\ \hline
+ 2&1^{(2)},(-1)^{(2)}&1^{(2)},(-1)^{(4)}\\
+ 3&1^{(2)},\omega,\omega^2&1^{(2)},\omega^{(2)},(\omega^2)^{(2)}\\
+ 5&\zeta,\zeta^2,\zeta^3,\zeta^4&1^{(2)},\zeta,\zeta^2,\zeta^3,\zeta^4
+\end{array}
+\]
+Thus $P(h)$ is similar to $W(h)$ except at the involutions, where
+it is similar to $-W(h)$. All matrices are semisimple because
+$q>5$. Equal characteristic polynomials give similarity already
+over $\F_q$ by rational canonical form. As before one adjusts the
+conjugator to determinant one by scaling a fixed line of a cycle
+of $P(h)$. The sign is a scalar of determinant one, so this proves
+elementwise projective conjugacy, also after fixed conjugation
+of the whole second representation.
+
+Both embeddings lift to $S=\SL_6(q)$. As $S$ is the universal
+central extension, composition gives a lift to any other central
+extension. Their tensor images are the two order-60 groups of
+linear lifts by Proposition~\ref{uce}. They intersect the scalar
+center trivially by projective faithfulness. The traces of
+involutions are $2$ in the first and $-2$ in the second.
+These are different in $\F_q$, so no involution of one tensor
+image is conjugate to any involution of the other.
+\newpage
+\head{Joint generation}
+Label the six projective points by $0,1,2,3,4,5$ with $5=\infty$.
+The elements
+\[
+ y=\begin{pmatrix}1&3\\4&3\end{pmatrix},\qquad
+ g=\begin{pmatrix}1&0\\1&1\end{pmatrix}
+ \quad\text{over }\F_5
+\]
+act as $(0\,1\,2)(3\,5\,4)$ and $(1\,3\,2\,4\,5)$ respectively.
+Choose $R$ with $R W(y)R^{-1}=P(y)$, possible by the order-three
+calculation. Put $T_0=E_{04}(1)$ and take the linear groups
+\[
+            P(K),\qquad D W(K)D^{-1},\qquad D=T_0 R.
+\]
+Their join contains
+\[
+ a=T_0 P(y)T_0^{-1}P(y)^{-1}=E_{04}(1)E_{13}(-1),\qquad
+ b=P(g)aP(g)^{-1}=E_{05}(1)E_{32}(-1).
+\]
+Only the second terms interact in the commutator. Thus
+\[
+                            [a,b]=E_{12}(1).
+\]
+The action of $K$ on the six letters is doubly transitive.
+For instance, the stabilizer of infinity contains all translations
+of $\F_5$. Hence conjugation by $P(K)$ gives every ordered
+off-diagonal position. Powers give all parameters in the prime
+field $\F_q$. The join is $\SL_6(q)$ and its projective image is
+all of $\PSL_6(q)$.
+\end{proof}
+
+\head{The class test in this example}
+Take the class of a projected involution. In the label notation
+of Theorem~\ref{classtest} set $X=P(h)$ for such an involution.
+The trace of $X$ is nonzero, so $zX$ can be conjugate to $X$ for a
+scalar $z$ only when $z=1$. Thus $Z_C=1$. Each copy of $A_5$
+has fifteen involutions, all conjugate within that copy. The first
+label multiset consists of fifteen copies of $1$ and the second
+of fifteen copies of $-1$. Any character distinguishing these
+scalars detects the failure.
+
+\head{Numerical instance}
+For $q=7$ the script \texttt{equal\_orders.py} builds the
+five-letter action by conjugation on the five distinct
+centralizers of involutions in $K$. The action is nontrivial
+and thus injective by simplicity. Its image is $A_5$ by
+perfectness and order. The script checks 7,200 multiplication
+identities and constructs a determinant-one conjugator modulo
+scalars for each of the 60 elements. It verifies the displayed
+commutator, all 30 off-diagonal positions, both trivial scalar
+intersections and the two involution traces $2$ and $5$ in
+$\F_7$.
+\newpage
+\section{Verification and scope}\label{sec:verify}
+
+\head{Lean}
+The accompanying project uses Lean 4.33.1. The nonabelian product
+is defined as a presented group with precisely the two relations
+\eqref{left} and \eqref{right} on the generators indexed by
+$A\times B$. The following list specifies what was checked.
+
+\begin{center}
+\begin{tabular}{@{}l p{0.68\linewidth}@{}}
+\toprule
+Module & Scope\\
+\midrule
+\texttt{MixedTensor} & Interchange and conjugation identities,
+perfection argument killing the mixed terms, and the surjectivity
+part of Lemma~\ref{common} for coprime exponents.\\[3pt]
+\texttt{TensorSquare} & Centrality of the kernel, perfectness,
+universal property and subgroup image in Proposition~\ref{uce}.
+Recognition by a splitting condition.\\[3pt]
+\texttt{MixedCover} & Identification of the mixed product with
+a given perfect central cover of the common subgroup, assuming
+the indicated compatibility, splitting and coprime exponent
+hypotheses.\\[3pt]
+\texttt{ClassLifting} & Theorem~\ref{obstruction},
+Corollary~\ref{witness} and the implication from the embedding
+and central-extension hypotheses to a Gassmann pair whose tensor
+images fail the class test.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The umbrella module \texttt{SunadaTensor} passed
+\texttt{leanchecker --fresh}. The printed axiom lists contain
+only propositional extensionality, classical choice and quotient
+soundness. The applications to special linear groups, the
+calculation of the multiplier, the flag and generation arguments
+and the prescribed ratio for all $r$ are mathematical proofs on
+paper. The project does not assert an unconditional formalization
+of all these applications.
+
+\head{Exact checks}
+The standard-library script \texttt{flags.py} checks all 1,296
+block determinant tuples in the mixed example, their 216 classes
+modulo scalars, both indices and mixed commutators for all six
+nonzero field parameters at each of 18 upper elementary positions.
+It does not iterate over the ambient group.
+
+For the $A_5$ example, \texttt{failure.py} constructs the signed
+and ordinary monomial actions, checks their multiplication tables,
+builds all 60 determinant-one conjugators over $\F_{13}$ after
+scalar correction, and checks \eqref{isolate} as an actual matrix
+identity. It recovers $T_0$ and verifies that all $60\cdot59$ ordered
+pairs of distinct vertices are reachable. The directed diameter
+for the stated generators is six.
+
+For the smaller square, \texttt{sunada.c} enumerates the
+$12\,130\,560$ matrices of $\SL_4(3)$, independently checking
+the vector and covector counts. These tests complement the proofs
+and do not rely on floating-point approximations.
+\newpage
+\section*{Context and sources}
+Question \cite{MO} does not specify mutual actions, a tensor
+product convention, or an exhaustive definition of triviality.
+Our examples involve central covers, so excluding all such
+constructions would change the scope of the question.
+The formal statement reviewed at \cite{LTS} uses the external
+tensor product of permutation representations, whose ambient
+group is a direct product. The results here concern a different
+operation.
+
+The original square and the two-input example were submitted as
+a mathematical answer and an addendum to \cite{Issue}. The present
+draft adds the general flag calculation and the lifting obstruction,
+the class-intersection criterion, the unbounded ratios and the
+equal-order example. These broader results are for independent
+review. Research, formalization and writing used
+\texttt{gpt-6.3-astra}. No priority claim, peer review, or platform
+acceptance is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+THC, \href{https://mathoverflow.net/questions/275369}
+{Isospectrality, Gassmann--Sunada triples, and tensor products},
+MathOverflow, question 275369, 13 July 2017.
+\bibitem{BJR}
+R. Brown, D. L. Johnson and E. F. Robertson,
+\href{https://www.groupoids.org.uk/pdffiles/non-abel-tensor.pdf}
+{Some computations of non-abelian tensor products of groups},
+J. Algebra \textbf{111} (1987), 177--202.
+See in particular p.~182 and the references therein to
+the work of Brown and Loday.
+\bibitem{W}
+C. A. Weibel, \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.III.pdf}
+{The $K$-book, Chapter III}, \S5, pp.~37--38 and \S6, p.~48
+in the online chapter. See also the published volume, Graduate
+Studies in Mathematics \textbf{145}, AMS, 2013.
+\bibitem{C}
+K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf}
+{Simplicity of $\PSL_n(F)$}, expository notes.
+\bibitem{Atlas}
+ATLAS of Finite Group Representations,
+\href{https://brauer.maths.qmul.ac.uk/Atlas/lin/L43/}
+{Linear group $L_4(3)$}, order and Schur multiplier.
+\bibitem{LTS}
+Left to Solve,
+\href{https://lefttosolve.com/p/mo-275369}{statement review for MO 275369}
+and \href{https://lefttosolve.com/p/mo-275369/agent.txt}{agent brief}.
+\bibitem{Issue}
+\texttt{yxchen-leo}, \href{https://github.com/lefttosolve2/open-math-agents/issues/304773}
+{A Gassmann--Sunada triple from the Brown--Loday tensor square}
+and \href{https://github.com/lefttosolve2/open-math-agents/issues/304773\#issuecomment-7796625043}
+{a mixed product in which both factors matter},
+Left to Solve, issue 304773, 17 December 2026.
+\end{thebibliography}
+\end{document}

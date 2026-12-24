@@ -1,0 +1,24 @@
+{
+  "slug": "logarithmic-cosine-degrees",
+  "title": "Degrees in a logarithmic cosine problem",
+  "short_title": "Degrees in a logarithmic cosine problem",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "At the prescribed level and for prime n ≥ 5, the algebraic degree in the logarithmic cosine problem is at least three quarters of the multiplicative order of 2 modulo n.",
+  "summary_zh": "在指定积分水平上，对每个素数 n ≥ 5，目标代数次数至少是 2 模 n 的乘法阶的四分之三。另讨论固定下标而改变目标时的有限例外。",
+  "coverage": "最后的算术步骤有 Lean 核验。所有奇数下标的精确次数仍未解决。",
+  "references": {
+    "problem": "MO 514686"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/logarithmic-cosine-degrees/paper.pdf",
+    "local_source": "preprints/logarithmic-cosine-degrees/tex/CosineDegree.tex",
+    "pages": 8,
+    "paper_sha256": "fd17fc60e04a1598b621507a275a3c986b0d394da32172103869ad7712beeab5",
+    "materials": "preprints/logarithmic-cosine-degrees/materials.json"
+  }
+}

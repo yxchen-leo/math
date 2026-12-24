@@ -1,0 +1,57 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO 94143 的最优对数下界",
+      "bytes": 10046,
+      "sha256": "96439a11d4d907a1335e7d0b07372e85638c5966f78d78658f06abad4ac4b2d6"
+    },
+    {
+      "file": "02.md",
+      "title": "MO94143 的最优常数和振荡",
+      "bytes": 3434,
+      "sha256": "0b4b84b2b083bd350e9506fdffe27ee06917f8ea6e897ac1888f562861cf0589"
+    },
+    {
+      "file": "03.md",
+      "title": "只用四个相邻乘积的统一下界",
+      "bytes": 2145,
+      "sha256": "198a1f3befc1b7c1dbc745112a46079fa40e06bcecb7dfc0f9a807e2ac3a7c41"
+    },
+    {
+      "file": "04.md",
+      "title": "MO94143 的最优常数和上极限各有 20 位小数得到严格核验",
+      "bytes": 4321,
+      "sha256": "59a735148fb54c7b767b0d17b7aa9e6a7e2d9663c707d7c8eb487fafbd815cf7"
+    }
+  ],
+  "index": "9ef003e4874f12c5d3f3b5b5a8eb79c82128849c92069298545a55d220684ddd",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "177dc11ebf9d00ed3fd1608d2bf78156abe27f8769b08fac25b131fdc10f6b64",
+    "lean": 4,
+    "module_headers": 0,
+    "bytes": 32396,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "AllIntegers.lean": "aa660307a674cbd8842111afc431522fa7c1e830a99845ce2a4c68f879c0078a",
+      "DyadicProfile.lean": "8dd68d883f6ff484289650648e809ca6d0f256ecbd2d2286440d33d69926d576",
+      "INDEX.txt": "b27b758b816b23e33e2fe2bb6e04ea724c1bdf3509b8caee67d7211b8b77fe7b",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MO94143.lean": "572f002428e63dd7b6e0839e6964f609458ad110b2805536d6c736925f9163b8",
+      "ProfileDigits.lean": "0a17692e565ed223801e3d68cb628db994f53be59c59506c86ba37fb7f43113c",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "certify.py": "86c31372d0cac8aa54c9c89b846cff7c44d8036e147aca97d4c83fc00425365f"
+    },
+    "packed": {}
+  },
+  "guide": "cc62799c33f2ade1a5d5f370a30855aca23af2dff502a75fe5c5d9739d1b5072"
+}

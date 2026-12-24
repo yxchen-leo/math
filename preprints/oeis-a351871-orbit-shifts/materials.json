@@ -1,0 +1,332 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A351871 的正整数轨道、等差平移与有限判据",
+      "bytes": 31128,
+      "sha256": "7b8080b782fc07a5769ce6558703a5f49c0eaaaae0c24914744e33ebf9ce6e82"
+    },
+    {
+      "file": "02.md",
+      "title": "A351871 · 正整数轨道与等差平移",
+      "bytes": 1837,
+      "sha256": "51920c332e3254afd1a47983fb1a17d5ce898b5baead6e1097e9dd243d74da6e"
+    },
+    {
+      "file": "03.md",
+      "title": "混合轨道的公因数乘积和固定起点的定量改进",
+      "bytes": 10890,
+      "sha256": "e68f1a3904b4bb59c9741e1f0907dacd089b434bf1170f442d414929c7f9e793"
+    },
+    {
+      "file": "04.md",
+      "title": "A351871　整条等差族共享一串公因数时会怎样",
+      "bytes": 27954,
+      "sha256": "5608534a0aa1ea806cf1de1f6d03c350cd08c3f9b55149611cea532bcb7c65da"
+    },
+    {
+      "file": "05.md",
+      "title": "A351871　初值等差族的有限判定",
+      "bytes": 15151,
+      "sha256": "1743447fce70d9e83412eb8de906351172ac64dc96e5c9c3bc97f9b89b7a48e9"
+    },
+    {
+      "file": "06.md",
+      "title": "平移反例的原始步长必须包含哪些素数",
+      "bytes": 10112,
+      "sha256": "ad7f6c7177c65df6b8d015a9fc61a66f5cfd8afd18786c7046b5053291558704"
+    },
+    {
+      "file": "07.md",
+      "title": "A351871.R1.H2.R3.H2　原步长、首尾公因数与有效高度界",
+      "bytes": 15768,
+      "sha256": "0cfe81da161952c19ab4bc3c41f679d565d55e0a3b6f8944210f9258fd0adb28"
+    },
+    {
+      "file": "08.md",
+      "title": "A351871：四个标记点与整圈增量的多项式界",
+      "bytes": 14832,
+      "sha256": "1900812aaf92f04a1bfb7f04b67b8d04b20867c574eefd46aa3cc1fe2e338457"
+    },
+    {
+      "file": "09.md",
+      "title": "A351871　从周期性的因子选择找到反复出现的固定大公因数",
+      "bytes": 16511,
+      "sha256": "c6eb807a7a2ef8c891221b0d3eca7379e21032ef64049c77cd35c5d2e82bfd5a"
+    },
+    {
+      "file": "10.md",
+      "title": "A351871：从固定素数集到限制素因子的个数",
+      "bytes": 13884,
+      "sha256": "b27e089992ed73e958ae6d815291ae28770286f1971277331ad697ee722bf7c2"
+    },
+    {
+      "file": "11.md",
+      "title": "混合轨道的最优有限区间增长率",
+      "bytes": 12807,
+      "sha256": "0eb85d80ca83332c0fc367e50c12903a11dbb5802b29ed366da354c491bc1643"
+    },
+    {
+      "file": "12.md",
+      "title": "奇数轨道中的互素模式与临界值 17",
+      "bytes": 22256,
+      "sha256": "c9f2234d6b4acff9e026f11404300b65af77543cc8a50eea50f88d695d54f9f1"
+    },
+    {
+      "file": "13.md",
+      "title": "A351871 的整圈高度与公因数",
+      "bytes": 18681,
+      "sha256": "a2beee738b1d6b82c457772e9877bd3e1bfcc1bf84e99c1afa8468c698e6073c"
+    },
+    {
+      "file": "14.md",
+      "title": "从最后一步倒推，原始步长若无平方因子则至少为 2310",
+      "bytes": 7850,
+      "sha256": "6e486c8527970612f20f04f890cd809f7bc70141533f225d7eb9253a3d48a810"
+    },
+    {
+      "file": "15.md",
+      "title": "只限制普通位置，也能判定混合等差漂移",
+      "bytes": 11882,
+      "sha256": "8029665bfb07933aac62b9e1733c0bcb81f47d88aba62a0cd6dd556cbb179194"
+    },
+    {
+      "file": "16.md",
+      "title": "A351871 的小最小值、全周期判据与有限排除",
+      "bytes": 15091,
+      "sha256": "915e4fb32486041eb0eedc92689ffea01772bf026340bbb7195581fac79e34b5"
+    },
+    {
+      "file": "17.md",
+      "title": "固定素数集上的等差漂移和周期数据",
+      "bytes": 14159,
+      "sha256": "1a3a798faefe1e0a6681fa475def019265fc9753bc944697d862ce80e4d0af50"
+    },
+    {
+      "file": "18.md",
+      "title": "从公因数短字到线性稀疏性",
+      "bytes": 22681,
+      "sha256": "411dfddc108eaf912a2420c018c0d4ee4ffe1358d2b7575f084486e042da9b40"
+    },
+    {
+      "file": "19.md",
+      "title": "A351871　等差列的有限判据与整圈位移的素因子",
+      "bytes": 11725,
+      "sha256": "7aa77237df6c9cf1f763fbcf16427e07139c82358018a094aa95c3272146df17"
+    },
+    {
+      "file": "20.md",
+      "title": "A351871 的等差初值族，五次检查与最优的 23×9 矩形",
+      "bytes": 19582,
+      "sha256": "f848939029bc30be42a83ef050b3fce485e5a7495e4f124a9db2af6947446ced"
+    },
+    {
+      "file": "21.md",
+      "title": "连续指定最大公因数需要多大的初值",
+      "bytes": 13702,
+      "sha256": "77733e648a5d569b82b764c00b46e4e9da1a0d7919569ce1df020bd8c3a1f02b"
+    },
+    {
+      "file": "22.md",
+      "title": "有界权重的两个齐次判据",
+      "bytes": 5914,
+      "sha256": "b7f4a6ec6376be2270540ad35be722f592d314b461e3953c9de8fae42ed6d0b9"
+    },
+    {
+      "file": "23.md",
+      "title": "OEIS A351871 的奇偶轨道猜想",
+      "bytes": 8135,
+      "sha256": "ce40e0e81fc75147787a6deb0a96aa9dd1c534af5ac397bf32de2bce9291d834"
+    },
+    {
+      "file": "24.md",
+      "title": "混合公因数字与等差漂移候选直线的稀疏性",
+      "bytes": 7987,
+      "sha256": "ad37925ee0468caf30e28e07c4d86de076a2595a492f2cea855bcbe67dd86b32"
+    },
+    {
+      "file": "25.md",
+      "title": "共用一组素数的方程能有多少种增长指数",
+      "bytes": 11015,
+      "sha256": "b3089bec8afeca8f94ef60fd67a11499107cd5a99a81cadd8b0f911e4a6f8e23"
+    },
+    {
+      "file": "26.md",
+      "title": "去掉小高度因子以后是否还能有不可数种解",
+      "bytes": 7145,
+      "sha256": "068b01fed6710b298db3c8a7197c2498ec0110cc9fc331ffd0e3480de6521279"
+    },
+    {
+      "file": "27.md",
+      "title": "A351871 混合等差漂移的次幂高度界",
+      "bytes": 12202,
+      "sha256": "6c586dc6478017566c9948efb7ed3bf36076f5e3f533fd5a8a77a46195e1428f"
+    },
+    {
+      "file": "28.md",
+      "title": "A351871 的非零等差漂移能否只用有限个素因子",
+      "bytes": 22680,
+      "sha256": "d9daf239b6818a50a8d050cec5226d74335efdc09177f3427c65bad881cc6c75"
+    }
+  ],
+  "index": "ec8514c18236657c6f36d89c3f1ddfde7019a149e71bd9ca405af1360a98c95a",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "54a6a9180367ffeef6d744b11a9288dfc97e037f9a45d3638bed025e464ce149",
+    "lean": 93,
+    "module_headers": 0,
+    "bytes": 374721,
+    "imports": [
+      "OAI.NumberTheory.ABC.Effective.Main",
+      "OMAReductions.R_oeis_a351871_R1",
+      "OMAReductions.R_oeis_a351871_R1_H2_R1",
+      "OMAReductions.R_oeis_a351871_R1_H2_R3",
+      "OMAStatements.S_oeis_a351871"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A351871Alphabet.lean": "0c66e1b8e75f40bba550dbb9a03bbd6c70b53c1893461cb4757d4f93d7339e05",
+      "A351871Anchor.lean": "82201e58b73072ce5647cefd1d513ea27969b65054c698fa03d65c56ee86c836",
+      "A351871Back.lean": "027dbdb86019f507d6f8b8f97e9326ff5e503fa8f00c3f30f9087ad8700ff46c",
+      "A351871Beacon.lean": "211d9b3644734ce1885361d10818f37f674538c3d4c9cb1cbd92a8ea445bae66",
+      "A351871Blocks.lean": "dc48e0a66cdfc3d6e467cbbd4fbf548e1f482ebad207b424a9ac190c809e0a08",
+      "A351871Bound.lean": "a1e9e427135cb44c1c09916483fc5021a186b88d3ace15ffd3e3c1ffda933685",
+      "A351871BoxCheck.lean": "6857d7720cb1c52b0bf59ec170d6dadf43f75090145e30f7302c443b3c4f7b57",
+      "A351871Coprime.lean": "372ab02e71aae188dd3e918db68c86306e73c748b0ea0f81ef5a5e7a17318c2b",
+      "A351871Count.lean": "bfdbaa488532f73b6421866af033926ab77ecb304f6b080c3df7ddfe621f0b2a",
+      "A351871Decision.lean": "dab99e4272071e2589be733457e92070224afa1b3bdf303cae9d3fb8221e67e8",
+      "A351871Delay.lean": "06e4dd74ae93abad8e9322589d8aa965d35b6fc6cba5a78eb1b1816b58d8dd31",
+      "A351871Depth.lean": "b6cf9c4fda72ce3c3d7bf0db0c8697ef0c86ee652e0b540569089bb01df6abe9",
+      "A351871Distinct.lean": "d91031a1b4bed093b6f932519efddf1a9d778c328d1cda50b689752b5301c765",
+      "A351871Drift.lean": "f0c78dda45b37bf401ecde051e087f591e8f35ee57dfe20c3ccbb4aca093229b",
+      "A351871Dyadic.lean": "74a63d1edfbc243ac32d313d2db1ac53d733f3386e4e911f0977bad6e647f601",
+      "A351871Effective.lean": "185cf6e7e49c0e5787c7abcb7f8c685d2637909c8f972a55b0f9b21fdd207a8e",
+      "A351871EffectiveRay.lean": "6267c00bb5fdf0f6564b75ad1b4fb30bee6a72629bc49aa4c1880e805cea6cfa",
+      "A351871Envelope.lean": "6a7310d851bc151481437dcbf8ff03f40c8b14a6dce72151570d9bdfe4f09be0",
+      "A351871Examples.lean": "2fab7faa6e7b084a1724371c9c3508f37e4c05d72967de4a1760f67736f9b036",
+      "A351871Excess.lean": "2274ef60978f9502f9b742872677aa10272fdef406807b9470c08bcf48acec69",
+      "A351871FactorOrder.lean": "46a908d4b2a5baa60d365f2d403f226eb3ddd7de3a69c05869fe4a6f25754801",
+      "A351871Factors.lean": "d703cd377eecebb1ac49210c67a74263dd4034a39e5b7f2491864eead86aba66",
+      "A351871Family.lean": "5d5c102298c93348d5a4c93e3ea7948203fbe7d185d98fd21869935bf1a44c0a",
+      "A351871Fine.lean": "e846f434927b9ff89a2c4532d04013f6d2404906979d0c5e771260d5abe15f65",
+      "A351871Five.lean": "2f723690260247ea778a63624edbe7c039ff3d203abd5eb3663ec04be45c4b06",
+      "A351871Fourth.lean": "526b7ee68e030c61612089e6ab3b5884402216aaf09735c460a43cbbd73bb5a1",
+      "A351871Gate.lean": "4cc19e674a4da63f3a49bd161933136d217b1f2b76ed415c47d4e42b68b3b47b",
+      "A351871Geometry.lean": "915bd3eae5ea054f347248a5df9212495d35ac9c886399064f5ead79763d78eb",
+      "A351871Growth.lean": "e9e95dd24720efb77719672d84befe816aaaaddab521ad49d2b3aa2fbd23231e",
+      "A351871Guard.lean": "3fdc77d04649139029ac598e0272a3ca7a37d6971173592b545326f251e98f47",
+      "A351871Interval.lean": "7f3b5aa1091f38eca3847b17ec2ccee420cbb37a8ab4d5a43deb3e3cddff6652",
+      "A351871Laps.lean": "e2078d12a8987db71591ddd5229f555bd659141f95e4de2fc495520fd76b7a8c",
+      "A351871Lines.lean": "8afb26876931f371ebd9e2950d475147410840596e18259313b4f209cb362001",
+      "A351871LowWords.lean": "25cf3d67a05fb7d79ee24d87f9cbdad4e3e64825d96bd55e70f7e61ece847b26",
+      "A351871Many.lean": "cf869dfb7921567fc5f77c79b2734b75077c1defb3238c55407aba5de56267a7",
+      "A351871Minimum.lean": "932446eda7f40309cad917ddfda7135e2590a3f663e86680c9e24fdc0bf5ade6",
+      "A351871ModThree.lean": "6e74449dd78069a825bdd0ceb71c3b75139c39944ad19499d8215908a9586ba9",
+      "A351871Moving.lean": "54a0da49ae1c700649e075b69609ef484c9379597881e8471e9114aac471aa00",
+      "A351871OddDensity.lean": "8042882e2b267ada538dc231814c01e1143f6e5ea75900deb0a9bc48069bca55",
+      "A351871OddRepeat.lean": "88c8627243397387f497226ecf438e85c30e828b9046748b1c2decf13cad767b",
+      "A351871OddRuns.lean": "3e20c1e3f9e789415f7d0a0a82a7a01d8771324f24e1d9fb6b8d29c83cd1c24d",
+      "A351871OddThreshold.lean": "91701478218d2b9e7bcf73d9c18884515bd0832e43de75e6f521b3d2a51e01af",
+      "A351871OddWindow.lean": "c9bcfd5474c386b88b1b45850828fd490289c3703a8d676cf5ddaf34579cd43d",
+      "A351871Optimal.lean": "6f87db394f81842f5170728f0d8643940a8086a097dd7dba774e0fad6be3504e",
+      "A351871Oracle.lean": "38d41368f6683ff5c3f31d7c44fd373fdaff9e293f6561b167cb0f832649243c",
+      "A351871Pace.lean": "643693d35b4291d78aa3deb556f164a77e7215166454659891719712cb1848b8",
+      "A351871Parity.lean": "b00c037023d9e0ec721310b3d4ee96187ed7909e34fc6993cb0bcfca936eefb2",
+      "A351871Pattern.lean": "c688633262a97a44a0edb96748d1938458233b0ecd5685087c3ff35212d2dafd",
+      "A351871Persistent.lean": "35be1fd1bf5b48ad5c5df0626091e07664cfff586e814f0d8c647ad5c0610011",
+      "A351871PhaseCount.lean": "c6a7a9100a93a23b97f25cbc882dc77ce52597bd3202067354440a3175adbbf3",
+      "A351871Power.lean": "37bd3c9226f203f3b032923c1d4c55c584656d2a3b8a736b6788f41fbcaae6b2",
+      "A351871Primitive.lean": "76f1f24885090a6eb16ecea30ca9931c217e6bc69f672fb8d42c36b4dd954b78",
+      "A351871Product.lean": "fbc9a15da0c5657129db340dd208605788b903585359355e5c2c96e531e95d29",
+      "A351871RayBoundary.lean": "074c392b8343beab7dee8b5519a133e5698f9a40b499daf47a2af3159ce2f422",
+      "A351871RayBudget.lean": "7752db583e3c4049cd249d6bbce945b2f6228c055e2bc10d28c39fcb6513b0bc",
+      "A351871RayCriterion.lean": "a77b4786bfd96a43372ff78910e3ad64b22036f88085b23e240f262f8b3e8e25",
+      "A351871RayDivisors.lean": "1a6d53d8e3110edb5acbb70053b76fd0888d26fc3237be32c5163b77f20df3d5",
+      "A351871RayExit.lean": "11d6c210fad8f72244185d984b61ab44920e153882255313b4d12a8950e86bed",
+      "A351871RayHeight.lean": "c1a360460694ea81a8981b41554fc3e74a2fc2fe2d17cbbfb32ddd979dc8e305",
+      "A351871RayPair.lean": "8acc65ee2fa6e99863c4b877524ae77de6ee044e314b1b4c1f6febbd143a33e2",
+      "A351871RayReduction.lean": "bf60094f7f36d4d4929d8b3782c3fae5a0e0cb2bb4ede0210fb27d1cdbd6e0f4",
+      "A351871RaySquares.lean": "e25f848efd15cf39878d3b903179e1956915a9c6d1968ee565c069fb2f07a339",
+      "A351871RaySupport.lean": "42605c0d81a41c04063700f1c7052eb7eb0b83af662bf5e3a31db84fe85e1387",
+      "A351871Rays.lean": "5ca696b4ed265dbc10c252956d741932f253ee32798fa291ff2e2a830b2fa316",
+      "A351871Rectangle.lean": "3190776c66ae87ab3ef98054ac0f58665ba2475ae4936a007895e8ef0dbebe96",
+      "A351871Residue.lean": "2dfdc280dadf72e42b4be96907e4c60e199b62d4e67a7f83d4d268cdf4d1c74d",
+      "A351871Retreat.lean": "67fd3422fab610cd9badb2166f154fe5b539cdd81e9f66d064abd56c04cccdb4",
+      "A351871Return.lean": "ab7a5b1d3fa0897d7d78ea7e91d1aafddf66b6409fd142e76ceb3b5f7c84a9dc",
+      "A351871Rewind.lean": "a81048d8cc704b160a2020a55d28452389313e21990b091685e5a605eba8fb9f",
+      "A351871Rigidity.lean": "6fd46cdd5ddbdd51353baf7aa6327b17e2f0c96f3d75e8804d66f48a9b08ade6",
+      "A351871RigidityBound.lean": "1c1e8ff796725577f3606d5aa24627e109f695e7a0671a1aef34136c63dad933",
+      "A351871Rows.lean": "d1844aed3f68747a5f3d405d00a93a2a5906b35e06cff3ad7ce6b4f241eed56f",
+      "A351871ScalePrime.lean": "23a0795134458c32cf1d69beff4be5a9afb6dd7ccbb16ea97457683d80fc8a62",
+      "A351871Short.lean": "3008cbfbee1eebb6b8fbb7978aecf723f16ce590ea66b0312449a5093ab05f70",
+      "A351871Signed.lean": "940d35a6f179166f948ed79f6f5dafaf1a6eee77e664e75b5a802cffe536180b",
+      "A351871Six.lean": "27c9263c803961f60831cbfb3432ebebd9dbc94619d8b9ed41b3832414da848c",
+      "A351871Slim.lean": "2712b1d9808a2df9a96f2d4c41c59e688480c45ba5e02ca1f00c45a6db06c233",
+      "A351871Space.lean": "adbca6e213230b9c05e56f60e769ba1992b9c15227b0046e993e375122e3567b",
+      "A351871Span.lean": "9c4c7e726f55797edb07fc2d75f7db8a96cb10b712f04eaac51db9b8eeccc83b",
+      "A351871Speed.lean": "1dc4dbf299a7668ea5ccbb11511f49ecc0de9919821d80c55257e4256db61a4a",
+      "A351871Split.lean": "9f5b0876ee79543324d799038c9209e09b079fe9b1352b9349a1d9642e564a30",
+      "A351871Support.lean": "e3515b375f24aea4f727ad960676678a67a6e61f2bb03ca964be493177d87a3e",
+      "A351871Third.lean": "f2171f3f7f72ea061bae522816de83637149f89fb7d65742ee65d57472be58eb",
+      "A351871Three.lean": "7a3852ad5c91c2e800ce2df6cddcb4cd8279eff221e73a811d88b429ef1e99fe",
+      "A351871Translate.lean": "aafafdd81789bf7eaa984a8c99cefa800e4aaa25d6ad44fa1658a94d0c4e2b9b",
+      "A351871Tree.lean": "573d9ba76a3051ac7639b9afa0f804e627b214f3d8de028afc3ea567f7adf4ea",
+      "A351871Twin.lean": "dcbd4c85447cda794f7324198e6383e5f78014f890169de50d24861e4c8f8825",
+      "A351871Twos.lean": "6a0ca095d04d3c3b124913ce7cae0f906a0452f248f8aa688cc3b570a4bc3502",
+      "A351871Weights.lean": "70234e5ad0ef2007b39c5648e0a214c6280a2b90aa0176efe0ede2fefe5c2280",
+      "A351871Window.lean": "2e5dddda5ca079a8d57e8dca8e9d3d333839122607f2609da983c7255bc2ed9e",
+      "INDEX.txt": "6ecd42b6af6b7b6f61dcc578353d3b7871daa8932662db91d5897dbeb6e2697f",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "reductions/oeis-a351871.R1.H2.R3.H1.R1.lean": "8e652b1ef34efb41a1a427e190100eae1393c599367c3ccd61cdce16005004f2",
+      "reductions/oeis-a351871.R1.H2.R3.lean": "0dc5dc5ee21b4c3c450fbee9be54f4d395af4c8522a2dd5e00a6829e22ce554b",
+      "联合高度/A351871LowPair.lean": "90aa3ef6d2b55e90d346398f2f9d2f64073195a8a6fc28f638a7789e1e909f4c"
+    }
+  },
+  "computation": {
+    "files": {
+      "block_cost.py": "12136d4521f4b5f0821cb08392eac3d92e42715094fbfeb820405a20ecec4bac",
+      "cycle_exact.py": "4a0e95ec30265addb731f9b364e1efdab3e5866823df58ecec89c09b2a03464d",
+      "cycle_factors.py": "04417026d7b1ac3d5f7318f72f4b40a1188c3da44117f20c115f1c43ce3970bf",
+      "cycle_parts.py": "a09f1358af52a760c7aa9d7a3658c764e6b93fd95fc779d2c3f58ad38c8c9e77",
+      "drift_search.py": "3bdcbca3115ddeb45eda57cf5395d22601ea717cab24673968c8d4bb76fcfede",
+      "low_alphabet.py": "35ee929b7490a5e240b15d481281ae755781ed6cd57c4d1683c7f9247b1139c6",
+      "low_count.py": "0d3d7f10f11dfcf580210c53531cfb2e3e9daeea8de76874339a09ec94293dab",
+      "make_quick.py": "2643f317db3317eaa9f67981aeed621fb62474e716cfb027f2c1a96f648d74f6",
+      "make_residue.py": "164b481603358b725bf04ea2a3de097576d93f5feec1cf50fef9a8182916d475",
+      "make_sieve.py": "223c2dbd5b37a5446d8e8857cbfce793c9fb1c2b3bdd015e57bc6fc72769a065",
+      "min_blocks.py": "f0e647d72e7d3718027743a917b53fb3083b5e830023a61b33d40efddbebe02d",
+      "minimum.py": "ffa0c819515b565126ed6beb5e046c7241054cbb91f9ac324d1a7c02054c0517",
+      "odd_four.py": "e4ee2c3b9794cd240bff7d2f548c999bc1476904077e0960424747d3702885fc",
+      "odd_window.py": "bcf7f7058c9835f5cc6023c0fdce2d2c6def9b9394f1888028628ca440eda816",
+      "phase_check.py": "eeade90e8f4b4e30b43829194272369daadac38fb3fa93591cc8a73a39ffee89",
+      "product_min.py": "60317024976700407988fd845387b9fa3d8ea493d23968bb0a5dc55b9f19e6b5",
+      "product_rate.py": "97fb434ebed9ade387da41ccdb1a3517e580a78eeab1ddaf9ac45801a06bbc77",
+      "ray_tree.py": "b69b1c12f6843cdedada7da0d3a6bf44f6e573014df9bafba184e866618f9bbf",
+      "regular_residue.py": "a3f38675ca9b4d4cb7d04cd7663b320a96d0d7388ff60bc76620bf16612623a6",
+      "regular_three.py": "3a748f97ace0219d195bb82ec1b911049b6f1ebd84bb10e46f454d015ee06797",
+      "sharp_growth.py": "298f2f5bc0e80542e43cd65ebf47a9a5f43c8aaae17397c1f69125459dccab2e",
+      "square_replay.py": "84a79e6baab04b380a7660a0762f7ccfe49156ae734d2f22369e4d79993d9140",
+      "word_check.py": "3a9e695b0937aa84762a080c525aaa8f350e76e0d68e099ae2eab8e1669aa853",
+      "联合高度/color_check.py": "8c04dfc0e8e9bb8728cf1925b88963106b5669f11e16f4337318e01a67312139",
+      "联合高度/word_pressure.py": "f472e52ee07866f90d93f45737bce6a016285075236ca30c226aeef0e8973d61",
+      "cycle_fast.c": "d599b3b9b179ad8f44af6127a6b207c4935964a02b79090b64bef9fd7db8976c",
+      "cycle_mod.c": "8920484c7cf9e30a1067968e2f2248e145081989eb4b8316731465a98ce0ad63",
+      "cycle_search.c": "7ec2965fcefcb08c616b8fcf631bfeb51c29dd28b9866f5e8ce69fa8ebc83dee",
+      "cycle_small.c": "00d9937cf464f0aaf2f6dd1920edba3031568ec8eecf89a71e45fc1edade5a1c",
+      "cycle_split.c": "6f5aed25daffdd26e00f0f5d005a33e94172ad09763f9d801f24a3481ba923ee",
+      "cycle_split_wide.c": "4ca9ab305094926c5dcffa61e76ebb11a4636e887814b32fa3838a5aa8220584",
+      "cycle_wide.c": "bdc866d6d38addfd941850fcd24ce55533c458374782886cd2558c91dc11ce95",
+      "ray_tree.c": "9538aae0657a1db12eaac4287ad66596afe67b7a74b37c4e0396cd35532e6ade",
+      "square.c": "778e2a91db28f03dd759088ba131f65ee65cb4c75d97e870f040f74982925121",
+      "square_check.c": "893fc713abb2b134fa7ec03008677469817347a7fbc66fb803c2db4e029fd69d",
+      "audit/block-min.csv": "e290c03ad6269f80d083eddc4072917ecf8b7d7919ed08e3cf317887bc65c07a",
+      "audit/odd-repeat.csv": "b0c12f561241cc8d52e968ec671780a2ef0efc8177b9c95ce9cec3df17374148"
+    },
+    "packed": {}
+  },
+  "guide": "20bad12aa9494098c0a6b503397b6ef2e1a33cd16712e9cde143f451aaaf224e"
+}

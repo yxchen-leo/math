@@ -1,0 +1,99 @@
+\section{A weighted inequality for hyperplane projections}
+\label{sec:weighted}
+We keep the cap estimate in Section~\ref{sec:caps}, but now vary the distribution of the projection directions.
+For a finite positive Borel measure $\mu$ on $\Sd^{n-1}$ let $Z_\mu$ denote the zonoid with support function
+\begin{equation}\label{eq:cosz}
+ h_\mu(x)=\int_{\Sd^{n-1}}|\langle x,e\rangle|\dd\mu(e)
+ \qquad (x\in\R^n).
+\end{equation}
+For a discrete measure $\sum_i a_i\delta_{e_i}$ this is the support function of $\sum_i a_i[-e_i,e_i]$.
+Under weak convergence of finite positive measures the support functions converge uniformly on the sphere, by boundedness of their Lipschitz constants and pointwise convergence.
+This proves existence for general $\mu$ by discrete approximation.
+
+\begin{theorem}\label{thm:weight}
+For every compact $K\subset\R^n$ and finite positive Borel measure $\mu$ on $\Sd^{n-1}$,
+\begin{equation}\label{eq:weight}
+ 2\int_{\Sd^{n-1}} b_K(e)\dd\mu(e)
+ \ge n |Z_\mu|^{1/n}|K|^{m/n}.
+\end{equation}
+For $K=Z_\mu$ equality holds.
+\end{theorem}
+
+When $K$ is convex, the left side is the integral of $h_\mu$ against its surface area measure by the projection formula.
+For a general compact set we will estimate the integral on $\Gamma_s$ and compare the two shape operators at a common normal.
+
+\subsection{The support function and the weight}
+For now let $\mu=g\,d\bar\sigma$ with $g$ positive, smooth and even.
+We identify $g(e)$ with the function $g(e^\perp)$ on hyperplanes.
+Write $Z=Z_\mu$, $h=h_\mu$ and $B(u)=D^2h(u)[u^\perp]$.
+The restriction of $h$ to the sphere is smooth.
+Indeed one can change variables by a smooth local family of rotations carrying a fixed normal to $u$ and then differentiate the density.
+
+For a vector $w\in u^\perp$,
+\begin{equation}\label{eq:hess}
+ \langle B(u)w,w\rangle=
+ \frac{2}{n\omega_n}
+ \int_{\Sd^{n-1}\cap u^\perp}\langle w,e\rangle^2g(e)\dd\sigma(e).
+\end{equation}
+For a verification, replace $|\cdot|$ by its convolution with a smooth even approximate identity on the line.
+The second derivative is twice the approximate identity.
+Applying coarea on the sphere to $\langle x,e\rangle$ gives the right side at $x=u$, since the tangential gradient has length one on the equator.
+The resulting second derivatives converge locally uniformly for $x\ne0$, by rotating the coordinate axis to $x/|x|$ and integrating the continuous densities of the nearby slices.
+This justifies differentiation in \eqref{eq:cosz}.
+
+In particular $B(u)$ is positive definite and
+\begin{equation}\label{eq:Dsupport}
+ D_g(u,A)=\frac{n\omega_n}{2m\omega_m}\tr\big(B(u)A\big)
+\end{equation}
+for $d=m$ in \eqref{eq:Dg}.
+The map $u\mapsto \nabla h(u)$ parametrizes $\partial Z$ by its normal with area Jacobian $\det B(u)$.
+Indeed differentiability gives a unique support point for every $u$.
+Two distinct nonopposite normals at the same point would give a whole arc of such normals, contrary to nonsingularity of $B$.
+Opposite normals are impossible since $Z$ contains a ball.
+The divergence theorem gives
+\begin{equation}\label{eq:volz}
+ \int_{\Sd^{n-1}}h(u)\det B(u)\dd\sigma(u)=n |Z|.
+\end{equation}
+For any direction $e$, almost every line parallel to $e$ meeting $Z$ crosses its boundary twice.
+The area formula then gives $\int_{\partial Z}|\langle e,\nu\rangle|\dd A=2b_Z(e)$.
+Integrating in $e$ gives equality in \eqref{eq:weight} for this $Z$.
+
+\subsection{Comparison on the contact set}
+We use the identity \eqref{eq:volz} to locate a patch where removing volume decreases the weighted projection integral sufficiently fast.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weight}]
+Assume first that $\mu$ has the smooth positive even density just considered and $|K|>0$.
+By the area formula on $\Gamma_s$ and the surjectivity of its normal map,
+\begin{equation}\label{eq:detcontact}
+ n|Z|\le
+ \int_{\Gamma_s}h(\nu)\det B(\nu)\det A_x\dd A(x).
+\end{equation}
+For each fixed $e$, almost every line parallel to $e$ has at most two intersections with $\partial C_s$ and those that meet $\Gamma_s$ meet $K_s$.
+Projecting $\Gamma_s$ and using \eqref{eq:cosz} yields
+\begin{equation}\label{eq:wcontact}
+ \int_{\Gamma_s}h(\nu)\dd A\le 2 W_g(K_s).
+\end{equation}
+By \eqref{eq:Dsupport} and the arithmetic and geometric mean inequality applied to $B(\nu)^{1/2} A_x B(\nu)^{1/2}$,
+\[
+ D_g(\nu,A_x)\ge\frac{n\omega_n}{2\omega_m}
+        \big(\det B(\nu)\det A_x\big)^{1/m}.
+\]
+It follows from \eqref{eq:detcontact} and \eqref{eq:wcontact} that we can find a point of second order expansion with $A_x>0$ and $D_g(\nu,A_x)>\lambda$ whenever
+\[
+ \lambda< \frac{n\omega_n}{2\omega_m}
+       \left(\frac{n|Z|}{2 W_g(K_s)}\right)^{1/m}.
+\]
+Since $W_g(K_s)\downarrow W_g(K)$, the limiting threshold is exactly \eqref{eq:threshold} with
+\[
+ d=m,\qquad C=(2/n)^{n/m}|Z|^{-1/m}.
+\]
+By Lemma~\ref{lem:threshold} this proves \eqref{eq:weight} for smooth positive densities.
+
+For a general measure we may first take its even part, since both integrands are even.
+Approximate this even measure weakly by smooth positive even densities.
+The corresponding zonoids converge in the Hausdorff metric, so their volumes converge.
+Since $b_K$ is bounded and upper semicontinuous, its integral against the limit measure is at least the upper limit of the approximating integrals.
+This gives \eqref{eq:weight}.
+For equality when $K=Z_\mu$, the projection volumes of the approximating zonoids converge uniformly in the direction, by continuity of volume of compact convex sets in a fixed dimension and compactness of the sphere.
+Thus equality passes to the limit as well.
+\end{proof}

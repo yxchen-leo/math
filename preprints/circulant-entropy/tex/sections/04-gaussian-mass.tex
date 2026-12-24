@@ -1,0 +1,104 @@
+\section{Gaussian mass in the presence of a symmetry}\label{s:reverse}
+The exceptional set in \eqref{e:project} consists of frequencies
+with large Gaussian mass. To bound its volume we need a subspace
+invariant under the same signed shift as the lattice. We adapt the
+optimization over positive semidefinite operators in Letwin, Reis
+and Rothvoss \cite[Section~3, pp.~10--12]{LRR} by requiring the
+operators to commute with the symmetry.
+
+\begin{lemma}\label{l:reverse}
+Let $\Latt$ be a full lattice in a real Euclidean space of dimension $d$, and let $U$ be orthogonal with $U^D=1$ for some positive integer $D$ and $U\Latt=\Latt$.
+If $\rho(\Latt)>\ee^{d/2}$, there is a nonzero $U$-invariant subspace $W$ such that $\Gamma=\Latt\cap W$ spans $W$ and
+$\covol_W(\Gamma)<1$.
+\end{lemma}
+
+\begin{proof}
+We maximize a weighted sum and compute its second moment at
+a maximizer. We will use that moment to bound the mass of every
+translate in the image of the maximizing operator.
+
+\noindent\textbf{Step 1. An extremal Gaussian.}
+Allow $B$ to range over positive semidefinite self-adjoint operators commuting with $U$.
+On $W_B=\im B$ write $q_B(x)=\langle(B|_{W_B})^{-1}x,x\rangle$. Put
+\[
+ w_B(x)=
+ \begin{cases}\ee^{-q_B(x)},&x\in W_B,\\0,&x\notin W_B,\end{cases}
+ \qquad
+ Z_B=\sum_{x\in\Latt}w_B(x).
+\]
+At $B=0$ the weight is the indicator of the origin.
+We claim that $\ee^{-\pi\tr(B)/2}Z_B$ attains its maximum. Indeed,
+\begin{equation}\label{e:var}
+ w_B(x)=\inf_v\exp(\langle Bv,v\rangle-2\langle x,v\rangle)
+\end{equation}
+by completing the square on $W_B$ and varying the kernel component of $v$. This gives upper semicontinuity in $B$. When $0<\tr B\le T$ the weights are dominated by $\exp(-\norm x^2/T)$, which is summable on $\Latt$. Thus the series is upper semicontinuous on each bounded part of the cone. Moreover $Z_B=O_{\Latt}((1+\tr B)^{d/2})$ by summing over shells of width $\sqrt{1+\tr B}$ and using the bound $O_{\Latt}((1+R)^d)$ for the number of points in a ball of radius $R$. The objective tends to zero at infinity. Bounded trace cuts out a compact set in the cone.
+
+At $B=\pi^{-1}I$ the objective is $\ee^{-d/2}\rho(\Latt)>1$. Fix a maximizer $B$ and abbreviate $Z=Z_B$, $W=W_B$, $\Gamma=\Latt\cap W$. Then $Z>1$, $W\ne0$ and $UW=W$.
+
+\smallskip
+\noindent\textbf{Step 2. The second moment.}
+For $v$ in the ambient space set $u_i=BU^iv$, $0\le i<D$. Perturb $B$ by
+\[
+ B_t=B+t\sum_{i=0}^{D-1}u_i u_i^\top .
+\]
+The sum commutes with $U$, vanishes on $W^\perp$ and has trace $D\norm{Bv}^2$.
+For both signs of sufficiently small $t$, $B_t$ is positive definite on $W$ with the same kernel as $B$. For $x\in\Gamma$ the derivative of $-q_{B_t}(x)$ at zero is $\sum_i\langle x,U^i v\rangle^2$, by differentiating the inverse on $W$. The differentiated series is locally dominated by a constant times $(1+\norm x^2)\exp(-c\norm x^2)$ for some $c>0$.
+For each $i$, reindexing $x=U^i x'$ permutes $\Gamma$ and preserves
+$w_B$, since $BU=UB$. Thus
+\[
+ \sum_{x\in\Gamma} w_B(x)\langle x,U^iv\rangle^2
+   =\sum_{x'\in\Gamma} w_B(x')\langle x',v\rangle^2.
+\]
+At a maximum the derivative of the objective is zero. Dividing
+the resulting identity by $D\ee^{-\pi\tr(B)/2}$ gives
+\begin{equation}\label{e:second}
+ \sum_{x\in\Gamma}w_B(x)\langle x,v\rangle^2
+       =\frac{\pi}{2}Z\norm{Bv}^2 .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Step 3. Translations.}
+Put $M(v)=\sum_{x\in\Gamma}w_B(x)\exp(2\langle x,v\rangle)$.
+Pairing $x$ with $-x$ replaces the exponential factor by
+$\cosh(2\langle x,v\rangle)$. Since $\cosh t\ge1+t^2/2$,
+\eqref{e:second} yields
+$M(v)\ge Z(1+\pi\norm{Bv}^2)$.
+We use the coset argument of Regev and Stephens-Davidowitz
+\cite[proof of Theorem~2.1, pp.~3--4]{RSD} in the form
+$M(v)^4\le M(2v)Z^3$. To see this for $q_B$, put
+\[
+ F_p(u)=\sum_{x\in p}\sqrt{w_B(x)}\exp(\langle x,u\rangle),
+ \qquad p\in\Gamma/2\Gamma.
+\]
+
+The map $(x,y)\mapsto(x+y,x-y)$ is a bijection from $\Gamma^2$ onto the pairs in the same coset modulo $2\Gamma$. The parallelogram identity for $q_B$ gives
+\[
+ M(v)^2=\sum_p F_p(2v)F_p(0),\qquad
+ M(2v)Z=\sum_p F_p(2v)^2,\qquad
+ Z^2=\sum_p F_p(0)^2 .
+\]
+Cauchy--Schwarz implies $M(v)^4\le M(2v)Z^3$. Hence
+\[
+ \frac{M(v)}Z\ge
+ \left(\frac{M(v/2^k)}Z\right)^{4^k}
+ \ge\left(1+\frac{\pi\norm{Bv}^2}{4^k}\right)^{4^k}
+ \longrightarrow\exp(\pi\norm{Bv}^2).
+\]
+Every $y\in W$ is $Bv$ for some $v$. Completing the square gives
+\[
+ Z(y):=\sum_{x\in\Gamma}w_B(x-y)=w_B(y)M(v)
+ \ge Z w_B(y)\ee^{\pi\norm y^2}.
+\]
+Apply the bound for $Z(y)$ to $y-x$ for $x\in\Gamma$.
+Periodicity gives $Z(y-x)=Z(y)$, so
+\[
+ Z(y)\sum_{x\in\Gamma}\ee^{-\pi\norm{y-x}^2}
+ \ge Z\sum_{x\in\Gamma} w_B(y-x)=Z Z(y).
+\]
+Cancelling $Z(y)>0$ yields
+\begin{equation}\label{e:translate}
+ \sum_{x\in\Gamma}\ee^{-\pi\norm{x-y}^2}\ge Z>1
+ \qquad(y\in W).
+\end{equation}
+The span of $\Gamma$ must be $W$, since otherwise the left side tends to zero along a ray orthogonal to the span in $W$. Integrating over a fundamental domain in $W$ now gives $1\ge Z\covol_W(\Gamma)$.
+\end{proof}

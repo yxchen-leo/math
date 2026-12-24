@@ -1,0 +1,24 @@
+{
+  "slug": "oeis-a262922-period-descent",
+  "title": "Affine period descent and parameter exclusions",
+  "short_title": "Affine period descent and parameter exclusions",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The R1.H2 witness is impossible for every u, T and N when 9 ≤ R ≤ 150. Further notes examine period descent and reset gaps in the eventual quasiperiodicity problem.",
+  "summary_zh": "对最终准周期问题研究周期下降、重置间距和参数排除。R1.H2 中，9 ≤ R ≤ 150 时可对所有 u、T、N 排除所述见证。",
+  "coverage": "条件推导、无穷参数族与有限参数区间分开记录。全参数排除与整题仍未完成。",
+  "references": {
+    "problem": "OEIS A262922",
+    "pull_requests": [
+      224529
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a262922-period-descent/notes/01.md",
+    "materials": "preprints/oeis-a262922-period-descent/materials.json"
+  }
+}

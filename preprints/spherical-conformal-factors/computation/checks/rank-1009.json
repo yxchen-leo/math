@@ -1,0 +1,155 @@
+{
+  "prime": 1009,
+  "tests": [
+    {
+      "name": "Hessian",
+      "rows": 190,
+      "columns": 6,
+      "rank": 5
+    },
+    {
+      "name": "quartics",
+      "rows": 300,
+      "columns": 30,
+      "rank": 30
+    },
+    {
+      "name": "degree 2",
+      "rows": 210,
+      "columns": 18,
+      "rank": 15
+    },
+    {
+      "name": "degree 3",
+      "rows": 231,
+      "columns": 33,
+      "rank": 33
+    },
+    {
+      "name": "degree 4",
+      "rows": 253,
+      "columns": 46,
+      "rank": 46
+    },
+    {
+      "name": "degree 5",
+      "rows": 276,
+      "columns": 63,
+      "rank": 63
+    },
+    {
+      "name": "degree 6",
+      "rows": 300,
+      "columns": 84,
+      "rank": 84
+    },
+    {
+      "name": "degree 7",
+      "rows": 325,
+      "columns": 108,
+      "rank": 108
+    },
+    {
+      "name": "degree 8",
+      "rows": 351,
+      "columns": 135,
+      "rank": 135
+    },
+    {
+      "name": "degree 9",
+      "rows": 378,
+      "columns": 165,
+      "rank": 165
+    },
+    {
+      "name": "degree 10",
+      "rows": 406,
+      "columns": 198,
+      "rank": 198
+    },
+    {
+      "name": "degree 11",
+      "rows": 435,
+      "columns": 234,
+      "rank": 234
+    },
+    {
+      "name": "degree 12",
+      "rows": 465,
+      "columns": 273,
+      "rank": 273
+    },
+    {
+      "name": "degree 13",
+      "rows": 496,
+      "columns": 315,
+      "rank": 315
+    },
+    {
+      "name": "degree 14",
+      "rows": 528,
+      "columns": 360,
+      "rank": 360
+    },
+    {
+      "name": "degree 15",
+      "rows": 561,
+      "columns": 408,
+      "rank": 408
+    },
+    {
+      "name": "degree 16",
+      "rows": 595,
+      "columns": 459,
+      "rank": 459
+    },
+    {
+      "name": "degree 17",
+      "rows": 630,
+      "columns": 513,
+      "rank": 513
+    },
+    {
+      "name": "degree 18",
+      "rows": 666,
+      "columns": 570,
+      "rank": 570
+    },
+    {
+      "name": "degree 19",
+      "rows": 703,
+      "columns": 630,
+      "rank": 627
+    },
+    {
+      "name": "degree 20",
+      "rows": 741,
+      "columns": 693,
+      "rank": 684
+    },
+    {
+      "name": "degree 21",
+      "rows": 780,
+      "columns": 759,
+      "rank": 741
+    },
+    {
+      "name": "degree 22",
+      "rows": 820,
+      "columns": 828,
+      "rank": 798
+    },
+    {
+      "name": "degree 23",
+      "rows": 861,
+      "columns": 902,
+      "rank": 857
+    },
+    {
+      "name": "Jacobian degree 55",
+      "rows": 1596,
+      "columns": 2109,
+      "rank": 1596
+    }
+  ]
+}

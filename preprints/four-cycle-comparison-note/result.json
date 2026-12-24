@@ -1,0 +1,30 @@
+{
+  "slug": "four-cycle-comparison-note",
+  "title": "The four-cycle obstruction, width and coefficient size",
+  "short_title": "Four-cycle comparisons · early draft",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "This early comparison translates between two specific tests for the simulation of crossing equality constraints on a cycle. It includes explicit rates and lower bounds for even cycles.",
+  "summary_zh": "在两套工作中的特定四环命题之间给出双向转换、显式速率和偶环下界。",
+  "coverage": "保留早期独立论证。只比较所列的局部命题，两套完整理论的等价性不在结论内。后续扩展见 dyadic-four-cycles。",
+  "references": {
+    "problem": "MO 519718 · local comparison"
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.NumberTheory.SignedDigits"
+  ],
+  "related": [
+    "dyadic-four-cycles"
+  ],
+  "source": {
+    "local_paper": "preprints/four-cycle-comparison-note/paper.pdf",
+    "local_source": "preprints/four-cycle-comparison-note/tex/CycleComparison.tex",
+    "pages": 10,
+    "paper_sha256": "e735a6324b37f895dd68b2dd9b0ddc66f26699ad7fc62a1511c478c1cc83160b",
+    "materials": "preprints/four-cycle-comparison-note/materials.json"
+  }
+}

@@ -1,0 +1,81 @@
+\section{One-sided changes and the list of candidates}\label{sec:uses}
+
+The pairwise comparison in \eqref{eq:pair} also applies when only
+one side of the diagonal is changed. We first determine precisely
+when the one-sided procedure described in \cite[\S3, p.~42]{DSM}
+increases the dimension. We then count the candidates remaining
+after simultaneous balancing.
+
+\subsection{Moving boxes from the longer legs}
+For every $i$ with $b_i>a_i$, move $\lceil(b_i-a_i)/2\rceil$
+boxes from the end of the leg to the end of the arm. Leave the
+other hooks unchanged. This keeps every $h_i$ fixed. Write $\mu$
+for the result.
+
+\begin{proposition}\label{prop:one}
+The new coordinates determine a Young diagram and
+$f^\mu\ge f^\lambda$. Equality holds precisely when either
+$b_i\le a_i$ for all $i$, or $b_i-a_i\in\{0,1\}$ for all $i$.
+In the second case $\mu=\lambda'$.
+\end{proposition}
+
+\begin{proof}
+Put $e_i=a_i-b_i$. Each negative $e_i$ is replaced by the member
+of $\{0,1\}$ of the same parity, and each nonnegative $e_i$ stays
+fixed. For two changed indices the absolute difference becomes the
+minimum allowed by parity. If $e_i<0\le e_j$, the new absolute
+difference is at most $e_j+1\le e_j-e_i$. Thus none of the
+absolute differences increases.
+
+For $i<j$ strict decrease of both coordinate lists is equivalent
+to $|e_i-e_j|<h_i-h_j$. Hence both new lists decrease strictly.
+All entries remain nonnegative by the choice of the number moved.
+In \eqref{eq:prod}, each factorial product for a changed hook
+decreases unless $e_i=-1$, and no pair factor decreases by
+\eqref{eq:pair}. If some $e_i=-1$ and some $e_j>0$, the
+corresponding absolute difference decreases strictly. The remaining
+cases are exactly those in the statement, with $\mu=\lambda$ or
+$\mu=\lambda'$.
+\end{proof}
+
+\subsection{An optimization over diagonal hook lengths}
+Let $\mathcal H_n$ consist of all lists $h_1>\cdots>h_r\ge1$
+of sum $n$ with $h_i-h_{i+1}\ge2$. Allow the empty list for $n=0$.
+Put $\epsilon_i=1$ for $h_i$ even and $\epsilon_i=0$ for $h_i$
+odd. Every list is realized by \eqref{eq:balanced}.
+Theorem~\ref{thm:bal} and \eqref{eq:prod} now give
+\begin{equation}\label{eq:reduced}
+ \begin{split}
+ \frac{\max_{\lambda\vdash n} f^\lambda}{n!}
+  =\max_{h\in\mathcal H_n}
+  &\prod_{i=1}^r
+  \frac{1}{h_i\lfloor h_i/2\rfloor!\lfloor(h_i-1)/2\rfloor!}\\
+  {}\cdot&
+  \prod_{i<j}
+    \frac{(h_i-h_j)^2-(\epsilon_i-\epsilon_j)^2}
+         {(h_i+h_j)^2-(\epsilon_i-\epsilon_j)^2}.
+ \end{split}
+\end{equation}
+To count these candidates up to transposition, subtract
+$2(r-i)+1$ from part $i$ of $h$. The result is any partition
+of $n-r^2$ into at most $r$ parts, padded by zeros.
+Consequently
+\[
+ \sum_{n\ge0}|\mathcal H_n|z^n
+    =\sum_{r\ge0}\frac{z^{r^2}}{\prod_{j=1}^r(1-z^j)} .
+\]
+
+When every $h_i$ is even, write $h_i=2s_i$ and $n=2m$.
+The parts $s_1>\cdots>s_r$ form a strict partition $S$ of $m$.
+The diagram \eqref{eq:balanced} has arms $s_i$ and legs $s_i-1$.
+By \eqref{eq:reduced}, its degree is
+\[
+ f^{\bal}
+   =\binom{2m}{m}\,2^{-r}
+     \left(\frac{m!}{\prod_i s_i!}
+          \prod_{i<j}\frac{s_i-s_j}{s_i+s_j}\right)^2.
+\]
+The expression in parentheses is the dimension of $S$ in the
+Schur graph \cite[(1)]{DV}. Thus restricting the fixed-hook
+optimization to even hook lengths gives the square of a weighted
+shifted tableau count.

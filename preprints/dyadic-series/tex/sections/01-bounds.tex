@@ -1,0 +1,142 @@
+\section{The best uniform bound}\label{s:result}
+For $s\in\Z$, put
+\[
+ T_k(s)=\prod_{j=1}^k\bigl(1-(1-2^{-j})^s\bigr),
+ \qquad S(s)=\sum_{k=0}^{\infty}T_k(s).
+\]
+Here $T_0(s)=1$. Hedonist~\cite{problem} asked for a
+closed-form lower bound for $S(s)$. At $s=1$ we have $T_k(1)=2^{-k(k+1)/2}$. As $s$ grows, the first several products
+approach one. In a \href{https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum\#comment241776_94143}{comment}, fedja suggested the lower bound $\logtwo s$.
+
+For $s\ge1$, how small can $D(s)=S(s)-\logtwo s$ be? We determine the
+infimum and show that $D(s)$ oscillates as $s\to\infty$.
+
+\begin{theorem}\label{t:bounds}
+The series defining $S(s)$ converges absolutely for every integer $s$. For positive integers let
+\[
+ \cl=\liminf_{s\to\infty}D(s),\qquad \ch=\limsup_{s\to\infty}D(s).
+\]
+Then $\cl=\inf_{s\ge1}D(s)$, and for every positive integer $s$,
+\begin{equation}\label{eq:margin}
+ S(s)>\logtwo s+\cl+\frac1{10s}.
+\end{equation}
+The coefficient $\cl$ cannot be increased even if the last term is omitted. Moreover
+\begin{equation}\label{eq:values}
+\begin{aligned}
+ 0.62949466975834344088&<\cl<0.62949466975834344089,\\
+ 0.62951249321033706246&<\ch<0.62951249321033706247.
+\end{aligned}
+\end{equation}
+The set of subsequential limits of $D(s)$ is $[\cl,\ch]$. At the other integer arguments, $S(0)=1$ and $S(-m)\ge1-4^m\sinh m$ for positive integers $m$.
+\end{theorem}
+
+To describe the oscillation we replace $(1-2^{-j})^s$ by
+$\ee^{-s/2^j}$ in each factor. For real $x>0$ set
+\begin{equation}\label{eq:BF}
+\begin{aligned}
+ P_k(x)&=\prod_{j=1}^k(1-\ee^{-x/2^j}), &
+ B(x)&=\sum_{k\ge0}P_k(x), \\
+ R(x)&=\sum_{h\ge0}\ee^{-2^h x}B(2^h x), &
+ F(x)&=B(x)-R(x)-\logtwo x.
+\end{aligned}
+\end{equation}
+The function $F$ is continuous and satisfies $F(2x)=F(x)$. Its minimum
+and maximum on $[1,2]$ are $\cl$ and $\ch$. By \eqref{eq:values} the
+difference $\ch-\cl$ is about $1.78\cdot10^{-5}$, so $D(s)$ has no limit.
+Figure~\ref{fig:period} uses the finite approximation to $F$ in
+Section~\ref{s:digits}. The two marked points give one-sided bounds
+on the extreme values.
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(321,122)(-25,-49)
+\color{hair}\linethickness{0.38pt}
+\multiput(0,-25)(0,25){4}{\line(1,0){276}}
+\color{axes}\linethickness{0.63pt}
+\put(0,-32){\line(0,1){100}}\put(0,0){\line(1,0){276}}
+\put(-5,-25){\makebox(0,0)[r]{\small $-5$}}
+\put(-5,0){\makebox(0,0)[r]{\small $0$}}
+\put(-5,25){\makebox(0,0)[r]{\small $5$}}
+\put(-5,50){\makebox(0,0)[r]{\small $10$}}
+\multiput(0,-32)(69,0){5}{\line(0,1){3}}
+\put(0,-42){\makebox(0,0){\small $1$}}
+\put(69,-42){\makebox(0,0){\small $1.25$}}
+\put(138,-42){\makebox(0,0){\small $1.5$}}
+\put(207,-42){\makebox(0,0){\small $1.75$}}
+\put(276,-42){\makebox(0,0){\small $2$}}
+\put(285,-41){\makebox(0,0)[l]{\small $x$}}
+\color{plotline}\linethickness{1.05pt}
+\qbezier(0,28.1434)(4.3125,34.3188)(8.625,39.6882)
+\qbezier(8.625,39.6882)(12.9375,45.0497)(17.25,49.2869)
+\qbezier(17.25,49.2869)(21.5625,53.5165)(25.875,56.4271)
+\qbezier(25.875,56.4271)(30.1875,59.331)(34.5,60.8358)
+\qbezier(34.5,60.8358)(38.8125,62.335)(43.125,62.4543)
+\qbezier(43.125,62.4543)(47.4375,62.5692)(51.75,61.404)
+\qbezier(51.75,61.404)(56.0625,60.2357)(60.375,57.9478)
+\qbezier(60.375,57.9478)(64.6875,55.6579)(69,52.4503)
+\qbezier(69,52.4503)(73.3125,49.2418)(77.625,45.3409)
+\qbezier(77.625,45.3409)(81.9375,41.4399)(86.25,37.08)
+\qbezier(86.25,37.08)(90.5625,32.7207)(94.875,28.131)
+\qbezier(94.875,28.131)(99.1875,23.5424)(103.5,18.9371)
+\qbezier(103.5,18.9371)(107.8125,14.3333)(112.125,9.9038)
+\qbezier(112.125,9.9038)(116.4375,5.4761)(120.75,1.3866)
+\qbezier(120.75,1.3866)(125.0625,-2.701)(129.375,-6.3169)
+\qbezier(129.375,-6.3169)(133.6875,-9.9309)(138,-12.9711)
+\qbezier(138,-12.9711)(142.3125,-16.0095)(146.625,-18.4028)
+\qbezier(146.625,-18.4028)(150.9375,-20.7943)(155.25,-22.499)
+\qbezier(155.25,-22.499)(159.5625,-24.202)(163.875,-25.2033)
+\qbezier(163.875,-25.2033)(168.1875,-26.2031)(172.5,-26.5101)
+\qbezier(172.5,-26.5101)(176.8125,-26.8159)(181.125,-26.4584)
+\qbezier(181.125,-26.4584)(185.4375,-26.1)(189.75,-25.1248)
+\qbezier(189.75,-25.1248)(194.0625,-24.149)(198.375,-22.6166)
+\qbezier(198.375,-22.6166)(202.6875,-21.0837)(207,-19.0645)
+\qbezier(207,-19.0645)(211.3125,-17.045)(215.625,-14.6165)
+\qbezier(215.625,-14.6165)(219.9375,-12.1878)(224.25,-9.4313)
+\qbezier(224.25,-9.4313)(228.5625,-6.6748)(232.875,-3.6732)
+\qbezier(232.875,-3.6732)(237.1875,-0.6717)(241.5,2.4931)
+\qbezier(241.5,2.4931)(245.8125,5.6577)(250.125,8.9066)
+\qbezier(250.125,8.9066)(254.4375,12.1551)(258.75,15.4133)
+\qbezier(258.75,15.4133)(263.0625,18.6711)(267.375,21.8695)
+\qbezier(267.375,21.8695)(271.6875,25.0674)(276,28.1434)
+\color{accent}
+\put(43.935,62.466){\makebox(0,0){$\bullet$}}
+\put(176.456,-26.651){\makebox(0,0){$\bullet$}}
+\end{picture}
+\caption{One period of $10^6(F(x)-0.6295)$ on $1\le x\le2$.}
+\label{fig:period}
+\end{figure}
+
+
+The discrepancy $D(s)-F(s)$ is positive and of order $1/s$.
+To find its leading coefficient, we expand the change in a single
+factor and sum over all dyadic scales. The factors preceding that
+change contribute an infinite product.
+
+\begin{theorem}\label{t:expansion}
+For $x>0$, put $Q(x)=\prod_{h\ge0}(1-\ee^{-2^h x})$. The series
+\begin{equation}\label{eq:G}
+ G(x)=\frac12\sum_{j\in\Z} y_j^2\ee^{-y_j}Q(2y_j)B(y_j),
+ \qquad y_j=x2^{-j},
+\end{equation}
+defines a continuous positive function with $G(2x)=G(x)$. For every positive integer $s$,
+\[
+ \left|D(s)-F(s)-\frac{G(s)}s\right|\le\frac{640}{s^2}.
+\]
+\end{theorem}
+
+\noindent\textbf{Organization.}
+In Section~\ref{s:profile} we derive the doubling relation for $B$
+and explain its connection with probabilistic counting. In
+Section~\ref{s:offset} we change one factor at a time. An estimate
+for a single change gives the strict margin in \eqref{eq:margin},
+while the sum of the changes determines the set of subsequential
+limits. In Section~\ref{s:second} we retain the leading term of each
+change to prove Theorem~\ref{t:expansion}. Sections~\ref{s:digits}
+and~\ref{s:lean} give two independent ways to establish
+\eqref{eq:values}.
+
+\noindent\textbf{Conventions and notation.}
+The exponent $s$ is an integer and is positive whenever $D(s)$ occurs.
+The functions in \eqref{eq:BF} and \eqref{eq:G} have positive real
+arguments. Products over empty index sets equal one. We use $\log$
+for the natural logarithm and $\logtwo$ for the binary logarithm.

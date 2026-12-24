@@ -1,0 +1,164 @@
+\section{Compression over the algebraic closure}\label{sec:geo}
+
+We fix $\ell\nmid q$ prime and write $B(X)=\sum_i\dim_{\QQ_\ell}
+H^i_{\mathrm{\acute et}}(X_K,\QQ_\ell)$. All geometric images below
+are given their reduced structures. We first work entirely over $K$.
+
+\begin{lemma}\label{lem:compression}
+Let $W$ be integral and projective of dimension $s$ and degree at most
+$D$. There is a projective variety $Y\subseteq\PP^{2s+1}$ with the
+same geometric Betti numbers, cut out set-theoretically by $2s+2$
+forms of degree $D$.
+\end{lemma}
+
+\begin{proof}
+Put $N=2s+1$. Use a linear inclusion if the given ambient dimension
+does not exceed $N$. Otherwise the closure of the union of the
+secant lines of $W$ has dimension at most $2s+1$, by considering
+pairs of distinct points and a point on their line. Adjoin $W$ to
+that closed set. A general center of codimension $N+1$ misses it,
+as one sees by cutting successively with hyperplanes. Projection to
+$\PP^N$ is defined on $W$ and is injective on $K$-points, since any
+collision would yield a secant meeting the center.
+
+Write $Y$ for the image. The complement of the diagonal in $W\times_Y W$
+has no $K$-point. It is of finite type and is therefore empty. This
+gives universal injectivity, including over extension fields. The map
+is proper and quasi-finite, hence finite. It is surjective and is a
+universal homeomorphism. Invariance of the \'etale site under such maps
+gives the equality of Betti numbers \cite{stacks}. This step avoids
+any tangent-space requirement at singular points.
+
+For $z\in\PP^N\setminus Y$, choose $s+1$ hyperplanes through $z$ having
+no common point on $Y$. At each step the linear system through $z$
+has no base point on the intersection left on $Y$, so we can avoid
+containing any component. Adjoin a form nonvanishing at $z$. The
+resulting linear map to $\PP^{s+1}$ is defined on $Y$ and at $z$ and
+takes $z$ outside the image $T$ of $Y$. On $Y$ its pullback of
+$\cO(1)$ is ample. Thus all fibers are finite, since on any
+positive-dimensional projective fiber this line bundle would be
+both trivial and ample. It follows that $T$ is an integral hypersurface
+of dimension $s$.
+
+The composite from $W$ to $T$ is linear in homogeneous coordinates.
+Substitution gives an injection of graded homogeneous coordinate rings.
+The leading coefficient of the Hilbert polynomial of an $s$-dimensional
+variety is its degree divided by $s!$. Hence $\deg T\le \deg W\le D$.
+This also works for $s=0$. Pull back the defining equation of $T$ and
+multiply by a power of a linear form nonzero at $z$ to obtain a form
+of degree $D$ vanishing on $Y$ and nonzero at $z$.
+
+Consequently the degree-$D$ forms vanishing on $Y$ have base locus
+exactly $Y$. Choose $N+1$ of them in succession, avoiding containment
+of any current irreducible component outside $Y$. Each choice excludes
+only finitely many proper linear subspaces over the infinite field $K$.
+The dimension outside $Y$ drops at each step until nothing remains.
+\end{proof}
+
+\begin{proof}[Proof of the general bound in Theorem~\ref{thm:answer}]
+Apply \cite[Corollary 5.5.8]{wz} to the $N+1$ equations supplied by
+Lemma~\ref{lem:compression} for $X_K$. The result is
+$B(X)\le\mathcal B(s,D)$. Passing to algebraically closed coefficients
+on the cohomology side leaves dimensions unchanged. Use
+$\binom{2N}{N}\le4^N$ and $2D+2\le4D$ for the second bound.
+
+The centers of projection may depend on the algebraic closure. Apply
+the trace formula \cite{stacks} to the original $X/\FF_q$. Properness
+identifies ordinary and compactly supported cohomology, so with geometric
+Frobenius
+\[
+ Z_X(T)=\prod_i\det\left(1-T\Frob_q\mid
+      H^i_{\mathrm{\acute et}}(X_K,\QQ_\ell)\right)^{(-1)^{i+1}}.
+\]
+Indeed, taking formal logarithms gives the trace identities for the
+successive extension fields. The numerator and denominator over
+$\QQ_\ell$ have total degree at most $B(X)$ and constant terms one.
+
+To descend to $\QQ$, prescribe the same two individual degree bounds
+and impose $QZ_X=P$ and $Q(0)=1$ on the coefficients. The series has
+rational coefficients, so these are rational linear equations in finitely
+many unknowns. Their augmented rows span a space with a finite basis.
+Consistency over $\QQ_\ell$ implies consistency over $\QQ$ by row
+reduction on that basis. This gives the required polynomials.
+\end{proof}
+
+\subsection{Parameter counts and sparse supports}
+We use lattice volume in ordinary coordinate units. Write
+$h_W(j)$ for the degree-$j$ dimension of the homogeneous coordinate
+ring of $W$.
+
+\begin{lemma}\label{lem:poly}
+Let $W$ be the projective image closure of a nonzero tuple $G$ of
+polynomials in $u$ variables, and let $s=\dim W$. Some coordinate
+projection of the joint Newton polytope of $G$ onto $s$ variables
+has volume at least $\deg W/s!$. In particular, if the degrees of the
+polynomials are at most $m$, then $\deg W\le m^s$.
+If $u=s$ and the function field of parameter space has degree at
+least $e$ over the image field, then
+\begin{equation}\label{eq:sparse}
+ e\deg W\le s!\,\vol(\operatorname{conv}\operatorname{supp} G).
+\end{equation}
+Here the joint support is the union of the monomial supports of the
+coordinates.
+\end{lemma}
+
+\begin{proof}
+Choose $G_0\ne0$. The field $L=K(G_i/G_0:i)$ has transcendence degree
+$s$. Choose a maximal subset $t$ of the parameter variables algebraically
+independent over $L$. The other $s$ variables are denoted by $v$.
+Substitute $G$ into homogeneous representatives of a degree-$j$ basis.
+The results are independent over $K$ by density and remain independent
+over $K(t)$. Indeed, dividing by $G_0^j$ places them in $L$. After
+clearing denominators, a dependence over $K(t)$ can then be compared
+coefficient by coefficient in $t$.
+
+If $P$ is the joint support polytope projected onto $v$, the substituted
+polynomials have exponents in $jP$ as polynomials over $K(t)$.
+Thus $h_W(j)\le\#(jP\cap\ZZ^s)$. Dividing by $j^s$ and taking limits
+gives the first assertion by Riemann sums. Total degree at most $m$
+places $P$ inside the simplex of volume $m^s/s!$.
+
+When $u=s$ choose $e$ rational functions independent over $L$ and
+clear a common denominator. Multiply each substituted basis vector by
+each of the resulting $e$ polynomials. The $e h_W(j)$ products are
+independent over $K$ by the same division by $G_0^j$ and independence
+of the multipliers over $L$. Their supports belong to $jP+[0,c]^s$
+for fixed $c$. The leading volume is unchanged by this bounded
+enlargement, giving~\eqref{eq:sparse}. The argument includes dimension
+zero, with the volume of a point taken as one.
+\end{proof}
+
+For instance, bounding the degree in group $i$ of $c_i$ remaining
+variables by $a_i$ gives $s!\prod_i (a_i^{c_i}/c_i!)$.
+This is attained by the product of
+all monomials of degree at most $a_i$ in each group, for $a_i>0$.
+In degree $j$, each monomial of group degrees at most $ja_i$ splits
+into $j$ allowed monomials, so the dimension is
+$\prod_i\binom{ja_i+c_i}{c_i}$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:answer}]
+The coefficient tuple in~\eqref{eq:det} is homogeneous of degree $m$ in
+$m^4$ parameters. It is nonzero for some choices in every characteristic,
+for instance for a diagonal matrix of variables. Its projective image
+has $s\le m^4-1$, and Lemma~\ref{lem:poly} gives $D=m^s$ as an upper bound.
+Since $2s+1\le 2m^4$ and $m^2\le2^{m+1}$, we obtain
+\[
+ \log_2\mathcal B(s,m^s)
+ \le 2+12m^4+m^8(m+1)\le (m+1)^9.
+\]
+For the auxiliary inequality check $m=1,2,3$ and induct using
+$(1+1/m)^2\le2$ from $m=3$ on. The last bound follows by expansion.
+
+For clarity, the formal target \cite{lts} counts nonzero rational
+vectors on the geometric cone. Scaling one matrix row scales all
+coefficients, so the affine image closure is this cone. Its ideal
+is the kernel of polynomial substitution over the infinite field $K$.
+The kernel commutes with extension from the prime field by flatness.
+The coefficient indices in \cite{lts} with total degree other than $m$
+give zero slots. Over $\FF_{q^n}$ each rational projective point has
+$q^n-1$ nonzero representatives, proving that the integer division
+there gives the required count. The degree-zero coefficient in the
+exponent is zero by the convention for division by zero in the formal
+target. Its substitution into the exponential is therefore the formal
+series used here. The constants in that target can be $C=1$, $k=9$.
+\end{proof}

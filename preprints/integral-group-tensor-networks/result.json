@@ -1,0 +1,21 @@
+{
+  "slug": "integral-group-tensor-networks",
+  "title": "Group tensors, integral maps and local lifting",
+  "short_title": "Group tensors, integral maps and local lifting",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Separate notes study group tensors, tree networks, composite moduli, ordered products, local-to-global arguments, nilpotent lifting and asymptotic rates for integer matrices.",
+  "summary_zh": "分篇研究群张量、树网络、复合模数、非交换有序乘法、局部整体原理、幂零提升和整数矩阵渐近变换率。",
+  "coverage": "每个结论保留原有的环、模数与变换类别。局部检查、矩阵提取和特殊张量的结论分别陈述。",
+  "references": {
+    "problem": "Integral tensor networks"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/integral-group-tensor-networks/notes/01.md",
+    "materials": "preprints/integral-group-tensor-networks/materials.json"
+  }
+}

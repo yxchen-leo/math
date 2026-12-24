@@ -1,0 +1,230 @@
+\section{A sum of squared errors for the logarithmic hook product}
+\label{sec:energy}
+
+To use \eqref{eq:transfer} we need an estimate valid for all ordinary
+diagrams, including those whose boundary is constrained by
+Construction~\ref{cons:double}. We derive such an estimate by integrating
+the logarithm on each pair of unit intervals and retaining the effect
+of the lattice.
+
+\subsection{The reference curve and window counts}
+Let $U$ be uniform on $[0,\pi]$ and put $X=2L\cos U$.
+We use the Logan--Shepp and Vershik--Kerov curve
+\cite{LS,VK}, in the scaling of \cite[(2.3)]{AE}.
+The following representation will also give its logarithmic potential.
+
+\begin{definition}\label{def:W}
+For $L=\sqrt N$, $N\ge1$, put
+\[
+ W(x)=\E|x-X|,\quad p(x)=\Prob(X\le x)=\frac{1+W'(x)}2,\quad
+ b_L(x)=\arcosh\!\left(\max\{1,|x|/(2L)\}\right).
+\]
+For a boundary $f$ put
+\begin{equation}\label{eq:parts}
+ B(f)=\int_\R (f-W)b_L\dd x,\qquad
+ a_i=\frac{f(i)-W(i)}2,\qquad
+ h_{ik}=a_{i+k}-a_i .
+\end{equation}
+For $i\in\Z$ and $k\ge1$ let $X_{ik}$ be the number of up steps
+with indices in $[i,i+k)$, and set
+\begin{equation}\label{eq:windows}
+ m_{ik}=\int_i^{i+k}p(x)\dd x,\qquad
+ E(f)=\sum_{k\ge1}c_k\sum_{i\in\Z} h_{ik}^2 .
+\end{equation}
+\end{definition}
+
+We have $h_{ik}=X_{ik}-m_{ik}$. In particular every error is an
+integer minus a prescribed real number. Since $(a_i)$ is finitely
+supported, $\sum_i h_{ik}^2\le4\sum_i a_i^2$ uniformly in $k$.
+The function $W$ is even, $W(0)=4L/\pi$ and $W(x)=|x|$ when
+$|x|\ge2L$. Thus $B(f)\ge0$. Also
+\begin{equation}\label{eq:area}
+ \frac12\int_\R(W(x)-|x|)\dd x=\frac12\E X^2=N ,
+\end{equation}
+by integration on $[-2L,2L]$ before taking expectation.
+
+Here is the estimate that allows us to optimize $E$.
+The bounds on the remainder do not require a separate estimate on
+the distance of $f$ from $W$.
+
+\begin{proposition}\label{prop:energy}
+For any ordinary diagram of size $N\ge1$ with boundary $f$,
+\begin{equation}\label{eq:energy}
+ 2Q(f)=B(f)+E(f)+O(\log(2N)).
+\end{equation}
+\end{proposition}
+
+\subsection{The continuous hook integral}
+We first identify the linear and constant terms in an expansion
+about $W$. For a down-step indicator $y=(1-f')/2$ or its continuous
+counterpart $w=1-p$, write
+\[
+ J(y)=\int_{x<z}(1-y(x))y(z)\log(z-x)\dd x\dd z .
+\]
+The nonzero integrands have bounded support, and the logarithmic
+singularity is integrable. Set $t=y-w$.
+
+\begin{lemma}\label{lem:field}
+If $|f|=N$, then
+\begin{equation}\label{eq:J}
+ 2J(y)=N\log N-N+B(f)
+      -\int_{\R^2}t(x)t(z)\log|x-z|\dd x\dd z .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $A(u)=u(\log|u|-1)$ for $u\ne0$, $A(0)=0$.
+The coefficient of $t(x)$ in $J(w+t)$ is
+\begin{align*}
+ \Phi(x)&=\int_{z<x} p(z)\log(x-z)\dd z
+             -\int_{z>x} w(z)\log(z-x)\dd z\\
+         &=\E A(x-X).
+\end{align*}
+For example, in the first integral we integrate over $X<z<x$
+and take the expectation. The second integral gives the contribution
+from $X>x$. By local absolute continuity and Fubini's theorem,
+\begin{equation}\label{eq:potential}
+ \Phi'(x)=\E\log|x-X|=\log L+b_L(x)
+ \quad\text{for almost every }x .
+\end{equation}
+Indeed, on writing $z=e^{iu}$, we have
+$|x-2L\cos u|=L|z^2-(x/L)z+1|$.
+The circle average of $\log|z-\alpha|$ is
+$\log\max(1,|\alpha|)$ by Jensen's formula, also when $|\alpha|=1$
+by integrability of $\log|2\sin(u/2)|$ and passage from inside.
+For $|x|\le2L$ both roots have modulus one. Otherwise the larger
+modulus is $\exp(b_L(x))$. The expectation in \eqref{eq:potential}
+is the same circle average by symmetry.
+
+Since $\Phi$ is odd, $\Phi(x)=x\log L$ on $[-2L,2L]$.
+For an independent copy $Y$ of $X$, let $Z=X-Y$. Then
+\[
+ \E Z^2=4N,\qquad
+ \E[Z^2(\log|Z|-1)]=2\E[X\Phi(X)]=4N\log L .
+\]
+The integral of $\log(z-x)$ over $X<x<z<Y$ when $X<Y$ is
+$\tfrac12 Z^2\log|Z|-\tfrac34 Z^2$. Hence
+\[
+ J(w)=\tfrac14\E[Z^2\log|Z|]-\tfrac38\E Z^2=N\log L-\tfrac N2 .
+\]
+Finally, $2t=-(f-W)'$, so integration by parts using
+\eqref{eq:area} and \eqref{eq:potential} gives $2\int t\Phi=B(f)$.
+The quadratic term in $2J(w+t)$ is the negative integral in
+\eqref{eq:J}, by symmetry.
+\end{proof}
+
+\subsection{Cell averages and the coefficient at distance one}
+We now compare the cell averages of the logarithmic kernel with
+the logarithms of the integer hook lengths. For $k\in\Z$ let
+\[
+ K_k=\int_0^1\int_0^1\log|k+u-v|\dd u\dd v,\qquad
+ \phi_k=2(\log k-K_k)\quad(k\ge1).
+\]
+We have $K_{-k}=K_k$, $K_0=-3/2$ and $0\le\phi_k\ll k^{-2}$
+by concavity and Taylor expansion for $k\ge2$, with $k=1$ treated
+by integration. If
+$A_k=\#\{i:s_i=1,\ s_{i+k}=-1\}$, then \eqref{eq:content} gives
+\begin{equation}\label{eq:pairJ}
+ 2\log H(f)=2J(y)+\sum_{k\ge1}\phi_k A_k .
+\end{equation}
+Indeed, $y$ takes only the values $0,1$ on the cells, so there
+is no within-cell contribution to $J(y)$.
+
+The correction in \eqref{eq:pairJ} has the explicit sum
+\begin{equation}\label{eq:phisum}
+ \sum_{k\ge1}\phi_k=\log(2\pi)-\tfrac32 .
+\end{equation}
+To see this, let $V(v)=v^2\log|v|/2-3v^2/4$ for $v\ne0$ and
+$V(0)=0$. Integration twice gives
+$K_k=V(k+1)-2V(k)+V(k-1)$. Thus the sum through $m$ equals
+\[
+ 2\log(m!)-2(V(m+1)-V(m))+2V(1).
+\]
+Using $V(m+1)-V(m)=(m+\tfrac12)\log m-m+O(m^{-1})$
+and Stirling's formula proves \eqref{eq:phisum}.
+
+We next replace $t$ in the quadratic term of \eqref{eq:J} by its
+cell averages. The estimate uses only the monotonicity of $w$.
+Write $v_i=W(i+1)-W(i)$ and $r_i=s_i-v_i=2(a_{i+1}-a_i)$.
+
+\begin{lemma}\label{lem:means}
+Uniformly in the diagram of size $N$,
+\[
+ \int_{\R^2}t(x)t(z)\log|x-z|\dd x\dd z
+   =\tfrac14\sum_{i,j\in\Z}r_i r_j K_{i-j}+O(\log(2N)).
+\]
+\end{lemma}
+
+\begin{proof}
+The mean $\bar t$ on cell $[i,i+1)$ is $-r_i/2$.
+The difference $t-\bar t$ has integral zero there and is bounded
+by $w(i)-w(i+1)$ in absolute value. Hence $\|t-\bar t\|_1\le1$.
+Both factors $t,\bar t$ are bounded by one and supported in $[-3N,3N]$,
+since the width and height of any diagram of size $N$ are at most $N$.
+For $x$ in a cell of midpoint $u$ in this support,
+\[
+ \int_{-3N}^{3N}\big|\log|x-z|-\log|u-z|\big|\dd z\ll\log(2N).
+\]
+On $|u-z|\le2$ this follows by integration of the two absolute
+logarithms, and elsewhere the integrand is $O(1/|u-z|)$.
+When replacing one factor at a time, we may subtract $\log|u-z|$
+in each cell of the changed factor. The total error has the stated
+bound, and integrating the two cell means gives the sum.
+\end{proof}
+
+\subsection{Summation by parts on the lattice}
+It remains to identify all the coefficients of the squared increments.
+We keep the diagonal term separate, since its coefficient also depends
+on \eqref{eq:phisum}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:energy}]
+For $k\ge0$ put
+$C_k=\sum_i r_i r_{i+k}$ and $D_k=4\sum_i(a_{i+k}-a_i)^2$.
+Thus $D_0=0$, $D_1=C_0$, and $D_k$ is eventually constant.
+Expanding the squares, or differencing
+$D_k=kC_0+2\sum_{j=1}^{k-1}(k-j)C_j$, gives
+\begin{equation}\label{eq:correlation}
+ D_{k+1}-2D_k+D_{k-1}=2C_k\qquad(k\ge1).
+\end{equation}
+By \eqref{eq:J}, \eqref{eq:pairJ}, Lemma~\ref{lem:means}
+and Stirling's formula,
+\begin{align}
+ 2Q(f)-B(f)
+ &=\tfrac38 D_1-\tfrac12\sum_{k\ge1}C_k\log k
+       +\tfrac14\sum_{k\ge1}\phi_k(4A_k+C_k)
+       +O(\log(2N)).\label{eq:halfway}
+\end{align}
+The logarithmic sum satisfies
+\begin{equation}\label{eq:parts-log}
+ -2\sum_{k\ge1}C_k\log k
+   =-D_1\log 2+\sum_{k\ge2}c_k D_k .
+\end{equation}
+In fact the coefficient of $D_k$ for $k\ge2$ after shifting the
+sums in \eqref{eq:correlation} is $2\log k-\log(k-1)-\log(k+1)$.
+At a cutoff $m$ beyond which $D_k$ is constant, the boundary
+correction is a constant times $\log(1+1/m)$ and tends to zero.
+
+For each $k\ge1$ the count of down steps followed $k$ positions later
+by an up step exceeds $A_k$ by $k$, since
+$\sum_i(s_{i+k}-s_i)=2k$. It follows that
+\[
+ 4A_k=\tfrac12\sum_i(s_i-s_{i+k})^2-2k,\qquad
+ C_k-D_1=-\tfrac12\sum_i(r_i-r_{i+k})^2 .
+\]
+Since the $v_i$ increase from $-1$ to $1$,
+$\sum_i|v_{i+k}-v_i|=2k$. Factoring the difference of the squares
+and using $|r_i|\le2$ gives $|4A_k+C_k-D_1|\ll k$.
+For $k>6N$ we have $A_k=C_k=0$ and $D_1\ll N$.
+Consequently
+\[
+ \sum_{k\ge1}\phi_k(4A_k+C_k)
+     =D_1\big(\log(2\pi)-\tfrac32\big)+O(\log(2N))
+\]
+by \eqref{eq:phisum}. In \eqref{eq:halfway}, after
+\eqref{eq:parts-log}, the coefficient of $D_1$ is therefore
+\[
+ \frac38-\frac{\log 2}{4}
+             +\frac{\log(2\pi)-3/2}{4}=\frac{\log\pi}{4}.
+\]
+The other terms are $c_kD_k/4$ for $k\ge2$, as in \eqref{eq:windows}.
+\end{proof}

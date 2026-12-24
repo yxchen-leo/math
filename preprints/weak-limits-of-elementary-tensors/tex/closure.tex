@@ -1,0 +1,106 @@
+\section{Ordinary and sequential weak closure}\label{sec:closure}
+
+The positive result on weak closure under a one-factor approximation
+property extends to fixed rank \cite[Corollary 30]{van}. To remove
+that hypothesis we separate the finite-rank tests from all other tests.
+
+\begin{lemma}\label{lem:lift}
+Let $w\in X\pt Y$ and $c=c_{X,Y}$. If $c(w)$ has rank $k<\infty$
+there is $u\in\cR_k(X,Y)$ with $c(w)=c(u)$ and
+$\norm u_\pi\le k\norm{c(w)}$, allowing $u=0$ when $k=0$.
+For algebraic $w$ one has $w=u$.
+\end{lemma}
+
+\begin{proof}
+The adjoint of $c(w)$ maps $Y^*$ into the canonical copy of $X$
+in $X^{**}$ by operator norm approximation by algebraic tensors.
+For $k>0$ take an Auerbach basis $y_i$ of the range with norm-one
+coordinate functionals extended to $\eta_i\in Y^*$ by Hahn--Banach.
+Such a basis is obtained by maximizing absolute determinant over
+$k$ vectors in the unit ball of the range. Replacing one column
+shows the dual bound. Put $x_i=c(w)^*\eta_i\in X$.
+Then $u=\sum_{i=1}^k x_i\otimes y_i$ works, since
+$\norm{x_i}\le\norm{c(w)}$. On algebraic tensors $c$ is injective,
+as is seen by using linearly independent second factors.
+\end{proof}
+
+\begin{lemma}\label{lem:lld}
+If no nonzero scalar combination of $A_1,\ldots,A_n:U\to V$
+has finite rank, there is $x\in U$ such that the $A_i x$ are
+independent. The field may be any infinite field.
+\end{lemma}
+
+\begin{proof}
+This is the elementary finite-rank obstruction for locally linearly
+dependent operators, cf.~\cite{ms}. Suppose a maximal evaluation
+rank $l$ attained at $x$ satisfies $l<n$. By a basis change take
+$A_1x,\ldots,A_l x$ independent and $A_{l+1}x=0$. For each $y$ the
+exterior product of the first $l+1$ images at $x+ty$ vanishes
+identically in $t$. Its linear coefficient shows $A_{l+1}y$ lies in
+the span of those $l$ fixed vectors. This contradicts the hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:preview}, weak closure]
+Writing $c=c_{X,Y}$, the condition $\rank c(w)\le r$ is weakly
+closed. It is given by vanishing of all $(r+1)$-rowed minors with
+entries $\pair{c(w)f_i}{g_j}$ for $f_i\in X^*$, $g_j\in Y^*$.
+These entries are weakly continuous, and Hahn--Banach detects
+independence. Lemma~\ref{lem:lift} gives the equality with
+$\cR_r+\ker c$.
+
+We prove that every weak neighborhood of $w=u+v$, $u\in\cR_r$ and
+$v\in\ker c$, contains an element of $\cR_r$. Keep $r-1$ summands
+of $u$ fixed, inserting zero summands if necessary. It remains to
+match $w'=x_0\otimes y_0+v$ by one elementary tensor on any prescribed
+finite-dimensional space $M$ of tests $T:X\to Y^*$.
+
+Let $S$ be the subspace of finite-rank operators in $M$, let
+$X_0=\bigcap_{T\in S}\ker T$ and let $F$ be the sum of their ranges.
+Using a basis of $S$ shows $X_0$ has finite codimension and $F$ is
+finite dimensional. The tensor $v$ annihilates $S$, since any finite-rank
+form is a finite sum of products of functionals.
+
+Take representatives $T_i$ of a basis of $M/S$. Restrict to $X_0$
+and pass to $Y^*/F$. No nonzero scalar combination of the resulting
+operators has finite rank, since lifting through a finite-dimensional
+kernel and restoring finitely many directions in the domain would
+still give finite rank. By Lemma~\ref{lem:lld} some $x\in X_0$ has
+independent images modulo $F$. Thus for some $t\in\K$ the vectors
+$T_i(x_0+tx)$ are independent modulo $F$, by the leading coefficient
+in the exterior product. Put $x'=x_0+tx$. If the basis is empty take
+$x'=x_0$.
+
+The restrictions of these functionals to
+$F_\perp=\{y\in Y:g(y)=0\ (g\in F)\}$ are independent because the
+annihilator of $F_\perp$ in $Y^*$ is exactly the finite-dimensional
+space $F$. Hence one can choose $y'\in y_0+F_\perp$ satisfying
+\[
+ (T_i x')(y')=\pair{w'}{T_i}\quad\text{for all }i.
+\]
+For $T\in S$ the pairing is unchanged from $x_0\otimes y_0$ by both
+adjustments. This matches all tests in $M$ exactly, proving the weak
+closure formula. No uniform bound on the approximants was used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:preview}, sequential closure]
+Let $E$ be as in Theorem~\ref{thm:main}. If $u_j\in\cR_r(E^*,E)$
+converge weakly to $w$, they are bounded. Lemma~\ref{lem:lift}
+gives decompositions into $r$ terms with both factors uniformly
+bounded, by its basis construction. Pass to a subsequence on which
+all factors converge weakly, using reflexivity and the
+Eberlein--\v Smulian theorem. Let $u\in\cR_r$ be the sum of the
+products of their limits. Then $w-u$ annihilates compact operators,
+since these carry weakly converging sequences to norm convergent
+ones. The annihilator is precisely $\K z$, by the scalar-plus-compact
+description and the value at $I$.
+
+Conversely replace one term $f\otimes x$ of $u$ by
+$(f+\lambda f_j)\otimes(x+x_j)$, using Theorem~\ref{thm:main}.
+Both mixed terms tend weakly to zero. This yields $u+\lambda z$ as
+a sequential limit. Finally $c_{E^*,E}(z)=0$ since finite-rank
+operators are compact. If $u_j+\lambda_j z$ converge weakly then
+$\norm{u_j}_\pi\le r\norm{c_{E^*,E}(u_j+\lambda_j z)}$ is bounded
+by Lemma~\ref{lem:lift}. Thus the scalars are bounded too.
+Taking a convergent scalar subsequence and using the first direction
+shows that the limit again lies in $\cR_r+\K z$.
+\end{proof}

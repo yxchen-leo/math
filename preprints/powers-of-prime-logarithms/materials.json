@@ -1,0 +1,54 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "正整数对数的幂、乘积与超越性",
+      "bytes": 5860,
+      "sha256": "32e212a6c9adbdcf1e06d8b072e726d708ef814545581c35c87c7338591891c9"
+    },
+    {
+      "file": "02.md",
+      "title": "Powers of prime logarithms",
+      "bytes": 2380,
+      "sha256": "27054797f740f1a6ac43a8d58b90ad6678cc57fbfb0140ddc810413c27582c24"
+    }
+  ],
+  "index": "849aa005a2451fcf33648a2ee968c60e607833257242ef8201d1915e3b37fc9e",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "b8c92a027ba44ca0aceedfc0aacb886e390c25c81639434a842f79dcff97ad19",
+    "lean": 15,
+    "module_headers": 14,
+    "bytes": 28390,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.MixedTate.CombinedInput",
+      "OAI.NumberTheory.Transcendence.Proofs.CommonPeriodFields",
+      "OAI.NumberTheory.Transcendence.Proofs.EulerPi"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "787be24e1345abfe55acc9e42c9b2b8d9c8357bcbaa4d15b8f3918d3a51bfd56",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LogProductRatios.lean": "00722cbf64dc8f3459b454ddc075fae5f0292b8ef1242b7c3031abc58ba4b94e",
+      "LogProductTheorems.lean": "d3bace2b4f5b0f9e9674a70e0074b80ba114368f5b4bcd042154a35b818f63c0",
+      "MO83435.lean": "07f6190b37fb5e251008c3892f9c6e9be782ded91db4b7156f37077ccd3643e4",
+      "PrimeLogPowers.lean": "4623f635524c55b9b4519a3ab29e73f98676ed4eb465ddc80b73bca1f44990d2",
+      "PrimitiveLogs.lean": "0f4a9b3aa9216c9f74231ac3de52c86e2039923a9a1fc373d037dacdde18d4ad",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/IndependentForms.lean": "bf5fe5d9c1346f5a7e465b047ae58aad8314c36694823cd67e445a26b007fe9d",
+      "inputs/LogSineAbel.lean": "b809812b68da3d734455a3c5ae1787c31cd5619a303aa7fc348aabc5747a39b2",
+      "inputs/LogSineApplications.lean": "942020e715488f5638d0c9093ae8c8d3b42cd896d467dc68fb380a5f4be72aec",
+      "inputs/LogSineIndependence.lean": "242ff5f70c825d3665bb54952227dfbfae67253995df034c6feeae4009670f8e",
+      "inputs/LogSineInput.lean": "cdadff08977ed39e0fa427d6bbef6d32758c786e50607bc7940186b15693f58b",
+      "inputs/LogSineMoments.lean": "ade72f691448bb029c2dd2f85eea03a87a4413afcb9dbcd0b5eb344f16baeb30",
+      "inputs/MO147238.lean": "ec8d97f8ae870c58b45af12c102e173093998905c513d9fd29ce6aa05d0b2344",
+      "inputs/ProductsOfForms.lean": "b7958421185290ade86df8aee35f67f4881573561a22e0028586b6da5c39d928",
+      "inputs/RelationsOfForms.lean": "4e7a6f6f112af238846528f94ec3374cd4c4244cbd9b62ab1bdfe9826e214421",
+      "正式证明/PrimeLogarithms.lean": "cd64445a570881e56dcb2bf4eb0fef23f55e5f58ca066af1c7f80f51a55a4c60"
+    }
+  },
+  "guide": "0b9d0b734c981418833da36e4a1029785ffc78968d8644c818f04cdc43ade834"
+}

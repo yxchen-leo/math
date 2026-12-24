@@ -1,0 +1,22 @@
+{
+  "challenge_module": "ComparatorChallenges.PlanarCosineSums",
+  "solution_module": "Math.Analysis.PlanarCosineSums.Main",
+  "theorem_names": [
+    "PlanarCosineSumsClaim.optimum",
+    "PlanarCosineSumsClaim.hexagon",
+    "PlanarCosineSumsClaim.second_moment",
+    "PlanarCosineSumsClaim.no_minimum",
+    "PlanarCosineSumsClaim.pointwise",
+    "PlanarCosineSumsClaim.attainment",
+    "PlanarCosineSumsClaim.comparison",
+    "PlanarCosineSumsClaim.max_of_minima",
+    "PlanarCosineSumsClaim.max_guarantee",
+    "PlanarCosineSumsClaim.fourier_share"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

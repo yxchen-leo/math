@@ -1,0 +1,156 @@
+\section{Boundedly many squarefree parts}\label{sec:kernels}
+
+Let $\chi_m$ be the primitive real character associated with the
+fundamental discriminant $m$ or $4m$, taking the character of
+conductor one for $m=1$. At odd primes its value is $(m/p)$.
+Write $\mathrm e(t)=\exp(2\pi i t)$ and $\mathrm e_v(t)=\mathrm e(t/v)$.
+A bar inside a fraction denotes inversion modulo its denominator.
+We extend exponentials of inverse phases by zero on nonunits.
+
+\begin{lem}\label{lem:fewsplit}
+There exist constants $\theta,\delta>0$ for which, uniformly in
+$n\in\exc$ and $2\le Y\le n^\theta$,
+\[
+ \#\{Y<p\le2Y:\chi_m(p)=1\}\ll Y^{1-\delta}.
+\]
+\end{lem}
+\begin{proof}
+Fix $k$ so large that $2^{-k}<1/(4\rho\sqrt A)$.
+Put $J=k+2$ and choose $\theta$ with $(k+J)\theta<1/8$.
+For sufficiently large $Y$ none of the indicated split primes divides
+$2Ad$, by Lemma~\ref{lem:square}. Suppose there are at least
+$Y^{1-\delta}$ such primes, where $0<\delta<1/(4J)$.
+Select disjoint sets $\mathcal P_1,\ldots,\mathcal P_k,\mathcal Q$
+of them, each of size $\gg Y^{1-\delta}$. By first partitioning
+$[Y,2Y]$ into a fixed number of short relative intervals, we may suppose
+that all selected primes lie in $[Z,(1+\eta)Z]$, where
+$(1+\eta)^{k+J}<2$.
+Let
+\[
+ U=\prod_{i=1}^k p_i,\quad p_i\in\mathcal P_i,\qquad
+ v\in\mathcal V=\{\text{products of $J$ distinct primes of }\mathcal Q\}.
+\]
+The size of $\mathcal V$ is $\gg Y^{J(1-\delta)}$ and
+$v\le (2Y)^J$. Take $B$ least with $BZ^{k+J}\ge\sqrt n$.
+For all these choices $M=BUv$ is practical since $Uv<B$, and
+$\sqrt n\le M<2\rho\sqrt n$.
+
+At $p_i$ choose an ordering of the two roots of $F(j)\equiv n$,
+with nonzero difference $z_i$ modulo $p_i$.
+At $B$ and $v$ choose any roots.
+The $2^k$ normalized roots $j/M$ on $\TT=\R/\Z$ contain a translate
+of the subset sums of
+\begin{equation}\label{eq:gaps}
+ w_i=\frac{z_i\inv{B(U/p_i)v}}{p_i}\pmod1 .
+\end{equation}
+We claim the vector of these differences is equidistributed for
+uniform independent choices of the $p_i$ and $v$, as $Y\to\infty$.
+
+Fix a nonzero integer vector of frequencies $(h_i)$ and an index
+$l$ with $h_l\ne0$. Hold all primes but $p=p_l$ fixed.
+The Fourier phase $f_p(v)=\mathrm e(\sum_i h_iw_i)$ is a product of
+periodic functions, one at each prime. Extend it by zero on nonunits.
+For $p\ne p'$ the complete mean of $f_p\overline{f_{p'}}$
+over the common period $(U/p)pp'$ has modulus at most $1/(pp')$.
+Indeed the two unshared prime factors give complete nontrivial
+inverse sums, each equal to $-1$, and the other normalized factors
+are bounded by one. Over $1\le v\le(2Y)^J$ the normalized error
+from the last incomplete period is $O(Y^{k+1-J})$.
+Cauchy--Schwarz, extending the second moment in $v$ to this full
+interval, bounds the squared mean on $\mathcal P_l\times\mathcal V$ by
+\[
+ O\left(Y^{J\delta}
+ \left(|\mathcal P_l|^{-1}+Y^{-2}+Y^{-1}\right)\right)=o(1).
+\]
+The estimate is uniform in all the fixed choices. Weyl's criterion
+now proves the claim.
+
+In particular we can make the $w_i$ arbitrarily close to $2^{-i}$
+simultaneously. With errors less than $\eta'$ the longest circular
+gap of the subset sums is at most $2^{-k}+2k\eta'$, since the
+unperturbed sums form the uniform grid. Take $\eta'>0$ small so that
+this is below $1/(2\rho\sqrt A)$. Every translate then has a
+representative $0\le j/M<1/(2\rho\sqrt A)$. This gives $j<T$
+and contradicts \eqref{eq:template}.
+\end{proof}
+
+\begin{prop}\label{prop:kernels}
+There is a constant $C$ for which the discriminants of all
+$n\in\exc\cap[X,X^2]$ have at most $C$ distinct squarefree parts.
+\end{prop}
+\begin{proof}
+We give the amplifier in detail. In particular the bound here has
+no factor depending on $X$. Write $\lambda$ for the Liouville
+function. By Lemmas~\ref{lem:ram} and \ref{lem:fewsplit}, for every
+character under consideration,
+\begin{equation}\label{eq:sparse}
+ \sum_{\substack{p\le X^\theta\\\chi_m(p)\ne-1}}\frac1p\ll1,
+ \qquad
+ \sum_{\substack{L<p\le X^\theta\\\chi_m(p)=1}}\frac1p
+ \ll L^{-\delta}\quad (L\ge2).
+\end{equation}
+The second statement follows by summing dyadic intervals.
+The first includes ramified primes. In particular $m=1$ cannot
+occur for large $X$.
+
+Choose an integer $r$ so that $a=5/r<\theta/2$, put
+$\gamma=a/10$, and set $N=X^5$.
+Fix a sufficiently large constant $L$.
+Use all tuples $(u,p_1,\ldots,p_r)$ with
+\[
+ u\le X^\gamma,\quad p\mid u\Longrightarrow p>L,\qquad
+ X^{a-\gamma/r}<p_i\le X^a\quad(1\le i<r),\qquad
+ N/2<up_1\cdots p_r\le N.
+\]
+Here $p_r$ is also prime. For each $u$ and first $r-1$ primes
+its range is $(W/2,W]$, with $X^{a-\gamma}\le W\le X^{a+\gamma}$.
+Let $a_j$ be $\lambda(j)$ times the multiplicity of $j$ as such
+a product. For large $X$ all displayed primes exceed $X^\gamma$.
+Consequently the multiplicity is at most $r!$, and
+$\sum_j|a_j|^2\ll N$.
+
+For clarity we prove a uniform lower bound for
+$\sum_j a_j\chi_m(j)$.
+Call a prime good when $\chi_m(p)=-1$.
+The sum of $1/u$ for $u$ as above having only good prime factors
+is $\gg\log X/\log L$, with a constant independent of $L$
+once $X$ is sufficiently large in terms of $L$.
+Indeed expand
+\[
+ \prod_{\substack{L<p\le X^{\gamma/4}\\ p\ {\rm good}}}
+ (1-1/p)^{-1}.
+\]
+Mertens' estimates and \eqref{eq:sparse} give the claimed lower
+bound before truncation. Under the normalized weights $1/u$ the
+expected logarithm is at most
+$\sum_{p\le X^{\gamma/4}}\log p/(p-1)=(\gamma/4+o(1))\log X$.
+At least half the weight therefore survives the truncation.
+On the other hand the sum of $1/u$ over $u$ containing any split
+prime larger than $L$ is $O(L^{-\delta}\log X)$ by \eqref{eq:sparse}.
+
+For each of the first $r-1$ prime ranges the reciprocal sum
+over good primes is bounded below by a positive constant.
+Split primes contribute $o(1)$ there and only $O(1)$ ramified
+primes can occur at these scales, since $m\ll X^2$.
+In the final interval the prime number theorem gives
+$\gg W/\log X$ good primes, with matching upper bound for all
+primes. The split primes there are $O(W^{1-\delta})$.
+Summing first over $p_r$, we find that tuples using only good
+primes contribute $\gg N/\log L$. Tuples using a split prime
+in the last $r$ positions have total absolute contribution $o(N)$.
+Those with a split prime in $u$ contribute at most
+$O(L^{-\delta}N)$. Ramification makes a term zero. Thus choosing
+$L$ large and then $X$ large gives $\sum_j a_j\chi_m(j)\gg N$.
+
+Distinct $m$ give distinct primitive characters of conductors
+$\le Q\ll X^2$. The Bombieri--Davenport multiplicative large sieve
+\cite[Theorem 2]{Harcos} gives
+\[
+ \sum_{q\le Q}\frac q{\varphi(q)}
+ \sideset{}{^*}\sum_{\chi\bmod q}
+ \left|\sum_{j\le N}a_j\chi(j)\right|^2
+ \ll (N+Q^2)\sum_{j\le N}|a_j|^2\ll N^2 ,
+\]
+where the star restricts to primitive characters.
+This proves the proposition.
+\end{proof}

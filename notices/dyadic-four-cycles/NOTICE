@@ -1,0 +1,29 @@
+Four-cycle obstructions, edge widths and the size of local coefficients
+Version 1.3.0
+
+Copyright 2026 Chen Yanxi for the new material.
+
+The original Lean code, Python programs, build and verification scripts,
+and workflow are licensed under the Apache License, Version 2.0. See LICENSE.
+The manuscript, including its TeX sources, any figures and the PDF, is
+excluded from the software license. Copyright 2026 Chen Yanxi.
+All rights reserved for the manuscript.
+
+The paper build script adapts Chen Yanxi's earlier Apache-2.0 software
+from planar-cosine-sums, with the output name and source date changed.
+Build and verification tools also adapt the author's Apache-2.0 software
+from trace-tilting-inequality and record-lattice-triangles. The Lean
+source layout, checks and archive list have been adapted for this project.
+Mathlib is a separately licensed external dependency and is not bundled.
+
+The Apache-2.0 source files in lean/upstream/OAI are from openai/math.
+Three files have been modified for Lean 4.35.0. Shared/Batcher uses
+associativity of XOR. Shared/SpectralBooks/Kernel updates a lemma name.
+Tensor/Diagonal/HostCargo updates imports. The remaining 116 modules
+are unchanged.
+Source and revision are recorded in verification/upstream.json and
+docs/contributions.md. The five target declarations in CycleStatements
+and Challenge are adapted from the readable edition of Alpöge–Anonymous–Claude.
+Copyright 2026 Levent Alpöge (original work).
+Copyright 2026 Andrew V. Sutherland (readable edition).
+The original notice is reproduced in lean/ALPOGE-NOTICE.txt.

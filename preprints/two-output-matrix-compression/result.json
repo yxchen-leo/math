@@ -1,0 +1,21 @@
+{
+  "slug": "two-output-matrix-compression",
+  "title": "Matrix compression with output size two",
+  "short_title": "Matrix compression with output size two",
+  "area": "LinearAlgebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Independent left and right factors encode systems of quadratic equations by matrix compression with output size two. The paper gives an equivalence with complex polynomial feasibility for rational input and complex witnesses.",
+  "summary_zh": "在任意域上用独立的左右因子将二次方程组编码为输出固定为二的矩阵压缩。对有理输入、复见证给出与复多项式可行性的多项式时间等价。",
+  "coverage": "Lean 处理代数等价和大小公式。复杂性归类来自书面推导，未无条件排除多项式时间算法。",
+  "references": {
+    "problem": "MO 486106"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/two-output-matrix-compression/notes/01.md",
+    "materials": "preprints/two-output-matrix-compression/materials.json"
+  }
+}

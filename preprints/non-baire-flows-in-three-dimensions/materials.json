@@ -1,0 +1,38 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A non-Baire space of vector fields with locally uniformly bounded trajectories",
+      "bytes": 25618,
+      "sha256": "04a71733df4a2c7e40d0a3eab09051a9fff3c728f570cd125d6231b49b9e9946"
+    }
+  ],
+  "index": "70fa437bb9eda14f39f4b3fcc9f100a463ca5795795442aa2d426539ebd3ddb6",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "bd51a35aa9b070183780c1d4e1dce300a331df1cadaa0f84e5171e6f0853dea4",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 24960,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "d71112d25c258ad47cf037b020a4d3ed5aa6fd7eb4b4d63950189310ca753d32",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/PlanePassage.lean": "07686ffca363650b0fae795f7f2aa09f3ccf6dd6e03651a0e91cfaf6ba2d4903",
+      "lean/StripCrossing.lean": "5eb68412434feb4d50ea8f1138ffbdae10d9d087b062c070e49afec3435bb560"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/margins.py": "55d96d8e2d9ef5a6be64f42151660af59b2d754a2decf66c93d8a1f50975b455",
+      "checks/margins.json": "bce1e55098d6f603df0de1d68afc8f4998a785d8677328bba2b71cab6e589d06"
+    },
+    "packed": {}
+  },
+  "guide": "044878372cad0aaa572096038c72712762e81b2f32f215eb799ae2da40a58944"
+}

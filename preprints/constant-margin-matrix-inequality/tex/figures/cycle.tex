@@ -1,0 +1,38 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ rv/.style={circle,minimum size=6.8mm,inner sep=0pt,fill=links,text=white},
+ cv/.style={rectangle,rounded corners=1pt,minimum size=6.4mm,inner sep=0pt,
+            line width=.7pt,draw=links,text=links,fill=white},
+ tr/.style={draw=links,line width=.95pt},
+ sp/.style={draw=slotteal,line width=1pt,densely dotted},
+ ke/.style={draw=slotbrown,line width=1.2pt,dashed}]
+ \coordinate (A) at (0,1.38);
+ \coordinate (B) at (1.45,.70);
+ \coordinate (C) at (1.45,-.70);
+ \coordinate (D) at (0,-1.38);
+ \coordinate (E) at (-1.45,-.70);
+ \coordinate (F) at (-1.45,.70);
+ \draw[sp] (A) -- (D) (B) -- (E) (C) -- (F);
+ \draw[tr] (F) -- node[above=2pt] {$4$} (A) -- node[above=2pt] {$3$} (B)
+   -- node[right=2pt] {$4$} (C) -- node[below=2pt] {$3$} (D)
+   -- node[below=2pt] {$4$} (E);
+ \draw[ke] (E) -- node[left=2pt,text=slotbrown] {$3$} (F);
+ \node[rv] at (A) {$r_1$};
+ \node[cv] at (B) {$c_2$};
+ \node[rv] at (C) {$r_2$};
+ \node[cv] at (D) {$c_3$};
+ \node[rv] at (E) {$r_3$};
+ \node[cv] at (F) {$c_1$};
+ \node[anchor=west] at (3.0,.87) {$B=\begin{pmatrix}
+       4&3&\textcolor{slotteal}{2}\\
+       \textcolor{slotteal}{2}&4&3\\
+       \textcolor{slotbrown}{3}&\textcolor{slotteal}{2}&4
+       \end{pmatrix}$};
+ \draw[tr] (2.86,-.13)--(3.68,-.13) node[right=4pt,black] {\small Tree edges};
+ \draw[sp] (2.86,-.69)--(3.68,-.69) node[right=4pt,black] {\small Split edges, each of size 2};
+ \draw[ke] (2.86,-1.25)--(3.68,-1.25) node[right=4pt,black] {\small Last edge};
+\end{tikzpicture}
+\caption{A tree in order three. Only the six labelled points are vertices.}
+\label{fig:support}
+\end{figure}

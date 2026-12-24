@@ -1,0 +1,171 @@
+\section{A uniform estimate}\label{sec:estimate}
+
+In \eqref{eq:M} the number and orientation of the squares depend on
+$f$ and $\gamma$. To sum the errors we need a bound independent of
+both. For any nonempty finite union $\Omega$ of rotated squares as
+in Definition~\ref{def:pairs}, put $A=\area(\Omega)/4$
+and let $F(R)$ count all nonzero lattice points
+of $R\Omega$, divided by four.
+
+\begin{lem}\label{lem:primitive}
+For $R>0$,
+\[
+ \left|P_\Omega(R)-\frac{AR^2}{\zeta(2)}\right|
+ \le R\bigl(7+3\log\max(1,R)\bigr).
+\]
+\end{lem}
+\begin{proof}
+The minimum of the maximum norms in the rotated frames is
+$1$-Lipschitz for Euclidean distance. For $R\ge c=1/\sqrt2$,
+tile the plane by unit squares centered at lattice points.
+The union of tiles with centers in $R\Omega$ contains $(R-c)\Omega$
+and is contained in $(R+c)\Omega$. Therefore
+\[
+ A(R-c)^2-\tfrac14\le F(R)\le A(R+c)^2-\tfrac14.
+\]
+It follows that $|F(R)-AR^2|\le3R$, using $1\le A\le\pi/2<11/7$
+and $R\ge c$. With $l=\floor{\sqrt2 R}$, ordinary M\"obius inversion gives
+$P_\Omega(R)=\sum_{h\le l}\mu(h)F(R/h)$, since the circumradius is
+$\sqrt2 R$. The total error is at most
+\[
+ 3R(1+\log l)+AR^2/l
+ \le 3R(1+\log(\sqrt2 R))+\sqrt2 AR,
+\]
+where the first step uses $\sum_{h>l} h^{-2}\le 1/l$ and the
+second uses $l\ge R/\sqrt2$. Since
+$3\log\sqrt2+\sqrt2 A<4$, this proves the estimate for $R\ge c$.
+For $0<R<c$, the count is zero and the inequality is immediate.
+\end{proof}
+
+All the regions $\Omega_{f,\gamma}$ for a given $f$ have the same
+area. Thus the main term of \eqref{eq:M} involves $A(f)$ alone for
+each such $f$.
+
+\begin{defn}\label{def:weight}
+For $S$ a positive integer supported on split primes and $d$ an
+arbitrary positive integer, set
+\[
+ G(S)=\sum_{f\mid S}\frac{A(f)}f\prod_{p\mid S/f}(1-1/p),
+ \qquad W(d)=\sig(d_0)G(S(d)).
+\]
+\end{defn}
+
+In particular $G(1)=1$. We estimate the difference between $M(n)$
+and its main term in terms of $n$ alone.
+
+\begin{prop}\label{prop:estimate}
+For $n\ge3$ put $E(n)=9(2n)^{1/3}n(7+3\log n)$. Then
+\[
+ \left|M(n)-\frac{n^2}{\zeta(2)}W(2n)\right|\le E(n).
+\]
+\end{prop}
+\begin{proof}
+We apply Lemma~\ref{lem:primitive} to each count in
+\eqref{eq:M}, with $S=S(D)$. For fixed $f$,
+the main term after removing the factor $n^2 A(f)/(f\zeta(2))$ is
+\[
+ \sum_{\Nm(\gamma)\mid S/f}
+   \frac{\mug(\gamma)}{\Nm(\gamma)}
+   \sig\!\left(\frac{D}{f\Nm(\gamma)}\right).
+\]
+At a split prime the local series for the index $D/f$ equals
+$(1-X/p)^2/((1-X)(1-X/p))$, with coefficient $1-1/p$ in
+every positive degree. At a nonsplit prime the factor is unchanged.
+The sum is therefore $\sig(D_0)\prod_{p\mid S/f}(1-1/p)$.
+Multiplying by $n^2 A(f)/(f\zeta(2))$ and summing over $f\mid S$,
+we obtain $n^2W(D)/\zeta(2)$.
+
+For the errors we take absolute values before summation.
+The radius in the summand of $B$ is $n/(g\sqrt{f\Nm(\gamma)})$.
+Bounding the logarithmic term by $\log n$ before multiplying by $g$,
+we obtain a bound independent of $g$.
+Writing $s=f\Nm(\gamma)$, we have $\tau(D/s)$ choices of $g$ and
+one choice of $f$ for each $\Nm(\gamma)\mid s$. Thus the total
+error is at most $n(7+3\log n)B_*(D)$, with
+\[
+ B_*(D)=\sum_{s\mid S}
+ \frac{\tau(D/s)}{\sqrt{s}}
+ \sum_{\Nm(\gamma)\mid s}|\mug(\gamma)|.
+\]
+This is multiplicative. At a nonsplit prime $B_*(p^e)=e+1$.
+At a split prime,
+\[
+ B_*(p^e)=\sum_{j=0}^e (e+1-j)c_jp^{-j/2},
+ \qquad c_0=1,\quad c_1=3,\quad c_j=4\quad(j\ge2).
+\]
+These coefficients count the squarefree Gaussian divisors of norm
+dividing $p^j$. In particular
+$B_*(p^e)\le(2+3/\sqrt p)B_*(p^{e-1})$ for $e\ge1$,
+by comparing coefficients of $p^{-j/2}$. Thus $B_*(p^e)\le p^{e/3}$
+for split $p\ge29$, and the same bound holds for nonsplit $p\ge11$.
+
+For the remaining six primes we use the following bounds.
+\begin{center}
+\begin{tabular}{c rrrrrr}
+\toprule
+$p$ & 2 & 3 & 5 & 7 & 13 & 17\\
+\midrule
+$\sup_{e\ge0} B_*(p^e)p^{-e/3}$, upper bound
+ & $2$ & $1.45$ & $2.23$ & $1.05$ & $1.21$ & $1.07$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For nonsplit primes check $0\le e\le5$ and use
+$(e+2)/(e+1)\le 7/6$ thereafter. For split primes the same six
+substitutions suffice since
+\[
+ B_*(p^e)\le(e+1)\left(1+\frac3{\sqrt p}+\frac4{p-\sqrt p}\right)
+ <4(e+1).
+\]
+For $e\ge6$ the quotient $4(e+1)p^{-e/3}$ decreases from $28/p^2$.
+The product of the six bounds is less than $9$, proving the claim.
+\end{proof}
+
+To return to the triangle count, we use
+\eqref{eq:exact}, \eqref{eq:iso} and \eqref{eq:H}. Since
+$1+I(n)\le 2n\le H(2n)$, we have, for $n\ge3$,
+\begin{equation}\label{eq:conversion}
+ M(n)-2n(1+\log(2n))\le 2T(n)\le M(n).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:estimateT}
+ \left|2T(n)-\frac{n^2 W(2n)}{\zeta(2)}\right|
+ \le E(n)+2n(1+\log(2n)).
+\end{equation}
+This gives the error term in Section~\ref{sec:records}. To compare
+the main terms at two indices we need to know how $W$ changes
+when we adjoin a prime factor.
+
+\begin{lem}[Change under divisibility]\label{lem:growth}
+For positive integers $d\mid d'$,
+\[
+ 1\le\frac{W(d')}{W(d)}
+    \le\frac{\sig(d')}{\sig(d)} .
+\]
+There is equality on the right when $d'/d$ has only nonsplit
+prime factors. Also $1\le G(S)\le\pi/2$.
+\end{lem}
+\begin{proof}
+For each $p^e\parallel S$, choose an exponent $J_p$ independently
+with probabilities
+\[
+ \Pr(J_p=j)=
+ \begin{cases}
+ (1-1/p)p^{-j} & 0\le j<e,\\
+ p^{-e} & j=e .
+ \end{cases}
+\]
+Then $G(S)$ is the expectation of $A(\prod p^{J_p})$.
+Since $1\le A(f)\le\pi/2$, we obtain $1\le G(S)\le\pi/2$.
+For a split prime $p$, increasing its exponent from
+$e-1$ to $e$ moves mass $p^{-e}$ from $e-1$ to $e$.
+By monotonicity of $A$, the change of $G$ lies between zero
+and $(\pi/2-1)p^{-e}$. Its relative increase is at most this
+quantity, since $G\ge1$. It is bounded by
+$p^{-e}/\sig(p^{e-1})$ because $p\ge5$ and
+$\pi/2-1<4/5\le1/\sig(p^{e-1})$.
+At a nonsplit prime $p$, $S(dp)=S(d)$. Hence
+$W(dp)/W(d)=\sig(dp)/\sig(d)$ by Definition~\ref{def:weight}.
+Multiplication over the prime factors of $d'/d$ gives both
+inequalities and the asserted equality.
+\end{proof}

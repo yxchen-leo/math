@@ -1,0 +1,840 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{booktabs}
+\raggedbottom
+\usepackage{xcolor}
+\definecolor{source}{RGB}{0,85,113}
+\usepackage[unicode,colorlinks,linkcolor=source,citecolor=source,urlcolor=source]{hyperref}
+\hypersetup{pdftitle={Fourth powers and degree-sixteen covers of genus two}}
+\setlength{\emergencystretch}{1.35em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\OC}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\divis}{\operatorname{div}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\begin{document}
+\title[Fourth powers and covers of genus two]{Fourth powers and degree-sixteen covers\\ of curves of genus two}
+\date{Research note for independent review, 21 December 2026}
+\begin{abstract}
+For a general pointed complex curve $(C,p)$ of genus two, we construct
+degree-sixteen maps to the projective line with a prescribed fibre of
+type $(3^5,1)$ whose simple point is $p$. The six other ramification
+points have index five and distinct images. There are $155\,904$ distinct maps per fourth root of $K_C(2p)$,
+up to target changes. With four triple poles and a moving simple
+pole we obtain $1\,105\,920$ degree-thirteen maps per theta
+characteristic of a general curve.
+For every pointed curve and every such root we obtain a solution of
+a compactified exactness problem. We list the ways in which it can
+degenerate. Exclusion of these degenerations on every special curve
+remains open.
+\end{abstract}
+\maketitle
+
+\section{A moving pole divisor}
+
+The question in \cite{MO} concerns every smooth projective complex
+curve $C$ of genus two. We include the author's additional requirement
+that all five points of index three lie over one value. Use that value
+as infinity. The remaining point above infinity will be denoted by $p$.
+An equivalence of maps in this note allows postcomposition by a change
+of target coordinate. The source and its marking are held fixed.
+
+\begin{theorem}\label{t:generic}
+There is a nonempty Zariski open subset of $\MM_{2,1}$ with the
+following property. For each $(C,p)$ in the subset and each line bundle
+$L$ with $L^4\simeq K_C(2p)$ there is a map $f:C\to\PP^1$ satisfying
+\begin{align*}
+ (f)_\infty &= p+3D,\\
+ \divis(df)&=4E-4D-2p,\qquad \OC_C(E-D)\simeq L,
+\end{align*}
+where $D$ and $E$ are reduced, of degrees five and six, and
+$D,E,p$ have pairwise disjoint supports. The six values on $E$ are
+distinct. The corresponding degree-sixteen part of the zero scheme below is finite of
+length $155\,904$ for each $L$. Its points correspond to the maps up
+to the specified equivalence.
+\end{theorem}
+
+The group of fourth roots of the trivial bundle on a genus-two
+Jacobian has order $4^4=256$. Multiplication by four is surjective on
+the Jacobian, so there are $256$ choices of $L$. The sum of the
+lengths in Theorem~\ref{t:generic} is $39\,911\,424$. Proposition~\ref{pr:red} shows that
+these lengths count distinct maps after shrinking the open set. The assertion in particular holds for a general
+curve and a general choice of the marked point on it.
+
+The construction uses exact powers of meromorphic sections, in the
+spirit of the exact squares in \cite{AP}. The fourth power encodes the
+order-four zeros of the derivative. Moving the pole divisor supplies
+five parameters. It will be important to retain the upper bound on
+the pole orders of the primitive when two points of that divisor
+collide. We must also subtract a component of generic degree-fifteen
+maps with its correct multiplicity.
+
+\begin{proposition}\label{p:all}
+For \emph{every} $(C,p)$ of genus two and every $L$ as above, there
+exist an effective divisor $D$ of degree five, a nonzero section
+$s\in H^0(C,L(D))$, and a nonconstant meromorphic function
+$f\in H^0(C,\OC_C(p+3D))$ such that
+\begin{equation}\label{e:exact}
+ df=s^4\quad\text{in } H^0(C,K_C(2p+4D)).
+\end{equation}
+Here an isomorphism $L^4\simeq K_C(2p)$ is fixed throughout.
+\end{proposition}
+
+Write $E$ for the zero divisor of $s$ in $L(D)$. Then
+$\deg E=6$ and the meromorphic differential in \eqref{e:exact} has
+divisor $4E-4D-2p$. If the three supports are disjoint and both
+divisors reduced, $f$ has the required degree and ramification. In
+fact a pole of order $m$ of a function gives a pole of order $m+1$
+of its derivative, and a finite point of local degree $e$ gives a
+zero of order $e-1$. The count
+$5\cdot2+6\cdot4=2\cdot16+2$ also checks Riemann--Hurwitz.
+
+Conversely, given a map with the required fibre and ramification,
+put $L=\OC_C(E-D)$. Its fourth power is $K_C(2p)$ by the divisor of
+$df$. A section of $L(D)$ cutting out $E$ then has fourth power
+proportional to $df$. Scaling the section absorbs the constant.
+Two nonzero sections cutting out the same $E$ differ by a scalar.
+The ambiguity in $f$ for a fixed projective section is exactly
+$f\mapsto af+b$ with $a\ne0$, as claimed.
+
+\section{A rank-nine obstruction}
+
+Let $B=\Sym^5 C$, let $\Delta\subset C\times B$ be the universal
+effective divisor and let $\pi:C\times B\to B$ be projection. We use
+the same symbols for line bundles or divisors pulled back from $C$.
+Consider the bundles
+\begin{equation}\label{e:bundles}
+ W=\pi_*L(\Delta),\qquad
+ \cA=\pi_*K_C(2p+4\Delta),\qquad
+ \cB=\pi_*\OC(p+3\Delta).
+\end{equation}
+The fibre degrees are $6,24,16$, so all higher direct images vanish.
+By Riemann--Roch and base change the ranks are $5,23,15$.
+
+Differentiation along $C$ defines an $\OC_B$-linear map
+$\cB\to\cA$. In local coordinates write a section as
+$g/(u v^3)$ where $u=0$ cuts out $p$ and $v=0$ cuts out $\Delta$.
+The numerator of its relative differential with denominator
+$u^2 v^4$ is
+\[
+ u v\,d_Cg-gv\,d_Cu-3gu\,d_Cv.
+\]
+Thus the map extends across all collisions. On every fibre its kernel
+is exactly the constants. Its cokernel $Q$ is a bundle of rank nine,
+with class $[Q]=[\cA]-[\cB]+[\OC_B]$.
+
+Use the convention that $\PP(W)$ parametrizes lines in the fibres.
+On $Y=\PP_B(W)$ let $\ell$ denote the tautological line. Suppressing
+pullbacks, the composite
+\[
+ \ell^4\longrightarrow\Sym^4 W\longrightarrow\cA\longrightarrow Q
+\]
+is a section of $\cE=Q\otimes\ell^{-4}$. Its zero scheme $Z$ is exactly
+the projectivized exactness condition \eqref{e:exact}. The smooth
+projective variety $Y$ has dimension $5+4=9$. A nonzero top Chern
+number forces $Z$ to be nonempty. If $Z$ is finite, the same number
+is its length, since locally the nine equations form a system of
+parameters in a regular local ring.
+
+\section{Computing the top Chern number}
+
+All characteristic classes in this section are in rational cohomology.
+Let $J=\Pic^5 C$, and use a Poincar\'e bundle $\cP$ on $C\times J$
+normalized to be trivial over a fixed point of $C$. For a line
+bundle $A$ on $C$ and an integer $k$ with $\deg A+5k>2$, set
+\[
+ V(A,k)=\pr_{J*}(A\otimes\cP^k).
+\]
+Let $\theta$ be the principal polarization on $J$.
+
+\begin{lemma}\label{l:pic}
+With $r=\deg A+5k-1$ one has
+\[
+ \ch V(A,k)=r-k^2\theta,\qquad
+ c(V(A,k))=\exp(-k^2\theta),\qquad \int_J\theta^2=2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $\eta$ for the point class of $C$. By normalization,
+$c_1(\cP)=5\eta+\gamma$ with $\gamma$ in
+$H^1(C)\otimes H^1(J)$. The universal pairing gives
+$\pr_{J*}(\gamma^2/2)=-\theta$. Indeed, use a symplectic basis
+$a_i,b_i$ of $H^1(C,\mathbb Z)$ and the dual coordinates $u_i,v_i$
+on the real torus $H^1(C,\mathbb R)/H^1(C,\mathbb Z)$ underlying
+the Jacobian. The mixed class, up to an overall sign, is
+$\sum_i(a_i\otimes u_i+b_i\otimes v_i)$. The sign in the square
+comes from commuting two factors of odd degree. This gives the
+polarization $\sum_i u_i\wedge v_i$, whose square integrates to two.
+Grothendieck--Riemann--Roch for the projection integrates
+$\exp((\deg A+5k)\eta+k\gamma)(1-\eta)$ over $C$. Only the stated
+terms survive. The identity between the Chern character and total
+Chern class gives the second formula.
+\end{proof}
+
+The Abel map identifies $B$ with $\PP_J(V(\OC_C,1))$. Denote by
+$x$ the first Chern class of its relative $\OC(1)$. The universal
+section gives
+$\OC(\Delta)\simeq\cP\otimes\OC_B(1)$ with the natural pullbacks.
+Consequently
+\[
+ Y\simeq \PP_J(V(\OC_C,1))\times_J\PP_J(V(L,1)).
+\]
+Let $h$ denote the hyperplane class of the second factor. Since
+$W=V(L,1)\otimes\OC_B(1)$ on $B$, one has $c_1(\ell^{-1})=h-x$.
+The projective bundle formula and Lemma~\ref{l:pic} yield
+\begin{equation}\label{e:push}
+ \int_Y x^{3+i}h^{4+j}\theta^k=\frac{2}{i!\,j!},
+ \qquad i,j,k\ge0,\quad i+j+k=2 .
+\end{equation}
+Indeed the pushforwards of $x^{3+i}$ and $h^{4+j}$ separately are
+$\theta^i/i!$ and $\theta^j/j!$. A lower exponent than the respective
+fibre dimension on either factor gives zero.
+
+For a twist of first Chern class $t$ the total Chern class of
+$V(A,k)$ after twisting is
+$(1+t)^r\exp(-k^2\theta/(1+t))$. Applying this to \eqref{e:bundles}
+and to the kernel of differentiation gives the factored expression
+\begin{equation}\label{e:class}
+ c(\cE)=
+ \frac{(1+4h)^{23}(1+4h-4x)}{(1+4h-x)^{15}}
+ \exp\left(-\frac{16\theta}{1+4h}
+            +\frac{9\theta}{1+4h-x}\right).
+\end{equation}
+The factor $1+4h-4x$ accounts for the constants in the primitive.
+Omitting it changes the degree.
+
+For $a=3+i$, $b=4+j$, $i+j+k=2$, the coefficient of
+$x^a h^b\theta^k$ is
+\[
+ 4^b\sum_{t=0}^k
+ \frac{(-16)^{k-t}9^t}{(k-t)!\,t!}
+ \left\{\binom{14+t+a}{a}-4\binom{13+t+a}{a-1}\right\}.
+\]
+In fact, after extracting $\theta^k$ and $x^a$, the remaining power
+of $1+4h$ is exactly $9-k-a=b$. The six contributions are as follows.
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rr}
+\toprule
+$a$&$b$&$k$&Coefficient&Integral\\
+\midrule
+3&4&2&$227\,968$&$455\,936$\\
+3&5&1&$-770\,048$&$-1\,540\,096$\\
+3&6&0&$819\,200$&$819\,200$\\
+4&4&1&$17\,408$&$34\,816$\\
+4&5&0&$348\,160$&$696\,320$\\
+5&4&0&$-156\,672$&$-156\,672$\\
+\midrule
+\multicolumn{4}{r}{Total}&$309\,504$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves Proposition~\ref{p:all}. The accompanying file
+\texttt{checks/intersection.py} reproduces the table using both
+the coefficient formula and Newton identities applied to the virtual
+Chern roots.
+
+\section{Boundary analysis}
+
+We now control degenerations without assuming that the section
+of $\cE$ is general. At a point of $Z$ set
+\[
+ B_0=\gcd(D,E),\qquad D'=D-B_0,\qquad E'=E-B_0,\qquad n=\deg D'.
+\]
+Thus $\deg E'=n+1$ and $\divis(df)=4E'-4D'-2p$.
+
+\begin{lemma}\label{l:bad}
+Each solution has degree at most $16$. The point $p$ is either a pole
+or a ramification point. If the solution has at least six distinct
+finite branch values, exactly one of the following holds.
+\begin{enumerate}
+\item $D,E,p$ are reduced and mutually disjoint. The degree is $16$.
+\item $D$ and $E$ are reduced and disjoint, with $p\in E$.
+The degree is $15$. The marked point has index three and the other
+five points of $E$ have index five.
+\end{enumerate}
+In either case the number of finite branch values is exactly six.
+\end{lemma}
+\begin{proof}
+The degree bound follows from the pole bound, and
+$\operatorname{ord}_p(df)\equiv2\pmod4$ proves the assertion about $p$.
+The finite ramification points are exactly the support of $E'$.
+This includes $p$ if it lies in that support, since then the order of
+$df$ there is at least two. Six distinct finite branch values force
+$n=5$ and $E'$ reduced, with distinct images. Thus $B_0=0$.
+
+At a point of $D$ of multiplicity $m$ away from $p$, the differential
+divisor requires a pole of order $4m-1$ of $f$. The allowed order is
+$3m$, so $m=1$. At $p$ a positive multiplicity $m$ in $D$ would
+require $4m+1\le3m+1$, impossible. There remain exactly the two
+possibilities in the statement, according as $p\notin E$ or $p\in E$.
+\end{proof}
+
+\begin{lemma}\label{l:finite}
+For a general marked curve $(C,p)$, there are only finitely many
+solutions of \eqref{e:exact} up to the indicated equivalences, as $L$
+ranges over all fourth roots. Every solution has six distinct finite
+branch values.
+\end{lemma}
+\begin{proof}
+Work with maps of degree at most $16$ and distinguish the target value
+infinity whether or not it is branched. A map with $b$ finite branch
+values has at most $b-2$ parameters up to target automorphisms. Indeed
+there are $b+1$ marked values and at least three of them, since a
+positive-genus curve cannot cover the sphere branched over two or
+fewer values by Riemann--Hurwitz. Normalize three values. For each
+configuration there are finitely many isomorphism classes of covers
+by the monodromy description in the Riemann existence theorem.
+Requiring $p$ to be a pole or a ramification point adds only a finite
+choice. These are algebraic parameter counts. For instance one can
+use the finite-type Hurwitz spaces for the finitely many ramification
+profiles, with an additional marked target point and its fibre when
+infinity is unbranched. See \cite[Section 2.3]{Hurwitz} for the
+corresponding spaces with marked fibres.
+
+The irreducible moduli space $\MM_{2,1}$ has dimension four, as can
+also be seen by varying six branch points of a hyperelliptic double
+cover modulo projective transformations and then marking a point.
+The finitely many strata with $b\le5$ miss a nonempty open subset.
+For $b=6$ the dimension bound gives finite fibres over a nonempty
+open subset, after discarding the closures of nondominant images.
+For a fixed marked source, its automorphisms introduce at most a
+finite choice. By Lemma~\ref{l:bad} and its proof, $b\le6$, and
+when $b=6$ the map determines $D$ and $E$, hence the fourth root
+and the projective section. This proves both assertions.
+\end{proof}
+
+\section{Removing the degree-fifteen contribution}
+
+The second case in Lemma~\ref{l:bad} has the same branch parameter
+count as the desired case. Its contribution to the intersection
+number must be measured. Define
+\[
+ W_1=\pi_* L(\Delta-p),\qquad
+ \cA_1=\pi_*K_C(4\Delta),\qquad
+ \cB_1=\pi_*\OC(3\Delta).
+\]
+The ranks are $4,21,14$. Differentiation gives a quotient $Q_1$ of
+rank eight. On $Y_1=\PP_B(W_1)\subset Y$, form the rank-eight bundle
+$\cE_1=Q_1\otimes\ell^{-4}$ and its fourth-power section with zero
+scheme $Z_1$. Every point of $Z_1$ maps into $Z$ and has $p\in E$.
+For a general marked curve, $p$ is disjoint from $D$ at all points
+of $Z$ by the two lemmas. Thus if $p\in E$ then $f$ is regular at $p$
+and lies in $H^0(C,\OC_C(3D))$. This proves that $Z_1$ is finite and
+parametrizes exactly the degree-fifteen points of $Z$ set-theoretically.
+
+On $Y_1$, the class $h$ uses the second factor
+$\PP_J(V(L(-p),1))$. The contribution formula is obtained from
+\eqref{e:class} by replacing $23,15$ by $21,14$. In the coefficient
+formula replace $14,13$ by $13,12$, and take $b=3+j$ because
+the second fibre dimension drops to three. The pushforward weights
+in \eqref{e:push} are unchanged. One obtains
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rr}
+\toprule
+$a$&$b$&$k$&Coefficient&Integral\\
+\midrule
+3&3&2&$8\,704$&$17\,408$\\
+3&4&1&$-112\,640$&$-225\,280$\\
+3&5&0&$143\,360$&$143\,360$\\
+4&3&1&$52\,480$&$104\,960$\\
+4&4&0&$35\,840$&$71\,680$\\
+5&3&0&$-60\,928$&$-60\,928$\\
+\midrule
+\multicolumn{4}{r}{Total}&$51\,200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{l:mult}
+For a general marked curve, at each point of $Z_1$ the local length
+in $Z$ is three times the local length in $Z_1$.
+\end{lemma}
+\begin{proof}
+Work over $p\notin D$. Here $Q_1\to Q$ is injective. If a differential
+regular at $p$ in $\cA_1$ is the derivative of a primitive in
+$\cB$, then that primitive is regular at $p$ as well. Moreover
+$\cA/\cA_1$ consists of the two principal-part coefficients at $p$
+by vanishing of $H^1(C,K_C(4D))$. The extra pole of the primitive
+accounts for the double-pole coefficient and contributes no residue.
+Thus $Q/Q_1$ is exactly the residue line.
+
+Use a coordinate $z$ at $p$ and a local frame with fourth power
+$dz/z^2$, trivializing the divisor part away from $D$. Trivialize
+the tautological line locally as well. If
+$s=(u+vz+O(z^2))$ in this frame, the residue of $s^4$ is $4u^3v$.
+At the point under consideration $u=0$, $v\ne0$ since $E$ is reduced.
+The equation $u=0$ cuts out $Y_1$ scheme-theoretically, by the
+surjectivity of evaluation at $p$.
+
+Splitting the residue line locally, write $g_1,\ldots,g_8$ for the
+remaining components of the section. Their restrictions to $u=0$
+are the equations of $Z_1$. In the regular local ring of $Y$,
+$g_1,\ldots,g_8,u$ form a system of parameters by finiteness.
+After quotienting by the first eight, $u$ is a non-zero-divisor.
+The three graded pieces of the quotient by $u^3$ have equal lengths,
+each the length of the quotient by $u$. This proves the assertion
+even if $Z_1$ itself is nonreduced.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:generic}]
+Apply Lemma~\ref{l:finite}. By the top Chern computations and
+Lemma~\ref{l:mult}, the degree-sixteen locus in $Z$ has length
+\[
+ 309\,504-3\cdot51\,200=\boxed{155\,904}.
+\]
+This is positive for each fourth root. The first case of
+Lemma~\ref{l:bad} gives the asserted maps.
+\end{proof}
+
+\section{Separating the individual maps}\label{sec:reduced}
+
+The length in Theorem~\ref{t:generic} in fact counts distinct maps.
+Here is a tangent-space argument, also useful with a moving point.
+
+\begin{proposition}\label{pr:red}
+On a possibly smaller nonempty open subset of $\MM_{2,1}$, the
+degree-sixteen part of $Z$ is reduced and $Z_1$ is reduced.
+In particular the counts per fourth root are $155\,904$ and
+$51\,200$ respectively. Equivalence allows target changes only.
+\end{proposition}
+
+\begin{proof}
+Use the three-dimensional parameter space of ordered hyperelliptic
+branch points, fixing the first three at $0,1,\infty$. Work with the
+family of double covers and mark a source point. This gives a
+four-dimensional smooth parameter space, with finitely many choices
+over each moduli point. Take also the finite \'etale choice of $L$.
+Line bundles and identifications may be chosen locally. All the
+projectivized equations descend since changing the identifications
+only rescales the equations. Restrict $Z$ to the indicated
+degree-sixteen open part, and treat $Z_1$ separately. Label the
+distinct points of the divisors locally by an \'etale cover.
+In both cases the primitive, modulo affine target changes, is
+algebraic in the data. Indeed the relative differentiation map
+induces a bundle isomorphism from primitives modulo constants onto
+its image. Normalize the first two finite critical values to $0,1$.
+
+Consider the map to the remaining four critical values, in the
+locus of distinct finite values and exact orders. Its differential
+has trivial kernel. To check this, take a first-order deformation
+over $\CC[\epsilon]/(\epsilon^2)$ fixing all the target branch
+values. The equations guarantee the prescribed local orders in
+the family. At a finite critical point the relative derivative is
+a unit times the prescribed power of a parameter centered at the
+moving point. Integration gives the critical value plus a unit times
+the parameter to the local degree. At a pole use the reciprocal of
+the primitive and its prescribed pole bound, with leading coefficient
+a unit. These assertions apply also to the marked triple point in
+the degree-fifteen problem, where the order of the derivative is two.
+
+Away from the ramification points the map itself gives the unique
+local identification with the constant deformation reducing to the
+identity and commuting with the map. At each ramification point use
+a fixed target parameter at its branch value. In a relative source
+parameter the map is the $e$th power times a unit. Taking the $e$th
+root of the unit locally gives the power model over the dual numbers.
+Choose the root compatibly with the central fibre, so the resulting
+identification again reduces to the identity. It agrees on the
+punctured neighborhood by the uniqueness in the unramified part.
+This proves infinitesimal triviality of the cover by gluing. The
+argument works in analytic coordinates, which compute the same
+tangent spaces here.
+
+The source parameters are then constant. The canonical pencil of a
+genus-two curve is its double cover, and the three normalized
+branch points fix the coordinate on its target. The marked simple
+pole, or the marked triple ramification point in the second problem,
+is fixed under the identification, as are $D$ and $E$.
+The root has a unique infinitesimal lift. The projective section
+is determined by its divisor even over the dual numbers, since
+the ratio of two sections with the same relative Cartier divisor
+is a global unit, constant on the curve. This proves the claimed
+tangent injection.
+
+Each irreducible component dominating the four-dimensional parameter
+space has dimension at least four and tangent dimension at most
+four. It is therefore generically smooth. The projection to the
+source parameters is generically finite and separable, hence
+\'etale on a dense open set of the component. The images of the
+remaining proper subvarieties and the nondominant components are
+not dense. Removing their closures and using the finite choices of
+ordering and root gives the result. The two lengths now follow from
+Sections 3 and 5.
+\end{proof}
+
+The proof uses no division by the order of the automorphism group
+of a fixed curve. Branch labels and the normalization are local
+devices for checking tangent spaces, and the projective section
+counts a map on the given source with no labeling of $D$ or $E$.
+
+\section{Consequences and the remaining gap}
+
+\begin{corollary}
+The maps in Theorem~\ref{t:generic} have monodromy $A_{16}$.
+\end{corollary}
+\begin{proof}
+The six finite branch permutations are single five-cycles. They
+generate the full monodromy group because the loop at infinity
+is the inverse of their ordered product. The action is transitive
+by connectedness. If there were nontrivial blocks, moving a block
+by a five-cycle would move at least five blocks of size at least two,
+exceeding its support. Thus each generator fixes every block, which
+contradicts transitivity. Jordan's prime-cycle theorem
+\cite{Jones} now gives $A_{16}$ as a subgroup. All generators are even.
+\end{proof}
+
+The compactness argument yields additional information for every
+pointed curve. In the next statement, the divisor $D$ includes all
+multiplicities even when it is larger than the actual pole support.
+
+\begin{proposition}\label{p:limit}
+For every $(C,p,L)$ as in Proposition~\ref{p:all} there is a solution
+of \eqref{e:exact} with both of the following properties.
+\begin{enumerate}
+\item If $p\notin D$ and $p\in E$, then $p$ has multiplicity at least
+two in $E$.
+\item No point away from $p$ has multiplicity exactly one in each of
+$D$ and $E$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Vary the marked smooth curve locally in a smooth family containing
+general marked curves. For instance use the six distinct branch
+values of the hyperelliptic map and the universal curve over that
+parameter space to allow the marked point to move. The fourth root
+and an isomorphism of its fourth power with $K(2p)$ extend locally
+in the analytic topology because multiplication by four on the
+relative Jacobian is \'etale. One can use the marking to normalize
+the relative Poincar\'e bundle and trivialize any base line bundle
+locally.
+
+The construction of $Y$ and the section commutes with this base
+change. The symmetric power and projective bundle are proper over
+the parameter space. A sequence of solutions of
+Theorem~\ref{t:generic} therefore has a limit after taking a
+subsequence, and the limit satisfies \eqref{e:exact}.
+
+Away from $D$, write the section in the local frame used in
+Lemma~\ref{l:mult}. At a varying simple pole $p$, the coefficient
+$u$ is nonzero. Vanishing residue implies $v=0$ on the sequence,
+hence also in the limit. If $u$ now vanishes, the order is at
+least two.
+
+For the second assertion suppose a simple pole of the section and
+a simple zero coalesce away from $p$. Choose a small coordinate disc
+containing only this pair. The differentials on the sequence then
+have the form
+\[
+ \frac{(z-a)^4}{(z-b)^4}\,g(z)\,dz
+\]
+with $a\ne b$ tending to the same point, and $g$ varying holomorphically
+in $z$ and converging to a unit there. This follows by removing the
+two simple factors of the section, after locally normalizing its
+projective scale. With $\delta=b-a$ the residue at $b$ is
+\[
+ 4\delta g(b)+6\delta^2g'(b)+2\delta^3g''(b)
+       +\delta^4g'''(b)/6 .
+\]
+Dividing by $\delta$ contradicts vanishing residue.
+\end{proof}
+
+\begin{corollary}
+If a particular curve $C$ has no map as in the question, then for
+every $p\in C$ and every fourth root there is a solution of the
+compactified problem with at most five distinct finite ramification
+points. In particular for a fixed such $C$ the underlying maps with
+this reduced number of points must vary in a positive-dimensional
+family, even modulo target automorphisms preserving infinity.
+\end{corollary}
+\begin{proof}
+Take the solution of Proposition~\ref{p:limit}. If $D$ meets $E$,
+then $\deg E'\le5$. Otherwise $D$ is reduced and avoids $p$ as in
+Lemma~\ref{l:bad}. A reduced $E$ must also avoid $p$ by
+Proposition~\ref{p:limit}. That would already give a desired map,
+whether or not two finite branch values coincide. Thus $E$ has
+at most five support points. A fixed map with distinguished infinity
+has finitely many possible markings because $p$ must be a pole or
+a ramification point. The family assertion follows from finite type.
+\end{proof}
+
+The last corollary isolates a possible obstruction. The moduli count
+in Lemma~\ref{l:finite} bounds the dimension of the full locus of
+such maps. It does not exclude an exceptional positive-dimensional
+fibre over a fixed unmarked curve. In particular the computation
+alone does not settle the universal question.
+
+\subsection{Local degree and the largest exceptional loci}
+
+One can replace both local exclusions of
+Proposition~\ref{p:limit} by a single degree estimate which also
+controls higher collisions. At a point $q$ of the limit curve put
+\[
+ d=\operatorname{mult}_q D,\qquad
+ j=\operatorname{mult}_q E,\qquad \delta=\mathbb I_{\{q=p\}},\qquad
+ m=4(j-d)-2\delta .
+\]
+Here $m$ is the order of the limiting derivative. Then
+\begin{equation}\label{e:local}
+ j>0\quad\Longrightarrow\quad
+ 5\le 3d+\delta+\max(0,m+1).
+\end{equation}
+To see this, take a small coordinate disk around $q$, trivialized
+along the degenerating family. The primitives can be taken to
+converge off the limiting poles by using a local splitting of
+the relative differentiation map onto its image, after normalizing
+the projective sections. The approximating maps have $3d+\delta$
+poles in the disk counted with order. Take one of the approaching
+index-five points and pass to a subsequence for which its value
+converges on the sphere. If the value tends to infinity, the
+winding number of the primitive minus that value on the boundary
+is zero for all sufficiently late terms. For a finite limit, shrink
+the disk so that this limit is not a boundary value and only $q$
+can map to it in the disk for the limiting map. The winding number
+is then at most $\max(0,m+1)$ by the argument principle.
+The approximating equation has a root of multiplicity at least
+five. A second application of the argument principle proves
+\eqref{e:local}. In particular a lone index-five point cannot
+vanish into a single triple pole away from $p$, or into $p$ alone.
+
+The moduli count can now be made more explicit. Outside an algebraic
+subset of $\MM_2$ of dimension at most one, any curve failing the
+original condition must carry a moving family with one of the ten distinct
+profiles in the following table. Here a superscript on a partition
+part denotes repetition. Parts of size one are shown in the pole
+column, and only ramified points are listed in the finite column.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Pole orders & Finite indices & Range\\
+\midrule
+$1,3^5$ & $9,5^4$ & \\
+$1,3^4$ & $5^5$ & \\
+$3^5$ & $7,5^4$ & \\
+$3^4$ & $3,5^4$ & \\
+$1,4t-5,3^{5-t}$ & $5^5$ & $3\le t\le5$\\
+$4t-3,3^{5-t}$ & $5^5$ & $2\le t\le4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are eleven collision histories, since the second row occurs
+in two ways. Five distinct finite
+critical points use at least five of the six entries of $E$.
+An entry occurring alone at such a point requires $d=\delta=0$
+by \eqref{e:local} and the sign of $m$. If two entries occur at
+one finite critical point, $d$ is zero or one, and $\delta$ is
+zero or one. The four choices give the first four rows.
+Every pole without an entry of $E$ is a single triple pole
+or the unaccompanied simple pole at $p$, by the pole bound.
+Otherwise the spare entry of $E$ must be at a pole. Indeed $m=0$
+at a regular point with one entry would give $d=1,\delta=0$,
+excluded by \eqref{e:local}. At this pole let $t=d$. Its order
+is $4t-5+2\delta$, at most $3t+\delta$, and
+$3t+\delta\ge5$. For $\delta=0$ this gives $2\le t\le5$,
+with $t=2$ repeating the second row. For $\delta=1$ this gives
+$2\le t\le4$. No other distribution is possible.
+
+For the dimension assertion, use the finite-type spaces of covers
+with infinity distinguished, retaining the choice of $p$ as a
+pole or a critical point. If there are at most four distinct finite
+branch values, their dimension is at most two. The locus of
+unmarked curves with positive-dimensional fibres thus has closure
+of dimension at most one, by stratification by fibre dimension.
+The corollary above provides infinitely many marked maps on every
+counterexample. Away from this lower-dimensional locus there must
+therefore be a moving family with five distinct finite branch
+values, giving the listed histories. In addition, a component with
+five values that dominates $\MM_2$ is generically finite, so its
+positive-dimensional fibres also occur only over a subset of
+dimension at most one. A two-dimensional exceptional locus would
+have to come from a nondominant component with five values.
+
+\section{Four triple poles and a moving simple pole}\label{sec:smaller}
+
+A related count holds for a general unmarked curve. It measures a
+smaller problem which can occur when pole and zero divisors meet.
+
+\begin{theorem}\label{t:smaller}
+Let $C$ be a general complex curve of genus two. For every theta
+characteristic $T$ on $C$, there are exactly $1\,105\,920$ maps
+of degree thirteen up to target changes with
+\[
+ (f)_\infty=p+3D,\qquad \divis(df)=4E-4D-2p,\qquad
+ \OC_C(2E-2D-p)\simeq T .
+\]
+Here $p$ varies, $\deg D=4$, $\deg E=5$, both divisors are reduced,
+the three supports are disjoint and the five finite critical values
+are distinct.
+\end{theorem}
+
+\begin{proof}
+Let $R$ parametrize $(p,L)$ with $L^2\simeq T(p)$.
+The map $R\to C$ is finite \'etale of degree sixteen by
+multiplication by two on the Jacobian. Each such $L$ has
+$L^4\simeq K_C(2p)$. Use the same two constructions as before
+with $\deg D=4$, over $R\times\Sym^4 C$. Index them by $e=0,1$,
+where $e=1$ imposes vanishing at $p$ and uses primitives with poles
+bounded by $3D$. Their projective bundles have dimensions $8-e$,
+equal to the respective obstruction ranks. The section cutting out
+$E$ is viewed on the second bundle after removing one copy of $p$.
+
+For a general unmarked curve, every solution has five distinct
+finite critical values. Indeed the proof in Section 4 with degree
+four in place of five gives at most five. At most four would give
+a locus of dimension at most two in $\MM_2$ since $p$ is a pole
+or a ramification point. With five values the poles and zeros
+are reduced and disjoint as before, allowing $p$ as a simple
+point of $E$ in the degree-twelve case. This gives finiteness
+over a general curve. The tangent proof in
+Proposition~\ref{pr:red} applies to the degree-thirteen open part
+and the degree-twelve subsystem with three free critical values
+and three source parameters. In that proof $p$ is recovered from
+the trivialized cover in both cases. The local multiplicity of the
+degree-twelve subsystem in the full construction is three by the
+same residue computation.
+
+Here are details of the integral, including the mixed classes
+arising from the moving point. Put $J=\Pic^4 C$, let $a$ be the
+pullback of the point class from $C$ to $R$ and let $t$ be the
+theta class on $J$. On $J\times R$ write
+\[
+ \Theta(u,v)=u^2 t+uv\,c+2v^2a
+\]
+for the pullback of the principal polarization by the linear
+combination of the Abel coordinates of $D$ and $p$ with coefficients
+$u,v$. Translations have no effect. Rational coefficients in
+this notation describe the induced maps on rational first homology.
+In particular $L(-ep)$ contributes $(1/2-e)$ times the Abel
+coordinate of $p$. We have
+\[
+ t^3=a^2=ca=t^2c=0,\qquad c^2=-2ta,\qquad
+ \int_{J\times R}t^2a=32.
+\]
+For the square, write $t=\sum_{i=1}^2 u_i v_i$ in symplectic
+coordinates, with $u_i',v_i'$ their pullbacks along the Abel map
+of the moving point. Then $c=\sum_i(u_i v_i'+u_i'v_i)$ and
+$u_i'v_j'=\delta_{ij}a$ with the like-type products zero.
+This yields the displayed relations.
+
+Use hyperplane classes $x,h$ on the two normalized projective
+factors for $D$ and $E-ep$. The corresponding Picard bundles
+have ranks $3,4-e$ and total Chern classes
+$\exp(-t),\exp(-\Theta(1,1/2-e))$. The class of $\ell^{-4}$
+is $4h-4x+(4e-2)a$. Indeed the restriction of $2p$ to a fixed
+source point has class $2a$, so a fourth root contributes $a/2$
+to the unnormalized line and removing $ep$ subtracts $ea$.
+This computation can equally be made with normalized bundles by
+retaining the base twist of the fourth-power identification.
+
+Set
+\[
+ U=4h+2ea,\quad V=4h-x+(3e-1)a,\quad
+ W=4h-4x+(4e-2)a .
+\]
+Before twisting, the differential and primitive bundles have
+respective ranks $19-2e$ and $12-e$. Their Abel coordinates are
+$4D+(2-2e)p$ and $3D+(1-e)p$. The constants in the primitive
+supply the last line factor. By the calculation of Section 3
+the total Chern class of the obstruction is
+\[
+ \frac{(1+U)^{19-2e}(1+W)}{(1+V)^{12-e}}
+ \exp\left(-\frac{\Theta(4,2-2e)}{1+U}
+            +\frac{\Theta(3,1-e)}{1+V}\right).
+\]
+Take the piece of degree $8-e$. Replace $x^{2+i}h^{3-e+j}$ by
+$t^i\Theta(1,1/2-e)^j/(i!j!)$ for nonnegative $i,j$ and discard
+terms with smaller exponents. The coefficients of $t^2 a$ after
+this operation are $61\,440$ and $8\,960$ for $e=0$ and $1$.
+The accompanying \texttt{moving\_pole.py} computes these coefficients
+by two expansions. The count per $T$ is therefore
+\[
+ 32(61\,440-3\cdot8\,960)=1\,105\,920.
+\]
+Every map determines the simple pole $p$, the fourth root
+$\OC_C(E-D)$ and the specified theta characteristic, so no
+additional factor for these choices occurs.
+\end{proof}
+
+\section{A test on an individual curve}
+
+For completeness there is also a finite algebraic test that does
+not count degenerations. Choose a hyperelliptic presentation
+$y^2=F(z)$ with $F$ squarefree of degree six. We may choose the fibre
+at infinity to avoid all the prescribed points by trying thirteen
+distinct unbranched fibres as infinity. There are only twelve points
+to avoid, namely the five triple poles, the simple pole and the six
+finite ramification points. Changing coordinates on the base and
+rescaling $y$ preserves the displayed form.
+
+For each chart, take twelve distinct finite points of $C$ as unknowns
+$p,d_1,\ldots,d_5,q_1,\ldots,q_6$. Use the polynomials
+\[
+ H(z)=(z-z(p))\prod_{i=1}^5(z-z(d_i))^3,\qquad
+ N=P(z)+yQ(z),\quad \deg P\le16,\quad \deg Q\le13 .
+\]
+For a point $a$ over a root of $H$ let $m_a$ be its order in the
+pullback of $H$. Equivalently $m_a$ is the root multiplicity times
+one at an unbranched point and times two at a branch point. Put
+$m_a=0$ over other finite values. Let $l_a$ be the coefficient at
+$a$ of $p+3\sum d_i$. Test the following conditions.
+\begin{enumerate}
+\item At each point over a root of $H$, require
+$\operatorname{ord}_a N\ge m_a-l_a$, with equality when $l_a>0$.
+\item At each $q_j$, require
+$\operatorname{ord}_{q_j}(N-c_j H)=m_{q_j}+5$ for some scalar $c_j$.
+\end{enumerate}
+One includes the hyperelliptic conjugates above each root in the
+first test. These are finite systems of equations and inequations.
+Split into cases according to equalities of projected points and
+vanishing of $y$. Use $z-z(a)$ as parameter when $y(a)\ne0$ and
+$y$ as parameter otherwise, expanding the other coordinate recursively
+in $y^2=F(z)$. The divisions use $2y(a)$ or $F'(z(a))$, respectively,
+which are units in the relevant case. No jet of order greater than
+$37$ is needed since $m_a\le32$.
+
+For any solution, $N/H$ has exactly the specified poles, is regular
+at both points over infinity by the degree bounds, and has the
+prescribed index five at each $q_j$. Riemann--Hurwitz leaves no
+further ramification. Conversely, multiplying a desired map by $H$
+gives a regular function on the affine curve, hence $P+yQ$. Both it
+and its hyperelliptic conjugate have pole orders at most sixteen at
+infinity. Taking their sum and difference gives the two degree bounds.
+Thus solvability in one of the charts is equivalent to the individual
+curve condition. The test is algebraic over the coefficients of the
+input curve. Its size may make direct elimination expensive.
+
+\begin{thebibliography}{9}
+\bibitem{AP}
+M. Artebani and G. P. Pirola,
+\emph{Algebraic functions with even monodromy},
+\href{https://arxiv.org/abs/math/0312025}{arXiv:math/0312025}.
+\bibitem{Jones}
+G. A. Jones, \emph{Primitive permutation groups containing a cycle},
+\href{https://arxiv.org/abs/1209.5169}{arXiv:1209.5169}.
+\bibitem{Hurwitz}
+C. Lian, \emph{Non-tautological Hurwitz cycles},
+\href{https://doi.org/10.1007/s00209-021-02903-7}{Math. Z. (2022)}.
+\bibitem{MO}
+\emph{Some rational functions on genus two curves},
+\href{https://mathoverflow.net/questions/293768}{MathOverflow 293768},
+including the clarification in the comments.
+\end{thebibliography}
+\end{document}

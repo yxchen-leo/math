@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Klee 技巧里的第二次嵌入",
+      "bytes": 8328,
+      "sha256": "e3040ddb071f94ee89f8c7c508731b0dad3b18b7f1d50f3609fefd3c618be713"
+    },
+    {
+      "file": "02.md",
+      "title": "标准包含时，最小维数确实可以等于五",
+      "bytes": 4888,
+      "sha256": "1f0abac29375e46d6b0068732e894c1c1331cb6875779918483e54b9f7e96025"
+    },
+    {
+      "file": "03.md",
+      "title": "MO 181158 的题意核对",
+      "bytes": 2379,
+      "sha256": "a25f2f94002eae4e897759b7550634948832e7b6cc5af2032d3be1fe2cbcf902"
+    }
+  ],
+  "index": "d45faa4dc711725e4038aefc86b702e3f942b1ce25147cdb5281322288bd425a",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "663939bc175ec5bfdc3dd5a00f47ef03ae8ab5f1dc64b869da7ad0371f530a19",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 13013,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "7b436f900d4e140c6e979bd3ebe1cd15c63e26cd895cc32dbf659c5fea13f639",
+      "KleeComparison.lean": "00e807f0e19fe37e25adcde6c16c7e18cb73f0c24eea0cc92f6af48a09d478bf",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "c7a233919c65ab9f1a05f4a363b06f623ea2a53aff6823a4d1323de17289b554"
+}

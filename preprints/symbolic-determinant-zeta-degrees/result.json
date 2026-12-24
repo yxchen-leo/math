@@ -1,0 +1,31 @@
+{
+  "slug": "symbolic-determinant-zeta-degrees",
+  "title": "Zeta degrees for symbolic determinants and the volume of a matching polytope",
+  "short_title": "Zeta degrees and a matching polytope",
+  "area": "AlgebraicGeometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Over any finite field, the sum of numerator and denominator degrees of the zeta function of the projective closure of homogeneous symbolic determinants of size m is at most 2^((m+1)^9).",
+  "summary_zh": "对任意有限域，m 阶齐次符号行列式的射影闭包的 ζ 函数分子、分母次数之和至多为 2^((m+1)^9)。另将相关 Newton 多面体识别为带平行边的完美匹配多面体。",
+  "coverage": "次数界引用 Wan 与 Zhang 的 Betti 数估计。后续匹配多面体体积公式为另一个结论。",
+  "references": {
+    "problem": "MO 263760",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "8f48c53461b7dd93f88d565ebf96488f2d51e52a",
+        "branch": "codex/research-mo-263760"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/symbolic-determinant-zeta-degrees/paper.pdf",
+    "local_source": "preprints/symbolic-determinant-zeta-degrees/tex/main.tex",
+    "pages": 12,
+    "paper_sha256": "a7344bed0794ea932695dd59f7406e2c2f8a95a3537cbaaa488fc6da28fea9a0",
+    "materials": "preprints/symbolic-determinant-zeta-degrees/materials.json"
+  }
+}

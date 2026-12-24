@@ -1,0 +1,23 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Hop counts in high-density planar first-passage percolation},
+    pdfsubject={A solution to MathOverflow 179717 and a regularly varying extension}}
+\title[High-density hop counts]{Hop counts in high-density planar\\ first-passage percolation}
+\date{December 20, 2026\quad\textperiodcentered\quad Local research draft}
+\begin{document}
+\begin{abstract}
+Consider a planar Poisson process of intensity $\rho$ with points at distance less than one joined by edges carrying independent positive delays. We prove that when the delays have a positive continuous density at zero, the number of hops per unit distance along time-minimizing paths approaches $2.172476\ldots$ at high density. This answers a question of Budd. For each tolerance and every sufficiently large intensity, the estimate holds almost surely for all sufficiently distant reachable vertices. More generally, we determine the constant for any delay distribution regularly varying at zero with positive index, without an upper-tail assumption. We identify the empirical law of successive displacements and scaled delays. The proof combines exponential tilting with finite branching trees in disjoint rectangles. For prescribed endpoints we determine the transition between logarithmic and linear growth. The hop estimates extend to uniformly distributed deterministic sets.
+\end{abstract}
+\maketitle
+\input{sections/introduction}
+\input{sections/tilt}
+\input{sections/tree}
+\input{sections/rectangle}
+\input{sections/mesh}
+\input{sections/geodesics}
+\input{sections/prescribed}
+\input{sections/grid}
+\appendix
+\input{sections/moment}
+\input{sections/references}
+\end{document}

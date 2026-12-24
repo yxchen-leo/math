@@ -1,0 +1,73 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A linear entropy bound for a partial circulant matrix times a bit vector",
+      "bytes": 23952,
+      "sha256": "41c27179c138dd457cb9a36467be4a62b4cc52a07a729fcaecb9dd563a35a76b"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 176987　部分循环矩阵乘随机向量的熵",
+      "bytes": 7360,
+      "sha256": "11a6f081fb7a31b2ef23bc7d52d7757a38d1993c034164c51039671c13139d70"
+    },
+    {
+      "file": "03.md",
+      "title": "从 MO176987 的条件熵下界到二值 Toeplitz 矩阵猜想",
+      "bytes": 5056,
+      "sha256": "ea0bfdd1f422fa5e30028dd53cbbaf96086324818d5286e02a8229e1d65e68a2"
+    },
+    {
+      "file": "04.md",
+      "title": "MO176987 的条件熵与行数",
+      "bytes": 4145,
+      "sha256": "01c0f254ae35ec19452e4517f3b420d0394ccd0abadf157ae59a95b4e5082327"
+    },
+    {
+      "file": "05.md",
+      "title": "MO 176987 · 部分循环矩阵乘积的熵",
+      "bytes": 12532,
+      "sha256": "1754ee22a5f07a0a00e735fe58d5360c95ef16bcb1ea731e900cb9538921702c"
+    }
+  ],
+  "index": "c20981fda0ff91a0ac91667cddce973df5351bc28227cd6f8964de5be372e157",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "bd17b9c9a29e205d95bef008bd0e6e38fb1e41b9fe9638029e598d57bcaa979d",
+    "lean": 8,
+    "module_headers": 0,
+    "bytes": 176683,
+    "imports": [
+      "OMAStatements.S_mo_176987"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "para1lel",
+      "yxchen-leo"
+    ],
+    "files": {
+      "ConditionalEntropy.lean": "04e3ce16ac2f32f0ea300cc977ca206f1e22c6c819387efc16cd395a08fc73ad",
+      "FiniteSymmetry.lean": "9715b1a52718fcb654b30a7913a9b923d3fa7cd32b1caaed7c74791c7127fdad",
+      "GaussianExceptional.lean": "41c7b6d49906dec2e2a0a3abac74d839c82f8858194cbafea3aa83e5c1dc4c2e",
+      "INDEX.txt": "a6a0e7ad1b7845c5f2d54bcb20b1943a5bfb413b6e3c96bc74a1b0d0792b0ca9",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MO176987.lean": "8b607088367a726a72cdce23fd698ad949a812107e10aa00ccb1f2e9bf67ac84",
+      "PartialRows.lean": "38fb76bee8d78c4c848003ed0f3be98e983bdebd8f32379b0b068f3e08f2a3e1",
+      "RealProduct.lean": "5af6a650644033d2f43ba5813d9c37588c467a2de6dd2e68ec71be713fae5c70",
+      "Through250.lean": "2c6d60a6236496b0822328fd98c9c79344eac72cc169d74582ab6da85647ee11",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "mo-176987.lean": "a1d70086c5574e5db94c6e35e80efe477a606ad554cac08848af42dc4ac9e2a9"
+    }
+  },
+  "computation": {
+    "files": {
+      "verify.py": "e2cfdf8575501c6355e352e587ba7bd38387481e6083616407a8948a2bd61ed0",
+      "gaussians.json": "9534b44601efa04891e3858957209f1d8002cee2e5fc11a9c267b2d394a69c81"
+    },
+    "packed": {}
+  },
+  "guide": "78a06205f59a03d328068c33441bbb4ee8516c350258e54987df0dd1f1bf9455"
+}

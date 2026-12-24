@@ -1,0 +1,24 @@
+{
+  "slug": "finite-group-order-density",
+  "title": "Density of element orders in finite groups",
+  "short_title": "Density of element orders in finite groups",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Moretó’s Theorem A and a finite Euler product show that for fixed 3/4 < t < 1 and large n, a finite group with maximum element order at most n has at most nᵗ distinct element orders.",
+  "summary_zh": "用 Moretó 定理 A 和有限 Euler 乘积证明，若最大元素阶不超过 n，则对每个固定 3/4 < t < 1，充分大 n 时不同元素阶不超过 nᵗ。",
+  "coverage": "书面证明引用已有定理。一般 Lean 推导保留 MoretoA，另有不依赖这一输入的有界层数群族及对称群、交错群结果。",
+  "references": {
+    "problem": "MO 275054",
+    "pull_requests": [
+      318238
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/finite-group-order-density/notes/01.md",
+    "materials": "preprints/finite-group-order-density/materials.json"
+  }
+}

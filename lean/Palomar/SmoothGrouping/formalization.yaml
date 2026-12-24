@@ -1,0 +1,1038 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp constants for grouping smooth Rényi entropy
+  description: For each block size and smoothing level we find the optimal coefficient for grouping smooth
+    Rényi entropy. For block sizes greater than one we prove the leading deficit under an input alphabet
+    bound. The loss has different powers of the alphabet size at zero error and at each fixed positive error.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Sharp constants for grouping smooth Rényi entropy
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/cfa890068b687441dd914c19ae1efab235557db4/output/pdf/SmoothGrouping.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorem 1.1, Example 1.2, Lemma 2.1, Proposition 2.2, Theorem 3.1, Example 3.2, the singleton-block
+    case at zero error and Corollary 4.1.
+  note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+- title: Soft Guessing Under Logarithmic Loss Allowing Errors and Variable-Length Source Coding
+  authors:
+  - Shota Saito
+  - Hamdi Joudeh
+  id: https://arxiv.org/abs/2510.09015v1
+  type: paper
+  relationship: adapts
+  note: Equation (86) and the proposed extension beyond groups of size two.
+classification:
+  arxiv:
+  - cs.IT
+  - math.IT
+  msc2020:
+  - 94A17
+  - 26D15
+  - 94A24
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: The standalone edition used OpenAI Codex (GPT-6). No more specific model identifier is asserted
+    for the earlier source notes. AI assistance was extensive in research, proof development, computation,
+    writing and verification. See docs/contributions.md. OpenAI Codex (gpt-6.3-astra) assisted with the
+    20 and 22 December revisions, formal proofs and verification. Earlier credits refer to the corresponding
+    editions.
+status:
+  scope: Lean proves the sharp inequality, its validity threshold, strictness, a counterexample to the unrestricted
+    extension, stability and the version with side information. It also proves the finite-alphabet asymptotic,
+    the change of power at positive error, the zero-error formula for singleton blocks and the eight rounded
+    entries of Example 3.2. The independent statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: SmoothGroupingClaim.optimum
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.criterion86
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.nonattainment
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.thresholdOne
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.fourLetters
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.extremizing
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.finiteTail
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.exampleFit
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: SmoothGroupingClaim.conditional
+    file: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.slack_decomposition
+    file: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.loss_decomposition
+    file: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.endGain_strict
+    file: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.singleton_max
+    file: lean/Math/InformationTheory/SmoothGrouping/Singleton.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.example_constants
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_100
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_10000
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_1000000
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_100000000
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_100
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_10000
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_1000000
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_100000000
+    file: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.optimum_attained
+    file: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.finite_alphabet_asymptotic
+    file: lean/Math/InformationTheory/SmoothGrouping/CapLaw.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.power_law
+    file: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.four_letter_limit
+    file: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: Sources use ordered arrays padded with zeros. For an input cap N the sources vanish from
+    zero-based position N onwards before truncation. The compact finite maximum uses N + 2 whole blocks.
+    Section 5 explains the identification with shorter vectors. Proposition 2.2 uses retained arrays after
+    padding. The conditional inequality uses its power form. Example 3.2 concerns the displayed family of
+    trials. The table gives no claim to finite optimality. The two extra numerical checks at N = 10^12 are
+    separate Python calculations.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/SmoothGrouping.lean
+  solution: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+  comparator: lean/ComparatorChallenges/SmoothGrouping.json
+  statements:
+  - source: Theorem 1.1, least constant in (1.5) at every fixed smoothing level
+    lean: SmoothGroupingClaim.optimum
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Theorem 1.1, equivalence of (1.3) for every source and (1.6)
+    lean: SmoothGroupingClaim.criterion86
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Theorem 1.1, strict inequality for every finite source at the least constant
+    lean: SmoothGroupingClaim.nonattainment
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: After Theorem 1.1, (1.3) at rho = 1 holds for all sources exactly for B at most 11
+    lean: SmoothGroupingClaim.thresholdOne
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Example 1.2, the decreasing four-letter law, grouping and violation with ordinary Rényi entropy
+    lean: SmoothGroupingClaim.fourLetters
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Proposition 2.2 for ordered retained arrays of positive mass
+    lean: SmoothGroupingClaim.extremizing
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: The lower bound (3.3) in the proof of Theorem 3.1
+    lean: SmoothGroupingClaim.finiteTail
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Example 3.2, the exact capacity test for the discarded tail at error 1/4
+    lean: SmoothGroupingClaim.exampleFit
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Corollary 4.1, optimal coefficient for the power functional with one joint budget
+    lean: SmoothGroupingClaim.conditional
+    module: lean/Math/InformationTheory/SmoothGrouping/Main.lean
+    status: proved
+  - source: Lemma 2.1 and equation (2.3), exact telescoping for every finite positive block count
+    lean: EntropyGrouping.slack_decomposition
+    module: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    status: proved
+  - source: Proposition 2.2 and equation (2.4), the three nonnegative summands of the exact deficit
+    lean: EntropyGrouping.loss_decomposition
+    module: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    status: proved
+  - source: Section 3, equation (3.1), strict positivity of both the last-block gain and the remaining coefficient
+      for B greater than one
+    lean: EntropyGrouping.endGain_strict
+    module: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    status: proved
+  - source: Section 3, exact maximum for block size one and zero error on at most N letters, including N
+      equal to one
+    lean: EntropyGrouping.singleton_max
+    module: lean/Math/InformationTheory/SmoothGrouping/Singleton.lean
+    status: proved
+  - source: Example 3.2, coefficient, extremal mass, upper bound, terminal gain, residual coefficient and
+      maximum
+    lean: EntropyGrouping.FourLetterTable.example_constants
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      100
+    lean: EntropyGrouping.FourLetterTable.zero_100
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      10000
+    lean: EntropyGrouping.FourLetterTable.zero_10000
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      1000000
+    lean: EntropyGrouping.FourLetterTable.zero_1000000
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      100000000
+    lean: EntropyGrouping.FourLetterTable.zero_100000000
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 100
+    lean: EntropyGrouping.FourLetterTable.quarter_100
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 10000
+    lean: EntropyGrouping.FourLetterTable.quarter_10000
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 1000000
+    lean: EntropyGrouping.FourLetterTable.quarter_1000000
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 100000000
+    lean: EntropyGrouping.FourLetterTable.quarter_100000000
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the maximum C_N is attained on the ordered probability simplex up
+      to the alphabet cap
+    lean: EntropyGrouping.FiniteCap.optimum_attained
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, equation (3.2) for every B greater than one, every positive rho and
+      every fixed error in [0,1)
+    lean: EntropyGrouping.FiniteCap.finite_alphabet_asymptotic
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive limiting coefficient for the two stated powers of N at zero
+      and positive error
+    lean: EntropyGrouping.FiniteCap.power_law
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+  - source: Example 3.2, the leading loss divided by v_N tends to two for B equal to four and rho equal
+      to one
+    lean: EntropyGrouping.FiniteCap.four_letter_limit
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+  - source: Example 1.2, positivity, total mass, order and the two block probabilities
+    lean: EntropyGrouping.law
+    module: lean/Math/InformationTheory/SmoothGrouping/Grouping.lean
+    status: proved
+  - source: Example 1.2, taking D to be the base-two logarithm of 3 gives B = 3
+    lean: EntropyGrouping.group_size
+    module: lean/Math/InformationTheory/SmoothGrouping/Grouping.lean
+    status: proved
+  - source: Example 1.2, strict violation at rho = 5
+    lean: EntropyGrouping.violates_86
+    module: lean/Math/InformationTheory/SmoothGrouping/Grouping.lean
+    status: proved
+  - source: The seven statistics of a normalized array belong to the compact feasible set
+    lean: EntropyGrouping.stats_mem
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingArrays.lean
+    status: proved
+  - source: Proposition 2.2 for arrays already normalized to sum one
+    lean: EntropyGrouping.extremizing_iff
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingArrays.lean
+    status: proved
+  - source: The factor k is positive and at most one
+    lean: EntropyGrouping.factor_bounds
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Nonnegativity of the block norm
+    lean: EntropyGrouping.norm_nonneg
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Upper bound by the sum of the nonnegative entries in a block
+    lean: EntropyGrouping.norm_sum_le
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Norm of a constant block
+    lean: EntropyGrouping.norm_const
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Estimate comparing consecutive blocks across a separating level
+    lean: EntropyGrouping.two_blocks
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Scalar envelope bound in homogeneous form
+    lean: EntropyGrouping.scalar_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Linear estimate for the sum of block norms
+    lean: EntropyGrouping.grouped_norm_linear
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Block estimate with a first-block correction
+    lean: EntropyGrouping.grouped_norm_first
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Homogeneous block bound in the power coordinates
+    lean: EntropyGrouping.grouped_norm_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Power bound retaining the first-block mass
+    lean: EntropyGrouping.grouped_first
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Homogeneous inequality for unnormalized retained arrays
+    lean: EntropyGrouping.grouped_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingBound.lean
+    status: proved
+  - source: Identity (1.2) in the log and power conventions
+    lean: EntropyGrouping.exponentiate_entropy
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingEntropy.lean
+    status: proved
+  - source: Convert (1.3) to its fixed-budget power formulation
+    lean: EntropyGrouping.equation_iff_smooth
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingEntropy.lean
+    status: proved
+  - source: Parameter criterion for equation (86)
+    lean: EntropyGrouping.equation_86_iff
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingEntropy.lean
+    status: proved
+  - source: Power of a nonnegative block norm
+    lean: EntropyGrouping.norm_power
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: Each entry is bounded by its block norm
+    lean: EntropyGrouping.entry_le_norm
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: Lower bound k times block mass for the block norm
+    lean: EntropyGrouping.mass_le_norm
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: A separating level follows from block order
+    lean: EntropyGrouping.order_separates
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: Order is preserved on passing to the remaining blocks
+    lean: EntropyGrouping.order_drop
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: Bounds for the second coordinate and the remaining entries
+    lean: EntropyGrouping.order_second
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: Estimate a power by a linear multiple on a bounded interval
+    lean: EntropyGrouping.power_upper
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFacts.lean
+    status: proved
+  - source: A bound at fixed smoothing transfers to homogeneous arrays
+    lean: EntropyGrouping.smooth_implies_arrays
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFixed.lean
+    status: proved
+  - source: Equivalence of fixed-budget and homogeneous bounds
+    lean: EntropyGrouping.smooth_iff_arrays
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFixed.lean
+    status: proved
+  - source: Least coefficient for the smoothed power expression
+    lean: EntropyGrouping.smooth_least_coefficient
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFixed.lean
+    status: proved
+  - source: Criterion for the proposed coefficient in the power formulation
+    lean: EntropyGrouping.smooth_criterion
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingFixed.lean
+    status: proved
+  - source: Nonnegativity of the terminal-block gain in (3.1)
+    lean: EntropyGrouping.endGain_nonneg
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingGain.lean
+    status: proved
+  - source: Control one ordered block by the maximum terminal gain
+    lean: EntropyGrouping.gain_block
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingGain.lean
+    status: proved
+  - source: Accumulate the terminal gain bound over a tail
+    lean: EntropyGrouping.gain_rows
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingGain.lean
+    status: proved
+  - source: Inequality (3.3) for a normalized ordered array
+    lean: EntropyGrouping.finite_tail
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingGain.lean
+    status: proved
+  - source: Joint objective is bounded below
+    lean: EntropyGrouping.joint_bddBelow
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingJoint.lean
+    status: proved
+  - source: One value of the side information recovers ordinary smoothing
+    lean: EntropyGrouping.joint_single
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingJoint.lean
+    status: proved
+  - source: Rowwise comparison starting from a feasible joint competitor
+    lean: EntropyGrouping.joint_compare
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingJoint.lean
+    status: proved
+  - source: Corollary 4.1, upper bound for the joint infimum
+    lean: EntropyGrouping.joint_upper
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingJoint.lean
+    status: proved
+  - source: Corollary 4.1, sharpness by constant side information
+    lean: EntropyGrouping.joint_least
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingJoint.lean
+    status: proved
+  - source: Compactness of the set of feasible statistics
+    lean: EntropyGrouping.compact_stats
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingLoss.lean
+    status: proved
+  - source: Equality condition for the statistics
+    lean: EntropyGrouping.stats_eq_iff
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingLoss.lean
+    status: proved
+  - source: Convergence criterion for sequences in the compact set
+    lean: EntropyGrouping.stats_limit_iff
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingLoss.lean
+    status: proved
+  - source: Logarithmic and power statements are equivalent for every coefficient
+    lean: EntropyGrouping.entropy_iff_smooth
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingOptimal.lean
+    status: proved
+  - source: Least coefficient in the logarithmic formulation
+    lean: EntropyGrouping.entropy_least
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingOptimal.lean
+    status: proved
+  - source: Candidate maximizer belongs to the interval and achieves the scalar bound
+    lean: EntropyGrouping.bestFirst_spec
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingPeak.lean
+    status: proved
+  - source: Uniqueness of the nonnegative maximizer
+    lean: EntropyGrouping.scalar_unique
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingPeak.lean
+    status: proved
+  - source: Positivity of the normalizing factor
+    lean: EntropyGrouping.rootMass_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingRaw.lean
+    status: proved
+  - source: Positive-mass retained arrays yield normalized ordered coordinates
+    lean: EntropyGrouping.normalized_order
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingRaw.lean
+    status: proved
+  - source: Rewrite the retained ratio in normalized coordinates
+    lean: EntropyGrouping.ratio_eq
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingRaw.lean
+    status: proved
+  - source: Proposition 2.2, both directions for arbitrary positive retained masses
+    lean: EntropyGrouping.retained_extremizing_iff
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingRaw.lean
+    status: proved
+  - source: Integer threshold for rho = 1
+    lean: EntropyGrouping.threshold_one
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingRho.lean
+    status: proved
+  - source: Example 3.2, equivalent quadratic test
+    lean: EntropyGrouping.fits_example
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingRho.lean
+    status: proved
+  - source: The coefficient from (1.4) works for all homogeneous arrays
+    lean: EntropyGrouping.works_upper
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSharp.lean
+    status: proved
+  - source: Necessary scalar inequality from a head with an increasing number of tail entries
+    lean: EntropyGrouping.necessary
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSharp.lean
+    status: proved
+  - source: Sharpness of the homogeneous bound
+    lean: EntropyGrouping.least_coefficient
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSharp.lean
+    status: proved
+  - source: Characterization of all admissible homogeneous coefficients
+    lean: EntropyGrouping.works_iff
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSharp.lean
+    status: proved
+  - source: Criterion for the homogeneous version of (1.3)
+    lean: EntropyGrouping.criterion
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSharp.lean
+    status: proved
+  - source: Pointwise capacity constraints on the retained vector
+    lean: EntropyGrouping.retain_bounds
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Truncation preserves decreasing order
+    lean: EntropyGrouping.retain_antitone
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Power-sum minimization by the prefix truncation in (2.1)
+    lean: EntropyGrouping.retain_minimizes
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Total mass of the retained vector
+    lean: EntropyGrouping.sum_retain
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Attainment of the smooth power objective
+    lean: EntropyGrouping.smooth_isLeast
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Taking consecutive block sums preserves decreasing order
+    lean: EntropyGrouping.rows_antitone
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Summing block totals preserves total mass
+    lean: EntropyGrouping.sum_cells
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Lexicographic prefix decomposition at a cell
+    lean: EntropyGrouping.before_cell
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Truncation commutes with taking block sums
+    lean: EntropyGrouping.retain_rows
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: First-block estimate in finite lexicographic coordinates
+    lean: EntropyGrouping.cells_first
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Power estimate for a smoothed ordered subprobability
+    lean: EntropyGrouping.grouped_smooth
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Specialization to probability vectors at error epsilon
+    lean: EntropyGrouping.probability_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingSmooth.lean
+    status: proved
+  - source: Positivity of the optimal coefficient
+    lean: EntropyGrouping.constant_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingStrict.lean
+    status: proved
+  - source: Strict inequality for finite retained arrays of positive mass
+    lean: EntropyGrouping.cells_strict
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingStrict.lean
+    status: proved
+  - source: Strict inequality for the smoothed power expression
+    lean: EntropyGrouping.smooth_strict
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingStrict.lean
+    status: proved
+  - source: Strictness in the entropy convention
+    lean: EntropyGrouping.entropy_strict
+    module: lean/Math/InformationTheory/SmoothGrouping/GroupingStrict.lean
+    status: proved
+  - source: Lemma 2.1, nonnegativity of each individual slack, including the last one
+    lean: EntropyGrouping.blockSlack_nonneg
+    module: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    status: proved
+  - source: Section 3, the maximizing remainder is strictly between zero and the block size
+    lean: EntropyGrouping.gain_witness
+    module: lean/Math/InformationTheory/SmoothGrouping/LossTerms.lean
+    status: proved
+  - source: Section 3, the retained law at zero error including zero coordinates
+    lean: EntropyGrouping.smooth_no_error
+    module: lean/Math/InformationTheory/SmoothGrouping/Singleton.lean
+    status: proved
+  - source: Section 3, positive smoothed power sum and its upper bound using the size of the alphabet
+    lean: EntropyGrouping.no_error_sandwich
+    module: lean/Math/InformationTheory/SmoothGrouping/Singleton.lean
+    status: proved
+  - source: Example 3.2, maximality of an admissible multiple of four
+    lean: EntropyGrouping.FourLetterTable.last_fit
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, radical formula for the ratio deficit
+    lean: EntropyGrouping.FourLetterTable.ratio_closed
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, positivity of both normalizing scales
+    lean: EntropyGrouping.FourLetterTable.scale_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, expression for the normalized deficit
+    lean: EntropyGrouping.FourLetterTable.relative_closed
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, total mass and power sum of the padded normalized blocks
+    lean: EntropyGrouping.FourLetterTable.model_mass
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, sum of norms and power sum give the displayed trial ratio
+    lean: EntropyGrouping.FourLetterTable.model_ratio
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Example 3.2, two rational square-root enclosures certify a strict half-unit rounding bound
+    lean: EntropyGrouping.FourLetterTable.row_from_bounds
+    module: lean/Math/InformationTheory/SmoothGrouping/Illustration.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict agreement of row-major positions with lexicographic order
+    lean: EntropyGrouping.FiniteCap.position_strict
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, conversion from a cell sum to a sum over letter positions
+    lean: EntropyGrouping.FiniteCap.position_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a sum over the first N positions including non-full final blocks
+    lean: EntropyGrouping.FiniteCap.prefix_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a constant on the N admissible positions has total weight N times
+      that constant
+    lean: EntropyGrouping.FiniteCap.prefix_const
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the padded grid can hold every admissible letter
+    lean: EntropyGrouping.FiniteCap.fits
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, probability normalization gives the coordinate bounds
+    lean: EntropyGrouping.FiniteCap.source_of_mass
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, nonemptiness of the ordered simplex for every positive alphabet cap
+    lean: EntropyGrouping.FiniteCap.source_exists
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, compactness of the ordered simplex with a prescribed support bound
+    lean: EntropyGrouping.FiniteCap.compact_sources
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, continuity of the retained power sum
+    lean: EntropyGrouping.FiniteCap.smooth_continuous
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict positivity of the denominator with positive retained mass
+    lean: EntropyGrouping.FiniteCap.smooth_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, finite cells recovered from a zero extension
+    lean: EntropyGrouping.FiniteCap.view_unpack
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, sum over the grid expressed in blocks
+    lean: EntropyGrouping.FiniteCap.view_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, zero extension preserves the sum over available positions
+    lean: EntropyGrouping.FiniteCap.unpack_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, zero extension preserves the two order conditions on the array
+    lean: EntropyGrouping.FiniteCap.unpack_order
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, identity between the original smooth entropy ratio and the normalized
+      retained array score
+    lean: EntropyGrouping.FiniteCap.ratio_unpacked
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, each letter strictly before a positive retained letter is kept in
+      full
+    lean: EntropyGrouping.FiniteCap.before_last
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, bound on discarded mass before the final retained letter
+    lean: EntropyGrouping.FiniteCap.discard_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, finite constraints on the normalized profile inherited from the original
+      probability source
+    lean: EntropyGrouping.FiniteCap.profile_of_source
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a sequence of maximizing profiles with any positive alphabet cap,
+      padded with zero rows
+    lean: EntropyGrouping.FiniteCap.maximizing_profiles
+    module: lean/Math/InformationTheory/SmoothGrouping/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the limiting distinguished mass lies strictly between zero and one
+      for block size greater than one
+    lean: EntropyGrouping.FiniteCap.peak_range
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the limiting sum of block norms is positive
+    lean: EntropyGrouping.FiniteCap.top_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict positivity of the coefficient of v_N
+    lean: EntropyGrouping.FiniteCap.slope_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, value at the unique scalar maximum
+    lean: EntropyGrouping.FiniteCap.peak_identity
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, agreement of the affine representation of A_* with the formula in
+      the theorem
+    lean: EntropyGrouping.FiniteCap.top_formula
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, factorization of the power into a linear factor and a power of exponent
+      d minus one
+    lean: EntropyGrouping.FiniteCap.power_mul
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, supporting line inequality at every nonnegative point
+    lean: EntropyGrouping.FiniteCap.tangent
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the scalar contribution does not exceed the limiting coefficient
+    lean: EntropyGrouping.FiniteCap.scalar_peak
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, C_N does not exceed the universal coefficient
+    lean: EntropyGrouping.FiniteCap.optimum_upper
+    module: lean/Math/InformationTheory/SmoothGrouping/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, split any transformed mass at the first block
+    lean: EntropyGrouping.FiniteCap.rest_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, mass beyond the first block for a normalized vector
+    lean: EntropyGrouping.FiniteCap.tail_mass_eq
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, exact ratio in terms of the first block and the energy in its tail
+    lean: EntropyGrouping.FiniteCap.score_split
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the last entry of the first block bounds each later letter
+    lean: EntropyGrouping.FiniteCap.rest_bounds
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, tail letters vanish outside the alphabet cap
+    lean: EntropyGrouping.FiniteCap.prefix_rest
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, zero-error bounds for the largest tail mass and the power sum using
+      the original cap
+    lean: EntropyGrouping.FiniteCap.finite_zero
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive-error lower bound on normalized letters before the cut
+    lean: EntropyGrouping.FiniteCap.first_block_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the minimum of the first block does not exceed the second entry
+    lean: EntropyGrouping.FiniteCap.last_le_second
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive-error lower bounds with the one potentially partial letter
+      charged separately
+    lean: EntropyGrouping.FiniteCap.finite_positive
+    module: lean/Math/InformationTheory/SmoothGrouping/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, bound on the excess of the first block norm over the leading letter
+    lean: EntropyGrouping.FiniteCap.first_correction
+    module: lean/Math/InformationTheory/SmoothGrouping/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the off-leading mass in the first block is bounded below by its smallest
+      entry times B minus one
+    lean: EntropyGrouping.FiniteCap.first_width
+    module: lean/Math/InformationTheory/SmoothGrouping/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, lower bound for the loss of block norm with an explicit coefficient
+    lean: EntropyGrouping.FiniteCap.cost_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, one-sided finite loss bound from the tangent inequality and the optimal
+      scalar coefficient
+    lean: EntropyGrouping.FiniteCap.lower_loss
+    module: lean/Math/InformationTheory/SmoothGrouping/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a common positive rescaling cancels when passing to normalized letters
+    lean: EntropyGrouping.FiniteCap.normalize_scaled
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, completing the source without increasing the cap or breaking monotone
+      order
+    lean: EntropyGrouping.FiniteCap.fill_source
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, greedy truncation recovers the prescribed prefix, including a partially
+      filled last block
+    lean: EntropyGrouping.FiniteCap.fill_retained
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, equation (3.4) is sufficient to realize a normalized profile on at
+      most N positions
+    lean: EntropyGrouping.FiniteCap.realize_profile
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, nonnegativity of entries in the test family
+    lean: EntropyGrouping.FiniteCap.flat_nonneg
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the test family has nonincreasing entries
+    lean: EntropyGrouping.FiniteCap.flat_order
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, sum of any transform vanishing at zero for the one-heavy-letter family
+    lean: EntropyGrouping.FiniteCap.flat_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, sum of a constant partially filled block
+    lean: EntropyGrouping.FiniteCap.partial_sum
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, norm of a constant partially filled block
+    lean: EntropyGrouping.FiniteCap.partial_norm
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, lower bound on total block norm in the maximizing residue class
+    lean: EntropyGrouping.FiniteCap.flat_grouped
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, nonasymptotic upper bound for the loss of C_N whenever the test profile
+      fits
+    lean: EntropyGrouping.FiniteCap.flat_bound
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positivity of v_N for N positive
+    lean: EntropyGrouping.FiniteCap.scale_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, v_N tends to zero in both error regimes
+    lean: EntropyGrouping.FiniteCap.scale_limit
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, exact power identity for the positive-error scale
+    lean: EntropyGrouping.FiniteCap.scale_power
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict separation of two convergent scalar sequences with different
+      limits
+    lean: EntropyGrouping.FiniteCap.smaller_eventually
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive powers preserve a limit of zero
+    lean: EntropyGrouping.FiniteCap.power_zero
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, integer rounding preserves the scaled number of letters
+    lean: EntropyGrouping.FiniteCap.blocks_limit
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, height and length limits with a prescribed last-block residue
+    lean: EntropyGrouping.FiniteCap.rounding
+    module: lean/Math/InformationTheory/SmoothGrouping/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, eventual feasibility of (3.4) and strict room for padding, at each
+      fixed factor c greater than one
+    lean: EntropyGrouping.FiniteCap.capacity
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFit.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, test sources with tail height asymptotic to c times v_N and the matching
+      upper bound
+    lean: EntropyGrouping.FiniteCap.matching_family
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFit.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, convergence of the finite maximum to the universal coefficient
+    lean: EntropyGrouping.FiniteCap.optimum_limit
+    module: lean/Math/InformationTheory/SmoothGrouping/CapFit.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, limits of the leading entries, remaining mass and first loss multiplier
+      for extremizing sequences
+    lean: EntropyGrouping.FiniteCap.profile_limits
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLimits.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the lower bound has two coefficients tending to the asserted constants
+    lean: EntropyGrouping.FiniteCap.lower_coefficients
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLimits.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, simultaneous approximation of the two leading coefficients by sending
+      c down to one
+    lean: EntropyGrouping.FiniteCap.near_one
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, upper bound on the loss to arbitrary tolerance in both terms
+    lean: EntropyGrouping.FiniteCap.upper_with_tolerance
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, lower bound on the loss to arbitrary tolerance in both terms
+    lean: EntropyGrouping.FiniteCap.lower_with_tolerance
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, equation (3.2) as a zero limit after division by the sum of the two
+      scales
+    lean: EntropyGrouping.FiniteCap.loss_asymptotic
+    module: lean/Math/InformationTheory/SmoothGrouping/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, which leading coefficients survive below, at and above rho equal
+      to one
+    lean: EntropyGrouping.FiniteCap.leading_cases
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the combined leading coefficient is strictly positive
+    lean: EntropyGrouping.FiniteCap.leading_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, limit after division by v_N to the smaller of the two exponents
+    lean: EntropyGrouping.FiniteCap.leading_limit
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the dependence of v_N on the cap as an exact power law
+    lean: EntropyGrouping.FiniteCap.scale_exact
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict positivity of the factor multiplying the scale
+    lean: EntropyGrouping.FiniteCap.scaleConstant_pos
+    module: lean/Math/InformationTheory/SmoothGrouping/CapRates.lean
+    status: proved
+acknowledgements: Saito and Joudeh proved the two-symbol case. Koga supplied the majorization formula. Kuzuoka
+  introduced the conditional convention used in Section 4.
+related_formalizations:
+- id: https://github.com/yxchen-leo/smooth-renyi-grouping/tree/cfa890068b687441dd914c19ae1efab235557db4
+  relationship: builds-on
+  note: The standalone development supplies the proofs for the comparison. The local collection reorganizes
+    imports and includes supplementary proofs. See notices/sources.json and docs/Supplements.md.

@@ -1,0 +1,24 @@
+{
+  "slug": "dense-random-subtensors",
+  "title": "Large averages and the joint distribution of selected indices in random tensors",
+  "short_title": "Large averages in random tensors",
+  "area": "Probability",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Fix the order d ≥ 2 and limiting proportions strictly between zero and one. For independent identically distributed entries of mean zero and variance one, the maximum average on products of the prescribed sizes, times n^((d−1)/2), converges in mean square to a positive constant.",
+  "summary_zh": "对均值零、方差一的独立同分布张量元素，固定阶数 d ≥ 2，各轴选取比例趋于 (0,1) 内的常数。规定大小的直积上最大平均值乘 n^((d−1)/2) 在均方意义下趋于正常数。",
+  "coverage": "局部 Lean 论证包括方差界、有限高斯矩阵的下界和等价归约。期望的收敛性依赖书面证明。",
+  "references": {
+    "problem": "arXiv 2506.17118"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/dense-random-subtensors/paper.pdf",
+    "local_source": "preprints/dense-random-subtensors/tex/main.tex",
+    "pages": 13,
+    "paper_sha256": "1fbdb15feecb8ef6c0fc3ed6ca4099d53a0dcddb0ff95a222f22acf699e3d4bd",
+    "materials": "preprints/dense-random-subtensors/materials.json"
+  }
+}

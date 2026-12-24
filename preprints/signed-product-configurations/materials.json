@@ -1,0 +1,29 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "坐标差乘积为正负一的点集在二维的精确最大值",
+      "bytes": 5065,
+      "sha256": "896f48ebfc4650d141faaa9466e1a8643f0a330c913c4ab5218e5239252b3255"
+    },
+    {
+      "file": "02.md",
+      "title": "坐标差乘积的极值点集与唯一补全",
+      "bytes": 19560,
+      "sha256": "536c2f2bc6af63156073281b384bc8da97b42b1c35ea456a2ce8af57a437f2d7"
+    }
+  ],
+  "index": "3f06ab55be877d32b367899948ceddc9021ae1efe960ae68be1724695375a3ef",
+  "computation": {
+    "files": {
+      "check_fields.py": "7b3f4199296495c09b10a42453b998ed95bbfb7e668635584912d285b7e7a93d",
+      "check_pointed.py": "76b30ea470012b4e9c4817514d6fc86e1a8d8b109f95e2582b7d5e3ffe283402",
+      "check_rigidity.py": "07319142b0ea0700325f292f0e8f172d5ac126c8a098052cd4e07f6f1de753fa",
+      "fields.csv": "31df1260939c278847002288080fb13513e7bbb64b364b443a6a0caea328cdae",
+      "pointed-counts.json": "633aa13ae55fe2bc1461101a3ac630d91ffc993192a908c22d86b88f20672d8d",
+      "rigidity-counts.json": "d1993d787af795a56f32745733e59098a7fb4ea3af79c18695ebfe9d30ead428"
+    },
+    "packed": {}
+  },
+  "guide": "31be0aedf23b527a748482b30847b20eaeffd6953c3cfb62c651b1fa78a7405d"
+}

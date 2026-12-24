@@ -1,0 +1,1163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Four-cycle obstructions, edge widths and the size of local coefficients
+  description: The dyadic four-cycle lower bound is equivalent to the negation of the crossing rule. For
+    the crossing tensor Y, fix a real 0 ≤ δ < √2 − 1. For each choice of the fixed integer parameters below
+    and all sufficiently large N, no sum of at most 2^(δN) terms with internal widths u + v ≤ N per term
+    attains the indicated entrywise error. For integer arrays and weights 2^e with integer e ≥ −KN, the
+    target is Y modulo 2^(v₀N) and the error bound is 2^(−5N), with K ≥ 0 and v₀ ≥ 1. For sign tables with
+    u + v = N, entries in {−1,0,1} and weights 2^(−h) with integer h ≥ 0, the target is 2^(−CN)Y modulo
+    one and the bound is 2^(−2CN), with C ≥ 6. For real arrays with entries of absolute value at most 2^(BN),
+    the target is 2^(−CN)Y modulo one and the bound is 2^(−(C+6)N), with B ≥ 0 and C ≥ 1. With fixed opposite
+    edge widths u and v and external alphabet size 2^(u+v), exact representation of half the crossing tensor
+    modulo one takes exactly 2^(2 max(u,v)) terms. More generally, for alphabet size 2^N and N ≥ 2 min(u,v),
+    the minimum is 2^(2(N−min(u,v))). A prefix construction trades local coefficient size for positive accuracy.
+    For each nonempty set I ⊆ [0,1] of admissible split proportions, we prove a sharp bound for four sites
+    in any finite-dimensional Euclidean space. If D is the sum of the two diagonal lengths, F the supremum
+    of the normalized wire cost over I and Δ the positive Gaussian width, then (D − F)/Δ ≤ max{√2 − 1, 2
+    inf I, 2(1 − sup I)}. A planar placement with intersecting demand segments attains this bound. We also
+    derive the Gaussian width of the regular polygon and the unique transition to a better line placement.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Four-cycle obstructions, edge widths and the size of local coefficients
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/output/pdf/FourCycles.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorems 1.1 and 2.2, the polygon evaluation preceding (3.5), Theorems 4.1–4.3, the exact minimum
+    and part (2) of Theorem 5.2, and the following extension to independent input lengths. Section 6 records
+    the formal scope.
+  note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+- title: Arithmetic tensor geometry
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026
+  type: paper
+  relationship: adapts
+  note: The modular approximation bound is used as a prior theorem. The formal proof uses the corresponding
+    Lean obstruction interfaces.
+related_formalizations:
+- id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+  relationship: adapts
+  note: We use 119 OpenAI modules. Three have compatibility edits for Lean 4.35.0, recorded in the source
+    inventory.
+- id: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean
+  relationship: adapts
+  note: Five original target declarations with a smaller set of imports.
+- id: https://github.com/yxchen-leo/dyadic-four-cycles/tree/20f5622eb59f25bdf92cb2930bebfc88a6930ec8
+  relationship: builds-on
+  note: The standalone development supplies these Lean proofs. The local copy reorganizes imports and records
+    changes and credits in notices/sources.json.
+classification:
+  arxiv:
+  - math.CO
+  - cs.CC
+  msc2020:
+  - 15A69
+  - 68Q17
+  - 52A40
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    - GPT-6
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex (GPT-6).
+    AI assistance was extensive in research, proof development, computation, writing and verification. See
+    docs/contributions.md. OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs
+    and verification. Earlier credits refer to the corresponding editions. OpenAI Codex (gpt-6.3-astra)
+    also assisted with the new placement proofs, the threshold theorem, the manuscript and verification
+    in the 22 December revision. In version 1.3.0 OpenAI Codex (gpt-6.3-astra) helped develop the additional
+    proofs, revise the paper and check the exported proof dependencies.
+status:
+  scope: Lean proves Theorems 1.1 and 2.2, the regular polygon geometry in Section 3, and all three placement
+    theorems in Section 4. Theorem 5.2 uses external alphabet size 2^(u+v). Its exact minimum and positive-error
+    construction extend to 2^N with N ≥ 2 min(u,v), for every positive integer precision. The dyadic rate
+    proof uses the existing OpenAI obstruction. Challenge contains 49 question placeholders. The proof closure
+    contains none.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: FourCyclesClaim.equivalence
+    file: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: FourCyclesClaim.lowerBound
+    file: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: FourCyclesClaim.rate
+    file: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.exists_digits
+    file: lean/Math/Library/NumberTheory/SignedDigits.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.pieces
+    file: lean/Math/Combinatorics/DyadicFourCycles/CycleExpansion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.size_loss
+    file: lean/Math/Combinatorics/DyadicFourCycles/CycleEquivalence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.gap
+    file: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.no_resolves
+    file: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.two_fifths
+    file: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.real_rate
+    file: lean/Math/Combinatorics/DyadicFourCycles/RealCycleBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.rank_half
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.construct
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.optimal
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.packed
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.single
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.width_lower
+    file: lean/Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.width_symmetric
+    file: lean/Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.sharp_geometry
+    file: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.first_line
+    file: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.second_line
+    file: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.square
+    file: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.all_splits
+    file: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Optimum.fixed_split
+    file: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.path_bound
+    file: lean/Math/Combinatorics/DyadicFourCycles/LinePath.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.find_crossing
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.grid_le
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.folded_value
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.width_eq_range
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.line_geometry
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.line_error
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.line_table
+    file: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.line_rounded
+    file: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Line.eighteen
+    file: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.polygon_table
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonTable.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.polygon_bounds
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.polygon_wins
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.polygon_tie
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.line_wins
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.first_line_advantage
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.coefficient_ne_rat
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonSeparation.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.separation_increases
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.threshold
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonThreshold.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.wide_optimal
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.wide_packed
+    file: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.projection_variation
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.width_formula
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.normalized_objective
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.geometric_eq
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.placement_threshold
+    file: lean/Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: The finite spectral estimate, Lemma 2.1, the graph estimates of Theorem 3.1 and Corollary
+    3.2, Proposition 5.1, Theorem 5.2(1) at positive error, Corollary 5.3 and Theorem 5.4 have paper proofs.
+    The formal rate argument uses an asymptotic obstruction with a sum of absolute errors. The placement
+    comparison uses the Gaussian width and realized maximal step cost. Applying the resulting coefficients
+    to term counts requires the graph bound in Section 3.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/DyadicFourCycles.lean
+  solution: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+  comparator: lean/ComparatorChallenges/DyadicFourCycles.json
+  statements:
+  - source: Theorem 1.1. The dyadic lower bound is equivalent to the negation of the crossing rule
+    lean: FourCyclesClaim.equivalence
+    module: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+    status: proved
+  - source: Section 6. Public statement of the resulting dyadic lower bound
+    lean: FourCyclesClaim.lowerBound
+    module: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+    status: proved
+  - source: Theorem 2.2(2). For each integer C ≥ 6 and 0 ≤ δ < √2 − 1, eventually no J ≤ 2^(δN) sign tables
+      of widths summing to N with weights 2^(−h), h a nonnegative integer, approximate 2^(−CN)Y modulo one
+      to entrywise error ≤ 2^(−2CN)
+    lean: FourCyclesClaim.rate
+    module: lean/Math/Combinatorics/DyadicFourCycles/Main.lean
+    status: proved
+  - source: Theorem 1.1. Existence of a signed binary expansion up to a given bit position
+    lean: CycleComparison.exists_digits
+    module: lean/Math/Library/NumberTheory/SignedDigits.lean
+    status: proved
+  - source: Theorem 1.1. Number of terms after expanding every table
+    lean: CycleComparison.pieces
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. Absorbing the polynomial factor in the exponential budget
+    lean: CycleComparison.size_loss
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleEquivalence.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Positivity of the difference in cost per bit
+    lean: CycleComparison.Diamond.gap
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Fix integers K ≥ 0 and v₀ ≥ 1 and a real 0 ≤ δ < √2 − 1. For all
+      sufficiently large N, no J ≤ 2^(δN) integer-array terms with u + v ≤ N and weights 2^e, e an integer
+      ≥ −KN, approximate Y modulo 2^(v₀N) to entrywise error ≤ 2^(−5N)
+    lean: CycleComparison.Diamond.no_resolves
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(2). Specialization to rate 2/5 and C equal to six
+    lean: CycleComparison.Diamond.two_fifths
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(3). Fix integers B ≥ 0 and C ≥ 1 and a real 0 ≤ δ < √2 − 1. For all sufficiently
+      large N, no J ≤ 2^(δN) real-array terms with u + v ≤ N and absolute entries ≤ 2^(BN) approximate 2^(−CN)Y
+      modulo one to entrywise error ≤ 2^(−(C+6)N)
+    lean: CycleComparison.Diamond.real_rate
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealCycleBound.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Full real rank of an integer matrix congruent to the identity modulo
+      two
+    lean: CycleComparison.Fixed.rank_half
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Attainment by binary arrays and a scalar of one half per term for external
+      alphabet size 2^(u+v).
+    lean: CycleComparison.Fixed.construct
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients for external
+      alphabet size 2^(u+v).
+    lean: CycleComparison.Fixed.optimal
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2(2). Construction for every prefix length and positive precision for external alphabet
+      size 2^(u+v).
+    lean: CycleComparison.Fixed.packed
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). One term at the full exponent budget for external alphabet size 2^(u+v).
+    lean: CycleComparison.Fixed.single
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 4.1. The two diagonal vectors give a lower bound for twice the Gaussian width
+    lean: CycleComparison.Optimum.width_lower
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean
+    status: proved
+  - source: Theorem 4.1. Exact width of the placement a, b, −a, −b
+    lean: CycleComparison.Optimum.width_symmetric
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean
+    status: proved
+  - source: Theorem 4.1. A common upper bound in all finite dimensions and a maximizing planar placement
+      with intersecting demand segments
+    lean: CycleComparison.Optimum.sharp_geometry
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.1. The first collinear placement realizes twice the infimum of the split proportions
+    lean: CycleComparison.Optimum.first_line
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.1. The other collinear placement realizes twice the distance from the supremum to
+      one
+    lean: CycleComparison.Optimum.second_line
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.1. The square realizes the square root of two minus one for every nonempty admissible
+      set of splits
+    lean: CycleComparison.Optimum.square
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.1. The optimal constant when all splits are allowed
+    lean: CycleComparison.Optimum.all_splits
+    module: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    status: proved
+  - source: Theorem 4.1. Twice the larger of the two complementary proportions for a single split
+    lean: CycleComparison.Optimum.fixed_split
+    module: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    status: proved
+  - source: Theorem 4.2. On a path between endpoint values, the step constraint forces a lower bound on
+      the total distance to the nearer endpoint
+    lean: CycleComparison.Line.path_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/LinePath.lean
+    status: proved
+  - source: Theorem 4.2. Existence of the integer selected by the two quadratic inequalities in (4.2)
+    lean: CycleComparison.Line.find_crossing
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineBound.lean
+    status: proved
+  - source: Theorem 4.2. The selected odd denominator maximizes the formula against every positive integer
+      denominator
+    lean: CycleComparison.Line.grid_le
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineBound.lean
+    status: proved
+  - source: Theorem 4.2. Exact objective of the reflected staircase for each allowed odd denominator
+    lean: CycleComparison.Line.folded_value
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    status: proved
+  - source: Theorem 4.2. The Gaussian width of any periodic line placement equals its range
+    lean: CycleComparison.Line.width_eq_range
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    status: proved
+  - source: Theorem 4.2. The maximum over all nonconstant line placements with the actual largest step,
+      attained with all demand intervals meeting at the midpoint
+    lean: CycleComparison.Line.line_geometry
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    status: proved
+  - source: Theorem 4.2. Two explicit upper bounds and a zero lower bound for the error after subtracting
+      the leading line asymptotic
+    lean: CycleComparison.Line.line_error
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    status: proved
+  - source: Theorem 4.2. The five maximizing indices and exact values in the line column of Section 4.4
+    lean: CycleComparison.Line.line_table
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    status: proved
+  - source: Theorem 4.2. The line values differ from the displayed decimals by less than one half of a unit
+      in the last place
+    lean: CycleComparison.Line.line_rounded
+    module: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    status: proved
+  - source: Theorem 4.2. All eighteen positions, the largest step, the antipodal sum and the attained value
+      24/5
+    lean: CycleComparison.Line.eighteen
+    module: lean/Math/Combinatorics/DyadicFourCycles/PlacementExamples.lean
+    status: proved
+  - source: Theorem 4.3. Strict bounds for the rounding errors of the five polygon coefficients in Section
+      4.4
+    lean: CycleComparison.Polygon.polygon_table
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonTable.lean
+    status: proved
+  - source: Theorem 4.3. The uniform lower and upper bounds in (4.4)
+    lean: CycleComparison.Polygon.polygon_bounds
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    status: proved
+  - source: Theorem 4.3. For r < m ≤ 8r the regular polygon beats every allowed line value
+    lean: CycleComparison.Polygon.polygon_wins
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    status: proved
+  - source: Theorem 4.3. At m = r both the polygon coefficient and the best line coefficient vanish
+    lean: CycleComparison.Polygon.polygon_tie
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    status: proved
+  - source: Theorem 4.3. At m ≥ 9r the allowed denominator five gives a strict advantage over the polygon
+    lean: CycleComparison.Polygon.line_wins
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    status: proved
+  - source: Theorem 4.3. For r = 1 a line beats the polygon exactly when there are at least eighteen vertices
+    lean: CycleComparison.Polygon.first_line_advantage
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    status: proved
+  - source: Theorem 4.3. For m ≥ 4 and r < m the polygon coefficient differs from every rational number
+    lean: CycleComparison.Polygon.coefficient_ne_rat
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonSeparation.lean
+    status: proved
+  - source: Theorem 4.3. The advantage of denominator five over the polygon increases strictly for m ≥ 8r
+    lean: CycleComparison.Polygon.separation_increases
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonCompare.lean
+    status: proved
+  - source: Theorem 4.3. For each positive step bound a unique integer above 8r and at most 9r separates
+      the two strict comparisons
+    lean: CycleComparison.Polygon.threshold
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonThreshold.lean
+    status: proved
+  - source: Section 5. For external alphabet size 2^N and N ≥ 2 min(u,v), the exact minimum is 2^(2(N−min(u,v))).
+      A binary construction attains it.
+    lean: CycleComparison.Fixed.wide_optimal
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Section 5. With N ≥ 2 min(u,v), d = 2(N−min(u,v)), 0 ≤ f ≤ d and P ≥ 1, attain error at most
+      2^(−P) using 2^f terms and height exponent P(2^(d−f)−1).
+    lean: CycleComparison.Fixed.wide_packed
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Section 3. The support in any direction is half the absolute projection sum over m consecutive
+      edges.
+    lean: CycleComparison.Polygon.projection_variation
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Section 3. The Gaussian width of the unit regular 2m-gon is 2m sin(π/(2m)) for m ≥ 2.
+    lean: CycleComparison.Polygon.width_formula
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Sections 3 and 4. For m ≥ 2 and 0 ≤ r ≤ m the largest allowed chord is attained and the normalized
+      objective is the sine quotient.
+    lean: CycleComparison.Polygon.normalized_objective
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Section 4. With the chord from vertex 0 to vertex r, the actual normalized polygon objective
+      equals the coefficient.
+    lean: CycleComparison.Polygon.geometric_eq
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean
+    status: proved
+  - source: Theorem 4.3. For positive r a unique 8r < M ≤ 9r separates domination of every nonconstant line
+      for r < m < M from strict improvement by a six-level line for m ≥ M.
+    lean: CycleComparison.Polygon.placement_threshold
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean
+    status: proved
+  - source: Theorem 1.1. Identity for the chosen digits
+    lean: CycleComparison.digit_eq
+    module: lean/Math/Library/NumberTheory/SignedDigits.lean
+    status: proved
+  - source: Theorem 1.1. Padding an unused part of a width with zeros preserves the sum
+    lean: CycleComparison.pad_signs
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Value of a padded dyadic table
+    lean: CycleComparison.sign_eval
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Exponents of either sign give a dyadic table up to an integer
+    lean: CycleComparison.mod_sign
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Number of quadruples of digit positions
+    lean: CycleComparison.pick_card
+    module: lean/Math/Support/Combinatorics/DyadicFourCycles.lean
+    status: proved
+  - source: Theorem 1.1. Expansion of the product of four entries
+    lean: CycleComparison.product_digits
+    module: lean/Math/Support/Combinatorics/DyadicFourCycles.lean
+    status: proved
+  - source: Theorem 1.1. The dyadic lower bound excludes the crossing rule
+    lean: CycleComparison.no_crossing_of_lower
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleEquivalence.lean
+    status: proved
+  - source: Theorem 1.1. Both implications before the public wrapper
+    lean: CycleComparison.cycle_iff
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleEquivalence.lean
+    status: proved
+  - source: Theorem 1.1. Expansion of a contraction into sign contractions
+    lean: CycleComparison.expand
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. Scaled contraction as a sum of dyadic tables plus an integer
+    lean: CycleComparison.split_scaled
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. From a bounded crossing approximation to a dyadic one
+    lean: CycleComparison.scale_approx
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. Integer size of a sign
+    lean: CycleComparison.signInt
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Real size of a sign
+    lean: CycleComparison.signReal
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Bounds on exponent and entries of the truncated term
+    lean: CycleComparison.lower_small
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Absolute bound after summing the internal labels
+    lean: CycleComparison.entryBound
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Scaled truncation error for one term
+    lean: CycleComparison.lower_close
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Scaled truncation error for the sum
+    lean: CycleComparison.sum_lower_close
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Combining the approximation error and the error of truncation
+    lean: CycleComparison.scale_error
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Term count after rounding the exponent down
+    lean: CycleComparison.exp_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Failure of the dyadic lower bound implies the crossing rule
+    lean: CycleComparison.crossing_of_not_lower
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Negating the crossing rule gives the dyadic lower bound
+    lean: CycleComparison.lower_of_no_crossing
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleLower.lean
+    status: proved
+  - source: Section 6. Applying the conversion to that obstruction
+    lean: CycleComparison.cycle_lower_bound_via_openai
+    module: lean/Math/Combinatorics/DyadicFourCycles/CycleViaOpenAI.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. From pointwise error to a sum of absolute errors
+    lean: CycleComparison.Diamond.l1
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(2). Deduction of the eventual rate by truncation
+    lean: CycleComparison.Diamond.dyadic_rate
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Side, diagonal and center distances in the diamond
+    lean: CycleComparison.Diamond.metric
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Two opposite equalities give a target of cost four
+    lean: CycleComparison.Diamond.target
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Width bound for sharing a label among the four sites
+    lean: CycleComparison.Diamond.width
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex zero
+    lean: CycleComparison.Diamond.at0
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex one
+    lean: CycleComparison.Diamond.at1
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex two
+    lean: CycleComparison.Diamond.at2
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex three
+    lean: CycleComparison.Diamond.at3
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Logarithm of the cardinality of the word alphabet
+    lean: CycleComparison.Diamond.bitsLabel
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Number of entries at width N
+    lean: CycleComparison.Diamond.cardI
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. The four outputs determine a configuration
+    lean: CycleComparison.Diamond.labels_inj
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Supplying an arbitrary tensor through the center
+    lean: CycleComparison.Diamond.any_price
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Identification of the tensor power with the indicator
+    lean: CycleComparison.Diamond.Y_eq
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Cost of an unweighted contraction
+    lean: CycleComparison.Diamond.term_price
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Cost of a scaled contraction
+    lean: CycleComparison.Diamond.val_price
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Cost of the sum with a shared term index
+    lean: CycleComparison.Diamond.price_sum
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. An individual coefficient times an integer on the required grid
+    lean: CycleComparison.Diamond.grid
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. The whole sum lies on the grid
+    lean: CycleComparison.Diamond.grid_sum
+    module: lean/Math/Combinatorics/DyadicFourCycles/DiamondPrice.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Factorization across the two crossing edges
+    lean: CycleComparison.Fixed.cut_eval
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Matrix product for twice the sum of contractions
+    lean: CycleComparison.Fixed.flatten
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rank bound for an arbitrary finite alphabet
+    lean: CycleComparison.Fixed.width_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rotation by one vertex preserves evaluation
+    lean: CycleComparison.Fixed.turn_eval
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rotation preserves exact representation
+    lean: CycleComparison.Fixed.Exact.turn
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Exchanging the two widths in an exact representation
+    lean: CycleComparison.Fixed.Attain.swap
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Lower bound from the first cut
+    lean: CycleComparison.Fixed.one_cut
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Lower bound using the larger width
+    lean: CycleComparison.Fixed.required
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Value of one term comparing two blocks and a fixed pair
+    lean: CycleComparison.Fixed.route_eval
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Exact representation by summing the routed terms
+    lean: CycleComparison.Fixed.solved_route
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Each routed term has binary entries with a single factor of one half
+    lean: CycleComparison.Fixed.route_binary
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rotation preserves the construction with one half per term
+    lean: CycleComparison.Fixed.Bits.swap
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Count when the first width is at least the second
+    lean: CycleComparison.Fixed.route_count
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2(2). Rotation preserves the error and coefficient bounds
+    lean: CycleComparison.Fixed.Approx.swap
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Four local factors for the ratio of powers
+    lean: CycleComparison.Fixed.digit_split
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Value after the path and prefix tests
+    lean: CycleComparison.Fixed.packed_eval
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Congruence or small error for the three suffix comparisons
+    lean: CycleComparison.Fixed.digit_spec
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Coefficient bounds for each local array
+    lean: CycleComparison.Fixed.pack_bounds
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Modular error of the sum for arbitrary finite split alphabets
+    lean: CycleComparison.Fixed.pack_error
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Term count when the first width is at least the second
+    lean: CycleComparison.Fixed.packed_count
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Section 6. Assembly of the OpenAI obstruction to the crossing rule
+    lean: CycleComparison.openai_noCrossing
+    module: lean/Math/Combinatorics/DyadicFourCycles/OpenAICrossing.lean
+    status: proved
+  - source: Section 6. Assembly of the asymptotic robust obstruction
+    lean: CycleComparison.openai_robust
+    module: lean/Math/Combinatorics/DyadicFourCycles/OpenAIRobust.lean
+    status: proved
+  - source: Theorem 2.2(3). Exact identity for the rounded and scaled contraction
+    lean: CycleComparison.Diamond.RealTerm.trunc_price_identity
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealCycle.lean
+    status: proved
+  - source: Theorem 2.2(3). Rounding error in one contraction
+    lean: CycleComparison.Diamond.RealTerm.approx_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealCycle.lean
+    status: proved
+  - source: Theorem 2.2(3). Combined scaled error over all terms
+    lean: CycleComparison.Diamond.RealTerm.all_errors
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealCycle.lean
+    status: proved
+  - source: Theorem 2.2(3). Combining the two pointwise errors
+    lean: CycleComparison.Diamond.scale_six
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealCycleBound.lean
+    status: proved
+  - source: Theorem 2.2(3). Rounding a nonnegative magnitude on the binary grid
+    lean: CycleComparison.Diamond.Round.floor_aux
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealRounding.lean
+    status: proved
+  - source: Theorem 2.2(3). Rounding toward zero controls magnitude and absolute error
+    lean: CycleComparison.Diamond.Round.bounds
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealRounding.lean
+    status: proved
+  - source: Theorem 2.2(3). Error of a product of four rounded factors
+    lean: CycleComparison.Diamond.Round.prod_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/RealRounding.lean
+    status: proved
+  - source: Theorem 4.1. First absolute moment of a real standard Gaussian in the width normalization
+    lean: CycleComparison.Optimum.normal_abs
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean
+    status: proved
+  - source: Theorem 4.1. The expected absolute projection is proportional to the length of the projected
+      vector
+    lean: CycleComparison.Optimum.projection
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalWidth.lean
+    status: proved
+  - source: Theorem 4.1. Positivity of the maximum of the three candidate constants
+    lean: CycleComparison.Optimum.sharp_pos
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.1. Scalar bound using the split endpoints, the diagonal norm inequality and the lower
+      bound on width
+    lean: CycleComparison.Optimum.cost_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.1. Upper bound for every placement of positive width in any finite dimension
+    lean: CycleComparison.Optimum.ratio_le
+    module: lean/Math/Combinatorics/DyadicFourCycles/TerminalBound.lean
+    status: proved
+  - source: Theorem 4.2. The sum of the two arc bounds controls the depth of a full period
+    lean: CycleComparison.Line.depth_sum
+    module: lean/Math/Combinatorics/DyadicFourCycles/LinePath.lean
+    status: proved
+  - source: Theorem 4.2. The affine family of upper bounds for the normalized objective in (4.3)
+    lean: CycleComparison.Line.cost_line
+    module: lean/Math/Combinatorics/DyadicFourCycles/LinePath.lean
+    status: proved
+  - source: Theorem 4.2. The odd denominator selected by (4.2) is in the permitted range
+    lean: CycleComparison.Line.crossing.allowed_odd
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineBound.lean
+    status: proved
+  - source: Theorem 4.2. The two adjacent affine bounds control all normalized placements
+    lean: CycleComparison.Line.line_le
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineBound.lean
+    status: proved
+  - source: Theorem 4.2. Antipodal values of the reflected staircase sum to one
+    lean: CycleComparison.Line.opposite
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    status: proved
+  - source: Theorem 4.2. The reflected staircase satisfies the step constraints and attains its largest
+      step
+    lean: CycleComparison.Line.admissible
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    status: proved
+  - source: Theorem 4.2. Sum of the depths on the first half of the odd staircase
+    lean: CycleComparison.Line.stair_cost
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    status: proved
+  - source: Theorem 4.2. Each antipodal interval of the staircase contains one half
+    lean: CycleComparison.Line.concurrent
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    status: proved
+  - source: Theorem 4.2. Attainment and the optimal bound after normalizing the range
+    lean: CycleComparison.Line.line_optimum
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineRealizer.lean
+    status: proved
+  - source: Theorem 4.2. Equivalence of the step count and the ceiling bound on the denominator
+    lean: CycleComparison.Line.allowed_iff
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    status: proved
+  - source: Theorem 4.2. Passage from an arbitrary nonconstant range to the normalized upper bound
+    lean: CycleComparison.Line.original_le
+    module: lean/Math/Combinatorics/DyadicFourCycles/LineGeometry.lean
+    status: proved
+  - source: Section 5. The cut across the edges of width v gives a lower bound when v ≤ N.
+    lean: CycleComparison.Fixed.general_cut
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Section 5. Route two v-bit blocks for v ≤ u and 2v ≤ N.
+    lean: CycleComparison.Fixed.route_wide
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Section 5. The cut at the smaller width applies as soon as min(u,v) ≤ N.
+    lean: CycleComparison.Fixed.wide_cut
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Section 5. If N exceeds u+v, then 2^(2 max(u,v)) terms do not suffice at zero error.
+    lean: CycleComparison.Fixed.wider_impossible
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedExact.lean
+    status: proved
+  - source: Section 5. Prefix construction with v ≤ u, 2v ≤ N and any positive precision.
+    lean: CycleComparison.Fixed.wide_pack_count
+    module: lean/Math/Combinatorics/DyadicFourCycles/FixedPacking.lean
+    status: proved
+  - source: Section 3. Addition of vertex indices is multiplication on the unit circle.
+    lean: CycleComparison.Polygon.vertex_add
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. Each complex vertex has norm one.
+    lean: CycleComparison.Polygon.unit_vertex
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. Trigonometric coordinates of a vertex.
+    lean: CycleComparison.Polygon.vertex_view
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. The step angle lies strictly between zero and π for m ≥ 2.
+    lean: CycleComparison.Polygon.angle_bounds
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. A half-turn consists of m steps.
+    lean: CycleComparison.Polygon.half_turn
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. Antipodal vertices are negatives of one another.
+    lean: CycleComparison.Polygon.opposite
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. The vertices repeat after 2m steps.
+    lean: CycleComparison.Polygon.periodic
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. The chord half-angle lies in [0,π/2].
+    lean: CycleComparison.Polygon.half_angle
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. Chord length for a step of r ≤ m.
+    lean: CycleComparison.Polygon.chord
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. Every permitted edge satisfies the chord bound and some edge attains it.
+    lean: CycleComparison.Polygon.wire_bound
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. The sum of the m antipodal distances is 2m.
+    lean: CycleComparison.Polygon.opposite_demand
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonChords.lean
+    status: proved
+  - source: Section 3. Shifting an edge rotates its vector.
+    lean: CycleComparison.Polygon.edge_turn
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Opposite edges are negatives.
+    lean: CycleComparison.Polygon.edge_opposite
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Sine-weighted expression for the intermediate edges of a half-turn.
+    lean: CycleComparison.Polygon.edge_cone
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Projections decrease weakly on the half-turn starting at a maximizer.
+    lean: CycleComparison.Polygon.descending
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Reduction of a vertex index modulo 2m.
+    lean: CycleComparison.Polygon.vertex_mod
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Section 3. A vertex attains the support in every direction.
+    lean: CycleComparison.Polygon.maximizing
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Section 3. Integrated support in the stated normalization equals the sum of the lengths of the
+      first m edges.
+    lean: CycleComparison.Polygon.edge_sum
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Section 3. Strict positivity of the Gaussian width.
+    lean: CycleComparison.Polygon.width_pos
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonWidth.lean
+    status: proved
+  - source: Theorem 4.3. The folded placement attains precisely the six levels j/5 with 0 ≤ j ≤ 5 for m
+      > 8r and r > 0.
+    lean: CycleComparison.Polygon.six_levels
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean
+    status: proved
+  - source: Theorem 4.3. A positive-width line placement realizes the coefficient V₅ on those six levels.
+    lean: CycleComparison.Polygon.six_line
+    module: lean/Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean
+    status: proved
+  - source: Section 1, relationship to MathOverflow 519718
+    status: not-formalized
+    note: The two translations are formal proofs. The broader comparison of the Diophantine arguments is
+      a question about two theories, beyond this equivalence.
+  - source: Section 2, equations (2.1) to (2.3) and Lemma 2.1
+    status: not-formalized
+    note: The paper uses the modular approximation theorem of OpenAI and the Frobenius norm. The formal
+      proof of Theorem 2.2 uses the robust obstruction with an absolute sum as explained in Section 6. It
+      does not prove this particular finite inequality or entropy estimate.
+  - source: Theorem 3.1 and its refinement by individual costs
+    status: not-formalized
+    note: The arbitrary graph, restricted output alphabet, individual costs and explicit entropy loss are
+      treated on paper. Lean rounds real arrays on the four-cycle in the regime of Theorem 2.2(3).
+  - source: Section 3, equation (3.5) and Corollary 3.2
+    status: not-formalized
+    note: The Gaussian width, largest allowed chord and normalized polygon objective are proved in Lean.
+      The finite term bound in (3.5) and both square tests at N ≥ 200 use the paper estimate. Python checks
+      the initial constants.
+  - source: Proposition 5.1
+    status: not-formalized
+    note: The tradeoff when the graph may vary, including the consequence for the necessary coefficient
+      bound, uses the finite estimate.
+  - source: Theorem 5.2(1)
+    status: not-formalized
+    note: The lower bound at positive error uses the finite spectral estimate. The Lean rank theorem is
+      for zero error.
+  - source: Corollary 5.3
+    status: not-formalized
+    note: The lower bound at positive error and the optimization of the prefix length for a prescribed height
+      are on paper, including the balanced limit.
+  - source: Theorem 5.4
+    status: not-formalized
+    note: The exact cut bound, its attainment for the stated divisibility and parity, and both assertions
+      at positive error concern a fixed power of a cycle. The Lean proofs in Section 5 are for the square
+      with opposite sides of equal width.
+acknowledgements: The dyadic target follows the Alpöge, anonymous collaborator and Claude release as edited
+  by Andrew V. Sutherland. The modular comparison results and the imported OAI development are due to OpenAI.

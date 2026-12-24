@@ -1,0 +1,17 @@
+{
+  "rational_bounds": {
+    "bracket": [
+      "2322387/625000",
+      "371581921/100000000"
+    ],
+    "B_upper": "366519/500000",
+    "c": "1109067/1000000",
+    "margin": "186349311012989003/500000000000000000000000"
+  },
+  "two_point_tests": 15360,
+  "decimal_precision": 52,
+  "models": 36,
+  "active_rows": 464,
+  "changed_shares": 4256,
+  "total_shares": 80112
+}

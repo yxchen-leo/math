@@ -1,0 +1,21 @@
+{
+  "slug": "pl-disks-in-four-space",
+  "title": "A disk in an open four-dimensional set",
+  "short_title": "A disk in an open four-dimensional set",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Literature comparison",
+  "scope": "partial",
+  "summary": "The embedding theorem of Daverman and Venema supplies the required disk for a null-homotopic piecewise linear simple closed curve in an open four-dimensional set.",
+  "summary_zh": "对照 Daverman 与 Venema 的嵌入定理，得到四维开集中零伦分段线性简单闭曲线所需的圆盘。",
+  "coverage": "仅作已知定理推论与题面的比对。其他维数和范畴未处理。",
+  "references": {
+    "problem": "MO 458290"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/pl-disks-in-four-space/notes/01.md",
+    "materials": "preprints/pl-disks-in-four-space/materials.json"
+  }
+}

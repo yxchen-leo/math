@@ -1,0 +1,137 @@
+\section{A deterministic construction on binary words}\label{sec:words}
+
+We now give a second construction of the trace tensor. It includes
+$1<p<2$ and admits the same choice of norming pairs required later.
+We use the classical short vectors of Szankowski's construction
+\cite{sz78}. Our version uses a coloring of bit positions and
+normalized Walsh matrices. Reversing the partition rule at $p=2$
+exchanges the two norm estimates.
+
+\begin{proposition}\label{prop:words}
+For $1<p<\infty$, $p\ne2$, there is a closed subspace $Y\subset\ell_p$
+and, for $k\ge1$, families of $2^k$ pairs
+$a_{ki}\in Y^*$, $b_{ki}\in Y$ with
+$\norm{a_{ki}}=\norm{b_{ki}}=a_{ki}(b_{ki})=1$.
+Both $b_{ki}$ and a norm-one ambient representative of $a_{ki}$
+are supported on layers $k,k+1$ of a partition into successive
+finite intervals. Putting $z_k=2^{-k}\sum_i a_{ki}\otimes b_{ki}$,
+one has for $k\ge2$
+\[
+ \norm{z_k-z_{k-1}}_\pi
+ \le 10\,2^{-\lfloor(k-2)/8\rfloor\,|1/p-1/2|}.
+\]
+Thus $z_k\to z_p$ in $Y^*\pt Y$ with
+$\norm{z_p}_\pi=\pair{z_p}{I}=1$ and $z_p$ vanishing on compact
+operators.
+\end{proposition}
+
+\subsection{Logical coordinates and their supports}
+Index layer $k$ by the words $r$ of length $k+1$ in two letters
+$0,1$. Concatenation is denoted by juxtaposition. Color a word
+$r=jbc$ ending in the bits $b,c$ by
+\[
+ \chi_k(r)=4(k\bmod2)+2b+c\in\{0,\ldots,7\}.
+\]
+Positions are numbered from the left starting with $1$. Partition
+each layer into clusters $D$ of words with the same last two bits.
+In addition, within each cluster fix the following positions.
+\begin{itemize}
+\item If $p<2$, fix positions congruent to $\chi_k(r)$ modulo $8$.
+\item If $p>2$, fix positions incongruent to $\chi_k(r)$ modulo $8$.
+\end{itemize}
+All remaining bits vary freely. Inside the physical interval for
+layer $k$, assign each cluster $D$ its own $d=|D|$ coordinates.
+Use the $d$ columns of a Walsh matrix $H_d$ with
+$H_d^{\mathsf T}H_d=dI$, labeling them by the words in $D$.
+This is possible since $d$ is a power of two.
+
+For $r\in D$ let $e_{kr}$ be its column multiplied by $d^{-1/p}$
+and $q_{kr}$ the same column as an ambient functional multiplied by
+$d^{-1/p'}$, $1/p+1/p'=1$. These are unit biorthogonal families.
+For a signed sum over $m$ distinct words in one cluster, the norm
+of the primal sum is at most $\sqrt m$ if $p<2$. This follows
+from comparing the normalized $p$-moment of the column sum with
+its normalized second moment. The same bound holds for the dual sum
+if $p>2$. In distinct clusters the respective norms are exactly
+$m^{1/p}$ and $m^{1/p'}$ by disjointness.
+
+\subsection{Adjacent layers}
+For each word $i$ of length $k$ set
+\[
+ x_{ki}=\sum_{a=0}^1(-1)^a e_{k,ia}
+             +\sum_{b,c=0}^1(-1)^b e_{k+1,ibc}.
+\]
+The six columns have disjoint physical supports since the suffixes
+within a layer are distinct. Let $Y$ be the closed span of these
+vectors. The two ambient functionals
+\[
+ F_{ki}=\tfrac12\sum_{a=0}^1(-1)^a q_{k,ia},\qquad
+ G_{ki}=\tfrac14\sum_{b,c=0}^1(-1)^b q_{k+1,ibc}
+\]
+agree on $Y$, where they are biorthogonal to the $x_{ki}$. This
+follows by testing on the generators. The two overlapping types of
+columns have zero pairing by summation over the last bit. Denote
+the common restriction by $f_{ki}$. The representative
+$(F_{ki}+2G_{ki})/3$ has norm $6^{-1/p}$ and $x_{ki}$ has norm
+$6^{1/p}$. Thus $a_{ki}=6^{1/p} f_{ki}$ and
+$b_{ki}=6^{-1/p}x_{ki}$ have exactly the claimed normalization.
+
+For $k\ge2$, represent $z_k$ using $F$ and $z_{k-1}$ using $G$.
+Writing $r=jbc$ gives
+\begin{equation}\label{eq:nine}
+ z_k-z_{k-1}=2^{-k-1}\sum_r(q_{kr}|_Y)\otimes w_r,\qquad
+ w_r=(-1)^c x_{k,jb}-(-1)^b x_{k-1,j}.
+\end{equation}
+The coefficient of $e_{kr}$ cancels. The remaining terms are
+two words $ja$ in layer $k-1$, the three other words $jde$ in
+layer $k$ with $(d,e)\ne(b,c)$, and four words $jbde$ in layer
+$k+1$. Their absolute coefficients sum to $2+4+4=10$.
+
+\subsection{The estimate}
+Group the rows $r$ in~\eqref{eq:nine} into sets $A$ by varying only
+the positions from $1$ to $k-2$ congruent to $\chi_k(r)$ modulo $8$.
+A group has size $m\ge2^{\lfloor(k-2)/8\rfloor}$. On such a group each
+of the nine word maps just listed is injective and has fixed last
+two bits in the target. In the preceding layer this uses the fact that
+position $k-1$ is fixed. The target color differs from the source
+color, by parity for either adjacent layer and by suffix for the
+central layer. Each map carries the varying bits to the very same
+positions.
+
+Consequently for $p<2$ the rows in $A$ lie in distinct clusters, but
+the images of $A$ under any one of the nine maps lie in a single
+cluster. For $p>2$ these two conclusions are reversed. The coefficients
+of the nine terms are fixed on $A$. For arbitrary signs $\epsilon_r$,
+the bounds above and the triangle inequality give
+\[
+ \left\|\sum_{r\in A}\epsilon_r q_{kr}\right\|
+ \left\|\sum_{r\in A}\epsilon_r w_r\right\|
+ \le
+ \begin{cases}
+ m^{1/p'}\,10\sqrt m,&p<2,\\
+ \sqrt m\,10m^{1/p},&p>2.
+ \end{cases}
+\]
+Average the elementary product of the signed sums, restricting the
+first factor to $Y$, over independent uniform signs. Only equal
+indices survive, so this bounds the projective cost of the group by
+$10m^{1-|1/p-1/2|}$. Summing over the groups and dividing by
+$2^{k+1}$ proves the estimate. The norm convergence follows by a
+geometric series. Uniform weak nullity of the factors follows from
+the successive supports and $1<p<\infty$. Pairing with $I$ and
+compact operators as in Proposition~\ref{prop:trace} finishes the proof
+of Proposition~\ref{prop:words}.
+
+\begin{remark}
+The same rule for $p>2$ also gives a deterministic alternative in
+the Wang--Zhu space. Use $p=\infty$, $p'=1$ in the logical layers
+and embed each layer by Lemma~\ref{lem:cube}. The dual sum on a
+single layer then costs at most $2\sqrt m$ by composing with the
+interval projection and the inverse on that block. A primal sum
+in distinct clusters of a layer costs at most $3$. The nine-term
+bound gives $60\,2^{-\lfloor(k-2)/8\rfloor/2}$ for the differences.
+The factors $x_{ki},f_{ki}$ remain uniformly bounded, which suffices
+for the trace argument. In the other direction the random construction
+in Section~\ref{sec:averages} gives a faster decay estimate in
+expectation for $p>2$.
+\end{remark}

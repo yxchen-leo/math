@@ -1,0 +1,224 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{0,94,108}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Complete metrics for totally geodesic slices with a prescribed contact angle}}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\whM}{\widehat M}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\title[Complete metrics for totally geodesic slices]{Complete metrics for totally geodesic slices\\
+with a prescribed contact angle}
+\date{Manuscript for independent review, 20 December 2026}
+\begin{abstract}
+Every smooth angle strictly between zero and $\pi$ on the side of
+$M\times\R$ can be realized by a metric with totally geodesic slices
+and a specified central slice metric. For compact $M$ with connected
+boundary we characterize the angles admitting a complete realization
+by a limiting inequality at each end of time. The extrema may occur in
+arbitrarily small regions. A time-dependent boundary reparametrization
+and a nonuniform lapse prevent finite-length escape. For disconnected
+boundary, when a component forces a uniform outward angle on an
+end and the other components do not change sign there, the exact
+topological condition is invertibility of a smooth cobordism. The
+opposite motion can be concentrated on small sets at arbitrarily
+sparse times.
+\end{abstract}
+\maketitle
+\section{Statements}
+Let $(M,g)$ be a smooth Riemannian manifold with smooth boundary.
+Write $M_t=M\times\{t\}$ and $S=\partial M\times\R$. For a metric
+$G$ on $M\times\R$ denote by $N$ the unit normal of $M_t$ with
+$dt(N)>0$ and by $B$ the outward unit normal of $S$. An angle
+$\theta:S\to(0,\pi)$ is realized if the slices are totally geodesic,
+$M_0$ has metric $g$, and $G(N,B)=\cos\theta$. Throughout,
+completeness means completeness of the intrinsic length metric
+including the boundary. Work componentwise if necessary.
+
+Eduardo Longa \cite{longa} asked for a formula for constant angle on
+an orientable surface, recovering the product at $\pi/2$. Our
+starting point is the freedom to move the side while keeping one
+fixed metric on the ambient horizontal space. An earlier proposal
+\cite{collar} also moves the side, using a fixed Gaussian collar.
+The construction below uses an arbitrary smooth collar. The choice
+of collar and extension is auxiliary.
+
+\begin{theorem}\label{thm:all}
+Every smooth $\theta$ is realized, in any dimension. The construction
+depends smoothly on smooth parameters in the angle, gives $g+dt^2$
+away from a collar and recovers $g+dt^2$ everywhere for
+$\theta\equiv\pi/2$. Compactness and orientability are unnecessary.
+\end{theorem}
+
+For the remaining statements set $k=\cot\theta$. In particular $k>0$
+means that the upward normal points outwards on the side.
+
+\begin{theorem}\label{thm:complete}
+Suppose $M$ is compact and connected with nonempty connected boundary
+$C$. A complete realization exists if and only if
+\begin{equation}\label{eq:ends}
+ \liminf_{t\to+\infty}\min_{y\in C} k(y,t)\le0,\qquad
+ \limsup_{t\to-\infty}\max_{y\in C} k(y,t)\ge0.
+\end{equation}
+For disconnected boundary, imposing these tests on every component
+is sufficient. Imposing them with $C=\partial M$ is necessary.
+\end{theorem}
+
+For constant angle this allows exactly $\pi/2$ on every compact
+manifold with nonempty boundary. In particular a time-translation
+invariant metric over such a manifold cannot achieve any other
+constant angle, since on a compact slice it is uniformly comparable
+to a product. For spatially constant $k(t)$ the tests are exact
+regardless of the number of boundary components.
+
+For a more general result label the two time ends by
+$\epsilon=\pm1$, and write
+\[
+ k_\epsilon(y,s)=\epsilon k(y,\epsilon s),\qquad s\ge0.
+\]
+This is the cotangent with the normal chosen in the direction
+of the end. Call a component $P$ \emph{uniformly outgoing} on an
+end if $k_\epsilon\ge c>0$ everywhere on $P$ for all sufficiently
+large $s$. This is exactly the failure of the corresponding test
+in \eqref{eq:ends} on $P$.
+
+A compact smooth manifold with two boundary components $P,Q$ is
+an \emph{invertible cobordism} if there is a smooth cobordism $R$
+back from $Q$ to $P$ for which the two concatenations $M R$ and
+$R M$ are products relative to the labeled ends, with bases $P$
+and $Q$ respectively \cite[Section~3.1]{hj}. We use unoriented
+manifolds. This is a condition on $M$ itself.
+
+\begin{theorem}\label{thm:mixed}
+Let $M$ be compact and connected. Suppose some end has a uniformly
+outgoing component. On each such end assume that every other
+component eventually has one weak sign for $k_\epsilon$. The
+choice may vary with the component and the end.
+A complete realization exists if and only if
+\begin{enumerate}
+\item $M$ is an invertible cobordism between two connected
+boundary components, and
+\item on each end with a uniformly outgoing component, the
+other component has points with $k_\epsilon<0$ at arbitrarily
+large $s$.
+\end{enumerate}
+The two conditions are sufficient even without the weak sign
+assumption.
+\end{theorem}
+
+If neither end has a uniformly outgoing component, the separate
+tests of Theorem~\ref{thm:complete} suffice with no topological
+condition. Thus these results together classify, in particular,
+all prescriptions having a fixed weak sign on each component of
+each tail. Changes on a bounded interval of time are allowed.
+
+\begin{theorem}\label{thm:surface}
+Let $M$ be a compact connected surface with nonempty boundary.
+Suppose that on each component of the side, $k$ is either identically
+zero, uniformly positive or uniformly negative, with the choice
+allowed to vary between components. A complete realization exists
+precisely in the following cases.
+\begin{enumerate}
+\item The prescription is everywhere a right angle.
+\item $M$ is an annulus and $k$ has opposite signs on the two sides.
+\end{enumerate}
+\end{theorem}
+
+In the second case the whole annulus can translate. A comparison
+with Theorem~\ref{thm:complete} shows why separate testing would
+be too restrictive for general disconnected boundary.
+
+\section{Moving domains}
+\subsection{Collar coordinates}
+Take a collar $c(y,r)$ with $r$ increasing inwards, defined up to and
+slightly beyond $r=1$, with the closed strip properly embedded.
+For a noncompact boundary this can be arranged as follows. Start
+with any smooth collar $c_0$ on $0\le u<1$ by \cite[Theorem~9.25]{lee}.
+Take a smooth proper exhaustion $H$ bounded below. As in the
+correction \cite{errata}, choose smooth $0<b(y)<1/4$ with
+\[
+ |H(c_0(y,u))-H(y)|<1\quad (0\le u\le 2b(y)).
+\]
+A sufficiently small constant works on a neighborhood of each
+point. Take a locally finite smooth partition of unity average of
+these constants. The largest constant with positive weight at
+each point works there, so the average works. Now put
+$c(y,r)=c_0(y,b(y)r)$. The preimage of a compact set in the closed
+strip is closed with $H(y)$ bounded, proving properness.
+
+Attach the exterior cylinder $r<0$ by this collar to obtain $\whM$.
+Extend $g$ to a smooth Riemannian metric $h$ on $\whM$. Locally
+extend the coefficients, shrinking to keep positive definiteness.
+Then use a partition of unity with interior and exterior patches,
+the latter disjoint from $M$. All active terms on $M$ agree there.
+Take a product for $r<-2$. When $M$ is compact, $h$ is complete
+since the compact part has only product ends.
+
+\subsection{The side formula}
+Let $\chi:[0,1]\to[0,1]$ be smooth and nonincreasing, one near zero
+and zero for $r\ge1/2$. Choose $0<\delta<1/4$ with
+$\delta\|\chi'\|_\infty<1/2$. For smooth $q(y,t)<\delta$ with
+$q(y,0)=0$, let
+\[
+ H_t(c(y,r))=c(y,r+\chi(r)q(y,t)),
+\]
+and $H_t=\id$ elsewhere. Since $1+\chi' q>1/2$, the map $H_t$ is
+a diffeomorphism onto a domain $\Omega_t\subset\whM$ cut out in
+the collar by $r\ge q(y,t)$. This also works for $q$ unbounded
+below. The domains contain the unchanged interior outside the
+collar.
+
+In image coordinates $(z,t)$ on $\Omega=\{(z,t):z\in\Omega_t\}$
+use the metric
+\[
+ \widehat G=h+\ell(z,t)^2dt^2,\qquad \ell>0 .
+\]
+The Christoffel symbol with time output and two horizontal inputs
+is zero since the mixed block vanishes and the horizontal block
+is time-independent. The slices are totally geodesic, including
+at the side by continuity. With the covector $d_yq$ at fixed time
+extended to kill $\partial_r$, put
+\[
+ K(y,t)=|dr-d_yq|_{h^*}(y,q(y,t))>0 .
+\]
+The outward conormal is a positive multiple of
+$d_yq-dr+q_t\,dt$, and the upward normal is $\partial_t/\ell$.
+Hence on the side
+\begin{equation}\label{eq:cot}
+ \widehat G(N,B)=
+ \frac{q_t/\ell}{\sqrt{K^2+(q_t/\ell)^2}},\qquad
+ \cot\theta_{\rm image}=\frac{q_t}{K\ell}.
+\end{equation}
+The diffeomorphism $\Phi(x,t)=(H_t(x),t)$ pulls this metric back
+to $M\times\R$. The term from $h$ is a full pullback, including
+the time derivatives of $H_t$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Write $D(y)=|dr|_{h^*}(y,0)$. Take
+\begin{align*}
+ u(y,t)&=D(y)\delta^{-1}\int_0^t k(y,s)\,ds,&
+ q(y,t)&=\delta\tanh u(y,t),\\
+ L(c(y,r),t)&=1-\chi(r)+\chi(r)
+ \frac{D(y)\operatorname{sech}^2 u(y,t)}{K(y,t)} .
+\end{align*}
+Put $L=1$ outside the collar. Take $\ell=L\circ\Phi^{-1}$.
+We have $q_t=D\operatorname{sech}^2(u)k$, so \eqref{eq:cot}
+gives the desired angle, including at zeros of $k$. Pulling back
+by $\Phi$ preserves the orientation of time and the choice of
+inward side. At $t=0$ the spatial map is the identity. If $k=0$
+identically, $K=D$ and $L=1$, so the metric is the product.
+All operations are smooth in any additional smooth parameters.
+For empty boundary the product always suffices.
+\end{proof}
+
+\input{ends}
+\input{surface}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "slug": "oeis-a288249-local-frame",
+  "title": "A local frame for permutation polygons",
+  "short_title": "A local frame for permutation polygons",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A local frame lemma for H2 on the integer lattice includes horizontal and vertical segments and the degenerate cases for long vectors.",
+  "summary_zh": "在整数格上证明 H2 的局部框架结论，包含水平、垂直线段和长向量的退化情况。",
+  "coverage": "沿用 winsid96、minimumnz 和 Deldor14 的框架。H1 所需的任意长路径仍是独立问题。 PR #350717 只对应 k ≥ 33 时的边界线段子命题。",
+  "references": {
+    "problem": "OEIS A288249",
+    "pull_requests": [
+      350717
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Geometry.PocketFrame"
+  ],
+  "source": {
+    "local_paper": "preprints/oeis-a288249-local-frame/notes/01.md",
+    "materials": "preprints/oeis-a288249-local-frame/materials.json"
+  }
+}

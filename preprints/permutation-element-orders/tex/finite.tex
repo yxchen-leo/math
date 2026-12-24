@@ -1,0 +1,111 @@
+\section{Exact comparisons in small degrees}\label{sec:finite}
+
+We describe the integer calculation used in the proof of the next
+lemma. Every terminating decimal below denotes its exact rational
+value.
+
+\begin{lem}\label{lem:finite}
+For $1\le n\le5184$ the following hold.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Degrees & Count & Comparison\\
+\midrule
+$66$ & $s(66)=3025$ & $0.98653<c_{66}<0.98654$\\
+$60$ & $s(60)=2083$ & $0.98648<c_{60}<0.98653$\\
+$n\notin\{60,66\}$ & & $c_n<0.98648$\\[2pt]
+$87$ & $a(87)=9074$ & $0.97702<d_{87}<0.97705$\\
+$81$ & $a(81)=6588$ & $0.97697<d_{81}<0.97702$\\
+$n\notin\{81,87\}$ & & $d_n<0.97697$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lem}
+
+\begin{proof}
+We give exact formulas for reproducing the computation, including
+the rounding directions. There are two steps.
+
+\smallskip
+\noindent\emph{Extracting the counts.}
+Set $N=5184$, $B=2^{128}$ and $M=B^{N+1}$. For either choice of
+$u$ in Section~\ref{sec:cost}, start with $V=(M-1)/(B-1)$. For
+each prime $p\le N$, replace $V$ with the least nonnegative residue
+\begin{equation}\label{eq:pack}
+   V\ \longleftarrow\
+    \left(V+\sum_{\substack{j\ge1\\p^j\le N}} V B^{p^j+u(p)}\right)
+    \bmod M.
+\end{equation}
+All summands on the right use the same old value. To test primality
+above $72$, it suffices to require $\gcd(p,72!)=1$, since every
+composite at most $N$ has a prime factor at most $72$.
+
+At termination $V\equiv H_{N,u}(B)\pmod M$. Every coefficient of
+degree $i\le N$ is $T_u(i)\le s(N)$, by \eqref{eq:series}. From
+Proposition~\ref{prop:large},
+\[
+         \log s(N) < 0.9765\cdot72 < 128\log2.
+\]
+The last inequality already follows from $\log2>2/3$, for instance
+by integrating the strictly convex function $1/y$ on $[1,2]$
+and using its tangent at $3/2$. Thus each of the first $N+1$
+coefficients is less than $B$. Terms of larger degree vanish modulo
+$M$, so the ordinary base-$B$ digits satisfy
+\[
+                    T_u(i)=\fl{V/B^i}\bmod B.
+\]
+Only the coefficients through $N$ require a bound for this argument.
+
+\smallskip
+\noindent\emph{Comparing to an exponential.}
+Let $D=10^8$, $H=10^5$, $Y=2^{64}$, $K=2^{22}$ and $J=KHD$.
+For degree $n$ and a positive integer threshold $q$, put
+\[
+       r=\fl{\sqrt{nD^2}},\qquad z=\frac qH\sqrt n .
+\]
+Use the two integers
+\[
+ U_0=\fl{\frac{Y(J+qr)}{J}},\qquad
+ V_0=\fl{\frac{Y\max\{0,J-q(r+1)\}}{J}}.
+\]
+Here $V_0$ is independent of the packed integer in \eqref{eq:pack}.
+Starting from each integer $W_0=U_0$ or $V_0$, repeat
+\[
+                  W_{i+1}=\fl{W_i^2/Y}\qquad (0\le i<22).
+\]
+The bounds $r\le D\sqrt n< r+1$ and $1+y\le\ee^y$ give
+$U_0/Y\le\ee^{z/K}$ and $V_0/Y\le\ee^{-z/K}$.
+Squaring preserves the inequalities, so
+$U_{22}/Y\le\ee^z$ and $V_{22}/Y\le\ee^{-z}$.
+
+To check a strict upper bound $q/H$ for the normalized logarithm
+of $m=T_u(n)$, test $mY<U_{22}$. For a strict lower bound test
+$Y<mV_{22}$. Here is the complete comparison loop. The functions
+$U(n,q)$ and $V(n,q)$ return the two final integers above.
+\[
+\begin{array}{@{}l@{}}
+ \text{for }(T,i,j,b,c,\lambda,\mu,\nu)\text{ in}\\
+ \quad (s,66,60,3025,2083,98648,98653,98654),\\
+ \quad (a,87,81,9074,6588,97697,97702,97705)\ \text{do}\\
+ \quad\text{assert }T(i)=b,\quad T(j)=c\\
+ \quad\text{assert }Y<bV(i,\mu),\quad Y<cV(j,\lambda)\\
+ \quad\text{for }n=1,\ldots,N\ \text{do}\\
+ \qquad q\gets \nu\text{ if } n=i,\quad \mu\text{ if } n=j,\quad
+                         \lambda\text{ otherwise}\\
+ \qquad\text{assert }T(n)Y<U(n,q).
+\end{array}
+\]
+All tests pass. The two reductions that execute the loops in Lean are
+\file{finite_check} and \file{finite_alt_check}. Section~\ref{sec:verify}
+gives the files and independent ways to reproduce the comparisons.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:large} all degrees above $5184$ lie strictly
+below the lower end of both second-place intervals in
+Lemma~\ref{lem:finite}. The strict comparisons in that lemma therefore
+give all four unique extrema. Exponentiating the inequalities
+$c_n\le c_{66}$ and $d_n\le d_{87}$ gives \eqref{eq:sharp}, with the
+same equality cases. Finally $c_{66}<0.98654<1$ gives the strict
+exponential bound.
+\end{proof}

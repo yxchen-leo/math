@@ -1,0 +1,25 @@
+{
+  "slug": "distinct-partitions-second-conjecture",
+  "title": "Infinite families for the second distinct-partition conjecture",
+  "short_title": "Infinite families for the second distinct-partition conjecture",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Explicit infinite families have a distinct partition count dividing none of the ordinary partition count and its two adjacent integers. The first family has indices (3623·251^(2j)+1)/24 for j ≥ 0.",
+  "summary_zh": "构造使严格分拆数同时不整除普通分拆数及其相邻两数的显式无限族。第一族的下标为 (3623·251^(2j)+1)/24，其中 j ≥ 0。",
+  "coverage": "引用已发表同余定理，仅覆盖所列下标。与第一猜想的互不整除加数问题分开。",
+  "references": {
+    "problem": "OEIS A000009"
+  },
+  "byline": "unlisted",
+  "related": [
+    "distinct-partitions-residues",
+    "distinct-partitions-windows"
+  ],
+  "source": {
+    "local_paper": "preprints/distinct-partitions-second-conjecture/notes/01.md",
+    "materials": "preprints/distinct-partitions-second-conjecture/materials.json"
+  }
+}

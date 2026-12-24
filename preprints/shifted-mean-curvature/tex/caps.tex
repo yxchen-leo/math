@@ -1,0 +1,131 @@
+\section{Removing a cap and measuring lost projections}
+\label{sec:caps}
+We next prove the projection estimates that turn Proposition~\ref{prop:slice} into the fixed volume bound, and a weighted estimate for Theorem~\ref{thm:dom}.
+As in \cite[Lemmas~3.1 and~3.2]{KPP}, we remove points close to a supporting surface and measure which projected points disappear.
+Here we use a local surface, an arbitrary projection dimension $d$, and a continuous weight $g\ge0$ on $\Gr(n,d)$.
+Throughout this section $1\le d<n$ and $c=n-d$.
+Write
+\[
+ W_g(K)=\int_{\Gr(n,d)}g(L)|P_LK|\dd L .
+\]
+
+\subsection{A local support with prescribed curvature}
+We work on the convex hull of a small parallel set so that the outer normal is Lipschitz.
+For $s>0$ let
+\begin{equation}\label{eq:front}
+ C_s=\conv(K_s)=(\conv K)+sB,\qquad
+ \Gamma_s=K_s\cap\partial C_s .
+\end{equation}
+On $\partial C_s$ the difference between a point and its closest point in $\conv K$, divided by $s$, is the unit normal.
+It is $1/s$-Lipschitz because the residual of metric projection onto a convex set is nonexpansive.
+Thus $\partial C_s$ is $C^{1,1}$, and at almost every point it has a second order graph expansion and shape operator $0\le A\le\Id/s$.
+
+For a positive definite operator $A$ on $u^\perp$, $u\in\Sd^{n-1}$, put
+\begin{equation}\label{eq:Dg}
+ D_g(u,A)=
+ \int_{\Gr(u^\perp,c)}
+   g(F^\perp)\det A[F]\dd F .
+\end{equation}
+Here $F^\perp$ is taken in $\R^n$.
+The expression in \eqref{eq:Dg} also applies to positive semidefinite $A$ and is continuous on this bundle by local orthogonal changes of coordinates.
+It is increasing in $A$ in the order of quadratic forms.
+
+\begin{lemma}\label{lem:cap}
+Suppose that $x\in\Gamma_s$ is a point of second order expansion with outward normal $u_0$ and positive definite shape operator $A$.
+If $D_g(u_0,A)>\lambda>0$, there is a point $p\in K$ and an increasing family of compact subsets $K(t)\subset K$ as $t\downarrow0$, with union $K\setminus\{p\}$, such that
+\begin{equation}\label{eq:loss}
+ W_g(K)-W_g(K(t))
+ \ge \frac{d\omega_d}{n\omega_n}\lambda
+        \bigl(|K|-|K(t)|\bigr).
+\end{equation}
+Each $K(t)$ misses a relative neighborhood of $p$ in $K$.
+\end{lemma}
+
+\begin{proof}
+We construct a patch touching $K$ at $p$, parametrize the removed layer by its normals, and then compute the projected volumes in these coordinates.
+
+\noindent\textbf{Step 1. The patch.}
+Since $x\in K_s$, we have $p=x-su_0\in K$.
+In fact any representation $x=z+sb$ with $z\in K$, $b\in B$, must have $b=u_0$ by the supporting inequality at $x$.
+The supporting plane of $C_s$ at $x$ meets $C_s$ only at $x$.
+Otherwise a segment in that plane would contradict positive definiteness in the second order expansion.
+In particular $p$ is the unique maximizer of $\langle u_0,\cdot\rangle$ on $K$.
+
+Choose a tangent paraboloid of shape $A-\varepsilon\Id$ at $x$ with $\varepsilon>0$ small enough that the shape is positive definite and $D_g(u_0,A-\varepsilon\Id)>\lambda$.
+With the domain below the graph, the paraboloid lies strictly above $\partial C_s$ locally except at $x$, by the second order expansion.
+Its inward parallel patch at distance $s$ is smooth near $p$.
+Indeed its principal curvatures at $p$ are $k/(1-sk)$ for the eigenvalues $k$ of $A-\varepsilon\Id$, and $0<k<1/s$.
+This formula follows by differentiating the map $z\mapsto z-s\nu(z)$ along principal directions.
+
+The inward patch bounds $K$ locally, with contact only at $p$.
+To verify this, write a point close to $p$ as $z-a\nu(z)$ in normal coordinates of the paraboloid near $(x,s)$.
+If this point belongs to $K$, its closed $s$-ball is in $C_s$.
+For $a<s$ this ball contains $z$ in its interior, which is impossible.
+For $a=s$ it contains $z$ and hence $z=x$.
+Locally the patch is a strictly concave upper graph.
+Its nearby tangent planes therefore support $K$ locally.
+Away from the local graph neighborhood the supporting inequality at $p$ has a uniform strict gap by compactness.
+Consequently all tangent planes of a sufficiently small patch support $K$ globally.
+
+\noindent\textbf{Step 2. Normal coordinates.}
+Let $X(u)$ be the point with outward normal $u$ on the inward patch, for $u$ in a small closed spherical cap $U$ centered at $u_0$.
+Set $h(u)=\langle u,X(u)\rangle$ and $B_u=DX(u)$ on $u^\perp$.
+The operator $B_u$ is positive definite and its inverse is the shape operator.
+By Step~1 and continuity we may assume on $U$ that
+\begin{equation}\label{eq:pospatch}
+ D_g(u,B_u^{-1})>\lambda,\qquad
+ \langle X(u)-X(v),u-v\rangle\ge b|u-v|^2
+ \quad (u,v\in U)
+\end{equation}
+for some $b>0$.
+For the second inequality, use coordinates $\xi$ in the tangent plane at $u_0$.
+On a shrinking coordinate ball the differences of $u$ and of $X(u)$ are respectively
+$\xi-\eta$ and $B_{u_0}(\xi-\eta)$ up to uniform errors $o(1)|\xi-\eta|$.
+
+For $0<t<b$ sufficiently small let
+\[
+ K(t)=\{z\in K:\ \langle z,u\rangle\le h(u)-t
+                      \text{ for every }u\in U\}.
+\]
+The original inequalities are strict except at $(p,u_0)$.
+Thus $K(t)$ misses a neighborhood of $p$ and its union as $t\downarrow0$ is $K\setminus\{p\}$.
+For $z\in K\setminus K(t)$ the minimum of $h(u)-\langle z,u\rangle$ on $U$ is attained in the interior, by uniform strict slack on the rim.
+Since $dh(u)[w]=\langle w,X(u)\rangle$, we have
+\[
+ z=X(u)-a u,\qquad 0\le a<t .
+\]
+Conversely every such point of $K$ is lost.
+The parametrization is injective by \eqref{eq:pospatch}, since
+$\langle a u-a'v,u-v\rangle=(a+a')|u-v|^2/2$.
+Writing $\mathcal D_t$ for the pairs $(u,a)\in U\times[0,t)$ with $X(u)-au\in K$, we obtain
+\begin{equation}\label{eq:lostV}
+ |K|-|K(t)|=\int_{\mathcal D_t}\det(B_u-a\Id)\dd\sigma(u)\dd a .
+\end{equation}
+Here and below we take $t$ smaller than the least eigenvalue of $B_u$ on the cap.
+
+\noindent\textbf{Step 3. Projecting the layer.}
+Fix a $d$-plane $L$ and restrict to normals $u\in L$.
+The projected point $P_L X(u)-a u$ lies in $P_L K\setminus P_L K(t)$ by the inequality with this $u$.
+The projected parametrization is still injective, since $u-v\in L$ in the test \eqref{eq:pospatch}.
+Its $d$-Jacobian is
+\[
+ \det\big((B_u-a\Id)[L\cap u^\perp]\big),
+\]
+as the derivative in depth is $-u$.
+For $d=1$ the surface measure on $L\cap\Sd^{n-1}$ is counting measure.
+
+Averaging first over $L$ and then over uniform normals in $L$ gives the same invariant flag distribution as first choosing $u$ on $\Sd^{n-1}$ and then $F=L^\perp$ in $\Gr(u^\perp,c)$.
+For $Y=B_u-a\Id$ the complementary minor identity gives
+\[
+ \det Y[L\cap u^\perp]=\det Y\,\det(Y^{-1}[F]).
+\]
+This follows by taking the Schur complement in the orthogonal splitting of $u^\perp$.
+The sphere in $L$ has area $d\omega_d$.
+Thus the area formula for the projected parametrization and Fubini's theorem give
+\[
+ W_g(K)-W_g(K(t))
+ \ge\frac{d\omega_d}{n\omega_n}
+ \int_{\mathcal D_t}\det Y\,D_g(u,Y^{-1})\dd\sigma(u)\dd a .
+\]
+Since $Y^{-1}\ge B_u^{-1}$, we obtain \eqref{eq:loss} by \eqref{eq:pospatch} and \eqref{eq:lostV}.
+\end{proof}

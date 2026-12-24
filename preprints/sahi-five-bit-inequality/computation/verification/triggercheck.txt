@@ -1,0 +1,7 @@
+PASS groups=012 terms=11 tested=24 covered=24 zero=7 min_positive=1
+PASS groups=0122 terms=29 tested=2304 covered=3456 zero=99 min_positive=1
+PASS groups=0123 terms=47 tested=3840 covered=20736 zero=139 min_positive=2
+PASS groups=01222 terms=65 tested=16220160 covered=71663616 zero=13663 min_positive=1
+PASS groups=01122 terms=75 tested=93782016 covered=644972544 zero=21197 min_positive=1
+PASS groups=01233 terms=119 tested=1460994048 covered=15479341056 zero=58417 min_positive=1
+PASS groups=01234 terms=197 tested=2854010880 covered=309586821120 zero=109861 min_positive=1

@@ -1,0 +1,25 @@
+{
+  "slug": "oeis-a307804-graph-recurrences",
+  "title": "A307804 的两条递推与实际图计数",
+  "short_title": "Two graph recurrences",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The two recurrences agree for arbitrary rational weights. The graph specialization counts the specified adjacency matrices and is integral.",
+  "summary_zh": "两条递推对任意有理权重相容。图计数特例把形式递推识别为满足行列和与连通分量条件的实际邻接矩阵数，并给出整性。",
+  "coverage": "题面和原证明分别归 NOELOO6 和 weizj99。补充工作包括计数双射及整性。第 3 页的组合推导为书面证明。",
+  "references": {
+    "problem": "OEIS A307804"
+  },
+  "byline": "unlisted",
+  "credit": "A307804 · 数学研究笔记",
+  "source": {
+    "local_paper": "preprints/oeis-a307804-graph-recurrences/paper.pdf",
+    "local_source": "preprints/oeis-a307804-graph-recurrences/renderer/make.py",
+    "pages": 4,
+    "paper_sha256": "2d5b5a42b603f86bb43e48d2c5499fd05e2403014d85afad55ea3188270cfa4a",
+    "materials": "preprints/oeis-a307804-graph-recurrences/materials.json"
+  }
+}

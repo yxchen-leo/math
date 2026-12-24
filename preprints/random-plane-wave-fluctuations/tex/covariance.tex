@@ -1,0 +1,111 @@
+\section{Variance at each scale}\label{sec:cov}
+
+We next identify the covariance limits in Theorem~\ref{th:two}.
+The coefficient at order four is determined by waves in two opposite
+directions. At order six we perturb such a configuration to obtain
+a strictly positive spectral density at frequency zero.
+
+\subsection{The tensors of the local polynomials}
+Let $A_q$ be the real symmetric $q$-linear form on $\R^3$ whose
+polynomial $A_q(v,\ldots,v)$ is the degree $q$ part of
+\begin{equation}\label{eq:series}
+ \sum_{\alpha\in\N^3}
+     \lim_{\delta\downarrow0}\E[g_\delta(G)H_\alpha(G)]
+                       \frac{v^\alpha}{\alpha!}
+ = m e^{-v_0^2/2}\frac{\E[S\exp(v_1G_1+v_2G_2-(v_1^2+v_2^2)/2)]}{\E S}.
+\end{equation}
+This identity follows coefficientwise from \eqref{eq:weighted}.
+Under the identification in Section~\ref{sec:max}, $P_q(Y(x))$ is
+$I_q$ of the tensor with coefficients $A_q$ in the three orthonormal
+vectors of \eqref{eq:Y} at $x$. In the spectral representation these
+vectors are the entries of $e_x(u)d(u)$, where
+$d(u)=(1,\ii\sqrt2 u_1,\ii\sqrt2 u_2)$. Extend $A_q$ by complex
+multilinearity and put
+\[
+ a_q(u_1,\ldots,u_q)=A_q(d(u_1),\ldots,d(u_q)),\qquad u_j\in\sph.
+\]
+Thus, with $c_q(h)=\E[P_q(Y(0))P_q(Y(h))]$ for $q\ge1$,
+\begin{equation}\label{eq:spec}
+ c_q(h)=q!\int_{(\sph)^q}
+   e^{\ii h\cdot\sum_j u_j}|a_q(u_1,\ldots,u_q)|^2
+                  \dd\sigma^{\otimes q}(u).
+\end{equation}
+
+We will use two values of the symmetric forms. For $w\in\sph$,
+\begin{equation}\label{eq:amp}
+ a_4(w,w,-w,-w)=-m/48,\qquad
+ a_6(w,w,w,-w,-w,-w)=m/120 .
+\end{equation}
+To compute them, substitute $v=s d(w)+t d(-w)$ in \eqref{eq:series}
+and rotate $w$ to $(1,0)$. Under the probability law weighted by
+$S/\E S$, the angle is uniform and
+$\E[S^{2k+1}]/\E S=3\cdot5\cdots(2k+1)$. The weighted even moments
+of $G_1$ of orders two, four and six are $3/2,45/8,525/16$.
+Using $v_1=\ii\sqrt2(s-t)$, we obtain through degree six
+\[
+ m e^{-(s+t)^2/2}
+ \left(1-\frac{(s-t)^2}{2}-\frac{(s-t)^4}{16}
+                           -\frac{(s-t)^6}{96}\right).
+\]
+The coefficients of $s^2t^2$ and $s^3t^3$ are respectively
+$-m/8$ and $m/6$. By symmetry they equal the two quantities in
+\eqref{eq:amp} multiplied by $\binom42$ and $\binom63$.
+
+\subsection{The logarithmic term}
+For $h=rw$ we apply \eqref{eq:phase} to the four covariance factors
+in \eqref{eq:spec} at order four. This can be done termwise since
+$|a_4|^2$ is a finite sum of products of smooth functions of the four
+variables. The six choices of two $w$ and two $-w$ have zero phase.
+By rotation invariance and \eqref{eq:amp},
+\begin{equation}\label{eq:expand}
+ c_4(rw)=\frac{1}{512\pi^2 r^2}
+       +\frac{1}{r^2}\sum_{j\in\{-4,-2,2,4\}}b_j e^{\ii jr}
+       +O(r^{-3})\qquad(r\ge1).
+\end{equation}
+Indeed $4!\binom42(m/48)^2/(2\pi)^2=1/(512\pi^2)$.
+The other phase factors, including their constant shifts, are
+incorporated in $b_j$.
+
+For rectangles $A,B\subset[0,1]^2$ write
+$\rho_{A,B}(z)=|A\cap(B-z)|$. This function has compact support
+and is Lipschitz, by bounding the area of a translated symmetric
+difference. By stationarity,
+\begin{equation}\label{eq:cov}
+ R^{-2}\E[L_q(RA)L_q(RB)]
+ =\int_{\Rd} c_q(h)\rho_{A,B}(h/R)\dd h \qquad (q\ge1).
+\end{equation}
+For $q=4$ the integral equals
+\begin{equation}\label{eq:var4}
+ \frac{|A\cap B|}{256\pi}\log R+O(1).
+\end{equation}
+To see this, use $\rho_{A,B}(0)$ on $1\le |h|\le R$. The error
+there is bounded by $C\int_1^R(r/R)\dd r/r$, and the remaining
+annulus up to $2R$ contributes $O(1)$. The oscillatory integrals
+$\int_1^R e^{\ii jr}\dd r/r$ are bounded for $j\ne0$.
+
+\subsection{Orders six and higher}
+For each even $q\ge6$, by \eqref{eq:phase} and the pairing formula,
+$|c_q(h)|\le C_q(1+|h|)^{-q/2}$. Define
+\begin{equation}\label{eq:taus}
+ \tau_q^2=\int_{\Rd}c_q(h)\dd h,\qquad
+ \tau^2=\sum_{\substack{q\ge6\\q\ {\rm even}}}\tau_q^2.
+\end{equation}
+By dominated convergence in \eqref{eq:cov} the limit is
+$\tau_q^2|A\cap B|$. In particular $\tau_q^2\ge0$. Orthogonality
+and \eqref{eq:four} for a square of integer side bound every finite
+partial sum of \eqref{eq:taus} by an absolute constant, so $\tau^2$
+is finite.
+
+We show $\tau_6^2>0$. The measure whose Fourier transform occurs
+in \eqref{eq:spec} at $q=6$ has continuous density, since
+$c_6\in L^1(\Rd)$. Its value at zero is $\tau_6^2/(2\pi)^2$.
+The measure is the image of $6!|a_6|^2\dd\sigma^{\otimes 6}$ under
+the sum of the six directions. Choose three directions
+$w_1,w_2,w_3$ close to $w$ with $w_1,w_2$ nonparallel, and take
+their opposites for the other three directions. The sum is zero.
+By \eqref{eq:amp} the weight is bounded below on a sufficiently
+small neighborhood of this configuration. The differential of the
+sum has rank two because the first two tangent vectors are independent.
+Using the two components of the sum and four angular coordinates as
+local coordinates, the image density is bounded below near zero.
+Continuity of the full density proves the strict inequality.

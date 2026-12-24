@@ -1,0 +1,200 @@
+\section{An integer certificate for the comparisons}\label{intervals}
+We use rational intervals to decide both the order of the rates
+and the sign of each increment. Let \(Q=2^{96}\). An integer pair
+\((a,b)\) represents \([a/Q,b/Q]\). Round lower endpoints down and
+upper endpoints up. Addition uses corresponding endpoints, subtraction
+opposite endpoints. For two nonnegative intervals with numerator pairs
+\((a,b)\), \((c,d)\), the product and quotient have numerator pairs
+\[
+ \left(\floor{ac/Q},\lceil bd/Q\rceil\right),\qquad
+ \left(\floor{Qa/d},\lceil Qb/c\rceil\right)
+\]
+respectively, with \(c>0\) required for division. Multiplication by a
+nonnegative rational \(r\) uses
+\((\floor{ra},\lceil rb\rceil)\) even when \(a<0\). These operations
+preserve enclosure.
+
+\block{Logarithms}
+For rational \(x\ge1\), write \(x=2^j w\), \(1\le w\le2\), by comparing
+bit lengths and adjusting \(j\) once if necessary. With
+\(z=(w-1)/(w+1)\in[0,1/3]\), the integrated geometric series gives
+\begin{equation}\label{logseries}
+ 0\le\log w-2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1}
+ \le\frac{2z^{81}}{81(1-z^2)}
+ \le\frac{9}{4\cdot81\cdot3^{81}}<\frac1Q .
+\end{equation}
+Add one unit to the upper numerator. The same formula at \(w=2\)
+supplies \(\log2\). Add \(j\log2\) to the interval for \(\log w\).
+For an interval input evaluate its endpoints separately.
+
+\block{Exponentials and harmonic numbers}
+For \(0\le x\le16\), put \(t=x/16\). The remainder after
+\(\sum_{i=0}^{32}t^i/i!\) is at most
+\((1/33!)/(1-1/34)<2/33!<1/Q\).
+Add one unit to the upper numerator, then square the interval four times.
+The program checks that the arguments are in range.
+
+Compute \(H_j\) by interval summation up to \(T\). By \eqref{rho},
+\(H_T-\log(T+1)\le\gamma\le H_T-\log T\). For \(k>5040\), enclose
+\(w_k=H_k-\log k\) between \(\gamma\) and \(\gamma+1/k\), then use
+\(H_k=\log k+w_k\). We evaluate
+\begin{equation}\label{normalized}
+ d(k)=\frac{D(k)}k=\frac{H_k}k+e^{w_k}\log H_k-\frac{\sigma(k)}k .
+\end{equation}
+For \(k\le5040\) use the computed \(H_k\) and replace \(e^{w_k}\)
+by \(e^{H_k}/k\). This normalization keeps the exponential arguments
+small even when \(k\) has tens of thousands of digits.
+
+\begin{proof}[Proof of Lemma~\ref{prefix}]
+The program in Appendix~\ref{code} implements the preceding operations.
+The sieve removes every composite at the iteration for its least prime
+factor. By Proposition~\ref{queue}, the queue visits the first
+\(6\,664\) members of \(\CA\) in order. In each comparison \(u\mapsto pu\) after reaching \(2\), write
+\([a/Q,b/Q]\) for the enclosure of \(d(u)\) and \([c/Q,e/Q]\) for
+that of \(d(pu)\). Set \(\delta=c-\lceil b/p\rceil\). Then
+\[
+ \delta>0\quad\Longrightarrow\quad D(pu)-D(u)\ge pu\,\delta/Q>0 .
+\]
+For \(\delta\le0\) the program checks
+\[
+ F(u)\le\floor{u\,\overline d(u)}\le
+ \floor{pu\,\underline d(pu)}\le F(pu),
+\]
+where the outer inequalities follow from enclosure. For the rate
+comparison define
+\[
+ \eta=Q L_p-\max\bigl\{Q\overline\tau,\ \max_{q\ne p}Q U_q\bigr\}
+\]
+before updating \(p\), with \(q\) ranging over the other stored primes.
+The following table records integer numerators for both minima.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Primes at most \(T\) & \(6\,542\)\\
+Members of \(\CA\) from \(2\) through \(v\) & \(6\,664\)\\
+Consecutive comparisons & \(6\,663\)\\
+Strict increases certified before flooring & \(6\,662\)\\
+Minimum \(\eta\) over all selections & \(987584540354195445\)\\
+Minimum \(\delta\) over strict increases & \(207516212545245383375996374\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For the final integer \(v\) the computation gives
+\begin{align*}
+ Q\,\underline{\log v}&=5196401592132500701907068125194283,\\
+ Q\,\overline{\log v}&=5196401592132500701907068129452362.
+\end{align*}
+These imply the bounds for \(\log v\) in \eqref{last}. The lower bound
+for \(\log(2v)\) also follows by adding \(\log2>0.690\).
+Finally, the intervals at the first three members give
+\[
+ 0.31<D(2)<0.32,\qquad 0.83<D(6)<0.84,\qquad 0.32<D(12)<0.33 .
+\]
+The sole fallback comparison is \(6\) to \(12\), with both floors zero.
+The ordering and exhaustiveness argument of Section~\ref{finite} now
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Assume RH and take consecutive \(m<n\) in \(\CA\).
+If \(n\le v\), apply Lemma~\ref{prefix}. If \(n>v\), then \(m\ge v\)
+by consecutiveness. Both endpoints exceed \(5040\), so \eqref{robin}
+holds there. By \eqref{last} we can apply Proposition~\ref{tail} to
+obtain \(D(n)>D(m)\). In either case \(F(m)\le F(n)\).
+This proves \(\mathrm{(i)}\Rightarrow\mathrm{(ii)}\), completing the cycle.
+\end{proof}
+
+\subsection*{The effect of scaling}
+A second suggestion in Smith's comment \cite{Smith} asks for a factor
+of two at every step. The first comparison that fails lies just beyond
+the 22 positions in the OEIS table.
+
+\begin{theorem}\label{scaled}
+Write \(a_j=F(c_j)\) for \(j\ge1\). Then \(a_{j+1}\ge2a_j\) for
+\(1\le j\le23\), whereas
+\[
+ a_{25}>a_{24},\qquad 2a_{24}-a_{25}=718636135679194643 .
+\]
+Consequently \(a_j/2^j\) first decreases from \(j=24\) to \(j=25\).
+\end{theorem}
+\begin{proof}
+Start at \(c_1=2\). The first 24 multipliers in the ordering of
+Section~\ref{finite} are
+\[
+\begin{gathered}
+ 3,2,5,2,3,7,2,11,13,2,3,5,\\
+ 17,19,23,2,29,31,7,3,37,41,43,2 .
+\end{gathered}
+\]
+In particular the final step doubles the argument of \(F\).
+The intervals used for the sign of \(d(pu)-d(u)/p\) need not
+determine the two floors. We describe the tighter bounds used here.
+
+Put \(U(x)=x/2-x^2/12+x^4/120\) and \(L(x)=U(x)-x^6/252\).
+For \(f=U,L\) let
+\[
+ E_f(x)=\log(1+x)-\frac{x}{1+x}-f(x)+f\left(\frac{x}{1+x}\right).
+\]
+Both functions vanish at zero. Differentiation gives
+\begin{align*}
+ (1+x)^5 E'_U(x)&=-x^6(1/6+x/6+x^2/30),\\
+ (1+x)^7 E'_L(x)&=x^8(3/10+3x/5+7x^2/15+x^3/6+x^4/42).
+\end{align*}
+Since \(E_f(1/k)\) is the value of
+\(H_k-\log k-f(1/k)\) minus its value at \(k+1\), summation gives
+\[
+ L(1/k)\le H_k-\log k-\gamma\le U(1/k).
+\]
+
+Use integer pairs as above with denominator \(10^{68}\).
+Compute \(H_k\) by summation up to \(T=65536\), use the last
+inequalities at \(T\) to enclose \(\gamma\), and then apply them to
+each larger argument. For each logarithm sum the first 80 terms of
+\eqref{logseries} exactly before rounding, bounding the tail by
+\(2z^{161}/(161(1-z^2))\). To enclose \(e^x\) for \(0\le x\le64\),
+sum the Taylor series for \(e^{x/64}\) through degree 55 and square
+six times. The omitted tail before squaring is less than
+\(2/56!<10^{-68}\). Round the terms and partial products outwards
+and use the prime factors to compute \(\sigma\) exactly.
+
+At each of the 25 arguments, both endpoints of the resulting
+interval for \(D\) give the same floor. For ease of checking, the
+following table lists every such integer.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad\qquad}rr@{}}
+\toprule
+\(j\)&\(a_j\)&\(j\)&\(a_j\)\\
+\midrule
+1 & 0 & 14 & 81053642\\
+2 & 0 & 15 & 1334916535\\
+3 & 0 & 16 & 29106963160\\
+4 & 2 & 17 & 58655170483\\
+5 & 6 & 18 & 1817552074193\\
+6 & 34 & 19 & 56466291676347\\
+7 & 207 & 20 & 376943534112429\\
+8 & 492 & 21 & 1144452310131356\\
+9 & 9051 & 22 & 41803530162253946\\
+10 & 143828 & 23 & 1712740195139495761\\
+11 & 306310 & 24 & 70751447496390094448\\
+12 & 963859 & 25 & 140784258857100994253\\
+13 & 5155084 &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The last two arguments are \(395622702669701707200\) and
+\(791245405339403414400\). Subtracting twice each entry from its
+successor gives zero for the first two differences, positive values
+for the next 21, and \(-718636135679194643\) for the last.
+\end{proof}
+
+If we retain the labels of the b-file, the same comparison would
+have labels 25 and 26. Multiplying every denominator by the same
+positive constant cannot affect the conclusion. Starting instead
+with \(c_2\) also preserves the offending pair.

@@ -1,0 +1,87 @@
+\section{Comparing derivatives between consecutive endpoints}\label{derivatives}
+We now interpolate \(B\) on the positive real axis. The term
+\(3K/(2s)\) allowed for the exponent of the supporting power leaves
+a narrow margin. With \(s=\log x\), we will obtain \(151K/(100s)\)
+in the lower bound for the derivative of the interpolation, in addition
+to the common term \(K\log s\).
+
+For \(x>0\), put
+\[
+ h(x)=\sum_{j=1}^{\infty}\left(\frac1j-\frac1{j+x}\right),
+ \qquad G(x)=h(x)+e^{h(x)}\log h(x).
+\]
+Telescoping gives \(h(k)=H_k\) at each positive integer. On any compact
+subinterval with upper endpoint \(v\), the terms and their derivatives
+are bounded in absolute value by \(v/j^2\) and \(1/j^2\), respectively.
+Termwise differentiation and integral comparison give
+\begin{equation}\label{hprime}
+ \frac1{x+1}\le h'(x)=\sum_{j=1}^{\infty}(x+j)^{-2}\le\frac1x .
+\end{equation}
+Thus \(h(x)-\log x\) is nonincreasing and tends to \(\gamma\) along
+the integers, so \(h(x)\ge\log x+\gamma\).
+
+\begin{lemma}\label{smooth}
+For \(s=\log x\ge100\) one has
+\begin{equation}\label{Gprime}
+ G'(x)>K\left(\log s+\frac{151}{100s}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first record the numerical bounds for \(\gamma\) and \(\log2\),
+the latter also used in Lemma~\ref{bigprime}. Direct summation gives
+\(H_{32}>4.058\) and \(\sum_{j=0}^{12}3.497^j/j!>33\), so
+\(1>\gamma\ge H_{32}-\log 33>0.56\). Also
+\[
+ \frac{56}{81}=2\left(\frac13+\frac1{81}\right)<\log2
+ \le\frac{56}{81}+\frac{2}{5\cdot3^5(1-1/9)}<0.695,
+\]
+by the series of \(\log((1+z)/(1-z))\) at \(z=1/3\).
+
+Write \(u=h(x)\). The function \(\log t+1/t\) is nondecreasing for
+\(t\ge1\). Since \(u\ge s+\gamma\) and \(\log(1+t)\ge t/(1+t)\)
+for \(t\ge0\),
+\[
+ \log u+1/u\ge\log s+\frac{1+\gamma}{s+\gamma}
+ >\log s+\frac{152}{100s},
+\]
+where \(1.56/1.01>1.52\). Using \eqref{hprime} and \(e^u\ge Kx\), we get
+\[
+ G'(x)=h'(x)\bigl[1+e^u(\log u+1/u)\bigr]
+ >K\,\frac{x}{x+1}\left(\log s+\frac{152}{100s}\right).
+\]
+It remains to absorb the factor \(x/(x+1)\).
+Set \(A=\log s+151/(100s)\le s\). As \(x=e^s\ge s^4/24\ge100s^2\),
+we have \(x/(100s)\ge A\), or \(x(A+1/(100s))\ge(x+1)A\).
+This gives \eqref{Gprime}.
+\end{proof}
+
+\begin{proposition}[Growth on the tail]\label{tail}
+Let \(m<n\) be consecutive in \(\CA\), with \(\log m\ge100\)
+and \(\log n\ge65536\). If \eqref{robin} holds at \(m\) and \(n\), then
+\begin{equation}\label{growth}
+ D(n)-D(m)>\frac{K(n-m)}{100\log n}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take \(C,\eps\) from Lemma~\ref{supporting} and put \(P(x)=Cx^{1+\eps}\).
+Since \(P(m)=\sigma(m)\) and \(P(n)=\sigma(n)\), the two endpoint
+bounds allow us to apply Lemma~\ref{transfer} with \(q(s)=K\log s\).
+It follows that
+\[
+ \frac{P(x)}x=Ce^{\eps s}\le K\log s
+ \qquad(m\le x\le n,\ s=\log x).
+\]
+Since \(\eps\) supports \(n\) and \(s\log s\) increases for \(s\ge100\),
+Corollary~\ref{cap} gives \(\eps s\log s<3/2\) throughout. Hence
+\[
+ P'(x)=(1+\eps)\frac{P(x)}x
+ \le K(\log s+\eps\log s)<K\left(\log s+\frac{3}{2s}\right).
+\]
+Subtract this from \eqref{Gprime}. We obtain
+\(G'(x)-P'(x)>K/(100s)\ge K/(100\log n)\).
+Integration gives \eqref{growth}, since \(G-P=D\) at both endpoints.
+\end{proof}
+Under RH both endpoint bounds hold whenever \(m>5040\).
+As \(\CA\) is unbounded, \eqref{growth} proves eventual monotonicity
+under RH. Together with Proposition~\ref{bad}, this establishes the
+equivalence of (i), (iii) and (iv) independently of the finite calculation.

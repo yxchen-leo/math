@@ -1,0 +1,44 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={A coefficient inequality for finite-cover Bethe permanents},
+  pdfsubject={Nonnegative integer matrices with constant margins},
+  pdfkeywords={Bethe permanent, graph covers, stable polynomials, hypergeometric distribution}}
+\title[A coefficient inequality for Bethe permanents]{A coefficient inequality for\\ finite-cover Bethe permanents}
+\author{Chen Yanxi}
+\date{December 22, 2026\quad Version 1.2.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 05A20. Secondary 05C70, 15A15, 60C05}
+\keywords{Bethe permanent, graph cover, constant margins, real stability, hypergeometric law}
+\begin{document}
+\begin{abstract}
+Let $P_n$ be the expected permanent of a uniformly random $n$-fold
+permutation lift of a matrix of indeterminates of order $k$.
+An earlier coefficient inequality gives $P_{u+v}\le P_uP_v$ for
+positive integers $u,v$. We determine the equality cases and give
+a quantitative gap. For any exponent matrix $D$ of margins $u+v$
+other than a scaled permutation, the squared ratio of coefficients
+$[X^D](P_uP_v)/[X^D]P_{u+v}$ is at least
+$1+2\binom{u+v}{u}^{-2k}$. We compare two copies of the matrix
+after exchanging a single entry, then apply the earlier inequality
+in order $2k$. At nonnegative matrices, equality holds
+exactly when the support contains at most one perfect matching.
+
+We also give two independent proofs in restricted ranges. A sharp
+product bound for binomial coefficients handles arbitrary order
+when all but one row have at most two positive entries. A proof
+using real stability and a forest in the support graph handles
+all matrices of order at most four and, in higher orders, all
+matrices above an explicit threshold on $\min(u,v)$.
+\end{abstract}
+\maketitle
+\input{sections/01-result}
+\input{sections/02-slots}
+\input{sections/03-costs}
+\input{sections/04-forest}
+\input{sections/05-order-three}
+\input{sections/06-order-four}
+\input{sections/07-finite}
+\input{sections/08-cover}
+\input{sections/09-row}
+\input{sections/10-switch}
+\input{references}
+\end{document}

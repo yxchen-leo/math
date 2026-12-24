@@ -1,0 +1,24 @@
+{
+  "slug": "non-baire-bounded-flows",
+  "title": "Failure of the Baire property for bounded forward flows in dimensions at least three",
+  "short_title": "Bounded flows from C¹ onward",
+  "area": "Dynamics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "In every dimension at least three and at each finite differentiability order r ≥ 1, the space of vector fields with common forward orbit bounds on compact sets fails to be Baire in the relative strong Whitney topology.",
+  "summary_zh": "对每个维数 d ≥ 3 及有限整数 r ≥ 1，在每个紧集上具有一致正向轨道界的向量场空间，在相对强 Cʳ Whitney 拓扑下不具有 Baire 性。",
+  "coverage": "用同一光滑例子处理各个有限阶数。二维情形未由此稿解决。",
+  "references": {
+    "problem": "MO 162776 · extension"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/non-baire-bounded-flows/paper.pdf",
+    "local_source": "preprints/non-baire-bounded-flows/tex/main.tex",
+    "pages": 13,
+    "paper_sha256": "2a427253b835a2eb398bc6b8668c14ff4ec2d0d6caa8556bfb675caec5432a70",
+    "materials": "preprints/non-baire-bounded-flows/materials.json"
+  }
+}

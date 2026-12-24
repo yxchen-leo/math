@@ -1,0 +1,21 @@
+{
+  "slug": "multipartite-coefficient-congruences",
+  "title": "Congruences for balanced multipartite coefficients",
+  "short_title": "Congruences for balanced multipartite coefficients",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Congruences at successive prime-power scales give exponents in terms of k, p and factorial valuations. The argument proves nonvanishing for several infinite families.",
+  "summary_zh": "从素数平方同余推进到相邻素数幂尺度的同余，按 k、p 和阶乘赋值给出指数，并推出若干无穷子族的非零性。",
+  "coverage": "相邻尺度定理保留 m 为正偶数等条件。一般非零性猜想仍未解决。",
+  "references": {
+    "problem": "MO 468040"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/multipartite-coefficient-congruences/notes/01.md",
+    "materials": "preprints/multipartite-coefficient-congruences/materials.json"
+  }
+}

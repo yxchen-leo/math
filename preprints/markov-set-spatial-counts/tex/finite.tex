@@ -1,0 +1,70 @@
+\section{Computable centering and checks}\label{sec:finite}
+An exact deterministic center can be specified without integrals.
+After $m\ge1$ insertions the original process has seen $l=2m-1$
+independent marks, counting thresholds too. Conditional on all relative
+ranks, let $g=(g_0,\ldots,g_k)$ count the nonsurviving marks in the
+successive gaps between the $k$ surviving births. Count each possible
+chronological order of relative ranks once, starting before all events
+with the state $(0)$ of weight one.
+
+\begin{itemize}
+\item At a birth, for every $i$ replace $g_i$ by $a,g_i-a$ for
+$0\le a\le g_i$, with multiplicity one for each choice.
+\item At a service, for $i<k$ merge $g_i,g_{i+1}$ into
+$g_i+g_{i+1}+2$ with multiplicity $g_i+1$. For $i=k$ increase
+$g_k$ by one with multiplicity $g_k+1$.
+\end{itemize}
+Perform a birth first and then $m-1$ birth-service pairs. Indeed
+each gap has $g_i+1$ possible new ranks. A service there removes the
+next survivor unless the gap is last. Every ordering of $l$ marks
+has a unique history of insertions of ranks. Thus the final weights
+$w_g$ sum to $l!$.
+
+For $1\le i\le k$ put $r_i=i+\sum_{a<i}g_a$ and let
+$b_j=\sum_g w_g\#\{i:r_i\le j\}$. Independence of the random rank
+permutation from the order statistics gives the Bernstein polynomial
+\[
+ \mu_m(x)=\frac{1}{l!}\sum_{j=0}^l b_j\binom{l}{j}x^j(1-x)^{l-j}.
+\]
+At $x=1$ the second moment is $\sum_g w_g k^2/l!$.
+The transfer is finite and may have exponentially many states.
+In the indexing of the posted statement \cite{desk}, configuration
+$n$ means $S_{n+1}$. Thus one answer to that statement in ordinary
+mathematics is the center $\mu_{n+1}(1)$, scale $\sqrt{(n+1)/3}$
+and the standard normal law.
+
+The included programs use only the Python standard library.
+\texttt{gaps.py} and \texttt{finite.py} give all coefficients up to
+$m=10$. Direct insertion, an independent dynamic program for cuts,
+and the gap weights agree through $m=5$, covering all endpoint ranks
+of 368,048 chronological orders in total, including the empty start.
+For instance at $m=2$ the vector is $(0,4,6,8)$ and the mean at
+$x=1/2$ is $19/24$. The variance of $K_2(1)$ is $2/9$.
+
+\begin{table}[ht]
+\centering
+\caption{Finite-sample diagnostics at $x=1$. Each variance is divided
+by $m$. The empirical columns use the same 4,096 trials.}
+\label{tab:sample}
+\begin{tabular}{r r r r r}
+\toprule
+$m$ & mean of $K_m$ & $\widehat{\Var} K_m/m$ &
+ $\widehat{\Var} Z_m/m$ & $\widehat{\Var}(K_m-Z_m)/m$\\
+\midrule
+64     & 13.838 & .190 & .318 & .148\\
+256    & 33.936 & .198 & .331 & .135\\
+1024   & 80.197 & .199 & .324 & .127\\
+4096   & 182.203 & .197 & .334 & .127\\
+16384  & 409.740 & .214 & .332 & .120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sample} is generated from \texttt{sampling.py}, seed
+102188. The empirical variance of the true count is still far below
+its limiting prediction at the largest simulated size. The residual
+has appreciable variance and is negatively correlated with the
+diagonal statistic there. Thus the numbers give no basis for a
+high-accuracy normal approximation at these sizes. The proofs use
+neither this simulation nor a conjectured rate of numerical convergence.
+No full Lean verification of these results is claimed.

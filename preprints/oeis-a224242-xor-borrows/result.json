@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a224242-xor-borrows",
+  "title": "Square roots and binary borrows",
+  "short_title": "Square roots and binary borrows",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Research in progress",
+  "scope": "progress",
+  "summary": "For large powers of two, the analysis recovers integer coefficients from a one-sided square root and tracks borrows in the XOR of shifted squares.",
+  "summary_zh": "令 X 为大二次幂，分析多项式中心 K(X) 的平方和移位平方异或。由一侧平方根反推整数系数，并处理跨二进制块的借位。",
+  "coverage": "尚未构造出 A224242 已知族之外的无穷多解，也未由这些条件解决 A224241。",
+  "references": {
+    "problem": "OEIS A224242 · OEIS A224241"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a224242-xor-borrows/notes/01.md",
+    "materials": "preprints/oeis-a224242-xor-borrows/materials.json"
+  }
+}

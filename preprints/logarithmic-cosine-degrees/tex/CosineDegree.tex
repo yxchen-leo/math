@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Degrees in a logarithmic cosine problem},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Degrees in a logarithmic cosine problem\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\avg}{\mathop{\mathrm{avg}}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries ARITHMETIC GEOMETRY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} Degrees in a logarithmic cosine problem\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+\begin{abstract}
+John C asks for the degree of the zero of a logarithmic integral
+involving $\cos^n x$. At the prescribed level we prove that the
+degree is at least three quarters of the order of $2$ modulo $n$
+when $n\ge5$ is prime. The argument forces an intermediate
+dyadic valuation on the actual global factor. In a different
+direction, for each fixed odd $n$ we prove the predicted exact
+degree at all but finitely many $S$-unit specializations. For
+odd prime powers $n$ finiteness also holds on rational $n$th
+powers, with no restriction on the primes. We do not determine
+whether the prescribed level is exceptional in general.
+\end{abstract}
+
+\section{Two quantifiers}
+Let $n\ge3$ be odd. Set
+\[
+  D=\binom{n-1}{(n-1)/2},\qquad
+  I_n(A)=\frac1\pi\int_0^\pi\log(A+\cos^n x)\,dx\quad(A>1).
+\]
+For $b\ge2$ let $A_n(b)$ be the unique solution to
+$I_n(A)=n\log(b/2)$. The integral is continuous and strictly
+increasing, tends to infinity with $A$, and is negative near
+one by pairing $x,\pi-x$. The question \cite{MO} is whether
+$[\Q(A_n(2)):\Q]=D$.
+
+\begin{thm}\label{th:bound}
+For an odd prime $n\ge5$ write $t=\ord_n(2)$. Then
+\[
+ [\Q(A_n(2)):\Q]\ \ge\
+ \min_{\substack{3\le s<n\\s\text{ odd}}}
+ \frac{s\,t}{\max\{\gcd(t,(n-s)/2),\gcd(t,(n-s)/2-1)\}}
+ \ \ge\ \frac34 t .
+\]
+In particular the degrees tend to infinity along primes.
+The same inequalities hold for $A_n(2^h)$ if $h$ is a power
+of two.
+\end{thm}
+
+\noindent The lower bound is far from the proposed central
+binomial coefficient. The next result attains that coefficient
+by varying the level instead. Its exceptional set depends on $n$.
+
+\newpage
+Let $u^n=A$, take a primitive $n$th root $\zeta$ and set
+$\beta_j=u\zeta^j$ for $j=0,\ldots,n-1$. The family in question
+is
+\begin{equation}\label{eq:family}
+ r_j+r_j^{-1}=2\beta_j,\qquad T=\prod_{j=0}^{n-1}r_j.
+\end{equation}
+Write $E=\lcm(1,3,\ldots,n-2)$. A number field and a finite
+set of places $S$ will be fixed in each use of the term $S$-unit.
+
+\begin{thm}\label{th:levels}
+Fix $n$. Outside a finite exceptional set of values of $T$ in
+either of the following sets in a number field $k$, the distinct
+values of $A$ in \eqref{eq:family} form one Galois orbit of
+size $D$ over $k$.
+\begin{enumerate}
+\item The $S$-units of $k$.
+\item The powers $T=b^M$, $b\in k^\times$, for any fixed
+positive integer $M$ such that $M/\gcd(M,E)\ge3$.
+\end{enumerate}
+In particular if $n$ is an odd prime power, one can take $M=n$.
+\end{thm}
+
+\head{The exterior branch}
+For $A>1$ no $\beta_j$ lies in $[-1,1]$. Each reciprocal
+pair then has a unique member of modulus greater than one.
+The exterior selection has $T>0$ by conjugation. Factor
+\[
+ A+\cos^n x=\prod_j(\beta_j+\cos x),\qquad
+ \beta_j+\cos x=\frac{r_j}{2}
+ (1+e^{ix}/r_j)(1+e^{-ix}/r_j).
+\]
+Taking logarithms of absolute values and integrating gives
+$I_n(A)=\log T-n\log2$. The two correction terms for each $j$
+combine to a full circle average, zero by their convergent
+logarithm series. Hence $T=b^n$. This is equivalent to the
+radical formula in \cite{MO}. To pass from the quadratics in
+\cite{Desk} divide each chosen root by the square root of
+$\zeta^j$ in $\mu_n$ and permute the indices. The product of
+these rescaling factors is one.
+
+\head{Consequences}
+For fixed $n$, $A_n(2^h)$ has degree $D$ for all but finitely
+many positive integers $h$. If $n$ is an odd prime power, then
+$A_n(b)$ has degree $D$ for all but finitely many rational
+$b\ge2$. The proofs give no bound excluding $h=1$ or $b=2$.
+For $n$ prime the order bound in Theorem \ref{th:bound} does
+apply there and is at least $\frac34\log_2(n+1)$.
+
+\section{The geometric cover}
+Work over $\overline{\Q}$ with $u$ transcendental. Let $F$ be
+the function field generated over $\overline{\Q}(u)$ by all
+$r_j$. The radicands $u^2\zeta^{2j}-1$ have disjoint simple
+zero sets since $n$ is odd. Their square classes are independent.
+Thus the extension is multiquadratic of degree $2^n$.
+
+\newpage
+Over $u=\infty$ the extension splits completely. In the local
+parameter $1/u$ each pair has one member with a simple pole
+and one with a simple zero. The $2^n$ points are labelled by
+these choices. At the all-pole point $T$ has a pole of order
+$n$. Flipping any nonempty subset of roots reduces its pole
+order there. This proves $F=\overline{\Q}(u,T)$.
+
+Rotation permutes the $r_j$ cyclically and sends $u$ to $\zeta u$.
+It fixes $A,T$. Since adjoining $u$ suffices, the fixed field is
+exactly $\overline{\Q}(A,T)$ and the quotient has degree $n$.
+Write $X$ for the smooth projective curve of the latter field.
+It is defined over $\Q$. Indeed the product
+\[
+ P(A,Y)=\prod_{\text{all choices}}\left(Y-\prod_j r_j\right)
+\]
+is invariant under flips, rotation and changes of primitive
+$\zeta$. It has coefficients in $\Q[A]$ by integrality. The
+degree calculation gives
+$[\overline{\Q}(A,T):\overline{\Q}(A)]=2^n$, so $P$ is absolutely
+irreducible. It is monic in $Y$ and has no extraneous vertical
+component. In particular at any algebraic $T_0$ its specialization
+is a nonzero polynomial in $A$. Every solution of
+\eqref{eq:family} over it has algebraic $A$.
+
+All $r_j$ and their inverses are integral over $\overline{\Q}[u]$.
+On the curve of $F$ the polar degree of $T$ is therefore
+\[
+ \sum_{k=0}^{(n-1)/2}\binom nk(n-2k)
+ = n\sum_{k=0}^{(n-1)/2}
+       \left(\binom{n-1}k-\binom{n-1}{k-1}\right)=nD ,
+\]
+where $\binom{n-1}{-1}=0$. Thus $T:X\to\PP^1$ has degree $D$.
+The all-pole point has stabilizer of order $n$ under rotation,
+so gives a simple pole on $X$. Inverting all $r_j$ gives a
+simple zero as well. Every remaining ramification index above
+zero or infinity divides some odd number at most $n-2$, by
+multiplication of indices in the tower.
+
+\section{Specialization}
+Discard finitely many levels so $T:X\to\PP^1$ is unramified
+over the remaining open set and $A$ identifies the fiber with
+$D$ distinct finite roots. This is possible since $A$ generates
+the extension over $\overline{\Q}(T)$. The equation $P(A,T)=0$
+itself is the product relation, including at the level of
+points. A nontransitive Galois action on a good fiber fixes a
+nonempty proper subset. Hence there is a $k$-point of one of
+the finite covers parametrizing unordered $j$-subsets of the
+fiber, for $1\le j<D$. These covers can be constructed by
+taking distinct ordered tuples in the fiber product and
+quotienting by permutations.
+
+\newpage
+\begin{lem}\label{lem:four}
+Every geometric component of a subset cover has at least two
+points over zero and two over infinity on its smooth projective
+model. Their ramification indices divide $E$.
+\end{lem}
+\begin{proof}
+The component corresponds to an orbit on subsets under geometric
+monodromy. Inertia at infinity fixes a sheet $i$ of the original
+cover by the simple pole. Some members of the orbit contain $i$
+and some do not, by transitivity on individual sheets and the
+strict inequalities $0<j<D$. Inertia preserves this partition.
+Its orbits are the points over infinity, with sizes equal to
+their ramification indices. The permutation on subsets is
+induced by one on sheets of order dividing $E$. Apply the
+same argument at zero using the simple zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:levels}]
+Pass to a fixed finite extension defining all the geometric
+components, and write $Y$ for any of their smooth projective
+models. The cover $Y\to\PP^1$ is finite. Removing precisely
+the points over zero and infinity gives a smooth affine curve
+finite over $\Gm$. For $S$-unit levels all rational points
+above them are integral outside a fixed enlargement of $S$.
+Indeed finitely many affine coordinate generators satisfy
+monic equations over the Laurent polynomial ring. Clear the
+fixed coefficient denominators by enlarging $S$. There are
+at least four points at infinity on this affine curve by
+Lemma \ref{lem:four}. Siegel's theorem
+\cite[Theorem 19.1]{Vojta} gives finiteness.
+
+For the power assertion pull back $Y$ by $b^M=T$. Take any
+geometrically irreducible component of the normalization of
+this pullback, of degree $d'$ over $Y$. At a point of order
+$\pm e$ for $T$ the relative ramification index is
+$M/\gcd(M,e)$. This follows by extracting the $M$th root of
+the local unit in the completed local ring over $\overline{\Q}$.
+Each point in Lemma \ref{lem:four} thus contributes at least
+$2d'/3$ to ramification, counted over that point. By
+Riemann--Hurwitz the genus $g$ of this component satisfies
+\[
+ 2g-2\ge-2d'+4(2d'/3)>0 .
+\]
+Faltings' theorem \cite{Fal} now gives finiteness over a fixed
+finite extension defining all the components. There are only
+finitely many covers to consider. The initially discarded levels
+also have finitely many preimages. For $n=p^a$ the $p$-part of
+$E$ is at most $p^{a-1}$, proving the last assertion.
+\end{proof}
+
+\noindent The use of the simple pole in this proof is important.
+Generic irreducibility alone need not survive a power substitution.
+In the present family the simple pole also makes $Y^M-T$ over
+$\overline{\Q}(X)$ Eisenstein after inversion at that pole, so
+the original cover stays irreducible after every power pullback.
+
+\newpage
+\section{A signed dyadic valuation}
+Let $n\ge5$ be odd, $h\ge1$ an integer, $b=2^h$ and
+\[
+ A=A_n(b),\quad K=(b/2)^n,\quad L=\Q(A),\quad d=[L:\Q].
+\]
+Here $K$ is a positive real scale. Use the exterior selection in
+\eqref{eq:family}. Every automorphism over $L$ permutes the
+chosen pairs $(\beta_j,r_j)$. Indeed after permuting the indices,
+switching any nonempty subset to the small roots would strictly
+decrease the complex absolute value of the product $b^n$.
+Consequently
+\[
+ U_\pm=b^{-n}\prod_j(r_j\pm1)\in L,\qquad
+ Z=A+\prod_j\frac{r_j-r_j^{-1}}{2}\in L.
+\]
+We have $K U_\pm^2=A\pm1$ and $Z+Z^{-1}=2A$. For the latter
+identity square the product and use
+$\prod_j(\beta_j^2-1)=A^2-1$. The real root and the conjugate
+pairs give $Z=A+\sqrt{A^2-1}>1$ in the original embedding.
+
+\begin{lem}\label{lem:local}
+The element $Z$ is a unit away from two. At a place $v\mid2$
+of $L$ with $v(2)=1$, extend $v$ to the chosen pairs and let
+$a$ count the positive $v(r_j)$. The odd integer $s=2a-n$
+satisfies $1\le s\le n$ and
+\[
+ v(A)=-n-hn^2/s,\qquad v(Z)=(-1)^{(n-s)/2}hn^2/s .
+\]
+There is at most one dyadic embedding of $L$ with $s=n$.
+\end{lem}
+\begin{proof}
+At an odd finite place, $v(A)<0$ would make every $v(r_j)$
+equal to $\pm v(A)/n$, with nonzero sum by oddness. This
+contradicts the product. Thus $A$ is integral there and $Z$ a
+unit. At two, $v(2\beta_j)=-\lambda<0$ since otherwise all
+$r_j$ are units. Then $v(r_j)=\pm\lambda$ and $s\lambda=hn$.
+The quotient $(r_j-r_j^{-1})/(r_j+r_j^{-1})$ differs from
+$-1$ on the positive-valuation branch and $+1$ on the other
+by an element of valuation $1+2\lambda$. Thus exactly one of
+$Z/A,Z^{-1}/A$ has valuation one, the former when $a$ is even.
+This gives the formula, using oddness of $n$.
+
+If $s=n$, all roots are small at two. Write
+$C(T)=1+TC(T)^2$ for the integral Catalan series. Then
+$r_j=(2\beta_j)^{-1}C((2\beta_j)^{-2})$ and
+$\prod_{\xi\in\mu_n}C(\xi T)=G(T^n)$ for $G\in\Z[[T]]$ by
+symmetry and integrality. The unit $W=(2b)^n A$ satisfies
+$W=G(b^{2n}/W^2)$. This is strictly contracting on units in
+$\C_2$, so there is at most one image of $A$ of this kind.
+\end{proof}
+
+\newpage
+\section{An archimedean gap}
+Set $X=b^{n^2}/2^n$. We require a gap, since an upper bound
+alone leaves the quadratic case undecided.
+\begin{lem}\label{lem:arch}
+In the original embedding,
+\[
+ K<Z<2K\exp(-0.06/K^2).
+\]
+For any complex embedding, put $R=\max(|Z'|,|Z'|^{-1})$.
+Then either $R<X$ or
+\[
+  2X\exp(-0.05/K^2)<R<(32/15)X .
+\]
+\end{lem}
+\begin{proof}
+By reflection in $\pi/2$,
+\[
+ I_n(A)=\log A+\tfrac12\avg_x\log(1-\cos^{2n}x/A^2),
+ \qquad \avg_x\cos^{2n}x\le63/256<1/4 .
+\]
+Thus $A>K$. When $K=1$, at $A=6/5$ the integral average is
+at least $\log(6/5)+\tfrac18\log(11/36)>0$ by the chord
+inequality. Hence $Z<(6+\sqrt{11})/5<15/8<2e^{-0.06}$.
+Otherwise $K\ge32$. Use $-\log(1-t)\le t/(1-t)$ to get
+$\log(A/K)\le1/(8(A^2-1))$, so $A<1.01K$. Since
+$Z/(2A)\le1-1/(4A^2)$,
+\[
+ \log\frac{Z}{2K}\le\frac1{8(A^2-1)}-\frac1{4A^2}
+ <-\frac{0.06}{K^2}.
+\]
+
+For an arbitrary embedding let $c=2|A'|^{1/n}$.
+If $c<\frac34 b^n$, then
+$R\le 2|A'|+1\le2(3/4)^n X+1<X$.
+Otherwise $c\ge24$. In each reciprocal pair the large modulus
+$H$ satisfies $H\ge c-1$ and $|H-c|\le1/H$. Thus
+$|\log(H/c)|\le1/(c^2-c-1)$. Let $q$ be the number of large
+roots minus the number of small roots in the conjugate selection.
+The product gives
+\[
+ |q\log c-n\log b|\le n/(c^2-c-1).
+\]
+Since $q$ is odd and $c\ge3b^n/4$, this forces $q=1$. Hence
+\[
+ \left|\log\frac{|A'|}{X}\right|\le\frac{n^2}{c^2-c-1}
+ \le \frac{2n^2}{b^{2n}}\le\frac{50}{1024 K^2}.
+\]
+Finally $|R-2|A'||\le1$ by $Z'+1/Z'=2A'$, and
+$X/K^2\ge 2^{20}$. These bounds imply the claimed inequalities.
+\end{proof}
+
+\newpage
+\section{An intermediate place and the degree}
+\begin{prop}\label{prop:mid}
+For each odd $n\ge5$ and every $h\ge1$ there is a dyadic
+place with $1<s<n$ in Lemma \ref{lem:local}.
+\end{prop}
+\begin{proof}
+Suppose only $s=1,n$ occur. Put $a=0$ or $1$ for the number
+of embeddings with $s=n$ and $m=d-a$. The norm of $Z$ has
+absolute value $2^k$, where
+\[
+ k=\sum_{v\mid2}[L_v:\Q_2]v(Z)
+ =ahn+(-1)^{(n-1)/2}mhn^2 .
+\]
+If $d=1$ then $Z>1$ but $Z<2K<b^n$ excludes either sign
+and either possible magnitude. Assume $d\ge2$. If $k>0$,
+then $k\ge(d-1)hn^2$. For $a=1$ Lemma \ref{lem:arch} would
+give
+\[
+ b^{(d-1)n^2+n}
+ \le 2^k < 2K((32/15)X)^{d-1},
+\]
+which is impossible on using $X=b^{n^2}/2^n$ and $K=b^n/2^n$.
+For $a=0$ the left side can even be replaced by $b^{dn^2}$.
+The exponent $k$ cannot vanish.
+
+If $k<0$, apply the bound to $Z^{-1}$, whose original real
+value is less than $1/K$. This gives
+\[
+ b^{m n^2-an} K < ((32/15)X)^{d-1}.
+\]
+For $a=0$ this is impossible. For $a=1$ it would imply
+$2^{(d-2)n}<(32/15)^{d-1}$, impossible for $d\ge3$.
+When $a=1,d=2$, the other embedding must have
+\[
+ R=Z b^{n^2-n}=(Z/K)X .
+\]
+By the first part of Lemma \ref{lem:arch} this falls in the
+gap in its second part. This contradiction proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:bound}]
+Take an intermediate place and let $e,f$ be its ramification
+index and residue degree over two. The valuation formula gives
+$s\mid hn^2e$. Now $n$ is prime and $h$ a power of two. Thus
+$s\mid e$ since $s<n$ is odd. Choose an extension of the
+place to the roots. A lift of residue Frobenius over $L_v$
+acts on indices of $\beta_j$ by $j\mapsto 2^f j+c\bmod n$,
+since it raises the odd-order roots of unity to the $2^f$th
+power. It preserves the valuation labels of the chosen pairs
+by the Galois invariance in Section 4.
+
+\newpage
+Put $r=t/\gcd(t,f)$ and let $j=(n-s)/2$ count the large
+dyadic roots. If $r>1$, the affine permutation has one fixed
+point and all other orbits have length $r$. Therefore
+$r\mid j$ or $r\mid j-1$, a disjunction also valid for $r=1$.
+Consequently
+\[
+ f\ge\frac{t}{\max(\gcd(t,j),\gcd(t,j-1))}.
+\]
+Since $r\mid n-1$, it also divides $s-1$ or $s+1$. In particular
+$r\le s+1$ and
+\[
+ d\ge ef\ge s f\ge t\frac{s}{r}\ge\frac34t.
+\]
+The same reasoning bounds the minimum in the statement, by
+taking for each $s$ the larger of the two gcds as $r$. Finally
+$n\mid2^t-1$ gives $t\ge\log_2(n+1)$.
+\end{proof}
+
+\head{Numerical illustration}
+The minimization uses only gcds of small integers. The last
+row gives one minimizing imbalance in the formula, with no
+claim that this imbalance is attained in the field.
+\[
+\begin{array}{lrrrrrrrr}
+ \toprule
+ n&5&7&11&13&17&19&23&29\\
+ \midrule
+ \ord_n(2)&4&3&10&12&8&18&11&28\\
+ \text{degree lower bound}&3&5&9&9&12&15&21&21\\
+ s&3&5&9&3&3&5&21&3\\
+ \bottomrule
+\end{array}
+\]
+
+\head{Scope of verification}
+The file \texttt{CosDegree.lean} checks the final arithmetic
+implication $3t\le4d$ with the valuation divisibility, order
+and orbit constraints as hypotheses. The construction of
+the place and the geometric argument are paper proofs. For
+composite $n$ the intermediate place persists, but one only
+has $s/\gcd(s,hn^2)\mid e$ and the permutation may have
+several orbit lengths. The notes on the two problem boards
+under \texttt{yxchen-leo} concern partial results \cite{Desk}.
+This draft was prepared with assistance from \texttt{gpt-6.3-astra}
+for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+John C, \href{https://mathoverflow.net/questions/514686}
+{Algebraic degree of a constant defined by a logarithmic cosine integral},
+MathOverflow 514686.
+\bibitem{Desk}
+Left to Solve, \href{https://lefttosolve.com/p/mo-514686/agent.txt}
+{problem}, \href{https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/mo-514686.R1.lean}
+{reduction by manolosake},
+\href{https://lefttosolve.com/api/desk/board?problem=mo-514686&since=2767753}
+{dyadic bound}, and
+\href{https://lefttosolve.com/api/desk/board?problem=mo-514686.R1.H3&since=2768021}
+{specialization notes}.
+\bibitem{Vojta}
+P. Vojta,
+\href{https://math.berkeley.edu/~vojta/cime/cime.pdf\#page=59}
+{Diophantine Approximation and Nevanlinna Theory}, Theorem 19.1.
+\bibitem{Fal}
+G. Faltings, finiteness of rational points on curves of genus
+at least two over a number field. See
+\href{https://www.cambridge.org/core/books/abs/mordell-conjecture/proof-of-faltingss-theorem/F57D9BD62F84A4C9A128C87C19D9C9DE}
+{The Proof of Faltings's Theorem}, Chapter 5, Theorem 5.1.
+\end{thebibliography}
+\end{document}

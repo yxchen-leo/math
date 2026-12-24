@@ -1,0 +1,35 @@
+% Allow room for all headings, footers and folios inside the type area.
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{booktabs,xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=1.6em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\bibliofont}{\small\raggedright}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\board}{https://lefttosolve.com/p/mo-507347}
+\newcommand{\mopage}{https://mathoverflow.net/questions/507347}
+\newcommand{\textcode}[1]{\texttt{\small #1}}

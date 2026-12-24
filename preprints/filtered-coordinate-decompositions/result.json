@@ -1,0 +1,27 @@
+{
+  "slug": "filtered-coordinate-decompositions",
+  "title": "Optimal coordinate decompositions for a mass counterexample",
+  "short_title": "Optimal coordinate decompositions",
+  "area": "Geometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "On the positive cone of the mass construction, the best universal cost factor using the specified elementary products and filtered coordinate graphs is 1 − 38/(22 + 5√2 + 4√6)².",
+  "summary_zh": "在质量反例的正锥上，允许指定的基本外积和经筛选的坐标图，所得最佳通用成本因子为 1 − 38/(22 + 5√2 + 4√6)²。",
+  "coverage": "最优性限定在文中给出的分解族，无限制的质量范数问题需另行论证。",
+  "references": {
+    "problem": "MO 364707 · restricted cost"
+  },
+  "byline": "unlisted",
+  "related": [
+    "exterior-product-mass"
+  ],
+  "source": {
+    "local_paper": "preprints/filtered-coordinate-decompositions/paper.pdf",
+    "local_source": "preprints/filtered-coordinate-decompositions/tex/main.tex",
+    "pages": 8,
+    "paper_sha256": "e0f6b9aab8bbc246a95dfb84e0f6b1d68bd01d99ba29553bcbc052bcfef3ba56",
+    "materials": "preprints/filtered-coordinate-decompositions/materials.json"
+  }
+}

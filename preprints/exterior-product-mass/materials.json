@@ -1,0 +1,48 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO364707　正交子空间上外积的质量是否具有乘法性",
+      "bytes": 2590,
+      "sha256": "9239bf7e78445f4fbbbe59a736bdecd869a36d66f8b3b883c60919074abd9f14"
+    }
+  ],
+  "index": "f845be2fce90aff1a8f0962ede756943d7e31e19b825ed0341666ebc0c14b566",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "5a434c89553a3c283ac409323f6c74144efb7c2f096af19b7d5d478c9b46740f",
+    "lean": 11,
+    "module_headers": 10,
+    "bytes": 63468,
+    "imports": [
+      "OMAStatements.S_mo_364707"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "ca6dd533cbad20981701ce6738c0a8c8ff8f31889de8bd34489783cc3fa769ce",
+      "lean/LICENSE-upstream.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lean/MassCode.lean": "1b650e67b1b1ae054517ce36154e6b40887b845e1a45b1ead0e52ee510bfea41",
+      "lean/MassCore.lean": "dd0386cdaf79ae7de9c06bc6c8218f3bd64575c5cc84689db5a461d5ee16ccc6",
+      "lean/MassGeometry.lean": "46108209847633110b4220c4dc725d867502c949f13b832f73c7b6ad6d1249f2",
+      "lean/MassMinors.lean": "1edecd2774f6a93940c542ba1e1f10fc10225a32f0ab0e053072f9e7eabe90bb",
+      "lean/MassNet.lean": "b27cc1588ab131fbf570b5d56e266d90106405570f73e9d1e4fd67e39c569acb",
+      "lean/MassPermanent.lean": "9adb037e12d34c9c7704e440e9dfc073618a2ce53d84a8dfdb20f1229afb0ccc",
+      "lean/MassPolar.lean": "48fffff316983f4d5e99fd10cf580d887c1ef0fd53f62a54c24de9e20f59ca9d",
+      "lean/MassRandom.lean": "340f8d4b49208ca1f2e10ae98c97d17946c7e97876fb14f593bcca9ac15a9c46",
+      "lean/MassSeparation.lean": "798cb3424d21cd6a5afc528ad680bcb4d066e6f5b1b8f35a193d8b583a951f7c",
+      "lean/MassSlice.lean": "4732ed46133a549351f78231580c3011e9b862154818e7631ea9b4c6af94057d",
+      "lean/NOTICE-upstream.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/proofs/mo-364707.lean": "83cd3eb410dca69fd00f34c179d25366e7b3796146f2555aabaa756fdefce0ce"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/expansion.py": "e34fd1f3e2e3da34268e3c1b612a5dd45827d79637ff46eb483c8078c66fcb8e"
+    },
+    "packed": {}
+  },
+  "guide": "d73392f09e07b20bb23b2204b3bb9dde2168bbed98dc85bb6fbde25b02c09a96"
+}

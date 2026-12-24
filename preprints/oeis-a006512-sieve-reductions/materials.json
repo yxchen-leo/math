@@ -1,0 +1,399 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A006512.R3.H2 阶段成果总览",
+      "bytes": 9156,
+      "sha256": "29e9585985af7ac13e22d3255759132b123e19b3ab6b8a6600401f1c6ea7ab5f"
+    },
+    {
+      "file": "02.md",
+      "title": "A006512 · 三个子命题的证明范围",
+      "bytes": 1782,
+      "sha256": "38d9e79f4fb62ac14fceb72d79509c65629a2804a5b07e8fa017b4bc86b86806"
+    },
+    {
+      "file": "03.md",
+      "title": "A006512.R3.H2　三次卷积和六因子方程",
+      "bytes": 5291,
+      "sha256": "9e98df2f0b231db42824dfb8736addaeebcbfc189fa181064a83b46fc271adf4"
+    },
+    {
+      "file": "04.md",
+      "title": "A006512.R3.H2　下筛前六因子的分配和单侧五因子计数",
+      "bytes": 11339,
+      "sha256": "4618f950081904c66cbf92d1e92349aa74d0ad113f174f9e865b60a8e1d8f3d3"
+    },
+    {
+      "file": "05.md",
+      "title": "A006512.R3.H2　长参数区间上的两条线性式与双莫比乌斯和",
+      "bytes": 15387,
+      "sha256": "e957bd7fe68f0339a85301dbcf5981bfdc43d09ca7cf8a66ed4d71bcfe53bd6a"
+    },
+    {
+      "file": "06.md",
+      "title": "A006512.R3.H2　两端各有二至六个素因子的无权计数",
+      "bytes": 10192,
+      "sha256": "5a51d254b7d04a427d8c412e54d37f6f6fbd1eef3e34121fd0e513991a13fed1"
+    },
+    {
+      "file": "07.md",
+      "title": "A006512.R3.H2　两端合数的短计数条件",
+      "bytes": 5762,
+      "sha256": "25be80821ed7ae1075808f88a0e984d6d540ce96cfb0506be0c791a5c2064b96"
+    },
+    {
+      "file": "08.md",
+      "title": "A006512.R3.H2　两端同时指定因子时的四分之一次幂水平",
+      "bytes": 10402,
+      "sha256": "9c89a6616239ac8321abac203a8e778c960776c863d1ea585c6aa2b196d2851f"
+    },
+    {
+      "file": "09.md",
+      "title": "A006512.R3.H2　中点权与相邻素数",
+      "bytes": 9926,
+      "sha256": "4e1352f3e54fafe7b35730b0099294a33a31febde6230aec893f8b4ef3f9bab5"
+    },
+    {
+      "file": "10.md",
+      "title": "A006512.R3.H2　中点莫比乌斯权的符号与绝对质量",
+      "bytes": 9054,
+      "sha256": "8dff2f37a9c6f0a6d4d3bd8c9809436019f26cb0081bbcf279eb473bbdd2067c"
+    },
+    {
+      "file": "11.md",
+      "title": "A006512.R3.H2　双莫比乌斯相关中 de<X^(8/7−ε) 的整片消去",
+      "bytes": 16805,
+      "sha256": "bdc605cb5983d68970a38af93b423b37ffa5d764884765a47c242d11a910e84b"
+    },
+    {
+      "file": "12.md",
+      "title": "A006512.R3.H2　互补乘数的平方根对数截断",
+      "bytes": 11228,
+      "sha256": "0b121e5f28dce57538dc6e41b5bbb3fb48c7c8cdd771c3e2434e28f30e987e0f"
+    },
+    {
+      "file": "13.md",
+      "title": "A006512.R3.H2 续记　平方根处的互补除数与奇数个素因子的合数",
+      "bytes": 18835,
+      "sha256": "1c8292e82cebeb5e85592e37a17d0ffd0c418cb94172c5a60e49f5ea6942558b"
+    },
+    {
+      "file": "14.md",
+      "title": "A006512.R3.H2　交换固定因子与双符号和的边界",
+      "bytes": 9432,
+      "sha256": "c9abd4e378f3063ec781cfcd5da606b7a70fa556f7bfb8dba168ddad528ad167"
+    },
+    {
+      "file": "15.md",
+      "title": "A006512.R3.H2　从两端合取中间因子的消去",
+      "bytes": 15110,
+      "sha256": "eb8830c6aa5b5d9d010b98222fbdd0d4b4e926d406ec346577369a8760250e52"
+    },
+    {
+      "file": "16.md",
+      "title": "A006512.R3.H2　单个 ζ 零点和的大值检验",
+      "bytes": 7610,
+      "sha256": "2bbc0716fcffe5197377d709a05e2b96beb1c88ee5736ce6bb5a78fcde62a424"
+    },
+    {
+      "file": "17.md",
+      "title": "A006512.R3.H2　q(q−2) 的单个长除数、零矩与二阶矩",
+      "bytes": 7063,
+      "sha256": "921770941765cf65cbdf3cfc9064e4f1999b50f0ededa35755a3f4c4a8ebc8ed"
+    },
+    {
+      "file": "18.md",
+      "title": "A006512.R3.H2　原双莫比乌斯和的中点条件协方差",
+      "bytes": 15552,
+      "sha256": "14453598908e85e67e130a088bd004900e95abbaa2b43ce456e0d7964cc680e3"
+    },
+    {
+      "file": "19.md",
+      "title": "A006512.R3.H2　原式的小除数正交性和固定粗糙度",
+      "bytes": 12770,
+      "sha256": "312dcbe694e109d57c66ca48d96a8700bc46a873973209a1dd57a2b002cf7ca6"
+    },
+    {
+      "file": "20.md",
+      "title": "A006512.R3.H2　原权的直接截断和可变阈值",
+      "bytes": 8001,
+      "sha256": "c11d607454614faa449f105dd8e58b723435d6614ce5b64c1bdaaa13b190c07a"
+    },
+    {
+      "file": "21.md",
+      "title": "A006512.R3.H2　双莫比乌斯和的七分之四消去区",
+      "bytes": 18473,
+      "sha256": "34c896f6c988f0c0ef51938f24da616c8f4fc2af87f83a7b275dd56d75aa3ad1"
+    },
+    {
+      "file": "22.md",
+      "title": "A006512.R3.H2　双阈值的原权截断",
+      "bytes": 9891,
+      "sha256": "5b5c28f280da07a50e87a6a5f0ae03ada0836fc2aa7476dfc5e99c1aa26194bd"
+    },
+    {
+      "file": "23.md",
+      "title": "A006512.R3.H2　把双莫比乌斯负相关化成变系数素数对的上界",
+      "bytes": 11774,
+      "sha256": "5ea406c61fa358cbe1987fe233d8ab52bf2840eb07365298069e59d7b6fe580e"
+    },
+    {
+      "file": "24.md",
+      "title": "A006512.R3.H2　同一中点权的双合数计数与交叉余项",
+      "bytes": 13980,
+      "sha256": "d9dd91c40ac3c0b7da37e93879129c168b19f527b9eaeb9c91d72f7fa14e3dac"
+    },
+    {
+      "file": "25.md",
+      "title": "A006512.R3.H2　同一中点组内的配对与奇偶信息",
+      "bytes": 19820,
+      "sha256": "d57b0f8db10bbe93e2a91440158743a53e26af21558a952af2a927f6fa4e6294"
+    },
+    {
+      "file": "26.md",
+      "title": "A006512.R3.H2　四个中等因子与非对称消去区",
+      "bytes": 9775,
+      "sha256": "826daf51263619ded7077bb535c3e1994845d41266a2a1002a0ca00984863301"
+    },
+    {
+      "file": "27.md",
+      "title": "A006512.R3.H2　固定乘数以后的消去与两端较大素因子的条件协方差",
+      "bytes": 12518,
+      "sha256": "551c631cfe20d8881e544b65548e7f30b2a86db262e67d40bfb5e7b5a9fa0a60"
+    },
+    {
+      "file": "28.md",
+      "title": "A006512.R3.H2　固定差 2 下的奇偶障碍与一种精确赋权构造",
+      "bytes": 20510,
+      "sha256": "d79d632b203d04c3d97bcb7ea6600459f7854228fb1ca5287df4ab29fd7b5be7"
+    },
+    {
+      "file": "29.md",
+      "title": "A006512.R3.H2　固定行列式两端的奇偶分布与尚缺的协方差",
+      "bytes": 16194,
+      "sha256": "d335fda2363d31bdfe5579e73395755ca1bd107df3164de230d99f482b61092b"
+    },
+    {
+      "file": "30.md",
+      "title": "A006512.R3.H2　在原行列式中先固定一个因子的带标记估计",
+      "bytes": 11517,
+      "sha256": "15918391d48cc9a9932d1adc09ad9d6a70b42e008de7e390fdff4cca299d0e77"
+    },
+    {
+      "file": "31.md",
+      "title": "A006512.R3.H2　从四变量行列式到带两个素因子的行列式",
+      "bytes": 16531,
+      "sha256": "cbc53d90048b388cc243a68031c3b48460168cd939977691734f960541dbd132"
+    },
+    {
+      "file": "32.md",
+      "title": "A006512.R3.H2　平方根附近一对自由变量的进度估计",
+      "bytes": 8764,
+      "sha256": "9dd1fce0ba1a354bec7b6fb9fc67241aad75918c33cf1743282767b73a1bd4ee"
+    },
+    {
+      "file": "33.md",
+      "title": "A006512.R3.H2　广义冯·曼戈尔特权的二点误差与一阶障碍",
+      "bytes": 14140,
+      "sha256": "144ab2421e62ffd0dc752ec6df60a49301e3030d2d281f000666e6f0f021fd30"
+    },
+    {
+      "file": "34.md",
+      "title": "A006512.R3.H2　接近八分之五时能消去的中间因子",
+      "bytes": 18387,
+      "sha256": "0d8276878f6cf3bc25156c329ea663a92a073bce39fd2f3937fb0cfc130960a8"
+    },
+    {
+      "file": "35.md",
+      "title": "A006512.R3.H2　改变中点乘数后的异位相关",
+      "bytes": 14656,
+      "sha256": "6f90a06aad4fc0279009b440d9b1f28a6968be299174efc4c4cd5406fee1ac66"
+    },
+    {
+      "file": "36.md",
+      "title": "A006512.R3.H2　每端三个中等因子的精确支撑",
+      "bytes": 14880,
+      "sha256": "5ea7e6793686f42f15a07e3bdeb9dd271196e138bee8d566819aac3a66ff49fb"
+    },
+    {
+      "file": "37.md",
+      "title": "A006512.R3.H2　用有限个 ζ 零点逐点判别与二次型",
+      "bytes": 12679,
+      "sha256": "2b5fadbcb314da591572f8a538f6ad02d393347cd8a6adb3e3ac2a75c0624b74"
+    },
+    {
+      "file": "38.md",
+      "title": "A006512.R3.H2　只改动没有小素因子的那一部分会发生什么",
+      "bytes": 19419,
+      "sha256": "77e5ba5db2f41d2b58f84b7932a938a008fb29040cda7cdc0320d6d4008e9d7d"
+    },
+    {
+      "file": "39.md",
+      "title": "A006512.R3.H2　筛三素数卷积后的较弱充分条件",
+      "bytes": 12598,
+      "sha256": "a1494c3ef7b952abcfc6be1aff70816583ed33e70c5477012e1a8bb7fc105b3c"
+    },
+    {
+      "file": "40.md",
+      "title": "A006512.R3.H2　素因子比例模型与一阶奇偶偏差",
+      "bytes": 8818,
+      "sha256": "10e84fada7e19aef674715ceb837615c306459eb9ebd676c9d70891d97919f1b"
+    },
+    {
+      "file": "41.md",
+      "title": "A006512.R3.H2　非负合数权与中点的任意小除数",
+      "bytes": 8917,
+      "sha256": "557ae5f5d9b174d435bb4ed2cc3369db6aa440a6fc144ddae2b9e24d10172723"
+    },
+    {
+      "file": "42.md",
+      "title": "A006512.R3.H2　非负平方权与两个变乘数的素数对",
+      "bytes": 16876,
+      "sha256": "0cbc1fecdf6a862ad4e215add3e1479b97f825fbad2fc75ef919f14bc1c7d345"
+    },
+    {
+      "file": "43.md",
+      "title": "A006512.R3.H2 续记　长除数和、狄利克雷 GRH 与双莫比乌斯相关",
+      "bytes": 28624,
+      "sha256": "cee5b31d6aadfc58bf71b499a34abb74025b71488ec83f1e33b9061eff47c9a2"
+    },
+    {
+      "file": "44.md",
+      "title": "Landau’s problems through ratios of L-functions 能推出 A006512.R3.H2 吗？",
+      "bytes": 31265,
+      "sha256": "8fc341a1f14b94c72f2730669bba2618330bf354db96c2dc70c90f0d17edad9e"
+    },
+    {
+      "file": "45.md",
+      "title": "OEIS A006512 · R3.H2 的定量后果、分布估计与未证部分",
+      "bytes": 13524,
+      "sha256": "77378dfad9df9ae59aad25c7d83c5f9153da413594550da97681cdaef6cf69e7"
+    }
+  ],
+  "index": "5ebb9fa46f7f3090b27678fe3c1cfcce0cfadedd57852a3e4452cf0aeed502e0",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "27454e6215eb96cd0ade8d8aa5409a344190abde90ca6b9b62b7cdaa3af510af",
+    "lean": 77,
+    "module_headers": 0,
+    "bytes": 654663,
+    "imports": [
+      "OMAReductions.R_oeis_a006512_R1",
+      "OMAReductions.R_oeis_a006512_R3",
+      "OMAReductions.R_oeis_a006512_R3_H2_R3"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "JamesSlash",
+      "LordMike",
+      "marcusbuffett",
+      "yxchen-leo"
+    ],
+    "files": {
+      "A006512GPY.lean": "c27fe6ee61d0030da29fbda1be59ffd44a1581077af7130ed302c1e60f9b4b84",
+      "INDEX.txt": "d45a14e20817442344cd07b085d4b981f1c0fa4c3433a522a81a1f0c9fc5b02c",
+      "R3H1/ChenCorollary.lean": "38b683532b7b65a3aab82e8776fa292496b60e2926f76884ee7ce7989ddf2cb2",
+      "R3H1/ChenDyadic.lean": "e30c266bc88b54795f716a18194544683b17fce878e90735fa6a534367c36aca",
+      "R3H1/Qualitative.lean": "e955b6d5438b825ec5e754cae4401669b0b7c7b21974d2f6706131bb911fbb95",
+      "R3H1/SieveBridge.lean": "1f27bee35ab5a0c02ab3239c273b5179e02c8aa30a1ddfc585486d339ac473ac",
+      "R3H1/SieveTransfer.lean": "c05fe3f786ea2d3c09eb5010e608a3db6d0b5f1fee67088af745c178cfcd521e",
+      "R3H1/oeis-a006512.R3.H1.lean": "c75bec18e349ede79a1ae933602a68a816d79a3adfbda00a17212bae3cdda388",
+      "R3H2/AssembledSolution.lean": "c75bec18e349ede79a1ae933602a68a816d79a3adfbda00a17212bae3cdda388",
+      "R3H2/AuditH2.lean": "b0e28c2badca98f7f87529d67f630a9927e03e946c209c2b0d03d29fe12ae868",
+      "R3H2/AuditParity.lean": "006b2087dcbc203632ac3bc67244c12f11b9668000f149dedbdc455881015183",
+      "R3H2/H2Parity.lean": "4d68e29b66720d0d0c9207801a7feb8c0f35e7c970911a5a2c61e56eef97e813",
+      "R3H2/H2Proof.lean": "2b49b7e1a493b7e3fc2d3c177a35d4088371fc0118669f3b1f44b115a38c5184",
+      "R3H2/LICENSE-Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "R3H2/Landau/AuditRatios.lean": "949714ff5ce553af49c3b95d83fee71e50d0250b3a75948d9e71fd0ce9912677",
+      "R3H2/Landau/H2Filter.lean": "0bedfe8934f6e96d0d7dfdc9b4df091fce6a52a76ac67651db044b530b3821d1",
+      "R3H2/Landau/H2LongDivisors.lean": "4ad38c39deb0e6a2bd96995003202bf90a8b582e1e0fe1cc901c57f65f8de10f",
+      "R3H2/Landau/H2Ratios.lean": "8daa1987b7b20f83820aced836626c62d1c0ae08fb7a2a15ba7f516fb27d94db",
+      "R3H2/Landau/H2Sifted.lean": "d3dff0b15bd496bafdf7235d1e9e6c41540da8a137a89a0fb395698d6a3943ad",
+      "R3H2/Landau/H2Windows.lean": "d901b38ef4d9a197bc6abfc307d731d67ea964cda8962e15955919224870a8e3",
+      "R3H2/Landau/Mobius/AuditCorrelation.lean": "4d37e798a6754a8239ee65c4cff44e7c7ec15869663d073b3a0ed7c41eb32b9d",
+      "R3H2/Landau/Mobius/H2Bilinear.lean": "1565db7e5d0a7696bbf26865de2b6e4b757c0b85a2e30c25265aab9c151aab7c",
+      "R3H2/Landau/Mobius/H2Correlation.lean": "9b47ec8923e0b0df3821dc91047ee18b3aeb3a5f74d135a454323d9d63c905d0",
+      "R3H2/Landau/Mobius/Parity/AuditBand.lean": "e3cc898ce34689d650f1efd69cd4c7709cfbc6c1180ac7b26db46aca35401472",
+      "R3H2/Landau/Mobius/Parity/AuditCenter.lean": "80896a2d0a21f1c485a8f237801955cc120b2c085874837ec7eee9dd4f20f3d6",
+      "R3H2/Landau/Mobius/Parity/AuditCubic.lean": "ad362652228932c7c87f87830b47f1b8589ba7cc283e38edfce532afc71378f9",
+      "R3H2/Landau/Mobius/Parity/AuditFew.lean": "5b019f10929e177f29ab98e096744305acda88803c95c04b2745bbcc2a4ed074",
+      "R3H2/Landau/Mobius/Parity/AuditJoint.lean": "fae947d68a0dcdd5e7a9b9f6ed8c95a9348c3027156604ee0f98695c850791c5",
+      "R3H2/Landau/Mobius/Parity/AuditMixed.lean": "08b96f130d2a7dd02e87491c8c1d8147010ae065b7d9e0dd227040731b834492",
+      "R3H2/Landau/Mobius/Parity/AuditMoving.lean": "c8236bdd0ffc8b1005620a48f0bf7f2b365d9536b76ae6f81ff863dbfe5a2aad",
+      "R3H2/Landau/Mobius/Parity/AuditOddComposite.lean": "cb98564326152357f608af2c92ff49788bb1fbaef45d44872896f2fc6bfe8cc1",
+      "R3H2/Landau/Mobius/Parity/AuditParity.lean": "8704c6e3a5cf623b5b5dfd6ea908e8c158e80c79cd831f2824289d0ae7e86b64",
+      "R3H2/Landau/Mobius/Parity/AuditPeaks.lean": "2285fa7b41d617091c1d340ae1189183808af873f7f4a311c62dc0879ed01b34",
+      "R3H2/Landau/Mobius/Parity/AuditSix.lean": "1d23b46ff8df79555f042af766b6e875fe1f80da806e979cb079fb6f4cd5c4d6",
+      "R3H2/Landau/Mobius/Parity/AuditSpectral.lean": "1459d838a41a7fbabf38074016424d72943f33d6a49707549b2dc411e5c629be",
+      "R3H2/Landau/Mobius/Parity/AuditSquare.lean": "1564be81bb638c986d893414f4c08a5031c1857bbec6a5423cdd0395142cffeb",
+      "R3H2/Landau/Mobius/Parity/H2Allocate.lean": "4a7685e1b6ef4885b5897c9c5299a1f29ffe828b14f9af7a49ac53c82884df38",
+      "R3H2/Landau/Mobius/Parity/H2Band.lean": "67c0b9eab6b01a5c6d8476bf75af601d5ab249511c5635d0891599a2a087218f",
+      "R3H2/Landau/Mobius/Parity/H2BandCoeff.lean": "7e15ed409473452cf16d3613667d970ff496e9ec8d1b27164f0714eb6d011164",
+      "R3H2/Landau/Mobius/Parity/H2Box.lean": "a1f457eca661bb6f54b8eca779d93630c6d2df6fffabfa9bbce5b04d60c09cbe",
+      "R3H2/Landau/Mobius/Parity/H2BoxSign.lean": "88d9b3faf6b6367889d9b1d3f9e23813ecc7f4c4eb781eca7be5ed628e38c464",
+      "R3H2/Landau/Mobius/Parity/H2Center.lean": "764f18930200d6bd15a5cd9a99e26675a56c259a70e9c1169b843ecf5670cf4d",
+      "R3H2/Landau/Mobius/Parity/H2CenterCriterion.lean": "3c56754fc91109996e963654526a35fb1cf5a7281e21dde92b4057f555401445",
+      "R3H2/Landau/Mobius/Parity/H2Conditional.lean": "85ecaf77228608b46091a26d57cb7493e06aab494fde21d9359706df2f16e90d",
+      "R3H2/Landau/Mobius/Parity/H2Convolution.lean": "a1af8a50fbac71022f1dc6b68c27ab0ceb0943210da77c66022b593ce9f6fb7c",
+      "R3H2/Landau/Mobius/Parity/H2Couple.lean": "e3fa302617153099f9fab7385cc15d49fbd3da844207a339cfc938ffd00fa924",
+      "R3H2/Landau/Mobius/Parity/H2Cubic.lean": "3658ddc21cd066b79674fbe9087b489ae4ba98c737c08dca2562922feb865152",
+      "R3H2/Landau/Mobius/Parity/H2CubicSplit.lean": "2e348b18325ae93cb642128eb5d0b7eea244584b585a6972c26cc7247dffa845",
+      "R3H2/Landau/Mobius/Parity/H2CubicTail.lean": "9651d91c7e74ecf9b5efc8eb53622416161ded57f9e938e4e2dcddad277aab7b",
+      "R3H2/Landau/Mobius/Parity/H2Dispersion.lean": "bf11f99469f2a6b9738e12efc52c9746f8cbe391ed48c935fd783e1530c79a72",
+      "R3H2/Landau/Mobius/Parity/H2DivisorMoment.lean": "83c234e8ce835e3374b955d3cb0a27cf5848082038346b6ab24ff35cf4e331cf",
+      "R3H2/Landau/Mobius/Parity/H2Few.lean": "fbbe50f5e108e5d0b96bd6c3fcbe0a0948093850e0f7f7ed8ccc0820acbd1c3c",
+      "R3H2/Landau/Mobius/Parity/H2Fold.lean": "819b15f5cc3c77589fecade1344886624aae71fce8973c5b3a5433615f6386fd",
+      "R3H2/Landau/Mobius/Parity/H2HyperBand.lean": "3d66b0c90317ee72912d513317c6656887e8184c5fe5e52905162b854eb10655",
+      "R3H2/Landau/Mobius/Parity/H2Joint.lean": "4de47c72d448bed53d2329cb244fb3e696f0d48b77dba62be9aef2c75d8b0c1e",
+      "R3H2/Landau/Mobius/Parity/H2LowerSix.lean": "8423206075e306f6a3665b76745702e405ed93087de33266d73e54d83bf90add",
+      "R3H2/Landau/Mobius/Parity/H2Marks.lean": "6f3c18d63b86ffb6919f68a718a4261cb9f43cffd7c849dfc893bfe56bf27810",
+      "R3H2/Landau/Mobius/Parity/H2MixedIndex.lean": "f68422bdef3ebde5b4c202ff018504bfa4bbdcaf549ff9367ae196e6f1ff1ab2",
+      "R3H2/Landau/Mobius/Parity/H2MixedTri.lean": "8a64ee044ca375fcd5d30263969e2c5629fa522b52bc49aa678c4679db64c01e",
+      "R3H2/Landau/Mobius/Parity/H2MixedWindow.lean": "41b5688bd3af3dc9369b35be1519874340ead19a7d921c61cb7a80123c836281",
+      "R3H2/Landau/Mobius/Parity/H2Moving.lean": "e4f4b766c8c89de35b1905930b0aa16fda6df25e3626c6e0605fc23ca8b3dde4",
+      "R3H2/Landau/Mobius/Parity/H2MovingCriterion.lean": "8ecfaba7eec59fa282019c20c0625da9ebcfdf4910b9064fcb822df9cc720e74",
+      "R3H2/Landau/Mobius/Parity/H2OddComposite.lean": "d93ddee26dddc720e5b0ea5d957c852f0f4449f148a445bedb5c598e6a867536",
+      "R3H2/Landau/Mobius/Parity/H2Original.lean": "f7d79bd60c74ccd9a585c82778ca2fb487a7de565a8c45027aed6318b079d59e",
+      "R3H2/Landau/Mobius/Parity/H2Parity.lean": "2bbea1b21aa8d8f9a5357f1bab051d7bc21a698bc997b2043c0e98365088b82a",
+      "R3H2/Landau/Mobius/Parity/H2ParityCriterion.lean": "933bd0dc9f50afa4ce9a03933f245cf5f777225df00d69c56508d272b4e5e004",
+      "R3H2/Landau/Mobius/Parity/H2Peak.lean": "e0fe33a2f3fbfafdbdb79590af21192aa96230d23ed656df9516941cd964aae0",
+      "R3H2/Landau/Mobius/Parity/H2Six.lean": "7eb52bd06552fb07f79b5f246461c6eed8cd71793772858a106d34dc67114c47",
+      "R3H2/Landau/Mobius/Parity/H2SmallNorm.lean": "5072e3e3c12ad3f0be5e556777681166fa4ec81e9f290b8223db5b0234865e91",
+      "R3H2/Landau/Mobius/Parity/H2Spectral.lean": "e12964851ceeebf6348513edaca1f0d15404c32de738b547133c812b49c19b21",
+      "R3H2/Landau/Mobius/Parity/H2Square.lean": "cbc7f65e2f1f355d4c6478e0ac489dd791da6d3dbd0a143381f0a84a658b85dd",
+      "R3H2/Landau/Mobius/Parity/H2SquareMoment.lean": "f95e52eca94ae2eabadfc6d8136cfcdfd5f489a3e0d9cdf2c8c1c2193cdaf8c0",
+      "R3H2/Landau/Mobius/Parity/H2Three.lean": "2ebd761914beb69e694af0e778cd06725047877d2e8fb851d5e3c6bf85d9bd65",
+      "R3H2/Landau/Mobius/Parity/H2Threshold.lean": "3476a848cc56b88ca51fdc70e5384a9e6d11e8b2efd5fd23fef48c24330f9ba7",
+      "R3H2/Landau/Mobius/Parity/H2Trace.lean": "560fc37d40b019aa19ab4cb11b7b9ee09e7546cb80738668ff41f23cfdfa0fb6",
+      "R3H2/Landau/Mobius/Parity/H2Triangular.lean": "b891b267c4f58a2967953a532321a1a5eeb2a693ece1caef5f54e7eaa3ca2b0a",
+      "R3H2/Landau/Mobius/Parity/H2Wedge.lean": "1d17c620646e5edb42afd5a5bc382c9f33723c1a5bc861014b48a7f8e6f83929",
+      "R3H2/LeftToSolve/proofs/oeis-a006512.R3.H2.R3.H1.lean": "a12538523a4b09fa02328030a9893ba37fd0d1bb2a5920046090a3cf4976b6c3",
+      "R3H2/LeftToSolve/reductions/oeis-a006512.R3.H2.R3.lean": "874de07df51708ef8a2799526864d49aea6d954a0ecb7260d3cea2ef3eee2208",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "R3H2/check-windows.py": "37ff9530e128e7bffaac6631e89fefb3f9f18c63f9f0230904b0c770398be098",
+      "R3H2/Landau/check_ratios.py": "1208ead8aec43032bab064d50e6d07f0fa6a82b31db82fbbeac3eb78df961665",
+      "R3H2/Landau/Mobius/certify.py": "8fff33598143a9336f734ba86e5e4684743e10cfeeda63485c4c0ff3378fc268",
+      "R3H2/Landau/Mobius/check_finite.py": "ec0a5df3852fe21646c02540cc0e42917907316652bd127ef84679454d7caec6",
+      "R3H2/Landau/Mobius/Parity/CoverageConstants.py": "46bdb3f045518c16dd9c561f19a3839142f79541ee06fddd8b829459958224be",
+      "R3H2/Landau/Mobius/Parity/CubicCheck.py": "2f88f2a51539c6a205223db6a1a5d79b4edf25c85448b12b019811d1574c7f8e",
+      "R3H2/Landau/Mobius/Parity/DirectLong.py": "abe597f88fefd4ab1fd2bade02d51859cf321ea00035cd9b2606b158d059f77d",
+      "R3H2/Landau/Mobius/Parity/MidpointJoint.py": "743975c26b6c7fa9b0c43f2f80268bbb85e2e0683a9f941cc928d9ce5c147a96",
+      "R3H2/Landau/Mobius/Parity/MidpointMass.py": "a69ddddd5e75b01a431cdc883ab54e5266feb6a97b893a35d97accb112674ffc",
+      "R3H2/Landau/Mobius/Parity/MidpointPair.py": "56f65d19af1176a9ee300c19a15502680e144522c08539ae91bf21a1eab1f6af",
+      "R3H2/Landau/Mobius/Parity/MixedRough.py": "a28330b8658de3186f83894ae02699405cedf688eb0e1645d97e3cd97737a52f",
+      "R3H2/Landau/Mobius/Parity/OneSideConstants.py": "f890e313a3c5fc561e37ca1c45fb29755e3ef0f8600d84d70ad5be0b6d088a15",
+      "R3H2/Landau/Mobius/Parity/PairConstants.py": "c1912dc54492359cd9e89f6780270fd1cbddf016e6a28e4891d307e33e8b7ce5",
+      "R3H2/Landau/Mobius/Parity/RoughConstants.py": "9058fc71220d23502771feab8d9cdd9eb4ec5f0e6b262d12bca340016c7c1870",
+      "R3H2/Landau/Mobius/Parity/ParityFinite.c": "cb47c179432cd83c0742946faf1c171f1a996e99d3455a9d196e45b61bd9d59c"
+    },
+    "packed": {}
+  },
+  "guide": "5aa5bbea983a0081db3eb90fe24f3ba27c1dc8322b8f5609f00d65fb13890dd2"
+}

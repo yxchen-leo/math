@@ -1,0 +1,163 @@
+\section{Competitors with a prescribed number of boxes}\label{sec:construct}
+
+To attain the bound in \eqref{eq:lower} to within $O(\sqrt L)$,
+we first round $W$ at the integers. This gives a boundary with
+$P=0$, whose size may differ from $N$. We will change the order
+of a bounded number of steps to correct the size.
+
+\subsection{Rounding all windows simultaneously}
+We use the same offset for the rounding at every integer. Choosing
+offset zero gives an even boundary, which we also need for the
+Schur graph.
+
+\begin{construction}\label{cons:round}
+Let $f_0$ be linear between consecutive integers, with
+\begin{equation}\label{eq:template}
+ f_0(i)=2\left\lfloor\frac{W(i)+i}{2}\right\rfloor-i .
+\end{equation}
+\end{construction}
+
+Since $(W(x)+x)/2$ has derivative $p\in[0,1]$, its rounded
+increments in \eqref{eq:template} are either zero or one.
+Evenness follows from
+$\lfloor(W(i)-i)/2\rfloor=\lfloor(W(i)+i)/2\rfloor-i$.
+The function $f_0$ agrees with $|x|$ for $|x|\ge\lceil2L\rceil$.
+The numbers $a_i$ in \eqref{eq:parts} lie in $(-1,0]$. Over an
+arbitrary window the difference of the two floors is either the
+floor or the ceiling of $m_{ik}$. Thus $P=0$ and
+\eqref{eq:affine} is an equality for all $i,k$.
+
+For fixed $k$, every finite interval sum of $h_{ik}$ is $O(k)$
+by telescoping. The total variation in $i$ of $\beta(m_{ik})$
+is $O(k)$, since $m_{ik}$ increases from $0$ to $k$.
+Partial summation gives $\sum_i\beta(m_{ik})h_{ik}=O(k^2)$.
+For $k\le\sqrt L$ we use \eqref{eq:riemann}, and for larger $k$
+we use $\sum_i h_{ik}^2\le4\sum_i a_i^2=O(L)$. Consequently
+\begin{equation}\label{eq:template-energy}
+ E(f_0)=2Ld+O(\sqrt L).
+\end{equation}
+This calculation uses the prescribed $L$, regardless of $|f_0|$.
+
+\subsection{Size corrections on one ray}
+Let $u$ be the restriction of $f_0$ to $[0,\infty)$, and let $S_0$
+consist of the numbers $j+1$ for its down steps $j\ge0$.
+We explain how to reach each desired size without changing
+$\ell_0=|S_0|=u(0)/2$. First,
+\begin{equation}\label{eq:ray}
+ \tfrac12\int_0^\infty (u(x)-x)\dd x
+         =\sum_{a\in S_0}\left(a-\tfrac12\right).
+\end{equation}
+Indeed $(u(x)-x)/2$ is the total length of the portions of down
+steps to the right of $x$. The step $[a-1,a]$ contributes
+$\int_{a-1}^a x\dd x$ to the integral in \eqref{eq:ray}.
+By \eqref{eq:area}, evenness, $\ell_0=2L/\pi+O(1)$ and
+$\|f_0-W\|_\infty=O(1)$, we have
+\begin{equation}\label{eq:gaps}
+ |f_0|=N+O(L),\qquad
+ \sum_{a\in S_0}a=N/2+O(L).
+\end{equation}
+Here the uniform estimate follows from the bound at integer points
+and the Lipschitz bounds between them. Moving a down step from
+$i$ to $j$ by exchange with an up step changes both the integral
+in \eqref{eq:ray} and the sum of the parts by $j-i$.
+
+\begin{lemma}\label{lem:repair}
+Fix $C_0>0$. For all sufficiently large $L$, every integer
+$\delta$ with $|\delta|\le C_0 L$ can be added to the sum of the
+parts of $S_0$ by $O_{C_0}(1)$ exchanges of unlike steps among
+indices $0,\ldots,\lfloor L\rfloor-1$.
+\end{lemma}
+
+\begin{proof}
+Write $M=\lfloor L\rfloor$. On $[0,L]$ we have
+$0\le W'(x)\le1/3$ because $p(L)=2/3$. Initially every block of
+$b$ steps in the specified interval has at least $b/3-1$ steps
+of each sign by \eqref{eq:template}.
+
+While the absolute correction still needed exceeds $M/2$, we
+exchange steps between
+\[
+ [M/8,M/4]\cap\Z
+ \quad\text{and}\quad [5M/8,3M/4]\cap\Z
+\]
+in the required direction. The change has magnitude between
+$3M/8$ and $5M/8$. Even in case of overshoot the absolute
+correction decreases by at least $3M/8$. Thus at most a constant
+$A=A(C_0)$ of these exchanges are needed. Both intervals contain
+both signs throughout for large $M$, since at most $2A$ original
+steps have been altered.
+
+Choose an integer $w$ with $w/3-1>2A$. Every block of $w$ steps
+still contains both signs. If the remaining magnitude $h$ is
+at least $2w$, take an index $i$ of the required sign in $[0,w)$
+and an index of the opposite sign in $[i+h-w+1,i+h]$.
+Both lie in $[0,M)$ for large $M$ since $h\le M/2$.
+This exchange leaves a correction of magnitude less than $w$.
+In either case fewer than $2w$ unit exchanges now suffice.
+An adjacent unlike pair in the required order exists at every
+stage, since the first and last quarters still contain both
+signs and the number of changes is bounded independently of $M$.
+\end{proof}
+
+\subsection{The energy after exchanging and shifting steps}
+For an ordinary diagram we adjust the positive ray alone. For a
+strict partition we adjust that ray, reflect it, and insert the
+central up step as required by Construction~\ref{cons:double}.
+
+\begin{proposition}\label{prop:competitor}
+For every sufficiently large $N$ there is a boundary of size $N$
+with $Q(f)=Ld+O(\sqrt L)$. If $N=2n$, we may also take such a
+boundary of the form $D(S)$ with $\sum_{a\in S}a=n$ and
+$|S|=2L/\pi+O(1)$.
+\end{proposition}
+
+\begin{proof}
+In the ordinary case use Lemma~\ref{lem:repair} with
+$\delta=N-|f_0|$ on the positive ray, leaving the negative ray
+unchanged. In the strict case take
+$\delta=n-\sum_{a\in S_0}a$. Denote the resulting ray by $v$ and
+its set of parts by $S$. The two choices of $\delta$ satisfy the
+lemma by \eqref{eq:gaps}. In the strict case $|S|=\ell_0$ and
+the double has boundary
+\begin{equation}\label{eq:splice}
+ D(S)(x)=
+ \begin{cases}
+    v(-x),&x\le0,\\
+    v(0)+x,&0\le x\le1,\\
+    1+v(x-1),&x\ge1 .
+ \end{cases}
+\end{equation}
+The indices of the down steps on the right have increased by one,
+so they are exactly the elements of $S$.
+
+We compare $E$ for each construction with \eqref{eq:template-energy}.
+All the sequences $a_i$ involved are bounded by an absolute constant
+and supported in $[-2L-2,2L+2]$. Exchanging two steps adds a signed
+interval indicator to $(a_i)$, whose $k$-step differences have
+$\ell^1$ norm at most $2k$. By factoring the difference of squares,
+the sum $\sum_i h_{ik}^2$ changes by $O(k)$ per exchange.
+This applies as well to the even extension $v(|x|)$, by doing the
+exchanges on both rays.
+
+To pass from $v(|x|)$ to \eqref{eq:splice}, all pairs with both
+indices nonpositive are unchanged. Compare pairs with both indices
+nonnegative before insertion with those having both indices at least
+one afterwards. After translating the indices back, the error
+$a_i$ for $i\ge0$ has gained
+\[
+ z_i=\tfrac12(1+W(i)-W(i+1)).
+\]
+The $z_i$ are nonnegative, nonincreasing by convexity, at most one
+and eventually zero. Hence $\sum_{i\ge0}|z_{i+k}-z_i|\le k$.
+The change of the squared differences from these pairs is $O(k)$.
+At most $k$ pairs in each sum remain across the join, also costing
+$O(k)$.
+
+For $k\le\sqrt L$ the total weighted change is therefore
+$O(\log(2L))$. For $k>\sqrt L$ each sum is $O(L)$ by the support
+and uniform bounds, so the tails cost $O(\sqrt L)$. Both boundaries
+agree with $|x|$ for $|x|\ge2L+2$ and differ from $W$ by $O(1)$
+elsewhere. Thus $B=O(1)$ by Definition~\ref{def:W}.
+Both sizes are exact, so \eqref{eq:energy} and \eqref{eq:template-energy}
+give the assertion.
+\end{proof}

@@ -1,0 +1,22 @@
+{
+  "strict_positive_margins": {
+    "lower separation": "97999999/400000004000000",
+    "upper separation": "989899/1010101000000",
+    "lower displacement": "999/2000000",
+    "lower comparison": "1248875059999/100000000000000",
+    "upper displacement": "48874939999/100000000000000",
+    "upper ratio": "21019/24999000",
+    "direct first": "13601/2000000",
+    "direct second": "3681/100000",
+    "shifted ratio lower": "345687503678100001/39068750375010000100",
+    "shifted ratio upper": "47250001117266667/65093750624983333500",
+    "shifted displacement": "386687263743699937/100000000000000000000000",
+    "shifted first": "2589541/1000000",
+    "shifted second": "152017/40000000"
+  },
+  "trial_counts": {
+    "comparison": 336,
+    "direct": 272,
+    "shifted": 40
+  }
+}

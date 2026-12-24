@@ -1,0 +1,7 @@
+{
+  "models": 216,
+  "variational_subsets": 1800,
+  "projections": 21976,
+  "retained_rows": 6582,
+  "checked_integer_parities": 35777
+}

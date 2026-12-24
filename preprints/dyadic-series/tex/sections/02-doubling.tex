@@ -1,0 +1,61 @@
+\section{The exponential products}\label{s:profile}
+
+We first show how the exponential products in \eqref{eq:BF} lead
+to a continuous function invariant under doubling. Retaining the last
+factor and applying Bernoulli's inequality gives
+$0\le T_k(s)\le s2^{-k}$ for $s\ge1$ and $k\ge1$. Likewise,
+$0\le P_k(x)\le x2^{-k}$ for $x>0$ and $k\ge1$. Hence $S(s)$
+converges for positive $s$, the series for $B$ converges locally
+uniformly, and $1\le B(x)\le1+x$. Factoring out $1-\ee^{-x}$
+from each nonempty product at $2x$ gives
+\begin{equation}\label{eq:double}
+ B(2x)=1+(1-\ee^{-x})B(x).
+\end{equation}
+The series for $R$ is locally uniformly convergent by the linear bound on $B$. In particular $F$ is continuous. Since $R(2x)=R(x)-\ee^{-x}B(x)$, we have $F(2x)=F(x)$ and
+\begin{equation}\label{eq:limit}
+ F(x)=\lim_{n\to\infty}\bigl(B(2^nx)-n-\logtwo x\bigr).
+\end{equation}
+Indeed $R(2^nx)\to0$ by convergence of the tail.
+
+\subsection*{The first empty position}
+Flajolet and Martin~\cite[p.~185]{fm} record which positions in a
+bitmap are occupied and count the initial run of ones, starting at
+position zero. Number the positions here from one. In the Poisson
+model the counts at positions $j\ge1$ are independent, with means
+$x2^{-j}$. If $J$ is the first empty position, independence gives
+\[
+ \Pr(J>k)=\prod_{j=1}^k(1-\ee^{-x/2^j})=P_k(x).
+\]
+Thus $\mathbb E J=B(x)$ and the expected run length is $B(x)-1$.
+With independent binomial counts of parameters $(s,2^{-j})$,
+the same argument gives $\mathbb E J=S(s)$. This second model uses
+separate trials at each position. The counts from a single sample
+of $s$ geometric random variables would be dependent.
+
+\subsection*{An infinite product for the oscillation}
+For background on periodic fluctuations in sums over geometric
+scales, see Flajolet, Gourdon and Dumas~\cite[pp.~23--24]{fgd}.
+Here the doubling limit \eqref{eq:limit} gives a product formula for $F$
+in terms of the function $Q$ in Theorem~\ref{t:expansion}. For $y>0$ we have
+\[
+ 0<Q(y)\le\min(1,y),\qquad
+ 1-Q(y)\le\sum_{h\ge0}\ee^{-2^h y}.
+\]
+Since $\sum_{h\ge0}\ee^{-2^h y}$ converges locally uniformly, the
+product for $Q$ converges locally uniformly to a positive continuous
+function. The first $k$ factors of $Q(2^{-k}x)$ have arguments
+$2^{-k}x,\ldots,x/2$. The next factor is $1-\ee^{-x}$, so
+\[
+ Q(2^{-k}x)=P_k(x)Q(x).
+\]
+In particular, after reindexing the series for $B(2^nx)$,
+\[
+ Q(2^nx) B(2^nx)=\sum_{j=-\infty}^{n}Q(2^jx).
+\]
+Since $(1-Q(t))B(t)\to0$ as $t\to\infty$, \eqref{eq:limit} yields
+\begin{equation}\label{eq:Q}
+ F(x)=\sum_{j\le0}Q(2^jx)-\sum_{j\ge1}(1-Q(2^jx))-\logtwo x.
+\end{equation}
+The first sum converges locally uniformly since $Q(2^jx)\le2^jx$.
+For the second, we use
+$1-Q(2^jx)\le\sum_{h\ge0}\ee^{-2^{h+j}x}\le1/(\ee^{2^jx}-1)$.

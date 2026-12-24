@@ -1,0 +1,21 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A three-dimensional counterexample for reciprocal spherical conformal factors",
+      "bytes": 11808,
+      "sha256": "bc756de6da133ee266e0f2d278da853f2ab1e17092a9a3760251f542d579fc2d"
+    }
+  ],
+  "index": "fbc233a1e616a886950f70ba52cb93e137843446e100fec0f2b3bfe70df66739",
+  "computation": {
+    "files": {
+      "checks/extension.py": "3dbd0c3f40e178a1dec02c65548baaaaeffc1ea76fd5efe44ead996f8256eec6",
+      "checks/independent.py": "6a31cc8121128d6c8b29a867514bf258b459c6297f20743094cd237d4b407a90",
+      "record/verify.py": "7e81922155ed8c019a16eaaf4855b011032f870cf21edb1803e5f08bf6e3acc9",
+      "checks/rank-1009.json": "2583c9a9992178e9363ec8d5347a914f3d563d056c9b2adf7b2e81c5996ab4e6"
+    },
+    "packed": {}
+  },
+  "guide": "118eb9ce69dc1b22ab650a182ed8576fce191b78867c22421e6fe32752ae421b"
+}

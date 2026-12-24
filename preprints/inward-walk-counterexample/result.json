@@ -1,0 +1,21 @@
+{
+  "slug": "inward-walk-counterexample",
+  "title": "A one-sided bound for an inward random walk fails",
+  "short_title": "A one-sided bound for an inward random walk fails",
+  "area": "Probability",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A counterexample disproves a proposed one-sided strengthening even for increments with the same positive mean and second moment.",
+  "summary_zh": "在两类增量具有相同正均值和二阶矩时，给出一条拟用的单侧加强不等式的反例。",
+  "coverage": "反例只针对加强步骤。原问题和平台所述上界均未因此被否定。",
+  "references": {
+    "problem": "MO 236296"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/inward-walk-counterexample/notes/01.md",
+    "materials": "preprints/inward-walk-counterexample/materials.json"
+  }
+}

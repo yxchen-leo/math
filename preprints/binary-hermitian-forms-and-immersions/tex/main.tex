@@ -1,0 +1,1114 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Binary Hermitian forms and immersions of four-manifolds},pdfsubject={An algebraic extension argument and partial results for MathOverflow 500675}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title[Cyclic forms and immersions]{Binary Hermitian forms over the infinite cyclic group ring and immersions of four-manifolds}
+\date{Research manuscript for independent review, 21 December 2026}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\La}{\Lambda}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\hyp}{\mathcal H}
+\newcommand{\ks}{\operatorname{ks}}
+\newcommand{\Top}{\mathrm{TOP}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{abstract}
+We give an integral descent argument for indefinite unimodular binary
+Hermitian forms over $\ZZ[t,t^{-1}]$ with $\bar t=t^{-1}$.
+The two ramification values require compatible primitive vectors.
+We obtain these vectors by a first derivative computation followed by
+interpolation in $\SL_2$ at $2$ and $-2$. In conjunction with cancellation
+and topological classification this gives a smoothability result for
+closed orientable four-manifolds with cyclic fundamental group that
+immerse topologically in $\RR^5$. For the twisted involution we
+classify even unimodular binary forms via a Gaussian order, Hilbert
+reciprocity and a splitting of $E_8$. This also gives smoothability
+in the nonorientable infinite cyclic case. We characterize existence of
+the immersion by characteristic classes and signature.
+The smoothability question for arbitrary fundamental group remains open
+in this work.
+\end{abstract}
+\maketitle
+
+\section{Integral descent in rank two}
+
+Put $\La=\ZZ[t,t^{-1}]$, $\bar t=t^{-1}$, $s=t+t^{-1}$,
+$R=\ZZ[s]$, and $\Delta=t-t^{-1}$. The fixed ring is $R$ and
+$\La=R\oplus tR$. Use the convention $h(x,y)=\bar x^{\,T} A y$.
+A form is \emph{extended} if it has a Gram matrix over $\ZZ$ in
+some $\La$-basis. Write $\hyp=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+The first result is purely algebraic.
+
+\begin{theorem}\label{thm:binary}
+Let $A$ be an invertible Hermitian $2\times 2$ matrix over $\La$.
+If $A(1)$ is indefinite, then $A$ is congruent over $\La$ to
+$\hyp$ or to $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$,
+according as $A(1)$ is even or odd.
+\end{theorem}
+
+\subsection{A module of isotropic vectors}
+Since $\det A$ is a fixed unit and is negative at $1$, write
+\[
+ A=\begin{pmatrix} a&b\\ \bar b&c\end{pmatrix},
+ \qquad a,c\in R,\qquad b\bar b-ac=1 .
+\]
+On columns $x\in \La^2$ define
+\[
+ Jx=B\bar x,\qquad B=\begin{pmatrix} b&c\\ -a&-\bar b\end{pmatrix},
+ \qquad P=\ker_R(J-I).
+\]
+Direct multiplication gives $B\bar B=I$ and
+$\det[x,Jx]=-h(x,x)$. In particular every element of $P$ is isotropic.
+
+\begin{lemma}\label{lem:free}
+The $R$-module $P$ is free of rank two. Any $R$-basis of $P$ is a
+$\La[1/\Delta]$-basis of $\La[1/\Delta]^2$.
+\end{lemma}
+\begin{proof}
+We recall an elementary version of the one-variable freeness
+argument. For any matrix over $\ZZ[s]$ its kernel is free. Indeed
+take a $\mathbb Q[s]$-basis of the rational kernel and clear constant
+denominators in each column. For positive rank $k$ let $m$ be the
+positive gcd of all the integer coefficients of the $k$-rowed minors
+of this column matrix. If $p\mid m$ is prime, the columns have a
+nontrivial relation over $\mathbb F_p[s]$. Divide its coefficient
+column by its gcd to obtain a unimodular relation. For $k>1$ complete
+that column to determinant one over the Euclidean ring $\mathbb F_p[s]$
+and lift the elementary factors to $\ZZ[s]$. For $k=1$ simply use
+the relation with coefficient one. The resulting integral change
+of basis has made the first column divisible by $p$. Dividing that
+column by $p$ keeps it in the kernel and divides $m$ by $p$.
+Eventually the columns are independent modulo every prime. They
+span the integral kernel, since a representation with least positive
+integer denominator greater than one would give a nontrivial relation
+modulo a prime dividing that denominator.
+
+Apply this argument to the endomorphism $J-I$ of $R^4$.
+Over $\mathbb Q(s)$, multiplication by $\Delta$ exchanges the $+1$
+and $-1$ eigenspaces of $J$ bijectively, giving rank two.
+For any $v\in\La^2$ both $v+Jv$ and $\bar t v+tJv$ belong to $P$.
+Subtracting the second from $t$ times the first gives $\Delta v$.
+After inverting $\Delta$ the two basis vectors therefore span, which
+suffices over this commutative ring.
+\end{proof}
+
+\subsection{Evaluation at the two fixed points}
+For $e=1,-1$ let $L_e=\ker_{\ZZ}(B(e)-I)$. Each $B(e)$ has trace zero
+and determinant $-1$, so $L_e$ is a primitive integral line.
+The image of $P$ at $e$ lies in $L_e$ and contains $2L_e$, by applying
+$I+J$ to constant vectors in $L_e$.
+
+\begin{lemma}\label{lem:odd}
+After a possible change of the original $\La$-basis, evaluation $P\to L_e$
+is surjective at both points.
+\end{lemma}
+\begin{proof}
+It suffices to find a vector of $P$ whose value at $1$ is nonzero modulo
+two. Its value at $-1$ is the same modulo two, and at either point we
+already have twice the whole line. If $A(1)$ is odd then $I+B(1)$
+has a nonzero entry modulo two, as one of $a(1),c(1)$ is odd.
+Apply $I+J$ to the corresponding coordinate vector.
+
+Suppose $A(1)$ is even. By an integral change of basis arrange
+$A(1)=\hyp$. Indeed a binary integral form of determinant $-1$ has a
+rational isotropic line by its square discriminant. Take a primitive
+integral generator, pair it to one by unimodularity and make the
+partner isotropic using evenness. The resulting Gram determinant
+ensures a basis. Now multiply the second basis vector by $t^{-b'(1)}$,
+where the prime denotes differentiation in $t$ before the change.
+Writing $A$ for the new matrix, we have
+\[
+ b(1)=1,\quad b'(1)=0,\quad
+ a,c\in(s-2)R,\quad b-1\in(t-1)^2\La.
+\]
+Consequently $a(-1),c(-1)$ are multiples of four and
+$b(-1)\equiv 1\pmod 4$. In $L_{-1}$ take
+\[
+ w_-=\pm\tfrac12\bigl(1+b(-1),-a(-1)\bigr)^T ,
+\]
+choosing the sign to make the first coordinate $1$ modulo four.
+This vector lies on the line since twice it, up to sign, is the
+first column of $I+B(-1)$. Its second coordinate is even. Therefore
+\[
+ w(t)=e_1+(1-t)(w_--e_1)/2
+\]
+is integral, takes values in the required lines at $1,-1$, and
+$w_1'(1)$ is even. Set
+\[
+ v=\frac{tw-J(tw)}{\Delta}.
+\]
+The numerator vanishes at $1$ and $-1$. Each coordinate is divisible
+by $(t-1)(t+1)$ over $\ZZ[t,t^{-1}]$, by successive division by
+the two monic factors. Thus $v$ is integral, and $Jv=v$ since both
+the numerator and $\Delta$ change sign under the respective involutions.
+The first coordinate of the numerator is
+\[
+ tw_1-bt^{-1}\bar w_1-ct^{-1}\bar w_2.
+\]
+Its derivative at $1$ is $2+2w_1'(1)$, using $b'(1)=0$ and
+$c(1)=w_2(1)=0$. As $\Delta'(1)=2$, this gives
+$v_1(1)=1+w_1'(1)$, an odd integer as required.
+\end{proof}
+
+\subsection{A simultaneous choice of generator}
+The distance between the values of $s$ at the two fixed points is
+four. In the next argument it is essential to interpolate unimodular
+columns over $\ZZ[s]$.
+
+\begin{lemma}\label{lem:interp}
+For $U,V\in\SL_2(\ZZ)$ with $U\equiv V\pmod 4$ there exists
+$M\in\SL_2(\ZZ[s])$ with $M(2)=U$ and $M(-2)=V$.
+\end{lemma}
+\begin{proof}
+Put $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$
+and $S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+The kernel of reduction modulo four is normally generated by $T^4$.
+Here are details. The quotient of $\SL_2(\ZZ)$ by that normal closure
+and by $\{\pm I\}$ is generated by the images of $S,ST$, of orders
+dividing $2,3$, with product of order dividing four. Thus it is a
+quotient of the spherical rotation triangle group $(2,3,4)$, of
+order $24$ (the rotations of the cube). The quotient by the normal
+closure alone has order at most $48$. Reduction is onto, since elementary
+matrices generate over the local ring $\ZZ/4$ by row reduction.
+The target has order $48$, from the six matrices modulo two and the
+eight lifts of the identity $I+2D$ with $\tr D=0$ modulo two.
+This proves the kernel assertion.
+
+Express $U^{-1}V$ as a product of conjugates of $T^{\pm4}$.
+Replace each $T^{\pm4}$ by
+$\left(\begin{smallmatrix}1&\pm(2-s)\\0&1\end{smallmatrix}\right)$
+with the same conjugator, and multiply the product on the left by $U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Use the basis change of Lemma~\ref{lem:odd}, and fix an $R$-basis
+$p_1,p_2$ of $P$. In primitive generators of $L_1,L_{-1}$ the
+evaluation maps are given, after evaluating coefficients at $2,-2$,
+by primitive integral rows $r_+,r_-$. These rows agree modulo two.
+Indeed the primitive generators have the same nonzero reduction,
+since there is a common nonzero value modulo two by Lemma~\ref{lem:odd}.
+Evaluate each $p_i$ modulo two to obtain the claim.
+
+Choose $u\in\ZZ^2$ with $r_+u=1$. Then $r_-u$ is odd, so there is
+$\epsilon\in\{1,-1\}$ with $\epsilon\equiv r_-u\pmod4$. Choose $z$
+with $r_-z=1$ and put
+\[
+ u'=u+(\epsilon-r_-u)z.
+\]
+Now $r_-u'=\epsilon$ and $u'\equiv u\pmod4$. Complete $u,u'$ as first
+columns of $U,V$ in $\SL_2(\ZZ)$. Their second columns differ modulo
+four by a multiple of the common first column, as one sees by writing
+them in the basis $U$ modulo four. Thus a change of the second column
+of $V$ makes $U\equiv V\pmod4$.
+
+Let $x$ be the first column of $[p_1,p_2]M(s)$ with $M$ from
+Lemma~\ref{lem:interp}. It is an element of an $R$-basis of $P$.
+Its two coordinates generate the unit ideal in $\La$. In fact no
+maximal ideal missing $\Delta$ can contain both by Lemma~\ref{lem:free}.
+A maximal ideal containing $\Delta$ contains $t-e$ for one of $e=\pm1$.
+The evaluation of $x$ at $e$ generates $L_e$, hence is primitive in
+$\ZZ^2$, again excluding such an ideal.
+
+We have $h(x,x)=0$. By invertibility of $A$ choose $y$ with
+$h(x,y)=1$. The resulting Gram determinant is $-1$, so
+$\overline{\det[x,y]}\det[x,y]=1$ and $x,y$ form a basis.
+Replacing $y$ by $y+\lambda x$ adds $\lambda+\bar\lambda$ to
+$h(y,y)$. A symmetric Laurent polynomial is a sum of an integer and
+integral multiples of $t^j+t^{-j}$, $j>0$. Thus we can reduce the
+last diagonal entry to $0$ or $1$. Evaluation at $1$ distinguishes
+the two cases.
+\end{proof}
+
+\section{Cancelling one of three planes}\label{sec:three}
+
+We give a direct dimension argument for cancellation. It covers the
+odd case of two hyperbolic planes and one odd metabolic plane as well.
+The motivation comes from the use of Bass cancellation in \cite{HT}
+and the improvement in the number of planes for a different form
+parameter in \cite[Theorem~1.6]{Conway}. We will not need to change
+form parameters.
+
+In this section allow either involution $\bar t=\eta t^{-1}$,
+$\eta=\pm1$. Set $s=t+\bar t$, $\Delta=t-\bar t$, $R=\ZZ[s]$ and
+$\mathfrak m=(2,t-1)$ in $\La$. Again $\La=R\oplus Rt$.
+A fixed Laurent polynomial is a trace $b+\bar b$ exactly when it
+vanishes modulo $\mathfrak m$. Its nonconstant terms come in pairs
+$a_j(t^j+\eta^j t^{-j})$. In particular a Hermitian matrix $D_0$
+equals $C+C^*$ precisely when all its diagonal entries vanish modulo
+$\mathfrak m$, where $C^*=\bar C^{\,T}$. A form is even if all norms
+are traces.
+
+\begin{lemma}[Simultaneous avoidance]\label{lem:avoid}
+Given finitely many distinct primes $\mathfrak p$ of $\La$, impose
+at each one a single affine linear nonvanishing condition on a tuple
+of variables over the residue field $\kappa(\mathfrak p)$, with at
+least one nonzero linear coefficient there. One can choose the tuple
+in $R$ to meet all the conditions.
+\end{lemma}
+\begin{proof}
+Group the primes by their contractions $\mathfrak q$ to $R$. Above
+each contraction there are at most two primes, corresponding to the
+distinct irreducible factors of $T^2-sT+\eta$ over
+$\kappa(\mathfrak q)$. For a residue field of order two there is
+only one distinct irreducible factor, since two different
+nonzero roots are impossible.
+
+Process the contractions with strictly larger ideals first. At each
+stage vary the tuple by $bR^N$, choosing $b$ in all earlier contractions
+and outside the current one by a product of elements. This preserves
+earlier choices. For a finite residue field of order $q$ the possible
+new residues fill the whole space. Each condition excludes at most
+$q^{N-1}$ tuples, and there are fewer than $q$ conditions. Otherwise
+$R/\mathfrak q$ is an infinite domain. The forbidden sets lie in
+proper affine hyperplanes over its fraction field, as one sees by
+applying suitable linear functionals on the residue field extensions.
+Their union cannot exhaust a Cartesian power of the infinite domain.
+\end{proof}
+
+Use columns $(x,y)$ of length six and Gram matrix
+\[
+ G_d=\begin{pmatrix}0&I\\I&D\end{pmatrix},
+ \qquad D=\operatorname{diag}(0,0,d),\quad d\in\{0,1\}.
+\]
+With $e_i,f_i$ the upper and lower basis vectors, put
+$F_d=\langle f_1,f_2,(1+d)f_3-d e_3\rangle$.
+This is a free totally isotropic direct summand of rank three.
+The pairings of its displayed basis with $(x,y)$ are
+\begin{equation}\label{eq:target}
+ Z=(x_1,x_2,(1+d)x_3+d y_3)^T .
+\end{equation}
+
+\begin{lemma}\label{lem:move}
+Let $(x,y)$ be unimodular in the underlying free module of $G_d$.
+If $d=1$ and $y=0$ modulo $\mathfrak m$, assume that
+$(x_1,x_2)\ne(0,0)$ modulo $\mathfrak m$. An isometry can make
+the column \eqref{eq:target} unimodular.
+\end{lemma}
+\begin{proof}
+For $L\in\GL_3(\La)$ with $D-L^*DL=C+C^*$ an available isometry is
+\begin{equation}\label{eq:change}
+ y\longmapsto Ly,\qquad x\longmapsto (L^*)^{-1}(x+Cy).
+\end{equation}
+Multiplication verifies the formula. For $d=0$ all $L$ are allowed.
+For $d=1$ it suffices that the last row of $L$ be $(0,0,1)$
+modulo $\mathfrak m$, by the trace observation above.
+
+\smallskip
+\noindent\emph{Arranging the last coordinates.}
+Let $Y$ be the ideal generated by the $y_i$. For $d=0$ the case
+$Y=0$ is immediate. For $d=1$, if $Y\subseteq(2)$, first interchange
+$e_i,f_i$ for some $i\le2$ with $x_i\notin\mathfrak m$.
+This makes $Y\not\subseteq(2)$. We use $Y$ after any such interchange.
+It is unchanged by \eqref{eq:change}.
+
+Replace $y_3$ by $y_3+a y_1+b y_2$ using \eqref{eq:change} with
+$a,b\in\mathfrak m$. Choose these so that the new $y_3$ is nonzero
+and avoids all prime divisors of $\Delta$ not containing $Y$.
+For $d=1$ also require $y_3\notin(2)$ and require that the new
+$x_1,x_2$ do not vanish simultaneously at any prime containing $(2)+Y$.
+
+Here are details of compatibility. In the odd case, $V(2,Y)$ is a
+finite set of closed points, since the image of $Y$ in
+$\mathbb F_2[t,t^{-1}]$ is nonzero. At such a point $\mathfrak p$,
+the two new coordinates are $x_1-\bar a x_3,x_2-\bar b x_3$ in the
+residue field. If $x_3$ vanishes there the condition is automatic.
+At $\mathfrak m$ it follows by hypothesis. At each other such point
+with $x_3$ nonzero, prescribe $a$ modulo $\bar{\mathfrak p}$ so that
+just the first coordinate is nonzero. Use the Chinese remainder theorem,
+including $a,b\equiv0\bmod\mathfrak m$. The remaining requirements
+on $y_3$ concern primes of height at most one. At each they are automatic
+or have a nonzero linear coefficient. Varying within the closed-point
+congruences, the product argument of Lemma~\ref{lem:avoid} over $\La$
+itself handles these requirements over infinite domains.
+
+Next replace $y_2$ by $y_2+a' y_1$, leaving $y_3$ fixed, again by
+\eqref{eq:change}. Avoid the prime divisors of $y_3$ outside $V(Y)$
+and all points of $V(\Delta,y_3)$ outside $V(Y)$. The latter set is
+finite by the choice of $y_3$. At each prime either $y_1$ is nonzero
+in the residue field or $y_2$ already avoids the prime.
+Use Lemma~\ref{lem:avoid}. The odd-case condition on $x_1,x_2$ at
+$V(2,Y)$ persists since there $y=0$ and the change of the first
+two $x$-coordinates is invertible.
+
+\smallskip
+\noindent\emph{Using the rows of a skew matrix.}
+We now take $L=I$, $C=K$ in \eqref{eq:change}, where
+$K_{ij}=r_{ij}=-K_{ji}$ for $j>i$ and $K_{ii}=\Delta r_{ii}$,
+with $r_{ij}\in R$. Choose the parameters row by row in increasing
+order of $i$, choosing only the as yet undetermined part $j\ge i$.
+
+On $V(Y)$ the column \eqref{eq:target} already has no zero. This uses
+unimodularity and in the odd case the extra condition at $V(2,Y)$.
+Elsewhere stratify $\operatorname{Spec}\La$ by the last index $k$
+for which $y_k$ is nonzero in the residue field, and by whether
+$\Delta$ vanishes there. For $d=1$ discard the points with $k=3$
+and residue characteristic two, since $Z_3=y_3$ there.
+The dimensions of the remaining locally closed strata satisfy
+\[
+\begin{array}{c|ccc}
+ & k=1&k=2&k=3\\ \hline
+ \Delta\ne0 &\le 0&\le 1&\le 2\\
+ \Delta=0   &\text{empty}&\le 0&\le 1
+\end{array}
+\]
+Indeed $y_3$ is nonzero, $y_2$ avoids every height-one prime of
+$V(y_3)$ outside $V(Y)$, and the analogous assertions on
+$V(\Delta)$ follow from the two choices of coordinates.
+
+In the first row of this table the first $k$ steps have a free
+parameter with nonzero coefficient in the current $Z_i$ at each point.
+For $i<k$ use $r_{ik}$ and for $i=k$ use $r_{kk}$.
+The extra factor two for $d=1,i=3$ is harmless by the discard above.
+In the second row of the table we have the first $k-1$ steps.
+In each stratum these steps outnumber its dimension.
+
+At step $i$ consider in each still relevant stratum the common
+zero set of the preceding $Z_j$. Require $Z_i$ to be nonzero at
+the generic point of every irreducible component of that set.
+There are finitely many such points, and Lemma~\ref{lem:avoid}
+supplies parameters for this single row simultaneously. Earlier rows
+are unchanged. The dimension of each residual zero set drops by at
+least one, with a zero-dimensional set becoming empty. Thus the
+final $Z$ vanishes nowhere, as desired.
+\end{proof}
+
+\begin{lemma}\label{lem:laurentfree}
+Every finitely generated projective $\La$-module is free.
+\end{lemma}
+\begin{proof}
+Realize the module as the kernel of an idempotent endomorphism of
+a finite free module. Clear powers of $t$ in the matrix, take the
+kernel over $\ZZ[t]$, and localize back at $t$. Exactness of
+localization gives the desired module. The polynomial kernel is
+free by the polynomial kernel argument in Lemma~\ref{lem:free}.
+\end{proof}
+
+Write $P_d=\left(\begin{smallmatrix}0&1\\1&d\end{smallmatrix}\right)$.
+A free unimodular form containing a totally isotropic direct summand
+of half rank is called metabolic. Over our ring such a form of
+positive rank $2m$ is a sum of $m-1$ copies of $\hyp$ and one $P_d$.
+Indeed choose a basis of that summand by Lemma~\ref{lem:laurentfree}
+and dual partners by unimodularity. These constitute a basis by
+the Gram determinant. An integral change of the partners with the
+contragredient change on the summand reduces the diagonal parity
+functional modulo $\mathfrak m$ to zero or the last coordinate, by
+elementary operations over $\mathbb F_2$. Adding combinations of the
+summand to the partners changes their Gram block by $C+C^*$, which
+gives the claimed reduction.
+
+\begin{proposition}\label{prop:cancel}
+Suppose $A_0\perp\hyp\simeq B_0\perp\hyp$ for unimodular Hermitian
+forms on finite free modules. Then $A_0\simeq B_0$ in either case
+\[
+ \text{\rm(i)}\ B_0=\hyp\perp\hyp\perp K_0,\qquad
+ \text{\rm(ii)}\ B_0=\hyp\perp P_1 .
+\]
+Here $K_0$ is arbitrary, including the zero form.
+\end{proposition}
+\begin{proof}
+Let $v,w$ be the images on the right of the last hyperbolic pair,
+with $h(v,w)=1$. We may apply isometries to both.
+In either case $v^\perp/\La v\simeq A_0$.
+
+First consider (i), writing $v=(x,y,u)$ in $G_0\perp K_0$ and
+$w=(p,q,l)$. Make $(x,y)$ unimodular as follows.
+Let $g=h_{K_0}(l,u)$ and write $h_{K_0}(l,l)=c+\bar c$,
+possible since $w$ is isotropic. For each $i$ and $z\in\La$
+use the isometry fixing $x$ with changes
+\[
+ y_i\longmapsto y_i+z h_{K_0}(l,u)-z\bar z c x_i,\qquad
+ u\longmapsto u-l\bar z x_i .
+\]
+Indeed the two cross terms cancel and so do the terms quadratic
+in $x_i$, by the choice of $c$. The map is triangular and invertible.
+On $V(x_1,x_2,x_3)$ it changes just $y_i$ by $zg$.
+Where $g=0$ on that set, $h(w,v)=1$ for the original pair ensures
+that the original $y$ has a nonzero entry. Where $g\ne0$, choose
+$z$ successively for $i=1,2,3$ by Lemma~\ref{lem:avoid} to avoid
+the generic points of the remaining zero set, as before.
+Three steps suffice in dimension two.
+
+Apply Lemma~\ref{lem:move} for $d=0$. Now some $f\in F_0$ pairs to
+one with $v$. Since $f$ is unimodular in the lower free summand,
+it extends to a basis there by Lemma~\ref{lem:laurentfree}.
+Use the dual basis on the upper summand. It follows that
+$f^\perp/\La f\simeq\hyp\perp\hyp\perp K_0$.
+Both this quotient and $v^\perp/\La v$ are isometric to the
+orthogonal complement of the plane spanned by $v,f$. This proves (i).
+
+In (ii) work in $G_1$. If $y=0$ modulo $\mathfrak m$, then at least
+one of $x_1,x_2$ is nonzero there. Indeed $w$ is isotropic so its
+last lower coordinate vanishes there, and $h(w,v)=1$.
+By Lemma~\ref{lem:move} choose $f\in F_1$ pairing to one with $v$.
+The complement of the plane spanned by $v,f$ contains
+$F_1\cap v^\perp$ as a totally isotropic direct summand of rank two,
+since $F_1=(F_1\cap v^\perp)\oplus\La f$ is itself a direct summand.
+Consequently the complement is metabolic. It is odd since $G_1$
+is odd and the removed plane is even. Its normal form is
+$\hyp\perp P_1$, proving (ii).
+\end{proof}
+
+\begin{theorem}\label{thm:ht}
+Return to $\bar t=t^{-1}$. For any unimodular Hermitian form $A$
+on $\La^r$, put $\sigma=\sigma(A(1))$. Then $A$ is extended if
+$r-|\sigma|\ge4$, or if $r=2$ and $\sigma=0$. In particular all
+forms of signature zero are extended.
+\end{theorem}
+\begin{proof}
+For $r-|\sigma|\ge6$ this is Hambleton--Teichner
+\cite[Theorem~2]{HT}. When $r-|\sigma|=4$ their theorem gives
+$A\perp\hyp\simeq A(1)\perp\hyp$ after extending coefficients.
+By the classification of indefinite unimodular integral forms,
+$A(1)$ splits off two hyperbolic planes unless $r=4$ and the
+form is odd. Indeed in the even case use signed $E_8$ blocks
+and hyperbolic planes. In the odd case with $\sigma\ne0$ use two
+hyperbolic planes and a diagonal definite form of rank $|\sigma|$.
+The exceptional odd form is $\hyp\perp P_1$.
+Apply Proposition~\ref{prop:cancel}. The remaining binary case
+is Theorem~\ref{thm:binary}. Rank zero is immediate.
+\end{proof}
+
+\section{What the immersion hypothesis detects}\label{sec:criterion}
+
+The application concerns \href{https://mathoverflow.net/questions/500675}
+{MathOverflow 500675}. Throughout this section $M$ is a connected
+closed topological four-manifold and an immersion is a map that is
+an embedding near each point. No flatness is assumed. Let $o$ be the
+orientation line of $M$ and let $\tau$ be its topological tangent
+bundle. Write $\ks$ for the Kirby--Siebenmann obstruction, identified
+with a number modulo two in this dimension.
+
+\begin{lemma}\label{lem:ambient}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $M$ immerses in $\RR^5$.
+\item $\tau\oplus o$ is stably trivial as a topological bundle.
+\item The total space of $o$ admits a smoothing with trivial tangent
+bundle.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose first that $f:M\to\RR^5$ is an immersion. To pass from the
+possibly wild sheets to an embedding, put a compatible metric $d$
+on $M$. By compactness and local injectivity choose $r>0$ such that
+$d(x,x')\le3r$ and $f(x)=f(x')$ imply $x=x'$. Choose $\delta>0$
+such that $r\le d(x,x')\le3r$ implies
+$\norm{f(x)-f(x')}>2\delta$, again by compactness.
+On $T=\{(x,y):\norm{f(x)-y}<\delta\}$ identify
+$(x,y)$ with $(x',y')$ when $y=y'$ and $d(x,x')<r$.
+This is transitive since a chain of two steps has end points with
+first coordinates at distance less than $2r$ and images under $f$
+at distance less than $2\delta$. The relation is closed in $T^2$,
+as $d<r$ can be replaced by $d\le r$ there. The quotient map is open.
+Indeed if $(x',y)$ belongs to an open set and $d(x,x')<r$, the
+same witness $x'$ works for nearby $(x_0,y_0)$ using $(x',y_0)$.
+Consequently the quotient $W$ is Hausdorff and second countable.
+Projection to $y$ is a local homeomorphism on $W$, by taking images
+of open rectangles with first factor of diameter less than $r$.
+The graph of $f$ maps injectively into $W$ and so embeds by compactness.
+
+By Ancel's approximation theorem \cite[Theorem~2.2]{Ancel}, replace
+this embedding by a locally flat embedding $M\hookrightarrow W$.
+Its normal line bundle exists by collaring. More explicitly, cut $W$
+open along $M$, using in each flat chart the two closed half charts
+with separate boundary copies. Changes of charts identify the local
+sides and give a boundary double cover of $M$. A collar of this
+boundary, glued back along its base, is a neighborhood modeled on the
+line bundle associated to the double cover by the sign representation.
+The tangent bundle of $W$ is trivial by the local homeomorphism,
+so the normal line is $o$ by the orientation character.
+Restriction to the zero section of the normal bundle gives
+$\tau\oplus o$ trivial as a topological microbundle. This proves (2).
+
+Let $E$ be the total space of $o$. Its tangent bundle restricts to
+$\tau\oplus o$ on the zero section, which is a deformation retract.
+Under (2) the stable topological tangent map therefore has the trivial
+stable vector bundle as a lift. By the high-dimensional smoothing
+theorem \cite[Theorem~8.7 in the reformatted edition]{FQ} on the
+five-manifold $E$, this lift is realized by a smooth structure.
+The smooth tangent bundle, of rank five, is actually trivial.
+Indeed $BO(5)\to BO$ is $5$-connected. Obstructions to lifting a
+nullhomotopy vanish over a space of the homotopy type of $M$.
+Here and below we use CW homotopy type and the vanishing of cohomology
+above degree four for all local systems by Poincaré duality.
+This proves (3).
+
+Finally a parallelization gives a bundle epimorphism to $T\RR^5$
+over a constant map. The submersion theorem of Phillips
+\cite{Phillips} applies because $E$ is open. A submersion between
+these equal-dimensional smooth manifolds is a local diffeomorphism.
+Its restriction to the zero section proves (1).
+\end{proof}
+
+\begin{theorem}\label{thm:criterion}
+A connected closed topological four-manifold immerses in $\RR^5$
+if and only if
+\begin{equation}\label{eq:criterion}
+ w_2(M)=w_1(M)^2,\qquad \ks(M)=0,\qquad
+ \sigma(M)=0\ \text{if $M$ is orientable}.
+\end{equation}
+In the orientable case the middle condition follows from the other two.
+\end{theorem}
+\begin{proof}
+The bundle $\xi=\tau\oplus o$ is orientable and has second class
+$w_2(M)+w_1(M)^2$. It admits a stable vector bundle reduction
+exactly when $\ks(M)=0$. Indeed the line already has a linear
+structure, $\Top/\mathrm{PL}=K(\ZZ/2,3)$ and $\mathrm{PL}/O$ is
+$6$-connected \cite[Theorem~8.7]{FQ}. These facts give necessity
+of the first two conditions by Lemma~\ref{lem:ambient}.
+
+Assume those two conditions and take a stable real reduction $\zeta$
+of $\xi$. It is spin. Over $M$ such a spin bundle is stably trivial
+when $q_1(\zeta)=0$, where $2q_1=p_1$ and $q_1\bmod2=w_4$
+\cite[Section~2]{CCV}. Indeed the stable $B\Spin$ is $3$-connected
+with $\pi_4=\ZZ$, and $q_1$ is a generator in degree four, as seen
+on a quaternionic line over $S^4$. Hence $q_1$ induces the fourth
+Postnikov truncation.
+
+If $M$ is nonorientable, its degree-two Wu class is zero.
+Higher Wu classes vanish by dimension and instability, so the total
+Wu class is $1+w_1(M)$. The Wu formula $w=\mathrm{Sq}(v)$ now gives
+$w_3(M)=w_4(M)=0$. Thus $w_4(\zeta)=w_4(\xi)=0$. Reduction modulo
+two is injective on $H^4(M;\ZZ)=\ZZ/2$ by duality and the coefficient
+sequence. Hence $q_1=0$.
+
+If $M$ is orientable, the following computation works for every
+reduction $\zeta$. Smooth $M\times\RR$ realizing this stable reduction
+by \cite[Theorem~8.7]{FQ}. Approximate the second projection by a
+smooth real function with pointwise error less than one, and take a
+regular level $Y$ at a value in $(-1,1)$. It is compact. The region
+above the slice at $-3$ and below that level is a compact oriented
+topological bordism. Its projection to $M$ shows that $Y\to M$
+sends the fundamental class to $[M]$, and signature invariance gives
+$\sigma(Y)=\sigma(M)$. The stable tangent bundle on $Y$ is the
+pullback of $\zeta$ since the level has trivial normal line.
+By the smooth signature theorem
+\[
+ 2\langle q_1(\zeta),[M]\rangle
+ =\langle p_1(TY),[Y]\rangle=3\sigma(M).
+\]
+In particular the trivial reduction forces $\sigma(M)=0$, and if
+$\sigma(M)=0$ then $q_1=0$ as $H^4(M;\ZZ)=\ZZ$.
+Applying Lemma~\ref{lem:ambient} completes the equivalence.
+Finally, for an oriented topological spin four-manifold
+$\ks=\sigma/8\bmod2$ by \cite[Theorem~9.2]{FNOP}.
+\end{proof}
+
+Consequently the orientable part of the question is precisely the
+smoothability of all closed topological spin four-manifolds of
+signature zero, as in \href{https://mathoverflow.net/questions/463026}
+{MathOverflow 463026}. The smoothing of $E$ need not make its
+given zero section a smooth submanifold.
+
+\section{Cyclic fundamental groups}\label{sec:appl}
+
+\begin{theorem}\label{thm:orient}
+Every closed connected orientable topological four-manifold $M$
+with cyclic fundamental group that immerses in $\RR^5$ is smoothable.
+When the group is infinite cyclic the manifold is homeomorphic to
+\[
+ (S^1\times S^3)\ \#\ h(S^2\times S^2)
+ \qquad\text{with}\qquad 2h=b_2(M).
+\]
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:criterion} the manifold is spin, has zero signature
+and has $\ks=0$.
+
+Suppose first that $\pi_1M=\ZZ$. The equivariant intersection form
+on $H_2(\widetilde M;\ZZ)$ is a nonsingular Hermitian form on a
+finite free $\La$-module with $\bar t=t^{-1}$, by
+\cite[Section~10.9 in the reformatted edition]{FQ}.
+Its evaluation at $t=1$ is the ordinary intersection form.
+Indeed the chain sequence with first map $t-1$ on the chains of
+the universal cover and quotient the chains of $M$ gives
+\[
+ H_2(\widetilde M;\ZZ)/(t-1)H_2(\widetilde M;\ZZ)
+ \ \simeq\ H_2(M;\ZZ),
+\]
+since $H_1(\widetilde M;\ZZ)=0$. Under this identification the
+augmentation sums the intersections with deck translates, which
+is exactly intersection downstairs. The ordinary form is even by
+the Wu formula and has signature zero, hence is $\hyp^{\perp h}$
+by integral classification. By Theorem~\ref{thm:ht} the equivariant
+form is also $\hyp^{\perp h}$ over $\La$. This is realized by the
+displayed smooth manifold, as one sees by lifting the connected sum.
+The homeomorphism assertion follows from the cyclic classification
+in the form \cite[Theorem~12.6]{FNOP}. Only existence of the
+homeomorphism is used.
+
+If $\pi_1M$ has finite order $m$, the intersection form modulo torsion
+is again even unimodular of signature zero, hence $\hyp^{\perp h}$.
+Construct a smooth spin rational homology four-sphere $Q_m$ with
+fundamental group $C_m$ by surgery on an embedded circle representing
+$m$ times the generator of $S^1\times S^3$. A smooth representative
+can be taken embedded by general position. Its oriented normal
+three-plane bundle is trivial. Choose the framing for which the
+spin structure extends over the surgery trace, since the two framings
+differ by the generator of $\pi_1SO(3)$ and interchange the two
+induced spin structures on the circle. The complement of the circle
+has unchanged fundamental group by general position, so van Kampen
+gives $\pi_1Q_m=C_m$. The surgery raises Euler characteristic from
+zero to two. Rational duality gives $b_2(Q_m)=0$.
+Now $Q_m\# h(S^2\times S^2)$ has all the required invariants,
+including spin type. Apply the finite cyclic classification of
+Hambleton and Kreck \cite[Theorem~12.9]{FNOP}. This includes $m=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:nonor}
+For a nonorientable $M$ as in Theorem~\ref{thm:criterion} admitting
+the immersion, smoothability holds in the following cases.
+\begin{enumerate}
+\item The fundamental group has order two.
+\item The fundamental group is infinite cyclic and $\chi(M)\ne2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For order two, Hambleton--Kreck--Teichner
+\cite[Theorem~3 and the paragraph following it]{HKT} give smooth
+models when $\ks=0$, with at most one exception of type I. In the
+exception the universal cover has odd intersection form. This is
+excluded since $w_2=w_1^2$ pulls back to zero.
+
+For infinite cyclic fundamental group the universal cover is again
+spin. By Wang \cite[Theorem~2]{Wang}, $\ks=0$ implies stable
+homeomorphism to the nontrivial $S^3$-bundle $T$ over $S^1$, by
+connected sums with $S^2\times S^2$. Thus, for some $a,b\ge0$, the
+equivariant form $A$ satisfies
+\[
+ A\perp\hyp^{\perp a}\simeq\hyp^{\perp b}
+ \quad\text{over $\La$ with $\bar t=-t^{-1}$}.
+\]
+An inversion of the fundamental group generator on the model side
+does not change this constant form. Comparing ranks and Euler
+characteristics yields $\operatorname{rank} A=\chi(M)=2(b-a)$.
+For rank zero the form is already determined. For rank at least
+four apply Proposition~\ref{prop:cancel}(i) repeatedly.
+Wang's classification \cite[Theorem~1]{Wang} now identifies $M$
+with the smooth $T\#(b-a)(S^2\times S^2)$.
+\end{proof}
+
+\begin{remark}\label{rem:peng}
+There is also a consequence conditional on the recent preprint
+\cite{Peng}. Its Theorem~1.1 and Lemma~2.1 give a description for
+$\pi_1M=C_{2p}$ with $p>1$ odd. Every such nonorientable $M$ comes
+from an order-two manifold by winding-$p$ circle sum, preserving
+the normal pin type and $\ks$. The condition $w_2=w_1^2$ means that
+the stable normal bundle has $w_2=0$. Hence for an immersed $M$ the
+order-two manifold has a smooth model by the same argument as in
+Proposition~\ref{prop:nonor}. On that model the construction can be
+performed with smooth loops and a smooth identification of their
+normal disc bundles. The well-definedness on homeomorphism classes
+then gives smoothability of $M$. We keep this deduction separate
+because it uses the preprint's classification as an input.
+\end{remark}
+
+
+\section{A binary obstruction for the twisted involution}\label{sec:counter}
+
+The exceptional rank in Proposition~\ref{prop:nonor} calls for care.
+Here we exhibit a concrete even binary form for $\bar t=-t^{-1}$
+which is not extended. The argument involves an obstruction to
+lifting a matrix from an order in the Gaussian integers. For instances
+of failure of polynomial lifting over other orders see
+Grunewald--Mennicke--Vaserstein \cite{GMV}.
+
+\begin{lemma}\label{lem:gaussian}
+Let $D=\ZZ[2i]$ where $i^2=-1$. The map
+$\SL_2(\ZZ[s])\to\SL_2(D)$ given by $s\mapsto2i$ misses
+\[
+ C=\begin{pmatrix}1+2i&2\\2&1-2i\end{pmatrix}.
+\]
+In fact there are no $F,G\in\ZZ[s]$ generating the unit ideal with
+$F(2i)=1+2i$ and $G(2i)=2$.
+\end{lemma}
+\begin{proof}
+Suppose there were such polynomials. Put $Q(s)=s^2+4$.
+Then $F\equiv1+s$ and $G\equiv2$ modulo $Q$.
+Since $F(2i)$ has Gaussian norm five, $F$ is primitive, and in a
+factorization over $\ZZ[s]$ one irreducible factor $f$ has
+$|f(2i)|^2=5$. Its constant coefficient is odd since $F(0)$ is odd.
+Let $\alpha$ be a root of $f$, put $K=\mathbb Q(\alpha)$ and
+let $l$ be the leading coefficient of $f$. For
+$u=\alpha^2+4$ and $v=G(\alpha)$ we have $u,v\ne0$ and
+\begin{equation}\label{eq:norm}
+ N_{K/\mathbb Q}(u)=5/l^2,
+\end{equation}
+by taking the resultant with $Q$.
+
+We compute the quadratic Hilbert symbols $(u,v)_w$ at all places of
+$K$, using normalized additive valuations at finite places. At real
+places $u$ is positive, so all archimedean symbols are one. At any
+finite place where $\alpha$ has negative valuation,
+$u/\alpha^2=1+4/\alpha^2$ is a square by Hensel's lemma, including
+at dyadic places. At the remaining finite places $\alpha$ is integral
+and $v$ is a unit, by evaluating a Bézout identity for $F,G$.
+Above two, $\alpha$ must then be a unit, by oddness of $f(0)$.
+Adjoining $\sqrt{u}$ there is trivial or unramified, since
+$X^2-X-1/\alpha^2$ has unit discriminant and separable reduction.
+Every unit is a norm, again giving symbol one.
+
+At an odd finite place with $\alpha$ integral, the symbol is one
+if $u$ is a unit. Otherwise reduction gives $\alpha^2+4=0$ and
+$1+\alpha=0$, so this place lies over five, and $v$ reduces to two.
+As two is nonsquare over $\mathbb F_5$, the local symbol is
+$(-1)^{f_w\operatorname{ord}_w(u)}$, where $f_w$ is the residue
+degree. By \eqref{eq:norm} the sum of $f_w\operatorname{ord}_w(u)$
+over all places above five is odd. Those where $\alpha$ has
+negative valuation contribute even integers. Hence the product
+of the symbols is $-1$, contradicting Hilbert reciprocity.
+\end{proof}
+
+\begin{theorem}\label{thm:twisted}
+With $\bar t=-t^{-1}$, $s=t-t^{-1}$ and $\Delta=t+t^{-1}$, the form
+\begin{equation}\label{eq:ex}
+ A=\begin{pmatrix}-\Delta^2&1+2\Delta\\1-2\Delta&4\end{pmatrix}
+\end{equation}
+is even and unimodular but is not extended from the integers.
+It has no unimodular isotropic vector.
+\end{theorem}
+\begin{proof}
+Here $\bar\Delta=-\Delta$, $\Delta^2=s^2+4$, and the determinant
+is $-1$. Both diagonal entries are traces. A unimodular isotropic
+vector would split off the whole hyperbolic plane by the partner
+argument of Theorem~\ref{thm:binary}, using the trace criterion
+in Section~\ref{sec:three}. An extension from the integers would
+also be hyperbolic. Indeed the integral form would be even and
+unimodular of rank two, hence indefinite by its determinant modulo
+four.
+
+Use $J_A x=\Omega\bar A\bar x$ with
+$\Omega=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+If $V^*AV=\hyp$, then
+$J_A V=(\det V)^{-1}V J_{\hyp}$ by the two-by-two determinant identity.
+The norm of $\det V$ is one, so $\det V=\pm t^{2k}$.
+The two coordinate columns of the standard basis are respectively
+fixed and negated by $J_{\hyp}$. Consequently one of the columns
+of $V$, multiplied by $t^{-k}$, is fixed by $J_A$ and is unimodular.
+
+Write a fixed column as $(x,y)^T$ with $x=p+tq$, $p,q\in\ZZ[s]$.
+Conjugating the first coordinate equation yields
+\[
+ 4y=\bar x-(1-2\Delta)x=\Delta(2p+2tq-q).
+\]
+Since $\Delta$ is nonzero modulo two, cancel it in the divisibility
+by four, working modulo two twice. In the basis $1,t$ we obtain
+$q=2a,\ p=a+2b$ with $a,b\in\ZZ[s]$, and thus
+\[
+ \binom{x}{y}=
+ \begin{pmatrix}1+2t&2\\\Delta t&\Delta\end{pmatrix}\binom{a}{b}.
+\]
+If $(x,y)$ is unimodular then $a,b$ generate $\La$, hence generate
+$\ZZ[s]$ by projection to the first summand of
+$\La=\ZZ[s]\oplus t\ZZ[s]$. At $t=i$ we have $y=0$, so
+$(1+2i)a(2i)+2b(2i)$ is a Gaussian unit in $\ZZ[2i]$, necessarily
+$\pm1$. Change the column's sign to obtain $1$.
+
+Complete $(a,b)^T$ to $U\in\SL_2(\ZZ[s])$. The first entry of the
+row $(1+2i,2)U(2i)$ is one, so the row is the evaluation of a
+unimodular row $(1,h(s))$. Multiplying by $U^{-1}$ now contradicts
+Lemma~\ref{lem:gaussian}.
+\end{proof}
+
+The obstruction in Theorem~\ref{thm:twisted} is to a splitting
+argument. A counterexample to smoothability would require both
+the immersion conditions and an obstruction to every smooth model.
+Nonextension of a form alone supplies neither conclusion.
+
+
+\section{The two twisted binary classes}\label{sec:twoclasses}
+
+We show next that the obstruction just found is precisely the other
+stable class in rank two. Continue with the twisted involution and
+write $B=\ZZ[i]$, $D=\ZZ[2i]$.
+
+\begin{lemma}\label{lem:index}
+The image of $\SL_2(\ZZ[s])$ in $\SL_2(D)$ at $s=2i$ has index two.
+\end{lemma}
+\begin{proof}
+Use $T_z=\left(\begin{smallmatrix}1&z\\0&1\end{smallmatrix}\right)$,
+$S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+$T=T_1$, $P=T_i$, $U=T_{2i}$ and the matrix $C$ of
+Lemma~\ref{lem:gaussian}. We first verify that $S,T,U,C$
+generate $\SL_2(D)$. The ambient group $\SL_2(B)$ is generated
+by $S,T,P$ by Gaussian division. Set
+\[
+\begin{gathered}
+ (R_0,\dots,R_7)=(I,P,PS,PST,PSP,PSTP,PSPS,PSPSP),\\
+ L=USU^{-1},\qquad F=LS,\qquad G=T_{1+2i}ST_{1-2i}.
+\end{gathered}
+\]
+For clarity the following table gives all reductions. An entry
+$(j,A)$ in row $k$, column $X$ means $R_k X=A R_j$ and follows
+by multiplication.
+\[
+\begin{array}{c|ccc}
+k&S&T&P\\ \hline
+0&(0,S)&(0,T)&(1,I)\\
+1&(2,I)&(1,T)&(0,U)\\
+2&(1,-I)&(3,I)&(4,I)\\
+3&(3,T^{-1}C)&(2,C^{-1})&(5,I)\\
+4&(6,I)&(5,I)&(2,F)\\
+5&(5,-C^{-1}G)&(4,C^{-1})&(3,F)\\
+6&(4,-I)&(6,G)&(7,I)\\
+7&(7,FL)&(7,G)&(6,-FU^{-1})
+\end{array}
+\]
+Each column permutes the indices so the table works for inverses
+too. No $R_k$ except $R_0$ belongs to $\SL_2(D)$, as is seen
+modulo two. This proves generation.
+
+The elementary subgroup generated by $S,T,U$ lifts. Its conjugate
+by $C$ also lifts. Indeed a conjugate of $T_z$ by a determinant-one
+matrix with first column $(a,b)^T$ is
+\[
+ I+z\begin{pmatrix}-ab&a^2\\-b^2&ab\end{pmatrix}.
+\]
+Arbitrary polynomial lifts of $a,b,z$ give determinant one.
+This covers the lower elementary matrices as well by using $S$,
+which is a product of elementary matrices. Finally $C^2$ lifts to
+$\left(\begin{smallmatrix}1+2s&4\\-s^2&1-2s\end{smallmatrix}\right)$.
+Reading a word in these generators from left to right therefore
+gives a lifted element times $I$ or $C$. Lemma~\ref{lem:gaussian}
+excludes index one.
+\end{proof}
+
+
+\begin{proposition}\label{prop:twoclasses}
+There are exactly two isometry classes of even unimodular binary
+Hermitian forms for the twisted involution. They are represented by
+$\hyp$ and \eqref{eq:ex}.
+\end{proposition}
+\begin{proof}
+Let $A_0$ be any such matrix. Its determinant is $\pm1$, and
+multiplication of one basis vector by $t$ changes the sign. Take
+$\det A_0=-1$. Use the fixed module of $J_{A_0}$ as in
+Lemma~\ref{lem:free}, whose proof works for either involution.
+Let $M$ have as columns an $R$-basis of this module.
+We have $\Delta\La^2\subseteq M\La^2$ by the spanning calculation
+of that lemma. Thus $\det M$ divides $\Delta^2$, and
+$\det M=-\overline{\det M}$ by the fixed equations.
+The element $\Delta=t^{-1}(t^2+1)$ is prime. Of the divisors
+$\pm t^k\Delta^j$ for $0\le j\le2$, only $\pm\Delta$ are
+anti-invariant. Change the sign of a column to get $\det M=\Delta$.
+For fixed columns $u,v$ we have
+$h(u,v)=-\overline{\det[u,v]}$. In particular
+\begin{equation}\label{eq:skew}
+ M^* A_0 M=\Delta\Omega .
+\end{equation}
+
+At $t=i$ the matrix $M$ has rank one over the Gaussian fraction field.
+Indeed the determinant has a simple factor $\Delta$, so not all
+entries vanish there. By a determinant-one row transformation over
+$B$ put its column space on the first axis. This uses a primitive
+generator of the saturated line over the Euclidean domain $B$.
+The transformation lifts to $\SL_2(\La)$ by elementary matrices.
+Apply it to $M$ and use the corresponding inverse change of basis
+on $A_0$, preserving \eqref{eq:skew}. We have
+\[
+ M=\begin{pmatrix}a&b\\ \Delta c&\Delta d\end{pmatrix},
+ \qquad ad-bc=1.
+\]
+In particular $r=(a(i),b(i))$ is a unimodular row over $B$.
+
+Write $a=a_0+t a_1,\ b=b_0+t b_1$ with coefficients in $R$.
+From \eqref{eq:skew} the last norm in the ambient basis is
+\[
+ \frac{\bar b a-\bar a b}{\Delta}=b_0a_1-b_1a_0.
+\]
+It vanishes modulo $\mathfrak m$ by evenness. Thus modulo two in
+$B$ the two entries of $r$ are linearly dependent over $\mathbb F_2$
+in the basis $1,i$, since $s$ evaluates to $2i$. At least one entry
+is a unit modulo two, and the only units there are $1,i$.
+After multiplying the row by a Gaussian unit, we have $r\in D^2$.
+The row is unimodular over $D$ as well, by lying over for the
+integral extension $D\subset B$.
+
+We explain why the orbit of this row under right multiplication
+by $\SL_2(R)$, evaluated at $2i$, suffices to bound the number of
+classes. Use $M$ as a rational basis, so the form is
+$\Delta\Omega$ and the full lattice in those coordinates is
+\[
+ M^{-1}\La^2
+ =\bigl\{z/\Delta:z\in\La^2,\quad r z(i)=0\bigr\}.
+\]
+This follows from the adjugate formula and reduction modulo $\Delta$.
+Multiplying $r$ by a Gaussian unit does not change the lattice.
+Each $U\in\SL_2(R)$ preserves $\Delta\Omega$ and takes the lattice
+for $rU(2i)$ to the lattice for $r$. All unimodular rows over $D$
+are first rows of $\SL_2(D)$, hence there are at most two orbits
+by Lemma~\ref{lem:index}. Theorem~\ref{thm:twisted} distinguishes
+two classes, proving the claim.
+\end{proof}
+
+
+\begin{lemma}\label{lem:eight}
+For the twisted involution, the form of \eqref{eq:ex} represents
+the nonzero class in $L_4(\ZZ^-)\cong\ZZ/2$, the quadratic surgery
+group of the infinite cyclic group with nontrivial orientation
+character. In particular it is not stably hyperbolic.
+\end{lemma}
+\begin{proof}
+We split three hyperbolic planes from the constant $E_8$ form over
+$\La$ explicitly. Take eight orthogonal vectors $r_0,\ldots,r_7$
+of square two. Let $\mathcal C\subset\mathbb F_2^8$ be the kernel of
+the $4\times8$ matrix with columns $h_j=(1,j_0,j_1,j_2)^T$,
+where $j=j_0+2j_1+4j_2$. The four rows have weights eight or four,
+are independent and pairwise orthogonal modulo two. Thus they span
+$\mathcal C$, and each nonzero codeword has weight four or eight
+by evaluation of affine linear functions. Define
+\[
+ L=\left\{\frac12\sum_{j=0}^7 n_j r_j:
+   n_j\in\ZZ,\quad (n_j\bmod2)_j\in\mathcal C\right\}.
+\]
+It is an even integral lattice by the weight and orthogonality
+conditions. Its index over the original orthogonal lattice is $16$,
+so its determinant is $2^8/16^2=1$. It is a model of $E_8$.
+
+In $L\otimes\La$ take the three columns
+\[
+ r_0+t r_1,\qquad r_2+t r_4,\qquad r_3+t r_6 .
+\]
+They are mutually orthogonal and isotropic since $t\bar t=-1$.
+Their span is a free direct summand. To see this, reduce at any
+maximal ideal. In odd characteristic the $r_j$ form a basis, so the
+claim follows from the disjoint supports. In characteristic two
+the span of their reductions in $L/2L$ is identified with
+$\mathbb F_2^4$ by $r_j\mapsto h_j$, since precisely $\mathcal C$
+is killed. This identification extends to each residue field.
+Writing $t$ for its nonzero residue, the three columns become
+\[
+ \begin{pmatrix}
+  1+t&1+t&1+t\\
+  t&0&1\\
+  0&1&1+t\\
+  0&t&t
+ \end{pmatrix}.
+\]
+Rows $1,2,4$ have determinant $t(1+t)$, and at $t=1$ rows $2,3,4$
+have determinant one. Thus the maximal minors generate the unit
+ideal, which proves the direct summand assertion.
+
+By unimodularity choose three dual partners. Since the form is even,
+the partners' Gram block can be killed by adding combinations of the
+three isotropic columns, as in Section~\ref{sec:three}.
+This splits off $\hyp^{\perp3}$, leaving an even free rank-two
+complement by Lemma~\ref{lem:laurentfree}.
+
+The class of the constant $E_8$ is nonzero. For instance, on
+$T\#E_8^{\mathrm{top}}$, with $T$ the twisted sphere bundle of
+Proposition~\ref{prop:nonor} and $E_8^{\mathrm{top}}$ the simply
+connected closed manifold of form $E_8$, the equivariant form is
+the constant $E_8$. The universal cover is spin and $\ks=1$ by
+additivity and the spin signature formula. Wang's Theorem~2(2)
+\cite{Wang} identifies this number with the surgery class.
+There is no ambiguity in using even Hermitian forms here. A quadratic
+refinement is unique since every anti-invariant Laurent polynomial
+is $z-\bar z$, by comparing opposite coefficients.
+The rank-two complement is therefore not hyperbolic. By
+Proposition~\ref{prop:twoclasses} it is \eqref{eq:ex}, as claimed.
+\end{proof}
+
+\begin{theorem}\label{thm:twistedsmooth}
+Every closed connected nonorientable topological four-manifold with
+infinite cyclic fundamental group immersing in $\RR^5$ is homeomorphic
+to $T\# h(S^2\times S^2)$ for $2h=\chi(M)$. In particular it is
+smoothable.
+\end{theorem}
+\begin{proof}
+Only $\chi(M)=2$ remains after Proposition~\ref{prop:nonor}.
+The equivariant form is then even of rank two and stably hyperbolic.
+By Proposition~\ref{prop:twoclasses} and Lemma~\ref{lem:eight}
+it is $\hyp$. Apply Wang's Theorem~1 as before.
+\end{proof}
+
+Taken together, these results exclude orientable manifolds with
+cyclic fundamental group and nonorientable manifolds with infinite
+cyclic fundamental group as sources of a counterexample
+to the immersion question. We have used neither a classification
+for unrestricted fundamental groups nor any passage from stable
+smoothability to smoothability without a separate argument.
+
+\begin{thebibliography}{FNOP}
+\bibitem[An]{Ancel}
+F.~D. Ancel, \href{https://doi.org/10.1016/0166-8641(86)90047-7}
+{Resolving wild embeddings of codimension-one manifolds in manifolds
+of dimensions greater than 3}, Topology Appl. (1986).
+
+\bibitem[CCV]{CCV}
+M.~\v{C}adek, M.~C. Crabb and J.~Van\v{z}ura,
+\href{https://arxiv.org/abs/0710.0734}{Obstruction theory on
+8-manifolds}, arXiv:0710.0734.
+
+\bibitem[Co]{Conway}
+A.~Conway, \href{https://arxiv.org/abs/2609.06544}{Unknotting
+orientable surfaces}, preprint, arXiv:2609.06544 (2026).
+
+\bibitem[FQ]{FQ}
+M.~H. Freedman and F.~Quinn, \emph{Topology of 4-manifolds},
+Princeton Math. Series 39 (1990).
+\href{https://archive.mpim-bonn.mpg.de/id/eprint/4789/2/FreedmanQuinn-TopologyOf4Manifolds-Reformatted2013.pdf}
+{Reformatted edition} (2013), pp.~124 and 184.
+
+\bibitem[FNOP]{FNOP}
+S.~Friedl, M.~Nagel, P.~Orson and M.~Powell,
+\href{https://nyjm.albany.edu/m/2025/6v.pdf}{The foundations of
+four-manifold theory in the topological category},
+New York J. Math. Monographs \textbf{6} (2025), 1--152.
+
+\bibitem[GMV]{GMV}
+F.~Grunewald, J.~Mennicke and L.~Vaserstein,
+\href{https://doi.org/10.1007/BF02773676}
+{On the groups $\SL_2(\ZZ[x])$ and $\SL_2(k[x,y])$},
+Israel J. Math. \textbf{86} (1994), 157--193.
+
+\bibitem[HKT]{HKT}
+I.~Hambleton, M.~Kreck and P.~Teichner,
+\href{https://math.berkeley.edu/~teichner/Papers/nonoriented.pdf}
+{Nonorientable 4-manifolds with fundamental group of order 2},
+Trans. Amer. Math. Soc. \textbf{344} (1994), 649--665.
+
+\bibitem[HT]{HT}
+I.~Hambleton and P.~Teichner,
+\href{https://math.berkeley.edu/~teichner/Papers/form.pdf}
+{A non-extended hermitian form over $\ZZ[\ZZ]$},
+Manuscripta Math. \textbf{93} (1997), 435--442.
+
+\bibitem[Pe]{Peng}
+X.~Peng, \href{https://hexagonmath.org/pdf/2612.02937v1}
+{Nonorientable four-manifolds with cyclic fundamental group of order
+two modulo four}, Hexagon preprint 2612.02937v1 (2026).
+
+\bibitem[Ph]{Phillips}
+A.~Phillips, Submersions of open manifolds, Topology \textbf{6}
+(1967), 171--206.
+
+\bibitem[Wa]{Wang}
+Z.~Wang, \href{https://web.math.ucsb.edu/~zhenghwa/data/research/pub/nonorien-95.pdf}
+{Classification of closed nonorientable 4-manifolds with infinite
+cyclic fundamental group}, Math. Res. Lett. \textbf{2} (1995), 339--344.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,69 @@
+\section{Finite evaluation and scope}\label{sec:checks}
+The following computations complete the proof of
+Theorem~\ref{thm:images}. The two programs use different forward
+computations and different union procedures. They share the
+mathematical separation argument and the block types. Neither uses
+a fixed experimental height as a stopping criterion.
+\begin{table}[ht]
+\centering\small
+\caption{Representative lists before identifying images and measures.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Program & Rank one & Two & Three & Four\\
+\midrule
+\file{partition.py} & 1 & 46 & 1,912 & 82,191\\
+\file{intersection.py} & 4 & 188 & 8,828 & 414,538\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{First computation.}
+Order equal-exponent blocks by type and normalize the first line,
+if present, by a unit. Recover the four unit multiples for counting
+images. The evaluator \file{dyadic.py} combines images two at a time
+by adding their square-class tails. Contributions of relative order
+at least three leave the leading class unchanged. For closer pairs
+the two-term minimum rule is exact. Use the representatives through
+10 and partition the union by coordinates.
+
+\emph{Second computation.}
+Use all units, with the gap threshold increased to 10, so the
+representatives run through 11. For each possible least order $M$
+from zero to one more than the largest exponent, compute each
+block's residues modulo eight after division by $2^M$, retaining
+only integral results. The line and $E$ move in steps of two
+from their first available order, and $H$ moves in steps of one.
+Record in the sum whether at least one term was odd after division.
+For sums satisfying this condition, test the five possible offsets
+of Section~\ref{sec:series}. Use inclusion-exclusion on products
+and take the digits of $3d$ directly for the measure series.
+
+Both programs give the same numerators for the stated denominators.
+The data in \file{series.json} comprise 24 rational functions,
+including separate ternary series for isotropy and anisotropy over
+$\Qt$. The array \file{numerator} starts at degree zero. The integer
+\file{power} is the exponent of $1-t^2$. The eight unrestricted or
+primitive image results in the theorem are obtained by choosing
+\file{image/all} for each rank and scope.
+
+For a further check, the entries of the measure series are compared
+with the hand calculations by clearing denominators in $\Z[t]$.
+An enumeration through height 12 uses an absolute exponent bound
+in place of marked gaps. If $h(d)\le H$ with $H\ge1$, the denominator
+of $6d$ divides $2^{H-1}$. Reversing at most seven binary carries
+in \eqref{eq:mass} bounds every finite table entry by $H+6$.
+The exponent truncation in \cite[\S4]{CY} therefore permits
+exponents at most $H+10$. For rank four one can instead compute
+the image of a ternary form modulo a power of two. Removing the
+last block after truncation shows that the power needed has exponent
+at most $H+10$. In ranks three and four the primitive measures
+through height 12 agree individually with the explicit formulas,
+giving 182 and 219 fractions respectively.
+
+\subsection*{Reproduction and acknowledgment}
+Run \file{python -B verify.py} from the supplement directory using
+Python 3.10 or later with assertions enabled and the companion
+directory in place. The formal checks in \cite{CY} do not include
+the series computed here. OpenAI Codex (\file{gpt-6.3-astra}) assisted
+extensively with the arguments, programs, verification and writing.
+This supplement is a local manuscript for review.

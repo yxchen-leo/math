@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A non-Baire space of bounded forward flows, including the strong C¹ topology",
+      "bytes": 37858,
+      "sha256": "91db4bf3fd33cb5bb493cb82ac787e9fe7835021510ae328bb16c0a8f33bbcc8"
+    }
+  ],
+  "index": "8fbe07e503a8c60dcd6115c4c98ee657e191c9bb7530546eed8ab850cf19d362",
+  "computation": {
+    "files": {
+      "paperC1/figures.py": "8a697573185c12630a974651e49dae2617a1caaa63b17adcfea67735a0918e6e"
+    },
+    "packed": {}
+  },
+  "guide": "126b4aa2d4dd293122b573d85b0e49959ea983d91278827e97588bd079d76c81"
+}

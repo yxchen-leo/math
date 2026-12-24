@@ -1,0 +1,45 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Exponential decay of the normalized theta sum for random sign matrices",
+      "bytes": 10249,
+      "sha256": "f9895f80d0cf42f7f31ca1017f791c5fa66845f5e317fe957fe4e589a42b6d6b"
+    },
+    {
+      "file": "02.md",
+      "title": "MO248014　随机符号矩阵的 theta 不等式",
+      "bytes": 4041,
+      "sha256": "1b3ef91274d10008eced8d0015b9490f6f343bffc261224f8c9f1c2f34971000"
+    }
+  ],
+  "index": "834cd88e408c1025a56c372c603b835c97002903ff22286bf53c4950dc9a6a6b",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "96398d95dd819d764905d0d7ebcce7b74024d0259befa28e89e15aedd60ea4ff",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 58709,
+    "imports": [
+      "OMAStatements.S_mo_248014"
+    ],
+    "tooling": [],
+    "credits": [
+      "damred",
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "9e8817e5bb395b85766ced3c1efb5757e560a10bd8d48bd765e8e78f1349f892",
+      "lean/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lean/NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/proofs/mo-248014.lean": "2b7d7638710d1914308d7c8476dd6de3b30ce02c59d2b89be06503c932efe635"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/finite.py": "b9f8e7705b0ff5f94031d9b48cced5be737f91d124dd5bab175b6a9ed1471e24"
+    },
+    "packed": {}
+  },
+  "guide": "bb238c32d7212adeb9a5539fd1ff03eabf237fb7c44906b35ecabd3575653b9f"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "weighted-bernoulli-entropy",
+  "title": "加权伯努利和的熵何时严格凹？",
+  "short_title": "Concavity of weighted Bernoulli entropy",
+  "area": "InformationTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For independent Bernoulli variables with a common parameter, the entropy of a positively weighted sum is strictly concave for up to nine summands. The result also holds for any number of summands when each output has at most four representations.",
+  "summary_zh": "独立同分布伯努利变量的正权和在至多九项时，熵关于公共参数严格凹。若每个输出至多有四种表示，项数可任意。",
+  "coverage": "有限分类和区间算术用于部分情形。任意项数、任意正权的完整凹性问题仍开放。",
+  "references": {
+    "problem": "MO 514729"
+  },
+  "byline": "unlisted",
+  "credit": "OpenAI Codex · 研究工作稿",
+  "source": {
+    "local_paper": "preprints/weighted-bernoulli-entropy/paper.pdf",
+    "local_source": "preprints/weighted-bernoulli-entropy/tex/Entropy.tex",
+    "pages": 27,
+    "paper_sha256": "b1c371857358111245f6263f51d1817b22571a72f420e76628c3cf4ff51931f1",
+    "materials": "preprints/weighted-bernoulli-entropy/materials.json"
+  }
+}

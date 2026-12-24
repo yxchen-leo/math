@@ -1,0 +1,43 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "八条三元边至少跨十一点时的上界",
+      "bytes": 13867,
+      "sha256": "91748f8cb7a5b92f3173a28b3818dce40faec4a6070dce5eaceec91b5daff47d"
+    },
+    {
+      "file": "02.md",
+      "title": "Finite upper bound for (10,8)-free triple systems",
+      "bytes": 4140,
+      "sha256": "6ac116571a1e36252507b7981075a593b05c8dc14631c9312cdef1c86d0da84b"
+    }
+  ],
+  "index": "765c8a94071e545da0478cb50dac5d2698aad5446f15caa6c47a5e08fc800d6f",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f82f352d1c84c87a51bae08a725c79ea6fd740b503e024d1b1c9f91a13604800",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 50993,
+    "imports": [
+      "OMAReductions.R_arxiv_2506_01739_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "ALIASES.txt": "90ad5c680d6e8debbb27b4263608c53fd6335d326683bb64267e5206a8575f50",
+      "INDEX.txt": "270f9aa5ef14a178fdc9a1557d7908c5d3a0e71ab3d5c99e26e4b5a9aa527f3b",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "record/proofs/arxiv-2506.01739.R1.H2.lean": "fe219e1ed8070e0f06fbf5e774b6f455bf742eb104cf63fc8c7b92b5a06a71ee",
+      "second-order/SecondOrder.lean": "b54e71685ce4f976d2b0b382f98d0f074b35e6ca87c87ba5c916b9044fe3aec4",
+      "submission/proofs/arxiv-2506.01739.R1.H2.lean": "fe219e1ed8070e0f06fbf5e774b6f455bf742eb104cf63fc8c7b92b5a06a71ee"
+    }
+  },
+  "guide": "ba9f08951f6a8858e0942e018f2ff1d9de5e95facdaf2b1eb6f2c00f302c058b"
+}

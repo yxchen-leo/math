@@ -1,0 +1,34 @@
+{
+  "slug": "oeis-a194697-dyadic-rows",
+  "title": "The first contact of two growing corners and integral ranks of absorbing Pascal walks",
+  "short_title": "The first contact of two growing corners",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "In the stated lattice model, for k ≥ 2 the increments after stage 2ᵏ agree with twice the single-corner increments for exactly the first ⌊(2ᵏ + 4)/3⌋ offsets.",
+  "summary_zh": "在所列格点模型中，k ≥ 2 时，阶段 2ᵏ 之后的增量恰好在前 ⌊(2ᵏ + 4)/3⌋ 个偏移量上等于单角增量的两倍，并可算出首次损失。",
+  "coverage": "全局输入来自 A194443 的二进计数定理。关联的合并 PR 核验边界子条件，独立稿另给出一般转移引理。",
+  "references": {
+    "problem": "OEIS A194697 · OEIS A194443",
+    "pull_requests": [
+      347941
+    ],
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "f77653c7565af3081d5e2f1bde122deea03a0af9",
+        "branch": "codex/research-oeis-a194697"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a194697-dyadic-rows/paper.pdf",
+    "local_source": "preprints/oeis-a194697-dyadic-rows/tex/main.tex",
+    "pages": 11,
+    "paper_sha256": "da1a16c6d6cd094084a4c2af8dbf3bfb963e415d870b4bda1cb0c5dfd31d8af9",
+    "materials": "preprints/oeis-a194697-dyadic-rows/materials.json"
+  }
+}

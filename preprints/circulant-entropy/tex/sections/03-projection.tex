@@ -1,0 +1,127 @@
+\section{A projection associated with a signed shift}\label{s:projection}
+It remains to prove \eqref{e:target} for $\log n>250$.
+We project the first $22m$ correlations onto $m$ integer coordinates.
+The advantage of this projection is that we can express the
+coefficients in the Fourier integral by multiplication modulo $z^m+1$.
+
+For now, let $m\ge2$ be a power of two with $22m\le s$ and $24m\le n$.
+Put $r=\fl{n/(24m)}$. Identify $\R^m$ with the ring
+$\R[z]/(z^m+1)$ in the monomial basis and write $T_y$ for
+multiplication by $y$. For $S=128$ consider the lattice
+\begin{equation}\label{e:lattice}
+ \Latt_y=\{(a/S,S(b-T_y a))\ :\ a,b\in\Z^m\}\ \subset\ \R^{2m}.
+\end{equation}
+It has covolume one by the block triangular form of the defining map.
+For a lattice $\Latt$ put
+$\rho(\Latt)=\sum_{x\in\Latt}\ee^{-\pi\norm{x}^2}$, using the Euclidean norm.
+We write $\abs{A}$ for Lebesgue measure when $A$ is a measurable subset of Euclidean space.
+
+We bound the collision probability by the contribution of $r$
+groups of bits and the volume of the frequencies at which the
+lattice has large Gaussian mass.
+
+\begin{proposition}\label{p:projection}
+Let $m\ge2$ be a power of two, $22m\le s$ and $24m\le n$. Then for $r=\fl{n/(24m)}$,
+\begin{equation}\label{e:project}
+ \cc_s\le \ee^{-2mr}
+ +\abs{\{y\in[0,1)^m:\rho(\Latt_y)>\ee^m\}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first express the collision bound as an integral. We then
+select the input bits to average in each group and prove a
+uniform bound for one such average.
+
+\noindent\textbf{Step 1. The projection.}
+Denote the $i$th correlation by $Y_i^*$, starting at $i=0$. We retain only the integer vector with coordinates
+\[
+ Z_d=\sum_{\ell=0}^{10}2^\ell
+       (Y^*_{(2\ell+1)m+d}-Y^*_{2\ell m+d}),\qquad 0\le d<m.
+\]
+Equal outputs give equal vectors for this projection. Write $e(t)=\ee^{2\pi\ii t}$ and
+$y\cdot Z=\sum_j X_j\sum_k w_{jk}V_k$.
+Let $u$ be the representative of $k-j$ in $\{0,\ldots,n-1\}$ modulo $n$. Then
+\[
+ w_{jk}=
+ \begin{cases}
+ (2\epsilon-1)2^\ell y_d,& u=(2\ell+\epsilon)m+d,\\
+ 0,& u\ge22m ,
+ \end{cases}
+\]
+where $0\le\ell\le10$, $0\le d<m$ and $\epsilon\in\{0,1\}$.
+By character orthogonality and independence,
+\begin{equation}\label{e:torus}
+ \cc_s\le\int_{[0,1)^m}\E_V\abs{\E_X e(y\cdot Z)}^2\dd y,\qquad
+ \abs{\E_X e(y\cdot Z)}^2
+ =\prod_{j=0}^{n-1}\left|\frac{1+e(\sum_k w_{jk}V_k)}{2}\right|^2.
+\end{equation}
+
+\smallskip
+\noindent\textbf{Step 2. Selection of the bits.}
+For $0\le g<r$ put $o_g=24mg$. In group $g$ select the indices
+\begin{align*}
+ j&=o_g+2m(5-p)+i &&\text{in }X,\\
+ k&=o_g+2m(5+q)+m+i' &&\text{in }V,
+\end{align*}
+where $0\le p,q\le5$ and $0\le i,i'<m$. For such a pair,
+$k-j=2m(p+q)+m+i'-i$, so
+\[
+ w_{jk}=2^{p+q}(T_y)_{i'i}.
+\]
+Indeed, $(T_y)_{i'i}=y_{i'-i}$ for $i'\ge i$ and $-y_{m+i'-i}$ for $i'<i$.
+For a selected index $j$ of $X$ in a later group and a selected
+index $k$ of $V$ in an earlier one we have $w_{jk}=0$.
+Indeed, $k<j$ and
+\[
+ n+k-j\ge n-24m(r-1)+11m-(11m-1)>22m.
+\]
+
+Dropping the factors with unselected $X$ indices in
+\eqref{e:torus} can only increase the product. We average over
+the selected $V$ bits in the order $g=0,1,\ldots,r-1$. At step $g$
+we hold all other $V$ bits fixed. Since $w_{jk}=0$ for the
+cross-group pairs just considered, the factors for later groups are
+constant during this average.
+
+Within group $g$, combine the six selected $X$ bits at each $i$
+using weights $2^p$ and the six selected $V$ bits at each $i'$
+using weights $2^q$. The two selections give independent uniform
+vectors $a,b$ in $\bx=\{0,\ldots,63\}^m$. Their contribution to
+the phase is $b\cdot T_y a$. The fixed $V$ bits contribute a
+function of $a$ to the phase. Thus the average for group $g$ is
+\begin{equation}\label{e:block}
+ 64^{-3m}\sum_{b\in\bx}
+ \left|\sum_{a\in\bx} f(a)e(b\cdot T_y a)\right|^2,
+\end{equation}
+where $f(a)$ is the exponential of the fixed part of the phase,
+so $\abs{f(a)}=1$. The other $V$ bits enter only through $f$.
+
+\smallskip
+\noindent\textbf{Step 3. A uniform bound.}
+We subtract $32$ from each coordinate of $b$ and absorb the resulting phase into $f$. On this centered box,
+$1\le\ee^{m/4}\exp(-\pi\norm b^2/S^2)$, since $\pi/16<1/4$.
+We use this majorant to extend the sum over $b$ to $\Z^m$.
+After expanding the square we use the Gaussian Fourier series identity
+\[
+ \sum_{b\in\Z^m}\ee^{-\pi\norm b^2/S^2} e(b\cdot x)
+ =S^m\sum_{k\in\Z^m}\ee^{-\pi S^2\norm{x-k}^2}.
+\]
+This follows by computing the Fourier coefficients of the periodized Gaussian. Its right side is nonnegative, so we may bound the phase factors $f(a)\overline{f(a')}$ by one in absolute value. The number of pairs with $a-a'=d$ is
+\[
+ \prod_i (64-\abs{d_i})_+\ \le\
+ 64^m\ee^{-\pi\norm d^2/S^2},
+\]
+since $1-u\le\ee^{-u}$ and $\pi d_i^2/S^2\le |d_i|/64$ for $|d_i|\le64$.
+Consequently \eqref{e:block} is at most
+\[
+ \left(\frac{\ee^{1/4}S}{64^2}\right)^m
+ \sum_{d,k\in\Z^m}\exp\left(-\pi\left(
+ \norm d^2/S^2+S^2\norm{k-T_y d}^2\right)\right)
+ =\left(\frac{\ee^{1/4}}{32}\right)^m\rho(\Latt_y).
+\]
+If $\rho(\Latt_y)\le\ee^m$, this is at most $\ee^{-2m}$ since $\ee^{13/4}<32$.
+The bound is uniform in the other bits. Iteration over the $r$
+groups gives $\ee^{-2mr}$ off the exceptional set. On that set
+we use the bound one in \eqref{e:torus}, giving \eqref{e:project}.
+\end{proof}

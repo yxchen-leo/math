@@ -1,0 +1,25 @@
+{
+  "slug": "linear-bound-arithmetic-marks",
+  "title": "A linear lower bound for distinct arithmetic marks",
+  "short_title": "A linear lower bound for distinct arithmetic marks",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For the specified positive integer recurrences with H₀ ≤ H₂ₖ, write C = B(B+2) and let M count distinct marks among the first 2k+1. Then k ≤ 4(C²−1)(M−1), without a periodicity assumption.",
+  "summary_zh": "在文中的正整数递推条件下只比较端点 H₀ ≤ H₂ₖ。令 C = B(B+2)，M 为前 2k+1 个标记的不同值个数，则 k ≤ 4(C²−1)(M−1)。",
+  "coverage": "结论用于带时变权重的递推，无需周期性或全局最小点。应用到 A351871 的计数步骤与最终周期性问题分开。",
+  "references": {
+    "problem": "Weighted recurrence · application to OEIS A351871"
+  },
+  "byline": "unlisted",
+  "related": [
+    "oeis-a351871-orbit-shifts",
+    "tree-spectra-and-heights"
+  ],
+  "source": {
+    "local_paper": "preprints/linear-bound-arithmetic-marks/notes/01.md",
+    "materials": "preprints/linear-bound-arithmetic-marks/materials.json"
+  }
+}

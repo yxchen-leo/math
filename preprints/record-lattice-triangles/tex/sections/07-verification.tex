@@ -1,0 +1,230 @@
+\section{Reproducibility and scope}\label{sec:verification}
+
+The \href{https://github.com/yxchen-leo/record-lattice-triangles}{companion repository}
+contains the programs used in Sections~\ref{sec:comparison}
+and~\ref{sec:finite}, the proof in Lean~4.35.0 and independent
+checks of the counts. We first give a closed expression for the
+isosceles term, then describe how the formal proof deals with the
+rotations and the finite range.
+
+\subsection{An exact isosceles correction}\label{subsec:exactiso}
+Let $I(n)$ count the isosceles classes. For every $n\ge1$ one has
+\begin{equation}\label{eq:isoproduct}
+ I(n)+1=\prod_{p^e\parallel n}
+ \begin{cases}
+  e+1,&p\equiv3\pmod4,\\
+  2e+1,&p\not\equiv3\pmod4 .
+ \end{cases}
+\end{equation}
+As in the proof of \eqref{eq:iso}, the squared base and squared
+altitude are $4i$ and $j$, where $ij=n^2$. Write $t=\gcd(i,j)$, $i=ta^2$ and $j=tb^2$, with
+$\gcd(a,b)=1$. An integral vector with squared length $4i$ has even
+coordinates, so its half gives a representation of $i$ as a sum of
+two squares. Also $j=1$ is impossible since the resulting base of
+length $2n$ exceeds the diagonal of the box.
+
+Conversely, suppose $i$ is a proper divisor of $n^2$ and is a sum of
+two squares. The same holds for $t$, by the parity of the exponents
+at primes congruent to $3$ modulo $4$. Choose $z=x+\mathrm{i}y$ with
+$x,y\ge0$ and $x^2+y^2=t$. The three vertices $-az,az,\mathrm{i}bz$
+give area $abt=n$. Each coordinate difference along either equal
+side is at most $ab(x+y)\le abt$. Along the base it is at most
+$2a\max(x,y)$. If $b\ge2$ this is at most $abt$. If $b=1$, then
+$t=j\ge2$, so $2\max(x,y)\le x^2+y^2$ and the same bound holds.
+Translation puts the triangle in the box. Its squared sides are
+$4i,i+j,i+j$, so different $i$ give different classes. Including
+the omitted divisor $n^2$ and counting the permitted exponents in
+a divisor of $n^2$ gives \eqref{eq:isoproduct}.
+
+\subsection{Independent counts through 666}
+We compute $M(n)$ by \eqref{eq:M} and $H(2n)$ by \eqref{eq:H}.
+As an independent check of \eqref{eq:isoproduct}, the program also
+tests the actual vectors of norm $t$ in the preceding construction.
+For each $ij=n^2$ it counts $i$ once if some such $z$ satisfies
+\[
+ \begin{cases}
+  \boxn{2az}\le n & \text{if }4i\ge i+j,\\
+  \boxn{(a+\mathrm{i}b)z}\le n & \text{if }4i<i+j.
+ \end{cases}
+\]
+The second test suffices for either equal side by conjugation. These
+are the longest-edge tests of Lemma~\ref{lem:box} for $n\ge3$.
+
+For $3\le n\le666$ we compute
+$T(n)=(M(n)-H(2n)+1+I(n))/2$. The first two rows of the same
+calculation give $(M,H,I)=(2,3,0)$ and $(8,7,2)$, respectively.
+Direct enumeration as in Proposition~\ref{prop:sieve} gives
+$T(1)=0$ and $T(2)=2$, in agreement with these rows. The determinant
+enumeration and the rotation count agree on the isosceles, oriented
+and ordinary counts throughout this range. All $666$ positive values
+of $T(n)$ agree with Huber's table \cite{huberT}. The proof of
+Theorem~\ref{thm:compare} uses no externally supplied counts.
+
+\subsection{The formal comparison}\label{subsec:formal}
+The Lean proof starts with triples of points in the grid. Their sorted
+squared lengths determine the class. To count marks it uses ordered
+lengths instead. For vectors $v,w$ of determinant $D=2n$, normalize
+$w$ modulo $v$ by requiring
+$0\le v\cdot w<|v|^2$. The label of the pair is
+\[
+ (\ell_1,\ell_2,\ell_3)=(|v|^2,|w|^2,|v-w|^2).
+\]
+Among the labels with $\boxn v\le n$, those satisfying
+$\ell_2\le\ell_1$ and $\ell_3<\ell_1$ count the oriented classes.
+The strict inequality resolves a tie at the longest side. Counting
+the complementary labels without the box restriction gives $H(D)$.
+For $n\ge3$ the only label lost from this complement on imposing
+the restriction is $(D^2,1,D^2+1)$. This gives \eqref{eq:exact}
+directly in terms of labels.
+
+The factor removed from both Gaussian coordinates consists of their
+common split prime factors with multiplicity. After division, two
+reduced pairs with the same label differ by a unit. The formal count
+keeps the four unit multiples until the last step. In particular,
+the rotation in \eqref{eq:M} is retained in every summand. Using the
+areas $A(f)$ from Definition~\ref{def:squares}, the proof obtains
+Proposition~\ref{prop:estimate}. For $w(n)=W(2n)/\zeta(2)$ it gives
+\[
+  w(n)\ge9/10,\qquad
+  |2T(n)-n^2w(n)|\le \max(5\,000\,000,n)^2/40\qquad(n\ge3).
+\]
+For $n=bsv$ and $m=bkv$ with $b,s,v,k>0$,
+$u\in\{2,3,4,6,8,16\}$, $u\mid k$ and $\gcd(u,n)=1$, Lean proves
+\[
+ w(n)s\sigma_1(2bu)\le w(m)u\sigma_1(2bs).
+\]
+For every $n\ge5\,000\,000$ with $6\nmid n$, the integer replacement
+supplies such a factorization with $0<k<s$, $6\mid bkv$ and
+$50k^2\sigma_1(2bu)\ge53su\,\sigma_1(2bs)$. These estimates give
+the strict inequality as in Section~\ref{sec:comparison}.
+
+\subsection{The kernel check of the finite range}\label{subsec:kernel}
+The proof of Section~\ref{sec:finite} uses two polygons and four
+direct comparisons. The Lean proof uses a third polygon, as in
+\cite{second}, and compares arithmetic bounds throughout.
+For $13\mid n$, the analogue of Lemma~\ref{lem:intersection} with
+$3+2\mathrm{i}$ gives $h_{13}(x,y)=\max(3x+2y,2x+3y)$.
+Define $P_{13}$ and $C_{13}$ by the same rules as in
+\eqref{eq:finiteC}. Let $d(n)$ be $5$ if $5\mid n$, $13$ if
+$5\nmid n$ and $13\mid n$, and $1$ otherwise. Put
+\[
+ U_*(n)=
+ \begin{cases}
+  C_1(n),&d(n)=1,\\
+  C_1(n)-C_{d(n)}(n),&d(n)>1 .
+ \end{cases}
+\]
+Then $M(n)\le U_*(n)$, with equality when $S(2n)=d(n)$. Indeed,
+if the split part is the chosen prime, every identification beyond
+unit multiples exchanges that prime with its conjugate. Each such
+exchange with both marks in the box is counted once by the
+subtracted term.
+
+For every $106\le n\le5\,000\,000$ with $6\nmid n$, the formal
+sieve finds a multiple $m$ of six with $3\le m<n$,
+$S(2m)=d(m)$ and
+\begin{equation}\label{eq:formalsieve}
+ U_*(n)+\tau(n^2)-H(2n)<U_*(m)-H(2m).
+\end{equation}
+Together with \eqref{eq:exact} and \eqref{eq:iso} this suffices.
+The product \eqref{eq:isoproduct} also gives the comparison with
+the exact isosceles correction at both indices.
+
+Here is how the kernel checks the range without listing the
+$4\,166\,579$ individual comparisons. Let $Q_p(t)$ count all
+integer pairs in the definition of $P_p(t)$ before the coprimality
+test. Write $(a,b)=(1,0),(2,1),(3,2)$ for $p=1,5,13$, respectively,
+and put $s=a+b$, $q=as$. Removing the row $y=0$ and then the
+column $x=1$, and translating the rest by $(-1,-1)$, gives
+\[
+ Q_p(t+s)-Q_p(t)=\floor{(t+s)/a}+\floor{t/a}+1.
+\]
+Iterating $a$ times shows that $qQ_p(t)-t^2-t$ is periodic of
+period $q$. Its absolute value is bounded on the first period by
+$c_p=0,2,12$, respectively. The identity
+\[
+ Q_p(t)=\sum_{j=1}^t P_p(\floor{t/j})
+\]
+checks the $3\,075$ entries for $0\le t\le1024$. For larger $t$
+up to $5\,000\,000$, M\"obius inversion gives
+\[
+ \left|qP_p(t)-t^2/\zeta(2)\right|\le (18+c_p)t .
+\]
+Indeed $|\floor{x}^2+\floor{x}-x^2|\le x$ for $x\ge0$.
+The rounding errors cost at most $t(1+\log t)$, the periodic
+terms at most $c_pt$, and the tail at most $t$. The proof uses
+$607/1000\le1/\zeta(2)\le609/1000$ to evaluate integer bounds.
+
+Divide $(96,5\,000\,000]$ into $535$ consecutive intervals $(m,B]$.
+For each one, the kernel checks the conditions on $m$ and a lower
+bound $L\le U_*(m)-\sigma_1(2m)$. Since
+$\tau(n^2)\le H(2n)$ and $H(2m)\le\sigma_1(2m)$, it suffices
+to show $U_*(n)<L$. To check many indices at once, use
+\[
+ 2000 C_1(n)\le630 n\sigma_1(2n)+3000 n\tau(2n),
+\]
+obtained by summing $1000P_1(t)\le630t^2+1500t$ over the divisors
+in \eqref{eq:finiteC}. At a node write $n=bv$, with every prime
+factor of $v$ at least $k\ge2$. If $\floor{B/b}<k^{r+1}$ then $v$
+has at most $r$ prime factors with multiplicity. Hence
+$\sigma_1(v)\le v(1+1/k)^r$ and $\tau(v)\le2^r$. Apply
+submultiplicativity to $2n=(2b)v$ and use $n\le b\floor{B/b}$.
+When $5\mid b$, the terms with $g=1,2$ in $C_5(n)$ allow a further
+subtraction of at least $P_5(m)+2P_5(\floor{m/2})$.
+If the bounds do not suffice, the proof separates the case of a
+prime factor $k$ from the case in which all factors are at least
+$k+1$. At a single remaining candidate it evaluates the divisor
+sums with the polygon bounds.
+
+Two indices use \eqref{eq:formalsieve} with the exact values of
+$H(2n)$ and $\tau(n^2)$. The last column gives the checked lower
+bound $L$ for the right side.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n$ & $m$ & $U_*(n)$ & $\tau(n^2)$ & $H(2n)$ & Left side & $L$\\
+\midrule
+189 & 180 & 56\,414 & 21 & 960 & 55\,475 & 55\,544\\
+315 & 312 & 156\,996 & 45 & 1\,560 & 155\,481 & 155\,524\\
+\bottomrule
+\end{tabular}
+\end{center}
+The kernel verifies both comparisons, the endpoints and all branches
+of the division trees. The program proposing the intervals is outside
+the proof. Separate C and Python computations find a minimum difference
+of $167$ in \eqref{eq:formalsieve} for their choice of earlier indices,
+at $n=315$. With the exact isosceles correction their minimum is $236$,
+twice $T(312)-T(315)$.
+
+\subsection{From the comparison to the two conjectures}
+The file \texttt{RecordTheorem.lean} joins the two ranges to prove
+Theorem~\ref{thm:compare}. The resulting theorem
+\texttt{strict\_comparison} applies to every $n\ge106$ with
+$6\nmid n$ and gives a strictly larger count at an earlier positive
+multiple of six. The proof of \texttt{record\_conjectures} combines
+this with the determinant enumeration through $105$. The result uses
+the definition of a record in terms of all earlier counts, as in
+\cite{statement}. Infinitude is a separate theorem in
+\texttt{Sequence.lean}. Together they give Theorem~\ref{thm:records}.
+
+In the sequence formulation, \texttt{indexed\_records} uses zero-based
+indexing. Its indices $4$ and $32$ correspond to $r_5$ and $r_{33}$.
+The independent statement file imports only Mathlib. The proof files
+do not import the statement file, and the comparison checks the
+definitions used in the theorem types. The growth statement in
+Theorem~\ref{thm:growing} and its corollary remain
+paper results.
+
+\subsection*{Acknowledgments and provenance}
+The two conjectures and the original numerical table are due to
+Felix Huber. AlfredMelson \cite{statement} expressed the conjectures
+in Lean in terms of earlier records. The reduction by para1lel
+\cite{reduction} supplied the determinant enumeration, the table
+through $105$ and the comparison to be proved from $106$ onward.
+The verification of the table for $6\le n\le105$ and the further
+reduction of the comparison appear in \cite{finiteproof,second}.
+The public problem board also records a
+finite search through $10\,000$ by AmitPinchasi \cite{board}.
+OpenAI Codex (\texttt{gpt-6.3-astra}) contributed to the derivation,
+proof, computation, verification and writing. The repository documents
+the use of AI and the exact extent of the formal checks.

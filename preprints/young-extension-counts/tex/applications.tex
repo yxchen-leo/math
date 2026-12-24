@@ -1,0 +1,101 @@
+\section{Reconstruction and exclusion tests}\label{sec:tests}
+\subsection{Polynomial evaluation by a Pfaffian}
+Computing~\eqref{eq:fact} by enumerating $\nu$ is unnecessary. We give
+a polynomial arithmetic procedure also valid at trial values of the
+$p_i$ which may come from no diagram. To compute through degree $h\ge1$,
+take $N$ the least even integer at least $h$, extending the list of
+powers by zero if needed. Form the monic polynomial $F(X)$ of degree
+$N$ whose roots have power sums
+\[
+ w_k=\sum_{i=0}^{N-1}i^k+
+ \sum_{j=1}^k \binom{k}{j}(N-\tfrac12)^{k-j}p_j,
+ \qquad 1\le k\le N.
+\]
+Newton's identities suffice. Work modulo $F(X)$ with basis
+$e_i(X)=\fall{X}{i}$, $0\le i<N$. For $0\le m<N+h$ write
+$e_m\bmod F=\sum_i v_{im} e_i$ and set
+\[
+ A_{im}=v_{im}t^{m-i},\qquad K_{ab}=\operatorname{sgn}(b-a)
+ \quad(0\le a,b<N+h).
+\]
+The first $N$ columns of $A$ are the identity. In particular there are
+no negative powers in its nonzero entries.
+
+\begin{proposition}\label{prop:pf}
+Through degree $h$ the universal series $B(t)$ equals
+$\operatorname{Pf}(A K A^{\mathsf T})$. It can be evaluated using
+$O(h^5)$ rational operations with ordinary polynomial multiplication.
+\end{proposition}
+\begin{proof}
+First take a diagram of length at most $N$, so $F$ has distinct roots
+$\lambda_i+N-i$. A maximal minor with increasing columns
+$m_1<\cdots<m_N$ in $A$ is the corresponding evaluation determinant
+divided by the basis evaluation determinant, times
+$t^{\sum_j(m_j-j+1)}$. Reversing the columns of both determinants
+gives exactly the term of~\eqref{eq:fact} indexed by
+$\nu_{N+1-j}=m_j-j+1$. The column range includes every term through
+degree $h$. Every even principal Pfaffian of $K$ equals one, by
+expansion along its first row. The Pfaffian minor-summation formula
+\cite{IW} therefore gives the desired sum. Indeed, expanding the
+exterior power of the alternating form associated to $K$ and applying
+$A$ multiplies each exterior basis coefficient by the corresponding
+minor of $A$. Polynomial identity extends the formula to all inputs
+by density of the first $N$ shifted powers on diagrams with $N$ rows.
+
+The column recurrence is multiplication by $X-m$ using
+$X e_i=e_{i+1}+i e_i$. Work in $\Q[t]/(t^{h+1})$. Skew elimination on
+$A K A^{\mathsf T}$ uses consecutive two-by-two pivots whose upper right
+entries have constant term one, since the constant matrix is the first
+$N$ rows and columns of $K$ and all its leading even Pfaffians are one.
+Explicitly a pivot $a_{12}$ replaces $a_{ij}$ for $2<i<j$ by
+$a_{ij}-(a_{1i}a_{2j}-a_{1j}a_{2i})/a_{12}$ and contributes a factor
+$a_{12}$. This takes $O(h^3)$ series operations, each costing $O(h^2)$
+rational operations including inversion of a unit.
+\end{proof}
+
+\subsection{A constructive inverse}\label{sec:inverse}
+Suppose the input is $Z_1,\ldots,Z_{4L}$ for size $n$ and Durfee bound
+$L\ge1$. At any odd index $j$ the unknown $p_j$ has coefficient one.
+Start with all even entries zero. For $r=2,4,\ldots,2L$, solve the
+as-yet-unknown odd entries below $2r$ in order, then subtract the trial
+value of $Z_{2r}$ from the target. Until the first nonzero even index
+this residual is precisely $p_r^2$ by~\eqref{eq:top} and parity.
+Take the positive square root when nonzero. If none occurs the
+self-conjugate candidate is fixed.
+
+After finding $p_r>0$, if $r<2L$ first recover $p_{2r+1}$. Then proceed
+over $s=r+2,r+4,\ldots,2L$, always setting the outstanding unknowns to
+zero for trial evaluations. Put $k=r+s+2$ and let $a,b$ be target
+minus trial at $Z_{k-1},Z_k$. With $x=p_s$, $y=p_{k-1}$ the proof of
+Theorem~\ref{thm:two} applied to two polynomial evaluations gives
+\begin{align*}
+ y&=a+2(k-1)p_r x,\\
+ \delta x^2+k\big(M(r,s)-\delta n-k(k-1)\big)p_r x
+   &=b+\tfrac12 k^2 a .
+\end{align*}
+There is one quadratic step, followed on each branch by nonsingular
+linear steps. A trial value of $Z_j$ is obtained from
+Proposition~\ref{prop:pf} and logarithmic differentiation. One may
+discard any entry for which $2^jp_j\notin\Z$ or $|p_j|>n^j$ by
+\eqref{eq:frob}. The procedure uses $O(L^6)$ rational arithmetic
+operations for the moment stage and a bounded number of exact rational
+square tests. This is an arithmetic operation count. Operand sizes can grow.
+
+Recover the rational function $H$ in Corollary~\ref{cor:few} by
+Pad\'e approximation of degree at most $(L,L)$ in $z^{-1}$. One can
+try the degree $d=1,\ldots,L$ in increasing order. At the true degree
+the normalized system is nonsingular by coprimality and uniqueness
+after cross-multiplication. After conversion to polynomials in $z$,
+the numerator must have distinct positive half-integer roots and the
+denominator distinct negative half-integer roots, all of absolute value
+at most $n$. The arms and legs are then read off directly. Check the
+size, the power sums and the original input. For the empty diagram
+return the unique empty candidate. Thus for the full census there are
+at most two explicitly reconstructible possibilities, which can be
+checked on the whole polynomial~\eqref{eq:B}. Taking
+$L=\lfloor\sqrt n\rfloor$ always suffices for positive size. The input
+to this short reconstruction consists of normalized \emph{deletion}
+coefficients converted to $Z_j$, and does not assert an equally short
+prefix bound on the upward extension counts.
+
+\input{tests}

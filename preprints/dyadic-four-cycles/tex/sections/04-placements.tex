@@ -1,0 +1,317 @@
+\section{Optimizing the terminal positions}\label{sec:placements}
+The coefficient of $N$ in \eqref{eq:bound} depends on the positions
+of the terminals. We optimize it when we charge every term the same
+upper bound for its wire cost. If the individual costs $d_j$ are
+known, we can keep the sum in \eqref{eq:sum} instead.
+
+\subsection{Four terminals in arbitrary dimension}
+Suppose that the two widths add to $N$ and that the fraction assigned
+to the first pair of sides belongs to a nonempty set $I\subseteq[0,1]$.
+Write $p_-=\inf I$ and $p_+=\sup I$. Label the four points in the order of the cycle and put
+\[
+ \begin{aligned}
+ A&=\|p_0-p_1\|+\|p_2-p_3\|,& B'&=\|p_1-p_2\|+\|p_3-p_0\|,\\
+ D&=\|p_0-p_2\|+\|p_1-p_3\|,&
+ F&=\sup_{\rho\in I}\{\rho A+(1-\rho)B'\}.
+ \end{aligned}
+\]
+The common wire cost bound is $NF$. Which placement maximizes the
+difference between demand and cost, measured in units of Gaussian
+width?
+
+\begin{thm}[Four-terminal optimum]\label{th:euclid}
+Over all placements with $\Delta>0$ in finite-dimensional Euclidean
+spaces,
+\[
+ \max\frac{D-F}{\Delta}
+    =\max\{\sqrt2-1,\ 2p_-,\ 2(1-p_+)\}.
+\]
+Each of the three values on the right occurs in the plane with a
+point common to both demand segments.
+\end{thm}
+\begin{proof}
+Put $u=p_0-p_2$, $v=p_1-p_3$, $x=\|u-v\|$ and $y=\|u+v\|$.
+The triangle inequality gives $x\le A$ and $y\le B'$. By
+Cauchy--Schwarz and the parallelogram law,
+\[
+ D^2=(\|u\|+\|v\|)^2\le 2(\|u\|^2+\|v\|^2)=x^2+y^2.
+\]
+The width satisfies $2\Delta\ge x+y$. The range of the four
+projections along a standard Gaussian vector $g$ is at least
+\[
+ \max\{|\langle u,g\rangle|,|\langle v,g\rangle|\}
+ =\tfrac12\bigl(|\langle u-v,g\rangle|+|\langle u+v,g\rangle|\bigr).
+\]
+By symmetry the expected range is twice the expected maximum.
+For each fixed $w$,
+$\mathbb E|\langle w,g\rangle|=\sqrt{2/\pi}\,\|w\|$, which gives the bound.
+For the placement $a,b,-a,-b$ the projection bound is an equality
+in every direction, so $\Delta=\|a-b\|+\|a+b\|$.
+
+Let $M_*$ denote the claimed maximum. If $x\ge y$, then
+$\sqrt{x^2+y^2}\le x+(\sqrt2-1)y$, as one sees by squaring.
+Taking the supremum of $\rho x+(1-\rho)y$ gives
+$F\ge p_+x+(1-p_+)y$, whether or not $p_+\in I$. Hence
+\[
+ D-F\le(1-p_+)(x-y)+(\sqrt2-1)y
+       \le M_*\,\frac{x+y}{2}\le M_*\Delta.
+\]
+For $y\ge x$ the same calculation gives
+$D-F\le p_-(y-x)+(\sqrt2-1)x\le M_*\Delta$.
+
+Finally take $a,b,-a,-b$ with $\|a\|=\|b\|=1$. Orthogonal vectors
+give $\sqrt2-1$, the choice $a=b$ gives $2p_-$, and $a=-b$ gives
+$2(1-p_+)$. In each case both demand segments contain the origin.
+\end{proof}
+
+For $I=[0,1]$ the square is optimal. For a single split
+$I=\{u/N\}$, with $u+v=N$, the optimum is $2\max(u,v)/N$ and
+a line suffices. This optimizes the common cost bound. The minimum
+number of terms when splits can vary is a separate question.
+
+\subsection{The best line placement for a cycle}
+Keep $m\ge2$ and $1\le r\le m$ as in Definition~\ref{def:graph}.
+On a line the Gaussian width is the length of the range. Indeed,
+the maximum projection uses the right endpoint for a positive
+Gaussian and the left endpoint for a negative one. We take $c$ to
+be the largest distance between sites at circular step at most $r$.
+
+\begin{thm}[Line optimum]\label{th:line}
+Among nonconstant line placements of the $2m$ sites, the largest
+value of $(D-mc)/\Delta$ is
+\begin{equation}\label{eq:line}
+ L_{m,r}=\max_{1\le j\le\ceil{m/r}} V_j,\qquad
+ V_j=m-\frac{m+r\floor{j^2/2}}{j},\qquad j\in\Z.
+\end{equation}
+Choose the unique integer $k\ge0$ with
+\begin{equation}\label{eq:crossing}
+ 2rk^2<m\le2r(k+1)^2.
+\end{equation}
+Then $\ell=2k+1$ is a maximizing index. There is a maximizing
+placement in which every demand interval contains the midpoint of
+the range.
+\end{thm}
+\begin{proof}
+Normalize the range to $[0,1]$ and write $x_i$ for the positions,
+extended periodically with period $2m$. Put $d(x)=\min(x,1-x)$.
+Since $|x-y|\le1-d(x)-d(y)$,
+\[
+ D=\sum_{i=0}^{m-1}|x_i-x_{i+m}|
+ \le m-\sum_{i=0}^{2m-1}d(x_i).
+\]
+We bound the sum on each of the two arcs joining a minimum to a
+maximum. The positions along an arc need not be monotone.
+
+\head{The cost of traversing an arc}
+Write $u_+=\max(u,0)$ and $h_b(u)=\min(u_+,b_+)$. For every
+integer $s\ge0$ define
+\[
+ H_s(x)=\sum_{j=0}^{s-1}h_{1-(2j+1)c}\bigl(x-(j+1)c\bigr).
+\]
+For $0\le x,y\le1$ with $y\le x+c$, we claim that
+\[
+ H_s(y)-H_s(x)\le d(x).
+\]
+If $y\le x$ this follows from monotonicity. Otherwise the increase
+in summand $j$ is at most
+$(x-jc)_+-(x-(j+1)c)_+$, since clipping at the upper endpoint
+can only reduce the increase. The identity
+$h_b(u)+h_b(b-u)=b_+$ also bounds the same increase by
+\[
+ (1-x-jc)_+-(1-x-(j+1)c)_+ .
+\]
+Summing the first bound gives at most $x$ and summing the second
+gives at most $1-x$. This proves the claim.
+
+Orient an arc from $0$ to $1$ and denote its positions by
+$y_0,\ldots,y_t$. Extend them by $0$ to the left and $1$ to
+the right. We still have $y_{i+r}\le y_i+c$, since replacing an
+index outside the arc by the nearer endpoint shortens the step.
+Sum the claim with $x=y_i$, $y=y_{i+r}$ for $-r\le i<t$.
+Cancellation leaves
+\[
+ \sum_{i=0}^t d(y_i)
+ \ge r\bigl(H_s(1)-H_s(0)\bigr)
+ =r\sum_{j=0}^{s-1}\bigl(1-(2j+1)c\bigr)_+
+ \ge r(s-s^2c).
+\]
+The two arcs share only their endpoints, where $d$ vanishes.
+Consequently, for every $s\ge0$,
+\begin{equation}\label{eq:slopes}
+ D-mc\le B_s(c):=m-2rs-(m-2rs^2)c .
+\end{equation}
+
+\head{Choosing the spacing}
+For $k$ as in \eqref{eq:crossing}, $B_k$ is decreasing and
+$B_{k+1}$ is nondecreasing. They meet at $c=1/(2k+1)$ with
+common value $V_{2k+1}$. Their minimum is therefore at most
+$V_{2k+1}$ for all $c$. As $2rk<m$, the index $\ell$ is admissible. For $j\ge1$,
+\[
+ 2sj-2s^2\le\floor{j^2/2}
+ \quad\Longrightarrow\quad V_j\le B_s(1/j).
+\]
+The first inequality follows from $(j-2s)^2\ge0$ and integrality.
+Applying it for $s=k,k+1$ gives $V_j\le V_\ell$.
+
+\head{Attainment}
+On the first half of the cycle take a staircase of height one.
+Reflect it on the second half by setting
+\[
+ x_i=\frac{\min\{\ell,\ceil{i/r}\}}{\ell},\qquad
+ x_{i+m}=1-x_i\qquad(0\le i<m).
+\]
+Each intermediate level lasts $r$ sites. The same formula for the
+first half gives $x_m=1$, since $r(\ell-1)<m$. Thus a step of
+length at most $r$ changes the level by at most one, including
+across a junction of the two halves. The first step attains
+$c=1/\ell$. Every demand interval contains $1/2$, so the bound
+for $D$ in terms of $d$ is an equality. On the first half the sum
+of the depths is
+\[
+ \frac r\ell\sum_{j=1}^{2k}\min(j,\ell-j)=\frac{rk(k+1)}{\ell}.
+\]
+Doubling this sum gives $D-mc=V_\ell$.
+\end{proof}
+
+The odd maximizing index also gives a uniform remainder estimate.
+Put $z=\sqrt{2mr}$ and $e=L_{m,r}-(m-z)$. By \eqref{eq:crossing},
+$|z-r\ell|\le r$. Substitution in \eqref{eq:line} yields
+\[
+ 2r\ell e=r^2-(z-r\ell)^2,\qquad
+ 0\le e\le\frac{r}{2\ell},\qquad ez\le r^2,
+\]
+where the last bound uses $z\le r(\ell+1)$. Thus for fixed $r$,
+$L_{m,r}=m-\sqrt{2mr}+O_r(m^{-1/2})$.
+
+\subsection{When does a line improve on the regular polygon?}
+Write $x_m=\pi/(2m)$ and let
+\[
+ P_{m,r}=\frac{1-\sin(rx_m)}{\sin x_m}
+\]
+be the coefficient in \eqref{eq:poly}. We compare only the
+coefficients of $N$. The terms involving the alphabet restriction
+and the entropy loss in \eqref{eq:bound} are separate.
+
+\begin{thm}[The transition from a polygon to a line]\label{th:threshold}
+For every integer $r\ge1$ there is a unique integer $M_r$ with
+$8r<M_r\le9r$ such that
+\[
+ \begin{array}{ll}
+ P_{m,r}>L_{m,r} & (r<m<M_r),\\
+ P_{m,r}<V_5\le L_{m,r} & (m\ge M_r).
+ \end{array}
+\]
+Thus every nonconstant line placement loses to the polygon for
+$r<m<M_r$. For $m\ge M_r$ the folded line on the six levels
+$0,1/5,\ldots,1$ already wins. When $m=r\ge2$ both coefficients
+vanish. For $r=1$ the first improvement occurs at $18$ vertices.
+\end{thm}
+
+\begin{proof}
+We first locate the transition, then show that it can occur only
+once and that there is no tie in the intervening range.
+
+\head{The two outer ranges}
+For $0<x\le1$, the bounds $x-x^3/6\le\sin x\le x$ imply
+$1/\sin x\le1/x+x/5$. Indeed,
+$(1/x+x/5)(x-x^3/6)=1+x^2(1-x^2)/30$.
+Since $0\le\sin(rx_m)\le rx_m$, we have
+\begin{equation}\label{eq:polygonest}
+ \frac{2m}{\pi}-r\le P_{m,r}\le\frac{2m}{\pi}+\frac15 .
+\end{equation}
+For $m\le2r$, Theorem~\ref{th:line} gives $L_{m,r}=0$, whereas
+$P_{m,r}>0$ unless $m=r$. For $2r<m\le8r$, the same theorem gives
+$L_{m,r}=V_3=(2m-4r)/3$. Since $\pi<22/7$,
+\[
+ P_{m,r}-L_{m,r}>\frac{7m}{11}-r-\frac{2m-4r}{3}
+ =\frac{11r-m}{33}>0.
+\]
+For $m\ge9r$, we have $rx_m\le2/9$ and
+$\sin(rx_m)\ge(99/100)rx_m$ by the cubic bound. Using
+$2/\pi<637/1000$, we get
+\[
+ P_{m,r}<\frac{637m}{1000}+\frac{2}{45}-\frac{99r}{100}
+        <\frac{4m-12r}{5}=V_5.
+\]
+The index $5$ is admissible throughout this range.
+
+\head{Monotonicity of the difference}
+Take $n>m\ge8r$ and put $y=x_n$, $x=x_m$. By concavity of
+sine on $[0,\pi]$ and $\sin 0=0$, we have
+$\sin(ry)/y\ge\sin(rx)/x$. Also
+\[
+ P_{m,r}\ge\frac{1-\sin(rx)}{x},\qquad
+ P_{n,r}\le\frac1y+\frac y5-\frac{\sin(ry)}y .
+\]
+Consequently
+\[
+ P_{n,r}-P_{m,r}\le\frac{2(n-m)}{\pi}+\frac y5
+                  <\frac45(n-m),
+\]
+since $y\le1/4$ and $n-m\ge1$. The right side is exactly the
+increase in $V_5$.
+
+\head{Excluding ties}
+In fact $P_{m,r}$ is irrational for $m\ge4$ and $r<m$.
+Suppose $P_{m,r}=q\in\Q$. Then $q>0$ and, with $x=x_m$,
+\[
+ q\sin x+\sin(rx)=1.
+\]
+The primitive $4m$-th root $\zeta=\exp(ix)$ satisfies
+$\zeta^m=i$ and
+$\zeta^{m-j}-\zeta^{m+j}=2\sin(jx)$ for $0\le j\le m$.
+It is therefore a root of
+\[
+ q(X^{m-1}-X^{m+1})+X^{m-r}-X^{m+r}-2.
+\]
+By irreducibility of the cyclotomic polynomial over $\Q$, every
+primitive $4m$-th root satisfies the same equation. Choose
+\[
+ a=\begin{cases}
+  2m-1 & \text{if $m$ is even},\\
+  m-2  & \text{if $m\equiv1\pmod4$},\\
+  m-4  & \text{if $m\equiv3\pmod4$}.
+ \end{cases}
+\]
+In all cases $0<a<2m$, $\gcd(a,4m)=1$ and $a\equiv3\pmod4$.
+Now $(\zeta^a)^m=-i$. Substitution of $\zeta^a$ in the polynomial
+gives $q\sin(ax)+\sin(rax)=-1$. This is impossible because
+$0<ax<\pi$ and $\sin(rax)\ge-1$.
+
+For $8r<m\le9r$, Theorem~\ref{th:line} gives $L_{m,r}=V_5$.
+Take $M_r$ to be the first integer $m>8r$ with $P_{m,r}<V_5$.
+The outer bounds put $M_r$ at most $9r$. Irrationality makes the
+comparison strict before $M_r$, and monotonicity keeps it strict
+in the other direction from $M_r$ onwards. This also proves
+uniqueness. In particular $M_1=9$.
+\end{proof}
+
+\subsection{Numerical examples}
+The entries below are rounded to four decimal places. For the polygon
+column we bound $\sin u$ by $u-u^3/6$ with error at most $u^5/100$
+at $u=x_m/9$ and apply the triple-angle identity twice. Lean verifies that each displayed coefficient differs from its exact
+value by less than $1/20000$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Vertices & Steps $r$ & Regular polygon & Best line & One optimal $\ell$\\
+\midrule
+4 &1&0.4142&0.0000&1\\
+8 &1&1.6131&1.3333&3\\
+18&1&4.7588&4.8000&5\\
+20&1&5.3925&5.6000&5\\
+40&1&11.7455&13.7143&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $18$ vertices, each column below gives an antipodal pair.
+\[
+\begin{array}{c|rrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8\\ \hline
+ 5x_i&0&1&2&3&4&5&5&5&5\\
+ 5x_{i+9}&5&4&3&2&1&0&0&0&0
+\end{array}
+\]
+Here $5D=33$ and $5c=1$, giving $D-9c=24/5$.

@@ -1,0 +1,158 @@
+\section{Exact decomposition and a common frequency}
+
+\subsection{Reserving the two metrics}
+Choose an integer $s>d/2+1$. Let a positive smooth radius
+$\rho(g)$ be given. There is a smooth scalar $\eta=\eta(g)>0$
+such that
+\begin{equation}\label{eq:reserve}
+ h=g-\eta(g_0+g_1)>0,\qquad \sqrt{\eta}\,C_0<\rho(g)/2 .
+\end{equation}
+Indeed take
+\[
+ \eta=\bigl(C(1+\snorm{g^{-1}}_{H^s}^2)+4C_0^2/\rho(g)^2\bigr)^{-1}.
+\]
+Here $g^{-1}$ is the pointwise contravariant inverse. For sufficiently
+large fixed $C$ the first condition follows from Sobolev embedding,
+since the reciprocal of the least eigenvalue of $g$ is bounded by a
+constant times $\snorm{g^{-1}}_{H^s}$, and $g_0+g_1$ has bounded
+largest eigenvalue. All eigenvalue comparisons use the fixed auxiliary
+metric.
+
+\subsection{Making the scale depend smoothly on the metric}
+Use a finite atlas of coordinate balls with closures in larger charts.
+Consider the open cover of $M\times(1,\infty)$ by products
+$V\times I$, with $I$ a bounded open interval and $V$ an open coordinate
+ball in one of these charts, of coordinate diameter at most $1/t$ for
+every $t\in I$.
+
+Choose a locally finite smooth partition
+\[
+ \sum_\nu\chi_\nu(p,t)^2=1
+\]
+with each support in one of the products $V_\nu\times I_\nu$, and with
+$d+2$ colors such that supports within each color are disjoint.
+For clarity, take a locally finite triangulation sufficiently fine
+that each open vertex star lies in some member of the cover.
+In the barycentric subdivision color each vertex by the dimension
+of the simplex defining it. No simplex has two vertices of the same
+color. The open stars of vertices of that color are disjoint and
+each star refines the given cover. This is the colored cover argument
+of~\cite[Claim 1.10]{petrunin}, here applied in dimension $d+1$.
+Take a smooth partition subordinate to these stars and divide by
+the square root of the sum of its squares. This construction is
+performed once.
+
+Let $h_\nu$ be the metric on $V_\nu$ obtained by freezing the coordinate
+matrix of $h$ at the center. The positive square root of this matrix
+gives $d$ functions $\phi_{\nu i}$, linear in the local coordinates and
+smooth in $g$, with $h_\nu=\sum_i(\dd\phi_{\nu i})^2$. All differentials
+from now on are taken on $M$, holding $t$ and $g$ fixed. Define
+\[
+ K(g,t)=\sum_\nu\chi_\nu(\cdot,t)^2h_\nu .
+\]
+Products with local factors are extended by zero. Near any given
+$t$, only finitely many terms occur anywhere on $M$, by compactness
+and local finiteness. These formulas define smooth maps into the
+spaces of smooth sections. In particular differentiating a fixed
+smooth partition function with respect to the real scale is continuous
+in all the spatial seminorms on compact scale intervals.
+
+There is a constant $C_1>0$ independent of $t$ and $g$ with
+\begin{equation}\label{eq:uniform}
+ \snorm{R(h-K(g,t))}_{C^0}\le \frac{C_1}{t}\snorm{h}_{H^s}.
+\end{equation}
+Indeed in each coordinate ball the mean value estimate bounds the
+oscillation by its diameter times the norm of the first derivatives.
+Compare coordinate norms using the fixed finite atlas, average with
+the nonnegative squared weights, apply the uniformly bounded $R$,
+and use $H^s\subset C^1$. No derivatives of $\chi_\nu$ enter
+this estimate.
+
+\begin{proposition}\label{pr:decomp}
+With the data above we can choose a smooth scale $t(g)>1$ and smooth
+functions $A_j(g)$ with values in the positive functions on $M$ such
+that
+\begin{equation}\label{eq:exact}
+ g-\eta g_0
+   =\sum_{\nu,i}\chi_\nu^2(\dd\phi_{\nu i})^2
+     +\sum_j A_j^2(\dd u_j)^2 .
+\end{equation}
+Here $\chi_\nu$ is evaluated at the selected scale.
+\end{proposition}
+\begin{proof}
+Take
+\[
+ t=2+4C_1(1+\snorm{h}_{H^s}^2)/\eta,\qquad
+ A_j=\sqrt{\eta+[R(h-K(g,t))]_j}.
+\]
+By~\eqref{eq:uniform} each radicand exceeds $\eta/2$. The second sum
+in~\eqref{eq:exact} is $\eta g_1+h-K$ by the right-inverse identity.
+The first sum equals $K$, so~\eqref{eq:reserve} gives the result.
+\end{proof}
+
+\subsection{Correcting the oscillatory error}
+For a positive frequency $\lambda$ depending only on $g$, set
+\[
+ Z(A,\phi)=\lambda^{-1}A\bigl(\cos(\lambda\phi),\sin(\lambda\phi)\bigr).
+\]
+The radial and tangential derivatives are orthogonal, so
+\begin{equation}\label{eq:twist}
+ P(Z(A,\phi))=A^2(\dd\phi)^2+\lambda^{-2}(\dd A)^2 .
+\end{equation}
+Use a pair of coordinates for each color $c$ and each $1\le i\le d$,
+given by
+\[
+ Y_{ci}=\sum_{\nu\text{ of color }c} Z(\chi_\nu,\phi_{\nu i}).
+\]
+The zero extensions are smooth because the amplitudes are supported
+inside their charts. Distinct summands have disjoint supports, hence
+also disjoint derivative supports. Add a separate pair $Z(A_j,u_j)$
+for each $j$, and call the resulting map $Y$. Equations
+\eqref{eq:exact} and~\eqref{eq:twist} give
+\begin{align}
+ P(Y)&=g-\eta g_0+\lambda^{-2}E, &
+ E&=d\sum_\nu(\dd\chi_\nu)^2+\sum_j(\dd A_j)^2,\label{eq:error}\\
+ \lambda^2|Y|^2&=d+\sum_j A_j^2. &&\notag
+\end{align}
+The factor $d$ counts the phases on each ball. In particular $E$ is
+independent of $\lambda$, including after any number of spatial
+derivatives.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Choose $C_s>0$ so that $\snorm{A}_{C^0}\le C_s\snorm{A}_{H^s}$.
+Take $\lambda$ to be the positive square root of
+\[
+ \frac{1+\snorm{E}_{H^b}^2}{\eta\delta}
+     +\frac{4}{\rho(g)^2}\left(d+C_s^2\sum_j\snorm{A_j}_{H^s}^2\right).
+\]
+Then $\snorm{E/(\eta\lambda^2)}_{H^b}\le\delta/2$ by
+$x/(1+x^2)\le1/2$ for $x\ge0$, and $\snorm{Y}_{C^0}<\rho(g)/2$.
+Set
+\[
+ F_0(g)=\left(\sqrt{\eta}\,\sigma\left(g_0-\frac{E}{\eta\lambda^2}\right),Y\right).
+\]
+By Lemma~\ref{lem:anchor}, the first block is a free embedding inducing
+$\eta g_0-E/\lambda^2$. Equation~\eqref{eq:error} gives $P(F_0(g))=g$.
+Projection onto the first block proves that $F_0(g)$ is a free embedding.
+The radius condition follows from~\eqref{eq:reserve} and the bound
+on $Y$. The dimension is
+\[
+ r+2d(d+2)+2l=\tfrac12(7d^2+19d).
+\]
+All choices are smooth in $g$. Indeed inversion on positive matrices,
+composition with fixed smooth functions, differentiation and evaluation
+at fixed points act smoothly on smooth sections over a compact base.
+Each squared Sobolev norm is a continuous quadratic form. The sums
+depending on $t(g)$ are locally finite in the metric parameter as
+explained above. The remaining operation is the fixed smooth section
+from Lemma~\ref{lem:anchor}.
+
+For the homogeneous choice use a fixed positive radius in this
+construction, then put
+\[
+ q(g)=\int_M\tr_{g_0}(g)\,\dd V_{g_0},\qquad
+ F(g)=\sqrt{q(g)}\,F_0\bigl(g/q(g)\bigr).
+\]
+The functional $q$ is strictly positive on $\Met(M)$ and linear on
+the ambient tensor space. The two required identities follow.
+\end{proof}

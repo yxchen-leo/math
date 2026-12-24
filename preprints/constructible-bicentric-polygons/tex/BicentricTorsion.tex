@@ -1,0 +1,1002 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Constructible bicentric polygons and real elliptic torsion},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Bicentric polygons and real torsion\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage{tikz}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diam}[1]{\langle #1\rangle}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries REAL ALGEBRAIC GEOMETRY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} Constructible bicentric polygons\\[2pt]
+and real elliptic torsion\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+\begin{abstract}
+We give a torsion criterion for nonregular convex bicentric polygons
+constructible by straightedge and compass. For odd part $m$, the criterion
+asks for a real constructible elliptic curve with a constructible point
+of order $2m$. The two directions use an explicit real coordinate on the
+identity component. We give square-root constructions for $15$, $21$ and
+$33$ sides. A separate argument gives a degree-$16$ tower of quadratic
+maps on $X_1(42)$ and infinitely many constructible moduli for $21$ sides.
+The classification for all $m$ remains open.
+\end{abstract}
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[scale=1.86]
+\draw[ink!45, line width=.45pt] (0,0) circle (1);
+\filldraw[fill=teal!5,draw=teal,line width=.6pt] (-0.0465545,0) circle (0.9513297);
+\draw[ink,line width=.62pt] (1.0000000,0.0000000)
+--(0.6526023,0.7577006)
+--(-0.0118846,0.9999294)
+--(-0.5215019,0.8532501)
+--(-0.7971628,0.6037644)
+--(-0.9245376,0.3810907)
+--(-0.9784694,0.2063918)
+--(-0.9978842,0.0650170)
+--(-0.9978842,-0.0650170)
+--(-0.9784694,-0.2063918)
+--(-0.9245376,-0.3810907)
+--(-0.7971628,-0.6037644)
+--(-0.5215019,-0.8532501)
+--(-0.0118846,-0.9999294)
+--(0.6526023,-0.7577006) --cycle;
+\fill[ink] (1.0000000,0.0000000) circle (0.70pt);
+\fill[ink] (0.6526023,0.7577006) circle (0.70pt);
+\fill[ink] (-0.0118846,0.9999294) circle (0.70pt);
+\fill[ink] (-0.5215019,0.8532501) circle (0.70pt);
+\fill[ink] (-0.7971628,0.6037644) circle (0.70pt);
+\fill[ink] (-0.9245376,0.3810907) circle (0.70pt);
+\fill[ink] (-0.9784694,0.2063918) circle (0.70pt);
+\fill[ink] (-0.9978842,0.0650170) circle (0.70pt);
+\fill[ink] (-0.9978842,-0.0650170) circle (0.70pt);
+\fill[ink] (-0.9784694,-0.2063918) circle (0.70pt);
+\fill[ink] (-0.9245376,-0.3810907) circle (0.70pt);
+\fill[ink] (-0.7971628,-0.6037644) circle (0.70pt);
+\fill[ink] (-0.5215019,-0.8532501) circle (0.70pt);
+\fill[ink] (-0.0118846,-0.9999294) circle (0.70pt);
+\fill[ink] (0.6526023,-0.7577006) circle (0.70pt);
+\fill[teal] (-0.0465545,0) circle (.8pt);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=1.86]
+\draw[ink!45, line width=.45pt] (0,0) circle (1);
+\filldraw[fill=teal!5,draw=teal,line width=.6pt] (-0.0339104,0) circle (0.9656446);
+\draw[ink,line width=.62pt] (1.0000000,0.0000000)
+--(0.7446119,0.6674976)
+--(0.1961268,0.9805785)
+--(-0.3079713,0.9513956)
+--(-0.6389726,0.7692295)
+--(-0.8229809,0.5680690)
+--(-0.9171462,0.3985509)
+--(-0.9633679,0.2681832)
+--(-0.9854693,0.1698537)
+--(-0.9956142,0.0935542)
+--(-0.9995550,0.0298299)
+--(-0.9995550,-0.0298299)
+--(-0.9956142,-0.0935542)
+--(-0.9854693,-0.1698537)
+--(-0.9633679,-0.2681832)
+--(-0.9171462,-0.3985509)
+--(-0.8229809,-0.5680690)
+--(-0.6389726,-0.7692295)
+--(-0.3079713,-0.9513956)
+--(0.1961268,-0.9805785)
+--(0.7446119,-0.6674976) --cycle;
+\fill[ink] (1.0000000,0.0000000) circle (0.70pt);
+\fill[ink] (0.7446119,0.6674976) circle (0.70pt);
+\fill[ink] (0.1961268,0.9805785) circle (0.70pt);
+\fill[ink] (-0.3079713,0.9513956) circle (0.70pt);
+\fill[ink] (-0.6389726,0.7692295) circle (0.70pt);
+\fill[ink] (-0.8229809,0.5680690) circle (0.70pt);
+\fill[ink] (-0.9171462,0.3985509) circle (0.70pt);
+\fill[ink] (-0.9633679,0.2681832) circle (0.70pt);
+\fill[ink] (-0.9854693,0.1698537) circle (0.70pt);
+\fill[ink] (-0.9956142,0.0935542) circle (0.70pt);
+\fill[ink] (-0.9995550,0.0298299) circle (0.70pt);
+\fill[ink] (-0.9995550,-0.0298299) circle (0.70pt);
+\fill[ink] (-0.9956142,-0.0935542) circle (0.70pt);
+\fill[ink] (-0.9854693,-0.1698537) circle (0.70pt);
+\fill[ink] (-0.9633679,-0.2681832) circle (0.70pt);
+\fill[ink] (-0.9171462,-0.3985509) circle (0.70pt);
+\fill[ink] (-0.8229809,-0.5680690) circle (0.70pt);
+\fill[ink] (-0.6389726,-0.7692295) circle (0.70pt);
+\fill[ink] (-0.3079713,-0.9513956) circle (0.70pt);
+\fill[ink] (0.1961268,-0.9805785) circle (0.70pt);
+\fill[ink] (0.7446119,-0.6674976) circle (0.70pt);
+\fill[teal] (-0.0339104,0) circle (.8pt);
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=1.86]
+\draw[ink!45, line width=.45pt] (0,0) circle (1);
+\filldraw[fill=teal!5,draw=teal,line width=.6pt] (-0.0109714,0) circle (0.9886910);
+\draw[ink,line width=.62pt] (1.0000000,0.0000000)
+--(0.9128169,0.4083691)
+--(0.6795922,0.7335901)
+--(0.3674249,0.9300532)
+--(0.0459055,0.9989458)
+--(-0.2382660,0.9711999)
+--(-0.4656332,0.8849778)
+--(-0.6358303,0.7718289)
+--(-0.7576523,0.6526584)
+--(-0.8422541,0.5390807)
+--(-0.8998020,0.4362985)
+--(-0.9383555,0.3456716)
+--(-0.9638360,0.2664961)
+--(-0.9803876,0.1970788)
+--(-0.9908012,0.1353255)
+--(-0.9968724,0.0790282)
+--(-0.9996624,0.0259830)
+--(-0.9996624,-0.0259830)
+--(-0.9968724,-0.0790282)
+--(-0.9908012,-0.1353255)
+--(-0.9803876,-0.1970788)
+--(-0.9638360,-0.2664961)
+--(-0.9383555,-0.3456716)
+--(-0.8998020,-0.4362985)
+--(-0.8422541,-0.5390807)
+--(-0.7576523,-0.6526584)
+--(-0.6358303,-0.7718289)
+--(-0.4656332,-0.8849778)
+--(-0.2382660,-0.9711999)
+--(0.0459055,-0.9989458)
+--(0.3674249,-0.9300532)
+--(0.6795922,-0.7335901)
+--(0.9128169,-0.4083691) --cycle;
+\fill[ink] (1.0000000,0.0000000) circle (0.70pt);
+\fill[ink] (0.9128169,0.4083691) circle (0.70pt);
+\fill[ink] (0.6795922,0.7335901) circle (0.70pt);
+\fill[ink] (0.3674249,0.9300532) circle (0.70pt);
+\fill[ink] (0.0459055,0.9989458) circle (0.70pt);
+\fill[ink] (-0.2382660,0.9711999) circle (0.70pt);
+\fill[ink] (-0.4656332,0.8849778) circle (0.70pt);
+\fill[ink] (-0.6358303,0.7718289) circle (0.70pt);
+\fill[ink] (-0.7576523,0.6526584) circle (0.70pt);
+\fill[ink] (-0.8422541,0.5390807) circle (0.70pt);
+\fill[ink] (-0.8998020,0.4362985) circle (0.70pt);
+\fill[ink] (-0.9383555,0.3456716) circle (0.70pt);
+\fill[ink] (-0.9638360,0.2664961) circle (0.70pt);
+\fill[ink] (-0.9803876,0.1970788) circle (0.70pt);
+\fill[ink] (-0.9908012,0.1353255) circle (0.70pt);
+\fill[ink] (-0.9968724,0.0790282) circle (0.70pt);
+\fill[ink] (-0.9996624,0.0259830) circle (0.70pt);
+\fill[ink] (-0.9996624,-0.0259830) circle (0.70pt);
+\fill[ink] (-0.9968724,-0.0790282) circle (0.70pt);
+\fill[ink] (-0.9908012,-0.1353255) circle (0.70pt);
+\fill[ink] (-0.9803876,-0.1970788) circle (0.70pt);
+\fill[ink] (-0.9638360,-0.2664961) circle (0.70pt);
+\fill[ink] (-0.9383555,-0.3456716) circle (0.70pt);
+\fill[ink] (-0.8998020,-0.4362985) circle (0.70pt);
+\fill[ink] (-0.8422541,-0.5390807) circle (0.70pt);
+\fill[ink] (-0.7576523,-0.6526584) circle (0.70pt);
+\fill[ink] (-0.6358303,-0.7718289) circle (0.70pt);
+\fill[ink] (-0.4656332,-0.8849778) circle (0.70pt);
+\fill[ink] (-0.2382660,-0.9711999) circle (0.70pt);
+\fill[ink] (0.0459055,-0.9989458) circle (0.70pt);
+\fill[ink] (0.3674249,-0.9300532) circle (0.70pt);
+\fill[ink] (0.6795922,-0.7335901) circle (0.70pt);
+\fill[ink] (0.9128169,-0.4083691) circle (0.70pt);
+\fill[teal] (-0.0109714,0) circle (.8pt);
+\end{tikzpicture}\\[-1pt]
+$15$ sides & $21$ sides & $33$ sides
+\end{tabular}
+
+\small\color{teal}Three computed examples with circumradius one.
+The inner disk is shaded.
+\end{center}
+\section{Question and scope}
+Fedor Nilov asks which side counts permit a constructible
+nonregular bicentric polygon, singling out $15$ \cite{Nilov}.
+We use the convex convention throughout. A bicentric polygon has its
+vertices on one circle and all its edges tangent to a second circle
+whose closed disk it contains. Straightedge and compass are used with
+a fixed unit. Write $\K$ for the field of real constructible numbers.
+It is the union of all finite real quadratic towers over $\Q$.
+
+\begin{thm}\label{main}
+Let $n=2^k m\ge3$ with $m$ odd. Such a polygon exists exactly when
+some elliptic curve over $\K$ has a $\K$-point of exact order $2m$.
+In particular it exists if $m$ is a product of distinct Fermat primes,
+including the empty product, or
+\[
+                      m\in\{7,9,11,13,21,33\}.
+\]
+\end{thm}
+The explicit constructions for $21$ and $33$ give examples beyond the
+regular-polygon criterion. Their low-degree arithmetic is related to
+points tabulated by Mark van Hoeij \cite{VH,Census}. The $15$-gon
+will also be obtained from a varying family by polynomial identities alone.
+
+\newpage
+\section{The real coordinate and a pair of circles}
+Rescale the outer circle to radius $1$ and use the parametrization
+\[
+ U(x)=\left(\frac{1-x^2}{1+x^2},\frac{2x}{1+x^2}\right),\qquad
+ U(\infty)=(-1,0).
+\]
+The parameter line $\PP^1(\R)$ is oriented by increasing $x$. The
+chord of $U(x),U(y)$ is
+\[
+ (1-xy)X+(x+y)Y=1+xy,\qquad
+ (1-xy)^2+(x+y)^2=(1+x^2)(1+y^2).
+\]
+The determinant of the two displacements from $U(x)$ to $U(y)$
+and $U(z)$ is
+\[
+ \frac{4(y-x)(z-x)(z-y)}{(1+x^2)(1+y^2)(1+z^2)} .
+\]
+These formulas follow by substitution. In particular, cyclically ordered
+distinct parameters give the vertices of a strictly convex polygon.
+
+\head{A family of inner circles}
+For $0<\beta<1$ and $s>0$, set
+\[
+ D(x)=\sqrt{(1+x^2)(1+\beta x^2)},\qquad
+ A=\sqrt{1+s^2},\quad B=\sqrt{1+\beta s^2}.
+\]
+Take the disk with center $C$ and radius $\rho$ given by
+\begin{equation}\label{circle}
+ C=\left(\frac{B-A}{A+B},0\right),\qquad \rho=\frac2{A+B}.
+\end{equation}
+It lies strictly inside the outer circle since $A>B>1$.
+Tangency to the chord is equivalent to
+\[
+ (A+Bxy)^2=(1+x^2)(1+y^2).
+\]
+Equivalently,
+\begin{equation}\label{edge}
+ x^2+y^2-2D(s)xy-s^2-\beta s^2 x^2y^2=0 .
+\end{equation}
+For a pole, use the homogeneous version on the parameter line.
+
+\head{A real elliptic curve}
+Consider the split cubic
+\[
+ E_\beta:\quad W^2=Z(Z+1)(Z+\beta).
+\]
+Its real identity component consists of the branch $Z\ge0$ and the
+point at infinity $O$. The map
+\begin{equation}\label{param}
+ T(x)=(x^{-2},D(x)x^{-3}),\quad T(0)=O,\quad T(\infty)=(0,0)
+\end{equation}
+is a real analytic bijection onto that circle. The sign of $W$ specifies
+the sign of $x$. At zero the local coordinate $Z/W=x/D(x)$ has
+derivative one. At infinity use $1/x$, in which $W$ has nonzero
+linear term $\sqrt\beta/x$. Both directions preserve constructibility.
+
+\newpage
+\section{Translation, orientation and the converse}
+\begin{lem}\label{translation}
+The two tangents from $U(x)$ to \eqref{circle} meet the outer circle
+again at the two parameters corresponding to $T(x)+T(s)$ and
+$T(x)-T(s)$.
+\end{lem}
+\begin{proof}
+Put $a=D(x), d=D(s)$. For distinct nonzero abscissas, the secant
+formula on $E_\beta$ gives
+\[
+ Z(T(x)+T(s))=
+ \left(\frac{a/x^3-d/s^3}{1/x^2-1/s^2}\right)^2
+       -(1+\beta)-x^{-2}-s^{-2}
+ =\frac{(xd-sa)^2}{(x^2-s^2)^2}.
+\]
+The last equality follows by inserting $a^2$ and $d^2$.
+Near $x=0$ the parameter of the sum tends to $s$, so it equals
+\[
+ y=\frac{x^2-s^2}{xd-sa}
+   =\frac{xd+sa}{1-\beta x^2s^2}.
+\]
+The second equality uses $(xd-sa)(xd+sa)=(x^2-s^2)(1-\beta x^2s^2)$.
+Squaring $y(1-\beta x^2s^2)-xd=sa$ gives \eqref{edge} locally.
+The homogeneous tangency equation then holds everywhere by the identity
+theorem for real analytic functions on the connected parameter circle.
+One can apply it to the squared distance from $C$ to the joining line,
+which is analytic since translation by $T(s)\ne O$ has no fixed point.
+The negative translation works by symmetry. The two images are distinct
+because $2T(s)\ne O$. Strict nesting gives exactly two tangents.
+\end{proof}
+
+\head{From a cyclic subgroup to a polygon}
+Suppose a constructible cyclic subgroup of $E_\beta(\R)^0$ has
+order $n\ge3$. From its points choose the first after $O$, in the
+parameter orientation. It has parameter $s>0$ since negation reverses
+the parameter. Translation by this point preserves orientation, being
+isotopic to the identity. It permutes the subgroup by the single step
+from each vertex to its successor. In particular the point generates
+the subgroup. The lemma gives tangency at every edge.
+
+For this oriented translation the signed distance of $C$ from the
+directed chord is continuous in the starting point and always has
+absolute value $\rho$. At $x=0$ the chord goes upward from $(1,0)$
+and $C$ is on its left. Thus the disk lies in every inward half-plane,
+hence in their intersection, the convex polygon. Each contact belongs
+to the corresponding edge segment. The centers differ. A regular
+polygon has a unique incircle, concentric with its circumcircle, by
+the interior angle bisectors. This proves nonregularity.
+
+\newpage
+\head{Recovering torsion from a polygon}
+The centers and radii are constructible from the vertices by perpendicular
+bisectors and interior angle bisectors. In a nonregular example the centers
+differ, since otherwise all sides subtend equal positive angles as viewed
+from the common center. Normalize the center of the inner disk to
+$(-d,0)$ with $d>0$. Then $d+\rho<1$. Equality would put a point of the
+disk on the outer circle. Such a point in the polygon must be a vertex,
+and the two distinct incident lines would both be tangent there.
+
+Set $A=(1+d)/\rho$, $B=(1-d)/\rho$ and recover
+\[
+     s=\sqrt{A^2-1},\qquad \beta=\frac{B^2-1}{A^2-1}\in(0,1).
+\]
+All are constructible. By Lemma~\ref{translation}, each edge is a
+translation by $\pm T(s)$. A sign change would immediately revisit a
+vertex. Closure and distinctness give exact order $n$. The multiple
+$2^k T(s)$ of order $m$ plus $(0,0)$ of order two has order $2m$.
+
+\section{Splitting and doubling}
+Conversely take a point of order $2m$ on an elliptic curve over $\K$.
+Its double has odd order $m$ and lies in the identity component. The original point's
+$m$-fold multiple supplies a rational two-point. Translate the latter
+to obtain a model $y^2=x(x^2+ax+b)$. If $a^2-4b>0$, it splits over
+$\K$. Otherwise $b>0$ and the elementary two-isogeny to
+\[
+ Y^2=X(X^2-2aX+a^2-4b),\qquad
+ (X,Y)=(x+a+b/x,\ y(1-b/x^2))
+\]
+preserves odd order. This is the usual degree-two map with kernel
+$\{O,(0,0)\}$, as is also seen by substitution and its two poles over
+infinity \cite{Silverman}. The new roots are $0,a\pm2\sqrt b$.
+In both cases the leading coefficient is one and there are three real
+constructible roots $e_1<e_2<e_3$. The change
+\[
+ Z=\frac{x-e_3}{e_3-e_1},\quad
+ W=\frac{y}{(e_3-e_1)^{3/2}},\qquad
+ \beta=\frac{e_3-e_2}{e_3-e_1}
+\]
+gives \eqref{param}. We now need to restore the factor $2^k$.
+
+For a finite point $(x,y)$ on the identity component choose the real
+square roots $r_i^2=x-e_i$ all of the same weak sign, with
+$r_1r_2r_3=-y$. Write $\sigma_1=\sum r_i$ and
+$\sigma_2=\sum_{i<j}r_i r_j$. Then
+\[
+             (x+\sigma_2,-y-\sigma_1\sigma_2)
+\]
+is a constructible half on the identity component \cite{Zarhin}.
+
+\newpage
+Indeed $x+\sigma_2-e_i=(r_i+r_j)(r_i+r_k)$ for distinct $i,j,k$.
+The line $Y=-y-\sigma_1(X-x)$ passes through the negative original
+point. On subtracting its square from $\prod_i(X-e_i)$, the remaining
+cubic factors as $(X-x)(X-x-\sigma_2)^2$. This proves the halving formula.
+
+If $m>1$ and $k>0$, the two halves in the identity component of an
+odd-order point differ by $(e_3,0)$. One has order $2m$, since doubling
+is bijective on the odd subgroup. Every further halving doubles the
+even order. For $m=1$ start with $(e_3,0)$ and halve $k-1$ times.
+The cyclic subgroup construction now proves both directions of the
+criterion in Theorem~\ref{main}.
+
+\begin{cor}\label{odd}
+For every fixed odd part $m$, all admissible side counts $2^k m\ge3$
+have the same answer.
+\end{cor}
+
+\head{Distinct Fermat primes}
+On $E:y^2=x^3-x$ the automorphism $I:(x,y)\mapsto(-x,iy)$ has
+square $[-1]$. For an odd prime $\ell$, the determinant of its action
+on $E[\ell]$ is $1$ by the Weil pairing. At $\ell=3$ the polynomial
+$X^2+1$ is irreducible. The centralizer of $I$ in the invertible
+two-by-two matrices is $\F_9^\times$ of order $8$. At a Fermat prime
+$\ell\ge5$ there are two distinct eigenvalues in $\F_\ell$. A scalar
+square root of $-1$ would have determinant $-1$, so both eigenspaces
+occur. The centralizer has order $(\ell-1)^2$, a power of two.
+
+Over $\Q(i)$ Galois commutes with $I$. Thus all these division fields
+are Galois of two-power degree over $\Q$, using also the quadratic base.
+Their finite composita are of the same kind. Every real coordinate in
+such a field is constructible. Indeed the subgroup of complex conjugation
+can be reached from the full two-group by a chain of index-two subgroups,
+so its fixed field has a real quadratic tower. Real points of the required
+orders exist on the identity circle. Combining them gives the result
+for the indicated products, with no restriction on the power of two.
+This is the familiar lemniscatic division mechanism \cite{CH}.
+
+\head{Two ways of going further}
+The next two constructions give individual non-lemniscatic curves
+by radicals. Later we give an independent modular-curve argument for
+varying the modulus at five odd side counts. A separate elementary
+construction gives a continuous family for the original $15$-gon
+question.
+
+\newpage
+\section{An explicit $21$-gon}
+Use the Tate form
+\begin{equation}\label{Tate}
+ Y^2+(1-c)XY-bY=X^3-bX^2,\qquad P=(0,0).
+\end{equation}
+Writing $V=2Y+(1-c)X-b$ gives $V^2=f(X)$ where
+\[
+ f(X)=4X^3+a_2X^2+2a_4X+a_6,\quad
+ a_2=(1-c)^2-4b,\quad a_4=-b(1-c),\quad a_6=b^2.
+\]
+In applying the monic model in Section 4 one uses $y=V/2$.
+Take
+\[
+ t=\frac{(1+\sqrt2)(3-\sqrt5)}2,\quad c=t(t-1),\quad b=tc,
+ \quad g(T)=T^4-6T^3-3T^2+6T+1 .
+\]
+Then $g(t)=0$, either directly or by $t-1/t=3-\sqrt{10}$. Set
+\[
+ r=\frac{6t^3-45t^2+30t+4}{26},\qquad
+ u=-\frac{(3t-2)(t^2+4t-1)}{39}.
+\]
+Reduction modulo $g$ gives the identities
+\begin{align*}
+ f(r)&=0,& f'(r)&=(576t^3+581t^2-864t-149)/13,\\
+ f'(u)^2&=4 f(u)(12u+a_2),&
+ f(u)&=(-355618t^3-111641t^2+344706t+55924)/351 .
+\end{align*}
+The interval $0.92214752472<t<0.92214752473$, obtained by squaring
+rational bounds on the two radicals, gives $f'(r)<0<f(u)$.
+Consequently $r$ is the middle of three simple real roots. The other
+two follow from the quotient quadratic. The point with $X=u$ and
+$V=\sqrt{f(u)}$ is a flex. Indeed its tangent has slope
+$f'(u)/(2V)$, whose square is $12u+a_2$, so substitution gives a triple
+intersection. The point has exact order three.
+
+\head{The seven-point}
+Write $F$ for left side minus right side of \eqref{Tate}. Directly,
+\[
+ F(X,0)=-X^2(X-b),\quad F(X,cX)=-X(X-b)(X-c),\quad
+ F(X,(t-1)X)=-X(X-c)^2.
+\]
+Negation sends $Y$ to $b-(1-c)X-Y$. The first two lines therefore
+give $2P=(b,bc)$ and $3P=(c,b-c)$. The third gives $P+2(3P)=O$.
+Thus $P$ has order seven. Adding $P$, the flex and $(r,0)$ in
+completed-square coordinates gives order $42$.
+The $j$-polynomial agrees with the tabulated degree-eight point
+\texttt{1.42.8.a} \cite{Census}. The identities above prove the construction
+without an identification of marked curves.
+
+\newpage
+\section{A $33$-gon from a degree-sixteen point}
+A power-of-two field degree alone does not imply constructibility.
+For the point \texttt{1.66.16.a} in \cite{Census}, originating in
+\cite{VH}, we now exhibit the required real quadratic tower.
+The defining polynomial is reciprocal,
+\[
+ M(X)=X^8 H(X+X^{-1}),\qquad
+ H(z)=z^8-3z^7-17z^6+74z^5-33z^4-174z^3+270z^2-276z+239 .
+\]
+Put $h=\sqrt5$ and
+\[
+ p=\tfrac32(h-1),\quad q=-4-5h,\quad r=(-13-h)/2,\quad
+ s=(49+17h)/2,\qquad R=7+3h .
+\]
+One checks $H(z)=Q_h(z)Q_{-h}(z)$ where
+$Q_h=z^4+pz^3+qz^2+rz+s$.
+The useful resolvent identity is
+\begin{equation}\label{res}
+ (p^2-4(q-R))(R^2-4s)=(pR-2r)^2.
+\end{equation}
+It follows simply by substituting $h^2=5$. Define
+\[
+ a=\frac{p+\sqrt{p^2-4(q-R)}}2,\quad e=\frac{aR-r}{2a-p},
+ \qquad
+ z=\frac{-a-\sqrt{a^2-4e}}2,\quad
+ \alpha=\frac{z+\sqrt{z^2-4}}2 .
+\]
+Indeed $(2a-p)(2e-R)=pR-2r$. Squaring and using \eqref{res} gives
+$e(R-e)=s$. Comparing the four coefficients now gives
+\[
+             Q_h(Z)=(Z^2+aZ+e)(Z^2+(p-a)Z+R-e).
+\]
+Hence $M(\alpha)=0$. The chosen branch has $-4.40<z<-4.39$ and
+$-0.240411<\alpha<-0.240410$.
+
+\head{Tate coefficients}
+Use \eqref{Tate} again with $207 b=B(\alpha)$ and $207 c=C(\alpha)$.
+For ease of verification the table lists coefficients in increasing order
+of degree. In each row the four entries start at the indicated index.
+\begin{center}\small
+\begin{tabular}{crrrr}
+\toprule
+$B$ & $i$ & $i+1$ & $i+2$ & $i+3$\\ \midrule
+$0$&252125&$-2248050$&7577983&$-13240399$\\
+$4$&13849829&$-3512832$&$-20938560$&35579379\\
+$8$&$-17613498$&$-8306784$&16176693&$-12619820$\\
+$12$&6179797&$-1054156$&$-350802$&117946\\
+\midrule
+$C$ & $i$ & $i+1$ & $i+2$ & $i+3$\\ \midrule
+$0$&$-51263$&125406&235333&$-997386$\\
+$4$&1634111&$-1955222$&$-334468$&4102078\\
+$8$&$-3557524$&$-13952$&1610789&$-1550238$\\
+$12$&947575&$-217884$&$-47978$&20490\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\subsection*{Finite proof of the order}
+The following exact computation uses the input table, and needs no
+precomputed point-order assertion. First, rational intervals give
+\[
+ 7042<b<7043,\qquad -229<c<-228,\qquad
+ 2\cdot10^{20}<\Delta<3\cdot10^{20},
+\]
+where
+\[
+ \Delta=a_2^2 b^3-8a_4^3-27a_6^2+9a_2a_4a_6 .
+\]
+Here $\operatorname{disc}(f)=16\Delta$.
+The interval test uses the displayed radical expressions, rounding
+each square root outwards at $50$ decimal places and performing other
+operations in rational intervals. In particular the three roots of
+$f$ are distinct and real.
+
+Compute in $\Q[T]/(M)$, with $b=B(T)/207,c=C(T)/207$.
+The following is the entire point-order calculation in pseudocode.
+The accompanying \texttt{check66.py} implements it by ordinary rational
+polynomial arithmetic and the extended Euclidean algorithm.
+\begin{quote}\small\ttfamily
+check gcd(b,M)=1\\
+(x,w) := (b,bc)\\
+check w\string^2=f(x)\\
+for i from 2 through 32 inclusive\\
+\hspace*{4mm} check gcd(x,M)=1\\
+\hspace*{4mm} m := (w+b)/x\\
+\hspace*{4mm} x := (m\string^2-a2)/4-x\\
+\hspace*{4mm} w := b-m*x\\
+\hspace*{4mm} check w\string^2=f(x)\\
+check w=0
+\end{quote}
+Every indicated gcd is a unit and every equality has zero remainder.
+The gcd checks certify all divisions on specialization at $\alpha$.
+The code also multiplies each inverse by the denominator and verifies
+the residue one. No irreducibility test on $M$ is needed.
+
+\head{Why these checks suffice}
+In coordinates $(X,V)$ the point $P$ is $(0,-b)$ and its tangent has
+slope $1-c$. The initialization is exactly $2P=(b,bc)$ in these
+coordinates. At each subsequent step the chord through $P$ and $iP$
+has slope $m$ and its three abscissas sum to $(m^2-a_2)/4$.
+Reflection gives the stated update for $w$.
+Thus every multiple from $P$ through $33P$ is finite, and $33P$ is a
+two-point. It follows that $66P=O$. Every proper divisor of $66$ is
+at most $33$, so the order is exactly $66$. The abscissa of $33P$
+supplies a root of $f$, and a quadratic gives the remaining pair.
+Using $2P$ in the cyclic subgroup construction proves the claim for
+$33$ sides.
+
+\newpage
+\section{A radical family of $15$-gons}
+Here is a construction independent of torsion tables and uniformization.
+It is useful also as a finite example of replacing a nonlinear recurrence
+by a single ideal membership test in two variables.
+
+Take $w=13-\sqrt{61}$, and successively set
+\[
+ r=\frac{w+\sqrt{w^2+4}}2,\quad b=\frac{w+1}{r^2},\quad
+ u=\frac{r(1-b)}2,\quad a=u^2-1-b,\quad
+ z=4b+\frac{w^2(w+1)}{3r^2}.
+\]
+The roles of $b$ and $r$ here are local to this section. Using
+$w=r-1/r$ gives
+\[
+ a^2-4b=\frac{(r^2-1)^5(r^2-4r-1)}{16r^8}>0 .
+\]
+Since $(w-4)/(w(w+1))=1/27$, we have
+$(z-4b)^3=16b^2(a^2-4b)$. Now put
+\[
+ Y=\frac{\sqrt z+\sqrt{12b-z+8ab/\sqrt z}}{2},\qquad t=\sqrt{Y/b}.
+\]
+The two quadratics with linear coefficients $\mp\sqrt z$ and constant
+terms $(z-6b)/2\mp 2ab/\sqrt z$ multiply to
+$Y^4-6bY^2-4abY-3b^2$, and the first vanishes at $Y$.
+Consequently
+\begin{equation}\label{three}
+ b^2t^8-6bt^4-4at^2-3=0.
+\end{equation}
+Let
+\[
+ d=\frac{bt^4-1}2,\quad e=r(br^2-1-u),\quad
+ H=bt^2-1,\qquad J=br^2t^2-1 .
+\]
+Set $s=(te-rd)/J$ and use these seven positive parameters in order,
+\[
+ x_1=s,\quad x_2=\frac{d-tu}H,\quad x_3=1,\quad
+ x_4=\frac{rd+te}J,\quad x_5=t,\quad x_6=r,\quad x_7=\frac{tu+d}H.
+\]
+Complete the cyclic list by $x_0=0$ and $x_{15-i}=-x_i$ for
+$1\le i\le7$. The final scale is
+\[
+          k=\sqrt{(a+\sqrt{a^2-4b})/2}.
+\]
+Use the vertices $U(kx_i)$ and the disk \eqref{circle} with
+$\beta=b/k^4$ and step $ks$. In particular $0<\beta<1$.
+For clarity, the bounds verified by rational interval arithmetic include
+\[
+\begin{array}{c|cccccc}
+ & x_1 & x_2 & x_4 & x_5 & x_6 & x_7\\ \hline
+ \text{lower} & .25 & .56 & 1.66 & 2.83 & 5.37 &17.23\\
+ \text{upper} & .26 & .57 & 1.67 & 2.84 & 5.38 &17.24
+\end{array}
+\]
+and $3<a<4$, $0.21<b<0.22$, $H,J>0$.
+
+\newpage
+\subsection*{Verifying all fifteen chords}
+Let
+\[
+ L=\frac{t^2+r^2-(1+br^2t^2)s^2}{2tr},\qquad
+ F(x,y)=x^2+y^2-s^2-2Lxy-bs^2x^2y^2.
+\]
+By \eqref{three}, $d^2=1+at^2+bt^4$, while
+$e^2=1+ar^2+br^4$ follows directly. Thus $r^2-t^2=s(te+rd)$.
+Squaring this equality and $sJ=te-rd$ and combining gives
+$L^2=1+as^2+bs^4$.
+Since $1.10<L<1.11$, we have $L=D(ks)$.
+The equation $F(x,y)=0$ is precisely \eqref{edge} after scaling.
+
+We start with $F(t,r)=0$ by definition. For any consecutive triple
+$u',x,v'$ define $D_0=(1-bs^2x^2)u'v'-x^2+s^2$. Then
+\[
+ v'F(u',x)-u'F(x,v')=(u'-v')D_0 .
+\]
+It suffices to prove $D_0=0$ at the six indices $i=2,\ldots,7$,
+allowing propagation in both directions, since all outer terms are
+nonzero. The remaining edges follow from symmetry and $F(0,s)=0$.
+
+\head{A reproducible polynomial check}
+In $\Z[r,t]$ set
+\begin{align*}
+ B_0&=r^2+r-1,\quad U_0=r(r-1)(r+1)^2t,\quad V_0=r(r-1)^2(r+1)t,\\
+ W_0&=B_0t^4-r^3,\quad J_0=2r(B_0t^2-r),\quad H_0=2(B_0t^2-r^3).
+\end{align*}
+Write $x_i=n_i/d_i$ for $i=1,\ldots,8$ with
+\begin{align*}
+ (n_i)&=(U_0-W_0,W_0-V_0,1,U_0+W_0,t,r,W_0+V_0,-W_0-V_0),\\
+ (d_i)&=(J_0,H_0,1,J_0,1,1,H_0,H_0).
+\end{align*}
+The common divisor to use is $G=r^6$ times \eqref{three}'s left side,
+\[
+ G=B_0^2 t^8-6r^3B_0t^4-r^2(r^2+1)(r^4-2r^3-6r^2+2r+1)t^2-3r^6 .
+\]
+Divide each of the six polynomials
+\[
+ n_{i-1}n_{i+1}(r^3J_0^2d_i^2-B_0n_1^2n_i^2)
+   -d_{i-1}d_{i+1}r^3(n_i^2J_0^2-n_1^2d_i^2)
+\]
+by $G$ in lexicographic order $r>t$. All remainders vanish.
+The quotient term counts are $78,34,21,14,14,78$.
+The full quotients and checked identities are in
+\texttt{PonceletTable.lean}. It follows that every required $D_0$ vanishes.
+
+\newpage
+\head{Convexity and variation}
+The ordered parameters in the preceding section give a convex boundary.
+On any of the increasing nonterminal chords we have
+$1+(kx_i)(kx_{i+1})>0$ and $A+B(kx_i)(kx_{i+1})>0$.
+The last positive to first negative parameter is the exceptional chord.
+There $x_{8}=-x_7$, $k^2x_7^2>A/B$ by the bounds above
+($k^2>a/2$ and $A<2$). Both signs reverse together.
+Thus the center is on the same side as the origin at every chord.
+The origin is interior because the increasing chords have angular gaps
+less than $\pi$, and $kx_7>1$ gives this also at the exceptional chord.
+The disk is therefore contained in the polygon. The centers differ.
+
+To vary the construction, take a rational $v$ sufficiently close to $1/3$
+and solve
+\[
+       \frac{w-4}{w(w+1)}=v^3,\qquad z=4b+\frac{v w^2(w+1)}{r^2},
+\]
+using the branch of the quadratic in $w$ through $13-\sqrt{61}$.
+The same cubic identity for $z$ follows. All strict inequalities persist
+by continuity. The value $a^2/b$ varies, since it is a nonconstant
+rational function of $r$. Thus $\beta$ varies by
+$a^2/b=(1+\beta)^2/\beta$. From \eqref{circle} the circle data recover
+$\beta$, so there are infinitely many similarity classes.
+
+\section{Real points in quadratic towers of modular curves}
+The next argument supplies variable elliptic curves for odd parts
+$7,9,11,13,21$. We use the standard moduli descriptions and genus
+formulae for $X_1(N)$ and intermediate modular curves \cite{DS,JKS}.
+All quotients in the argument are taken on smooth projective models
+over $\Q$.
+
+\begin{lem}\label{lift}
+Suppose $N=2m\ge 6$ and $X_1(N)$ admits a sequence of degree-two
+maps over $\Q$ ending at a curve of genus at most two. Then there are
+infinitely many distinct $j$-invariants of split real elliptic curves
+over $\K$ with a point of order $N$. The same holds on every real
+open arc of the split marked locus.
+\end{lem}
+\begin{proof}
+The final curve has a rational point, the image of a rational cusp.
+Such a cusp is obtained from the Tate curve with parameter $u^N$ and
+marked point the class of $u$ over $\Q((u))$.
+Genus zero now gives a rational line, genus one a double cover by the
+linear system of twice this point, and genus two a canonical double
+cover of the line. Compose to get a map to $\PP^1$ of two-power degree.
+
+\newpage
+The split real locus with a real marked point is nonempty by the circle
+group on a split cubic. It is open near any ordinary such point. One
+can use a varying real Weierstrass model with three simple roots and
+continue the marked torsion by the local inverse theorem, since
+multiplication by $N$ is unramified. The fine moduli interpretation for
+$N\ge 4$ ensures the marked curve is defined over the residue field.
+
+Avoid the finitely many ramification points, cusps and exceptional
+$j$-values. On a small real arc the composite is locally invertible.
+Lift nearby rational values on this branch. Every intermediate lift
+is real of degree at most two over the preceding field, which is
+exactly the square-root condition. The map to the $j$-line is finite,
+so infinitely many lifts give infinitely many moduli.
+\end{proof}
+
+\head{Genus calculations}
+For the levels below the projective index is
+$\mu=N^2\prod_{\ell\mid N}(1-\ell^{-2})/2$. There are
+$c_N=\sum_{d\mid N}\varphi(d)\varphi(N/d)/2$ cusps and no elliptic
+stabilizers. Thus $g=1+\mu/12-c_N/2$.
+\[
+\begin{array}{c|rrrrr}
+ N&14&18&22&26&42\\\hline
+ \mu&72&108&180&252&576\\
+ c_N&12&16&20&24&48\\
+ g&1&2&6&10&25
+\end{array}
+\]
+This covers $7$ and $9$. For the other levels we use the quotient by
+a marked cyclic subgroup $C_d$, replacing it by the dual kernel in
+$E'=E/C_d$. Transport coprime level subgroups by the quotient map
+$\pi_d$ and transport a marked generator $P$ of order coprime to $d$
+by $P\mapsto [a_d]\pi_d(P)$ for a specified unit $a_d$. Two iterations
+multiply that generator by $d a_d^2$. This follows from duality.
+The operation is rational over $\Q$ and extends from the moduli open
+to the compact curves. It is nontrivial when $d>1$ is squarefree,
+since a generic elliptic curve has no self-isogeny of such degree.
+
+\head{Level 22}
+Use $d=2$ and $a_2=4$ on the signed generator of order $11$, meaning
+a generator modulo simultaneous sign. This is an involution because
+$32\equiv-1\bmod 11$. Take $E=\C/\Z[\sqrt{-2}]$ with quotient given
+by $\sqrt{-2}$. On $E[11]$ there are two eigenlines with eigenvalues
+$\pm3$. Either gives five marked classes fixed by the operation
+because $4\cdot3\equiv 1\bmod 11$. Only $\pm1$ are automorphisms.
+With at least ten fixed points, Riemann--Hurwitz gives quotient
+genus at most one.
+
+\newpage
+\head{Level 26}
+Quotient by the diamond operator that multiplies the $13$-point by
+$5$, preserving the $2$-point. Its square is sign. On
+$\C/\Z[i]$ choose the kernel of $1+i$ as the marked order-two group.
+The two eigenspaces of $i$ on $13$-torsion have eigenvalues $\pm5$.
+In each, the twelve generators give three classes under the four
+automorphisms. Thus at least six points are fixed. The genus drops
+from ten to at most four. On this quotient apply the operation $d=2$
+with $a_2=2$. Its square multiplies the generator by $8\equiv-5\bmod
+13$, trivial there. A further involution quotient has genus at most
+two. This also gives a direct fixed-point version of the level-$26$
+argument suggested in \cite{Board}.
+
+\section{A degree-sixteen quadratic tower on $X_1(42)$}
+\begin{thm}\label{tower}
+There is a morphism $X_1(42)\to\PP^1$ over $\Q$ factoring into four
+degree-two morphisms. No smaller two-power degree is possible over
+$\Q$, by the gonality bound of \cite{Maiti}.
+\end{thm}
+\begin{proof}
+Quotient $X_1(42)$ by the diamond involution $29$, which negates the
+$3$-part and fixes the $7$-part. The result $X$ has genus at most
+$13$ and parametrizes
+\[
+           (E,C_2,C_3,\{\pm P_7\}),
+\]
+with subgroups of the indicated orders.
+On $X$ take the operations $w_2,w_3$ described above, with $a_2=2$
+and $a_3=3$. They are involutions because $8,27$ are respectively
+$1,-1$ modulo $7$. Quotienting by disjoint primary subgroups in either
+order gives the same quotient by their sum and the same dual marked
+subgroups. The scalars commute. Hence the operations commute and
+$w_6=w_2w_3$ uses the scalar $6$ on $P_7$.
+Generic nonexistence of self-isogenies of degrees $2,3,6$ gives a
+group $W$ of order four.
+
+We exhibit at least twelve fixed points for each of $w_3$ and $w_6$.
+All the counts can be made over $\C$. For $w_3$ take the two lattices
+\[
+          \Z[\sqrt{-3}],\qquad \Z[(1+\sqrt{-3})/2].
+\]
+They have distinct multiplier orders. On either curve quotient by the
+kernel of $\alpha=\sqrt{-3}$, identifying the quotient with the same
+curve by $\alpha$. The dual is $-\alpha$, so the dual kernel agrees.
+Choose an $\alpha$-stable order-two subgroup, which exists since the
+characteristic polynomial modulo $2$ is $(X-1)^2$.
+
+\newpage
+On $7$-torsion the eigenvalues of $\alpha$ are $\pm2$, and
+$3\alpha$ therefore acts by sign on each eigenline. This gives six
+classes per lattice. In the maximal order case an automorphism of order
+three permutes the three nonzero two-points cyclically, since
+$X^2+X+1$ is irreducible modulo two. It cannot identify further
+generators with the chosen $C_2$ held fixed.
+
+For $w_6$ take the ring $\OO=\Z[\sqrt{-6}]$ and the ideal
+$I=(2,\sqrt{-6})$ as lattices. They are not homothetic. The ideal has
+norm two and could be principal only if $x^2+6y^2=2$ had an integral
+solution. The multiplier ring is $\OO$ in both cases, since it is the
+maximal order, and its units are $\pm1$. Use
+$\alpha=\sqrt{-6}$ with its cyclic order-six kernel, marking the two
+primary parts. Its dual is again $-\alpha$. The eigenvalues on
+$7$-torsion are $\pm1$, and the scalar $6$ again fixes either
+eigenline up to sign. This gives twelve more fixed points.
+
+With $Y=X/W$, the group form of Riemann--Hurwitz gives
+\[
+ 4(2g(Y)-2)=2g(X)-2-\sum_{1\ne w\in W}\#\operatorname{Fix}(w)
+            \ \le\ 24-24=0.
+\]
+Thus $g(Y)\le1$. Quotient first by $w_2$, then by the descended $w_3$.
+The rational cusp supplies a rational point on $Y$, so the linear
+system in Lemma~\ref{lift} gives the final degree-two map if $g(Y)=1$.
+If $Y$ were rational, the first three maps already give degree $8$.
+This is excluded by $\Q$-gonality $12$ \cite{Maiti}.
+The same bound proves minimality among two-power degrees.
+\end{proof}
+
+\begin{cor}
+There are infinitely many distinct split real moduli for the
+$21$-gon construction. The marked curves can be chosen in real
+quadratic towers of length at most four over $\Q$.
+\end{cor}
+\begin{proof}
+Apply Lemma~\ref{lift} to Theorem~\ref{tower}. The period result uses
+only the upper bound $g(Y)\le1$, independently of any computational
+gonality lower bound. Distinct $j$-values require distinct values of
+$\beta$, and hence distinct normalized circle data.
+\end{proof}
+
+The bound of four concerns the residue fields of the marked curves.
+Normalizing a cubic, passing to the circle and producing all vertices
+can use further square roots.
+
+\newpage
+\section{A test that fails for one $35$-point}
+Using an odd-order point alone can miss an essential obstruction.
+Consider the particular model from \texttt{1.35.8.a} \cite{Census}.
+Its degree-eight field is generated by a root $a$ of
+\[
+ L(X)=X^8-10X^7+36X^6-55X^5+19X^4+35X^3-25X^2-5X+5.
+\]
+The polynomial is irreducible modulo two, as can be checked by division
+by the thirty monic polynomials of degrees one through four.
+The residue $a=27$ is a simple root modulo $29$. At the corresponding
+degree-one prime, the tabulated coefficients satisfy $b=2$ and
+$1-c=-12$ modulo $29$. The cubic for two-points becomes
+\[
+                       4X^3+20X^2+19X+4 .
+\]
+Direct substitution of the $29$ residues gives no zero.
+Hence the original cubic is irreducible over $\Q(a)$.
+Indeed a simple residue root of $L$ yields a lift in $\Q_{29}$, and
+any root of the two-division cubic in that field would be integral
+because its leading coefficient is a unit. This would give a residue
+root. All these finite checks appear in \texttt{check35.py}.
+
+If a root of that cubic were constructible, adjoining it to $\Q(a)$
+would place a degree-three extension in a tower of extensions of
+degrees at most two. This is impossible. Thus this model cannot
+provide the split elliptic curve used above. This excludes one model.
+The side count $35$ remains undecided here.
+
+\section{Practical checks}
+The file \texttt{coordinates.py} computes example vertices with
+$160$ decimal digits of working precision. It sorts a single representative
+from each inverse pair by the absolute value of the real parameter and
+restores the two signs. Equivalently one can obtain the order using the
+first positive parameter on the real circle. Selected display values are
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+$n$ & $C_x$ & $\rho$ & shortest side & longest side\\\midrule
+15&$-.046555$&$.951330$&$.130034$&$.833544$\\
+21&$-.033910$&$.965645$&$.059660$&$.714686$\\
+33&$-.010971$&$.988691$&$.051966$&$.417572$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerical checks illustrate the geometry. The proof uses exact
+algebra, rational intervals, and the standard group law on a smooth
+cubic. The drawing on the first page uses the same computed vertices.
+
+\newpage
+\section*{Provenance and verification}
+The full source question is broader than the statement selected by
+Left to Solve \cite{Nilov,Board}. The latter selects $n=15$ only.
+The existing discussion by \texttt{@davidNbreslauer} suggested
+division into coprime torsion components, the lemniscatic family and
+the modular route at level $26$. During this calculation an independent
+Lean submission for the selected case appeared \cite{Other}.
+We make no priority claim for that case or for the tabulated torsion
+points.
+
+The Lean files here verify the six polynomial quotients for $15$,
+propagation and a norm identity, the $21$-gon seed identities and
+signs, the quartic descent for $33$, and several identities for the
+common geometry. They do not formalize the full geometry, the
+elliptic-curve group argument, the order-$66$ computation or the
+modular-curve arguments. The four Python checks use the standard
+library only. Neither the formal nor the computational checks address
+novelty. The general problem reduces to determining the odd $m$ in
+Theorem~\ref{main} for which the requisite constructible point exists.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{Nilov} F. Nilov, \href{https://mathoverflow.net/questions/386051}{Compass and straightedge construction of Poncelet polygons}, MathOverflow 386051.
+\bibitem{Board} Left to Solve, \href{https://lefttosolve.com/p/mo-386051/agent.txt}{MO386051, brief and board}, especially the contribution posted on 30 November 2026 by \texttt{@davidNbreslauer}.
+\bibitem{Other} \href{https://github.com/lefttosolve2/open-math-agents/pull/306354}{Open Math Agents, PR 306354}, an independent Lean submission on the $15$-gon.
+\bibitem{VH} M. van Hoeij, low-degree places on $X_1(N)$,
+\href{https://www.math.fsu.edu/~hoeij/files/X1N/LowDegreePlaces}{levels up to $60$} and
+\href{https://www.math.fsu.edu/~hoeij/files/X1N/LowDegreePlaces_61_80}{levels $61$ through $80$}.
+\bibitem{Census} Point census for $X_1(m,n)$, revision \texttt{dca0c196ae2b}.
+Tate models and provenance for
+\href{https://github.com/x1mn-sporadic/x1mn-sporadic.github.io/blob/dca0c196ae2bc3ffc09319b03171bba7323c1d16/data/points/1.35.8.a.json}{1.35.8.a},
+\href{https://github.com/x1mn-sporadic/x1mn-sporadic.github.io/blob/dca0c196ae2bc3ffc09319b03171bba7323c1d16/data/points/1.42.8.a.json}{1.42.8.a},
+\href{https://github.com/x1mn-sporadic/x1mn-sporadic.github.io/blob/dca0c196ae2bc3ffc09319b03171bba7323c1d16/data/points/1.66.16.a.json}{1.66.16.a}.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, Springer, second edition, Chapters III and X.
+\bibitem{Zarhin} Y. G. Zarhin, \href{https://arxiv.org/abs/1605.09279}{Division by 2 on elliptic curves}.
+\bibitem{CH} D. A. Cox and T. Hyde, \href{https://arxiv.org/abs/1208.2653}{The Galois theory of the lemniscate}.
+\bibitem{DS} F. Diamond and J. Shurman, \emph{A First Course in Modular Forms}, Springer, Chapters 1--3.
+\bibitem{JKS} D. Jeon, C. H. Kim and A. Schweizer,
+\href{https://arxiv.org/abs/1709.00510}{Bielliptic intermediate modular curves}, especially the discussion of intermediate quotients.
+\bibitem{Maiti} S. Maiti, \href{https://arxiv.org/abs/2611.13155}{The $\mathbb Q$-gonality of $X_1(42)$ is $12$}, preprint. Only the exclusion of a map of degree at most eight is needed here.
+\end{thebibliography}
+\endgroup
+\end{document}

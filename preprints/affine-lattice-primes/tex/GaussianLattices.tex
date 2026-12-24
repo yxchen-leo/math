@@ -1,0 +1,815 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Prime elements in affine lattices and finite tests for unit classes},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Prime elements and finite tests\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\p}{\mathfrak p}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\dlt}{\mathop{\rm det}}
+\newcommand{\TT}{\tau}
+\newcommand{\tr}{\operatorname{tr}}
+\setcounter{MaxMatrixCols}{16}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries NUMBER THEORY \quad / \quad FINITE GEOMETRY}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink}
+Prime elements in affine lattices\\[2pt]
+and finite tests for unit classes\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+
+\begin{abstract}
+Mitsui's theorem reduces the prime-element question for an additive
+lattice to finding a unit class. Over the Gaussian integers a fixed
+list of four coefficient pairs suffices at primes dividing the index,
+and five suffice at arbitrary primes. Both numbers are sharp. In
+general the relevant finite problem is to escape a proper union of
+$h$ hyperplanes with normals of rank at most $r$ in $m$ variables.
+We give the sharp answer $r(m+h-r)+1$ outside finitely many
+characteristics and a local-to-global theorem for one integer list
+working in every characteristic. In degree three the optimal
+uniform sizes are $8,13,14$ according to rank. At the prime three
+we obtain a geometric proof and a classification of the smallest
+Kakeya sets in $\F_3^3$.
+\end{abstract}
+
+\section{The Gaussian question}
+Write $R=\Z[i]$, $N(z)=z\bar z$ and
+\[
+ L=\Z x+\Z w,\qquad d=\Re(x)\Im(w)-\Im(x)\Re(w),\qquad D=|d|>0 .
+\]
+The question in \cite{MO} concerns prime elements in $a+L$.
+The two directions are required to span the plane. They need
+not generate an ideal. For a rational prime $p$ let
+\[
+ \rho_p=\#\{(s,t)\in\F_p^2:p\mid N(a+sx+tw)\}.
+\]
+The divisibility test uses any lifts of $s,t$. In a product over
+$\p\mid p$ we use distinct prime ideals and write $N\p=|R/\p|$.
+
+\begin{thm}\label{th:gauss}
+There are infinitely many Gaussian primes in $a+L$ exactly when
+no Gaussian prime divides $a,x,w$ simultaneously. Counting
+prime elements separately, one has
+\[
+ \#\{\pi\in a+L:\pi\ \mathrm{prime},\ N(\pi)<X\}
+ =\left(4\delta+o(1)\right)\frac{X}{\log X},\qquad
+ \delta=\frac1D\prod_{p\mid D}
+ \frac{1-\rho_p/p^2}{\prod_{\p\mid p}(1-1/N\p)} .
+\]
+\end{thm}
+
+\noindent The local issue is simultaneous avoidance of all prime
+ideals over the same rational prime. Checking that each can be
+avoided separately is sufficient in this ring. It can fail in
+a real quadratic ring, even if $1\in L$.
+
+\newpage
+\begin{proof}[Proof of Theorem \ref{th:gauss}]
+If a Gaussian prime divides $a,x,w$, it divides every element
+of the translate. At most its four associates can occur as primes.
+Assume now there is no such divisor. For each $\p\mid p$ the
+affine map $(s,t)\mapsto a+sx+tw\bmod\p$ is not identically
+zero, by principality. Its zero set has at most $p$ points.
+At odd primes there are at most two such ideals, and at $2$
+there is just one. Thus fewer than $p^2$ pairs are excluded.
+Avoiding all these ideals is equivalent to $p\nmid N(a+sx+tw)$.
+
+Apply the Chinese remainder theorem to $s,t$ at the primes
+dividing $D$. The resulting $b=a+sx+tw$ has $\gcd(N(b),D)=1$.
+The identity
+\[
+ dv=(\Im(w)\Re(v)-\Re(w)\Im(v))x
+       +(\Re(x)\Im(v)-\Im(x)\Re(v))w
+\]
+gives $DR\subseteq L$, so $b+DR\subseteq a+L$. For $D=1$ this
+just says the translate is the whole ring.
+
+For a fixed unit class modulo $DR$, Mitsui's theorem in the
+form of Kai \cite[Theorem 1.2.1]{Kai}, on the open disk of
+radius $\sqrt X$, gives
+\[
+ \sum_{\substack{N(\pi)<X,\ \pi\ {\rm prime}\\\pi\equiv b\bmod DR}}
+ \log N(\pi) = \frac{4X}{\varphi_R(DR)}+o(X).
+\]
+Indeed, the disk has area $\pi X$, the roots of unity have order
+four as a group, the class number and regulator are one, and the
+signature is $(0,1)$. Use size parameter $2\sqrt X$ in that theorem.
+This proves infinitude. Partial summation gives the unweighted
+asymptotic in a single class.
+
+Now $[R:L]=D$ and $[R:DR]=D^2$. The surjection
+$(\Z/D)^2\to L/DR$ has constant fiber size. By the Chinese
+remainder theorem the proportion of its translated values that
+are units is $\prod_{p\mid D}(1-\rho_p/p^2)$, also when this is
+zero. Divide the number of good classes by
+\[
+ \varphi_R(DR)=D^2\prod_{p\mid D}\prod_{\p\mid p}(1-1/N\p).
+\]
+The other classes contain at most the finitely many prime divisors
+of $D$ up to the four units. This gives the asserted formula.
+\end{proof}
+
+\head{A non-ideal example}
+Take $x=3$, $w=2i$, $a=1+i$. At $2$ the norm is odd exactly
+for odd $s$. At $3$ the real part is always one modulo three,
+so the norm never vanishes there. Exactly three of the six
+classes are units and $\varphi_R(6R)=16$. Hence
+$\delta=3/16$ and the leading constant is $3/4$.
+
+\head{Logical strength}
+The infinitude assertion for all $a,x,w$ implies infinitude in
+every coprime Gaussian progression of nonzero rational integer
+modulus $D$, by setting $x=D,w=iD$. The elementary argument above
+uses only this special progression theorem to go the other way.
+
+\newpage
+\section{What changes over a number field}
+Let $K$ have degree $m$, let $R=\OK$ and let $L=\sum_{j=1}^m\Z x_j$
+have finite index $D$. For a vector $s$ put $b(s)=a+\sum s_jx_j$.
+Write $N$ for the field norm. We call $p$ admissible for this
+translate if $p\nmid N(b(s))$ for some $s$. This is a condition on
+$(s_j\bmod p)$.
+
+\begin{prop}\label{prop:ap}
+The following are equivalent.
+\begin{enumerate}
+\item $a+L$ contains infinitely many pairwise nonassociate prime elements.
+\item Every rational prime dividing $D$ is admissible.
+\item The integer values $N(b(s))$, $s\in\Z^m$, have greatest common divisor one.
+\end{enumerate}
+Moreover the absence of a fixed prime ideal divisor is sufficient
+for every full-rank translate in $R$ exactly when the number $g_p$
+of primes over $p$ is strictly less than $p$ for every $p$.
+\end{prop}
+
+\begin{proof}
+Since $DR\subseteq L$, primes away from $D$ are automatically
+admissible. An inadmissible prime forces every prime element
+in the translate to generate one of the finitely many prime ideals
+over it. Conversely, pick a good coefficient vector modulo each
+$p\mid D$ and combine them by the Chinese remainder theorem.
+The resulting unit class modulo $DR$ lies in the translate.
+Mitsui's theorem \cite{Kai} applies in expanding boxes $T B$,
+where $B$ is a bounded open box in the archimedean space whose
+closure avoids zero in every real and complex coordinate.
+The main term is a positive multiple of $T^m$ and absolute
+norms tend uniformly to infinity. Associates have the same
+absolute norm.
+
+If no prime ideal contains $a,x_1,\ldots,x_m$, each bad fiber
+over $p$ is a proper affine subspace or empty. Their union has
+size at most $g_pp^{m-1}$. Conversely if $g_p\ge p$, choose
+distinct $\p_c$ over $p$ indexed by $c\in\F_p$, set
+$L=\Z+pR$, and choose $a\equiv-c\bmod\p_c$. Every point of the
+translate lies in at least one $\p_c$, yet $1\in L$.
+\end{proof}
+
+\head{Example}
+In $K=\Q(\sqrt{17})$ put $\omega=(1+\sqrt{17})/2$.
+Here $\omega^2=\omega+4$. Both roots of the defining polynomial
+occur modulo $2$. For $L=\Z+2\Z\omega$ all norms in
+$\omega+L$ are even, since $N(s+(1+2t)\omega)\equiv s(s+1)\bmod 2$.
+
+\head{The tensor involved}
+In an integral basis the multiplication tensor of $R$ has
+integer structure constants. Contracting one input with $b(s)$
+gives the multiplication matrix whose determinant is $N(b(s))$.
+Reducing modulo $p$ tests invertibility. It is enough to work
+in the product of residue fields, even at a ramified prime.
+
+\newpage
+\section{Uniform tests and the rank of the normals}
+Fix $m,h\ge1$ and $1\le r\le\min(m,h)$. An arrangement is a list
+of at most $h$ affine hyperplanes in $\F_p^m$ whose linear normals
+span a space of dimension at most $r$. A test set must escape
+every such arrangement whose union is a proper subset of the
+space. Equivalently, it detects every product of at most $h$
+affine linear forms of that rank which is nonzero as a function.
+Write $\tau_p(m,h,r)$ for the minimum size and $\tau_\Z(m,h,r)$
+for the shortest list of integer vectors whose reductions work
+for every $p$. The successful vector can depend on $p$.
+For $r=1$ the hyperplanes are parallel, a covering problem
+also studied over the reals with grid constraints \cite{FH}.
+
+\head{Why hyperplanes suffice}
+At an admissible $p$ choose one good vector $s_0$. For each
+$\p\mid p$ choose an $\F_p$-linear functional on $R/\p$ that is
+nonzero on $b(s_0)\bmod\p$. Composing with $b$ gives an affine
+form. Discard nonzero constants. The resulting zero hyperplanes
+contain all bad vectors and do not cover $s_0$. Their normals lie in
+the row space of the direction map
+\[
+ \F_p^m\longrightarrow\prod_{\p\mid p} R/\p,\qquad
+ s\longmapsto \left(\sum s_jx_j\bmod\p\right)_{\p\mid p}.
+\]
+At $p\mid D$ its rank is at most $m-1$, by factoring through the
+singular matrix of the generators modulo $p$.
+
+Conversely, at a completely split prime, any proper arrangement
+with $h\le m$ occurs. Place its forms in the $m$ coordinates of
+$R/pR\simeq\F_p^m$, padding with ones. Lift their linear parts
+to integral generators with nonzero determinant. For example,
+add $ptI$ to a lift in an integral basis and avoid the finitely
+many roots of the determinant. Lift the constants to $a$, further
+choosing $a\equiv1\bmod qR$ at every other prime $q$ dividing
+the new index. This ensures admissibility everywhere.
+
+\begin{thm}\label{th:univ}
+Put $M=r(m+h-r)$. For all sufficiently large primes
+$\tau_p(m,h,r)=M+1$, with one list of $M+1$ integer vectors
+working at all of them. Moreover
+\[
+ \boxed{\displaystyle \tau_\Z(m,h,r)=\max_p\tau_p(m,h,r).}
+\]
+Only finitely many effectively determinable primes need inspection.
+\end{thm}
+
+\noindent For instance, when $m=h=3$ the large-prime answers
+are $6,9,10$, whereas the simultaneous answers are $8,13,14$.
+The gap between these columns is essential for the proof.
+
+\newpage
+\begin{proof}[Proof of Theorem \ref{th:univ}]
+\emph{The dimension bound.} For $p>h$, every union in question
+is proper. Any $M$ points can be partitioned into $r$ blocks
+of size $m$ and $h-r$ blocks of size $r$. Put each large block
+in a hyperplane, extending the span of the chosen normals to
+an $r$-space. For each small block choose a nonzero normal in
+this space annihilating its at most $r-1$ differences from a
+base point. This proves the lower bound.
+
+For the upper bound use $N=M+1$ labelled points. Covered tuples
+are parametrized by finitely many rational charts. Extend the
+row space of the normals to dimension $r$ and write a basis,
+up to permuting coordinates, as $[I_r\ U]$. This takes
+$r(m-r)$ parameters. Each plane takes another $r$, by normalizing
+one pivot coefficient to one and including its constant. Repeat
+planes if necessary and assign each point to a plane. Solve for
+its normalized coordinate using the other $m-1$ coordinates.
+In fact all these formulas are integral polynomials in
+\[
+ r(m-r)+hr+(m-1)N=mN-1
+\]
+parameters. On each chart the $mN$ output coordinates are
+algebraically dependent over $\Q$. Clear denominators and
+multiply the nonzero relations to get a nonzero integer polynomial
+$F$ vanishing on every covered tuple, in every characteristic.
+This last assertion follows by reduction of polynomial identities.
+
+Choose an integral tuple $W$ with $F(W)\ne0$. It works away from
+the prime divisors of $F(W)$. The construction is effective by
+linear algebra on monomials of increasing degree, then search on
+a finite grid of side greater than the degree. In computing the
+maximum in the theorem it suffices to add the value $M+1$ to
+the list of values to be compared at the exceptional primes.
+
+\head{One extra point is available}
+Assume $m,h\ge2$. Choose a prime $h<p<2h$ by Bertrand's
+postulate. We claim the local minimum here is at least $M+2$.
+Otherwise a successful list of $M+1$ points must have every
+$m+1$ affinely independent. A dependent block of $m+1$ points
+could replace the first block of $m$ in the lower bound argument.
+
+Project along the span of the differences of $m-1$ points.
+Their common image together with the other points gives $M+3-m$
+points in a plane, all distinct. The other points lie in
+distinct directions from the common image, since two on one
+line through it would lift to $m+1$ points in a hyperplane.
+If $r\ge2$, the size is at least $m+2h-1\ge p+m$. For $m>2$
+this exceeds $p+2$, impossible by the direction count. For
+$m=2$ the original points have no three collinear. Equality at
+$p+2$ would make every line meeting the set a secant, and
+counting along lines through an external point would make
+$p+2$ even.
+
+\newpage
+For $r=1$ the projection has $h+2$ points. Two parallel secants
+or a collinear triple give a cover by $h$ parallel lines. There are
+$\binom{h+2}{2}>p+1$ secants counted by pairs, which forces such
+a cover. Pull back to the original space. This proves the claim.
+
+\head{Simultaneous lifting}
+Write $n=\max_p\tau_p$. We have $n\ge N+1$.
+On $n$ labelled points consider the polynomials $F_I$ obtained
+by applying $F$ to each $N$-subset in order. They have no common
+nonconstant factor over $\Q$. Indeed, for each point one
+polynomial omits all its coordinates, so any common divisor must
+omit them as well. Take $f$ to be one of these polynomials and
+$g$ an integral linear combination of them coprime to $f$ over
+$\Q$. Each irreducible factor of $f$ excludes a proper linear
+subspace of possible combinations. A finite union of these
+cannot exhaust the rational vector space. We can take $f$
+nonconstant as the charts have nonempty images.
+
+After a unimodular linear change in the $mn$ scalar variables
+$(u,t)$, the leading coefficient of $f$ as a polynomial in $t$
+is a nonzero integer $c$. Choose a primitive last basis vector
+off the top homogeneous form and extend to a basis. By
+coprimality and clearing denominators we have
+\[
+ A(u,t) f(u,t)+B(u,t) g(u,t)=H(u)\ne0
+\]
+with integer polynomials. For the finite set of primes dividing
+$c$ or at most $\deg f$, prescribe an entire good local tuple,
+in the changed coordinates. Lift $u$ by CRT, choosing it so
+$H(u)\ne0$. A full congruence class is Zariski dense over $\Q$.
+
+For each remaining prime dividing this nonzero integer $H(u)$
+choose $t$ with $f(u,t)\ne0\bmod p$. This is possible by the
+degree bound and the constant leading coefficient. Combine
+these choices with the prescribed small-prime values of $t$.
+At every other prime $f$ and $g$ cannot both vanish. Thus some
+$F_I$ is nonzero, which precludes a cover. Undo the change of
+coordinates. This gives a simultaneous list of the desired size.
+
+Finally if $h=1$ the origin and the $m$ coordinate vectors
+suffice. For $m=1$ use $0,\ldots,h$, which also hit all residues
+when $p\le h$. Both sizes are forced by the large-prime bound.
+\end{proof}
+
+\newpage
+\section{Sharp pairs of quadratic tests}
+\begin{thm}\label{th:quad}
+For a fixed quadratic field and all full-rank translates, the
+minimum lengths of integer lists detecting local admissibility
+are as follows.
+\[
+\begin{array}{lcc}
+\toprule
+ & p\mid D & \text{all rational primes}\\
+\midrule
+ 3\text{ inert or ramified} &4&5\\
+ 3\text{ split} &5&6\\
+\bottomrule
+\end{array}
+\]
+In particular the Gaussian case is the first row.
+\end{thm}
+\begin{proof}
+At $p\mid D$ all bad lines may be taken parallel. For $p\ge5$
+use
+\[
+ (0,0),\quad (1,0),\quad (0,1),\quad (2,2).
+\]
+The six slopes $0,\infty,1,-1,2,1/2$ are distinct, so no two
+parallel lines cover the list. For arbitrary $p\ge5$ use
+$(j,\binom j2)$ for $0\le j\le4$. Any three are affinely
+independent by the Vandermonde determinant divided by two.
+At $2$ the first list spans the plane, hence escapes every
+proper union of parallel lines. The second visits all four points.
+At an inert or ramified $3$ both lists span and one line suffices
+to contain the bad set. Any split prime greater than three gives
+the matching lower bounds by the block argument of Theorem
+\ref{th:univ} and the lifting procedure. Such primes exist
+elementarily. For a square-free radicand $d$ take a large
+multiple $u$ of six. Any prime factor of $du^2-1$ is greater
+than three, avoids $d$ and makes it a square modulo the prime.
+
+If $3$ splits, the first column requires five tests. Among four
+points in the ternary plane, two secants have the same direction
+since there are only four directions. This gives a cover by two
+parallel lines. The cross $0,\pm e_1,\pm e_2$ works at every
+prime, as a nonzero linear functional takes at least three values
+at odd primes.
+
+For the second column any four points missed in the ternary
+plane contain a line or are the vertices of a parallelogram.
+Indeed, without a collinear triple two parallel secants have
+disjoint endpoints, and their two differences agree up to sign.
+A line is the complement of two parallel lines. A parallelogram
+is the complement of two crossing lines, in suitable coordinates.
+Thus five tests fail. The six offsets $s,t\ge0$, $s+t\le2$ work
+over every prime. A product of at most two affine forms vanishing
+there vanishes everywhere by the integer finite difference formula
+in the basis $\binom{s}{i}\binom{t}{j}$, $i+j\le2$. Apply the
+formula to an integral lift, then reduce the values modulo $p$.
+\end{proof}
+
+\newpage
+\section{Three variables and three hyperplanes}
+\begin{thm}\label{th:cubic}
+The simultaneous minima $\tau_\Z(3,3,r)$ for $r=1,2,3$ are
+respectively $8,13,14$. They are also sharp for testing
+admissibility of cubic lattices with local direction rank at
+most $r$, uniformly in the field. In particular $13$ suffices
+at primes dividing the index and $14$ at arbitrary primes.
+\end{thm}
+
+\noindent The worst primes in the lower bounds are $5,3,3$.
+All occur for a single field. The polynomial $X^3-X+15$ is
+irreducible over $\Q$ since it has no integer root by parity,
+and it has distinct roots $0,\pm1$ modulo both $3$ and $5$.
+These primes do not divide the discriminant of the power basis,
+so both split completely. Apply the lifting argument in Section 3.
+
+\subsection{Rank one}
+For the upper bound use the eight points on which a linear form
+with coefficients $(a,b,c)$ takes the values
+\[
+ 0,\ a,\ b,\ c,\ 2b,\ 2c,\ 2a-c,\ -a-b.
+\]
+For $p=2,3$ every nonzero form takes all values. For $p\ge5$
+suppose there are at most three. If $b=c=0$, the nonzero $a$
+already gives four. Otherwise scale one of $b,c$ to one. The
+value set must be $\{0,1,2\}$ and $b,c\in\{0,1\}$. For $b=1$,
+$-a-1$ cannot belong unless $p=5$ and $a=2$, in which case
+$2a-c$ fails. For $b=0$, $c=1$, the constraint on $-a$ forces
+$a=0$, again impossible.
+
+For the lower bound a successful seven-point set modulo five
+must have all $21$ secant directions distinct. A coincidence
+would project it along that direction to at most five points
+in a plane. Those points are covered by three parallel lines,
+since five points determine ten pairs but there are six directions.
+For fewer points the conclusion follows by enlargement.
+
+The $31$ parallel classes of planes give the following possible
+distributions on their five planes, omitting zeros.
+\[
+\begin{array}{c|ccccc}
+ \text{multiplicity}& A&B&C&D&E\\
+ \text{distribution}&4111&3211&2221&31111&22111\\
+ \text{pairs in common planes } j&6&4&3&3&2\\
+ \text{triples in common planes}&4&1&0&1&0
+\end{array}
+\]
+Each pair belongs to six plane directions. Each two distinct
+pairs determine one common plane direction, since their secant
+directions differ. Every triple is noncollinear. Thus $\sum j=126$,
+$\sum\binom j2=210$ and $4A+B+D=35$. Subtracting $2\sum j-3\cdot31$
+from the second count yields $6A+B=51$. Then $D=2A-16$ and
+$E=18-3A$, an impossibility.
+
+\newpage
+\subsection{A geometric classification over the ternary field}
+Call a set Kakeya if it contains an affine line in every direction.
+The value $13$ for the smallest Kakeya set here was known by
+computer search \cite{Poly,Lev}. We give a short geometric
+derivation together with the equality cases and their link to tests.
+
+\begin{thm}\label{th:kakeya}
+In $V=\F_3^3$ the smallest Kakeya sets and the smallest tests
+for three planes of normal rank at most two are the very same
+sets. Each has $13$ points. They form a single affine orbit
+of size $7776$. In each of the $13$ parallel classes of planes
+their intersection numbers are $3,4,6$ in some order.
+\end{thm}
+
+\begin{proof}
+\emph{Forcing the three numbers.}
+A rank-two test $H$ is equivalent to its complement containing
+no two distinct parallel lines. Project along their direction.
+Every proper union of three lines in the quotient leaves at
+least two points, since a union of three lines has size at most
+seven unless it is the whole plane. Conversely any two points
+are exactly the complement of two parallel lines and a transverse
+line. This proves the equivalence, including arrangements of
+lower rank by enlarging the normal space.
+
+Suppose $|H|=12$ or $13$. Each plane must meet $H$ in at least
+three points, and a section of size three is a noncollinear
+triple. Otherwise the section lies on a line and two parallel
+lines are missed. The complement of a noncollinear triple in a
+plane contains full lines in three different directions, as seen
+using $0,e_1,e_2$. Thus two sections of size three in the same
+class are impossible, since two triples of directions among four
+must overlap.
+
+The same numerical restrictions hold for a Kakeya set of size
+$12$ or $13$. Identify a parallel class with three copies of
+$\F_3^2$, with sections $A,B,C$ in increasing order of size.
+The nine transverse directions require $B-A=\F_3^2$ via the
+pairs on full transverse lines. Hence $|A||B|\ge9$. If $|A|=2$,
+project the differences along the direction of this pair.
+Each of the three fibers in $B$ needs at least two points to
+supply three differences, whereas $|B|\le5$. If
+$|A|=|B|=3$, all nine pairs must give distinct differences
+and extend to full lines. Their sums are also distinct, by
+interchanging the $B$-entries in an equality of sums. The
+third points are the negatives of the sums, forcing $|C|\ge9$.
+
+Every pair is counted on four planes. At size $12$ the only
+possible patterns are $(3,4,5)$ and $(4,4,4)$, contributing
+at most $19$ pairs per class, yet $13\cdot19<4\binom{12}2$.
+This rules out smaller sets too, by enlargement. At size $13$
+the possibilities are $(3,4,6),(3,5,5),(4,4,5)$, contributing
+$24,23,22$ pairs. Since $4\binom{13}2=13\cdot24$, every class
+has pattern $(3,4,6)$.
+
+\newpage
+\head{Center and line counts}
+Conversely take any set $H$ with that pattern. Translate its sum
+to zero, possible uniquely since $13=1$ in $\F_3$. For each
+nonzero linear form its zero plane then contains four points,
+by summing the form on $H$. Summing over central planes shows
+$0\notin H$ since $13\cdot4=4\cdot13$ and the origin would
+be counted thirteen times. The four central planes on any
+fixed direction count its two nonzero vectors with weight four
+and the other vectors with weight one, giving
+$16=13+3|H\cap\langle v\rangle|$. Thus $H$ contains exactly
+one of each pair $\pm v$.
+
+For each direction, sum the within-plane pair counts in its four
+classes. A pair in this direction is counted four times and any
+other pair once. Thus there are $(4\cdot24-78)/3=6$ pairs in
+this direction. Let $e$ and $t$ be the numbers of empty and full
+lines among the nine parallels. Negation pairs the empty lines
+with the full ones, the central line having one point. Counting
+pairs also gives $6=13-(9-e)+t$, so $e=t=1$. This proves both
+required properties. Equivalently the centered sets are skew
+Hadamard difference sets with parameters $(27,13,6)$, since each
+nonzero vector occurs six times as an ordered difference.
+
+\head{Normal form}
+In the central plane $z=0$ four points choosing one of each
+opposite pair always contain a line. Indeed choose independent
+selected $u,v$. If $-u-v$ is selected we are done. Otherwise
+$u+v$ is selected and either choice of $\pm(u-v)$ completes
+a line. In suitable coordinates the four points are
+\[
+ T=\{(x,1):x\in\F_3\}\cup\{(1,0)\}.
+\]
+Orient $z$ so that the section $B$ at $z=1$ has size three.
+The section at $z=-1$ is $-(\F_3^2\setminus B)$. For a nonzero
+form $l$ on the plane let $b_j=|B\cap\{l=j\}|$. Then
+\[
+ |H\cap\{l+kz=1\}|=|T\cap\{l=1\}|+3+b_{1-k}-b_{-1-k}.
+\]
+For $l=y$ the first term is three. The final differences must
+all be nonpositive and sum to zero, so $B$ has one point at
+each $y$. By adding multiples of $z$ to $x,y$ and a multiple
+of $y$ to $x$ we may put
+$B=\{(0,0),(0,1),(u,2)\}$. For $l=x$, $k=0$, the formula
+forces $u=1$, since only $5+b_1-b_{-1}\in\{3,6\}$ is allowed.
+
+\newpage
+These data also prove existence. For $l=x+\lambda y$ the
+counts on $B$ are cyclic permutations of $(2,1,0)$, so the
+formula gives $3$ or $6$. The other directions $l=y$ and
+the form $z$ work directly. Every central plane has four
+points by skewness. This verifies the pattern and proves
+uniqueness up to affine equivalence. With the plane $z=0$
+fixed there are eight choices for the full line of $T$, two
+choices for its isolated point on the parallel central line,
+two choices for the smaller side, and nine possible translates
+of the displayed $B$. In the fixed coordinates these are
+exactly the graphs $x=f(y)$ with $\sum_y f(y)=1$. Translation
+in the two coordinates gives nine distinct graphs because
+$B$ is not collinear. The final count including the center is
+$8\cdot2\cdot2\cdot9\cdot27=7776$.
+\end{proof}
+
+\subsection{Three independent planes}
+Over $\F_3$ the complement of three planes with independent
+normals is an affine image of $\{0,1\}^3$, which we call a cube.
+Every thirteen-point rank-two test misses a cube. To see this,
+in a parallel class take the two complementary sections of sizes
+six and five. The six are the complement of a noncollinear
+triple. They contain lines in three directions and have two
+points on each line in the fourth direction $v$.
+
+The five contain a line, since five points in a ternary plane
+cannot have every triple noncollinear. Otherwise each point
+would see the other four in distinct directions and a fixed
+direction would pair off five points. The line must be parallel
+to $v$ to avoid repetition with the six-point section. The
+other two points are on a common parallel, since otherwise
+their line would meet the full line in a third point.
+Translate that pair onto the two points of a $v$-line in
+the six-point section. The full line translates to a parallel
+with two points of that section. This gives a parallelogram
+and its translate between the two sections, hence a missed cube.
+
+Adjoin the center to a centered thirteen-point test $H$. The
+complement is now $-H$. A cube would require two parallel
+sections each containing a parallelogram. One must be the
+central section of size four, which contains a line and cannot
+be a parallelogram. Hence $14$ points suffice at this prime.
+
+\head{A check on the extra point}
+In fact only the center can complete such a test by one point.
+For any noncentral missing point there is a class in which it
+lies in the complementary section of size three. Indeed, in
+$-H$ a point lies on four central planes. Its other nine planes
+contain $12\cdot4-4\cdot3=36$ further incidences with $-H$.
+If all nine had size six this number would be $45$. The missed
+cube from the other two sections survives.
+
+\newpage
+\subsection{One list for all characteristics}
+Use the following fourteen columns, dropping the last for rank two.
+\[
+ \setlength{\arraycolsep}{4.5pt}
+ \begin{pmatrix}
+ 3&0&0&0&-3&3&-2&-2&-2&-1&-1&2&-1&2\\
+ 3&0&0&1&1&-1&-3&-3&1&0&-2&2&2&-2\\
+ 0&1&2&0&1&0&3&1&0&1&2&-3&-1&1
+ \end{pmatrix}.
+\]
+Modulo two the first thirteen already meet all eight residues.
+Modulo three the last point is the center of the first thirteen.
+Subtract the center. For the thirteen linear forms whose first
+nonzero coefficient is one, the counts at zero are four. The
+counts at one are six precisely for coefficient vectors
+\[
+ (1,0,0),(1,0,1),(1,1,0),(1,1,1),(1,2,1),(1,2,2),
+\]
+and three otherwise. This checks the required pattern.
+
+\head{Finite verification at every $p\ge5$}
+The remaining step in Theorem \ref{th:cubic} is a small integer
+computation. Its full source is \texttt{computations/verify\_cubic.py}.
+For every partition of the column indices into at most three
+nonempty parts compute
+\[
+ g=\gcd\big\{|\det(b-a,c-a,d-a)|:
+             a,b,c,d\text{ in one part}\big\}.
+\]
+A covering triple assigns each point to one of the planes and
+forces $p\mid g$. Zero never occurs as the gcd. Strip factors
+two and three. If normal rank is at most two, also take the gcd
+with all $\det(u_1,u_2,u_3)$, where $u_i$ is a cross product
+$(b-a)\times(c-a)$ from part $i$. A missing part contributes
+no further tests. All such vectors are multiples of the
+corresponding plane normal modulo $p$.
+\[
+\begin{array}{rrrr}
+\toprule
+\text{Columns}&\text{Partitions}&
+ \text{Left after affine minors}&\text{Left at end}\\
+\midrule
+13&265721&20&0\\
+14&797162&0&0\\
+\bottomrule
+\end{array}
+\]
+For reproduction, start the first part at the least index. Force
+the least remaining index into the second part when available.
+All other choices are free subsets of what remains at each step.
+This counts $(3^n+3)/6$ partitions. The gcd for a subset is
+obtained from the entries for its four-element subsets by
+successive gcd operations along the Boolean lattice.
+
+A second check uses that the largest absolute affine minor is
+$92$. Above $92$ a coplanar group must already be coplanar over
+$\Q$. Neither list admits even an unrestricted three-plane cover
+over $\Q$. The script separately checks the primes up to $92$
+by enumerating maximal coplanar subsets. The agreement completes
+the verification of Theorem \ref{th:cubic}.
+
+\newpage
+\section{A link with slice rank}
+For $m>r\ge1$ consider ternary tests with $h=2r$. Any proper
+arrangement misses a whole affine $(m-r)$-flat, by taking a
+fiber through an uncovered point of the quotient defined by
+the normals. Every such flat is exactly the complement of an
+arrangement, by excluding both wrong values in each of $r$
+independent scalar equations. Thus
+\[
+ \tau_3(m,2r,r)=3^m-
+ \max\{|A|: A\subseteq\F_3^m\text{ contains no affine }(m-r)\text{-flat}\}.
+\]
+In particular for $r=m-1$ the subtracted quantity is the cap
+number. This gives an exact way for tensor methods to constrain
+testing. For $h=2r-1$ the corresponding forbidden pattern is a
+pair of parallel $(m-r)$-flats. Indeed a product of $2r-1$
+linear affine forms on the quotient $\F_3^r$ cannot be supported
+at a single point. The unique reduced polynomial for that point
+has degree $2r$, and reduction by $x_i^3=x_i$ never increases
+degree. Conversely fix $r-1$ coordinates and exclude one value
+of the last, after an affine change. This realizes any pair.
+
+\begin{cor}
+If $m\ge2$ and $0<t<1$, then
+\[
+ \tau_3(m,2m-2,m-1)
+ \ \ge\ 3^m-3\left((1+t+t^2)t^{-2/3}\right)^m .
+\]
+\end{cor}
+\begin{proof}
+For clarity we recall the slice rank argument of \cite{Tao}.
+On a cap $A$ the tensor
+\[
+ T(x,y,z)=\prod_{i=1}^m (1-(x_i+y_i+z_i)^2)
+\]
+is the diagonal tensor over $\F_3$, since three distinct points
+summing to zero would be a line. Its slice rank is $|A|$.
+Indeed, in a decomposition with $a,b,c$ slices in the three
+directions contract the first variable against a vector killing
+the $a$ first factors. The annihilator has dimension at least
+$|A|-a$, so row reduction gives a vector nonzero on at least
+that many coordinates. The diagonal matrix obtained has rank
+at most $b+c$, proving the lower bound. The opposite bound is
+the expansion along one index.
+
+Each monomial has degree at most $2m/3$ in some one of the
+three blocks and individual exponents at most two. Grouping
+by a chosen such block and monomial gives at most three times
+the number of exponent vectors of weight at most $2m/3$.
+Weighting by $t$ bounds this number by
+$t^{-2m/3}(1+t+t^2)^m$.
+\end{proof}
+
+\noindent This last argument uses classical slice rank. The new
+input for the application is the exact identification of the
+testing problem with an extremal problem for affine flats.
+
+\newpage
+\section*{Verification and scope}
+The companion Lean file \texttt{GaussianAffine.lean} contains the
+two-way reduction between the Gaussian lattice statement and the
+infinitude of primes in coprime Gaussian progressions of rational
+integer modulus. The progression statement is an explicit proposition.
+The analytic theorem, asymptotic and number-field generalization are
+paper arguments.
+
+The same file proves the two Gaussian upper bounds and matching
+impossibility results for shorter lists. For the index case the
+counterexamples have index exactly five. Here is the mechanism.
+For any three proposed pairs choose a nonzero linear form modulo
+five taking the same value on the first two. Normalize one
+coefficient to one and lift its generator to $1$. Lift the other
+to $c+5i$. In the split coordinates $\Re\pm2\Im$ both linear
+parts equal that form. Give the translation the negatives of its
+first and third values in the respective coordinates. Each test
+fails even though one direction is a unit.
+
+For the unrestricted case form two pairs out of four proposed
+tests and prescribe a nonconstant affine form vanishing on each
+pair in its own split coordinate. Lifts can even have coprime
+directions. Lift $x$ nonzero and prescribe $w=1$ modulo every
+prime ideal dividing $x$ away from five. This leaves a full-rank
+coset of choices for $w$, so one can ensure $\det(x,w)\ne0$.
+Neither prime over five divides both directions since the two
+linear parts are nonzero.
+
+The cubic calculation is independently reproducible using the
+Python standard library. It is separate from the Lean checks.
+The results are offered for review with no priority claim. The
+initial Gaussian proof and four- and five-point arguments were
+recorded on the public task board under \texttt{yxchen-leo}
+\cite{Desk}, with assistance from \texttt{gpt-6.3-astra}.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+D. Lang, \href{https://mathoverflow.net/questions/467188}
+{MathOverflow 467188}, on Gaussian primes in translates of lattices.
+\bibitem{Desk}
+Left to Solve, \href{https://lefttosolve.com/p/mo-467188/agent.txt}
+{statement} and \href{https://lefttosolve.com/api/desk/board?problem=mo-467188&since=2766430}
+{proof notes 2766431 and 2766498--2766500}.
+\bibitem{Kai}
+W. Kai, \href{https://arxiv.org/pdf/2209.11816\#page=2}
+{Notes on Mitsui's prime number theorem with Siegel zeros},
+arXiv:2209.11816, Theorem 1.2.1.
+\bibitem{FH}
+L. Fukshansky and A. Hsu,
+\href{https://arxiv.org/abs/1912.10138}{Covering point-sets with parallel
+hyperplanes and sparse signal recovery}, arXiv:1912.10138.
+\bibitem{Poly}
+Polymath Wiki, \href{https://web.archive.org/web/20201223142807/https://asone.ai/polymath/index.php?title=Kakeya_problem}
+{Kakeya problem}, archived 23 December 2020. Records $k_3=13$ by computer.
+\bibitem{Lev}
+Munim Technologies, \href{https://www.munimtech.com/research/kakeya-small-fields}
+{Smaller Kakeya sets over small finite fields}. See the correction
+attributing the earlier computation to V. Lev.
+\bibitem{Tao}
+T. Tao, \href{https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/}
+{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound},
+18 May 2016.
+\end{thebibliography}
+\end{document}

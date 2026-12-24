@@ -1,0 +1,28 @@
+{
+  "slug": "oeis-a006512-sieve-reductions",
+  "title": "Sieve reductions and parity",
+  "short_title": "Sieve reductions and parity",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Reductions for GPY moments and signed sums isolate a parity estimate that remains open on an unbounded sequence. Separate arguments cover small moduli and exact counts.",
+  "summary_zh": "分别研究 GPY 加权矩、R3.H1 的筛法和 R3.H2 的有符号和。低模数部分、精确计数和若干平均估计之间的推导有独立核验。",
+  "coverage": "R1.H2 保留端点矩估计，R3.H2 尚缺有符号和上界。无界序列上的奇偶性输入尚无证明。",
+  "references": {
+    "problem": "OEIS A006512",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "0fbc746fa9d31ad276e354ef1de5f4f79bab32d8",
+        "branch": "codex/oeis-a006512-r3h1-formalization"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a006512-sieve-reductions/notes/01.md",
+    "materials": "preprints/oeis-a006512-sieve-reductions/materials.json"
+  }
+}

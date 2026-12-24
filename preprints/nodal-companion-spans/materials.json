@@ -1,0 +1,45 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "结点参数下所有两因子单项式的分解判据",
+      "bytes": 11538,
+      "sha256": "5d409f378e5b0faa967630576661666f02084ce7aa17f995fbe2cebed7aaf43a"
+    },
+    {
+      "file": "02.md",
+      "title": "Square lifts in the companion span for MO 330240",
+      "bytes": 6652,
+      "sha256": "843e3012ed6a47ff714daa74cf1f3ff3701c4d4d0c024ddb07a2af397a7cfe8d"
+    }
+  ],
+  "index": "0f73b98331c738198269cab4e6ec6fd4551105b0861d634032317cc71206bbe0",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3716e09a9f62f88b9045c2a31e033b0ccc48556082b2fd68ac688c24ae745e9a",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 11725,
+    "imports": [
+      "OMAReductions.R_mo_330240_R1_H1_R2"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "9d89212f46a7b9f861a97e10d85dee3c5cd0437f7cd7d6c32cb0a3590c832be1",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "record/NodalSpan.lean": "a865951976f46f355c346b8b8104af6c38a7a8b992c688d4418f5f3c99449f45"
+    }
+  },
+  "computation": {
+    "files": {
+      "classification/cycles.py": "12a5afa9dd4e0958f80b2445744610a9faa0a5947357aa35845240dfe9c1b032",
+      "classification/independent.py": "275141cff61b98511e902fc2bad335101dd56fa7a8a52a2f369eb1bfe18531b5"
+    },
+    "packed": {}
+  },
+  "guide": "ea59e67757fbc8e84437962884bc0fedd8fbc5c861df3acd2a3084c122f53cc0"
+}

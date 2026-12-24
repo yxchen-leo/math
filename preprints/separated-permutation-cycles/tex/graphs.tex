@@ -1,0 +1,270 @@
+\section{The forbidden graph and its colour probabilities}\label{sec:graph}
+Let $G$ be a simple graph on $[n]$ and call a permutation admissible
+if no edge has both endpoints in a single cycle. Let $K$ be the number
+of cycles. Under the Ewens law with parameter $\theta>0$, a permutation
+has mass $\theta^K/\theta^{\overline n}$, where
+$\theta^{\overline n}=\Gamma(n+\theta)/\Gamma(\theta)$. Insertion of the
+largest label proves this normalization. Denote the admissibility
+probability by $P_G(\theta)$. For the $(d-1)$st power of the path,
+\[
+ A(n,d;\theta)=\theta^{\overline n}P_G(\theta).
+\]
+Hereafter $m$ denotes the \emph{number of edges}, independent of the
+notation of Section~\ref{sec:bell}. Write
+\[
+ W=\sum_{v}\binom{\deg(v)}{2},\qquad T=\#\{\text{triangles in }G\}.
+\]
+Thus $W$ counts unordered adjacent edge pairs, including three per triangle.
+The maximum degree is bounded by a fixed constant $\Delta$ throughout
+the asymptotic argument.
+
+For a discrete probability vector $p=(p_i)$ on a finite or countable set,
+let $Z_G(p)$ be the probability of a proper colouring by independent
+draws from $p$. Write $p_j^*=\sum_i p_i^j$ and $\rho=\max_i p_i$.
+
+\begin{lemma}\label{lem:colour}
+Uniformly for $\rho$ sufficiently small in terms of $\Delta$,
+\begin{align}
+ \log Z_G(p)={}&-m p_2^*+(W-T)p_3^*
+ -(W+m/2)(p_2^*)^2+O_\Delta(m\rho^2 p_2^*). \label{eq:colour}
+\end{align}
+In particular $\log Z_G(p)\le -m p_2^*+C_\Delta m p_3^*$ in this range.
+\end{lemma}
+\begin{proof}
+Insert the edges in any order. Suppose $u,v$ are about to be joined.
+In the current graph $H$ let their degrees be $a,b$ and their number
+of common neighbours be $c$. Condition on a proper colouring of $H$.
+The probability of this event is positive, for instance by greedy exposure
+since $\Delta\rho<1$. At any vertex, given all other colours the law is
+$p$ restricted to colours absent from the neighbourhood. Thus its mass
+at colour $i$ is at most $p_i/(1-\Delta\rho)$. A union bound over its
+neighbours gives the lower marginal bound
+$p_i(1-\Delta p_i/(1-\Delta\rho))$. At two distinct vertices the joint
+mass of colour $i$ at both is at most $p_i^2/(1-\Delta\rho)^2$, by
+conditioning on all colours except the first and applying the marginal
+upper bound to the second.
+
+Let $A,B$ be the sets of colours on the neighbours of $u,v$ and write
+$M_A=\sum_{i\in A}p_i$, with $M_B$ analogous. Given all colours except
+at $u,v$, these two draws are independent because their edge is still
+absent. Their probability of agreement, averaged under the proper law of
+$H$, is
+\[
+ q_{uv}=\E\frac{p_2^*-\sum_{i\in A\cup B}p_i^2}
+                         {(1-M_A)(1-M_B)} .
+\]
+For any set of $l\le 2\Delta$ distinct vertices, the probability that
+colour $i$ appears there is $l p_i+O_\Delta(\rho p_i)$ by the preceding
+one- and two-vertex bounds. Consequently
+$\E(M_A+M_B)=(a+b)p_2^*+O_\Delta(\rho p_2^*)$ and
+$\E\sum_{i\in A\cup B}p_i^2=(a+b-c)p_3^*+O_\Delta(\rho p_3^*)$.
+Expanding the denominators, using $M_A,M_B\le\Delta\rho$ and
+$p_3^*\le\rho p_2^*$, gives
+\[
+ q_{uv}=p_2^*+(a+b)(p_2^*)^2-(a+b-c)p_3^*
+                +O_\Delta(\rho^2 p_2^*).
+\]
+Sum $\log(1-q_{uv})=-q_{uv}-q_{uv}^2/2+O_\Delta(\rho^2p_2^*)$.
+Each adjacent pair contributes one to the sum of $a+b$ when its later
+edge is inserted. Each triangle contributes one to the sum of $c$ at
+its last edge. This proves \eqref{eq:colour}. The last assertion follows
+from $\rho^2p_2^*\le(p_2^*)^2\le p_3^*$ and $W\le(\Delta-1)m$.
+\end{proof}
+
+\subsection{An integral identity}
+We give details to avoid any conditioning on a null event. Let $\mu$
+be the intensity $\theta e^{-x}\dd x/x$ on $(0,\infty)$, take a Poisson
+process with this intensity, denote its points by $X_i$, and write
+$S=\sum_i X_i$. Then $S$ has density $e^{-s}s^{\theta-1}/\Gamma(\theta)$,
+as is seen from
+\[
+ \E_\mu e^{-tS}
+ =\exp\left(\int_0^\infty(e^{-tx}-1)\mu(\dd x)\right)=(1+t)^{-\theta}.
+\]
+Here and below the exponential formula for Poisson sums follows first for
+simple functions on sets of finite intensity from independent Poisson
+counts, and then by approximation. We use it for absolutely integrable
+exponents in the sense $\int |e^{f}-1|\dd\mu<\infty$ with the random sums
+well defined.
+
+\begin{lemma}\label{lem:gamma}
+For any bounded nonnegative Borel function $g$,
+\[
+ \E_\mu\left[g(S)Z_G((X_i/S)_i)\right]
+   =P_G(\theta)\E_\mu g(S).
+\]
+\end{lemma}
+\begin{proof}
+For a prescribed partition of $[n]$ into $k$ independent sets of sizes
+$b_1,\ldots,b_k$, the colour probability is
+$S^{-n}\sum_{i_1,\ldots,i_k\ {\rm distinct}}\prod_{j=1}^k X_{i_j}^{b_j}$.
+For $t\ge0$, the measure on $S$ weighted by the sum in the numerator
+has Laplace transform
+\[
+ (1+t)^{-\theta}\prod_{j=1}^k\int_0^\infty x^{b_j}e^{-tx}\mu(\dd x)
+ =\frac{\theta^k\prod_j(b_j-1)!}{(1+t)^{n+\theta}} .
+\]
+To obtain the first equality, mark a point $x$ with the factor
+$1+\sum_j z_j x^{b_j}$ and extract $z_1\cdots z_k$ in the expected
+product over all points times $e^{-tS}$. The exponential formula gives
+the product of integrals. Truncation to finite intensity and monotone
+convergence of the marked sums also justify the extraction.
+By uniqueness of Laplace transforms this is a constant times a gamma
+law of shape $n+\theta$. Dividing its density by $s^n$ leaves the original
+density times $\theta^k\prod_j(b_j-1)!/\theta^{\overline n}$. Summing
+over the independent partitions gives the result by counting cyclic orders.
+\end{proof}
+
+\section{A relative asymptotic}\label{sec:asymp}
+Use natural logarithms and define
+\[
+ F(h)=\int_0^\infty e^{2hx-x^2}\dd x,\qquad
+ J(h)=\int_0^\infty\frac{e^{2hx-x^2}-e^{-x}}x\dd x.
+\]
+The integrands are integrable at both ends. We have
+$F'=2hF+1$, $J'=2F$ and $J(0)=\gamma/2$, where $\gamma$ is Euler's
+constant. The last identity follows by taking $s\downarrow0$ in
+$\Gamma(s/2)/2-\Gamma(s)$. Put
+\begin{equation}\label{eq:saddle}
+ B=\sqrt m,\quad \theta F(h)=B,\quad V=hB+\theta/2,\quad
+ \beta=\tfrac12+T/m .
+\end{equation}
+The equation for $h$ has a unique real solution. Since
+$F(h)=e^{h^2}\int_{-h}^{\infty} e^{-y^2}\dd y$,
+$h\to\infty$ and $h^2=\log(B/(\theta\sqrt\pi))+o(1)$.
+
+\begin{theorem}\label{thm:saddle}
+For fixed $\Delta$, uniformly over all simple graphs of maximum degree
+at most $\Delta$ with $m\to\infty$ and all $\theta$ in any fixed compact
+subinterval of $(0,\infty)$,
+\begin{equation}\label{eq:main}
+ P_G(\theta) \sim
+ \frac{\Gamma(\theta) B^{1-\theta}}{\sqrt{2\pi V}}
+ \exp\left\{\theta J(h)-2hB-\beta h^2+\frac{W-T}{2m}\right\}.
+\end{equation}
+\end{theorem}
+
+\subsection{Changing the intensity}
+Let $\nu(\dd x)=\theta e^{2hx-x^2}\dd x/x$ and denote
+$Q=\sum X_i^2$, $R=\sum X_i^3$. Expectations under this new Poisson law
+satisfy
+\[
+ \E_\nu S=B,\qquad {\rm Var}_\nu S=\E_\nu Q=V,\qquad
+ \E_\nu R=hV+B/2,
+\]
+by integration by parts. In general
+$\int x^j\nu(\dd x)=O_j(Bh^{j-1})$ for each fixed positive integer $j$,
+by completing the square. The change of measure is
+\begin{equation}\label{eq:tilt}
+ \frac{\dd\Prob_\mu}{\dd\Prob_\nu}
+   =\exp\{\theta J(h)-(2h+1)S+Q\}.
+\end{equation}
+Indeed the exponential formula shows that the right hand side has
+expectation one and gives the original Laplace functional after
+multiplication by the exponential of any negative simple test sum.
+The difference of the two intensity densities is integrable, including
+at zero. This proves the identity even though the total intensities are
+infinite.
+
+\subsection{A smoothed local estimate}
+Set $g_0(s)=(1-|s|)_+$, $\delta=B^{-3}$ and $g(s)=g_0((s-B)/\delta)$.
+The elementary integral of $g_0$ is one. We claim
+\begin{equation}\label{eq:window}
+ \E_\nu g(S)\sim\frac{\delta}{\sqrt{2\pi V}},\qquad
+ \E_\mu g(S)\sim\frac{\delta e^{-B}B^{\theta-1}}{\Gamma(\theta)}.
+\end{equation}
+The second assertion follows directly from the gamma density. For the
+first, let $\phi(t)=\E_\nu e^{it(S-B)}$. Its modulus equals
+$\exp[-\int(1-\cos(tx))\nu(\dd x)]$. On $[h-1,h+1]$ the intensity
+density is bounded below by a constant times $B/h$ for large $B$.
+When $|t|\le 1/(2h)$ this gives $|\phi(t)|\le e^{-cVt^2}$. Outside
+this interval use
+\[
+ \int_{h-1}^{h+1}(1-\cos(tx))\dd x
+ =2(1-\cos(th)\sin(t)/t)\ \ge\ c\min(t^2,1)
+\]
+to obtain $|\phi(t)|\le e^{-c'B/h^3}$. The Fourier transform of $g_0$
+is integrable, since it is the square of a sinc function. Fourier
+inversion gives
+\[
+ \E_\nu g(S)=\frac{\delta}{2\pi}
+          \int_{\R}\widehat g_0(\delta t)\phi(t)\dd t ,
+ \qquad \widehat g_0(t)=\int_{\R}g_0(x)e^{-itx}\dd x .
+\]
+The outer integral including its prefactor is $O(e^{-c'B/h^3})$.
+For fixed $y$, Taylor expansion of the Poisson exponent gives
+\[
+ \phi(y/\sqrt V)=\exp(-y^2/2+E_y),\qquad
+ |E_y|\le |y|^3\E_\nu R/(6V^{3/2})=o(1).
+\]
+Dominated convergence with the inner
+Gaussian bound proves \eqref{eq:window}.
+
+\subsection{Controlling the reweighted tails}
+Call an event negligible under $\nu$ if its probability is $O_A(B^{-A})$
+for every fixed $A>0$. Outside such an event we have simultaneously
+\begin{equation}\label{eq:good}
+ \max_i X_i\le h^2,\qquad |Q-V|\le B^{2/3},\qquad
+ |R-hV-B/2|\le B^{2/3}.
+\end{equation}
+Indeed the expected number of points above $h^2$ and their contributions
+to each fixed moment are $O_j(e^{-c h^4})$ by the Gaussian tail. For the
+truncated sums of $x^j$, $j=2,3$, apply the exponential formula with
+both signs of $t=B^{-1/2}$. The log moment generating function of the
+centred sum is $O(t^2 B h^{2j-1})$ since $t h^{2j}=o(1)$. Exponential
+Markov bounds give \eqref{eq:good}.
+
+We must also control these tails after multiplication by $e^Q Z_G$.
+Take a sufficiently small fixed $\eps>0$ and restrict first to
+$|S-B|\le\delta$, $\max X_i\le\eps B$. On this set $\rho\le2\eps$
+and $|Q-mQ/S^2|\le|S^2-m|=o(1)$. By Lemma~\ref{lem:colour},
+\[
+ e^Q Z_G((X_i/S)_i)\le
+   \exp\{o(1)+C R_\eps/B\},\qquad
+ R_\eps=\sum_{X_i\le\eps B}X_i^3 ,
+\]
+with $C$ depending only on $\Delta$. The right hand side has second
+moment at most polynomial in $B$. In fact
+\[
+ \log \E_\nu e^{2C R_\eps/B}
+ =\int_0^{\eps B}(e^{2C x^3/B}-1)\nu(\dd x)=O(h^2).
+\]
+Up to $4h$ use $e^{2C x^3/B}-1=O(x^3/B)$. Beyond $4h$, choose
+$2C\eps\le 1/4$ to bound the resulting density by
+$\theta e^{-x^2/4}/x$. Thus Cauchy--Schwarz shows that the contribution
+from failures of \eqref{eq:good} in this range is smaller than every
+power of $B^{-1}$.
+
+For the range $\max X_i>\eps B$ on the window, return to the original
+law. Greedily selecting disjoint edges gives a matching of at least
+$m/(2\Delta)$ edges. Therefore
+\[
+ Z_G(p)\le(1-p_2^*)^{m/(2\Delta)}\le \exp(-c_\eps m)
+ \quad\text{if }\rho>\eps/2
+\]
+with the constant allowed to depend on $\Delta$. This part contributes
+at most $\exp(-c_\eps m)$ to the ratio in Lemma~\ref{lem:gamma}.
+It is negligible compared with the right hand side of \eqref{eq:main},
+whose log has absolute value $O(Bh)$ by the integral formulas.
+
+\subsection{Evaluation on the window}
+On \eqref{eq:good} and $|S-B|\le\delta$,
+\begin{align*}
+ m p_2^*&=Q+o(1),&
+ m(p_2^*)^2&=h^2+o(1),&
+ m p_3^*&=h^2+1/2+o(1).
+\end{align*}
+For instance $Q/B=h+O(B^{-1/3})$ and $R/B=h^2+1/2+O(B^{-1/3}+h/B)$.
+The error in \eqref{eq:colour} is $O(h^5/B)=o(1)$. Since $W,T=O_\Delta(m)$,
+\begin{equation}\label{eq:correction}
+ Q+\log Z_G=-\beta h^2+(W-T)/(2m)+o(1).
+\end{equation}
+The exponential of the main term here is bounded below by an inverse
+power of $B$. Thus the negligible tails remain negligible relative to
+\eqref{eq:window} multiplied by this exponential. In \eqref{eq:tilt}
+one may replace $(2h+1)S$ by $(2h+1)B+o(1)$ on the window. Apply
+Lemma~\ref{lem:gamma}, substitute \eqref{eq:window} and
+\eqref{eq:correction}, and cancel $\delta e^{-B}$ to obtain
+\eqref{eq:main}. All estimates are uniform in the ranges stated.
+This completes the proof of Theorem~\ref{thm:saddle}.
+\hfill$\square$

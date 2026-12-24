@@ -1,0 +1,62 @@
+\usepackage[letterpaper,textwidth=6.23in,top=1.0in,bottom=1.0in,
+  includeheadfoot,headheight=14pt,headsep=17pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{13,66,101}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\newtheorem{exmp}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\g}{\gamma}
+\newcommand{\Lk}{\mathcal L}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\fr}{\operatorname{Frac}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\operatorname{dlog}}
+\newcommand{\wh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\Kz}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sh}{\mathcal H}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\ex}[1]{\bigwedge\nolimits^{#1}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\stag}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}

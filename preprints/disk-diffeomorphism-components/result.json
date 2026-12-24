@@ -1,0 +1,28 @@
+{
+  "slug": "disk-diffeomorphism-components",
+  "title": "Components of two groups of diffeomorphisms",
+  "short_title": "Components of two groups of diffeomorphisms",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A common disk model computes the path components of two diffeomorphism groups. In dimension six both the C¹ group with the specified decay and the Sobolev group with s > 4 have 28 components.",
+  "summary_zh": "用统一的圆盘模型计算两种欧氏空间微分同胚群的连通分支。在六维，给定衰减条件的 C¹ 群和 s > 4 的 Sobolev 群均有 28 个分支。",
+  "coverage": "六维反例否定全称断言。低维正面分支未被否定，书面论证引用经典同伦球定理。",
+  "references": {
+    "problem": "MO 265667",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "6d476ef1c8b2d914b2863aead321c28986450d89",
+        "branch": "codex/research-mo-265667"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/disk-diffeomorphism-components/notes/01.md",
+    "materials": "preprints/disk-diffeomorphism-components/materials.json"
+  }
+}

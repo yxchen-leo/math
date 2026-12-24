@@ -1,0 +1,124 @@
+\section{A sharp interior modulus theorem}\label{sec:mod}
+
+Let $\omega$ be continuous, nondecreasing and subadditive on $[0,1]$,
+with $\omega(0)=0$ and $\omega(t)>0$ for $t>0$. We say a function has
+modulus $O(\omega)$ if its increments are at most $C\omega(\delta)$
+at distances at most $\delta$. On the square use the maximum metric.
+Note that for $0<s\le t\le1$,
+\begin{equation}\label{eq:subadd}
+ \omega(t)\le\lceil t/s\rceil\omega(s)\le2(t/s)\omega(s).
+\end{equation}
+In particular multiplying by a smooth cutoff preserves such a modulus.
+
+\begin{theorem}\label{thm:inside}
+Every continuous $G$ vanishing above the diagonal and supported
+away from $x=1$, with modulus $O(\omega)$ in the first variable
+uniformly in the second, satisfies~\eqref{eq:problem} with continuous
+factors if and only if
+\begin{equation}\label{eq:bern}
+ \sum_{r\ge0}2^{r/2}\omega(2^{-r})<\infty .
+\end{equation}
+If the sum diverges, a counterexample can be chosen of joint modulus
+$O(\omega)$ with support in any prescribed open rectangle strictly
+inside $0<v<x<1$.
+\end{theorem}
+
+Here the equivalence is for a class of functions. A particular kernel
+can have continuous factors for many other reasons.
+The threshold is the classical one for absolute Fourier convergence
+\cite{Bern}, as grouping the terms $\omega(1/n)/\sqrt n$ in dyadic
+blocks shows. We give a direct proof for the kernel problem.
+
+\begin{lemma}\label{lem:interp}
+Let $K$ be continuous on a rectangle with first interval of length
+$l>0$. Suppose $\norm K\le M$ and increments in $x$ at distances
+at most $l2^{-r}$ have size at most $b_r$. Then
+\[
+ p(K)\le 2M+K_0\sum_{r\ge0}2^{r/2}\min(2M,b_r).
+\]
+\end{lemma}
+\begin{proof}
+Start with affine interpolation in $x$ between the endpoints,
+at cost at most $2M$. On refining the dyadic mesh from level $r$
+to level $r+1$, the difference is a sum over $2^r$ intervals of
+a triangular hat times the residual at its midpoint. Each residual
+is bounded by $\min(2M,b_r)$. The vector of hats has Euclidean norm
+at most one, since their interiors are disjoint. Pair it with the
+residual vector and apply Lemma~\ref{lem:hilbert}. If the stated
+sum is finite, expansions within summable errors telescope to the
+uniform limit. The errors may be taken arbitrarily small in total.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inside}]
+If~\eqref{eq:bern} holds, the lemma gives $p(G)<\infty$ on the full
+square. On every fixed strip multiplication by $1/(1-x)$ is bounded,
+and the late strips vanish. Theorem~\ref{thm:criterion} applies with
+$a=0$.
+
+For the converse put $a_r=\omega(2^{-r})$ and $b_r=2^r a_r$.
+Then $a_r$ decreases to zero, $a_{r+1}\ge a_r/2$ and $b_r$ increases
+weakly. Divergence of~\eqref{eq:bern} implies $b_r\to\infty$.
+Starting at zero, select indices by choosing after $m$ the first
+$m'>m$ for which both
+\[
+ a_{m'}\le a_m/2,\qquad b_{m'}\ge 2b_m
+\]
+hold. Write $\mathcal M$ for the resulting sequence. We claim
+$\sum_{m\in\mathcal M}2^{m/2}a_m=\infty$.
+If $b_{m'-1}<2b_m$, the sum on $m\le r<m'$ is bounded by a
+constant times $2^{-m/2} b_m$, by summing $2^{-r/2}b_r$.
+Otherwise $a_{m'-1}>a_m/2$, so $a_{m'}>a_m/4$ and the sum is
+at most a constant times $2^{m'/2}a_{m'}$. The claim follows.
+
+Use the Rudin--Shapiro polynomials~\cite{Rudin}, defined by
+\[
+ P_0=Q_0=1,\qquad
+ P_{m+1}=P_m+z^{2^m}Q_m,\qquad
+ Q_{m+1}=P_m-z^{2^m}Q_m.
+\]
+They have $2^m$ coefficients of magnitude one at level $m$.
+On the unit circle the sum of their squared magnitudes doubles
+at each step. Set $z=\exp(2\pi i t)$ and form the real periodic
+function
+\[
+ g(t)=\Re\sum_{m\in\mathcal M}
+       a_m 2^{-m/2} z^{2^m}P_m(z).
+\]
+The $m$th term is bounded by $\sqrt2 a_m$. The selected amplitudes
+halve at least, so convergence is uniform. The derivative of each
+term is $O(2^m a_m)$. Indeed for a polynomial of degree $N$ bounded
+by $M$ on the unit circle, reversal and the maximum principle bound
+it by $M\max(1,|z|^N)$ everywhere. Cauchy's estimate on a circle of
+radius $1/N$ about a point on the unit circle bounds the derivative
+there by $\ee NM$.
+
+For $2^{-r-1}<\delta\le2^{-r}$ the selected terms with $m\le r$
+contribute $O(\delta b_r)$ to an increment of size $\delta$, because
+the selected $b_m$ at least double. The remaining terms contribute
+$O(a_{r+1})$. Both bounds are $O(\omega(\delta))$. On the other
+hand each selected block contributes $2^{m/2}a_m/2$ to the absolute
+sum of the positive Fourier coefficients. The blocks are disjoint.
+Hence $\sum_{k\in\mathbb Z}|\widehat g(k)|=\infty$.
+
+Choose a smaller closed rectangle contained in the prescribed one
+and in a single strip. Use the affine maps $X,V$ that rescale its
+sides to $I$. On the square multiply $g(X(x)-V(v))$ by a smooth
+cutoff supported inside the prescribed rectangle and equal to one
+on the smaller rectangle. The modulus bound follows from
+\eqref{eq:subadd} and boundedness. A factorization would give a
+finite-cost expansion on the smaller rectangle by
+Theorem~\ref{thm:criterion}, after multiplication by $1-x$.
+Rescale it to $I^2$. The Fourier coefficients at $(k,-k)$ are
+precisely $\widehat g(k)$ by periodicity. For a separated term
+$A(X)B(V)$, Cauchy--Schwarz and Parseval give
+\[
+ \sum_k|\widehat A(k)\widehat B(-k)|
+ \le \|A\|_2\|B\|_2\le\norm A\norm B.
+\]
+Summing over an expansion gives the required contradiction.
+\end{proof}
+
+In particular, for ordinary H\"older moduli the universal threshold
+is $\alpha>1/2$. On the scale of moduli comparable near zero to
+$\sqrt t\,(\log(\ee/t))^{-\gamma}$, the exact condition is
+$\gamma>1$.

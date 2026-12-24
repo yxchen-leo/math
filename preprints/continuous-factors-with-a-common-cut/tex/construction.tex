@@ -1,0 +1,172 @@
+\section{The factorization and its cost}\label{sec:construct}
+
+\subsection{A tensor estimate}
+We give the elementary form of the real Grothendieck estimate needed
+here. See~\cite{FLZ} for the underlying sign and sine method.
+Write $p$ for the norm in~\eqref{eq:pn} on a full compact rectangle.
+
+\begin{lemma}\label{lem:hilbert}
+Let $A,B$ be continuous functions on two compact intervals with values
+in a real Hilbert space. With $K_0=\sinh(\pi/2)$ we have
+\[
+ p\big(\langle A(x),B(v)\rangle\big)
+ \le K_0\norm A\norm B .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the two nonzero suprema to one. For finite sets of vectors
+$A_i,B_j$, add one orthogonal coordinate on each side, in distinct new
+directions, to make all vectors unit without changing any cross pairing.
+A standard Gaussian in their span gives two lists of signs by taking
+the signs of the corresponding scalar products. At a pair with inner
+product $t$, the probability of disagreement is $\arccos(t)/\pi$,
+by the uniform angle of the projected Gaussian in the two-dimensional
+span. The collinear cases follow directly. Thus the matrix of sign
+correlations is $S_{ij}=2\arcsin(\langle A_i,B_j\rangle)/\pi$.
+
+Every positive integer entrywise power of $S$ is a convex combination
+of sign outer products. Indeed take independent copies of the full
+experiment and multiply the signs at each index. Using the sine series
+entrywise, the original cross matrix is a sum of sign outer products
+of total absolute coefficient at most $K_0$. Interpolating each list
+of signs linearly between successive nodes preserves its bound.
+This proves the assertion for piecewise linear $A,B$, since the
+pairing interpolates bilinearly.
+
+For arbitrary $A,B$ take piecewise linear interpolants $A_r,B_r$ with
+uniform errors at most $\eps 2^{-r}$, $r\ge0$, and norms at most one.
+Telescope the pairings, splitting each successive difference into
+\[
+ \langle A_{r+1}-A_r,B_{r+1}\rangle+
+ \langle A_r,B_{r+1}-B_r\rangle .
+\]
+Use the piecewise linear bound on common refinements. The sum of the
+costs including the initial pairing is at most $K_0(1+6\eps)$.
+The expansion converges uniformly and $\eps>0$ is arbitrary.
+\end{proof}
+
+\subsection{What continuity forces}
+Fubini identifies the two kernels on the interior of the lower
+triangle and shows that $G$ vanishes above the diagonal. Indeed a
+nonzero continuous discrepancy on either open interval of a row
+would have one strict sign on a smaller interval, where a continuous
+nonnegative bump would detect it. The row at $1$ vanishes by testing
+against $G(1,\cdot)$. Joint continuity extends the lower identity
+to the boundary, including $(0,0)$. We obtain
+\begin{equation}\label{eq:point}
+ G(x,v)=\int_x^1 L(x,u)R(u,v)\,du\qquad(0\le v\le x\le1).
+\end{equation}
+Conversely the vanishing above the diagonal and this identity imply
+\eqref{eq:problem} even for $L^1$ inputs.
+
+Fix $n$ and take the real Hilbert space $L^2([\min I_n,1])$.
+For $x\in I_n$ the function
+\[
+ A_x(u)=\frac{\one_{[x,1]}(u)}{1-x}L(x,u)
+\]
+varies continuously in that space, since the squared distance between
+two interval indicators is the distance between their cuts. Pair it
+with $R(\cdot,v)$. The product of the two supremum bounds in Hilbert
+norm is at most $2\norm L\norm R$, as the ratio of the total length
+to $1-x$ is at most four. The pairing agrees with $H$ on $D_n$.
+This proves the first estimate of~\eqref{eq:cost}.
+
+Now let $\ell=L(1,1)$ and $a(v)=\ell R(1,v)$. Subtracting $a$ splits
+the pairing into two. In the first we replace $L$ by $L-\ell$.
+In the second we use $\ell$ and $R(u,v)-R(1,v)$. With
+\[
+ \delta_n=\sup_{\min I_n\le x\le u\le1}|L(x,u)-\ell|,\qquad
+ \eta_n=\sup_{\substack{\min I_n\le u\le1\\ v\in I}}
+                |R(u,v)-R(1,v)| ,
+\]
+Lemma~\ref{lem:hilbert} yields
+$p_n(H-a)\le 2K_0(\delta_n\norm R+|\ell|\eta_n)\to0$.
+Using $H(x,x)=0$ gives $a(1)=0$. For $v<1$ the limit of $H(x,v)$
+as $x\uparrow1$ gives $a(v)$, which proves uniqueness.
+
+\subsection{Preparing the lists}
+Assume the two conditions of Theorem~\ref{thm:criterion}. Then $B$
+is finite by~\eqref{eq:tail} and $\norm a\le B$. If $B=0$, take
+$L=1$ and $R=0$. Otherwise, divide $G,H,a$ by $B$ and work with
+$B=1$ until the end. Put $p_n^*=p_n(H-a)$, so $p_n^*\le2$.
+
+Let $\chi_n$ be the linear nodal hats on the successive intervals
+$[x_n,x_{n+1}]$, with $\chi_n(x_m)=\mathbf1_{n=m}$ and
+$\chi_n(1)=0$. They form a partition of unity on $[0,1)$.
+On $D_n$ choose a separated expansion of $H-a$ with cost at most
+$p_n^*+1/(n+1)$. Multiply by $(1-x)\chi_n(x)$ and extend its first
+factors by zero. The hats vanish at every endpoint where extension
+is needed. Discarding zero terms and normalizing the rest, we now
+have, on the lower triangle,
+\begin{equation}\label{eq:lists}
+ G(x,v)-(1-x)a(v)=\sum_{n\ge0}\sum_{j\in\mathcal L_n^0}
+ c_j A_j(x)B_j(v).
+\end{equation}
+Each list has its own indices, $c_j>0$, $\norm{A_j},\norm{B_j}\le1$,
+$\supp A_j\subset I_n$, and
+\[
+ \sum_{j\in\mathcal L_n^0}c_j
+ \le 2h_n(p_n^*+1/(n+1))\le6h_n.
+\]
+This is $o(h_n)$ as $n\to\infty$.
+
+\subsection{Encoding the terms}
+Start with $L=1$ and $R(u,v)=a(v)$. Process the lists in order
+of increasing $n$. The list $\mathcal L_n$ now includes any corrections
+sent to it earlier. Let $S_n$ be its total weight. Pass over empty
+lists. For this list take the block
+\[
+ J^{(n)}=[x_{n+2},x_{n+3}]=[1-h_n/4,1-h_n/8].
+\]
+Its length is $h_n/8$ and it lies strictly above the support of each
+$A_j$. Give an infinite list an enumeration. Choose $w_j\ge1$, tending
+to infinity if the list is infinite, with $\sum w_j c_j\le2S_n$.
+One may start with all weights one and add one on each of a sequence
+of tails, with strictly increasing starting indices and tail sums
+bounded by $2^{-r}S_n$ for $r\ge1$.
+
+Use consecutive disjoint open subintervals $J_j$ of the block, of
+lengths $d_j$, and take amplitudes $s_j$ according to
+\[
+ d_j=\frac{h_n}{8}\frac{w_j c_j}{\sum_{k\in\mathcal L_n}w_k c_k},
+ \qquad s_j=\sqrt{2c_j/d_j},
+ \qquad s_j^2\le\frac{32S_n}{h_n w_j}.
+\]
+On the interval starting at $b_j$, let
+$\psi_j(u)=\sin(2\pi M_n(u-b_j)/d_j)$, zero elsewhere.
+Choose the positive integer $M_n$ large enough that
+\begin{equation}\label{eq:frequency}
+ \frac{(\sup_{j\in\mathcal L_n}s_j)h_n}{8\pi M_n}
+ \le 2^{-n}h_{n+2}.
+\end{equation}
+For each term add $s_j A_j(x)\psi_j(u)$ to $L(x,u)$ and
+$s_j\psi_j(u)B_j(v)$ to $R(u,v)$.
+
+The product of different pulses vanishes. The product of the two
+additions at $j$ integrates to $c_j A_j(x)B_j(v)$ because at every
+$x$ where $A_j(x)\ne0$ the integral sees the full interval and
+$\int\psi_j^2=d_j/2$. For the same reason the cross term with $a$
+vanishes, since $\int\psi_j=0$. The cross term with $1$ gives
+\[
+ E_j(x,v)=s_j\left(\int_x^1\psi_j(u)\,du\right)B_j(v).
+\]
+Its first factor is supported in $\overline{J_j}\subset I_{n+2}$
+and its absolute value is at most $s_jd_j/(\pi M_n)$. Append
+$-E_j$ to list $n+2$ in normalized form. By~\eqref{eq:frequency}
+these corrections have total weight at most $2^{-n}h_{n+2}$.
+
+\subsection{Convergence}
+Every list receives corrections from at most one earlier list.
+Consequently $S_n\le7h_n$ and $S_n/h_n\to0$. In particular
+$s_j\le\sqrt{224}<15$, the amplitudes go to zero on each infinite
+list, and their suprema go to zero as $n\to\infty$. Disjointness in
+$u$ implies uniform convergence of the additions on the entire
+square. Both factors are continuous and have suprema at most 16.
+
+The series of intended terms and of extra kernels converge absolutely
+in supremum norm because $\sum_n S_n<\infty$ and
+$\sum_n 2^{-n}h_{n+2}<\infty$. Hence the integrals may be taken in
+the limit and every $E_j$ cancels its appended term. Equation
+\eqref{eq:lists} now gives~\eqref{eq:point}. All added terms vanish
+on the required terminal edges. Multiplying $R$ by the initial $B$
+finishes the proof of Theorem~\ref{thm:criterion}.

@@ -1,0 +1,49 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO511383　左余理想子代数的和与投影距离",
+      "bytes": 4630,
+      "sha256": "b2ccd5cae56b09d8d31c10900ea1d49c5e3b2776599cbb750897b7b2b8054e03"
+    },
+    {
+      "file": "02.md",
+      "title": "MO511383 的题意核对",
+      "bytes": 2805,
+      "sha256": "0acbc1b3c527b6b5a0125fbaca7557b0965aaecd06e62f6aa7e3cf59dc7764d8"
+    }
+  ],
+  "index": "8d981a632e866e6a7b841b9639542d7c48b591e49e1657a459a58227be5744c3",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f5ad2d00ffa150683090b43074a994eff9a055a5dc71bb31b78801ab40c57ef2",
+    "lean": 7,
+    "module_headers": 0,
+    "bytes": 17333,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "73070273181c5fa41ed16d5127833766daa55871260ecdd5752597f38f9d9b32",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/CoidealAudit.lean": "e99a15aef533f124f167d6c5504f49a382d85a1e0d0af5a0a39ea50411da3a37",
+      "lean/CoidealConvolution.lean": "8544cc0de52a4b5f97e417cd3441a69626d3ca855caaa44fdb1d56bb5d63f91e",
+      "lean/CoidealExample.lean": "394411c0ad6fc1e5f81d0549be0699a37824ed684102d547204b19fa588bb352",
+      "lean/CoidealGap.lean": "68c57acb95cb8a182f78f3140cd611c9c63fa17ebd334d4a66c93be204720697",
+      "lean/CoidealRange.lean": "97ae9a03e906cad067f487705c1ad84173e3c484e6cef83a4b067465dc300c95",
+      "lean/CoidealRestriction.lean": "c104ffa4e9ca329762c2d1ff2c22233412ba5193a4016f30a66d903ccc6685f4",
+      "lean/CoidealSplit.lean": "df9fe9f60933ae92a1157528dbd9689ee794b61ca40728e9ddd849cd0f9b7c7e"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/gap.py": "b476ed72fdbb2daf438cefbcfe6f9cca13c7bfe6ed9272870142c5012ea782b3",
+      "computations/gap.json": "0e8977589dd565086c66ad5ab334eb05facaf778e75c3651b5934d7ce8517137"
+    },
+    "packed": {}
+  },
+  "guide": "1a4ebd916014fd45b617299b6bbbf3c9a08aac63025efc623fd635c7801af74a"
+}

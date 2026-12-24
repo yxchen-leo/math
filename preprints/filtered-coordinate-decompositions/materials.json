@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO364707 的一类坐标分解能达到什么界",
+      "bytes": 2648,
+      "sha256": "315342e4f2a12396dcdc162dc54f444e66951a1ffc71e61f480a5924f1cef4bf"
+    }
+  ],
+  "index": "ba053c56f0bc502f69c237fd1dfeb4a617ae19c1b33eba9031fe2a87a66ff34f",
+  "computation": {
+    "files": {
+      "checks/coordinate_bound.py": "848ab7af2b6b38268a25ac4ac847d3fdda35c1c99822942357431830c9a8ed97"
+    },
+    "packed": {}
+  },
+  "guide": "ab642c3d16a52d665ea4d2e8ef8200c8fc4525426037b399f5f9eb4186a41eb0"
+}

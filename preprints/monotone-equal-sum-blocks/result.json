@@ -1,0 +1,21 @@
+{
+  "slug": "monotone-equal-sum-blocks",
+  "title": "Equal-length equal-sum blocks with monotone multiplicities",
+  "short_title": "Equal-length equal-sum blocks with monotone multiplicities",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A reduction bounds the size of a counterexample on any finite support. For support in 0 through 12, a computer-assisted argument treats arbitrary block lengths and counts under the stated hypotheses.",
+  "summary_zh": "给出任意有限支撑的反例规模归约。支撑限于 0 到 12 时，在题设条件下对任意块长和块数完成计算机辅助验证。",
+  "coverage": "最大允许值 K 超过 12 时仅有有限归约。结论保留块和 c ≥ K 等输入条件。",
+  "references": {
+    "problem": "Denewade 2.27"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/monotone-equal-sum-blocks/notes/01.md",
+    "materials": "preprints/monotone-equal-sum-blocks/materials.json"
+  }
+}

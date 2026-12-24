@@ -1,0 +1,272 @@
+{
+ "orthogonality": {
+  "cyclic_orders": 180,
+  "subgroups_including_trivial": 971
+ },
+ "local": {
+  "inputs": 81,
+  "outputs": 81,
+  "code_size": 27,
+  "dual_size": 3,
+  "modulus": 8,
+  "local_products": 27
+ },
+ "group": {
+  "size": 2187,
+  "cut_rank_and_capacities": {
+   "1": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "2": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "3": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "4": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "12": [
+    243,
+    [
+     1,
+     729
+    ]
+   ],
+   "13": [
+    3,
+    [
+     729,
+     729
+    ]
+   ],
+   "14": [
+    243,
+    [
+     729,
+     1
+    ]
+   ],
+   "23": [
+    243,
+    [
+     729,
+     1
+    ]
+   ],
+   "24": [
+    3,
+    [
+     729,
+     729
+    ]
+   ],
+   "34": [
+    243,
+    [
+     1,
+     729
+    ]
+   ],
+   "123": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "124": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "134": [
+    27,
+    [
+     27,
+     27
+    ]
+   ],
+   "234": [
+    27,
+    [
+     27,
+     27
+    ]
+   ]
+  }
+ },
+ "trees": {
+  "independent_binary": {
+   "codewords": 4,
+   "tested_inputs": 16,
+   "states": [
+    2,
+    2
+   ],
+   "capacities": [
+    1,
+    1
+   ],
+   "groups": [
+    1,
+    1
+   ],
+   "Nterms": 1,
+   "R": 4,
+   "height_bound": 29,
+   "P": 5,
+   "largest_error": "1/1024"
+  },
+  "independent_binary_exact": {
+   "codewords": 4,
+   "tested_inputs": 16,
+   "states": [
+    2,
+    2
+   ],
+   "capacities": [
+    1,
+    1
+   ],
+   "groups": [
+    2,
+    2
+   ],
+   "Nterms": 4,
+   "R": 1,
+   "height_bound": 0,
+   "P": 5,
+   "largest_error": "0"
+  },
+  "cyclic_check_4": {
+   "codewords": 16,
+   "tested_inputs": 64,
+   "states": [
+    4,
+    4
+   ],
+   "capacities": [
+    2,
+    1
+   ],
+   "groups": [
+    1,
+    2
+   ],
+   "Nterms": 2,
+   "R": 4,
+   "height_bound": 41,
+   "P": 5,
+   "largest_error": "8193/134217728"
+  },
+  "repetition_ternary": {
+   "codewords": 3,
+   "tested_inputs": 81,
+   "states": [
+    3,
+    3,
+    3
+   ],
+   "capacities": [
+    1,
+    2,
+    1
+   ],
+   "groups": [
+    1,
+    1,
+    1
+   ],
+   "Nterms": 1,
+   "R": 18,
+   "height_bound": 260,
+   "P": 5,
+   "largest_error": "1/65536"
+  },
+  "three_independent_bits": {
+   "codewords": 8,
+   "tested_inputs": 64,
+   "states": [
+    2,
+    2,
+    2
+   ],
+   "capacities": [
+    1,
+    1,
+    1
+   ],
+   "groups": [
+    1,
+    1,
+    2
+   ],
+   "Nterms": 2,
+   "R": 4,
+   "height_bound": 35,
+   "P": 5,
+   "largest_error": "1/4096"
+  },
+  "S3_1": {
+   "codewords": 18,
+   "tested_inputs": 216,
+   "states": [
+    2,
+    6
+   ],
+   "capacities": [
+    1,
+    2
+   ],
+   "groups": [
+    1,
+    1
+   ],
+   "Nterms": 1,
+   "R": 6,
+   "height_bound": 68,
+   "P": 5,
+   "largest_error": "1/16384"
+  },
+  "S3_2": {
+   "codewords": 18,
+   "tested_inputs": 216,
+   "states": [
+    2,
+    6
+   ],
+   "capacities": [
+    2,
+    3
+   ],
+   "groups": [
+    1,
+    2
+   ],
+   "Nterms": 2,
+   "R": 1,
+   "height_bound": 0,
+   "P": 5,
+   "largest_error": "0"
+  }
+ }
+}

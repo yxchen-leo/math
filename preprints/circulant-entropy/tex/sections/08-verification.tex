@@ -1,0 +1,95 @@
+\section{Checks, formal statements and provenance}\label{s:code}
+
+The conditional entropy in Theorem~\ref{t:main} is an average
+over a known string. The smallest example shows how much the
+entropy can vary with that string. We then describe the formal
+proofs of the two theorems and the probe bound in
+Section~\ref{s:application}.
+
+\subsection*{Two input bits}
+For $n=2$ the rows repeat after the first two. Given $V=(0,0)$
+the output has entropy zero. If $V$ has a single one, the first
+two outputs recover $X$ and the entropy is two bits.
+For $V=(1,1)$ both outputs equal the sum of the bits of $X$.
+Its probabilities are $1/4,1/2,1/4$, giving entropy $3/2$.
+Thus for every $s\ge2$, including $s_0(2)$,
+\[
+ H(Y_s\mid V)=\frac{0+2+2+3/2}{4}=\frac{11}{8},\qquad
+ \cc_s=\frac14\left(1+\frac14+\frac14+\frac38\right)=\frac{15}{32}.
+\]
+In \tx{TwoBits.lean} the proof counts the sizes of the fibres
+at all sixteen input pairs and uses periodicity. The program
+\tx{finite.py} independently enumerates all pairs for
+$2\le n\le8$, checks \eqref{e:out} and computes the collision
+probabilities by integer counting.
+
+\subsection*{The source question and the formal statements}
+The \href{https://github.com/yxchen-leo/circulant-entropy/tree/v1.2.0/lean}{Lean project}
+uses uniform counting on pairs of bit strings.
+The catalogue entry \cite{statement} begins with
+$\exists N\in\N$ but continues with $\forall n\ge2$,
+independently of $N$. It requires the unconditional bound for
+every $n\ge2$ with $s=s_0(n)$. The statement in \cite{MO}
+asks for the bound eventually, with $s<n$.
+In \tx{SourceComparison.lean}, \tx{catalogue\_iff\_all}
+removes the unused quantifier. The theorem
+\tx{original\_of\_catalogue} uses \tx{cutoff} in
+\tx{PartialRows.lean} to take $N=22027$, and
+\tx{real\_agrees} in \tx{RealProduct.lean} to pass to
+real matrix products. The injection of the integer output
+vectors into the real ones preserves entropy.
+When $s>0$, the first row determines the matrix and is
+recoverable from it. The formal calculation gives
+$H(M_s(X))=H(V)=n$.
+
+The proof in \tx{ProbeRows.lean} counts all possible outputs
+and bounds their entropy. The theorem \tx{row\_count} in
+\tx{Solution.lean} combines this estimate with the necessary
+row count of Section~\ref{s:intro}.
+
+In \tx{EntropyTheorems.lean}, \tx{correlations} proves
+\eqref{e:main} at both thresholds and for all larger row
+counts. The theorem \tx{interchange} reverses both words with
+$j\mapsto n-1-j$, which differs from $j\mapsto-j$ by a common
+shift. The theorem \tx{fewer\_collisions} proves
+\eqref{e:target} after multiplication by $2^{3n+n/10}$,
+so the quantity counted is the number of ordered triples
+$(X,X',V)$ with equal outputs, times $2^{n/10}$.
+
+The analytic argument in Lean bounds the Fourier integral
+directly. In \tx{Gaussian.lean}, \tx{SmallMass.reverse} uses
+a one-sided perturbation to obtain an invariant subspace and a
+uniform lower bound greater than one for the mass of translates
+of the lattice section along that subspace. Section~\ref{s:reverse} instead computes
+a derivative and estimates the induced covolume. In
+\tx{Exceptional.lean}, \tx{exceptional} bounds the integral
+over the cube of a continuous function bounded above by one. If the function
+is at most $b\ge0$ where the Gaussian mass is at most $\ee^m$,
+its integral is at most $b+(\ee^{18}/\sqrt m)^m$.
+The theorem \tx{pair\_bound} in \tx{Fourier.lean} applies this estimate
+after projection.
+
+The theorem \tx{toeplitz} in \tx{EntropyTheorems.lean}
+proves both inequalities of Theorem~\ref{t:toe}.
+In \tx{Toeplitz.lean}, \tx{average} gives the bound $n/150$
+averaged over the first row, and \tx{fixed\_row} gives a choice
+attaining that bound. In \tx{SourceComparison.lean},
+\tx{cjs} supplies one pair of constants for all positive heights. For prescribed scales with $a+g+h\le N$ and $g'>a+g+h$ for each larger scale, \tx{simultaneous} in \tx{Online.lean}
+constructs a single $F$ with all the required blocks.
+
+The remaining steps of Corollary~\ref{c:online} use the same
+finite decision trees as the model in Section~\ref{s:application}.
+The proof first counts distinct addresses at each update, then
+bounds that count by the number of probes. In \tx{ProbeLog.lean},
+\tx{deterministic} gives the lower bound averaged over inputs.
+The proof in \tx{ProbeRandom.lean} averages over an arbitrary
+probability space of tapes. The theorem \tx{online} in
+\tx{Solution.lean} states the result with $F$ chosen before
+the word size or the algorithm.
+
+\subsection*{Attribution and use of computational tools}
+The question and an early shared-input collision heuristic by \tx{domotorp} appear in \cite{MO}. The formal problem statement is due to \tx{trnorga} \cite{statement}.
+The argument builds on the contributions of \tx{para1lel} \cite{para,paranote} for the finite ranges, and the Fourier approach of \tx{wtho704} \cite{wtho} for a related problem. The Gaussian methods are from \cite{LRR,RSD}. The formal solution of the catalogue problem and its source history appear in \cite{formal}. The Toeplitz file is included in this paper's ancillary material.
+OpenAI Codex (GPT-6) was used extensively to develop the proofs, write and check the Lean code, perform computations, search the literature and draft this paper. The revisions to the exposition, Lean
+statements, proofs and checks were prepared with OpenAI Codex
+(\tx{gpt-6.3-astra}).

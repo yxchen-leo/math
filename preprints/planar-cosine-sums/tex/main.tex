@@ -1,0 +1,37 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={The optimal infimum of a planar cosine sum},
+pdfsubject={Classical Analysis and ODEs},
+pdfkeywords={monochromatic waves, trigonometric sums, Helmholtz equation, hexagonal lattice}}
+\title[The optimal infimum of a planar cosine sum]{The optimal infimum of a planar cosine sum}
+\author{Chen Yanxi}
+\date{December 21, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 42A05. Secondary 26D05, 35J05}
+\keywords{monochromatic waves, trigonometric sums, Helmholtz equation, hexagonal lattice}
+\begin{document}
+\begin{abstract}
+Let $U$ be a sum of $N\ge3$ cosines on the plane with distinct
+unoriented unit frequencies, arbitrary phases and real coefficients
+of Euclidean norm one. We prove that $U(z)\le-\sqrt3/2$ at some point
+$z$. Three equally weighted cosines with directions $0,\pi/3,2\pi/3$
+and zero phases attain this bound as their minimum. A general sum can
+fail to have a minimum, yet every maximizer of the infimum attains it.
+The proof combines a gradient estimate for the Helmholtz equation
+with averages of products at two points on translates of a period lattice.
+For $W=b+rU\ge0$ with $r\ge0$, the spatial mean satisfies
+$\E W^2\le(5/3)(\E W)^2$. If $\E W^2=1$, the squared Fourier amplitudes
+on the unit circle sum to at most $1/5$ when counted once per conjugate
+pair. Both constants are sharp. Lean~4 verifies these results.
+\end{abstract}
+\maketitle
+
+\input{sections/01-extremum}
+\input{sections/02-gradient}
+\input{sections/03-period-lattice}
+\input{sections/04-two-points}
+\input{sections/05-large-class}
+\input{sections/06-moments}
+\input{sections/07-arithmetic}
+\input{sections/08-formalization}
+\input{references}
+\end{document}

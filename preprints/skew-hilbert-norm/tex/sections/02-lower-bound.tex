@@ -1,0 +1,123 @@
+\section{A lower bound from the two sides of the jump}\label{s:lower}
+
+Fix $0<c<2/\pi$ and write $L=\log R$ and $T=cL/R$.
+If $\Lag(v)\le T$, then $P_v$ has little mass on $[-\pi,0]$, since the corresponding part of the period has $t\ge\pi$.
+We show that the mass on $[0,T]$ tends to zero as well, uniformly in such unit vectors. The remaining mass contributes at least $T$ times its size to $\Lag(v)$.
+
+\subsection{One-sided averaging}
+Throughout this section $\norm v=1$. We average over a short interval to convert the integral bound to the left of zero into a pointwise estimate.
+For $h>0$ define the entire function
+\[
+ F(z)=\ee^{\ii Rz/2}\frac1h\int_0^h P_v(z-s)\dd s.
+\]
+The frequencies after centering have absolute value at most $R/2$. Since each averaging multiplier has modulus at most one, Cauchy--Schwarz gives
+\begin{equation}\label{e:exp-type}
+ |F(z)|\le\sqrt R\,\exp\bigl((R/2)|\operatorname{Im}z|\bigr).
+\end{equation}
+For real $t$ the cost of averaging is small. Indeed, for $0\le s\le h$,
+\[
+ |P_v(t)-P_v(t-s)|\le\sum_{j=0}^{R-1}|v_j|\,|\ee^{\ii js}-1|
+ \le Rh\sum_{j=0}^{R-1}|v_j|\le\sqrt R\,Rh .
+\]
+Averaging in $s$ gives
+\begin{equation}\label{e:smooth}
+ |P_v(t)|\le |F(t)|+\sqrt R\,Rh.
+\end{equation}
+If $\Lag(v)\le T$, then
+\[
+ \int_{-\pi}^0 |P_v(t)|^2\dd t
+ \le \pi^{-1}\int_\pi^{2\pi}t|P_v(t)|^2\dd t\le2T .
+\]
+For $0<h\le\pi/2$ and $-\pi/2\le t\le0$, we have $[t-h,t]\subset[-\pi,0]$. Hence by Cauchy--Schwarz
+\begin{equation}\label{e:small}
+ |F(t)|\le (2T/h)^{1/2}\le 1+2T/h\qquad(-\pi/2\le t\le0).
+\end{equation}
+
+\subsection{A rectangle estimate}
+To bound $F$ for small positive arguments, we use \eqref{e:small} on one side of a rectangle and \eqref{e:exp-type} on the other three.
+For $b\ge0$, the function $\slit_b(z)=b(1+\cos z)$ takes nonpositive real values on the line $\operatorname{Re}z=\pi$ and maps $[0,\pi]$ onto $[0,2b]$. For $0\le x\le\pi$ we have
+\begin{equation}\label{e:slit}
+ |\operatorname{Im}\slit_b(x+\ii y)|
+ =b\sin x\,|\sinh y|\le b\,\operatorname{Re}\sin(x+\ii y).
+\end{equation}
+
+\begin{lemma}\label{l:box}
+Suppose that $\norm v=1$, $\Lag(v)\le T$ and $0<h\le\pi/2$. Let $a,g,K>0$ and $b\ge0$ satisfy
+\[
+ a\pi\le gK^2,\qquad b\cosh K\le\pi/2,\qquad
+ (1+2T/h)\ee^{a\pi L}\le\sqrt R .
+\]
+For every $x\in[0,\pi]$,
+\begin{equation}\label{e:barrier}
+ \abs{F(\slit_b(x))}
+ \le \sqrt R\,\exp\!\left(\frac{Rb}{2}\sin x-axL+gL(\pi^2-x^2)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We apply the maximum modulus principle on $0\le\operatorname{Re}z\le\pi$, $|\operatorname{Im}z|\le K$ to the function
+\[
+ F(\slit_b(z))\exp\!\left(-\frac{Rb}{2}\sin z+aLz+gL(z^2-\pi^2)\right).
+\]
+By \eqref{e:exp-type} and \eqref{e:slit}, its modulus at $z=x+\ii y$ is bounded by
+\[
+ \sqrt R\,\exp\!\left(L\{ax+g(x^2-y^2-\pi^2)\}\right).
+\]
+On $x=0$ we have $ax+g(x^2-y^2-\pi^2)\le0$. For $|y|=K$ the same expression is at most $a\pi-gK^2\le0$.
+On the side $x=\pi$ we have $\slit_b(\pi+\ii y)=b(1-\cosh y)\in[-\pi/2,0]$ and $\operatorname{Re}\sin(\pi+\ii y)=0$.
+By \eqref{e:small} the modulus there is at most
+\[
+ (1+2T/h)\ee^{a\pi L-gLy^2}\le(1+2T/h)\ee^{a\pi L}\le\sqrt R .
+\]
+Restricting the resulting bound to the real segment proves \eqref{e:barrier}.
+\end{proof}
+We need a power saving over $\sqrt R$ throughout $[0,T]$, since this interval has length $c(\log R)/R$. We choose the angle $x$ independently of $t$ and vary $b$ so that $\slit_b(x)=t$.
+\begin{proposition}\label{p:evac}
+For each $0<c<2/\pi$ there is a $g>0$ such that for all sufficiently large $R$,
+\[
+ \norm v=1,\quad\Lag(v)\le c\frac{\log R}{R}
+ \quad\Longrightarrow\quad
+ \sup_{0\le t\le c(\log R)/R}|P_v(t)|\le 2R^{1/2-g}.
+\]
+\end{proposition}
+
+\begin{proof}
+The restriction $c<2/\pi$ allows us to choose $c/4<a<1/(2\pi)$. Since $\tan(x/2)/x\to1/2$ as $x\downarrow0$, we can fix $0<x<\pi$ with
+\[
+ \frac{c\sin x}{2(1+\cos x)}
+ =\frac c2\tan(x/2)<ax.
+\]
+Fix $g>0$ small enough that
+\[
+ 2g+a\pi<\tfrac12,\qquad
+ g(1+\pi^2)+\frac c2\tan(x/2)<ax ,
+\]
+and choose $K$ with $gK^2\ge a\pi$. Put $h=R^{-1-g}$.
+For $0\le t\le T$ use $b=t/(1+\cos x)$ in Lemma~\ref{l:box}.
+Uniformly in this range $b\cosh K\to0$. Also
+\[
+ (1+2T/h)\ee^{a\pi L}
+ =(1+2cL R^g)R^{a\pi}\le R^{2g+a\pi}
+\]
+for all sufficiently large $R$.
+With this choice of $b$ the exponent in \eqref{e:barrier} is at most
+\[
+ L\left(\tfrac c2\tan(x/2)-ax+g\pi^2\right)\le -gL .
+\]
+Thus $|F(t)|\le R^{1/2-g}$. Since $Rh=R^{-g}$, \eqref{e:smooth} proves the assertion.
+\end{proof}
+
+For $\Lag(v)\le T$, Parseval's identity and Proposition~\ref{p:evac} now give
+\[
+ \Lag(v)\ge T\left(1-\mn\int_0^T |P_v(t)|^2\dd t\right)
+ \ge T\left(1-\frac{2c}{\pi}L R^{-2g}\right).
+\]
+If $\Lag(v)>T$, then $\Lag(v)\ge T(1-(2c/\pi)L R^{-2g})$ as well.
+Taking the minimum over unit vectors in \eqref{e:variational}, we obtain
+\[
+ \frac{R\gap_R}{\log R}\ge c\left(1-\frac{2c}{\pi}L R^{-2g}\right)
+\]
+for all sufficiently large $R$. Letting $R\to\infty$ for fixed $c$ and then $c\uparrow 2/\pi$ gives
+\begin{equation}\label{e:liminf}
+ \liminf_{R\to\infty}\frac{R\gap_R}{\log R}\ge\frac{2}{\pi}.
+\end{equation}

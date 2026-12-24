@@ -1,0 +1,92 @@
+\section{The area problem}
+Let $p$ be a nonzero real polynomial all of whose zeros are real. Between
+consecutive distinct zeros $L<U$ take the closed region
+\[
+ \{(x,v):L\le x\le U,\ \min(0,p(x))\le v\le\max(0,p(x))\}.
+\]
+We call this region a lobe. Repeated zeros are allowed. A triangle is
+admissible if it is contained in the lobe, has positive area and has one
+side on the horizontal axis. The vertex opposite that side may project
+outside the side. Write $\rho$ for the supremum, over all these choices,
+of the triangle area divided by the lobe area.
+
+Dan~\cite{problem} asked for $\rho$ and conjectured that it is
+approximately $0.895531$. He proposed taking the central lobe of
+\begin{equation}\label{eq:p}
+ p_{A,n}(x)=(1-x^2)(1-x^2/A^2)^n,\qquad
+ -1\le x\le1,\quad A>1,\quad n=1,2,\ldots
+\end{equation}
+and letting $A$ tend to infinity, choosing a best $n$ for each $A$.
+Here we have simplified the two signs in the posted polynomial.
+Write $R_{A,n}$ for the largest area ratio at fixed $A,n$ and
+$R_A=\sup_{n\ge1} R_{A,n}$. The existence of a maximizing integer
+is part of the problem.
+
+If $n/A^2\to d$ as $A\to\infty$, the second factor in \eqref{eq:p}
+tends to $\ee^{-dx^2}$. Yaakov Baruch suggested studying this
+limiting profile in his comment~\cite{baruch}. Set
+\[
+ K_d(x)=(1-x^2)\ee^{-dx^2},\qquad J(d)=\int_{-1}^1K_d(x)\dd x,
+ \qquad F_j(d)=\int_0^1x^{2j}\ee^{-dx^2}\dd x .
+\]
+Let $q(d)=F_2(d)/F_1(d)$ and $z=dq(d)$. We will show that
+\begin{equation}\label{eq:Psi}
+ 1+2z+(1-2z)q(d)-\ee^z=0
+\end{equation}
+has a unique positive solution $D$. Use the abbreviations
+\[
+ K=K_D,\quad J=J(D),\quad Z=\frac1J\int_{-1}^1 x^2K(x)\dd x,\quad
+ T=\sqrt{q(D)},\qquad W=T+Z/T.
+\]
+\begin{theorem}\label{th:main}
+The sharp ratio is $\rho=W/J$. No polynomial and triangle attain this
+value. More precisely, $R_0<\rho<R_0+10^{-48}$, where
+\[
+ R_0=0.895530951209085040898990814777983917584743713411 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:fixed}
+For every $A>1$ there is an integer $1\le n\le 2000\lceil100000 A^4\rceil$
+and a triangle symmetric about the $y$-axis attaining $R_A$ in the
+central lobe of $p_{A,n}$. We have $R_A<\rho$ for every such $A$ and
+$R_A\to\rho$ as $A\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{th:degree}
+As $A\to\infty$, a choice of positive integers $n=n(A)$ satisfies
+\[
+ R_A-R_{A,n}\longrightarrow0
+    \quad\Longleftrightarrow\quad
+ \frac{n}{A^2}\longrightarrow D,
+ \qquad D=1.88021493519788981859\ldots .
+\]
+At $A=10,100,1000$ the unique optimal exponents are respectively
+$188,18803,1880215$.
+\end{theorem}
+
+The main difficulty is to bound the ratio for an arbitrary lobe.
+Even a root far from the lobe can have a large effect if its
+multiplicity is high. Taking logarithms of the factors turns
+multiplicities into positive weights. For each triangle we construct
+one inequality that holds for every possible root, so we can add the
+inequalities regardless of these weights. After choosing which
+endpoints of an inner interval are roots, we need only three
+coordinates to select the test.
+
+\medskip\noindent\textbf{Organization.}
+Section~\ref{sec:limit} determines the best limiting profile.
+Section~\ref{sec:family} proves the lower bound and the exponent
+limit in Theorem~\ref{th:degree}. Sections~\ref{sec:window}--\ref{sec:center}
+derive the tests for the strict upper bound. Section~\ref{sec:cover}
+explains how to check the 143 blocks of trial data in the companion
+project~\cite{repo}. Section~\ref{sec:attained} proves attainment for
+fixed $A$. Section~\ref{sec:integers} identifies the three optimal
+integers. Section~\ref{sec:scope} specifies which results have Lean
+proofs and which use separate calculations.
+
+\medskip\noindent\textbf{Conventions and notation.}
+All logarithms are natural. For a nonnegative profile on an interval
+we use the region between its graph and the axis. The area ratio is
+unchanged under independent positive scalings of the axes. A centered
+triangle has its apex and the midpoint of its base on the $y$-axis.

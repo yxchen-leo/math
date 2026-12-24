@@ -1,0 +1,118 @@
+\section{What is lost at the first contact?}\label{sec:front}
+Work in a corner long enough for all steps under discussion. This
+section makes the absorbing-boundary calculation in~\cite{prior}
+explicit for the present endpoint conventions.
+
+\begin{lemma}[Fastest row]\label{lem:pascal}
+At time $2j+2$ the largest possible $v$ for the growth beyond the
+stairs is $K_j=3j+1$. The indicator of an exposed point of positive
+height $u$ on that line is
+\[
+ b_j(u)=[z^u](z^3+z^{-3})(z+z^{-1})^j\quad\text{over }\FF_2 .
+\]
+The incoming edge of each such point is north or west. It has two
+free turns, northwest and one of northeast or southwest.
+\end{lemma}
+\begin{proof}
+The bound follows from~\eqref{eq:speed}. Points of positive height
+on this line are active. At time two only height three occurs there,
+by the first two corner updates. A point on $v=K_j$ is new since
+the previous transverse bound was $K_j-1$. Its axial arrival, if
+unique, is from $v=K_j-1$.
+
+From $K_j$ the northwest turn goes to $K_j+2$ at unchanged height.
+The parallel turn goes to the same $v$ with height change either two
+or minus two. Both turns are free. An opposite diagonal would need
+an endpoint at $v=K_j+1$, out of reach of all previous growth, and
+the stairs carry no diagonals. By Lemma~\ref{lem:phase} both are added.
+Only a northwest turn from $K_j$ can attain $K_j+2$ and only one
+source can give the specified height there. In particular these targets
+are exposed. They send north and west steps to $K_{j+1}=K_j+3$
+with changes of height one and minus one. No other source can reach
+that line. A positive-height target is new and exposed exactly for
+one arrival. Height zero is already occupied by the stairs. This
+gives
+\[
+ b_{j+1}(u)=b_j(u-1)+b_j(u+1)\quad(u>0),\qquad b_j(0)=0
+\]
+in $\FF_2$. The reflected Laurent polynomial solves this recurrence
+because its constant coefficient is always zero. Its highest term
+has height $j+3$ and coefficient one, so the bound is attained.
+\end{proof}
+
+Write $H=3j+s$ with $s\in\{1,2\}$. Then $r=2j+2$. Put
+$E_j=\#\{u>0:b_j(u)=1\}$. For $k\ge4$, $r<H$ so the activity and
+staircase comparisons still hold at the start of the next tick.
+By Lemma~\ref{lem:phase}, every free source in a corner at time $r$
+has $v\equiv j+1\pmod 2$, since $u$ and $v$ have the same parity.
+Consequently every source off the fastest line is at least two units
+behind it.
+
+\begin{proposition}\label{prop:loss}
+The first deficit is $E_j$ for $s=2$, and $4E_j$ for $s=1$.
+\end{proposition}
+\begin{proof}
+First suppose $s=2$. All existing growth is strictly inside either
+half, since $K_j=H-1$. Every free corner edge is placed in the global
+free set, as in Theorem~\ref{thm:shell}. The only new edges reaching
+or crossing the axis are the northwest turns from the fastest line.
+Their endpoints have $v=H-1,H+1$ at the same height. Reflection reverses
+each of these segments. There are exactly $E_j$ duplicates. All other
+segments stay strictly on their side. Lemma~\ref{lem:phase} rules out
+any simultaneous crossing loss.
+
+Suppose $s=1$. The fastest line is now the axis itself. Each incident
+new axial arrival there has a distinct reflected partner. Thus no
+such source remains free in the combined graph. At $v\le H-2$ the
+neighborhood and old crossing tests still agree in both graphs. Indeed
+the other corner can touch only $v\ge H$, and the opposite diagonal
+test looks at most one transverse unit away from the source. Conversely,
+any free global source pulls back to a free corner source. A vertex
+touching the old graph must be an old tip. Any remaining source is
+on a placed history with positive local height. Restricting to this
+history preserves its unique neighbor, and no new obstruction is
+introduced in the corner. The unaffected proposals have at least one
+endpoint on the strict side and neither endpoint beyond the axis.
+They remain disjoint across the two charts. Within each isolated
+chart an unaffected edge cannot equal a deleted one, since each deleted
+edge has both endpoints on or beyond the axis in its own chart. No
+disjointness between deleted edges of one chart and unaffected edges
+of the other is needed.
+
+It remains to count the lost edges in each isolated corner. The $E_j$
+northwest turns are distinct. Among the other turns a duplicate would
+require an upward turn from height $u$ and a downward one from $u+2$.
+The preceding axial arrivals would have to be north and west,
+respectively, so their parents on the preceding northwest row would
+have heights $u-1$ and $u+3$. These heights must occur in the support
+of the polynomial for $b_{j-1}$. Here $H=2^{2l}$ and
+$j=1+4+\cdots+4^{l-1}$. Every exponent of
+$(z+z^{-1})^{j-1}$ over $\FF_2$ lies in one residue class modulo eight,
+since $4\mid j-1$. The two shifts by $\pm3$ permit differences only
+$0,2,6$ modulo eight. A difference of four is impossible. Thus there
+are $2E_j$ lost edges in each chart. The count compares the global
+layer to the \emph{sum} of the corner sizes, so even the turns on
+the axis are counted once per chart.
+
+For $H=2,4$ the directly calculated deficits are $1,8$, with
+$E_0=1$ and $E_1=2$.
+\end{proof}
+
+\paragraph{A shorter way to see strictness.}
+For this purpose the exact count is unnecessary. At every time $t\ge1$
+the point
+\[
+ \left(1-\left\lfloor (t-1)/2\right\rfloor,t\right)
+\]
+is reached along the path beginning northeast, north, then alternating
+northwest and north. It is the highest point on the fastest line
+at the corresponding even or odd step, as in Lemma~\ref{lem:pascal}.
+At $t=r$ it has a north arrival. For $s=1$ its northeast proposal
+lies on the axis, and for $s=2$ its northwest proposal is reversed
+by reflection. Either way the two placed free sets intersect.
+Every global proposal belongs to their union by restriction to a
+chart. Hence there are strictly fewer than $2C(r+1)$ births. The
+Lean proof uses this single path and proves its exposure directly
+from the box and speed bounds, avoiding any polynomial calculation.
+
+\input{contact}

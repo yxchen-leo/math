@@ -1,0 +1,24 @@
+{
+  "slug": "roots-of-unity-product-limits",
+  "title": "Algebraic limits of products over roots of unity",
+  "short_title": "Limits of products over roots of unity",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Candidate argument",
+  "scope": "candidate",
+  "summary": "For a nonconstant algebraic rational function without poles on the unit circle, the paper proposes a finite algebraic set containing every limit of real solutions of the product equations when the number of distinct real solutions is o(n).",
+  "summary_zh": "对单位圆上无极点的非常值代数系数有理函数，若每阶乘积方程都选取一个实解且该序列收敛，并且不同实解数为 o(n)，稿件给出极限落在可计算的有限代数数集内的论证。",
+  "coverage": "候选书面证明。第 7 页已计入牛顿多面体边上常数项变化的更正，完整推导仍需独立审阅。",
+  "references": {
+    "problem": "MO 515087"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/roots-of-unity-product-limits/paper.pdf",
+    "local_source": "preprints/roots-of-unity-product-limits/tex/CyclicLimits.tex",
+    "pages": 17,
+    "paper_sha256": "5b91ba5a5d5ec74753367b18972dadffff7a41782dc17a21d3d1e526c56217c8",
+    "materials": "preprints/roots-of-unity-product-limits/materials.json"
+  }
+}

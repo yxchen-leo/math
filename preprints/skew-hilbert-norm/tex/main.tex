@@ -1,0 +1,27 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={The sharp norm deficit of the finite skew Hilbert matrix},
+pdfsubject={Spectral theory of finite Toeplitz matrices},
+pdfkeywords={Hilbert inequality, Toeplitz matrices, extreme eigenvalues, Lean}}
+\title[The norm deficit of the skew Hilbert matrix]{The sharp norm deficit of the\\ finite skew Hilbert matrix}
+\author{Chen Yanxi}
+\date{December 22, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 47B35. Secondary 15A60, 42A05}
+\keywords{Hilbert's inequality, Toeplitz matrix, spectral norm}
+\begin{document}
+\begin{abstract}
+Let $T_R$ have order $R$, zero diagonal and entries $1/(j-k)$ off the diagonal.
+We prove $\pi-\norm{T_R}\sim (2/\pi)(\log R)/R$ for the Euclidean operator norm, determining the constant in a conjecture of Preissmann and Montgomery.
+The deficit is the minimum of $\int_0^{2\pi}t|P(t)|^2\dd t/(2\pi)$ over trigonometric polynomials of mean square one with frequencies $0,-1,\ldots,1-R$.
+For the lower bound we compare $P$ on opposite sides of the jump at zero by the maximum modulus principle on a rectangle.
+For the upper bound we sample a function with logarithmic phase and shift a contour.
+Lean~4 verifies the limit and bounds for four finite matrices.
+\end{abstract}
+\maketitle
+
+\input{sections/01-norm-and-moment}
+\input{sections/02-lower-bound}
+\input{sections/03-logarithmic-phase}
+\input{sections/04-verification}
+\input{references}
+\end{document}

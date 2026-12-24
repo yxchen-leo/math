@@ -1,0 +1,1205 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp logarithmic bounds and oscillations in a dyadic product series
+  description: We determine the sharp additive constant and the full interval of limit points of the offset
+    in a dyadic product series. We give a periodic first correction and a uniform error bound of 633 divided
+    by the square of the exponent. Two independent calculations in Lean enclose the extrema of the leading
+    profile.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Sharp logarithmic bounds and oscillations in a dyadic product series
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/dyadic-series/blob/6d84a0524a741422f195ccb4a64033b326021306/output/pdf/DyadicSeries.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorems 1.1 and 1.2, the example, the count models and (2.3), Sections 3–5 and the alternative
+    comparison in Section 6
+  note: Companion manuscript, revision 1.2.0. The paper, PDF and TeX sources have separate copyright.
+- title: Useful lower bound on an infinite sum
+  authors:
+  - Hedonist
+  id: https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum
+  type: web discussion
+  relationship: adapts
+  note: The question includes all integers. The value s = 1 in the earlier platform statement is just one
+    example. The discussion contains prior logarithmic estimates. This paper concentrates on the sharp offset
+    and the periodic correction.
+- title: Probabilistic counting algorithms for data base applications
+  id: https://doi.org/10.1016/0022-0000(85)90041-8
+  type: paper
+  location: Page 185, bitmap and first empty position
+  authors:
+  - Philippe Flajolet
+  - G. Nigel Martin
+  relationship: background
+- title: 'Mellin transforms and asymptotics: Harmonic sums'
+  id: https://doi.org/10.1016/0304-3975(95)00002-E
+  type: paper
+  location: Pages 23 and 24, background on sums over geometric scales
+  authors:
+  - Philippe Flajolet
+  - Xavier Gourdon
+  - Philippe Dumas
+  relationship: background
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/issues/162214#issuecomment-7689097047
+  relationship: builds-on
+  note: Author comment of 14 December 2026 on a positive integer estimate. This is a discussion record.
+- id: https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143
+  relationship: builds-on
+  note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof, updates
+    the toolchain and adds comparisons with the paper. See docs/contributions.md.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean#L19
+  relationship: builds-on
+  note: Product identity and summability at exponent one, submitted by Genbox. The separate declaration
+    DyadicSeriesClaim.catalogueExample uses the same proposition.
+- id: https://github.com/yxchen-leo/dyadic-series/tree/6d84a0524a741422f195ccb4a64033b326021306
+  relationship: builds-on
+  note: The standalone development supplies the proofs for the comparison. The local collection reorganizes
+    imports and includes supplementary proofs. See notices/sources.json and docs/Supplements.md.
+classification:
+  arxiv:
+  - math.CA
+  msc2020:
+  - 26D15
+  - 40A05
+  - 41A60
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation,
+    verification and writing. See docs/contributions.md for attribution. OpenAI Codex (gpt-6.3-astra) assisted
+    with the 20 and 22 December revisions, formal proofs and verification. Earlier credits refer to the
+    corresponding editions.
+status:
+  scope: Lean proves both main theorems, the scaled limits and the other numbered results. It verifies the
+    independent count models, the product representation, the moment and replacement estimates, the first
+    correction, the table and two enclosures of the limiting extrema. The independent statement file is
+    outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: DyadicSeriesClaim.all_integers
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.best
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.improved
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.fluctuation
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.catalogueExample
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.zero
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.infimum
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.profile
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.comparison
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: DyadicSeriesClaim.limitPoints
+    file: lean/Math/Analysis/DyadicSeries/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.product_profile
+    file: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.grid_bound
+    file: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.logarithm_bounds
+    file: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.delta_bounds
+    file: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.replacement
+    file: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.first_correction
+    file: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.sharper_error
+    file: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.rounded_limit
+    file: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.two_limits
+    file: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.no_scaled_limit
+    file: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.table_rows
+    file: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.truncation_bounds
+    file: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.hermite_range
+    file: lean/Math/Analysis/DyadicSeries/DyCover.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.hermite_witnesses
+    file: lean/Math/Analysis/DyadicSeries/DyPoints.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.shared_sample
+    file: lean/Math/Analysis/DyadicSeries/DyDependence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.poisson_model
+    file: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: MO94143.Dyadic.Correction.binomial_model
+    file: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: MO94143 concerns arbitrary integer exponents. The Left to Solve statement asks for a summability
+    and product identity at exponent one. The original domain and the catalogue example are both covered.
+    We bound the remainder by 633/s², which gives the stated 640/s². One Lean proof uses 131 intervals.
+    The other proves the Hermite bound on the 173 intervals in the paper. Its arithmetic is independent
+    of the Python code. Neither program equivalence nor every intermediate estimate in the exposition is
+    claimed.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/DyadicSeries.lean
+  solution: lean/Math/Analysis/DyadicSeries/Main.lean
+  comparator: lean/ComparatorChallenges/DyadicSeries.json
+  statements:
+  - source: Theorem 1.1, all-integer summability and explicit lower bounds, including the initial positive
+      bound in Section 6
+    lean: DyadicSeriesClaim.all_integers
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Theorem 1.1, the largest uniform constant
+    lean: DyadicSeriesClaim.best
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Theorem 1.1, improvement by the strict inverse-size margin
+    lean: DyadicSeriesClaim.improved
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Theorem 1.1, both numerical enclosures and nonconvergence
+    lean: DyadicSeriesClaim.fluctuation
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Section 1, the identity and summability at s = 1 in the Left to Solve statement
+    lean: DyadicSeriesClaim.catalogueExample
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Theorem 1.1, exact value at zero
+    lean: DyadicSeriesClaim.zero
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Theorem 1.1, infimum of the offset over positive integers
+    lean: DyadicSeriesClaim.infimum
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Section 2, continuity on the positive reals, invariance under doubling and (2.2)
+    lean: DyadicSeriesClaim.profile
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Proposition 3.2, both inequalities with upper constant 26
+    lean: DyadicSeriesClaim.comparison
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Theorem 1.1, both directions of the assertion about subsequential limits
+    lean: DyadicSeriesClaim.limitPoints
+    module: lean/Math/Analysis/DyadicSeries/Main.lean
+    status: proved
+  - source: Equation (2.3), the product representation of the periodic profile.
+    lean: MO94143.Dyadic.Correction.product_profile
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: Equation (3.1) in the original direction of indexing, including the integral.
+    lean: MO94143.Dyadic.Correction.grid_bound
+    module: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    status: proved
+  - source: All four inequalities of equation (3.2).
+    lean: MO94143.Dyadic.Correction.logarithm_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    status: proved
+  - source: Positivity and upper bound for a single change at any admissible scale.
+    lean: MO94143.Dyadic.Correction.delta_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    status: proved
+  - source: Lemma 3.1, replacing the exponential factors one at a time.
+    lean: MO94143.Dyadic.Correction.replacement
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: Theorem 1.2 with the series formula, continuity, positivity, period and error.
+    lean: MO94143.Dyadic.Correction.first_correction
+    module: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    status: proved
+  - source: The uniform remainder in the first correction with constant 633.
+    lean: MO94143.Dyadic.Correction.sharper_error
+    module: lean/Math/Analysis/DyadicSeries/DyComparison.lean
+    status: proved
+  - source: The scaled residual along any positive rounded dyadic ray.
+    lean: MO94143.Dyadic.Correction.rounded_limit
+    module: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    status: proved
+  - source: Corollary 4.1, two distinct limits of the scaled residual.
+    lean: MO94143.Dyadic.Correction.two_limits
+    module: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    status: proved
+  - source: The full sequence of scaled residuals cannot converge.
+    lean: MO94143.Dyadic.Correction.no_scaled_limit
+    module: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    status: proved
+  - source: Section 4, both strict bounds in all six rows.
+    lean: MO94143.Dyadic.Correction.table_rows
+    module: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    status: proved
+  - source: Lemma 5.1 with explicit slack in both uniform bounds.
+    lean: MO94143.Dyadic.Correction.truncation_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    status: proved
+  - source: The strict global decimal bounds from the Hermite subdivision.
+    lean: MO94143.Dyadic.Correction.hermite_range
+    module: lean/Math/Analysis/DyadicSeries/DyCover.lean
+    status: proved
+  - source: Section 5, both witnesses at the paper's exact dyadic coordinates.
+    lean: MO94143.Dyadic.Correction.hermite_witnesses
+    module: lean/Math/Analysis/DyadicSeries/DyPoints.lean
+    status: proved
+  - source: The first two cell counts of one nonempty shared sample are dependent.
+    lean: MO94143.Dyadic.Correction.shared_sample
+    module: lean/Math/Analysis/DyadicSeries/DyDependence.lean
+    status: proved
+  - source: Expected first empty index and initial run length for independent Poisson counts.
+    lean: MO94143.Dyadic.Correction.poisson_model
+    module: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    status: proved
+  - source: Expected first empty index for independent binomial counts.
+    lean: MO94143.Dyadic.Correction.binomial_model
+    module: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    status: proved
+  - source: Section 6, initial logarithmic bound for positive integers
+    lean: MO94143.mo94143
+    module: lean/Math/Analysis/DyadicSeries/Series.lean
+    status: proved
+  - source: Theorem 1.1, summability and the piecewise integer bound
+    lean: MO94143.all_integers
+    module: lean/Math/Analysis/DyadicSeries/AllIntegers.lean
+    status: proved
+  - source: Section 3, negative integer exponents
+    lean: MO94143.negative_exponents
+    module: lean/Math/Analysis/DyadicSeries/AllIntegers.lean
+    status: proved
+  - source: Section 3, evaluation at zero
+    lean: MO94143.zero_exponent
+    module: lean/Math/Analysis/DyadicSeries/AllIntegers.lean
+    status: proved
+  - source: Section 2, doubling formula
+    lean: MO94143.Dyadic.doubling
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Section 2, continuity of the profile on the phase interval
+    lean: MO94143.Dyadic.F_cont
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Section 3, limit along a prescribed phase
+    lean: MO94143.Dyadic.subsequence
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Theorem 1.1, minimizer, optimality and approach along a subsequence
+    lean: MO94143.Dyadic.best_constant
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Proposition 3.2, strict lower margin against the profile
+    lean: MO94143.Dyadic.margin
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Theorem 1.1, criterion for a uniform additive bound
+    lean: MO94143.Dyadic.uniform_bound_iff
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Theorem 1.1, minimum as the limit inferior
+    lean: MO94143.Dyadic.liminf_formula
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Theorem 1.1, maximum as the limit superior
+    lean: MO94143.Dyadic.limsup_formula
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Theorem 1.1, separated phase values
+    lean: MO94143.Dyadic.oscillation
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Theorem 1.1, the offset has no limit
+    lean: MO94143.Dyadic.no_limit
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Sections 5 and 6, range of the profile by a separate formal calculation
+    lean: MO94143.Dyadic.Bounds.range_bound
+    module: lean/Math/Analysis/DyadicSeries/ProfileDigits.lean
+    status: proved
+  - source: Theorem 1.1, lower limiting value to 20 places
+    lean: MO94143.Dyadic.Bounds.liminf_digits
+    module: lean/Math/Analysis/DyadicSeries/ProfileDigits.lean
+    status: proved
+  - source: Theorem 1.1, upper limiting value to 20 places
+    lean: MO94143.Dyadic.Bounds.limsup_digits
+    module: lean/Math/Analysis/DyadicSeries/ProfileDigits.lean
+    status: proved
+  - source: Theorem 1.1, numerical consequence of the margin
+    lean: MO94143.Dyadic.Bounds.sharpened
+    module: lean/Math/Analysis/DyadicSeries/ProfileDigits.lean
+    status: proved
+  - source: Section 2, convergence of the series defining B
+    lean: MO94143.Dyadic.P_sum
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Section 2, bounds on B
+    lean: MO94143.Dyadic.B_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Section 2, continuity of B at every positive argument
+    lean: MO94143.Dyadic.B_continuousAt
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Section 6, positivity and the bound R(x) ≤ 8/x
+    lean: MO94143.Dyadic.loss_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Section 2, doubling law for F
+    lean: MO94143.Dyadic.periodic
+    module: lean/Math/Analysis/DyadicSeries/DyadicProfile.lean
+    status: proved
+  - source: Section 2, continuity of F at every positive argument
+    lean: MO94143.Dyadic.F_continuousAt
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Equation (2.2), limiting formula for F
+    lean: MO94143.Dyadic.doubling_limit
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Section 6, S(s) − B(s) ≤ 18/s
+    lean: MO94143.Dyadic.difference_bound
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Proposition 3.2, comparison with the continuous function F
+    lean: MO94143.Dyadic.profile_gap
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Theorem 1.1, range of subsequential limits
+    lean: MO94143.Dyadic.cluster_interval
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Theorem 1.1, the infimum equals the limit inferior
+    lean: MO94143.Dyadic.infimum_formula
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Section 1, product formula and convergence for the worked example
+    lean: MO94143.Dyadic.unit_example
+    module: lean/Math/Analysis/DyadicSeries/Refinements.lean
+    status: proved
+  - source: Positivity on the bilateral grid.
+    lean: MO94143.Dyadic.Correction.grid_pos
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Grid at nonnegative integer exponents.
+    lean: MO94143.Dyadic.Correction.grid_up
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Grid at strictly negative integer exponents.
+    lean: MO94143.Dyadic.Correction.grid_down
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Moving to the next scale doubles the argument.
+    lean: MO94143.Dyadic.Correction.grid_step
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Disjointness of adjacent-scale integration bands.
+    lean: MO94143.Dyadic.Correction.band_disjoint
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Exact gamma integral of the moment density.
+    lean: MO94143.Dyadic.Correction.kernel_integral
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Lower bound on the integral over a single band.
+    lean: MO94143.Dyadic.Correction.band_lower
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: A common bound for every finite moment sum.
+    lean: MO94143.Dyadic.Correction.moment_finite
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Section 3, equation (3.1) on the entire dyadic grid.
+    lean: MO94143.Dyadic.Correction.moment_grid
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Positivity at growing scales.
+    lean: MO94143.Dyadic.Correction.grow_pos
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Positivity at shrinking scales.
+    lean: MO94143.Dyadic.Correction.shrink_pos
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Strict positivity of a power times the exponential.
+    lean: MO94143.Dyadic.Correction.moment_pos
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Restriction of the moment bound to an injective subsequence.
+    lean: MO94143.Dyadic.Correction.moment_along
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Moment bound at growing scales.
+    lean: MO94143.Dyadic.Correction.moment_grow
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Moment bound at shrinking scales.
+    lean: MO94143.Dyadic.Correction.moment_shrink
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Splitting a bilateral sum into the two directions.
+    lean: MO94143.Dyadic.Correction.split_grid
+    module: lean/Math/Analysis/DyadicSeries/DyMoment.lean
+    status: proved
+  - source: Geometric pointwise estimate for the dyadic exponential.
+    lean: MO94143.Dyadic.Correction.dyadic_exp_bound
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Summing the exponential majorant.
+    lean: MO94143.Dyadic.Correction.dyadic_exp
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Existence of the infinite product Q.
+    lean: MO94143.Dyadic.Correction.Q_converges
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Strict positivity of Q.
+    lean: MO94143.Dyadic.Correction.Q_positive
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Upper bound of one for Q.
+    lean: MO94143.Dyadic.Correction.Q_le_one
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Removing the first factor of Q.
+    lean: MO94143.Dyadic.Correction.Q_double
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Q is bounded by its argument.
+    lean: MO94143.Dyadic.Correction.Q_le_arg
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Bounding the deficit of Q by the missing exponentials.
+    lean: MO94143.Dyadic.Correction.Q_tail
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: An inverse bound on the deficit of Q.
+    lean: MO94143.Dyadic.Correction.Q_error
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Continuity of Q on positive compact intervals.
+    lean: MO94143.Dyadic.Correction.Q_continuous
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Continuity of Q at any positive argument.
+    lean: MO94143.Dyadic.Correction.Q_at
+    module: lean/Math/Analysis/DyadicSeries/DyProduct.lean
+    status: proved
+  - source: Cubic remainder bound for the logarithm in equation (3.2).
+    lean: MO94143.Dyadic.Correction.log_cubic
+    module: lean/Math/Analysis/DyadicSeries/DySingle.lean
+    status: proved
+  - source: A quadratic estimate for the exponential remainder.
+    lean: MO94143.Dyadic.Correction.exp_remainder
+    module: lean/Math/Analysis/DyadicSeries/DySingle.lean
+    status: proved
+  - source: Bounds on the excess beyond the linear term of the logarithm.
+    lean: MO94143.Dyadic.Correction.excess_bounds
+    module: lean/Math/Analysis/DyadicSeries/DySingle.lean
+    status: proved
+  - source: Exponential representation of the difference in one factor.
+    lean: MO94143.Dyadic.Correction.delta_exp
+    module: lean/Math/Analysis/DyadicSeries/DySingle.lean
+    status: proved
+  - source: The single-factor estimate used in Theorem 1.2.
+    lean: MO94143.Dyadic.Correction.single_approximation
+    module: lean/Math/Analysis/DyadicSeries/DySingle.lean
+    status: proved
+  - source: Positivity of each summand of G.
+    lean: MO94143.Dyadic.Correction.basis_pos
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Moment majorant for the summands of G.
+    lean: MO94143.Dyadic.Correction.basis_bound
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Summability of the defining bilateral series for G.
+    lean: MO94143.Dyadic.Correction.G_summable
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Strict positivity of the correction G.
+    lean: MO94143.Dyadic.Correction.G_pos
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Invariance of G under doubling.
+    lean: MO94143.Dyadic.Correction.G_periodic
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Invariance of G under repeated doubling.
+    lean: MO94143.Dyadic.Correction.G_doubling
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Section 1, equation (1.4) for the correction.
+    lean: MO94143.Dyadic.Correction.G_formula
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Splitting G at the initial scale.
+    lean: MO94143.Dyadic.Correction.G_split
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Continuity of one summand of G.
+    lean: MO94143.Dyadic.Correction.basis_at
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: A local summable majorant for G.
+    lean: MO94143.Dyadic.Correction.basis_local
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: Continuity of the correction on the positive ray.
+    lean: MO94143.Dyadic.Correction.G_continuous
+    module: lean/Math/Analysis/DyadicSeries/DyCoefficient.lean
+    status: proved
+  - source: A shrinking scale is at most half the argument.
+    lean: MO94143.Dyadic.Correction.shrink_le
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: Ratio of a shrinking scale to the original argument.
+    lean: MO94143.Dyadic.Correction.shrink_ratio
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: One factor at the successive integer positions.
+    lean: MO94143.Dyadic.Correction.delta_step
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: Uniform expansion at one dyadic position.
+    lean: MO94143.Dyadic.Correction.single_step
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: The effect of changing one factor is bounded.
+    lean: MO94143.Dyadic.Correction.effect_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: Summability of the individual changes.
+    lean: MO94143.Dyadic.Correction.effect_sum
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: Telescoping one change against the remaining tail.
+    lean: MO94143.Dyadic.Correction.residual_step
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: The terminal residual tends to zero.
+    lean: MO94143.Dyadic.Correction.residual_limit
+    module: lean/Math/Analysis/DyadicSeries/DyReplace.lean
+    status: proved
+  - source: Relation between the truncated product and Q.
+    lean: MO94143.Dyadic.Correction.Q_prefix
+    module: lean/Math/Analysis/DyadicSeries/DyPrefix.lean
+    status: proved
+  - source: One step of the prefix comparison.
+    lean: MO94143.Dyadic.Correction.prefix_step
+    module: lean/Math/Analysis/DyadicSeries/DyPrefix.lean
+    status: proved
+  - source: Cumulative bound on changes before a given factor.
+    lean: MO94143.Dyadic.Correction.prefix_error
+    module: lean/Math/Analysis/DyadicSeries/DyPrefix.lean
+    status: proved
+  - source: Error in replacing the preceding product by Q.
+    lean: MO94143.Dyadic.Correction.product_error
+    module: lean/Math/Analysis/DyadicSeries/DyPrefix.lean
+    status: proved
+  - source: Sum of the power moment error estimates.
+    lean: MO94143.Dyadic.Correction.cost_sum
+    module: lean/Math/Analysis/DyadicSeries/DySmall.lean
+    status: proved
+  - source: Algebraic decomposition of the error for one product.
+    lean: MO94143.Dyadic.Correction.error_algebra
+    module: lean/Math/Analysis/DyadicSeries/DySmall.lean
+    status: proved
+  - source: Error bound at a single shrinking scale.
+    lean: MO94143.Dyadic.Correction.error_one
+    module: lean/Math/Analysis/DyadicSeries/DySmall.lean
+    status: proved
+  - source: The combined error from the small scales.
+    lean: MO94143.Dyadic.Correction.small_scales
+    module: lean/Math/Analysis/DyadicSeries/DySmall.lean
+    status: proved
+  - source: Growing scales dominate the starting point.
+    lean: MO94143.Dyadic.Correction.grow_ge
+    module: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    status: proved
+  - source: Contribution of the omitted large scales of G.
+    lean: MO94143.Dyadic.Correction.large_basis
+    module: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    status: proved
+  - source: Bound on the loss term at large scales.
+    lean: MO94143.Dyadic.Correction.large_loss
+    module: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    status: proved
+  - source: Uniform bound of 633 for the second-order scaled error.
+    lean: MO94143.Dyadic.Correction.scaled_error
+    module: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    status: proved
+  - source: The remainder 640 divided by s squared in Theorem 1.2.
+    lean: MO94143.Dyadic.Correction.expansion
+    module: lean/Math/Analysis/DyadicSeries/DyLarge.lean
+    status: proved
+  - source: Bounding the discarded low-frequency tail of G.
+    lean: MO94143.Dyadic.Correction.low_tail
+    module: lean/Math/Analysis/DyadicSeries/DyCut.lean
+    status: proved
+  - source: Product deficit at arguments at least 128.
+    lean: MO94143.Dyadic.Correction.high_product
+    module: lean/Math/Analysis/DyadicSeries/DyCut.lean
+    status: proved
+  - source: Bounding the discarded high-frequency tail of G.
+    lean: MO94143.Dyadic.Correction.high_tail
+    module: lean/Math/Analysis/DyadicSeries/DyCut.lean
+    status: proved
+  - source: One step in the growing grid.
+    lean: MO94143.Dyadic.Correction.grow_succ
+    module: lean/Math/Analysis/DyadicSeries/DySegment.lean
+    status: proved
+  - source: Tail recurrence on doubling.
+    lean: MO94143.Dyadic.Correction.tail_step
+    module: lean/Math/Analysis/DyadicSeries/DySegment.lean
+    status: proved
+  - source: The finite recurrence represents the retained correction terms.
+    lean: MO94143.Dyadic.Correction.segment_exact
+    module: lean/Math/Analysis/DyadicSeries/DySegment.lean
+    status: proved
+  - source: Nonnegativity of the finite approximation.
+    lean: MO94143.Dyadic.Correction.segment_nonneg
+    module: lean/Math/Analysis/DyadicSeries/DySegment.lean
+    status: proved
+  - source: Rigorous truncation of the correction G.
+    lean: MO94143.Dyadic.Correction.truncation
+    module: lean/Math/Analysis/DyadicSeries/DySegment.lean
+    status: proved
+  - source: Soundness of the simultaneous recurrence for the exponential, B and G.
+    lean: MO94143.Dyadic.Correction.run_valid
+    module: lean/Math/Analysis/DyadicSeries/DyCalc.lean
+    status: proved
+  - source: The interval data are independent of the unknown initial point.
+    lean: MO94143.Dyadic.Correction.run_same
+    module: lean/Math/Analysis/DyadicSeries/DyCalc.lean
+    status: proved
+  - source: Translation of a true box test to a strict bound on the finite segment.
+    lean: MO94143.Dyadic.Correction.box_valid
+    module: lean/Math/Analysis/DyadicSeries/DyCalc.lean
+    status: proved
+  - source: Kernel calculation of the retained segment at the first witness.
+    lean: MO94143.Dyadic.Correction.box_one
+    module: lean/Math/Analysis/DyadicSeries/DyValues.lean
+    status: proved
+  - source: Kernel calculation at the second witness.
+    lean: MO94143.Dyadic.Correction.box_other
+    module: lean/Math/Analysis/DyadicSeries/DyValues.lean
+    status: proved
+  - source: Corollary 4.1, strict decimal bounds on G at one.
+    lean: MO94143.Dyadic.Correction.first_value
+    module: lean/Math/Analysis/DyadicSeries/DyValues.lean
+    status: proved
+  - source: Corollary 4.1, strict decimal bounds on G at three halves.
+    lean: MO94143.Dyadic.Correction.second_value
+    module: lean/Math/Analysis/DyadicSeries/DyValues.lean
+    status: proved
+  - source: Strict separation of the two values of G.
+    lean: MO94143.Dyadic.Correction.G_separated
+    module: lean/Math/Analysis/DyadicSeries/DyValues.lean
+    status: proved
+  - source: Difference of the scaled residual from its limiting profile.
+    lean: MO94143.Dyadic.Correction.slope_bound
+    module: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    status: proved
+  - source: Passing convergence of the correction to the scaled residual.
+    lean: MO94143.Dyadic.Correction.slope_limit
+    module: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    status: proved
+  - source: The special case of an integral multiple of a dyadic power.
+    lean: MO94143.Dyadic.Correction.power_limit
+    module: lean/Math/Analysis/DyadicSeries/DyLimits.lean
+    status: proved
+  - source: Geometric control on the product deficit.
+    lean: MO94143.Dyadic.Correction.geometric_error
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: Quadratic control on the boundary error.
+    lean: MO94143.Dyadic.Correction.quadratic_error
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: The boundary term at infinity vanishes.
+    lean: MO94143.Dyadic.Correction.boundary_limit
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: Summing the smaller product scales.
+    lean: MO94143.Dyadic.Correction.smaller_products
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: Convergence of the sum over larger product scales.
+    lean: MO94143.Dyadic.Correction.larger_sum
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: Boundary term in the telescoping product formula.
+    lean: MO94143.Dyadic.Correction.boundary_step
+    module: lean/Math/Analysis/DyadicSeries/DyProfile.lean
+    status: proved
+  - source: The nineteen retained products in the definition of H.
+    lean: MO94143.Dyadic.Correction.H_terms
+    module: lean/Math/Analysis/DyadicSeries/DyTruncate.lean
+    status: proved
+  - source: Splitting B into a finite sum and a rescaled remainder.
+    lean: MO94143.Dyadic.Correction.B_prefix
+    module: lean/Math/Analysis/DyadicSeries/DyTruncate.lean
+    status: proved
+  - source: A bound for the next factor of P.
+    lean: MO94143.Dyadic.Correction.P_step_bound
+    module: lean/Math/Analysis/DyadicSeries/DyTruncate.lean
+    status: proved
+  - source: Estimate after shifting beyond the top scale.
+    lean: MO94143.Dyadic.Correction.shifted_bound
+    module: lean/Math/Analysis/DyadicSeries/DyTruncate.lean
+    status: proved
+  - source: An explicit error bound for truncating B after twenty terms.
+    lean: MO94143.Dyadic.Correction.finite_tail
+    module: lean/Math/Analysis/DyadicSeries/DyTruncate.lean
+    status: proved
+  - source: Upper bound for the exponential at minus 64.
+    lean: MO94143.Dyadic.Correction.top_exponential
+    module: lean/Math/Analysis/DyadicSeries/DyAccuracy.lean
+    status: proved
+  - source: Geometric majorant for the omitted losses.
+    lean: MO94143.Dyadic.Correction.loss_majorant
+    module: lean/Math/Analysis/DyadicSeries/DyAccuracy.lean
+    status: proved
+  - source: Uniform estimate for the loss above 64 times x.
+    lean: MO94143.Dyadic.Correction.loss_tiny
+    module: lean/Math/Analysis/DyadicSeries/DyAccuracy.lean
+    status: proved
+  - source: Exact representation of F after six doublings.
+    lean: MO94143.Dyadic.Correction.F_doubled
+    module: lean/Math/Analysis/DyadicSeries/DyAccuracy.lean
+    status: proved
+  - source: Uniform truncation error in Lemma 5.1.
+    lean: MO94143.Dyadic.Correction.H_error
+    module: lean/Math/Analysis/DyadicSeries/DyAccuracy.lean
+    status: proved
+  - source: A Bell polynomial inequality for four applications of the product rule.
+    lean: MO94143.Dyadic.Correction.bell_product
+    module: lean/Math/Analysis/DyadicSeries/DyBell.lean
+    status: proved
+  - source: Nonnegativity of the truncated moments.
+    lean: MO94143.Dyadic.Correction.partial_nonneg
+    module: lean/Math/Analysis/DyadicSeries/DyBell.lean
+    status: proved
+  - source: Uniform control of all partial moments.
+    lean: MO94143.Dyadic.Correction.partial_le
+    module: lean/Math/Analysis/DyadicSeries/DyBell.lean
+    status: proved
+  - source: Bell majorant after multiplying by one more factor.
+    lean: MO94143.Dyadic.Correction.bell_step
+    module: lean/Math/Analysis/DyadicSeries/DyBell.lean
+    status: proved
+  - source: The fourth Bell polynomial is at most 384.
+    lean: MO94143.Dyadic.Correction.bell_four
+    module: lean/Math/Analysis/DyadicSeries/DyBell.lean
+    status: proved
+  - source: Derivative bounds on a single exponential factor.
+    lean: MO94143.Dyadic.Correction.leaf_bound
+    module: lean/Math/Analysis/DyadicSeries/DyLeaf.lean
+    status: proved
+  - source: Recursion for each retained product.
+    lean: MO94143.Dyadic.Correction.qterm_succ
+    module: lean/Math/Analysis/DyadicSeries/DyLeaf.lean
+    status: proved
+  - source: Smoothness of every finite product.
+    lean: MO94143.Dyadic.Correction.qterm_smooth
+    module: lean/Math/Analysis/DyadicSeries/DyLeaf.lean
+    status: proved
+  - source: Induction on the product for all derivative orders up to four.
+    lean: MO94143.Dyadic.Correction.qterm_bound
+    module: lean/Math/Analysis/DyadicSeries/DyLeaf.lean
+    status: proved
+  - source: The fourth derivative of each product has magnitude at most 384.
+    lean: MO94143.Dyadic.Correction.product_four
+    module: lean/Math/Analysis/DyadicSeries/DyLeaf.lean
+    status: proved
+  - source: Explicit fourth derivative of the natural logarithm.
+    lean: MO94143.Dyadic.Correction.log_four
+    module: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    status: proved
+  - source: Derivative bound for the base-two logarithm.
+    lean: MO94143.Dyadic.Correction.log2_four
+    module: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    status: proved
+  - source: Smoothness of the finite sum of products.
+    lean: MO94143.Dyadic.Correction.core_smooth
+    module: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    status: proved
+  - source: Fourth derivative bound for the sum of products.
+    lean: MO94143.Dyadic.Correction.core_four
+    module: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    status: proved
+  - source: A uniform fourth derivative bound of 7692 for H.
+    lean: MO94143.Dyadic.Correction.H_four
+    module: lean/Math/Analysis/DyadicSeries/DyFourth.lean
+    status: proved
+  - source: Final-factor estimate for the integer product.
+    lean: MO94143.Dyadic.Correction.term_cap
+    module: lean/Math/Analysis/DyadicSeries/DyTable.lean
+    status: proved
+  - source: Geometric tail after any finite number of integer products.
+    lean: MO94143.Dyadic.Correction.series_cap
+    module: lean/Math/Analysis/DyadicSeries/DyTable.lean
+    status: proved
+  - source: Error in the finite test for the scaled residual.
+    lean: MO94143.Dyadic.Correction.sample_error
+    module: lean/Math/Analysis/DyadicSeries/DyTable.lean
+    status: proved
+  - source: Correctness of repeated squaring in fixed-point arithmetic.
+    lean: MO94143.Dyadic.Correction.square_value
+    module: lean/Math/Analysis/DyadicSeries/DyTable.lean
+    status: proved
+  - source: Correctness of the finite product and sum in the decimal table.
+    lean: MO94143.Dyadic.Correction.prefix_value
+    module: lean/Math/Analysis/DyadicSeries/DyTable.lean
+    status: proved
+  - source: Translating the arithmetic test into two strict decimal bounds.
+    lean: MO94143.Dyadic.Correction.estimate_row
+    module: lean/Math/Analysis/DyadicSeries/DyTest.lean
+    status: proved
+  - source: Kernel test for the table at s equal to eight.
+    lean: MO94143.Dyadic.Correction.check_8
+    module: lean/Math/Analysis/DyadicSeries/DyTest.lean
+    status: proved
+  - source: Kernel test for the table at s equal to 32.
+    lean: MO94143.Dyadic.Correction.check_32
+    module: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    status: proved
+  - source: Kernel test for the table at s equal to 512.
+    lean: MO94143.Dyadic.Correction.check_512
+    module: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    status: proved
+  - source: Kernel test for the table at s equal to 2048.
+    lean: MO94143.Dyadic.Correction.check_2048
+    module: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    status: proved
+  - source: Kernel test for the table at s equal to 96.
+    lean: MO94143.Dyadic.Correction.check_96
+    module: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    status: proved
+  - source: Kernel test for the table at s equal to 384.
+    lean: MO94143.Dyadic.Correction.check_384
+    module: lean/Math/Analysis/DyadicSeries/DyRows.lean
+    status: proved
+  - source: A critical point between two zeros.
+    lean: MO94143.Dyadic.Correction.between_zeros
+    module: lean/Math/Analysis/DyadicSeries/DyRolle.lean
+    status: proved
+  - source: Four applications of Rolle's theorem with double endpoints.
+    lean: MO94143.Dyadic.Correction.rolle_four
+    module: lean/Math/Analysis/DyadicSeries/DyRolle.lean
+    status: proved
+  - source: Derivative of a polynomial in powers about the left endpoint.
+    lean: MO94143.Dyadic.Correction.poly_derivative
+    module: lean/Math/Analysis/DyadicSeries/DyQuartic.lean
+    status: proved
+  - source: Fourth derivative determined by the leading coefficient.
+    lean: MO94143.Dyadic.Correction.poly_four
+    module: lean/Math/Analysis/DyadicSeries/DyQuartic.lean
+    status: proved
+  - source: Fourth derivative of the corrected interpolant.
+    lean: MO94143.Dyadic.Correction.bridge_four
+    module: lean/Math/Analysis/DyadicSeries/DyQuartic.lean
+    status: proved
+  - source: Smoothness of the corrected interpolant.
+    lean: MO94143.Dyadic.Correction.bridge_smooth
+    module: lean/Math/Analysis/DyadicSeries/DyQuartic.lean
+    status: proved
+  - source: Both values and slopes at the endpoints.
+    lean: MO94143.Dyadic.Correction.bridge_ends
+    module: lean/Math/Analysis/DyadicSeries/DyQuartic.lean
+    status: proved
+  - source: Adding the multiple of the quartic error factor.
+    lean: MO94143.Dyadic.Correction.bridge_delta
+    module: lean/Math/Analysis/DyadicSeries/DyQuartic.lean
+    status: proved
+  - source: Exact Hermite remainder at an interior point.
+    lean: MO94143.Dyadic.Correction.hermite_remainder
+    module: lean/Math/Analysis/DyadicSeries/DyHermite.lean
+    status: proved
+  - source: Bound on the product of the two squared distances.
+    lean: MO94143.Dyadic.Correction.squared_gap
+    module: lean/Math/Analysis/DyadicSeries/DyHermite.lean
+    status: proved
+  - source: Hermite error at every point of the closed interval.
+    lean: MO94143.Dyadic.Correction.hermite_error
+    module: lean/Math/Analysis/DyadicSeries/DyHermite.lean
+    status: proved
+  - source: Equation (5.1), the Bernstein representation of the cubic.
+    lean: MO94143.Dyadic.Correction.bernstein_identity
+    module: lean/Math/Analysis/DyadicSeries/DyBernstein.lean
+    status: proved
+  - source: Bounds from the four Bernstein coefficients.
+    lean: MO94143.Dyadic.Correction.bernstein_bounds
+    module: lean/Math/Analysis/DyadicSeries/DyBernstein.lean
+    status: proved
+  - source: Smoothness of H at every positive input.
+    lean: MO94143.Dyadic.Correction.H_smooth
+    module: lean/Math/Analysis/DyadicSeries/DyBernstein.lean
+    status: proved
+  - source: Interpolation test for F including both sources of error.
+    lean: MO94143.Dyadic.Correction.interpolation_test
+    module: lean/Math/Analysis/DyadicSeries/DyBernstein.lean
+    status: proved
+  - source: Recursion for the partial sum of products.
+    lean: MO94143.Dyadic.Correction.cut_succ
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: Derivative recursion for each retained product.
+    lean: MO94143.Dyadic.Correction.qterm_deriv
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: Derivative of the partial sum after one step.
+    lean: MO94143.Dyadic.Correction.cut_deriv
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: Derivative formula for H.
+    lean: MO94143.Dyadic.Correction.H_deriv
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: Exponent represented by the scale parameter.
+    lean: MO94143.Dyadic.Correction.jet_scale
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: Correctness of the successive squarings for the exponential.
+    lean: MO94143.Dyadic.Correction.jet_exp
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: Soundness of the simultaneous recurrence for the four endpoint quantities.
+    lean: MO94143.Dyadic.Correction.jet_run
+    module: lean/Math/Analysis/DyadicSeries/DyJet.lean
+    status: proved
+  - source: The endpoint algorithm computes the value and derivative of H.
+    lean: MO94143.Dyadic.Correction.endpoint_values
+    module: lean/Math/Analysis/DyadicSeries/DyEnclose.lean
+    status: proved
+  - source: Total margin for the interpolation and truncation tests.
+    lean: MO94143.Dyadic.Correction.width_error
+    module: lean/Math/Analysis/DyadicSeries/DyEnclose.lean
+    status: proved
+  - source: Soundness of a two-sided fixed-point comparison.
+    lean: MO94143.Dyadic.Correction.within_box
+    module: lean/Math/Analysis/DyadicSeries/DyEnclose.lean
+    status: proved
+  - source: Passing all four coefficient tests bounds F on the closed interval.
+    lean: MO94143.Dyadic.Correction.coefficient_test
+    module: lean/Math/Analysis/DyadicSeries/DyEnclose.lean
+    status: proved
+  - source: A successful subdivision test covers every point of the original interval.
+    lean: MO94143.Dyadic.Correction.accept_sound
+    module: lean/Math/Analysis/DyadicSeries/DyCover.lean
+    status: proved
+  - source: The subdivision has 173 leaves and maximum depth 27.
+    lean: MO94143.Dyadic.Correction.subdivision_size
+    module: lean/Math/Analysis/DyadicSeries/DyCover.lean
+    status: proved
+  - source: Kernel check of the Hermite bounds on all 173 intervals.
+    lean: MO94143.Dyadic.Correction.subdivision_ok
+    module: lean/Math/Analysis/DyadicSeries/DyCover.lean
+    status: proved
+  - source: Allowance for rounding a decimal coordinate down to the dyadic grid.
+    lean: MO94143.Dyadic.Correction.coordinate_error
+    module: lean/Math/Analysis/DyadicSeries/DyPoints.lean
+    status: proved
+  - source: Soundness of a singleton test with truncation error.
+    lean: MO94143.Dyadic.Correction.probe_sound
+    module: lean/Math/Analysis/DyadicSeries/DyPoints.lean
+    status: proved
+  - source: Kernel checks for the lower and upper witnesses.
+    lean: MO94143.Dyadic.Correction.probe_tests
+    module: lean/Math/Analysis/DyadicSeries/DyPoints.lean
+    status: proved
+  - source: Occupied prefix as a finite intersection.
+    lean: MO94143.Dyadic.Correction.occupied_iff
+    module: lean/Math/Analysis/DyadicSeries/DyOccupancy.lean
+    status: proved
+  - source: Measurability of each occupied prefix.
+    lean: MO94143.Dyadic.Correction.occupied_meas
+    module: lean/Math/Analysis/DyadicSeries/DyOccupancy.lean
+    status: proved
+  - source: Independence gives the product of occupied probabilities.
+    lean: MO94143.Dyadic.Correction.occupied_prob
+    module: lean/Math/Analysis/DyadicSeries/DyOccupancy.lean
+    status: proved
+  - source: The sum of indicators is the first empty index.
+    lean: MO94143.Dyadic.Correction.first_index
+    module: lean/Math/Analysis/DyadicSeries/DyOccupancy.lean
+    status: proved
+  - source: An empty position exists almost surely.
+    lean: MO94143.Dyadic.Correction.empty_ae
+    module: lean/Math/Analysis/DyadicSeries/DyOccupancy.lean
+    status: proved
+  - source: Expectation by summing prefix probabilities.
+    lean: MO94143.Dyadic.Correction.first_expectation
+    module: lean/Math/Analysis/DyadicSeries/DyOccupancy.lean
+    status: proved
+  - source: Occupied prefix probabilities in the Poisson model.
+    lean: MO94143.Dyadic.Correction.poisson_tail
+    module: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    status: proved
+  - source: Occupied prefix probabilities with separate binomial trials.
+    lean: MO94143.Dyadic.Correction.binomial_tail
+    module: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    status: proved
+  - source: Integrability and identification of the first empty index.
+    lean: MO94143.Dyadic.Correction.first_law
+    module: lean/Math/Analysis/DyadicSeries/DyLaws.lean
+    status: proved
+  - source: A single cell can contain the full sample with positive probability.
+    lean: MO94143.Dyadic.Correction.full_cell
+    module: lean/Math/Analysis/DyadicSeries/DyDependence.lean
+    status: proved
+acknowledgements: Hedonist asked MO94143. In a comment fedja suggested the binary logarithm. Genbox submitted
+  the formal statement of the worked example. In issue 162214 sturdy4days proposed a pair of bounds for
+  positive integers. Section 2 discusses the connection to the work of Flajolet and Martin.

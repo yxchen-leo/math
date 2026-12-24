@@ -1,0 +1,150 @@
+\section{Joint convergence to independent sheets}\label{sec:limit}
+
+The covariance computation separates the logarithmic order from
+each higher order. To obtain the joint limit we first keep finitely
+many chaoses and show that only Gaussian pairings contribute in the
+limit. We then bound the tail in mean square uniformly in the size
+of the observation rectangle.
+
+\subsection{Contractions at fixed orders}
+For $q=4,6,8,\ldots$ put $b_4(R)=\sqrt{\log R}$ and $b_q(R)=1$
+for $q\ge6$. Write $f_{q,R,A}$ for the symmetric tensor representing
+$L_q(RA)/(Rb_q(R))$ by \eqref{eq:Lq}, where $A\subset [0,1]^2$
+is a rectangle. These tensors have bounded norms for fixed $q$ by
+\eqref{eq:cov} and \eqref{eq:var4}.
+For two tensors write $\otimes_j$ for contraction of $j$ indices
+without symmetrizing the remaining ones.
+
+The following estimate includes the borderline order $q=4$.
+\begin{lemma}\label{lem:contract}
+For each fixed $q$ as above and $1\le j<q$,
+$\norm{f_{q,R,A}\otimes_j f_{q,R,A}}\to0$.
+\end{lemma}
+\begin{proof}
+Write $f=f_{q,R,A}$ and
+$k_p(h)=\one_{\{|h|\le2R\}}(1+|h|)^{-p/2}$.
+On expanding the squared norm, each contraction between coordinates
+at $x,y$ contributes a covariance bounded by $Ck_1(x-y)$ by
+\eqref{eq:phase}. Thus
+\begin{align*}
+ \norm{f\otimes_j f}^2
+ &\le \frac{C_q}{R^4b_q(R)^4}
+ \int_{(RA)^4} k_j(x-y)k_j(z-w)
+       k_{q-j}(x-z)k_{q-j}(y-w)\dd x\dd y\dd z\dd w\\
+ &\le \frac{C_q}{R^2b_q(R)^4}
+             \norm{k_j*k_{q-j}}_{L^2(\Rd)}^2 .
+\end{align*}
+For the second inequality integrate $y,z$ over the plane,
+then integrate in $w$ and use $|RA|\le R^2$.
+
+Choose $1/p=(1+j/q)/2$ and $1/s=1-j/(2q)$, so that
+$1/p+1/s=3/2$. Young's convolution inequality
+bounds the last norm by $\norm{k_j}_{L^p}\norm{k_{q-j}}_{L^s}$.
+In dimension two, by radial integration,
+\[
+ \norm{k_j}_{L^p}\le C_q R^{1-j/q},\qquad
+ \norm{k_{q-j}}_{L^s}\le C_q R^{j/q}.
+\]
+For the first estimate replace $j/2$ in the decay exponent by
+$2j/q$ and integrate. The exponent of $R$ is
+$2/p-2j/q=1-j/q>0$. For $q>4$ this is a little-oh estimate since
+the ratio of the actual kernel to the replacement tends to zero
+at infinity. The same calculation with $q-j$ gives the second bound.
+Thus the convolution norm is $O(R)$ for $q=4$ and $o(R)$ for $q>4$.
+The former case has the denominator $b_4(R)^4=(\log R)^2$.
+\end{proof}
+
+We spell out why this estimate gives independence as well as marginal
+Gaussian limits. For a finite collection of rectangles and orders,
+expand a mixed moment by the pairing formula of Section~\ref{sec:max}.
+Form a graph whose vertices are tensor factors and whose edges are
+paired indices. If a component has three or more vertices, choose
+adjacent vertices with tensors $f,g$ of orders $q,p$ with $j$ edges
+between them. At least one of $j<q$, $j<p$ holds. By summing the
+unpaired indices of the two copies first and using Cauchy--Schwarz,
+\[
+ \norm{f\otimes_j g}^2
+ \le \norm{f\otimes_{q-j} f}\,\norm{g\otimes_{p-j}g}.
+\]
+The order-zero contraction here is an ordinary tensor product.
+By Lemma~\ref{lem:contract} the right side tends to zero. Contracting
+the remaining tensors costs at most the product of their norms.
+Only components consisting of two vertices can therefore contribute
+to the limit. Such pairs have equal orders, and summing the pairings
+of their indices gives the corresponding covariance. The limiting
+moments are Gaussian with covariances \eqref{eq:var4} after division by
+$\log R$, and $\tau_q^2|A\cap B|$ for $q\ge6$. Gaussian moments determine
+the law, so this proves joint finite-dimensional convergence at every
+fixed truncation.
+
+\subsection{A uniform bound for the tail}
+We transfer the preceding convergence to the full length by a
+variance estimate. The expansion between two distant points is
+simpler than the four-point expansion, since at any given order
+both triples must have the same Hermite degree.
+
+\begin{lemma}\label{lem:tail}
+For every rectangle $A\subset [0,1]^2$,
+\begin{equation}\label{eq:tail}
+ \lim_{J\to\infty}\ \sup_{R\ge2}\,
+ R^{-2}\sum_{q>J}\E L_q(RA)^2=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First consider correlations at large separation. In the two
+standard triples at $0,h$, multiply the cross covariance matrix by
+a scalar $z$, keeping the diagonal blocks fixed. As in the proof
+of Lemma~\ref{lem:rank}, the expectation of the product of the two
+$g_\delta$'s is holomorphic and bounded by $C$ for
+$|z|\le c\sqrt{1+|h|}$ with $c>0$ sufficiently small. The bound uses
+\eqref{eq:phase} for the covariance entries and just one slab in
+each triple. The coefficient of $z^q$ is the covariance of the two
+$P_{q,\delta}$'s for $q\ge1$. Indeed for real $|z|\le1$ this follows
+by the Hermite expansion in $L^2$ and the fact that each pairing at
+order $q$ crosses between the two triples exactly $q$ times.
+Passing to coefficient limits in Cauchy's bound yields
+\[
+ |c_q(h)|\le C(c\sqrt{1+|h|})^{-q}.
+\]
+Choose $D$ so the base $c\sqrt{1+|h|}$ is at least two for $|h|>D$.
+Then $\sum_{q>J}|c_q(h)|$ tends to zero in $L^1(|h|>D)$ by summable
+geometric decay and the integrable majorant $C(1+|h|)^{-3}$ for
+$J\ge5$.
+
+Cut $RA$ by the unit lattice into at most $CR^2$ rectangles.
+For cell pairs at distance greater than $D$, the absolute sum of
+the terms of order $q>J$ in the covariance is bounded after integration
+and summation by
+\[
+ R^2\int_{|h|>D}\sum_{q>J}|c_q(h)|\dd h .
+\]
+There are at most $C_D R^2$ pairs left. By stationarity and
+Cauchy--Schwarz the contribution of each is bounded by
+\[
+ \sup_{U\subset[0,1]^2}
+  \left\|L(U)-\sum_{q=0}^J L_q(U)\right\|_2^2 ,
+\]
+where $U$ ranges over subrectangles. This tends to zero. Indeed the
+family of these lengths is compact in $L^2$ by continuity in the
+four endpoints, using Lemma~\ref{lem:regular} and domination by the
+length in the unit square. The orthogonal projections converge
+strongly to the identity on the Gaussian $L^2$ space and hence
+uniformly on compact sets, by a finite net. This proves
+\eqref{eq:tail}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+For each fixed rectangle, $R^{-1}L_2(RA)$ tends to zero in $L^2$ by
+\eqref{eq:low}. At orders six and higher, Lemma~\ref{lem:tail}
+permits passage from any finite list of evaluations of the truncated
+process to the corresponding evaluations of $V_R$. For instance,
+the error in a joint characteristic function is bounded by the
+sum of the $L^2$ errors times the absolute values of its arguments.
+The covariance limits in Section~\ref{sec:cov} and the mixed moment
+calculation therefore give the finite-dimensional distributions in
+\eqref{eq:twolimit}, with variance $\tau^2$ from \eqref{eq:taus}.
+The same uniform tail estimate gives convergence of the second
+moment at $(1,1)$. Joint tightness and the fourth moment bound for
+the supremum were proved in Section~\ref{sec:max}. The two limiting
+sheets are jointly Gaussian and all their cross covariances vanish.
+\end{proof}

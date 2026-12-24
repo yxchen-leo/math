@@ -1,0 +1,58 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "在交换环上比较张量的代价",
+      "bytes": 9523,
+      "sha256": "17c924b1bfcee22b43b6255ea7aaa6ce608b56d988a75454197b233aeee8cdb3"
+    },
+    {
+      "file": "02.md",
+      "title": "Lean 复核与命题范围",
+      "bytes": 3552,
+      "sha256": "14fb3ecba1e4eb2ccd9da17fa6b8196d3e5b8be01300ec5236f5bc8d414bfc96"
+    }
+  ],
+  "index": "a446f3b7dd94fdc8c4ade6f780ddae93a30f4e2a449af9f58772a1f7760f68b7",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3371c4d6817b817fb49d3ccb473d568d883ba461256714746240932e0478c6ee",
+    "lean": 10,
+    "module_headers": 0,
+    "bytes": 26522,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "10e053aa2faa222bd82da15fbcc2d0c38f57822d9befbfb0a7199c3147e0e7d9",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/Allocation.lean": "9d53061c6dc4538ca73603205dc70bc3b1e66069794533917133284103836f66",
+      "Lean/BoxSupply.lean": "aa816ec87cbb8e65576b7a72ef79c7ce2274d90245808461caf3a15bbbf7a8d9",
+      "Lean/CriticalCost.lean": "69b35cac56705b2d50771c7615c0e067a59f81f29c546e9f00e4ad437ab249d3",
+      "Lean/DiagonalThreshold.lean": "529e6ed7ba5793e1b2d268fa6b080ff237d05af6451807481e527ba1b58dc8d2",
+      "Lean/SurfaceCosts.lean": "0e453c95222762275528b507957914e0867c0ed76044ee30adc37d02febe8cbf",
+      "Lean/SurfaceCount.lean": "aecb88529fd672438dbeba82e7e7dccd9afa86d050ea67cec7d0f618ebf89014",
+      "Lean/SurfaceLength.lean": "c5d5735eb9c90ea6b3953129852562aefc2b8cc1cc94e2b707992b13c12530fd",
+      "Lean/Tangency.lean": "72a7dfe1f9be9603c4964fcca0d4db309e90095151db1d5b66ef0772fb0a39d1",
+      "Lean/Triangular.lean": "f8e3db0f03640811ab3b05bb995da155f6638277b04275ea0f757d7195b19de5",
+      "Lean/WordCounts.lean": "88b70ad9da23b446a5d9491f2312127e4938ac507ef62386f78b438e27eefdf4",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/boxes.py": "ebf9b2643e3b3752b833e2289eec9d9b56249bb2edad4dda73e09870d12918a8",
+      "computations/tableaux.py": "9b83e49a3b641d148daaff4bd6e592ec2d9037646ae30b2a1074d3904d56c409",
+      "computations/triangular.py": "948d047cfa92757264661e623a018e4a835d1a8dedff16d9d2845d35f2c23794",
+      "computations/verify.py": "3780876a31f63814d643eb0b57f5f515121aec66529491725179780cd40793f9",
+      "computations/box_slots.tsv": "65deab045599a65cb4a326173345d6f45229d94d4298163837d33e54f5aac9a3",
+      "computations/exact_counts.tsv": "76ca70ce9dee3fc5bab2c8581ea4cd695a2ae3aab76aed7ac61d6b706b30508f",
+      "computations/parity.tsv": "17335a8841076810407ee36ad0b40e9ab5d5317df8e517e45af047e8118c622e",
+      "computations/surface.tsv": "831ea282d81bcb2416508aa2a84ceae87619f6b81a11f05def693d1c9c5d32cf"
+    },
+    "packed": {}
+  },
+  "guide": "c318db09557d84de24de87464b357e5b190608d62dc40dc4df5cb01aa363ab4b"
+}

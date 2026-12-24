@@ -1,0 +1,21 @@
+{
+  "slug": "erdos-325-power-lifting",
+  "title": "From integral powers to a counting bound",
+  "short_title": "From integral powers to a counting bound",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For k ≥ 3 this implication converts the assumed integer inequality x³ ≤ Cᵏ fₖ(x)ᵏ into a big-O bound for x^(3/k), treating zero values separately.",
+  "summary_zh": "对 k ≥ 3，把 x³ ≤ Cᵏ fₖ(x)ᵏ 的整数估计转成 x^(3/k) 的大 O 界，另行处理零值。",
+  "coverage": "这是两个估计之间的推导，整数估计本身仍是输入。",
+  "references": {
+    "problem": "Erdős 325"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/erdos-325-power-lifting/notes/01.md",
+    "materials": "preprints/erdos-325-power-lifting/materials.json"
+  }
+}

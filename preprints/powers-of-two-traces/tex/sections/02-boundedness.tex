@@ -1,0 +1,189 @@
+\section{A direct proof for the nonnegative powers of two}\label{sec:bounded}
+
+For the powers of two and for the general criterion we first need
+to remove quantifiers over the whole field. At this stage the only
+restriction on the predicate is countability.
+
+Call a formula \emph{bounded} if it is built from polynomial equalities
+with integer coefficients by Boolean operations and quantification over
+$D$. Free variables can still range over $\C$. Extra complex constants,
+when allowed, may be treated as free variables throughout the next lemma.
+
+\begin{lem}[Countable predicate]\label{lem:bounded}
+For any countable $D\subseteq\C$, every formula in the field expanded
+by $D$ is equivalent in this structure to a bounded formula, without
+introducing parameters.
+\end{lem}
+\begin{proof}
+The predicate $D(x)$ means $\exists u\in D\ (u=x)$, so we need
+only eliminate $\exists z\in\C$ from a bounded formula $B(z,\mathbf a)$.
+
+\head{Polynomial tests in one variable}
+The nonemptiness of a Boolean combination of polynomial tests on $z$
+can itself be tested by a Boolean combination of polynomial equalities
+on the coefficients. In disjunctive normal form a conjunction asks for
+a common zero of $P_1,\ldots,P_k$ at which $Q\ne0$, where $Q$ is the
+product of the polynomials from the inequations. If all equations are
+identities, test whether $Q$ is a nonzero polynomial.
+
+Otherwise take a nonzero equation as pivot $P$. If division of some
+$P_i$ by $P$ has nonzero remainder, replace the pivot by that
+remainder, retaining the original equations. The new pivot still
+vanishes at every common zero, and its degree has dropped. A nonzero
+constant pivot rules out any common zero. When $P$ divides every
+$P_i$, its zeros are precisely the common zeros. The test is then
+$P\nmid P'Q$. Indeed at an $e$-fold root of $P$ the derivative has
+order $e-1$ in characteristic zero, and $P$ splits over $\C$.
+Splitting into cases according to vanishing leading coefficients and
+clearing nonzero denominators in each branch expresses every test as
+claimed. The degree decreases at each change of pivot, so the process is finite.
+
+\head{Generic and exceptional values}
+For each atomic occurrence $P_j(z,\mathbf a,\mathbf u)=0$ of $B$,
+consider all assignments in $D$ to its bound variables $\mathbf u$.
+At fixed $\mathbf a$ the union of the root sets of the resulting
+nonzero polynomials in $z$ is countable. Outside this union each test
+is equivalent to the vanishing of all its coefficients. Replacing the
+tests accordingly evaluates $B$ at a common generic value, which
+exists since $\C$ is uncountable. For an exceptional witness, take a
+finite disjunction over the atomic occurrences and quantify a
+\emph{fresh} tuple $\mathbf u$ in $D$ selecting a nonzero polynomial.
+Its root set $E$ has uniformly bounded finite size. It remains to
+test whether $B$ holds at some point of $E$.
+
+\head{Keeping the same witness}
+More generally suppose $E$ is a Boolean combination of polynomial
+conditions on $z$, known in the current branch to have size at most
+$b$. We induct on $b$. For $b=0$ there is no witness. For $b>0$
+we test whether some atomic occurrence $P=0$ in $B$ admits a single
+assignment from $D$ for which
+\[
+ E\cap Z(P)\ne\varnothing
+ \qquad\text{and}\qquad
+ E\setminus Z(P)\ne\varnothing,
+\]
+where $Z(P)$ is its zero set in $\C$. The coefficient tests for
+nonemptiness express both conditions without quantifying over $\C$.
+If a split exists, quantify a choice giving a split and use the
+disjunction of the two recursive tests, each for the original $B$
+on a set of size at most $b-1$. The chosen assignment is used only
+in the description of the new sets.
+
+If no split exists, require $E$ to be nonempty. Replace each atomic
+test, within its original scope, by nonemptiness of the part of $E$
+where it holds. All tests are constant on $E$ for every assignment.
+Consequently these replacements evaluate $B$ correctly at any one
+common point of $E$, even in the presence of alternating quantifiers.
+All bounds depend only on the original formula.
+\end{proof}
+
+For $D=2^\N$, Lemma~\ref{lem:bounded} leaves only polynomial
+equalities on powers of two. Their terms can be compared using the
+two restricted graphs, even when their sums lie outside $D$.
+
+\begin{thm}[Schweber's trace problem]\label{th:dyadic}
+Let $D=2^\N$ and $n\ge0$. If $X\subseteq\C^n$ is definable in
+the field expanded by $D$, with any finite tuple of complex parameters,
+then $X\cap D^n$ is definable without parameters in $D_{\rm gr}$.
+\end{thm}
+\begin{proof}
+First suppose the polynomial tests from Lemma~\ref{lem:bounded}
+have integer coefficients. Move negative terms to the other side
+and implement positive coefficients by repetition. We must test
+equality of the sums of two fixed-length lists of monomials. Each
+monomial value is in $D$, and its evaluation can be expressed via
+$M$ with internal intermediate variables. The element $1$ is the
+unique multiplicative idempotent.
+
+Within either list, replace equal entries $t,t$ by $w$ with
+$A(t,t,w)$. The replacement exists and preserves the sum.
+At each step use a finite disjunction over the possible pairs of
+positions. The total number of steps is bounded by the initial
+lengths. Once each list has distinct entries, uniqueness of binary
+expansion says that the sums agree exactly when the lists agree
+as sets. This last condition is a finite Boolean combination of
+equalities. An empty list represents zero and needs no element $0$
+of the structure. Substitution into the bounded formula completes
+the parameter-free case.
+
+For a polynomial $\sum_i a_i m_i$ with complex coefficients, choose
+a basis $(b_j)$ of their rational span. Write $a_i=\sum_j q_{ij}b_j$
+with $q_{ij}\in\Q$. Since each monomial takes rational values on $D$,
+\[
+ \sum_i a_i m_i(\mathbf x)=0
+ \quad\Longleftrightarrow\quad
+ \sum_i q_{ij}m_i(\mathbf x)=0\quad\text{for every }j .
+\]
+Clearing denominators gives integer coefficients in each equation.
+No basis element appears in the resulting formula.
+\end{proof}
+
+\section{From polynomials to finite lists of ratios}\label{sec:ratios}
+
+For a general $D$ we replace binary carries by a comparison of
+ratios of monomials. We first show how to express statements about
+fractions in the two graphs.
+
+The structure $\mathcal G=(G,\cdot,D,S)$ is
+interpretable without parameters in $D_{\rm gr}$. Represent a fraction
+by $(a,b)\in D^2$ and identify $(a,b)$ with $(c,d)$ when $ad=bc$.
+Multiplication is componentwise, and the predicate for $D$ holds
+on the classes with a representative of denominator $1$. For two
+fractions the test for $S$ is $ad+bc=bd$, expressible with the two
+graphs inside $D$. Conversely $a+b=c$ on $D$ is equivalent to
+$S(a/c,b/c)$. Thus formulas pass between the two descriptions using
+pairs of representatives. In particular, if $\mathcal C(D)$ holds,
+every parameter-free ambient definable subset of $G^n$ is definable
+without parameters in $\mathcal G$. Indeed, we pull back the
+relation to $D^{2n}$, apply $\mathcal C(D)$, then quantify a choice
+of representatives for the resulting formula. No choice of canonical
+representatives is required. We may also interpret $U$, $P$ and $P_+$.
+
+We use the following consequence of Evertse, Schlickewei and
+Schmidt \cite[Theorem~1.1]{ESS}. For $a_1,\ldots,a_k\in\C^\times$,
+the solutions in $G^k$ of
+\[
+ \sum_{i=1}^k a_i x_i=1
+\]
+with no vanishing nonempty subsum on the left form a finite set.
+Indeed $G^k$ is of finite rank and the field has characteristic zero.
+For $k=1$ finiteness is immediate. In particular $S$ is finite.
+
+For nonzero coefficients $a_i$, take a block $I$ of at least
+two indices and $j\in I$. With $J=I\setminus\{j\}$, let $R_{I,j}$
+be the finite set of all $\mathbf y\in G^J$ satisfying
+\begin{equation}\label{eq:list}
+ \sum_{i\in J}(-a_i/a_j)y_i=1,\qquad
+ \sum_{i\in F}a_i y_i\ne0\quad(\varnothing\ne F\subseteq J).
+\end{equation}
+The relevance of these lists is that a minimal zero subsum gives
+a solution of \eqref{eq:list} after division by one term.
+
+\begin{lem}\label{lem:ratios}
+For a fixed list of nonzero complex coefficients $a_i$ and monomials
+$m_i$, the equation $\sum_i a_i m_i(\mathbf x)=0$ on $G^n$ is
+equivalent to a finite disjunction of conjunctions of tests
+$m_i(\mathbf x)/m_j(\mathbf x)=g$ with $g\in G$.
+The constants can be taken from the coordinates of the tuples in $R_{I,j}$.
+\end{lem}
+\begin{proof}
+A zero sum decomposes into disjoint minimal nonempty zero subsums
+by repeatedly removing a minimal one. Every block has at least two
+terms. For each such partition we choose one $j$ in each block $I$.
+Dividing the equality for $I$ by $-a_jm_j$ gives
+\[
+ (m_i/m_j)_{i\in I\setminus\{j\}}\in R_{I,j}.
+\]
+Indeed, no nonempty subsum on the left of \eqref{eq:list} vanishes.
+Membership is a disjunction over \emph{whole} tuples, since the
+ratios must satisfy the equation simultaneously. Conversely, if
+all these membership tests hold for a partition, then the sum over
+each block is zero.
+An empty sum uses the empty partition.
+\end{proof}
+
+Lemmas~\ref{lem:bounded} and~\ref{lem:ratios} show that
+all traces with complex parameters can be defined using any chosen
+finite generating tuple of $D$ as internal parameters. Every $g\in G$
+is a group word in this tuple. For parameter-free traces it remains
+to understand which constants can be removed.

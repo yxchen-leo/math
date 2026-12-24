@@ -1,0 +1,157 @@
+\section{Four levels and local clocks in dimensions two and four}\label{sec:fourlevels}
+
+Write $u_d,c_d,v_d$ for the three speeds in Section~\ref{sec:speedcomparison}. This note establishes
+\[
+ c_2\ge u_1\ge \frac{2004784958}{10^9},\qquad
+ u_2\ge\frac{10^{11}}{36752091066},\qquad
+ v_2\le\frac{173/50}{\log(52/25)}.
+\]
+In particular $v_2<u_2+c_2$. The two subsequential occupation limits, from flat initial data and from unit slope in the first coordinate, therefore differ. Each is an invariant probability measure on the pinned height configurations of the question.
+
+The proof uses finite integer inequalities. All numerical inputs below are fixed. The iterations select functions on finite sets. Correctness follows from the inequalities checked for those functions and needs no assumption about convergence of an iteration.
+
+\subsection{A larger cyclic projection}\label{sec:fourlevels:1}
+
+Use the construction for the flat process in Section~\ref{sec:speedbounds} with 14 residue classes. Keep one representative per occupied class and discard representatives more than four below the largest score. Ignoring a ring or discarding an available route preserves a lower bound. At the next retained ring the clocks at distinct representatives have independent rate-one futures, including when an old location is used again.
+
+The digits in \texttt{cycle14.c} are 0 for an empty position and $1,2,3,4,5$ for relative scores $-4,-3,-2,-1,0$. The rotation and reflection giving the largest base-eight integer represent the orbit. For a ring at position $i$ increment that score and offer its previous score to each neighbor. Record the gain $r_i$ in the tracked maximum, subtract it from every occupied score, and discard the low scores. Empty positions give null transitions. Starting from a singleton, the program exhausts the reachable orbits. Each of the 511,958 states has all its successors in the table.
+
+With $Q=10^9$ and $p_0=0$ the program constructs
+\[
+ p_{a+1}(s)=\left\lfloor\frac{\sum_{i=1}^{14}(Q r_i+p_a(s_i))}{14}\right\rfloor.
+\]
+In the 240th pass, before rounding, the minimum over all states of
+$\sum_i(Q r_i+p_{239}(s_i)-p_{239}(s))$ is 2004784958. Thus the tracked maximum plus the bounded function $p_{239}/Q$ has drift at least the indicated bound. Integrate the drift and divide by time. Since the tracked maximum never exceeds the genuine maximum, this proves the assertion for $u_1$.
+
+\subsection{Fourth level in the lower comparison}\label{sec:fourlevels:2}
+
+We retain the three-level calculation of Section~\ref{sec:crossedges}, including its two corrections for missing internal edges. The following details specify the changes and how to verify them using \texttt{four\_levels.c}. Use the same Section~\ref{sec:refinedlayers} and code (\texttt{grid\_bounds.h}).
+
+Suppose the certified score is $h$. Use nested marked sets $A\subseteq B\subseteq C\subseteq D$, with guaranteed scores $h,h-1,h-2,h-3$ or higher. The closed neighborhood of $A$ is contained in $B$. The first set has exactly $k\le K$ sites. Clip the next three counts at $L,M,R$ to obtain $l,m,r$, so $k\le l\le m\le r$. We may forget sites or use a subset as witnesses as long as these conditions hold. After the first ring at the origin we may set $A=\{0\}$ and take $B=C=D$ to be its closed neighborhood.
+
+At a ring in $A$ raise $h$ by one, mark the ringing site $x$ as the new singleton and take the old $A$ together with all neighbors of $x$ as the new second set. Take the old $B,C$ as the new third and fourth sets. The new counts are $(1,n+k-\deg_A(x),l,m)$, where $n=2d$. Indeed $n+k<L$, $L<M<R$, and excess sites may be discarded down to the indicated counts. At $k=K$ wait for such a ring. Otherwise apply the following rules.
+
+\begin{itemize}
+\item A ring at $x\in B\setminus A$ adds $x$ to $A$ and its neighbors to $B$. If $l<L$, this grows $l$ by $n-\deg_B(x)$ before clipping. The old score is broadcast, so $C$ can also gain $n-\deg_C(x)$ sites. We sometimes ignore this second gain. At $l=L$ use only $L-k$ such clocks and keep $l=L$.
+\item When $l<L$ and $m>l$, use $m-l$ sites of $C\setminus B$ from a size-$m$ witness containing $B$. A ring raises $l$ by one and grows $m$ by $n-\deg_C(x)$ before clipping. Here $C$ in a degree denotes the chosen witness.
+\item When $l<L,\ m<M,\ r>m$, use $r-m$ sites of $D\setminus C$ from a size-$r$ witness containing $C$. A ring at such a site adds it to $C$ and broadcasts its old score to its neighbors. Thus $m$ increases by one and $r$ grows by $n-\deg_D(x)$ before clipping.
+\end{itemize}
+
+In any of these transitions raise deeper counts as needed to maintain nesting. If the second count is saturated we can retain all the necessary neighbors, even if there are more than $L$ sites. Whenever a degree of a clipped set is needed the preceding set has unsaturated count, so an exact witness containing that preceding set exists. The state may be updated using only the certificates. Unused clocks cannot invalidate any lower bound on the actual scores. The total retained rate is bounded.
+
+Let $e(X)$ count the internal degree sum of a set and $E_d(j,k)$ be the grid upper bound for a $j$-point set with $k$ interior sites. Put $e_j=E_d(j,0)$. At a fourth-group transition, put $U=D\setminus C$, $b=r-m$ and $T=E_d(r,k)-2nk+e_k$. The edges incident to $A$ give $e(C)\ge2nk-e_k$. Thus
+\[
+ \sum_{x\in U}\deg_D(x)=\frac{e(D)-e(C)+e(U)}2
+ \le\min\{nb,T,\lfloor(T+e_b)/2\rfloor\}.
+\]
+For the middle bound, the cross edges from $U$ to $C$ occur twice in $e(D)-e(C)$ and once in the sum.
+
+For clarity, the computed cost at a state is
+\[
+ V=F_k(l,m,r)-P_k(l,m,r)(e_k-e(A))
+   -W_k(l,m,r)(E_d(l,k)-e(B)).
+\]
+The last term is omitted at $l=L$ and $W=0$ there. In each fixed $k$-slice the arrays are filled in decreasing order of $l,m,r$. The raw value $F$ is raised if needed to be nonincreasing in all three counts. Every extension to unordered or oversized indices means evaluating at the clipped counts with nesting restored. The correction coefficients are kept at the calculated values for the real state. Increasing $F$ preserves a lower bound on the available drift in that row. The routine \texttt{copy} extends all three arrays at the saturation and nesting boundaries.
+
+The reset term uses a bias table $b_0(l',l,m)$ with the new three counts. Use the reset chord in Section~\ref{sec:refinedlayers} at fixed $l,m$. The reset top deficit vanishes and ignoring the second correction on reset is safe. For second-group events and third-group events all bounds from Section~\ref{sec:crossedges} apply with the current $r$ held fixed. This is valid even if an increase in $m$ would exceed $r$, because the arrays include the extension described above. In particular, \texttt{propagation} takes a common minimum over all possible second-layer child indices and all gains of 1 through $n$ in the third count. For a positive gain coefficient the minimum child credit for the top deficit includes this same range of changes. The \texttt{combine} calculation uses stride $R+n+1$ in the third count. When $m=l$ the third group is absent and we only use the second group chord.
+
+For the fourth group add the chord for the vector
+$F_k(l,m+1,r+i),\ 0\le i\le n$ with count $b$ and the degree bound just proved. The first two sets stay unchanged. Add $b$ times the least child $P$ and $b$ times the least child $W$ over that vector to the respective credits. Divide the total cost, which includes the unit time term, upward by the retained rate and divide both credits downward by the same rate. All these operations are on multiples of $10^{-11}$.
+
+To see the sign of the comparison, let the next state of clock $i$ be $s_i$ and let $g_i$ be 1 on a reset and 0 otherwise. Put
+\[
+ a=\max_{n+1\le j\le n+K,\ j\le b\le L,\ b\le c\le M}
+ (F_1(j,b,c)-b_0(j,b,c)).
+\]
+Each reset cost is at most its bias plus $a$. The row bounds give
+$\sum_i(a g_i+V(s)-V(s_i))\ge1$. The drift of $a h-V$ is at least one. Integrating and using boundedness of the cost proves $u_d\ge1/a$. The bias starts at zero and in later rounds uses the preceding singleton table with its value at $(n+1,n+1,n+1)$ subtracted. The verification uses all possible reset triples. In dimension two the parameters are $(K,L,M,R)=(16,40,68,114)$ and 14 rounds. The integer numerator for $a$ at scale $10^{11}$ is 36752091066.
+
+\subsection{Local information on competing clock histories}\label{sec:fourlevels:3}
+
+Work in the original deposition process with initial heights $h_0(x)=x_1$. At each update choose a maximizing predecessor with earliest attainment time, breaking remaining ties deterministically, as in Section~\ref{sec:threelayers}. Heights strictly increase at every ring of their own site. For a chronological ancestry $x_0,\ldots,x_m=0$ write $t_i$ for the ring at $x_i$ and $h_i$ for the height it attains. A stay gains one and a move gains zero. The last ring of the chosen predecessor before $t_i$ is at $t_{i-1}$, or that predecessor is read at time zero. Give the stay weight $q$, a move by $-e_1$ weight $q$, a move by $e_1$ weight $q^{-1}$ and the other moves weight one. Their product is $q^{h_t(0)}$. Here $q=52/25$.
+
+At each gap before a prescribed ring at $x_i$ use coordinates centered at $x_i$ and heights measured relative to $h_i$. Retain lower bounds on the heights in the radius-three ball for the lattice distance. Each stored value is in $\{-\infty,-1,0,1\}$ with codes $0,1,2,3$ in that order. Unknown means $-\infty$. A site outside the ball always has unknown value. Let $a$ denote the configuration of lower bounds in these coordinates.
+
+\textbf{Inside one gap.} A ring of the center before the prescribed ring is impossible. It could copy the predecessor at that earlier time and then increase by one at the prescribed ring. In the case of a stay it would have two increments instead of one. For each noncentral site $z$ in the ball, an additional ring allows the lower bound
+\[
+ b=\max\bigl(a_z+1,\max_{y\sim z}a_y\bigr).
+\]
+If $z$ is a neighbor of the center and $b>0$, the prescribed ring would produce a strictly larger value, so kill that history. Otherwise cap $b$ at 1. We may use this update, weaken its result or ignore the event. The codes of all neighbors of the center remain at most 2.
+
+\textbf{Changing the center.} Just before the prescribed ring, the state bounds all values at time $t_i^-$. The ring sets the central relative height to zero. Consider a proposed move to a neighbor $b$ at the next prescribed ring. The following two tests must hold in the old coordinates before that central value is replaced.
+\[
+ a_b<-1,\qquad a_z<0 \quad(z\sim b,\ z\ne0).
+\]
+Indeed, if the first fails, a stay at $b$ would give at least $h_i$. If the second fails, the other predecessor would supply at least $h_i$. In either case the value used was available before $t_i$, whereas our selected predecessor first obtained $h_i$ at $t_i$. Intervening rings would only make the competitor strictly better. There is no such test for a stay. Translate to the new center and subtract one from all values for a stay. Values below $-1$ are dropped. The next gap thus starts with lower bounds valid at the previous ring, including the old center as a known predecessor. This argument begins after the first prescribed ring so there is no ambiguity between two attainment times equal to zero.
+
+\textbf{Restriction to a finite list.} \texttt{near\_clocks.c} selects 350,000 configurations including the unknown configuration. It uses only symmetries preserving the oriented first axis. In dimension two these are the identity and reflection of the second coordinate. We may replace each proposed configuration by any member of the list whose bounds are coordinatewise smaller after such a symmetry. The procedure \texttt{smaller} checks this condition for every translated state and every retained update. The priority queue, the choice of which entries to discard, and the initial approximation to the vector affect efficiency only. The projected rules are valid conditional on the entire previous trajectory. The current orientation of the frame merely permutes the rate-one clocks and the move choices of equal weight.
+
+For state $s$ let $k_s$ be the number of additional sites whose clocks kill the term or cause a retained change, counting the nontrivial optional updates as well. The forbidden clock at the center counts separately. For each such site surviving the update let $s_z$ be the weaker state selected. For an optional update we may choose between that state and the old state. Let $s_b$ be the projected new state for an allowed next step $b$, including the stay, and $w_b$ its weight. Use $\lambda=173/50$. The finite check proves that there is a strictly positive integer vector $A$ such that for every row
+\[
+ \sum_{z\ {\rm surviving}} A(s_z)
+ +\sum_{b\ {\rm allowed}} w_b A(s_b)
+ < (\lambda+1+k_s) A(s).
+\]
+For the optional updates select the smaller of the two vector entries. Killing events contribute nothing on the left. One can count a retained optional event even when the old state is selected, since this adds the same quantity on both sides. In the program, weight-one transverse steps from the second sum are stored alongside the first sum. They are counted exactly once overall. The variable names \texttt{keep}, \texttt{aa}, \texttt{zz} hold the stay and the two axial choices. A zero destination is the missing term with value zero.
+
+In the integer calculation $B=1000$, $p_a=q_a=2080$ and $l_a=3460$. Multiplying the displayed inequality by $B p_a$ gives integer weights $q_a p_a,p_a^2,B^2$ on the stay and the two axial terms. The right side becomes $(l_a+B(1+k_s))p_a A(s)$. The vector is proposed using floating point and then rounded at scale $10^{12}$. Only the integer comparisons are used. All rows pass with positive surplus. The value of the trial vector and the number of iterations are immaterial once these strict inequalities have been checked.
+
+\textbf{Integration.} For a fixed word its endpoint fixes every spatial site. By the Poisson factorial moment formula the proposed ordered rings have unit intensity on their time simplex. Remaining rings form the original independent Poisson fields. Equivalently insert the proposed rings and integrate over all the extra clocks. The first gap can be left unconstrained and the first prescribed ring can start the machine with all bounds unknown just before that ring. There are finitely many first letters and finitely many first choices of the next step. During each following gap integrate until either an effective extra clock or the prescribed ring. At a state $s$ each effective option has Laplace integral
+\[
+ \int_0^\infty e^{-(\lambda+1+k_s)t}\,dt
+ =\frac{1}{\lambda+1+k_s}.
+\]
+Here $1+k_s$ counts the silent center and all effective extra clocks. The prescribed ring itself has intensity one at its integration variable. Ineffective rings integrate out by independence. After any effective extra clock, restart at its new state. After any prescribed ring, either terminate, or move through one of the allowed steps with its weight. The rules use only the prefix and the proposed next letter. Thus summing the weights does not rely on independence of overlapping spatial balls. The same spatial site may recur, but the time intervals are disjoint.
+
+Let $T$ be this nonnegative matrix of continuing options with the displayed denominators. The integer inequalities give $TA\le\eta A$ for some $\eta<1$ because the state set is finite. The terminal contribution at any state is bounded by $1/(\lambda+1+k_s)$ times $1/\lambda$ from the unrestricted time after the final ring. It is dominated by a constant times $A$. Summing the geometric series bounds the integral over all legal ancestries, including every actual canonical ancestry. Words of lengths zero and one separately give finite terms. Hence
+\[
+ \int_0^\infty e^{-\lambda t}\mathbb E q^{h_t(0)}\,dt<\infty .
+\]
+The integrand before the Laplace factor is nondecreasing in time. Integrating over $[t,t+1]$ and using Jensen now gives $v_2\le\lambda/\log q$.
+
+\subsection{Final comparison and reproduction}\label{sec:fourlevels:4}
+
+The finite lower bound
+\[
+ \log(52/25)>2\sum_{j=0}^{6}\frac{(27/77)^{2j+1}}{2j+1}
+\]
+comes from the positive Taylor series of the inverse hyperbolic tangent. The product of this bound with the sum of the two rational lower bounds in this note exceeds $173/50$ by more than $9/10000$. This is the strict comparison required in Section~\ref{sec:speedcomparison:2}.
+
+From \texttt{computations} use a C99 compiler with 128-bit integers and trailing-zero intrinsics, such as GCC or Clang, and Python 3. No network or nonstandard Python packages are needed.
+
+\begin{verbatim}
+python verify_two.py
+\end{verbatim}
+
+The script compiles in a temporary directory and enables signed-overflow traps. In \texttt{cycle14.c} the largest packed word has 42 bits. In \texttt{four\_levels.c} the scale is $10^{11}$, the counts are at most 114, the degree sum bounds are at most 456 and the successive inner bounds differ by at most 8 in the calls to \texttt{combine}. The stored values and both credit arrays have absolute value at most the scale. The products in the chord and affine estimates are below $10^{17}$ in magnitude. In \texttt{near\_clocks.c} the packed field uses 50 bits and projection comparisons are exact. The vector entries are checked below $10^{17}$. After clearing denominators the row sums are below $10^{27}$. Priority arithmetic has no role in the proof of the inequalities. The computable comparison and the probability argument are both necessary. The verification here is by integer arithmetic.
+
+
+\subsection{Dimension four}\label{sec:fourlevels:5}
+
+The same two comparisons at different parameters give
+\[
+ u_3\ge \frac{10^{11}}{28327148457},\qquad
+ u_4\ge \frac{10^{11}}{23326996046},\qquad
+ v_4\le\frac{1236/125}{\log(71/20)}.
+\]
+In Section~\ref{sec:fourlevels:2} use the following parameters for the two lower estimates.
+\[
+\begin{array}{c@{\qquad}cccc@{\qquad}r}
+ d&K&L&M&R&\text{iterations}\\
+ 3&24&85&154&253&11\\
+ 4&26&114&193&280&6
+\end{array}
+\]
+ The routines \texttt{three\_drift.c} and \texttt{new\_four.c} evaluate 179,334,210 and 147,115,806 rows, respectively, counting each iteration. All transition degrees are at most eight and all counts are at most 280. Degree sums are at most 2240. The changes of the interior-site bounds in \texttt{combine} are between zero and 16 as checked by the program. The scaled entries have magnitude at most $10^{11}$, so the products and sums in the chord and affine estimates have magnitude below $10^{17}$.
+
+For Section~\ref{sec:fourlevels:3} take $d=4$, $q=71/20$, $\lambda=1236/125$. Keep only the ball of radius \textbf{two}. It has 40 sites besides the center. The 48 signed permutations of the last three axes preserve all step weights. Use the list of 120,000 states from \texttt{far\_clocks.c} and set $q_a=p_a=3550$, $l_a=9888$. The stored heights occupy 82 bits. The same row test, using signed 128-bit integers, succeeds on every state. The integer surplus at the smallest row margin in the local run was 2261470823091500. Different floating-point implementations may choose different trial vectors. Only the strict tests are used.
+
+In this case $c_4\ge u_3$. Setting $x=51/91$, the rational comparison is
+\[
+ \left(\frac{10^{11}}{28327148457}+\frac{10^{11}}{23326996046}\right)
+ \cdot 2\sum_{j=0}^{16}\frac{x^{2j+1}}{2j+1}
+ -\frac{1236}{125}>\frac{158}{10000}.
+\]
+Since $x=(q-1)/(q+1)$, this proves $v_4<u_4+c_4$ and separates the two occupation limits in dimension four. The lower bound for $u_3$ alone does not establish separation in dimension three.
+
+Run \texttt{python verify\_four.py} in \texttt{computations/}. The compiler requirements are given in Section~\ref{sec:fourlevels:4}.

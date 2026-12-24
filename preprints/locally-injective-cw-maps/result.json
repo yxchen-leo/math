@@ -1,0 +1,31 @@
+{
+  "slug": "locally-injective-cw-maps",
+  "title": "A single possible multiple value for locally injective maps of countable CW complexes",
+  "short_title": "One multiple value on CW complexes",
+  "area": "Topology",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Every countable CW complex of finite dimension n admits a locally injective continuous map into ℝ^(2n) whose only possible identifications are the chosen centers of its top cells. These centers share a single image.",
+  "summary_zh": "对任意有限维可数 CW 复形，设其维数为 n，可构造到 2n 维欧氏空间的连续局部单射。仅最高维胞腔的指定中心可能重合，它们有同一个像。",
+  "coverage": "有限复形是原题范围。可数版本允许一般连续粘贴映射，正文说明各维数的处理方法。",
+  "references": {
+    "problem": "MO 413326",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "7de46ea4f8b6e1fc7386a8cfc8b680ce86acc695",
+        "branch": "codex/research-mo-413326"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/locally-injective-cw-maps/paper.pdf",
+    "local_source": "preprints/locally-injective-cw-maps/tex/main.tex",
+    "pages": 6,
+    "paper_sha256": "6b9ac578d42234d9a937437938c07a449392140a2491c4ae0239dfe0a3d762c4",
+    "materials": "preprints/locally-injective-cw-maps/materials.json"
+  }
+}

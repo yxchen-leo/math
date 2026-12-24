@@ -1,0 +1,60 @@
+\section{Moving the triangle}\label{sec:boxes}
+A box has coordinates $s\in[s_0,s_1]$, $t\in[t_0,t_1]$ and
+$y\in[y_0,y_1]$ subject to \eqref{eq:frame}. We first give two tests
+which need only the endpoints of these intervals.
+
+\subsection{One node on each side}
+Choose $s_1<l<y_0\le y_1<r<t_0$ and $c=(y_0+y_1)/2$.
+For each $\eta=y_0,y_1$ choose a positive $e$, and set
+\[
+ u=\frac{m_0r-m_1-e(r-\eta)}{r-l},\qquad v=m_0-u-e.
+\]
+These weights solve the two moment equations. Check $u,v\ge0$
+and $H_\sg(b)\ge0$ for $0\le b\le1$ and both signs using
+\eqref{eq:row}. Containment of the triangle gives
+\[
+ F(l)\ge\log\frac{l-s}{y-s},\qquad
+ F(r)\ge\log\frac{t-r}{t-y},\qquad F(y)\ge0 .
+\]
+Concavity gives $F(c)+(y-c)F'(c)\ge0$. Taking tangents to the logarithms
+of the denominators at $y=c$ and inserting in \eqref{eq:score} gives
+\begin{align}
+ G&\ge E_\eta(s,t)+(\eta-y)
+       \left(eF'(c)+\frac{u}{c-s}-\frac{v}{t-c}\right),\label{eq:rate}\\
+ E_\eta(s,t)&=B+m_0\log\frac{2W}{t-s}
+ +u\left(\log\frac{l-s}{c-s}-\frac{\eta-c}{c-s}\right)\notag\\
+ &\hspace{40mm}+v\left(\log\frac{t-r}{t-c}+\frac{\eta-c}{t-c}\right).
+ \notag
+\end{align}
+For the rule at $\eta=y_i$ let
+\[
+ D_i=F'(c)+\frac{u_i}{e_i(c-s)}-\frac{v_i}{e_i(t-c)}
+ \qquad(i=0,1).
+\]
+Require $u_0/e_0\le u_1/e_1$ and $v_0/e_0\ge v_1/e_1$.
+Then $D_0\le D_1$. Choose $i=0$ if $D_0\le0$ and $i=1$ otherwise.
+In both cases $(y_i-y)e_iD_i\ge0$ in \eqref{eq:rate}.
+
+It suffices to test $E_\eta$ for each rule at the four corners. Indeed
+\[
+ (t-s)\partial_s E_\eta=m_0-u\frac{t-s}{(c-s)^2}
+       \left(\eta-l+\frac{(c-l)^2}{l-s}\right)
+\]
+is nonincreasing in $s$ since both positive factors after $u$ are
+increasing. Thus the minimum occurs at an endpoint. Reflection gives
+the same conclusion in $t$ with $s$ fixed.
+
+\subsection{Two nodes to the left}
+For boxes with $y\ge3/5$ we can take $s_1<l<r\le y_0$, $e=0$,
+$c=\eta=y_0$. Both nodes must be interior to $(-1,1)$, as must $c$.
+Solve the two moment equations with $e=0$ and check
+$u,v\ge0$ and $H_\sg\ge0$ on $[0,1]$ for both signs.
+There is only one rule, so no comparison of mass ratios is needed.
+The left edge of the triangle alone gives
+\begin{equation}\label{eq:twoleft}
+ G\ge B+m_0\log\frac{2W}{t_1-s_0}
+        +u\log\frac{l-s_1}{y_1-s_1}
+        +v\log\frac{r-s_1}{y_1-s_1}.
+\end{equation}
+Here $(l-s)/(y-s)$ decreases with $s$ and with $y$, and likewise for
+$r$. This test includes $y=t$.

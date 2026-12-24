@@ -1,0 +1,1184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A coefficient inequality for finite-cover Bethe permanents
+  description: For finite-cover Bethe permanents we quantify the loss from exchanging one cell between two
+    copies of a matrix. An earlier coefficient inequality by yukiiqwq245 then gives a strict gap in every
+    order, with equality precisely at scaled permutations. A separate argument by counting proves the sharp
+    comparison when all but one row or all but one column have at most two positive entries. The paper also
+    gives a proof by real stability through order four and above an explicit threshold.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: A coefficient inequality for finite-cover Bethe permanents
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/constant-margin-matrix-inequality/blob/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5/output/pdf/ConstantMarginInequality.pdf
+  type: paper
+  relationship: formalizes
+  location: Sections 1, 2, 4–10. See docs/theorem-map.md and the separate all-order proof in docs/lean-bridge.md.
+  note: The manuscript is excluded from the software license.
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05A20
+  - 05C70
+  - 15A15
+  - 60C05
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition. The
+      separate reproduction of the earlier theorem uses Lean 4.33.1.
+  notes: Extensive AI assistance in derivation, implementation, checks and exposition. See docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 and 22 December revisions, formal proofs and verification.
+    Earlier credits refer to the corresponding editions.
+status:
+  scope: In Lean 4.35.0 the proof covers a sharp product inequality, the full equality criterion with one
+    unrestricted row or column and all other rows or columns of support size at most two, and an exact loss
+    identity and quantitative lower bound for switching a mixed cell in any order. The resulting general
+    gap theorem in this project takes the weak comparison in doubled order as input. The project also checks
+    the normalization, orders one and two, the transfer to numerical matrices, convergence under explicit
+    hypotheses and several scalar estimates. The independent statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: MatchingSlot.contract
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatchingSlot.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: ForestCharge.component
+    file: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: ForestCharge.residual
+    file: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: ForestCharge.four_rows
+    file: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: ForestCharge.curvature
+    file: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CoverMass.profile
+    file: lean/Math/LinearAlgebra/ConstantMargins/CoverMass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: TailLimit.log_limit
+    file: lean/Math/LinearAlgebra/ConstantMargins/TailLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.positiveDenom
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.symmetric
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.profileSum
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.comparison
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.unique_matrix
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.expansion
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.pointwise
+    file: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.perm_equality
+    file: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.totalTwo
+    file: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.orderTwo
+    file: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.smallOrders
+    file: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.numericalSmall
+    file: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.decompose
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.zero_eval
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.evaluated_sharp
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.sharpSmall
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.evaluated_small
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.scaled_coeff
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.matching_bound
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.positive_iff
+    file: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.from_coefficients
+    file: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.limit_small
+    file: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.from_limsup
+    file: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Tilt.product_ceiling
+    file: lean/Math/LinearAlgebra/ConstantMargins/TiltProduct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Tilt.complement_product
+    file: lean/Math/LinearAlgebra/ConstantMargins/TiltComplement.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Tilt.one_exception
+    file: lean/Math/LinearAlgebra/ConstantMargins/TiltOne.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Tilt.one_column
+    file: lean/Math/LinearAlgebra/ConstantMargins/TiltTranspose.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Tilt.numerical
+    file: lean/Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Tilt.limit
+    file: lean/Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Cross.cell_values
+    file: lean/Math/LinearAlgebra/ConstantMargins/CrossRange.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Cross.loss_exact
+    file: lean/Math/LinearAlgebra/ConstantMargins/CrossLoss.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Cross.normalized_gap
+    file: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Cross.gap_of_double
+    file: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Cross.equality_of_double
+    file: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: Margin.Cross.evaluation_of_double
+    file: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: The original rational question and its catalogue version have the same domain. In lean/ the
+    gap for general supports is conditional on a doubled-order comparison. The separate Lean 4.33.1 build
+    in scripts/prior/ supplies it from the earlier HKV.coefficientwise theorem by yukiiqwq245. That build
+    checks the gap and equality cases in all orders, the expected lift interpretation and convergence to
+    the infimum of every positive tail. Its external dependency is outside the 4.35.0 comparison. The independent
+    higher-order stability proof, the finite enumerations and the identification with the variational Bethe
+    permanent remain outside Lean.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/ConstantMargins.lean
+  solution: lean/Math/LinearAlgebra/ConstantMargins/Main.lean
+  comparator: lean/ComparatorChallenges/ConstantMargins.json
+  statements:
+  - source: Lemma 2.2. The capacity estimate from a scalar lower bound and AD ≤ BC, including zeros
+    lean: MatchingSlot.contract
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatchingSlot.lean
+    status: proved
+  - source: Lemma 4.1. Sum of 2x − x² on one component given size and mass bounds
+    lean: ForestCharge.component
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Equation (4.1) from the prefix bounds for decreasing weights with nonnegative final value
+    lean: ForestCharge.residual
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Equation (6.1) by summing the four omitted-row bounds
+    lean: ForestCharge.four_rows
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Section 6. Positivity of the final lower bound on the second derivative for r ≤ m, t > 0 and
+      l ≤ 7/10
+    lean: ForestCharge.curvature
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Equation (1.4) for one summand on a finite index type under the complementary bounds
+    lean: CoverMass.profile
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverMass.lean
+    status: proved
+  - source: Corollary 1.2. Limit of log P(n) divided by n, given the exponential lower bound and the product
+      comparison on a tail
+    lean: TailLimit.log_limit
+    module: lean/Math/LinearAlgebra/ConstantMargins/TailLimit.lean
+    status: proved
+  - source: Equation (1.1). Every denominator in an admissible summand is positive
+    lean: Margin.positiveDenom
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Complementation preserves the unnormalized sum in (1.1)
+    lean: Margin.symmetric
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Equation (1.4). The normalized rational sum equals convolution divided by the coefficient
+    lean: Margin.profileSum
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Equivalence of the unnormalized problem and comparison of the coefficients, using integer exponents
+    lean: Margin.comparison
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Each admissible matrix has exactly one bounded encoding
+    lean: Margin.unique_matrix
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Equation (1.4). Product of the two finite evaluations as a sum with convolution coefficients
+    lean: Margin.expansion
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Section 8. Product inequality at a nonnegative matrix from the rational bounds on its support
+    lean: Margin.pointwise
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Theorem 1.1. Equality for every scaled permutation in any order
+    lean: Margin.perm_equality
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Section 5. Exact order-two sum of one plus the minimum of M, N−M, b and N−b
+    lean: Margin.totalTwo
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Section 5. Order-two bound with equality exactly at b = 0 or b = N
+    lean: Margin.orderTwo
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Theorem 1.1(1). Rational catalogue inequality with the additional restriction k ≤ 2
+    lean: Margin.smallOrders
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Corollary 8.1. Numerical product inequality in orders one and two
+    lean: Margin.numericalSmall
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Section 7. Decomposition of an integer matrix of common margin n into n supported permutation
+      matrices
+    lean: Margin.decompose
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Section 8. All positive degrees vanish in the absence of a supported perfect matching
+    lean: Margin.zero_eval
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Corollary 8.1. Product comparison and its equality criterion from the sharp coefficient hypotheses
+      on the support
+    lean: Margin.evaluated_sharp
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Theorem 1.1(1). Sharp coefficient statement on the support for k = 1 or 2
+    lean: Margin.sharpSmall
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Corollary 8.1 with the equality criterion unconditionally for k = 1 or 2 and nonnegative matrices
+    lean: Margin.evaluated_small
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Section 8. Every scaled permutation has coefficient one
+    lean: Margin.scaled_coeff
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Section 8. Exponential lower bound from any one permutation in a nonnegative matrix
+    lean: Margin.matching_bound
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: At any positive margin the evaluation at a nonnegative matrix is positive exactly when there
+      is a supported perfect matching
+    lean: Margin.positive_iff
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Corollary 1.2. Convergence to the infimum from index L given all supported comparisons with
+      both indices at least L
+    lean: Margin.from_coefficients
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    status: proved
+  - source: Corollary 1.2. Convergence to the infimum of any positive tail for nonnegative matrices in orders
+      one and two
+    lean: Margin.limit_small
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    status: proved
+  - source: Corollary 1.2. Convergence and every tail infimum from a global lower bound, eventual upper
+      boundedness and a limsup equal to that lower bound
+    lean: Margin.from_limsup
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    status: proved
+  - source: Lemma 9.1. Sharp product bound for unrestricted group counts and a one-sided cap.
+    lean: Margin.Tilt.product_ceiling
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltProduct.lean
+    status: proved
+  - source: Proposition 9.2. Sharp row-complement inequality, extending yuka30240, note 2762309.
+    lean: Margin.Tilt.complement_product
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltComplement.lean
+    status: proved
+  - source: Theorem 9.3. Original rational inequality and equality criterion with one arbitrary row.
+    lean: Margin.Tilt.one_exception
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltOne.lean
+    status: proved
+  - source: Theorem 9.3. The independent comparison and equality cases with one unrestricted column.
+    lean: Margin.Tilt.one_column
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltTranspose.lean
+    status: proved
+  - source: Section 9. Unconditional evaluation inequality and equality cases for one exceptional row.
+    lean: Margin.Tilt.numerical
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean
+    status: proved
+  - source: Section 9 and Corollary 1.2. Convergence of the rooted evaluations to the tail infimum on the
+      same supports.
+    lean: Margin.Tilt.limit
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean
+    status: proved
+  - source: Lemma 10.1. Exact range of the split at a single prescribed entry.
+    lean: Margin.Cross.cell_values
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossRange.lean
+    status: proved
+  - source: Equation (10.1). All mass lost by the switch comes from disagreeing pairs.
+    lean: Margin.Cross.loss_exact
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossLoss.lean
+    status: proved
+  - source: Equation (10.2). Quantified loss under a switch at any mixed entry.
+    lean: Margin.Cross.normalized_gap
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    status: proved
+  - source: Theorem 1.3. A doubled-order input implies a uniform positive gap in the squared ratio.
+    lean: Margin.Cross.gap_of_double
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    status: proved
+  - source: Theorem 1.3. All equality cases assuming the weak inequality in doubled order.
+    lean: Margin.Cross.equality_of_double
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    status: proved
+  - source: Section 10 and Corollary 8.1. Evaluation equality cases from the doubled-order bound, including
+      zero support.
+    lean: Margin.Cross.evaluation_of_double
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    status: proved
+  - source: Scalar determinant inequality after multiplication by nonnegative variables
+    lean: MatchingSlot.slotRayleigh
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatchingSlot.lean
+    status: proved
+  - source: Weighted quadratic inequality for complementary positive weights
+    lean: MatchingSlot.slotYoung
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatchingSlot.lean
+    status: proved
+  - source: Lemma 2.2. Positive test point when A, B and C are positive and AD ≤ BC
+    lean: MatchingSlot.witness
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatchingSlot.lean
+    status: proved
+  - source: Tangent estimate when the two vertex sets have equal size
+    lean: ForestCharge.square_sum
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Summation by parts for a decreasing sequence and nonnegative prefix sums
+    lean: ForestCharge.abel_bound
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Convert prefix dominance to weighted dominance
+    lean: ForestCharge.prefix_gain
+    module: lean/Math/LinearAlgebra/ConstantMargins/ForestCharge.lean
+    status: proved
+  - source: Rational factorial expression for a binomial coefficient
+    lean: CoverMass.choose_value
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverMass.lean
+    status: proved
+  - source: Quotient of factorials at a single position
+    lean: CoverMass.edge
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverMass.lean
+    status: proved
+  - source: Linear upper estimate from eventual subadditivity
+    lean: TailLimit.linear_bound
+    module: lean/Math/LinearAlgebra/ConstantMargins/TailLimit.lean
+    status: proved
+  - source: Convergence of a normalized eventually subadditive sequence with a lower bound
+    lean: TailLimit.tail_limit
+    module: lean/Math/LinearAlgebra/ConstantMargins/TailLimit.lean
+    status: proved
+  - source: The filter imposes exactly the margin and domination constraints
+    lean: Margin.legal_iff
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Each entry is bounded by the common margin
+    lean: Margin.bound
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: The entrywise difference has the complementary margin
+    lean: Margin.complement
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: The lower binomial index is bounded by the upper one at each position
+    lean: Margin.room
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Strict positivity of the factorial coefficient
+    lean: Margin.coeff_pos
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Specialize the single-summand identity to matrices
+    lean: Margin.ratio
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: The finite set of exponent matrices consists exactly of those with the prescribed margins
+    lean: Margin.mem_matrices
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Addition of exponent matrices adds the margins
+    lean: Margin.combine_mem
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Sum over pairs by the total matrix and the first summand
+    lean: Margin.regroup
+    module: lean/Math/LinearAlgebra/ConstantMargins/MatrixBridge.lean
+    status: proved
+  - source: Common margins of a scaled permutation
+    lean: Margin.scaled_mem
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Only one submatrix of the prescribed margin in a scaled permutation
+    lean: Margin.scaled_only
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Every matrix of order one and margin n is n times the identity
+    lean: Margin.one_scaled
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Section 5. Exact unnormalized value in order one
+    lean: Margin.one_eq
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: All four entries in order two in terms of the first
+    lean: Margin.entries_two
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Every admissible summand has weight one in order two
+    lean: Margin.weightTwo
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Number of admissible first entries in order two
+    lean: Margin.twoCount
+    module: lean/Math/LinearAlgebra/ConstantMargins/SmallOrders.lean
+    status: proved
+  - source: Hall inequality from the positive common margin
+    lean: Margin.hall
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: A matrix of positive margin supports a permutation
+    lean: Margin.has_match
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: A nonzero monomial uses only nonzero entries
+    lean: Margin.mono_ne
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Monomial at a scaled permutation as a power of the matching product
+    lean: Margin.mono_scaled
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: At positive margin a supported exponent matrix with only one available matching is a scaled
+      permutation
+    lean: Margin.scaled_of_unique
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: Equality of coefficients in the language of the rational sum
+    lean: Margin.coef_equal
+    module: lean/Math/LinearAlgebra/ConstantMargins/Support.lean
+    status: proved
+  - source: A lower bound attained in the limit is the infimum of each positive tail
+    lean: Margin.tail_inf
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    status: proved
+  - source: Rewrite the positive evaluation root using its logarithm
+    lean: Margin.degree_exp
+    module: lean/Math/LinearAlgebra/ConstantMargins/CoverLimit.lean
+    status: proved
+  - source: Section 10. Projection of a stitched pair recovers its two splits.
+    lean: Margin.Cross.proj_stitch
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossBoundary.lean
+    status: proved
+  - source: Section 10. Every admissible split on the cover is reconstructed by stitching.
+    lean: Margin.Cross.stitch_proj
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossBoundary.lean
+    status: proved
+  - source: Section 10. The outgoing sum at one row of a stitched pair.
+    lean: Margin.Cross.stitch_rows
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossBoundary.lean
+    status: proved
+  - source: Section 10. The incoming sum at one column of a stitched pair.
+    lean: Margin.Cross.stitch_cols
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossBoundary.lean
+    status: proved
+  - source: Section 10. Row sums and all but one column sum force the last column sum.
+    lean: Margin.Cross.restore_column
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossBoundary.lean
+    status: proved
+  - source: Section 10. Two projected splits have equal counts at the switched position.
+    lean: Margin.Cross.conserve
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossBoundary.lean
+    status: proved
+  - source: Section 10. The reference mass is positive for legal margins.
+    lean: Margin.Cross.ref_pos
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    status: proved
+  - source: Section 10. The reference value squares when the order doubles.
+    lean: Margin.Cross.ref_double
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    status: proved
+  - source: Section 10. Normalized mass equals the original ratio.
+    lean: Margin.Cross.ratio_total
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    status: proved
+  - source: Section 10. A scaled permutation has normalized mass one.
+    lean: Margin.Cross.Z_perm
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    status: proved
+  - source: Section 10. Strictness given the non-strict bound at just the switched table.
+    lean: Margin.Cross.strict_at_cell
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossDouble.lean
+    status: proved
+  - source: Section 10. Every non-permutation table of positive margin has a mixed entry.
+    lean: Margin.Cross.mixed
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    status: proved
+  - source: Section 10. Coefficient equality cases from a doubled-order bound.
+    lean: Margin.Cross.coefficient_of_double
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossEquality.lean
+    status: proved
+  - source: Section 10. Each admissible product has mass at least C to the power k.
+    lean: Margin.Cross.mass_floor
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossLoss.lean
+    status: proved
+  - source: Section 10. The two orientations of a disagreeing pair give a lower bound on the loss.
+    lean: Margin.Cross.two_terms
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossLoss.lean
+    status: proved
+  - source: Section 10. Switching a mixed entry loses at least twice the reference mass.
+    lean: Margin.Cross.switch_gap
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossLoss.lean
+    status: proved
+  - source: Section 10. The local mass of a blank slot equals one.
+    lean: Margin.Cross.blank
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Conversion between the product of local masses and the original summand.
+    lean: Margin.Cross.mass_eq
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Conversion between the sum of masses and the original total.
+    lean: Margin.Cross.W_eq
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Strict positivity of an admissible summand.
+    lean: Margin.Cross.mass_pos
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Nonnegativity of the total mass.
+    lean: Margin.Cross.W_nonneg
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Only the active sheet contributes to the product in a column pair.
+    lean: Margin.Cross.single_column
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Stitching two splits multiplies their masses.
+    lean: Margin.Cross.mass_join
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Exact agreement sum for the switched cover, following mariebks, note 2512019.
+    lean: Margin.Cross.crossed_sum
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. The square of the total as a sum over all ordered pairs.
+    lean: Margin.Cross.W_square
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossMass.lean
+    status: proved
+  - source: Section 10. Exact membership criterion for the reconstructed split.
+    lean: Margin.Cross.domains
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossPairs.lean
+    status: proved
+  - source: Section 10. Admissible lifted splits correspond to agreeing pairs.
+    lean: Margin.Cross.paired
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossPairs.lean
+    status: proved
+  - source: Section 10. The ordered pair is determined by the lifted split.
+    lean: Margin.Cross.stitch_inj
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossPairs.lean
+    status: proved
+  - source: Section 10. Every admissible lifted split has an agreeing preimage.
+    lean: Margin.Cross.stitch_onto
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossPairs.lean
+    status: proved
+  - source: Section 10. Selecting a fixed number of layers from a marked subset.
+    lean: Margin.Cross.sample
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossRange.lean
+    status: proved
+  - source: Section 10. Every value satisfying the two capacity constraints occurs.
+    lean: Margin.Cross.prescribed
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossRange.lean
+    status: proved
+  - source: Section 10. A mixed entry admits two distinct counts.
+    lean: Margin.Cross.two_values
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossRange.lean
+    status: proved
+  - source: Section 10. Switching the selected position twice restores the original sheet.
+    lean: Margin.Cross.wire_twice
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossSheets.lean
+    status: proved
+  - source: Section 10. Equivalent tests for the incoming and outgoing sheet labels.
+    lean: Margin.Cross.wire_eq
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossSheets.lean
+    status: proved
+  - source: Section 10. Entry of a table stitched across two sheets.
+    lean: Margin.Cross.stitch_at
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossSheets.lean
+    status: proved
+  - source: Section 10. Decomposing a sum over the double cover by base index.
+    lean: Margin.Cross.sum_labels
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossSheets.lean
+    status: proved
+  - source: Section 10. Decomposing a product by sheet.
+    lean: Margin.Cross.prod_labels
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossSheets.lean
+    status: proved
+  - source: Section 10. Switching the chosen position preserves the common margin.
+    lean: Margin.Cross.lift_margins
+    module: lean/Math/LinearAlgebra/ConstantMargins/CrossSheets.lean
+    status: proved
+  - source: Section 9. Each right endpoint belongs to the positive ray.
+    lean: Margin.Tilt.node_pos
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. Interpolation between adjacent right-endpoint grids.
+    lean: Margin.Tilt.interlace
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. The summation-by-parts estimate on one unit interval.
+    lean: Margin.Tilt.block_estimate
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. Comparison of the endpoint value with the discrete sum.
+    lean: Margin.Tilt.block_tail
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. An explicit lower bound for the improvement between consecutive grids.
+    lean: Margin.Tilt.improve
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. Monotonicity of right sums under one extra subdivision.
+    lean: Margin.Tilt.block_order
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. Strict improvement on the first interval at a positive first increment.
+    lean: Margin.Tilt.first_strict
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltBlock.lean
+    status: proved
+  - source: Section 9. Total number of complementary slots in a fixed row.
+    lean: Margin.Tilt.remainder_sum
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltComplement.lean
+    status: proved
+  - source: Section 9. Counting the possible draws of m out of n layers.
+    lean: Margin.Tilt.draws_card
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltCount.lean
+    status: proved
+  - source: Section 9. Cardinality of each draw.
+    lean: Margin.Tilt.draw_size
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltCount.lean
+    status: proved
+  - source: Section 9. A legal split exists for every allowed margin.
+    lean: Margin.Tilt.legal_nonempty
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltCount.lean
+    status: proved
+  - source: Section 9. One-row binomial product bounds the multiplicity of a split.
+    lean: Margin.Tilt.multiplicity
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltCount.lean
+    status: proved
+  - source: Section 9. The total of the row multiplicities is at least the number of draws.
+    lean: Margin.Tilt.total_choices
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltCount.lean
+    status: proved
+  - source: Section 9. Derivative of the tilted logarithmic increment.
+    lean: Margin.Tilt.gradient
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltKernel.lean
+    status: proved
+  - source: Section 9. Convexity of the increment after clipping below at zero.
+    lean: Margin.Tilt.convex
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltKernel.lean
+    status: proved
+  - source: Section 9. Strict decrease of the raw logarithmic increment.
+    lean: Margin.Tilt.strict_kernel
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltKernel.lean
+    status: proved
+  - source: Section 9. The clipped increment is nonincreasing.
+    lean: Margin.Tilt.decreasing
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltKernel.lean
+    status: proved
+  - source: Section 9. Strict decrease from any positive clipped value.
+    lean: Margin.Tilt.strict_clip
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltKernel.lean
+    status: proved
+  - source: Section 9. The logarithmic increment at a rational grid point.
+    lean: Margin.Tilt.kernel_at
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltKernel.lean
+    status: proved
+  - source: Section 9. The size of each group in a selection of permutation layers.
+    lean: Margin.Tilt.piece_size
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. Permutation decomposition expressed as a partition at each row.
+    lean: Margin.Tilt.layers
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. Selected entries are the group sizes without clipping.
+    lean: Margin.Tilt.pick_val
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. Any m selected layers have all margins equal to m.
+    lean: Margin.Tilt.pick_margins
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. Each selected group lies in the corresponding full group.
+    lean: Margin.Tilt.piece_le
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. Selected layers give an admissible split.
+    lean: Margin.Tilt.pick_legal
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. The selected set of layers can be recovered at any row.
+    lean: Margin.Tilt.recover
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltLayers.lean
+    status: proved
+  - source: Section 9. A contributing monomial inherits the one-exceptional-row support condition.
+    lean: Margin.Tilt.support_mono
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltNumerical.lean
+    status: proved
+  - source: Section 9. Strictness for a mixed exceptional row without any order restriction.
+    lean: Margin.Tilt.impure_strict
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltOne.lean
+    status: proved
+  - source: Section 9. Strictness away from scaled permutations in the one-exceptional-row class.
+    lean: Margin.Tilt.W_strict
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltOne.lean
+    status: proved
+  - source: Section 9. Coefficient inequality and equality criterion with one arbitrary row.
+    lean: Margin.Tilt.one_coefficient
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltOne.lean
+    status: proved
+  - source: Section 9. The chosen geometric tilt is positive.
+    lean: Margin.Tilt.tilt_pos
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. The chosen geometric tilt is less than one.
+    lean: Margin.Tilt.tilt_lt
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. All log increments through the mode are positive.
+    lean: Margin.Tilt.before
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. Every increment past the mode is negative.
+    lean: Margin.Tilt.after
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. Clipping is exact up through the unique mode.
+    lean: Margin.Tilt.at_mode
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. A clipped sum extending past the mode equals the value at that mode.
+    lean: Margin.Tilt.saturate
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. The selected count uniquely maximizes the tilted log coefficient.
+    lean: Margin.Tilt.unique_mode
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. Strict gain relative to every smaller positive grid size.
+    lean: Margin.Tilt.strong_average
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPeak.lean
+    status: proved
+  - source: Section 9. The supporting plane is strict inside the strip.
+    lean: Margin.Tilt.strict_middle
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPlane.lean
+    status: proved
+  - source: Section 9. The supporting plane touches the right boundary only at the prescribed mode.
+    lean: Margin.Tilt.strict_boundary
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPlane.lean
+    status: proved
+  - source: Section 9. The supporting plane touches the left boundary only at the origin.
+    lean: Margin.Tilt.strict_zero
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPlane.lean
+    status: proved
+  - source: Section 9. Strict separation away from the two contact points.
+    lean: Margin.Tilt.slack_strict
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPlane.lean
+    status: proved
+  - source: Section 9. Nonnegativity and exact zeros of the plane error.
+    lean: Margin.Tilt.slack_plane
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPlane.lean
+    status: proved
+  - source: Section 9. The product log gap equals the sum of the individual plane errors.
+    lean: Margin.Tilt.log_difference
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltProduct.lean
+    status: proved
+  - source: Section 9. A full entry exhausts its row.
+    lean: Margin.Tilt.pure_unique
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPure.lean
+    status: proved
+  - source: Section 9. Pure rows give a scaled permutation by Hall's theorem.
+    lean: Margin.Tilt.pure_scaled
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPure.lean
+    status: proved
+  - source: Section 9. A pure row has support of size at most two.
+    lean: Margin.Tilt.pure_support
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPure.lean
+    status: proved
+  - source: Section 9. Every row but the distinguished row cancels in the normalized weight.
+    lean: Margin.Tilt.mass_one_row
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPure.lean
+    status: proved
+  - source: Section 9. The reference mass is the scaled lower bound in the original units.
+    lean: Margin.Tilt.ref_value
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPure.lean
+    status: proved
+  - source: Section 9. Scaled permutation matrices attain the reference mass.
+    lean: Margin.Tilt.W_perm
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltPure.lean
+    status: proved
+  - source: Section 9. Positivity of one row product.
+    lean: Margin.Tilt.row_pos
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltRow.lean
+    status: proved
+  - source: Section 9. Clearing the complementary denominators in a row.
+    lean: Margin.Tilt.cancel_row
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltRow.lean
+    status: proved
+  - source: Section 9. A row product dominates C times the layer multiplicity, strictly on mixed rows.
+    lean: Margin.Tilt.row_comparison
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltRow.lean
+    status: proved
+  - source: Section 9. Entries off the positive support vanish.
+    lean: Margin.Tilt.off_zero
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltSparse.lean
+    status: proved
+  - source: Section 9. The support carries the full row margin.
+    lean: Margin.Tilt.active_margin
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltSparse.lean
+    status: proved
+  - source: Section 9. The support carries the full split margin.
+    lean: Margin.Tilt.active_split
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltSparse.lean
+    status: proved
+  - source: Section 9. The product may be restricted to the positive support.
+    lean: Margin.Tilt.active_row
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltSparse.lean
+    status: proved
+  - source: Section 9. Reciprocity of the two ratios on a two-entry row.
+    lean: Margin.Tilt.reciprocal
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltSparse.lean
+    status: proved
+  - source: Section 9. A row of support at most two contributes exactly C squared.
+    lean: Margin.Tilt.sparse_row
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltSparse.lean
+    status: proved
+  - source: Section 9. Transposition preserves admissible splits.
+    lean: Margin.Tilt.transpose_split
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltTranspose.lean
+    status: proved
+  - source: Section 9. The full weighted sum is invariant under transposition.
+    lean: Margin.Tilt.transpose_total
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltTranspose.lean
+    status: proved
+  - source: Section 9. A transposed scaled permutation uses the inverse permutation.
+    lean: Margin.Tilt.transpose_scaled
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltTranspose.lean
+    status: proved
+  - source: Section 9. The ratio of two adjacent binomial coefficients.
+    lean: Margin.Tilt.choose_ratio
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. One-step difference of the tilted log coefficient.
+    lean: Margin.Tilt.step
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. A finite logarithmic sum for the tilted coefficient.
+    lean: Margin.Tilt.value_eq
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. Enlarging a clipped window cannot lower its sum.
+    lean: Margin.Tilt.window_mono
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. The clipped window majorizes the original partial sum.
+    lean: Margin.Tilt.value_le
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. Partition into equal grids on consecutive unit intervals.
+    lean: Margin.Tilt.window_blocks
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. Normalized clipped sums at consecutive resolutions.
+    lean: Margin.Tilt.average_order
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. Strict comparison of averages at the last refinement.
+    lean: Margin.Tilt.average_strict
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Section 9. Normalized clipped sums at arbitrary ordered resolutions.
+    lean: Margin.Tilt.average_mono
+    module: lean/Math/LinearAlgebra/ConstantMargins/TiltWindow.lean
+    status: proved
+  - source: Theorem 1.1, independent higher-order proof
+    status: not-formalized
+    note: Sections 2–7 prove the conclusion by stability and exact calculations. The all-order derivation
+      of the same conclusion uses a different argument in Lean 4.33.1.
+  - source: Section 1, variational expression (1.5)
+    status: not-formalized
+    note: The coefficient formula and expected permutation-lift interpretation are checked in the separate
+      build. Identification with the variational formula uses the literature discussed in Section 8.
+  - source: Lemma 2.1 and (2.1), (2.2)
+    status: not-formalized
+    note: The sampling identity, the polarization argument on a forest and the capacity of the resulting
+      polynomial are on paper.
+  - source: Lemma 2.2 beyond the scalar implication
+    status: not-formalized
+    note: Preservation of real stability and the implication from stability to the determinant condition
+      are on paper. The scalar proof allows zero coefficients by perturbation.
+  - source: Lemma 3.1 and Propositions 3.2 and 3.3
+    status: not-formalized
+    note: The conditional expectation, rescaling, the two ways of matching positions and the bounds after
+      reserving an edge or row are on paper.
+  - source: Lemma 3.4
+    status: not-formalized
+    note: Binet’s formula, the estimate for the interpolated mass and the upper bound on g are used on paper.
+  - source: Lemma 4.1 beyond the scalar estimates
+    status: not-formalized
+    note: The greedy forest, its prefix ranks and the removal of negative weights are on paper. The Lean
+      summation lemma takes prefix dominance as a hypothesis.
+  - source: Lemma 4.2 and Theorem 1.1(2)
+    status: not-formalized
+    note: The probability bounds, the two cases according to the largest distance from 0 or 1, the tangent
+      argument for real D and the explicit cutoffs are on paper.
+  - source: Section 5 in order three
+    status: not-formalized
+    note: The graph choice, the four cases and strictness are on paper. Figure 1 illustrates the graph.
+      The small tests in check_three.py are supplemental.
+  - source: Lemma 6.1 and the reduction in Section 6
+    status: not-formalized
+    note: The Poisson and binomial comparison, the derivatives, and the grid and truncation argument are
+      on paper. The audited scalar inequalities are listed separately.
+  - source: Section 7 and Tables 1 and 2
+    status: not-formalized
+    note: Two separate Python implementations check the finite bounds and exceptional matrices with exact
+      arithmetic. The decomposition into permutations is proved in Lean. Enumeration and logarithm estimates
+      are outside Lean.
+  - source: Corollary 8.1, independent higher-order proof
+    status: not-formalized
+    note: The deduction from a sharp coefficient comparison is formalized. The separate all-order proof
+      uses the switch and the earlier theorem.
+  - source: Corollary 1.2 and (8.1), variational interpretation
+    status: not-formalized
+    note: The separate build proves convergence to the infimum of each positive tail. The alternative argument
+      using the Gurvits lower bound and the limsup formula and the identification with the Bethe permanent
+      are on paper.
+  - source: Section 8 on doubling
+    status: not-formalized
+    note: The grouped-summand counterexample is on paper and checked by check_recursions.py. Section 10
+      compares whole sums by switching one entry. It does not require a termwise comparison.
+acknowledgements: Navin K. posed the question. The catalogue statement is by @caprest. The result HKV.coefficientwise
+  by yukiiqwq245 precedes this alternative proof. The exchange argument builds on notes 2512019 and 2512496
+  by mariebks. The product inequality extends a comparison in note 2762309 by yuka30240. See docs/contributions.md
+  for references.
+related_formalizations:
+- id: https://github.com/yxchen-leo/constant-margin-matrix-inequality/tree/236b3531a4f0ab61c671c681ef1fe0ce85e42ba5
+  relationship: builds-on
+  note: The standalone development supplies the proofs for the comparison. The local collection reorganizes
+    imports and includes supplementary proofs. See notices/sources.json and docs/Supplements.md.

@@ -1,0 +1,28 @@
+{
+  "slug": "prime-powers-and-irrational-logarithms",
+  "title": "Prime powers with irrational logarithmic exponent",
+  "short_title": "Prime powers with irrational logarithmic exponent",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Using the stated logarithmic independence input, for distinct primes p and q and an integer n > 1, irrationality of t = log_q n implies transcendence of pᵗ.",
+  "summary_zh": "对不同素数 p、q 和整数 n > 1，若 t = log_q n 无理，则 pᵗ 超越，因而不可能为整数。",
+  "coverage": "证明使用所引对数代数无关性结果。区分原问题要求的非整数性与加强的超越性。",
+  "references": {
+    "problem": "MSE 1088563",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "224f957e3facb307887e517111af4c089e1282a5",
+        "branch": "codex/mse-1088563-prime-logarithm-transcendence"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/prime-powers-and-irrational-logarithms/notes/01.md",
+    "materials": "preprints/prime-powers-and-irrational-logarithms/materials.json"
+  }
+}

@@ -1,0 +1,91 @@
+\section{Practical multiples and square divisors}\label{sec:local}
+
+Write $\sigma(v)=\sum_{a\mid v}a$. We use the multiplication lemma
+of Margenstern \cite[Lemma 4]{ST}. If $v$ is practical, so is
+$vw$ for $1\le w\le \sigma(v)+1$.
+One way to see the lemma is that the sorted divisors of a practical
+number have no gap in their subset sums up to $\sigma(v)$.
+Indeed a first divisor greater than one plus the preceding sum
+would create a missing value below that divisor.
+To represent $a\le vw$, write $a=wt+r$ with $0\le r<w$.
+Represent $t\le v$ and $r\le\sigma(v)$ separately. Multiplying the
+divisors for $t$ by $w$ separates them from those for $r$.
+
+In case (i) take $B=2^a$, in case (ii) take $B=2\cdot3^a$, for
+$a\ge1$. These are practical, and successive choices have ratio
+$\rho=2$ or $3$. For all large $B$ we have $\sigma(B)\ge cB$,
+where $c$ can be any fixed constant below $2$. The polynomial
+$F$ permutes the residues modulo $B$. This follows from the unit
+factor $A(x+y)+b$ in the difference at the prime dividing $A$,
+and in case (ii) also from $F(x)\equiv x\pmod 2$.
+
+For $M$ practical, the two conditions
+\begin{equation}\label{eq:template}
+ F(j)\equiv n\pmod M,\qquad 0<n-F(j)\le M\sigma(M)
+\end{equation}
+with $j\ge0$ suffice for representation.
+In particular we can use any $0\le j<T:=\sqrt{n/A}$ if $M$
+is practical and $M\sigma(M)\ge n$.
+The ratio $\sigma(M)/M$ is nondecreasing under divisibility,
+by its expression as a reciprocal sum.
+
+\begin{lem}\label{lem:square}
+There are constants $H\ge 2$ and $c_0>0$ such that an exceptional
+$n$ has no divisor $h$ of $d$ with $H\le h\le c_0 n^{1/4}$.
+Consequently, for large $n\in\exc$ either $d<H$ or
+$d>c_0 n^{1/4}$. In the latter case $m\ll\sqrt n$.
+\end{lem}
+\begin{proof}
+First let $h$ be odd. Since $(D,A)=1$, the congruence
+$2Aj+b\equiv0\pmod h$ has a solution, and every such $j$ satisfies
+$F(j)\equiv n\pmod{h^2}$ by
+\begin{equation}\label{eq:disc}
+ (2Aj+b)^2-D=4A(F(j)-n).
+\end{equation}
+Choose the largest allowed $B$ with $Bh\le T$, so $Bh>T/\rho$.
+When $h\le c_0 n^{1/4}$, taking $c_0$ small ensures $B\ge h$.
+We have $(h,B)=1$, including in case (ii) since $3\mid A$ then.
+Combine the two congruences modulo $h$ and $B$ to obtain
+$0\le j<Bh$. The modulus $M=Bh^2$ is practical by two applications
+of the multiplication lemma. It divides $n-F(j)$. If
+$h>\rho\sqrt A$, then $M^2>n$, as required.
+
+In case (i) $d$ is odd. In case (ii) put $b'=b/2$ and fix a power
+$w$ of $2$ with $w>3\sqrt A$. If $2w\mid d$, we have $w^2\mid D/4$.
+Choose $C=3^a$ largest with $Cw\le T$. Impose
+$Aj+b'\equiv0\pmod w$ and $F(j)\equiv n\pmod C$.
+The first implies $F(j)\equiv n\pmod{w^2}$.
+Thus $0\le j<Cw$ works with $M=Cw^2$, which is practical by adjoining
+threes to $w^2$. Again $M^2>n$. This bounds the power of $2$
+in $d$ for large exceptions. Increasing $H$ now proves the first
+assertion for all $h$, by taking the odd part. The last assertions
+follow by taking $h=d$ and using $md^2=D$.
+\end{proof}
+
+\begin{rem}\label{rem:square}
+For $A=2,4$ in case (i) the proof for odd $h$ works already at
+$h=3$, since $\sigma(B)/B\to2$ and $2\cdot3^2>4A$.
+Thus one may take $H=3$ there.
+\end{rem}
+
+\begin{lem}\label{lem:ram}
+For every $n\in\exc$ one has $\sum_{p\mid D}p^{-1}\ll1$,
+where $p$ always denotes a prime.
+\end{lem}
+\begin{proof}
+Discard $p\mid 2A$. Partition the remaining primes into a bounded
+number of groups in which the product $R$ is at most $n^{1/8}$,
+leaving aside primes larger than $n^{1/8}$.
+Indeed the latter are bounded in number since $D\ll n$.
+Form the groups greedily. Each pair of consecutive completed groups
+has product greater than $n^{1/8}$, so the number of groups is bounded.
+For each $R$, choose $B$ largest with $M=BR\le T$.
+Then $B\gg n^{3/8}>R$ for large $n$, so $M$ is practical.
+Equation \eqref{eq:disc} gives a root modulo each $p\mid R$.
+The Chinese remainder theorem gives a root $0\le j<M$.
+As $M>T/\rho$ and $n$ is exceptional, we must have
+\[
+ \prod_{p\mid R}(1+1/p)\le \sigma(M)/M < A\rho^2.
+\]
+Taking logarithms proves the assertion.
+\end{proof}

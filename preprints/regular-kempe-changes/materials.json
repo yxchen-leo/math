@@ -1,0 +1,32 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "正则图的 Kempe 换色边界",
+      "bytes": 5968,
+      "sha256": "f98a0e6985407c4132bf4de801ca506be469e0d1d28715a42fa6a7465536a48d"
+    }
+  ],
+  "index": "41ee2cd34f7cab317f7f71546592d91940e98ed5fca5641226056716547b2ef4",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f905c4637199a3e97eeb2b5a073e0ca027bfa8b0eaadad9ab500f95e8aff51f6",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 21480,
+    "imports": [
+      "OMAReductions.R_arxiv_2502_10147_R1_H2_R1"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "526196a5e4533b7a9b9494009c15e055cb65dc7c2e8bbca00f6445fd8b9d5b95",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "submission/proofs/arxiv-2502.10147.R1.H2.R1.H1.lean": "df63190bfac09c54baacb495f8bace88a6fce7f3d76336624a24f4edce55bd50"
+    }
+  },
+  "guide": "79e524e4023fa877fb9fe65c8ee4c01d97f82f5c74466f639f53e2da873b0207"
+}

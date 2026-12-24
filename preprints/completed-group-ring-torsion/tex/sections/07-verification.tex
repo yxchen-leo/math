@@ -1,0 +1,96 @@
+\section{Scope of the formal proof}\label{sec:verification}
+\label{ss:24}
+Jaikin's question concerns the algebraic tensor product, whereas
+the Lean statement \cite{OMA} tests membership in a submodule.
+We first compare these formulations, then distinguish the submitted
+counterexample from the further results proved for this paper.
+
+\head{The balancing submodule}
+For $S=D[[G]]$ let $R_\G$ be the $D$-span in $S\otimes_D S$
+of the elements
+\[
+ a[\gamma]\otimes b-a\otimes[\gamma]b
+ \qquad (a,b\in S,\ \gamma\in\G).
+\]
+Then
+\[
+ \ker\big(S\otimes_D S\longrightarrow M(G,\G)\big)=R_\G .
+\]
+Indeed passage to $M(G,\G)$ annihilates each generator of $R_\G$.
+Conversely the map to the quotient by $R_\G$ is balanced for each
+$[\gamma]$ and hence for every finite $D$-linear combination.
+The induced maps are inverse on elementary tensors. This also applies
+when $G$ is nonabelian. Thus the test $nx\in R_\G\Rightarrow x\in R_\G$
+for every integer $n>0$ is equivalent to additive torsion-freeness
+of $M(G,\G)$.
+
+\head{The submitted proof}
+At $p=2$, the proof in \cite{Lean} constructs a representative outside
+$R_\G$ whose double belongs to $R_\G$. The inverse limit in the statement
+runs over all open normal subgroups. The construction uses the
+cancellations of Section~\ref{sec:direct} with the sign of each $b_i$
+reversed. The line numbers refer to the fixed commit in \cite{Lean}.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Lines & Contents of the checked argument\\
+\midrule
+24--250 & Cancellation, coefficient comparison and doubling\\
+251--512 & Finite spanning sets and exceptional choices\\
+513--684 & Quotients and simultaneous choice of four parameters\\
+685--934 & Separation of character powers for $2$-adic exponents\\
+935--1020 & Nonvanishing over two-variable series modulo two\\
+1021--1219 & Integral expression and its reduction modulo two\\
+1220--1416 & Dense subgroup and divisibility by compactness\\
+1417--1602 & Finite quotient characters and the map to power series\\
+1603--1730 & Balanced span, witness and negation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The countability argument in lines 251--512 uses finite relations.
+In the series ring $A$ over $\F_2$, for a list $u_1,\ldots,u_s$
+of right tensor factors it records the kernel of
+$\F_2^s\to A$, $(c_i)\mapsto\sum c_i u_i$. For a second list
+$u'_1,\ldots,u'_s$ with the same kernel, the rule $u_i\mapsto u'_i$
+extends to a linear map on $A$. Applying this map on the right
+transports the tensor equality with the same left coefficients.
+This gives the comparison used to bound exceptional sets, in place
+of the filtered colimit in Lemma~\ref{lem:avoid}.
+
+\head{Further formal results}
+The companion development proves the kernel identity and the universal
+property for balanced biadditive maps, and compares the two universal
+questions in Lean. For the abelian plane it also constructs the
+counterexample in Mathlib's tensor product over the subgroup ring.
+For $p=2$ and $e=1$ it gives a dense subgroup isomorphic to $\Z^6$
+and an embedding of the direct sum in Theorem~\ref{th:exist} which
+remains injective after reduction modulo two.
+
+For arbitrary $m>1$, the module \texttt{IntegralGrid} proves the
+binomial remainder identity, \eqref{eq:cross}, \eqref{eq:edge}
+and the annihilation and independence deductions of
+Section~\ref{ss:2}. The last deduction assumes the power relations
+and exact order of the corner modulo $m$. The parameter choices and
+order test for general $p^e$, the classification in
+Theorem~\ref{th:formula} and the construction in Theorem~\ref{th:two}
+are proved in the text.
+
+\head{Finite checks}
+The companion calculations test every nonzero coefficient array on
+a $2\times2$ grid for $m=2,3,4,5,8,9$, giving $12\,727$ tests of
+a maximal position. For the lattice in Section~\ref{ss:18} they
+check the $4\,080$ choices with $p\in\{2,3,5\}$, $2\le r\le5$
+and $0\le a'_i\le3$. For the finite action, the inputs $(p,b)$ are
+\[
+ (2,3),\ (2,4),\ (3,2),\ (3,3),\ (5,2),\ (7,1),\ (11,1),\ (13,1).
+\]
+Using the integral cyclotomic basis, the program checks
+\eqref{eq:inputs}, the congruences in \eqref{eq:congruence} and
+the word in \eqref{eq:word}. Starting with that word, the two
+geometric sums and the operators $A_0^k C_i$ give the predicted
+multiples $p^2N$ at the selected positions and zero elsewhere.
+These are $19\,008$ comparisons over the eight inputs, each with
+six input indices, six choices of $i$ and $d$ basis positions.

@@ -1,0 +1,59 @@
+\section{The question and the bounds}
+
+Let $q$ be a prime power and $K=\overline{\FF}_q$. Set $w=m^2$ for
+$m\ge1$. We write $X_m$ for the reduced projective closure over $K$ of
+the coefficient vectors of nonzero polynomials
+\begin{equation}\label{eq:det}
+ f_A(x)=\det\left(\sum_{\nu=1}^{w}x_\nu A_\nu\right),
+ \qquad A_\nu\in\operatorname{Mat}_m(K).
+\end{equation}
+We use the model over the prime field defined by the polynomial relations
+on the coefficients. For a variety $X/\FF_q$ put
+\[
+ Z_X(T)=\exp\left(\sum_{n\ge1}\frac{\#X(\FF_{q^n})}{n}T^n\right).
+\]
+Alexey Milovanov asks in \cite{mo} for an exponential of a polynomial in
+$m$ bounding both zeta degrees of $X_m$. Dan Petersen suggests controlling
+the geometric Betti numbers. The number of coefficients in~\eqref{eq:det}
+is already $\binom{m^2+m-1}{m}$. Applying an estimate exponential in
+that number directly would lose the desired scale.
+
+\begin{theorem}\label{thm:answer}
+For every $m\ge1$ and every $q$ there are $P,Q\in\QQ[T]$ such that
+\[
+ Q(0)=1,\qquad QZ_{X_m}=P,\qquad
+ \deg P+\deg Q\le 2^{(m+1)^9}.
+\]
+More generally, let $X/\FF_q$ be geometrically integral and projective
+of dimension $s$ and degree at most $D$ in any given embedding.
+The same conclusion holds for $X$ with bound
+\begin{equation}\label{eq:beta}
+ \mathcal B(s,D)=3^{N+1}\binom{2N}{N}(2D+2)^N
+ \le 3(48D)^N,\qquad N=2s+1.
+\end{equation}
+\end{theorem}
+
+Section~\ref{sec:geo} proves the theorem. The remaining sections are
+independent refinements. Section~\ref{sec:quad} explains why the
+field used in the definition matters. Sections~\ref{sec:slice}
+and~\ref{sec:volume} give the following sharper input to~\eqref{eq:beta}.
+
+\newpage
+\begin{theorem}\label{thm:support}
+For $m\ge2$ let $s=(m^2-1)^2$ and $h=m^3-2m+2$. Consider the bipartite
+multigraph on two copies of $[m]$ with $m^2$ edges from $i$ to $i$ and
+$m^2-2$ from $i$ to $j$ for $i\ne j$. Let $V_m$ be the volume of its
+perfect matching polytope in the affine lattice of integer edge weights
+with incident sums one, with a lattice cell of volume one. Then
+\[
+ \dim X_m=s,\qquad
+ \deg X_m\le\left\lfloor\frac{s!\,V_m}{2\cdot m!}\right\rfloor,\qquad
+ s!\,V_m=\frac{m^{s+1}}{(2\pi h)^{m-1}}
+       \left(1+\frac{7}{3m^2}-\frac4{m^3}+O(m^{-4})\right).
+\]
+\end{theorem}
+
+The asymptotic concerns the normalized volume in the degree bound.
+For example, $2\cdot 2!=4$ and $9!\,V_2=40$, whereas $X_2=\PP^9$ has
+degree one. Finally, Section~\ref{sec:tensors} treats general secant
+varieties and the integral coefficient tensor of~\eqref{eq:det}.

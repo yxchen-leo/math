@@ -1,0 +1,128 @@
+\section{Choosing the labels to obtain finite cubes}\label{sec:cubes}
+
+We give the precise dependence on Wang and Zhu~\cite{wz}, abbreviated
+WZ. Their Theorem 1.2 gives a reflexive real Banach space $\W$ with a
+bimonotone basis. Every bounded operator from any infinite-dimensional
+closed real subspace $Y$ into $\W$ is a real scalar times inclusion plus
+a compact operator. We need a particular choice among the permitted
+codes in that construction.
+
+\subsection{The input from WZ}
+The coordinate symbols are $\Gamma=\{c_i:i\ge1\}\,\dot\cup\,
+\{a_d:d\in\D\}$, where $\D=\{2^{4j}:j\ge6\}$ and $r_d=d^{-1/4}$.
+Thus $\sum_{d\in\D}r_d=1/32$.
+We recall the following features, keeping their label and stage
+indices distinct.
+\begin{enumerate}
+\item WZ Proposition 2.4 provides families $C_h$ of finitely supported
+nonnegative unit vectors in $\ell_2(\Gamma)$ with
+$\pair{c}{c'}\le2^{-\min(h,g)}$ for $c\in C_h$, $c'\in C_g$, $h\ne g$.
+We may take $v_h\in C_h$ supported entirely on symbols $c_i$ with
+$i>h$. In the proof of WZ Corollary 3.2 choose the successive point
+masses only on those symbols, as far out as needed at each step.
+The support inclusion in WZ Lemma 3.1 keeps both vectors in each
+pair on these symbols, as does the coordinate product in WZ (2.7).
+\item A group of label $g$ has a rational vector
+$\alpha\in A_g$ with $\norm\alpha_2\le1$, $|\alpha|\le2c$ for some
+$c\in C_g$ and $\norm\alpha_\infty\le2^{-g}$, by WZ Definition 4.1
+and (4.2). Its functional is $\sum_\gamma\alpha(\gamma)b_\gamma$.
+At $c_i$ the functional $b_\gamma$ is coordinate evaluation times
+a rational of modulus at most one. At $a_e$ it is in the rational
+absolutely convex hull of the previous family at $e$.
+\item In WZ Definitions 4.2 and 4.4 the stage-zero test families consist
+of zero. To form stage $j+1$ at $d$, adjoin interval restrictions of
+$r_d$ times sums along admissible $d$-chains of groups available at
+stage $j$. Each stage is closed under interval restriction.
+Write $\rho_d^{(j)}$ for the supremum of absolute evaluations at
+stage $j$ and $\rho_d$ for the increasing limit. For real $x$ of
+finite support, WZ (4.6) gives
+\[
+ \norm{x}_{\W}^2=\norm x_2^2+\sum_{d\in\D}\rho_d(x)^2 .
+\]
+\end{enumerate}
+
+\subsection{Sparsity of the labels}
+Choose an increasing infinite set $\Lambda$ of eligible labels.
+After selecting $h$ and $v_h$ as above, choose the next label $h^+$
+larger than every coordinate index of $v_h$ and sufficiently large
+that
+\begin{equation}\label{eq:sparse}
+ 2^{1-h^+}\norm{v_h}_1\le2^{-h}.
+\end{equation}
+Choose the disjoint infinite sets $H_d$ of first labels inside
+$\Lambda$ with $\min H_d\ge d$, reserving a further infinite subset
+of $\Lambda$ for the coding injection $\sigma$. This leaves infinite
+complement in $\N$. The domain of $\sigma$ is countable and the
+required lower bound in WZ (4.3) is finite for each argument.
+Enumerating the domain and choosing fresh values in the reserve
+therefore satisfies that definition. Every chain now has strictly
+increasing labels in $\Lambda$. Each label appearing on a chain
+determines its length by WZ Lemma 4.3.
+
+\begin{lemma}\label{lem:cube}
+For every $b\ge1$ there are successive real vectors
+$y_1,\ldots,y_b$ of finite support arbitrarily far out in $\W$ with
+\begin{equation}\label{eq:cube}
+ \tfrac12\max_i|\theta_i|\le
+ \left\|\sum_{i=1}^b\theta_i y_i\right\|_{\W}
+ \le3\max_i|\theta_i|\qquad(\theta_i\in\R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $D\in\D$ large, depending on $b$. Identify each chosen $v_h$
+with the vector on the real basis indexed by $c_i\mapsto i$. Use
+a rational vector on the same support strictly between $v_h/2$ and
+$v_h$ there. It lies in $A_h$. Taking $b_{c_i}=e_i^*$ yields a group
+$G(h)$ already available at stage zero, evaluating above $1/2$ on
+$v_h$.
+
+Construct $b$ successive chains of length $D$ from these groups.
+Begin each with a first label in $H_D$ beyond all preceding labels
+and supports, and use the required code for each continuation.
+The support and coding conditions guarantee successive groups.
+Write $J_i$ for the label set of the $i$-th chain, and put
+$y_i=D^{-3/4}\sum_{h\in J_i}v_h$. Testing with that chain gives the
+lower bound since $r_D D D^{-3/4}=1$.
+
+Suppose $|\theta_i|\le1$ and put $x=\sum_i\theta_i y_i$. Then
+$\norm x_2\le\sqrt b D^{-1/4}$. For a testing chain of length $d$
+bound the contributions on the $c_i$ coordinates before multiplication
+by $r_d$. All bounds apply to absolute contributions after an interval
+restriction as well. Pairing a group of label $g$ with a selected $v_h$
+of the same label contributes at most $D^{-3/4}$. These pairs number
+at most $D$ and occur only for $d=D$.
+
+Put $L=\lceil 2\log_2 D\rceil$. The total remaining contribution is
+at most
+\[
+ A=L\sqrt b D^{-1/4}+bD^{1/4}(2^{2-L}+2^{-D}).
+\]
+Indeed for $g<L$ use Cauchy--Schwarz with $\norm x_2$ at each
+group, since selected labels are at least $D$. For fixed $h$ the
+sum over $L\le g<h$, before scaling by $D^{-3/4}$, is at most
+$\sum_{g\ge L}2^{1-g}$ by the bound between different families.
+For $g>h$ use
+$\sum_{g\ge h^+}2^{-g}\norm{v_h}_1\le2^{-h}$
+by~\eqref{eq:sparse}. Sum over $bD$ selected vectors.
+
+To handle the recursive coordinates set
+$S_j=\sum_d\rho_d^{(j)}(x)$. The $a_e$ contribution of a group of
+label $g$ at the next stage is bounded in total by $2^{-g}S_j$,
+using the interval stability and absolute convex hull. Summing over
+the distinct labels costs at most $S_j$. Including earlier tests by
+monotonicity therefore gives
+\[
+ \rho_d^{(j+1)}(x)\le \one_{d=D}+r_d(A+S_j),
+ \qquad S_{j+1}\le1+(A+S_j)/32.
+\]
+Choose $D$ large enough that $A\le1$ and $\norm{x}_2\le1$. Since
+$S_0=0$, induction gives $S_j\le2$. By monotone convergence
+$\sum_d\rho_d(x)\le2$, proving the upper bound.
+\end{proof}
+
+For complex scalars use the complexification norm
+$\norm{x+iy}=\sup_\theta\norm{x\cos\theta-y\sin\theta}_{\W}$.
+Applying~\eqref{eq:cube} to the real parts of rotations gives the same
+inequalities for complex coefficients. Interval projections remain
+contractive.

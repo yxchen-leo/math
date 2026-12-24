@@ -1,0 +1,21 @@
+{
+  "slug": "regular-ternary-progressions",
+  "title": "Regular ternary forms on arithmetic progressions",
+  "short_title": "Regular ternary forms on arithmetic progressions",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A union of compatible scaled images of Jones–Pall regular forms needs at most two images. Its relative density in each arithmetic progression exists. Above the sharp threshold 15/16 a single image covers the progression.",
+  "summary_zh": "对 Jones–Pall 表中正则型的相容缩放像，证明其并集至多需要两个像。任意等差数列上的相对密度存在，超过 15/16 则某一固定像覆盖整条数列，阈值最优。",
+  "coverage": "使用 Jones–Pall 正则性及有限计算。结论针对相容像的并集，通常不能将其等同于给定三元型的全体值。",
+  "references": {
+    "problem": "Scaled regular forms"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/regular-ternary-progressions/notes/01.md",
+    "materials": "preprints/regular-ternary-progressions/materials.json"
+  }
+}

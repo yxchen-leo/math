@@ -1,0 +1,128 @@
+\section{Finding an earlier multiple of six}\label{sec:comparison}
+
+We seek a smaller index $m$ for which the main term in
+\eqref{eq:estimateT} increases by at least six per cent. This margin
+will be enough to cover the errors at both indices.
+
+\begin{lem}\label{lem:replacement}
+If $n\ge5\,000\,000$ and $6\nmid n$, there exists $m$ divisible
+by six with $0<m<n$ and
+\[
+  m^2 W(2m)\ge \frac{53}{50}n^2 W(2n).
+\]
+\end{lem}
+\begin{proof}
+Put $j=6/\gcd(n,6)$, so $j=2,3$ or $6$. For $j=2$ allow
+$u\in\{2,4,8,16\}$, and otherwise take $u=j$.
+Thus $\gcd(u,n)=1$. We seek a divisor $s>u$ of $n$ such that
+$6\mid ub$, where $b=n/s$. Put $k=u\floor{s/u}$ and $m=bk$.
+Since $\gcd(u,s)=1$ and $u>1$, we have $0<k<s$.
+Hence $0<m<n$ and $6\mid m$. By Lemma~\ref{lem:growth},
+\begin{equation}\label{eq:replace}
+ \frac{m^2 W(2m)}{n^2 W(2n)}
+ \ge\left(\frac{k}{s}\right)^2
+       \frac{W(2bu)}{W(2n)}
+ \ge\left(\frac{k}{s}\right)^2
+       \frac{\sig(2bu)}{\sig(2n)}.
+\end{equation}
+Indeed $2bu\mid 2m$, adjoining $u$ to $2b$ gives equality for the
+relative change, and adjoining $s$ to $2b$ gives the upper bound.
+
+When a prime $p\ge37$ divides $n$, choose $s=p$ and $u=j$.
+Here $6\mid ub$. For a prime $r$, the ratio
+\[
+ \frac{\sig(r^{e+1})}{\sig(r^e)}
+ =1+\frac{r^{-e-1}}{\sig(r^e)}
+\]
+decreases with $e\ge0$. Thus $\sig(2n/p)/\sig(2n)\ge p/(p+1)$.
+For each prime dividing $j$ its exponent in $2b$ equals its exponent
+in $2$, since $\gcd(j,n)=1$. The multiplier for adjoining $j$ is
+therefore $\sig(2j)/\sig(2)$. Also $k\ge p-(j-1)$.
+Thus the right side of \eqref{eq:replace} is at least
+\[
+ \left(1-\frac{j-1}{37}\right)^2\frac{37}{38}
+ \cdot
+ \begin{cases}
+ 7/6& j=2,\\
+ 4/3& j=3,\\
+ 14/9& j=6 .
+ \end{cases}
+\]
+Each value exceeds $53/50$.
+
+It remains to treat integers supported on primes below $37$.
+For any $q$ with $6/\gcd(q,6)=j$, we test the permitted $u$ and
+divisors $s\mid q$ with $s>u$ and $6\mid ub$, where $b=q/s$.
+Since $\sig(d)=\sigma_1(d)/d$, the last expression in
+\eqref{eq:replace} with $q$ in place of $n$ is at least $53/50$
+if and only if
+\begin{equation}\label{eq:integer-test}
+  50k^2\sigma_1(2bu)\ge53su\,\sigma_1(2q),
+  \qquad k=u\floor{s/u}.
+\end{equation}
+
+If \eqref{eq:integer-test} holds, it also holds with the same
+$s,u,k$ for every multiple $qv$ of $q$ with $6/\gcd(qv,6)=j$.
+Indeed $6\mid ubv$ and $\gcd(u,qv)=1$. We have
+\[
+ \frac{\sig(2bvu)}{\sig(2bv)}=\frac{\sig(2bu)}{\sig(2b)},\qquad
+ \frac{\sig(2bvs)}{\sig(2bv)}\le\frac{\sig(2bs)}{\sig(2b)} .
+\]
+The equality follows from the exponents of the primes dividing $u$.
+For the inequality, at each prime of $s$ we multiply the decreasing
+successive ratios starting at an exponent at least as large as before.
+Dividing these two comparisons gives
+$\sig(2bvu)/\sig(2qv)\ge\sig(2bu)/\sig(2q)$, as required.
+
+For each $j$ we start at $q=6/j$ with the increasing list of primes
+below $37$ coprime to $j$. We stop at a node if some $s,u$ satisfy
+\eqref{eq:integer-test}. Otherwise we check that $q<5\,000\,000$,
+reporting a failure if this is false. For each available prime $p$
+we then visit $qp$ with only primes at least $p$ still available.
+The nondecreasing prime factorization of $q/(6/j)$ accounts for
+every remaining possibility. Every branch is finite since $q$ at
+least doubles on each descent until the stop or failure test.
+
+The following totals are obtained by \texttt{divisor\_test.py}, using
+trial division and integer sums.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$j$ & Nodes visited & Pruned by \eqref{eq:integer-test}
+    & Largest unpruned $q$\\
+\midrule
+2 & 420 & 358 & 45\,045\\
+3 & 333 & 290 & 1\,820\\
+6 & 52  & 44  & 35\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular no unpruned node reaches the cutoff.
+\end{proof}
+
+We now compare the two main terms with the errors in
+Proposition~\ref{prop:estimate}.
+
+\begin{prop}\label{prop:large}
+Theorem~\ref{thm:compare} holds for $n\ge5\,000\,000$.
+\end{prop}
+\begin{proof}
+Let $m$ be as in Lemma~\ref{lem:replacement}. Since $2$ is nonsplit,
+$W(2n)\ge\sig(2)=3/2$ by Definition~\ref{def:weight} and
+Lemma~\ref{lem:growth}. Thus $W(2n)/\zeta(2)>9/10$ since
+$\zeta(2)<5/3$. We have $6\le m<n$. By \eqref{eq:conversion} and
+Proposition~\ref{prop:estimate}, using $E(m)\le E(n)$, we obtain
+\[
+ 2T(m)-2T(n)
+ \ge \frac{27}{500}n^2 -2E(n)-2n(1+\log(2n)).
+\]
+Both $E(n)/n^2$ and $(1+\log(2n))/n$ decrease for $n\ge3$,
+as one sees by differentiation.
+At $N=5\,000\,000$, using $(2N)^{1/3}<216$, $\log N<16$ and
+$\log(2N)<17$, the total relative error is less than
+\[
+ \frac{18\cdot216\cdot55+36}{5\,000\,000}
+ <\frac{43}{1000}<\frac{27}{500}.
+\]
+This proves the strict inequality.
+\end{proof}

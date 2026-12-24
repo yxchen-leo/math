@@ -1,0 +1,31 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Reciprocal logarithms and exponentials",
+      "bytes": 2488,
+      "sha256": "02632ed8505db8cdaf834b5f9b6d9d9ae2081b7bb87d195f1ba43f66ca5617ad"
+    }
+  ],
+  "index": "d1a0e5a8dab5865141773777e1919d8600a02a1e1b3ec278416cf3f6a47d468a",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "9f1b7beab523c4f4fb5a3b5ffcbf0e2ce05c888b13c6e78e1ccca4a0b6a8c9dc",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 7014,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.Fields.Pair",
+      "OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "4c25335f79ac723a26c458418c1131b39ed6b061350d5417cb2556279b34eef9",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "正式证明/ExponentialLogarithm.lean": "6aad46b735eb26de760956dd57c247853f42c45281994204f756ec17559f4bb9"
+    }
+  },
+  "guide": "68c7f552422a7731320ea85700031c7c662cc6a058acac5eac2a73b3f4e42421"
+}

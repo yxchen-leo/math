@@ -1,0 +1,21 @@
+{
+  "slug": "erdos-287-prime-intervals",
+  "title": "Prime pairs in dyadic intervals",
+  "short_title": "Prime pairs in dyadic intervals",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For 0 ≤ N ≤ 10²⁰⁰, the interval [N, 2N] contains a prime p with (p+1)/2 prime exactly on [2, 5], [7, 13], [19, 73] and [79, 10²⁰⁰]. The unrestricted problem is separate.",
+  "summary_zh": "在 0 ≤ N ≤ 10²⁰⁰ 范围内，使 [N, 2N] 含素数 p 且 (p+1)/2 也是素数的整数 N 恰落在 [2,5]、[7,13]、[19,73]、[79,10²⁰⁰] 四段。另给出无界性及相邻间距的等价归约。",
+  "coverage": "所有充分大的 N 都有解仍开放。79 是任何全局阈值的下界。",
+  "references": {
+    "problem": "Erdős 287 · prime variant"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/erdos-287-prime-intervals/notes/01.md",
+    "materials": "preprints/erdos-287-prime-intervals/materials.json"
+  }
+}

@@ -1,0 +1,108 @@
+\section{Consequences and numerical checks}\label{sec:limits}
+For large $h$,
+\begin{equation}\label{eq:jexp}
+ J(h)=\frac{F(h)}{h}
+       \left(1+\frac{1}{2h^2}+O(h^{-4})\right).
+\end{equation}
+Indeed $F(h)=\sqrt\pi e^{h^2}+O(1/h)$ by the Gaussian tail.
+Integrate $J'=2F$ from 1 to $h$, and differentiate
+$\sqrt\pi e^{h^2}(1/h+1/(2h^3))$ to see that the remaining integral
+is $O(e^{h^2}/h^5)$. This bound follows by splitting the integral at
+$h/2$ and using $h^2-t^2\ge h(h-t)$ on its upper part.
+
+\begin{corollary}\label{cor:main}
+For every fixed $d\ge2$ one has
+\[
+ \log\frac{A(n,d)}{n!}\sim-\sqrt{2(d-1)n\log n}.
+\]
+For the relative formula \eqref{eq:main}, set $\theta=1$,
+$k=d-1$ and, for $n\ge d$,
+\[
+ m=kn-\binom{k+1}{2},\quad
+ W=\sum_{i=1}^n\binom{\min(i-1,k)+\min(n-i,k)}2,\quad
+ T=\sum_{\ell=2}^k(n-\ell)(\ell-1).
+\]
+If $A^\circ(n,d)$ uses distance on the circle, then
+$A^\circ(n,d)/A(n,d)\to1$ for fixed $d$.
+\end{corollary}
+\begin{proof}
+Count edges by their lengths and triangles by the span $\ell$ of their
+extremes. Now \eqref{eq:jexp} shows that the leading log term of
+\eqref{eq:main} is $-2hB\sim-\sqrt{2m\log m}$. For the circle, only
+$O_d(1)$ edges change and the same holds for $W,T$. Regarding $B$ as a
+continuous variable, differentiation of $\theta J(h)-2hB$ gives $-2h$
+by \eqref{eq:saddle}. The change of $B$ is $O_d(1/B)$ and
+$\dd h/\dd B=1/(2V)$. Hence the change of the log of the right hand side
+of \eqref{eq:main} is $o(1)$, proving the ratio assertion.
+\end{proof}
+
+For graphs with the same $m$ and uniformly bounded degree, the relative
+formula compares different structures. For example, relative to a
+matching of $m$ edges at $\theta=1$, the probability for a path of $m$
+edges is asymptotically $e^{1/2}$ times as large. For a union of $m/3$
+triangles, when $3\mid m$, the ratio is asymptotic to
+$e^{1/3}(\pi/m)^{1/6}$. The laws are unaffected by isolated vertices,
+by Lemma~\ref{lem:gamma}.
+
+\begin{theorem}[Fluctuations of the number of cycles]\label{thm:clt}
+Let $K$ be the number of cycles of a uniformly chosen admissible
+permutation. Use the hypotheses of Theorem~\ref{thm:saddle} and take
+$h$ from \eqref{eq:saddle} at $\theta=1$. Put
+\[
+ b_m=\log(n/B)+J(h),\qquad s_m^2=\log(n/B)+\frac{B}{2h^3}.
+\]
+Then $(K-b_m)/s_m$ converges in distribution to the standard normal law.
+The mean is $b_m+o(s_m)$ and the variance is asymptotic to $s_m^2$.
+\end{theorem}
+\begin{proof}
+For real $z$ near zero put $\theta=e^z$, letting $h_z,V_z$ depend on $z$
+through \eqref{eq:saddle}. Write
+$\Psi(z)=e^zJ(h_z)-2Bh_z$. The moment generating function is the ratio of
+$\theta^{\overline n} P_G(\theta)$ to $n!P_G(1)$. Using
+$\Gamma(n+\theta)/\Gamma(n+1)=n^{\theta-1}(1+o(1))$ uniformly here,
+\begin{align*}
+ \log\E e^{zK}={}&(e^z-1)\log(n/B)+\Psi(z)-\Psi(0)\\
+   &-\tfrac12\log(V_z/V_0)-\beta(h_z^2-h_0^2)+o(1).
+\end{align*}
+The error is uniform, so no differentiation of an asymptotic remainder
+is needed. Exact differentiation gives
+\[
+ h'_z=-\frac{B}{2V_z},\qquad \Psi'(z)=e^zJ(h_z),\qquad
+ \Psi''(z)=e^zJ(h_z)-\frac{B^2}{V_z}.
+\]
+By \eqref{eq:jexp}, $\Psi''(z)\sim B/(2h^3)$ uniformly on a fixed small
+interval about zero, using $h_z/h\to1$. Also $(h_z^2)'=O(1)$ and
+$(\log V_z)'=O(1)$. Since $m\le n\Delta/2$, $s_m^2\to\infty$.
+Set $z=t/s_m$ for fixed real $t$. Taylor expansion with the mean-value
+remainder now gives
+$\log\E\exp\{t(K-b_m)/s_m\}\to t^2/2$. Convergence of moment generating
+functions in a neighbourhood of zero proves the weak limit. The same
+bounds at both signs of a fixed nonzero $t$ give uniform integrability
+of the first two powers of the standardized variables.
+\end{proof}
+
+\subsection{An independent matching check}
+For $\theta=1$ let $a_j$ be the probability of avoiding the $j$ edges
+of a matching on $2j$ vertices. Delete the cycle of vertex one in a
+uniform permutation. Its length $l$ is uniform on $[2j]$ and the other
+$l-1$ vertices form a uniform subset of the remaining $2j-1$ vertices.
+To be admissible, this subset must avoid the partner of vertex one and
+use at most one vertex per other pair. The complement is uniformly
+permuted and has $j-l$ entire pairs left. Consequently
+\[
+ a_0=1,\qquad
+ a_j=\frac{1}{2j}\sum_{l=1}^j
+   \frac{2^{l-1}\binom{j-1}{l-1}}{\binom{2j-1}{l-1}}\,a_{j-l}.
+\]
+This positive recurrence is unrelated to the saddle calculation. Some
+values of the ratio of its numerical solution to the right hand side of
+\eqref{eq:main} are
+\[
+\begin{array}{c|rrrrr}
+ j&100&1000&10000&50000&100000\\\midrule
+ a_j/\text{estimate}&0.88801&0.94934&0.97904&0.98905&0.99178 .
+\end{array}
+\]
+The figures use floating point arithmetic and illustrate the slow
+approach to the limit. The exact recurrence in Theorem~\ref{thm:insert}
+is preferable to asymptotics for short paths.

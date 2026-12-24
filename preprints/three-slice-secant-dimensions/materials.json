@@ -1,0 +1,87 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "三切片张量各级割线簇的维数",
+      "bytes": 2546,
+      "sha256": "100f14a3bef90dd0aafdd644d51af8fb33193073cd01c2fbed72126e98301ea6"
+    },
+    {
+      "file": "02.md",
+      "title": "逐组消元与有限范围证明",
+      "bytes": 8828,
+      "sha256": "a8c2460228a0f1641cbd3e9f8bd8b0dc28601fa4699819ca6534fb10ece2f720"
+    },
+    {
+      "file": "03.md",
+      "title": "从一般秩到三切片张量各级割线簇的维数",
+      "bytes": 25123,
+      "sha256": "6e26b1d5f204811b4febb4529e4aba165054ca9afd2979228aa553f3c4dadb47"
+    },
+    {
+      "file": "04.md",
+      "title": "第二个分组判据及混合关系的精确缩减",
+      "bytes": 7148,
+      "sha256": "3a645671bf8b050a30473ff9ac99e6b349d2a28734a70c06894d35d757571f4c"
+    },
+    {
+      "file": "05.md",
+      "title": "三切片矩形张量的双线性插值判据",
+      "bytes": 9864,
+      "sha256": "c5562d2b1a74f3ad945849419e050b5f5f7bcf63d683d7ae9bc6ed46ff9ca1d9"
+    },
+    {
+      "file": "06.md",
+      "title": "三切片张量的多项式矩阵插值判据",
+      "bytes": 11514,
+      "sha256": "495d94c10783ccc6ef6ff548998cc82c5e73361b3f88a84c7d860e5978f0cea8"
+    },
+    {
+      "file": "07.md",
+      "title": "三切片张量的满秩插值与结点三次曲线",
+      "bytes": 30965,
+      "sha256": "3fb286ed3c578eeacc09d46810c36cbf679de7eeab82d22db746635788387898"
+    }
+  ],
+  "index": "51a99b416060ce6ec7d435bcb6f930e6fc7ee9b64509b1652c4f2c3473f3c963",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "47e3fd10840d4c922e1743cc7d65ce864a943a631ff555278267d1e427bba81d",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 13375,
+    "imports": [
+      "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "7138523558c9545eb7400afc45c0819e481409a56d3c49ae94557828c8d60bd5",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean": "d1c55ceb723d8a2437842471366d3661b646a3f98f9acbe444d2b15226745c0f",
+      "Lean/LowerCritical.lean": "8bbe23e99cdfd13a5f23c3a7e3c7ebb1bea1fc963acd19f7ead5ceb4ee006eaa",
+      "Lean/NodalArithmetic.lean": "a061cec5d89fc947ff379684f050dcc2d7bdead95e6bd6d98e8d7a1b7a5e31f8",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "bilinear.py": "694f27ba351aa09dd43694ffac9d300132d178e4664630fd05267670a06b6ce7",
+      "coverage.py": "1a368c11bb8138698d984cc50317dc6f2372ce0847ffb2a4749b218690c4b2ac",
+      "mixed.py": "40955c12a75c2ed4e4c4c1a9a24f645317d4c415e109a116a6ac926fb8bf019f",
+      "nodal_check.py": "32bbc3ba2eb8b0bbf01e24bb804737db45b483210bcf305dc592f29f5744f28a",
+      "pathdual.c": "196aa2fe16c0e06982071c0d954214d325e461029597a5c3edbfe7b6f1aa8f4c",
+      "pathrank.c": "88db8338743a7d61dc7a413277de8561d4981a39567e31dbaf296c6d5e613ec5",
+      "subdual.c": "ed2d21bcc9f5ae6efb61217b6f90c3814f89aed688584c047a98a99356175a55",
+      "subrank.c": "5ae3cc638e6755a0e6b42e0bd89dec3c013550c65907da85850524e5c6026f22",
+      "tangent.c": "e434163a961d7e3aff06151c828dd4198bb391f179790faacf62c5818cc560ee",
+      "initial.json": "f218cd28be6575d90a0ff063b79a34fb3fdc6675be7fcff5f3025cbefe85380c"
+    },
+    "packed": {}
+  },
+  "guide": "75fca8f107f73f8863e04e8afb9742223a4f17170910debfdb451487db1c1b3d"
+}

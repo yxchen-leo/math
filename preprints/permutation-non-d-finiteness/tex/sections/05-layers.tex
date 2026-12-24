@@ -1,0 +1,78 @@
+\section{The equations on layers}\label{s:layers}
+
+We return to $\Sring$ to study the second use of the recurrence.
+We collect the entries with $i+j=N$ in a polynomial $F_N(v)$.
+Expanding at $v=1$ will separate an equation for the values $F_N(1)$
+from the equations for the higher coefficients. Put
+\[
+ D=(1-q)^2(1-q^2),\qquad E_0=D(1-q^2),\qquad
+ X_{ij}=w^{3(i+j)}V_{ij}.
+\]
+Use a marking variable $v$ on the layer of total index $N$. Set
+\[
+ F_N(v)=\sum_{i=0}^N(qv)^i X_{i,N-i},\qquad
+ Y_{N,a}=\coeff{(v-1)^a} F_N(v),\qquad A_N=Y_{N,0}.
+\]
+In particular $Y_{N,a}=0$ for $a>N$ and $w^{3N}\mid Y_{N,a}$. Let
+\begin{equation}\label{eq:weights}
+ (t_0,t_1,t_2,t_3,t_4)
+ =(q^6,-2q^4(1+q),q^2+4q^3+q^4,-2q(1+q),1).
+\end{equation}
+These weights are unrelated to $t_i$ in Section~\ref{s:parity}. For a fixed $N$, an index $g$ in a sum below ranges from 0 to 4, omitting terms with $M=N-2+g<0$. Write
+\[
+ S_N=\ind{N=0}\big((1-q^2)(1+q)q-q^4 X_{00}\big),
+ \qquad C_N=\sum_g t_g A_{N-2+g}.
+\]
+Multiplying \eqref{eq:band} by $(1-q)^2 w^{3N}$ gives, for $i+j=N$,
+\begin{equation}\label{eq:scaled}
+ D X_{ij}=S_N+\sum_g t_g\sum_{k+l=M} q^{\min(i+k,j+l)} X_{kl}
+       +q^{N+2}(1-q^2)X_{ij}.
+\end{equation}
+Indeed $q p_{|N-M|} w^{3(N-M)}=t_g$ and the transposed term uses $X_{ji}=X_{ij}$.
+
+For $\epsilon_g=\ind{g<2}$, $\delta_g=g+2\epsilon_g-2$, put
+\[
+ c_g(v)=v^{\epsilon_g}\big((v-1)q^{\delta_g}+1-q^2v\big),\qquad
+ L(v)=(v-1)(1-q^2v).
+\]
+The following finite identity explains the choice of marking variable.
+\begin{equation}\label{eq:geom}
+\begin{aligned}
+ L(v)\sum_{i=0}^N(qv)^i q^{\min(i+k,N-i+l)}
+ ={}&(v-1)q^k\\
+ &+q^N\big(v^{N+1}(1-q^2v)q^l-c_g(v)(qv)^l\big).
+\end{aligned}
+\end{equation}
+To verify \eqref{eq:geom}, start with $q^{N+l}\sum_{i=0}^N v^i$.
+Since $k+l=N-2+g$, the inequality $i+k<N-i+l$ is equivalent
+to $2i<2l+2-g$. We replace $q^{N+l}v^i$ by $q^k(q^2v)^i$
+for $0\le i<l+\epsilon_g$, allowing either choice at equality.
+If $l+\epsilon_g=N+2$, the extra difference at $i=N+1$ is zero.
+Summing the two progressions and using
+$k+2(l+\epsilon_g)=N+l+\delta_g$ gives the identity.
+
+Multiply \eqref{eq:scaled} by $(qv)^i L(v)$ and sum over the layer. The source occurs only for $N=0$. The symmetry $X_{kl}=X_{lk}$ allows $q^l$ and $(qv)^l$ to give $A_M$ and $F_M(v)$. Therefore
+\begin{align}
+ D L(v)F_N(v)&=(v-1)C_N+L(v)S_N+q^N J_N(v),\label{eq:angular}\\
+ J_N(v)&=v^{N+1}(1-q^2v)C_N-\sum_g t_g c_g(v) F_M(v)\notag\\
+ &\qquad +q^2(1-q^2)L(v) F_N(v).\notag
+\end{align}
+We need the coefficient operators also on arrays other than $Y$.
+Given $U=(U_{N,a})_{N,a\ge0}$, substitute
+$\sum_{a\ge0}U_{M,a}(v-1)^a$ for each $F_M(v)$ in $J_N$ and
+$U_{M,0}$ for $A_M$ in $C_N$. Define $R_{N,a}(U)$ to be the
+coefficient of $(v-1)^{a+1}$ in the resulting series.
+
+For the particular array $Y$ of coefficients of $F_N$, comparison
+at degree $a+1$ in \eqref{eq:angular} gives, with $Y_{N,-1}=0$,
+\begin{equation}\label{eq:layer}
+\begin{aligned}
+ E_0Y_{N,a}={}&\ind{a=0}C_N+Dq^2Y_{N,a-1}+q^N R_{N,a}(Y)\\
+ &+\big((1-q^2)\ind{a=0}-q^2\ind{a=1}\big)S_N .
+\end{aligned}
+\end{equation}
+Each $R_{N,a}$ is a finite linear combination of entries at layers $N-2,\ldots,N+2$, with second indices $0,a-1,a,a+1$. The only coefficients depending explicitly on $N$ for $N\ge2$ come from
+\begin{equation}\label{eq:binomial}
+ \big((1-q^2)\tbinom{N+1}{a+1}-q^2\tbinom{N+1}a\big)C_N .
+\end{equation}
+The other coefficients are drawn from a fixed finite list of polynomials. These facts will be used both for convergence and for summation.

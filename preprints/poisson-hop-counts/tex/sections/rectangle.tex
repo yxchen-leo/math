@@ -1,0 +1,141 @@
+\section{From finite trees to routes in prescribed directions}
+\label{sec:rectangle}
+
+In the graph, two parents can have the same potential children. We first
+control the number of available points during the finite test of
+Lemma~\ref{lem:treebox}. Successive tests on a larger scale will use
+disjoint sets of Poisson points.
+
+\subsection{Exploration of the Poisson process}
+Given a seed in the entrance, take fresh Poisson points in $\mathcal R$
+and independent delays on all edges between those points and from
+the seed. The seed position is fixed for this test.
+
+\begin{lemma}\label{lem:box}
+Given $v_1>\CC$ and $\delta>0$, there are fixed $L,S$ such that for
+every sufficiently large $\rho$, uniformly in the seed, the probability
+of paths to both exits of costs at most $v_1L$ is at least $1-\delta$.
+All vertices after the seed belong to $\mathcal R$.
+\end{lemma}
+
+\begin{proof}
+Choose $\CC<v_0<v_1$ and use Lemma~\ref{lem:treebox} with failure
+budget $\delta/2$. In the tree write
+$t=w^\gamma/\Gamma(\gamma+1)$. Its intensity in these coordinates
+is $U(\dd z)\dd t$. Put $D_0=T_0^\gamma/\Gamma(\gamma+1)$.
+
+In the graph assign each pair an independent uniform mark $t$ in
+$(0,\lambda)$ and use scaled cost $b_\rho F^\leftarrow(t/\lambda)$.
+This gives the required law even if $F$ has atoms. Assume
+$\lambda>D_0$. Keep a pool of undiscovered points. At the expansion
+of a parent $x$ discover just the pool points at distance less than
+one from $x$ with mark at most $D_0$ on the pair with $x$. Remove
+all such points from the pool, including those unused by the test.
+Never expand a parent twice.
+
+Conditionally on the observations so far, the pool is Poisson with
+intensity $\rho g(y)$ on the rectangle. Initially $g=1$. By Poisson
+marking and independent thinning
+\cite[Theorem 5.6 and Corollary 5.9]{LP}, the newly discovered points
+with their marks have intensity
+\begin{equation}\label{eq:pool}
+       g(y)U(\dd(y-x))\dd t,\qquad
+                y\in\mathcal R,\quad 0<t<D_0 .
+\end{equation}
+The remaining process is conditionally independent of these discoveries,
+with $g$ multiplied by $1-D_0/\lambda$ in the unit disk of $x$.
+In this filtration no individual failed point is revealed. Each pair
+from the next parent to a remaining point is untested, since neither
+endpoint has been expanded. These facts prove the conditional statement
+inductively, also for the undirected graph.
+
+Up to the fixed cap $K_0$, $g\ge(1-D_0/\lambda)^{K_0}$.
+At each expansion couple \eqref{eq:pool} to the ideal offspring in
+the rectangle by adding an independent Poisson process of intensity
+$(1-g(y))U(\dd(y-x))\dd t$ conditional on the history. The conditional
+law of the union is the same ideal law for each parent after translation
+and restriction to the rectangle. The chance of any added point during
+the test is at most
+\[
+            K_0 D_0\big(1-(1-D_0/\lambda)^{K_0}\big)=o(1).
+\]
+One can sample the ideal offspring outside the rectangle independently
+and discard them. Lemma~\ref{lem:treebox} only uses paths inside.
+
+By \eqref{eq:quantile} the discrepancy between ideal and actual costs
+per retained mark tends uniformly to zero on $[0,D_0]$. The test uses
+the ideal costs to select paths. Their depths are bounded independently
+of $\rho$, so the additional cost is eventually less than
+$(v_1-v_0)L$. This proves the claim.
+\end{proof}
+
+\subsection{Oriented percolation}
+We use two facts about independent oriented bond percolation on
+$\{(i,j)\in\Z^2:i\ge0,\ i+j\text{ even}\}$ with arrows to
+$(i+1,j\pm1)$. For open probability $p$ sufficiently close to one,
+survival from $(0,0)$ has positive probability. On survival the
+rightmost reachable coordinate $j_i$ at time $i$ satisfies
+$j_i/i\to\alpha(p)$ almost surely for a deterministic
+$\alpha(p)\in[0,1]$. See Durrett \cite[Sections 3 and 10, in
+particular Section 3, (7)]{Durrett}, with the two coordinates interchanged.
+For survival one can also use his site estimate in Section 10, declaring
+a site open when both outgoing bonds are open.
+
+We apply this comparison in the unrooted graph on $\Rho$, which is
+stationary. We require a fixed starting vertex and an accessible
+destination at every large distance on a given ray.
+
+\begin{proposition}\label{prop:ray}
+For each $v_1>\CC$ there are $\rho_1$ and $D>0$ such that, for every
+$\rho\ge\rho_1$ and each fixed unit vector $u$, almost surely some
+vertex $y$ admits paths in the unrooted graph to vertices $y_i$ with
+\begin{equation}\label{eq:ray}
+          y_i=iD u+o(i),\qquad W(y\text{ to }y_i)\le iD v_1 .
+\end{equation}
+Here the cost is that of the constructed path. A common
+probability-one event works for any prescribed countable set of
+directions.
+\end{proposition}
+
+\begin{proof}
+Fix $p$ as above and take $\delta=(1-p)^2$ in Lemma~\ref{lem:box}.
+For each $(i,j)$ translate the rectangle by $(iL,jS)$.
+Its exits are inside the entrances of its two successors. Distinct
+rectangles have disjoint interiors. With positive probability the
+initial entrance contains a point, selected by a fixed measurable
+order. This uses no information from the rectangles.
+
+Consider successive columns $i$. At each reached site choose one
+supplied seed before revealing anything in its column. Test for the
+two exits and select one endpoint for each on success. The tests are
+independent given the previous columns. Indeed, the interior point
+sets are fresh, and the only marks tested are on internal pairs or
+pairs from the chosen seed to that interior. Conditional on the
+locations the marks are independent in any enumeration of the points.
+
+Given the past, thin success at each reached site independently to
+probability $1-\delta$. Upon retained success take a pair of independent
+Bernoulli $p$ indicators conditioned on at least one being one. Otherwise
+take two zeros. Give unreached sites fresh independent indicators.
+Since $1-\delta=1-(1-p)^2$, the entire column has the independent
+bond law given the past. Each open arrow from a reached site now
+has a path of cost at most $v_1L$ to its successor. If two arrows
+supply seeds there, the seed chosen for continuing has some path
+from the initial point at the required cost.
+
+On survival we obtain vertices at
+$i(L,\alpha(p) S)+o(i)$ of costs at most $i v_1 L$. Thus with
+$D=|(L,\alpha(p)S)|\ge L$, rotating the whole construction gives
+\eqref{eq:ray} with positive probability for any fixed $u$.
+
+Finally, the event that such a vertex exists somewhere is translation
+invariant. The marked geometric graph is mixing under translations.
+Indeed events determined by points and internal marks in two disjoint
+bounded windows are independent, and the increasing bounded-window
+sigma fields generate the graph. Approximation by such events gives
+mixing. For measurability one may require that the distance from
+$iD u$ to the set reachable within budget $iD v_1$ be $o(i)$ for
+some starting vertex. This is a countable condition using finite paths.
+A translation changes the distances by at most a fixed constant.
+Ergodicity proves the probability-one assertion.
+\end{proof}

@@ -1,0 +1,212 @@
+\section{Uniform estimates and the infinite range}\label{sec:uniform}
+
+For all $k\ge80$ we use $c=2k$ and $M=2$. The inequalities $a>c$
+and $d-a>1$ are proved below for $k\ge1024$ and verified by Sturm
+counts for $80\le k<1024$.
+
+\begin{lemma}\label{lem:energy}
+Define
+\[
+ K=\frac{4k+1}{4k+1-d},\qquad
+ H_0(h)=A\exp\left(\frac{h-d+\log K}{2k}\right),\qquad
+ B_0=A\left(1-\frac{k}{2(d-1)}\right)^{1/k}.
+\]
+Then $U(h)\le H_0(h)$ for $0\le h\le d$ and $U(h)\ge B_0$ on
+$[d-1,d]$. Furthermore
+\begin{equation}\label{eq:energy}
+ P(0)^2\le K\ee^{-d} A^{2k}\le K P(0)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The row-sum argument in Lemma~\ref{lem:gaps} below gives $b\le4k-3$
+for every $k\ge3$. Put $y=\ee^{-h/2}P$ and $Q=(4k+1-h)/(4h)$.
+On $0<h\le d$, equation \eqref{eq:ode} implies
+\[
+ y''+\frac{y'}{2h}+Qy=0,\qquad
+ D=y^2+\frac{(y')^2}Q,\qquad
+ D'=\frac{(y')^2}{Q(4k+1-h)}.
+\]
+Here $D(0)=P(0)^2$ by continuity. Integrate
+$0\le D'\le D/(4k+1-h)$ and use $P'(d)=0$ to obtain
+\[
+ D(0)\le D(h)\le D(d)=K\ee^{-d} A^{2k}\le K D(0).
+\]
+This gives \eqref{eq:energy} and the asserted upper bound.
+
+For $0\le x\le1$ put $g(x)=P(d-x)/P(d)$. Then $0<g\le1$,
+$g'\le0$ and $g'(0)=0$. We have
+\[
+ g''+\left(1-\frac1{2(d-x)}\right)g'+\frac{k}{d-x}g=0.
+\]
+It follows that $g''\ge-k/(d-1)$ and
+$g(x)\ge1-kx^2/(2(d-1))$. This proves the lower bound.
+\end{proof}
+
+\subsection{Explicit choices}
+We use the following data in Proposition~\ref{prop:comparison}.
+\begin{align}
+ G(s)&=\frac{\exp(sB_0-d)}{k\sqrt{\pi d}},&
+ T&=\frac{d-\tfrac32\log k}{B_0},&
+ S&=\frac{d+\log(4\sqrt k)}{B_0}.\label{eq:parameters}
+\end{align}
+The interval $[d-1,d]$ in \eqref{eq:peak} gives this lower bound.
+On $[0,c]$ there is no loss for $s\le L_0:=2.4k/H_0(c)$, by
+\eqref{eq:tau}. For $s\ge L_0$ use $J(sU)\le\exp(sH_0)$.
+The exponent $sH_0(h)-h$ is convex in $h$. When $H_0(c)<B_0$
+we may therefore take
+\begin{equation}\label{eq:delta}
+ \delta=2\sqrt{\frac c\pi}\,
+ \frac{\exp\bigl(\max\{L_0H_0(0),L_0H_0(c)-c\}\bigr)}{G(L_0)}.
+\end{equation}
+Indeed after division by $G(s)$ both endpoint bounds decrease with $s$.
+For the other terms take
+\begin{align}
+ E(s)={}&2\ee^{-c}+s^k\ee^{-k}
+       +\frac{1+\log k}{\sqrt{\pi c}}\ee^{1.14ks-c}
+       +E_{\mathrm m}(s),\label{eq:err}\\
+ E_{\mathrm m}(s)={}&
+ \frac12\int_c^a\frac{\exp(sH_0(h)-h)}{\sqrt{\pi h}}\dd h .
+ \label{eq:miderr}
+\end{align}
+These terms cover the constant and bounded modes, \eqref{eq:linear},
+the ray integrals \eqref{eq:vertcost}, and \eqref{eq:middle} respectively.
+In \eqref{eq:linear} use
+\[
+ \frac{|\int_c^\infty P\rho\dd h|}{k!}
+ \le\frac{\sqrt q}{k!}\sqrt{\erfc(\sqrt c)}\le\ee^{-k}.
+\]
+Here $\sqrt q/k!\le1$ by the binomial theorem, and
+$\erfc(\sqrt c)\le\ee^{-c}$ follows from the Gaussian integral by
+translation. The shape conditions hold if $B_0T\ge k$ and
+$B_0\ge\max\{1.14k,H_0(a)\}$.
+
+
+\subsection{Location of the last two zeros}
+\begin{lemma}\label{lem:gaps}
+For $k\ge1024$ let $z=k^{1/3}$. Then
+\[
+ 4k-16.5z\le a,\qquad 4k-10.5z\le d<b\le4k-3,\qquad d-a\ge2.8z .
+\]
+\end{lemma}
+\begin{proof}
+The recurrence for monic Hermite polynomials identifies $\sqrt{2b}$
+and $\sqrt{2a}$ with the two largest eigenvalues of the symmetric
+tridiagonal matrix of size $2k$ with zero diagonal and adjacent
+entries $\sqrt{j}$, $1\le j<2k$. Its largest row sum is at most
+$\sqrt{2k-2}+\sqrt{2k-1}\le2\sqrt{2k-3/2}$, giving $b\le4k-3$.
+
+On the last $n$ coordinates put a vector with entries
+$\sin(j\pi/(n+1))$, $1\le j\le n$. Its Rayleigh quotient is at least
+$2\sqrt{2k-n}\cos(\pi/(n+1))$, using the sine addition formula and
+positivity of the entries. With $n=\lfloor(4\pi^2 k)^{1/3}\rfloor$,
+the inequality $\cos^2 x\ge1-x^2$ gives
+\[
+ b\ge4k-2n-\frac{4\pi^2k}{(n+1)^2}
+ \ge4k-3(4\pi^2)^{1/3}z.
+\]
+Now take two disjoint blocks of length
+$n=\lfloor(2\pi^2k)^{1/3}\rfloor$ at the end, separated by a single
+unused coordinate. The two vectors have zero mixed quadratic form.
+Every nonzero vector in their span has quotient at least
+$2\sqrt{2k-2n-1}\cos(\pi/(n+1))$. Min-max gives
+$a\ge4k-6(2\pi^2)^{1/3}z-2$, which suffices.
+
+At $b$ the differential equation implies
+\[
+ \sum_{i<k}\frac1{b-r_i}=\frac{P''(b)}{2P'(b)}=\frac{b-1/2}{2b}.
+\]
+At $d$ the sum excluding $b$ equals $1/(b-d)$ by $P'(d)=0$.
+Each of its terms is larger than at $b$, hence $b-d\le2.01$.
+This proves the lower bound on $d$.
+
+Finally $u(x)=\He_{2k}(x)\exp(-x^2/4)$ solves
+$u''+(2k+1/2-x^2/4)u=0$. Integration against $u$ between its last two
+zeros and the Dirichlet Poincar\'e inequality give
+\[
+ \frac{\pi^2}{(\sqrt{2b}-\sqrt{2a})^2}\le\frac{4k+1-a}{2},
+ \qquad b-a\ge2\pi\sqrt{\frac{a}{4k+1-a}}.
+\]
+Since $a\ge3.83k$ and $4k+1-a\le16.6z$, subtracting $2.01$
+gives $d-a\ge2.8z$.
+\end{proof}
+
+
+\subsection{Verification above the cutoff}
+Assume $k\ge1024$ and put $z=k^{1/3}$. The preceding lemma gives $d\ge3.895k$ and
+$K\le k+1/4$. Concavity of the logarithm on the unit intervals up to
+$k$ gives the first bound in
+\[
+ (k/\ee)^k\le\abs{P(0)}
+ =\prod_{j=1}^k(j-1/2)=\frac{(2k)!}{4^k k!}\le2(k/\ee)^k.
+\]
+The last follows from Stirling's inequalities. By \eqref{eq:energy},
+\[
+ k\exp(d/(2k)-1)K^{-1/(2k)}
+ \le A\le k\exp(d/(2k)-1)2^{1/k}.
+\]
+In particular
+\begin{align*}
+ B_0&\ge A\ee^{-0.16/k}\ge2.55k,& A&\le2.73k,\\
+ H_0(0)&\le0.37k,& H_0(c)&\le1.005k,\\
+ 1&<T<S\le1.55,& T&\le1.54 .
+\end{align*}
+For the last line, use the estimates for $B_0$ in \eqref{eq:parameters}
+and that $x\exp(-x/2)$ decreases for $x\ge2$. Thus
+$L_0\ge2.38$ and \eqref{eq:delta} gives
+$\delta\le8 k^2\exp(-1.1k)$.
+Also
+\begin{equation}\label{eq:C}
+ C:=\log K+2k\log(A/B_0)
+ \le \log(k+1/4)+0.32\le0.73z .
+\end{equation}
+The last inequality holds at $1024$ and the ratio of the middle
+expression to $z$ decreases thereafter. In particular
+$H_0(a)/B_0=\exp((a-d+C)/(2k))<1$, so all shape conditions hold.
+
+We estimate $E_{\mathrm m}(T)$ more carefully. With $v=d-h$, we have
+\begin{align}
+ \frac{E_{\mathrm m}(T)}{G(T)}
+ &\le\frac{k}{\sqrt2}\int_{2.8z}^{2k}\!\exp(-\Delta(v))\dd v,
+ \label{eq:Delta}\\
+ \Delta(v)&=(d-\tfrac32\log k)
+        \left(1-\exp\left(-\frac{v-C}{2k}\right)\right)-v.\notag
+\end{align}
+Here we used $\sqrt{d/h}\le\sqrt2$ and enlarged the integration
+interval by Lemma~\ref{lem:gaps}. Since $d-\tfrac32\log k\ge3.884k$,
+\eqref{eq:C} and $1-\ee^{-x}\ge x-x^2/2$ for $x\ge0$ give
+\[
+ \frac{\Delta(2.8z)}{z}\ge
+ 3.884\cdot\frac{2.07}{2}
+ \left(1-\frac{2.07}{4z^2}\right)-2.8\ge1.19 .
+\]
+On $[2.8z,k/2]$ we have
+$\Delta'\ge(3.884/2)\exp(-1/4)-1>0.49$.
+On $[k/2,2k]$, use $C/k\le0.0073$ at both endpoints and concavity
+to obtain $\Delta\ge0.34k$. Therefore
+\[
+ \frac{E_{\mathrm m}(T)}{G(T)}
+ \le \frac{k}{\sqrt2}\left(
+ \frac{\ee^{-1.19z}}{0.49}+2k\ee^{-0.34k}\right)<0.012.
+\]
+Both terms decrease over the stated range of $k$.
+
+At $s=1$, convexity of $H_0(h)-h$ and the bounds at $c,a$ give
+$H_0(h)-h\le-0.99k$ on $[c,a]$. Thus
+$T^k E_{\mathrm m}(1)\le 2\sqrt k\,\ee^{-0.55k}$.
+At $s=1,T$ the other terms of \eqref{eq:err}, multiplied by $(T/s)^k$,
+sum to at most $4\ee^{-0.19k}$. Since
+$1/(4k^3)\le G(T)\le1/k^3$,
+\[
+ \max\{T^k E(1),E(T)\}\le0.02 G(T).
+\]
+By \eqref{eq:initial} with $M=2$, $A\le2.73k$ and
+$\tau>2.4k$, we have $\varepsilon S^k<0.01$. For example, the
+two terms of $D_2 S^k$ are bounded by
+$2k(2.73\cdot1.55/9.6)^k$ and
+$3\sqrt k\,(1.55/\ee)^k$, respectively. Finally
+\[
+ (S/T)^k\le\exp\left(\frac{2\log k+\log4}{3.884}\right)\le k^{0.6}.
+\]
+Equation \eqref{eq:eta} gives $\eta<0.02$, while $H>0.97$ and
+$G(S)\ge1/k$. Proposition~\ref{prop:comparison} proves
+Theorem~\ref{thm:result} for all $k\ge1024$.

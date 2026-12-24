@@ -1,0 +1,118 @@
+\section{A formula at the product distribution}\label{sec:types}
+The cost in \eqref{eq:pen} distinguishes the product law from other joint empirical distributions.
+We now compute the limiting maximum in terms of a free energy for a single distribution.
+The argument also gives the limit at each fixed positive temperature and is independent of the random partition comparison.
+
+\subsection{Restriction to one empirical distribution}
+For a nonempty family $\B\subseteq\A$ let
+\[
+ P_\beta(\B)=\frac1{\beta n}
+     \log\left(\frac1{|\B|}\sum_{I\in\B} e^{\beta H_I}\right),
+ \qquad
+ P_\infty(\B)=\frac1n\max_{I\in\B}H_I .
+\]
+For Gaussian entries and any $0<\beta\le\infty$ these functions of the standard Gaussian array have Lipschitz constant at most $\sqrt{v/n}$.
+Indeed the coefficient vector of $H_I/n$ has that norm and the gradient at finite $\beta$ is a convex combination of such vectors.
+
+We record a concentration bound with enough precision to allow polynomially small probabilities.
+For a smooth $L$-Lipschitz function $F$ and independent standard Gaussian vectors $G,G'$, put $G_u=G\cos u+G'\sin u$.
+The velocity $G'_u$ is standard Gaussian independent of $G_u$.
+By Jensen's inequality with respect to $G'$ and then normalized Lebesgue measure on $[0,\pi/2]$,
+\[
+ \E e^{\lambda(F(G)-\E F(G))}
+ \le \E e^{\lambda(F(G)-F(G'))}
+ \le \frac2\pi\int_0^{\pi/2}
+       \E e^{-\lambda(\pi/2)\nabla F(G_u)\cdot G'_u}\,du
+ \le e^{\lambda^2\pi^2L^2/8}.
+\]
+For $P_\infty$ we pass to the limit by \eqref{eq:soft} and Fatou's lemma.
+Hence for $F=P_\beta(\B)$,
+\begin{equation}\label{eq:tail}
+ \Prob(|F-\E F|\ge x)\le 2e^{-2nx^2/(\pi^2 v)}\qquad(x>0).
+\end{equation}
+
+Call a law $\nu$ on $\{0,1\}^d$ admissible if
+$\A_\nu=\{I\in\A:\nu_I=\nu\}$ is nonempty.
+Choose $\nu_n$ maximizing $p_\nu=|\A_\nu|/|\A|$ among admissible laws.
+
+\begin{lemma}\label{lem:typical}
+If $\avec\to\al\in(0,1)^d$, then $\nu_n\to\rho_{\al}$.
+For each fixed $0<\beta\le\infty$ and Gaussian entries,
+\[
+ 0\le \E P_\beta(\A)-\E P_\beta(\A_{\nu_n})
+       =O_{d,\beta}\big(\sqrt{\log(n+1)/n}\big).
+\]
+\end{lemma}
+\begin{proof}
+There are at most $(n+1)^{2^d}$ empirical distributions, so $p_{\nu_n}\ge(n+1)^{-2^d}$.
+By counting words of length $n$,
+\[
+ p_\nu=\frac{n!}{\prod_z(n\nu(z))!}
+        \prod_{j=1}^d\binom{n}{k_j}^{-1}.
+\]
+Stirling's formula gives $n^{-1}\log p_\nu=h(\nu)-\sum_j h(\Ber(a_j))+O_d(\log(n+1)/n)$, with $h$ the Shannon entropy in nats and $0\log0=0$.
+The entropy difference is minus the relative entropy with respect to $\rho_{\avec}$.
+Every subsequential limit of $\nu_n$ therefore equals $\rho_{\al}$.
+
+For finite $\beta$ put $W_I=e^{\beta H_I}/\sum_{J\in\A}e^{\beta H_J}$.
+At $\beta=\infty$ use the point mass at the unique maximizer.
+By independent permutations of the axes, $\E W_I=1/|\A|$.
+For $R=\sum_{I\in\A_{\nu_n}}W_I$ and $p=p_{\nu_n}$ we get $\E R=p$, so $\Prob(R\ge p/2)\ge p/2$.
+For finite $\beta$,
+\[
+ P_\beta(\A)-P_\beta(\A_{\nu_n})=(\beta n)^{-1}\log(p/R).
+\]
+Its mean is nonnegative by Jensen's inequality, and on $R\ge p/2$ the difference is at most $(\beta n)^{-1}\log2$.
+At $\beta=\infty$ the difference is nonnegative and vanishes on the same event.
+By \eqref{eq:tail}, with $x=C_d\sqrt{\log(n+1)/n}$ and $C_d$ sufficiently large, the probability that either variable deviates from its expectation by more than $x$ is less than $p/2$.
+Intersecting the two events bounds the difference of the means by $2x+(\beta n)^{-1}\log2$, with $1/\infty=0$.
+\end{proof}
+
+\subsection{Evaluation by the constrained free energy}
+We specify the normalization in \cite[(1.1), (1.2), (2.12), (2.13), Theorem~5.7]{CHI}.
+Take the finite alphabet $\{0,1\}^d/\sqrt d$ in the Euclidean unit ball, with any full-support probability on it.
+For an admissible law $\nu$ on the bits write $\widehat\nu$ for its image under division by $\sqrt d$.
+Use
+\[
+ \xi(R)=d^d\prod_{j=1}^d R_{jj}.
+\]
+For spins $\sigma$ the polynomial
+$n^{-(d-1)/2}d^{d/2}\sum_{\boldsymbol i}G_{\boldsymbol i}\prod_j\sigma_{j,i_j}$
+defines the centered Gaussian field on all real matrices.
+As in Lemma~\ref{lem:block} its covariance is $n\xi(\sigma\tau^\top/n)$.
+On the rescaled bit configurations it is $H_I$ with self-overlap correction $\xi(\sigma\sigma^\top/n)=v$.
+For $t=\beta^2/2$ the constrained free energy at zero path, in the sign convention of \cite{CHI}, is
+\begin{equation}\label{eq:type}
+ F_n^{\widehat\nu}(t,0)=t v-\beta\,\E P_\beta(\A_\nu).
+\end{equation}
+Here the measure on configurations of the given empirical law is uniform and has total mass one.
+By \cite[Theorem~5.7, (5.15)]{CHI}, along every sequence of admissible laws converging to $\rho$ the left side of \eqref{eq:type} tends to $f^{\widehat\rho}(t,0)$ in the notation of that paper.
+On the finite alphabet ordinary convergence implies the required Wasserstein convergence.
+
+For $\beta>0$ put
+\[
+ p_\beta(\al)=\frac{t v(\al)-f^{\widehat{\rho_{\al}}}(t,0)}{\beta},
+ \qquad t=\beta^2/2 .
+\]
+Lemma~\ref{lem:typical} and \eqref{eq:type} give $\E P_\beta(\A)\to p_\beta(\al)$.
+The same limit holds for every entry law of Theorem~\ref{thm:dense} by Lemma~\ref{lem:replace}.
+Since $0\le P_\infty-P_\beta\le(\beta n)^{-1}\log|\A|$, we obtain
+\begin{equation}\label{eq:formula}
+ 0\le g_d(\al)-p_\beta(\al)
+      \le\frac1\beta\sum_{j=1}^d h(\Ber(\alpha_j)).
+\end{equation}
+Thus the maximum is determined by a single distribution at each temperature.
+
+For clarity, in the square matrix case with $k=\lfloor\alpha n\rfloor$, the positive-temperature expression in \cite{dz} is
+\[
+ \frac Tn\log\sum_{I\in\A}
+  \exp\left(\frac nT\frac{\sqrt n}{k^2}
+         \sum_{(i,j)\in S_I}X_{ij}\right)
+ =T\big(\beta_n P_{\beta_n}(\A)+n^{-1}\log|\A|\big),
+ \qquad \beta_n=\frac{n^2}{T k^2}.
+\]
+For fixed $T>0$ we have $\beta_n\to\beta=1/(T\alpha^2)$.
+The map $u\mapsto uP_u(\A)$ is Lipschitz with random constant $\max_I|H_I|/n$.
+The expectation of this constant stays bounded by Lemma~\ref{lem:replace} applied to $X$ and $-X$ and the bound on the absolute value of one fixed $H_I/n$.
+Using the variance estimate in that lemma, the expression converges in probability to
+$T(\beta p_\beta(\alpha,\alpha)+2h(\Ber(\alpha)))$.

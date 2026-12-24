@@ -1,0 +1,28 @@
+{
+  "slug": "oeis-a380494-prime-order",
+  "title": "Prime order and traversal",
+  "short_title": "Prime order and traversal",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The earlier inversion found by Kiyan1929 and formalized by Kalledieprogramiersau places 64153 before 64151. This refutes the increasing-order requirement and the root conjunction. The traversal question is separate.",
+  "summary_zh": "64153 先于 64151 出现，否定素数按递增顺序出现的要求以及包含该要求的合取命题。另核对了 107 与 109 的顺序。",
+  "coverage": "逆序已有 Kiyan1929 的公开报告 #206318及 Kalledieprogramiersau 的形式化。本项保留复核与局部归约。遍历性 H1 仍是单独问题。",
+  "references": {
+    "problem": "OEIS A380494",
+    "pull_requests": [
+      246728
+    ],
+    "prior": {
+      "Earlier inversion": "https://github.com/lefttosolve2/open-math-agents/issues/206318",
+      "Earlier formalization": "https://github.com/Kalledieprogramiersau/oeis-a380494-lean/releases/tag/v1.0.0"
+    }
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a380494-prime-order/notes/01.md",
+    "materials": "preprints/oeis-a380494-prime-order/materials.json"
+  }
+}

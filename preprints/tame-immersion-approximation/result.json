@@ -1,0 +1,28 @@
+{
+  "slug": "tame-immersion-approximation",
+  "title": "Tame approximation of codimension-one immersions",
+  "short_title": "Tame approximation of codimension-one immersions",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Compact codimension-one immersions in any dimension admit arbitrarily fine tame approximation relative to a prescribed closed subset of the locally flat part.",
+  "summary_zh": "在任意维数对紧余维一浸入作任意精细的驯服逼近，并可固定原来局部平坦部分的指定闭子集。",
+  "coverage": "局部平坦按每一支理解。论证先改变环境流形，再应用嵌入逼近定理。",
+  "references": {
+    "problem": "MO 424953",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "b45291355d5e92602f092dff6a84cf6504e9974a",
+        "branch": "codex/research-mo-424953"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/tame-immersion-approximation/notes/01.md",
+    "materials": "preprints/tame-immersion-approximation/materials.json"
+  }
+}

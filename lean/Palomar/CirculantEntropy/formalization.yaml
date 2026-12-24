@@ -1,0 +1,2377 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Entropy of partial circulant products and binary Toeplitz matrices
+  description: For two independent uniform binary strings of length n at least two, the first floor(10n
+    / ln n) cyclic correlations have at least n/10 bits of entropy on average conditional on either string.
+    This gives a binary Toeplitz matrix with high output entropy and a single vector for each sufficiently
+    long stream that forces a probe lower bound for every word size.
+  authors:
+  - yxchen-leo
+  license: Apache-2.0
+  responsible_maintainers:
+  - yxchen-leo
+sources:
+- title: Entropy of partial circulant products and binary Toeplitz matrices
+  authors:
+  - Chen Yanxi
+  type: article
+  id: https://github.com/yxchen-leo/circulant-entropy/blob/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef/output/pdf/CirculantEntropy.pdf
+  relationship: formalizes
+  note: Manuscript version 1.2.0. The article is separate from the software license. See the statement map
+    below.
+  location: Theorems 1.1 and 1.2, row counts in Section 1, the 22-block estimate in Section 2, equation
+    (1.4), Corollary 7.1 including its online model and the two-bit example in Section 8.
+- title: A conjecture about the entropy of matrix vector products
+  authors:
+  - user45564
+  id: https://mathoverflow.net/questions/176987
+  type: web-post
+  relationship: formalizes
+  note: Original first rows and real products, with the actual eventual quantifier and row condition. A
+    stronger all-size statement allows repeated rows.
+- title: The complexity of computation in bit streams
+  authors:
+  - Raphael Clifford
+  - Markus Jalsenius
+  - Benjamin Sach
+  id: https://arxiv.org/abs/1504.00834
+  type: article
+  location: Conjecture 1, page 16
+  relationship: formalizes
+  note: Conjecture 1 with downward rounding as allowed by the integer convention on page 6. The Lean proof
+    gives both constants and a common vector for separated scales. The cell-probe lower bound is on paper.
+- title: Strongly log-concave measures and lattices
+  id: https://arxiv.org/abs/2610.29238v2
+  type: article
+  location: Section 3
+  relationship: background
+- title: An inequality for Gaussians on lattices
+  id: https://arxiv.org/abs/1502.04796
+  type: article
+  relationship: background
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/100744
+  relationship: adapts
+  note: The catalogue statement leaves the existential threshold unused. It asks for all n at least two.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/195433
+  relationship: adapts
+  note: Binary projection for the small range.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/294562
+  relationship: builds-on
+  note: Merged proof of the unconditional all-size statement. The source implication and conditional bounds
+    are recorded separately.
+- id: https://github.com/yxchen-leo/open-math-agents/tree/f0a8800c243a1bc236d7a6d1bc4bce30c9a48bf0/research/mo-176987/
+  relationship: builds-on
+  note: Standalone predecessor ported to Lean 4.35.0 and organized into modules. The independent interface
+    also covers the quantified source questions and the construction for online convolution.
+- id: https://github.com/yxchen-leo/circulant-entropy/tree/d35d04ed6a4b8a8f9effd9274917a2fda978c8ef
+  relationship: builds-on
+  note: The standalone development supplies these Lean proofs. The local copy reorganizes imports and records
+    changes and credits in notices/sources.json.
+classification:
+  arxiv:
+  - cs.IT
+  - cs.DS
+  msc2020:
+  - 94A17
+  - 60B20
+  - 11H06
+  - 68Q17
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: OpenAI Codex (GPT-6) was used extensively for mathematics, Lean code, verification, literature
+    searches and manuscript drafting. Earlier contributions are documented in the sources and docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 and 22 December revisions, formal proofs and verification.
+    Earlier credits refer to the corresponding editions.
+status:
+  scope: Lean proves both conditional entropy bounds in Theorem 1.1, the real-matrix conclusion of MathOverflow
+    176987, Theorem 1.2 including the average bound, and Conjecture 1 of Clifford, Jalsenius and Sach with
+    floor rounding. The independent comparisons also include the necessary number of rows, exact finite
+    counts for the rectangular blocks, the two-bit example and the expected cost in Corollary 7.1. For each
+    N ≥ 2^64 a single binary vector works for every positive word size w and every zero-error randomized
+    adaptive protocol in the stated model. Some input has expected cost at least N (log₂ N)² / (2073600
+    w log₂ log₂ N). The independent statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: CirculantClaim.conditional_bound
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.matrix_exists
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.matrix_average
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.correlation
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.entropy_bits
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.entropy_matrix
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.real_agrees
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.cutoff
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.catalogue_iff_all
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.catalogue_solution
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.original_of_catalogue
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.original
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.real_bound
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.parity_range
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.middle_range
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.collisions
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.all_heights
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.cjs
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.width_pow
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.power_matrix
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.simultaneous
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.two_bits
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.online
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.row_count
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CirculantClaim.block_count
+    file: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: The Left to Solve statement quantifies over all n at least two and does not use its existential
+    N. The original question is eventual and requires a nonempty proper prefix. Lean proves the implication
+    and the exact cutoff 22027. The formal analytic estimates use an integral majorant and a one-sided perturbation.
+    The formal probe model requires a random tape law independent of the input, almost-sure correctness
+    on each input and a measurable cost up to null sets. The paper gives additional geometric arguments
+    and finite examples listed below.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/CirculantEntropy.lean
+  solution: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+  comparator: lean/ComparatorChallenges/CirculantEntropy.json
+  statements:
+  - source: Theorem 1.1. Conditional and unconditional bounds throughout both ranges
+    lean: CirculantClaim.conditional_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Theorem 1.2. A single matrix with both lower bounds
+    lean: CirculantClaim.matrix_exists
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Theorem 1.2. Average over the first row
+    lean: CirculantClaim.matrix_average
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Equation (1.1). Change of summation index from the matrix product
+    lean: CirculantClaim.correlation
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 8. Entropy of a uniform string
+    lean: CirculantClaim.entropy_bits
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 8. Entropy of a nonempty prefix of the random circulant
+    lean: CirculantClaim.entropy_matrix
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Sections 1 and 8. Real and integer products have the same entropy
+    lean: CirculantClaim.real_agrees
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 1. The prescribed number of rows is less than n precisely from n = 22027
+    lean: CirculantClaim.cutoff
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 8. The unused existential in the catalogue is equivalent to no size threshold beyond
+      two
+    lean: CirculantClaim.catalogue_iff_all
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 8. Unconditional entropy for all n at least two in the catalogue convention
+    lean: CirculantClaim.catalogue_solution
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 8. An answer to the catalogue suffices for the eventual real-product assertion
+    lean: CirculantClaim.original_of_catalogue
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: MathOverflow 176987. Eventual bound with 0 < s < n, first rows and real products
+    lean: CirculantClaim.original
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: MathOverflow 176987. The real-product assertion for every n at least 22027
+    lean: CirculantClaim.real_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 2. Conditional entropy for log n at most 99
+    lean: CirculantClaim.parity_range
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 2. Conditional entropy for 99 < log n ≤ 250
+    lean: CirculantClaim.middle_range
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Equation (1.4). Shared-input pair count after clearing the normalization
+    lean: CirculantClaim.collisions
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 7. Matrix bound for every natural height, with zero width at heights zero and one
+    lean: CirculantClaim.all_heights
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Clifford, Jalsenius and Sach, Conjecture 1. One pair of positive constants for every positive
+      height
+    lean: CirculantClaim.cjs
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 7. Exact width at a power of two
+    lean: CirculantClaim.width_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 7. A Toeplitz matrix of height 2^e and width e times 2^e
+    lean: CirculantClaim.power_matrix
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Corollary 7.1, Step 1. One binary vector realizing high-entropy blocks at all prescribed separated
+      scales
+    lean: CirculantClaim.simultaneous
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - source: Section 8. Conditional entropy 11/8 bits and shared-input collision probability 15/32
+    lean: CirculantClaim.two_bits
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+  - lean: CirculantClaim.online
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Corollary 7.1. For N ≥ 2^64 there is one binary F for all w ≥ 1 and all exact algorithms in
+      the stated model. Some input has expected total probe count at least N(log₂ N)²/(2073600 w log₂ log₂
+      N).
+  - lean: CirculantClaim.row_count
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Section 1. Range and entropy upper bounds for every positive string length and every row count,
+      and the necessary row count for n/10 bits.
+  - lean: CirculantClaim.block_count
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Section 2. Exact annihilation count for every nonzero row and strict bounds for failure of full
+      row rank in the 22 blocks.
+  - source: Section 2, kernel of the binary projection. circShiftIdx_eq_sub
+    lean: OMA.S_mo_176987.circShiftIdx_eq_sub
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, kernel of the binary projection. circKernel_card_le
+    lean: OMA.S_mo_176987.circKernel_card_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. fibre_le_of_eq_imp
+    lean: OMA.S_mo_176987.fibre_le_of_eq_imp
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. fibre_le_comp
+    lean: OMA.S_mo_176987.fibre_le_comp
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. entropy_eq_average_information
+    lean: OMA.S_mo_176987.entropy_eq_average_information
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. entropy_le_of_fibre_le
+    lean: OMA.S_mo_176987.entropy_le_of_fibre_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. entropy_comp_le
+    lean: OMA.S_mo_176987.entropy_comp_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. entropy_ge_of_fibre_le_real
+    lean: OMA.S_mo_176987.entropy_ge_of_fibre_le_real
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. le_entropy_of_rpow_mul_fibre_le
+    lean: OMA.S_mo_176987.le_entropy_of_rpow_mul_fibre_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. le_entropy_of_pow_mul_fibre_le
+    lean: OMA.S_mo_176987.le_entropy_of_pow_mul_fibre_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, information and fibre inequalities. le_entropy_of_pow_mul_comp_fibre_le
+    lean: OMA.S_mo_176987.le_entropy_of_pow_mul_comp_fibre_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, expansion over binary characters. fibre_binaryMatrix_mul_pow_eq
+    lean: OMA.S_mo_176987.fibre_binaryMatrix_mul_pow_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, expansion over binary characters. fibre_binaryMatrix_mul_pow_le
+    lean: OMA.S_mo_176987.fibre_binaryMatrix_mul_pow_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, projection of fibres and prefix entropy. injective_bit
+    lean: OMA.S_mo_176987.injective_bit
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, projection of fibres and prefix entropy. fibres_project
+    lean: OMA.S_mo_176987.fibres_project
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, projection of fibres and prefix entropy. scaled_fibre_le
+    lean: OMA.S_mo_176987.scaled_fibre_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, projection of fibres and prefix entropy. output_fibre_bound
+    lean: OMA.S_mo_176987.output_fibre_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, projection of fibres and prefix entropy. entropy_prefix
+    lean: OMA.S_mo_176987.entropy_prefix
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 2, projection of fibres and prefix entropy. entropy_log_le_99
+    lean: OMA.S_mo_176987.entropy_log_le_99
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 1, splitting the catalogue proof at log n = 99. close
+    lean: Circulant.close
+    module: lean/Math/InformationTheory/CirculantEntropy/Binary.lean
+    status: proved
+  - source: Section 1, collision entropy and change of variables. collision_entropy
+    lean: Circulant.Conditional.collision_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 1, collision entropy and change of variables. change_input
+    lean: Circulant.Conditional.change_input
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 1, reversal and interchange of the two inputs. shift_val
+    lean: Circulant.Conditional.shift_val
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 1, reversal and interchange of the two inputs. reflect_twice
+    lean: Circulant.Conditional.reflect_twice
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 1, reversal and interchange of the two inputs. swapped
+    lean: Circulant.Conditional.swapped
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Equation (1.2). Equivalence of the two conditionings by reversal
+    lean: Circulant.Conditional.interchange
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, parity and short prefixes. sub_inj
+    lean: Circulant.Conditional.sub_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, parity and short prefixes. pair_slice
+    lean: Circulant.Conditional.pair_slice
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, parity and short prefixes. par_bound
+    lean: Circulant.Conditional.par_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, parity and short prefixes. via_prefix
+    lean: Circulant.Conditional.via_prefix
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, parity and short prefixes. two
+    lean: Circulant.Conditional.two
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, parity and short prefixes. small
+    lean: Circulant.Conditional.small
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, intermediate range of the conditional estimate. medium
+    lean: Circulant.Conditional.medium
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 6, choice of the projection dimension and constants. log_loss
+    lean: Circulant.Conditional.log_loss
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 6, choice of the projection dimension and constants. pick_size
+    lean: Circulant.Conditional.pick_size
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 6, choice of the projection dimension and constants. numeric
+    lean: Circulant.Conditional.numeric
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Equation (1.4). Shared-input pair count after clearing the normalization
+    lean: Circulant.Conditional.fewer_collisions
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Theorem 1.1 at s ≥ s₁(n) for log n greater than 250
+    lean: Circulant.Conditional.fewer_rows
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Theorem 1.1 at s₀(n). Both inequalities for entropy given the second string
+    lean: Circulant.Conditional.all_n
+    module: lean/Math/InformationTheory/CirculantEntropy/ConditionalEntropy.lean
+    status: proved
+  - source: Section 2, binary range. small
+    lean: Circulant.small
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. fibpos
+    lean: Circulant.fibpos
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. sum_fib
+    lean: Circulant.sum_fib
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. fib_prod
+    lean: Circulant.fib_prod
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. info_sum
+    lean: Circulant.info_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. conditioned
+    lean: Circulant.conditioned
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. pairs_entropy
+    lean: Circulant.pairs_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. sizeBits
+    lean: Circulant.sizeBits
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 1, finite entropy and collisions. reducePairs
+    lean: Circulant.reducePairs
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. chi_sum
+    lean: Circulant.chi_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. chi_orth
+    lean: Circulant.chi_orth
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. chi_orth_pi
+    lean: Circulant.chi_orth_pi
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. fac_nonneg
+    lean: Circulant.fac_nonneg
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. fac_le
+    lean: Circulant.fac_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. fac_pow
+    lean: Circulant.fac_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. fac_moment
+    lean: Circulant.fac_moment
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. charcol_sum
+    lean: Circulant.charcol_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, discrete Fourier inversion and the moment of order 22. fibre_fourier
+    lean: Circulant.fibre_fourier
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. hc
+    lean: Circulant.hc
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. unon
+    lean: Circulant.unon
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. ule
+    lean: Circulant.ule
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. umoment
+    lean: Circulant.umoment
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. amgm22
+    lean: Circulant.amgm22
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. block_bound
+    lean: Circulant.block_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. block_sum
+    lean: Circulant.block_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. atom_bound
+    lean: Circulant.atom_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. c_le
+    lean: Circulant.c_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, products over blocks and the atom bound. fac_entropy
+    lean: Circulant.fac_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, passage from binary rank to injectivity modulo sixteen. lift8_add
+    lean: Circulant.lift8_add
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, passage from binary rank to injectivity modulo sixteen. lift8_bit
+    lean: Circulant.lift8_bit
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, passage from binary rank to injectivity modulo sixteen. lift8_inj
+    lean: Circulant.lift8_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, passage from binary rank to injectivity modulo sixteen. lift8_sum
+    lean: Circulant.lift8_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, passage from binary rank to injectivity modulo sixteen. mod2_to_16
+    lean: Circulant.mod2_to_16
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, rank and location of the good blocks. blockKernel
+    lean: Circulant.blockKernel
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, rank and location of the good blocks. start_end
+    lean: Circulant.start_end
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, rank and location of the good blocks. block_inj
+    lean: Circulant.block_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, rank and location of the good blocks. good_blocks
+    lean: Circulant.good_blocks
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, conditional averaging and the second finite range. comm_entropy
+    lean: Circulant.comm_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, conditional averaging and the second finite range. nonneg_entropy
+    lean: Circulant.nonneg_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, conditional averaging and the second finite range. good_entropy
+    lean: Circulant.good_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, conditional averaging and the second finite range. medium
+    lean: Circulant.medium
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 2, conditional averaging and the second finite range. through250
+    lean: Circulant.through250
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 6, dimensions and the large range of the unconditional estimate. finish
+    lean: Circulant.finish
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 6, dimensions and the large range of the unconditional estimate. log_little
+    lean: Circulant.log_little
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 6, dimensions and the large range of the unconditional estimate. choose_m
+    lean: Circulant.choose_m
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 6, dimensions and the large range of the unconditional estimate. numerical
+    lean: Circulant.numerical
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 6, dimensions and the large range of the unconditional estimate. large_n
+    lean: Circulant.large_n
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 8. Unconditional entropy for all n at least two in the catalogue convention
+    lean: OMA.S_mo_176987.solution
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Section 8. Unconditional bound with the unused existential removed
+    lean: entropy_all_n
+    module: lean/Math/InformationTheory/CirculantEntropy/Entropy.lean
+    status: proved
+  - source: Theorem 1.1, prefixes and both ranges. monotone
+    lean: EntropyPaper.monotone
+    module: lean/Math/InformationTheory/CirculantEntropy/EntropyTheorems.lean
+    status: proved
+  - source: Theorem 1.1. Conditional and unconditional bounds throughout both ranges
+    lean: EntropyPaper.correlations
+    module: lean/Math/InformationTheory/CirculantEntropy/EntropyTheorems.lean
+    status: proved
+  - source: Theorem 1.2. A single matrix with both lower bounds
+    lean: EntropyPaper.toeplitz
+    module: lean/Math/InformationTheory/CirculantEntropy/EntropyTheorems.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_val
+    lean: Negacyclic.Frame.vec_val
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_inj
+    lean: Negacyclic.Frame.vec_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. finrank
+    lean: Negacyclic.Frame.finrank
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_pow
+    lean: Negacyclic.Frame.vec_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. ev_pow
+    lean: Negacyclic.Frame.ev_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. ev_unit
+    lean: Negacyclic.Frame.ev_unit
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. ev_power
+    lean: Negacyclic.Frame.ev_power
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_one
+    lean: Negacyclic.Frame.vec_one
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_prod_pow
+    lean: Negacyclic.Frame.vec_prod_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. extend
+    lean: Negacyclic.Frame.extend
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_prod
+    lean: Negacyclic.Frame.vec_prod
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. vec_nat
+    lean: Negacyclic.Frame.vec_nat
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, arithmetic of the power basis. regular
+    lean: Negacyclic.Frame.regular
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. den_iff
+    lean: Negacyclic.Frame.den_iff
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. class_bound
+    lean: Negacyclic.Frame.class_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. den_sub_vec
+    lean: Negacyclic.Frame.den_sub_vec
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. weight_nn
+    lean: Negacyclic.Frame.weight_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. small_sum
+    lean: Negacyclic.Frame.small_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. rem_mem
+    lean: Negacyclic.Frame.rem_mem
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, denominators and their translates. den_rem
+    lean: Negacyclic.Frame.den_rem
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, summation of the continuous majorant. major_ct
+    lean: Negacyclic.Frame.major_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, summation of the continuous majorant. major_nn
+    lean: Negacyclic.Frame.major_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, summation of the continuous majorant. local_sum
+    lean: Negacyclic.Frame.local_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, summation of the continuous majorant. all_sum
+    lean: Negacyclic.Frame.all_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, summation of the continuous majorant. dominates
+    lean: Negacyclic.Frame.dominates
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. z_isometry
+    lean: Negacyclic.Frame.z_isometry
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. rot0_pair
+    lean: Negacyclic.Frame.rot0_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. rot0_norm
+    lean: Negacyclic.Frame.rot0_norm
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. rot_power
+    lean: Negacyclic.Frame.rot_power
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. rot_period
+    lean: Negacyclic.Frame.rot_period
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. vec_decode
+    lean: Negacyclic.Frame.vec_decode
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. lat_pair
+    lean: Negacyclic.Frame.lat_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, coordinates and invariance under the signed shift. rot_preserves
+    lean: Negacyclic.Frame.rot_preserves
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. vec_sum
+    lean: Negacyclic.Frame.vec_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. inside_sub
+    lean: Negacyclic.Frame.inside_sub
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. inside_sum
+    lean: Negacyclic.Frame.inside_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. line_span
+    lean: Negacyclic.Frame.line_span
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. vert
+    lean: Negacyclic.Frame.vert
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. no_vertical
+    lean: Negacyclic.Frame.no_vertical
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, invariant sections and the graph of a slope. graph
+    lean: Negacyclic.Frame.graph
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5, large mass and the integral over the cube. large
+    lean: Negacyclic.Frame.large
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 5. Exceptional contribution to the integral of a continuous function
+    lean: Negacyclic.Frame.exceptional
+    module: lean/Math/InformationTheory/CirculantEntropy/Exceptional.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_cont
+    lean: Osc.chi_cont
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_zero
+    lean: Osc.chi_zero
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_norm
+    lean: Osc.chi_norm
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_add
+    lean: Osc.chi_add
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_neg
+    lean: Osc.chi_neg
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_sub
+    lean: Osc.chi_sub
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. g_pos
+    lean: Osc.g_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. g_sum
+    lean: Osc.g_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. win_nn
+    lean: Osc.win_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. phase_sum
+    lean: Osc.phase_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. one_dim
+    lean: Osc.one_dim
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. chi_sum
+    lean: Osc.chi_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. lump_nn
+    lean: Osc.lump_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. lump_sum
+    lean: Osc.lump_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. dot_sub
+    lean: Osc.dot_sub
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. dot_add
+    lean: Osc.dot_add
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, characters, periodic Gaussian and summability. rho_pos
+    lean: Osc.rho_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, Gaussian Fourier expansion and the block sum. poisson
+    lean: Osc.poisson
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, Gaussian Fourier expansion and the block sum. mass_sum
+    lean: Osc.mass_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, Gaussian Fourier expansion and the block sum. amp_sq
+    lean: Osc.amp_sq
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, Gaussian Fourier expansion and the block sum. osc_sum
+    lean: Osc.osc_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, Gaussian Fourier expansion and the block sum. osc_upper
+    lean: Osc.osc_upper
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, pairs of box points with prescribed difference. mem_box
+    lean: Osc.mem_box
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, pairs of box points with prescribed difference. box_card
+    lean: Osc.box_card
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, pairs of box points with prescribed difference. diff_card
+    lean: Osc.diff_card
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, pairs of box points with prescribed difference. one_card
+    lean: Osc.one_card
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, pairs of box points with prescribed difference. diff_upper
+    lean: Osc.diff_upper
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, pairs of box points with prescribed difference. pair_expansion
+    lean: Osc.pair_expansion
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, uniform estimate for one group. collision
+    lean: Osc.collision
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, uniform estimate for one group. centre_rho
+    lean: Osc.centre_rho
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, uniform estimate for one group. base_bound
+    lean: Osc.base_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, uniform estimate for one group. num_bound
+    lean: Osc.num_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, uniform estimate for one group. group_bound
+    lean: Osc.group_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. one_orth
+    lean: Osc.one_orth
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. orth
+    lean: Osc.orth
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. dot_diff
+    lean: Osc.dot_diff
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. chi_integrable
+    lean: Osc.chi_integrable
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. orth_re
+    lean: Osc.orth_re
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. full_energy
+    lean: Osc.full_energy
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, torus orthogonality and projection. project
+    lean: Osc.project
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. piece_ct
+    lean: Osc.piece_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. piece_nn
+    lean: Osc.piece_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. piece_le
+    lean: Osc.piece_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. factor
+    lean: Osc.factor
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. code_eq
+    lean: Osc.code_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. code_range
+    lean: Osc.code_range
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. code_inj
+    lean: Osc.code_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. encode_val
+    lean: Osc.encode_val
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. encode_inj
+    lean: Osc.encode_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. wd_card
+    lean: Osc.wd_card
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, independent bits and the six-bit encoding. cover
+    lean: Osc.cover
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, averaging a group of bits. block_bound
+    lean: Osc.block_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, averaging a group of bits. patch_hit
+    lean: Osc.patch_hit
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, averaging a group of bits. patch_sum
+    lean: Osc.patch_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, averaging a group of bits. patch_diff
+    lean: Osc.patch_diff
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, averaging a group of bits. patch_lin
+    lean: Osc.patch_lin
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, averaging a group of bits. contract
+    lean: Osc.contract
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, iteration over the disjoint groups. cross_eq
+    lean: Osc.cross_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, iteration over the disjoint groups. once
+    lean: Osc.once
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, iteration over the disjoint groups. contraction_le
+    lean: Osc.contraction_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, iteration over the disjoint groups. many
+    lean: Osc.many
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. idx_window
+    lean: Osc.idx_window
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. idx_lt
+    lean: Osc.idx_lt
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. window_eq
+    lean: Osc.window_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. idx_inj
+    lean: Osc.idx_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. shift_eq
+    lean: Osc.shift_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. orig_lt
+    lean: Osc.orig_lt
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. xo_lt
+    lean: Osc.xo_lt
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. vo_lt
+    lean: Osc.vo_lt
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. xo_inj
+    lean: Osc.xo_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. vo_inj
+    lean: Osc.vo_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. X_inj
+    lean: Osc.X_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, injective choices of input indices. Vp_inj
+    lean: Osc.Vp_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, within-group and cross-group coefficients. offset
+    lean: Osc.offset
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, within-group and cross-group coefficients. w_ct
+    lean: Osc.w_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, within-group and cross-group coefficients. w_same
+    lean: Osc.w_same
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, within-group and cross-group coefficients. w_later
+    lean: Osc.w_later
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 3, within-group and cross-group coefficients. good
+    lean: Osc.good
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5, average of the projection energy. contraction_ct
+    lean: Osc.contraction_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5, average of the projection energy. averaged
+    lean: Osc.averaged
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5, average of the projection energy. proj_eq
+    lean: Osc.proj_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5, average of the projection energy. proj_dot
+    lean: Osc.proj_dot
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5, average of the projection energy. proj_energy
+    lean: Osc.proj_energy
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5, average of the projection energy. proj_integrable
+    lean: Osc.proj_integrable
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Sections 3 and 5. Collision count via a projection, conditional on equality of outputs implying
+      equality of projections
+    lean: Osc.pair_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Fourier.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. trace_basis
+    lean: SmallMass.trace_basis
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. trace_cont
+    lean: SmallMass.trace_cont
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. tr
+    lean: SmallMass.Nice.tr
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. nice_closed
+    lean: SmallMass.nice_closed
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. cs
+    lean: SmallMass.Nice.cs
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. norm
+    lean: SmallMass.Nice.norm
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. quad_le
+    lean: SmallMass.Nice.quad_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. wt_nn
+    lean: SmallMass.wt_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. wt_le
+    lean: SmallMass.wt_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. wt_one
+    lean: SmallMass.wt_one
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. wt_eq
+    lean: SmallMass.Nice.wt_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, trace and Gaussian weights. wt0
+    lean: SmallMass.Nice.wt0
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. repr
+    lean: SmallMass.Nice.repr
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. wt_shift
+    lean: SmallMass.Nice.wt_shift
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. term_semict
+    lean: SmallMass.term_semict
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. pointing
+    lean: SmallMass.pointing
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. term_le
+    lean: SmallMass.Nice.term_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. term_nn
+    lean: SmallMass.term_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. score_eq
+    lean: SmallMass.score_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. coarse
+    lean: SmallMass.Nice.coarse
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. sum
+    lean: SmallMass.decays.sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. wt
+    lean: SmallMass.decays.wt
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. pos
+    lean: SmallMass.decays.pos
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. score_upper
+    lean: SmallMass.score_upper
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, semicontinuity and the maximum. score_max
+    lean: SmallMass.score_max
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. light_nn
+    lean: SmallMass.light_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. tilt_nn
+    lean: SmallMass.tilt_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. light_sq
+    lean: SmallMass.light_sq
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. moment_zero
+    lean: SmallMass.moment_zero
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. light_bound
+    lean: SmallMass.Nice.light_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. light
+    lean: SmallMass.decays.light
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. tilt
+    lean: SmallMass.decays.tilt
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, tilted Gaussian sums. zero_out
+    lean: SmallMass.Nice.zero_out
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. parallelogram
+    lean: SmallMass.Nice.parallelogram
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. double
+    lean: SmallMass.Nice.double
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. parity_equal
+    lean: SmallMass.parity_equal
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. parity_sol
+    lean: SmallMass.parity_sol
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. strip_nn
+    lean: SmallMass.strip_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. strip
+    lean: SmallMass.decays.strip
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. parity_product
+    lean: SmallMass.parity_product
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. moment_pair
+    lean: SmallMass.moment_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. moment_pow
+    lean: SmallMass.moment_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, parity classes and the inequality for translates. moment_pos
+    lean: SmallMass.moment_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, iteration and symmetry of moments. boosted
+    lean: SmallMass.boosted
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, iteration and symmetry of moments. wt_neg
+    lean: SmallMass.Nice.wt_neg
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, iteration and symmetry of moments. wt_rot
+    lean: SmallMass.Nice.wt_rot
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, iteration and symmetry of moments. moment_neg
+    lean: SmallMass.moment_neg
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, iteration and symmetry of moments. moment_rot
+    lean: SmallMass.moment_rot
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. variance_le
+    lean: SmallMass.variance_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. var_bound
+    lean: SmallMass.decays.var_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. comm_pow
+    lean: SmallMass.Nice.comm_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. move_apply
+    lean: SmallMass.move_apply
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. move_comm
+    lean: SmallMass.Nice.move_comm
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. move_symm
+    lean: SmallMass.move_symm
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. move_inner
+    lean: SmallMass.move_inner
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. trace_move
+    lean: SmallMass.trace_move
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. rate_pos
+    lean: SmallMass.rate_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, second moment bound and invariant perturbation. move_bound
+    lean: SmallMass.move_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. shrunk
+    lean: SmallMass.Nice.shrunk
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. shrink_est
+    lean: SmallMass.shrink_est
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. shrink_lower
+    lean: SmallMass.shrink_lower
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. diff
+    lean: SmallMass.decays.diff
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. total_lower
+    lean: SmallMass.total_lower
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. scalar_test
+    lean: SmallMass.scalar_test
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, one-sided variation at a maximum. opt_tilt
+    lean: SmallMass.opt_tilt
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. lump_eq
+    lean: SmallMass.lump_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. lump_sum
+    lean: SmallMass.lump_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. lump_invar
+    lean: SmallMass.lump_invar
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. lump_point
+    lean: SmallMass.lump_point
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. thick_of
+    lean: SmallMass.thick_of
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. normal_nice
+    lean: SmallMass.normal_nice
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. trace_normal
+    lean: SmallMass.trace_normal
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. wt_normal
+    lean: SmallMass.wt_normal
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4, translated sums on an invariant subspace. mass
+    lean: SmallMass.decays.mass
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 4. Large Gaussian mass implies a uniform lower bound on translated finite sums in an
+      invariant subspace
+    lean: SmallMass.reverse
+    module: lean/Math/InformationTheory/CirculantEntropy/Gaussian.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. cost_nn
+    lean: CountIdeals.cost_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. norm_pos
+    lean: CountIdeals.norm_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. big
+    lean: CountIdeals.big
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. cost_small
+    lean: CountIdeals.cost_small
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. cost_mul
+    lean: CountIdeals.cost_mul
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. prime_card
+    lean: CountIdeals.prime_card
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, ideal norms and prime factors. prime_cost
+    lean: CountIdeals.prime_cost
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, finite sums over nonzero integral ideals. factor_bound
+    lean: CountIdeals.factor_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5. Finite inverse cube norm sum bounded by the exponential of twice the rank
+    lean: CountIdeals.bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, upper bound on denominator classes. finite_q
+    lean: CountIdeals.finite_q
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, upper bound on denominator classes. rep_mk
+    lean: CountIdeals.rep_mk
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, upper bound on denominator classes. rep_sep
+    lean: CountIdeals.rep_sep
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Section 5, upper bound on denominator classes. denom_count
+    lean: CountIdeals.denom_count
+    module: lean/Math/InformationTheory/CirculantEntropy/Ideals.lean
+    status: proved
+  - source: Corollary 7.1, indices and consistency of the Toeplitz blocks. consistent
+    lean: BinaryToeplitz.Online.consistent
+    module: lean/Math/InformationTheory/CirculantEntropy/Online.lean
+    status: proved
+  - source: Corollary 7.1, indices and consistency of the Toeplitz blocks. position_bounds
+    lean: BinaryToeplitz.Online.position_bounds
+    module: lean/Math/InformationTheory/CirculantEntropy/Online.lean
+    status: proved
+  - source: Corollary 7.1, indices and consistency of the Toeplitz blocks. same_entry
+    lean: BinaryToeplitz.Online.same_entry
+    module: lean/Math/InformationTheory/CirculantEntropy/Online.lean
+    status: proved
+  - source: Corollary 7.1, a common vector under fit and separation. common
+    lean: BinaryToeplitz.Online.common
+    module: lean/Math/InformationTheory/CirculantEntropy/Online.lean
+    status: proved
+  - source: Corollary 7.1, Step 1. One binary vector realizing high-entropy blocks at all prescribed separated
+      scales
+    lean: BinaryToeplitz.Online.simultaneous
+    module: lean/Math/InformationTheory/CirculantEntropy/Online.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. coord_val
+    lean: Pack.coord_val
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. coord_inj
+    lean: Pack.coord_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. cube_sub
+    lean: Pack.cube_sub
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. cube_meas
+    lean: Pack.cube_meas
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. cube_vol
+    lean: Pack.cube_vol
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. cube_const
+    lean: Pack.cube_const
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. cube_int
+    lean: Pack.cube_int
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. separate
+    lean: Pack.separate
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. integral_pieces
+    lean: Pack.integral_pieces
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. compact_sums
+    lean: Pack.compact_sums
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, cube integrals and periodization. periodic_lower
+    lean: Pack.periodic_lower
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. gauss_nn
+    lean: Pack.gauss_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. gauss_ct
+    lean: Pack.gauss_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. gauss_prod
+    lean: Pack.gauss_prod
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. gauss_int
+    lean: Pack.gauss_int
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. integral_gauss
+    lean: Pack.integral_gauss
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. unit_det
+    lean: Pack.unit_det
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. integral_comp
+    lean: Pack.integral_comp
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. sum_pi
+    lean: Pack.sum_pi
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, change of variables for Gaussian integrals. geom_sum
+    lean: Pack.geom_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. lat_val
+    lean: Pack.lat_val
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. lat_inj
+    lean: Pack.lat_inj
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. lat_decay
+    lean: Pack.lat_decay
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. fst_pair
+    lean: Pack.fst_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. snd_pair
+    lean: Pack.snd_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. pair_eta
+    lean: Pack.pair_eta
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. block_det
+    lean: Pack.block_det
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. embed_bump
+    lean: Pack.embed_bump
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, the lattice in paired coordinates. embed_pair
+    lean: Pack.embed_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, estimates on sections. kernel_int
+    lean: Pack.kernel_int
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, estimates on sections. kernel_ct
+    lean: Pack.kernel_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, estimates on sections. kernel_nn
+    lean: Pack.kernel_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, estimates on sections. slice
+    lean: Pack.slice
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, estimates on sections. coord_pair
+    lean: Pack.coord_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, estimates on sections. split_coord
+    lean: Pack.split_coord
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, exclusion of full and vertical sections. not_full
+    lean: Pack.not_full
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, exclusion of full and vertical sections. not_vertical
+    lean: Pack.not_vertical
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, exclusion of full and vertical sections. nonzero_vec
+    lean: Pack.nonzero_vec
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 5, a bound on the graph of a slope. graph_bound
+    lean: Pack.graph_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/Packing.lean
+    status: proved
+  - source: Section 1, strict size cutoff and the original range. exp_ten
+    lean: Circulant.Conditional.exp_ten
+    module: lean/Math/InformationTheory/CirculantEntropy/PartialRows.lean
+    status: proved
+  - source: Section 1. The prescribed number of rows is less than n precisely from n = 22027
+    lean: Circulant.Conditional.cutoff
+    module: lean/Math/InformationTheory/CirculantEntropy/PartialRows.lean
+    status: proved
+  - source: Section 1, strict size cutoff and the original range. rows_pos
+    lean: Circulant.Conditional.rows_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/PartialRows.lean
+    status: proved
+  - source: Section 1, strict size cutoff and the original range. source
+    lean: Circulant.Conditional.source
+    module: lean/Math/InformationTheory/CirculantEntropy/PartialRows.lean
+    status: proved
+  - source: Section 8, real embedding and entropy. entropy_injective
+    lean: Circulant.Conditional.entropy_injective
+    module: lean/Math/InformationTheory/CirculantEntropy/RealProduct.lean
+    status: proved
+  - source: Sections 1 and 8. Real and integer products have the same entropy
+    lean: Circulant.Conditional.real_agrees
+    module: lean/Math/InformationTheory/CirculantEntropy/RealProduct.lean
+    status: proved
+  - source: MathOverflow 176987. The real-product assertion for every n at least 22027
+    lean: Circulant.Conditional.real_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/RealProduct.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. T_val
+    lean: Negacyclic.T_val
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. T_sub
+    lean: Negacyclic.T_sub
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. ev_mul
+    lean: Negacyclic.ev_mul
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. half_neg
+    lean: Negacyclic.half_neg
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. prim
+    lean: Negacyclic.prim
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. root_pow
+    lean: Negacyclic.root_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. root_norm
+    lean: Negacyclic.root_norm
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. root_nz
+    lean: Negacyclic.root_nz
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Sections 3 and 5, multiplication modulo z^m+1 and roots. root_flip
+    lean: Negacyclic.root_flip
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. root_sum
+    lean: Negacyclic.root_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. half_sum
+    lean: Negacyclic.half_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. col_zero
+    lean: Negacyclic.col_zero
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. col_eq
+    lean: Negacyclic.col_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. mat_re
+    lean: Negacyclic.mat_re
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. mat_im
+    lean: Negacyclic.mat_im
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. lpos
+    lean: Negacyclic.lpos
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, orthogonality on pairs of roots. ortho
+    lean: Negacyclic.ortho
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. F_det
+    lean: Negacyclic.F_det
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. F_sqn
+    lean: Negacyclic.F_sqn
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. F_re
+    lean: Negacyclic.F_re
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. F_im
+    lean: Negacyclic.F_im
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. ev_ext
+    lean: Negacyclic.ev_ext
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. F_pair
+    lean: Negacyclic.F_pair
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, coordinate transformation and isometry. parseval
+    lean: Negacyclic.parseval
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, multiplication and its spectral bound. T_comm
+    lean: Negacyclic.T_comm
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, multiplication and its spectral bound. T_assoc
+    lean: Negacyclic.T_assoc
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, multiplication and its spectral bound. spec_lower
+    lean: Negacyclic.spec_lower
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. rad_pos
+    lean: Negacyclic.rad_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. sep_ct
+    lean: Negacyclic.sep_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. sep_int
+    lean: Negacyclic.sep_int
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. sep_eval
+    lean: Negacyclic.sep_eval
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. boundJ
+    lean: Negacyclic.boundJ
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. tail_pos
+    lean: Negacyclic.tail_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. tail_ct
+    lean: Negacyclic.tail_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. rad_le
+    lean: Negacyclic.rad_le
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. tail_int
+    lean: Negacyclic.tail_int
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. tail_upper
+    lean: Negacyclic.tail_upper
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. env_ct
+    lean: Negacyclic.env_ct
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. env_nn
+    lean: Negacyclic.env_nn
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. env_J
+    lean: Negacyclic.env_J
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Section 5, separated real integrals and a majorant for the fourth power. env_int
+    lean: Negacyclic.env_int
+    module: lean/Math/InformationTheory/CirculantEntropy/SignedShift.lean
+    status: proved
+  - source: Equation (1.1). Change of summation index from the matrix product
+    lean: Circulant.Conditional.correlation
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 8. The unused existential in the catalogue is equivalent to no size threshold beyond
+      two
+    lean: Circulant.Conditional.catalogue_iff_all
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 8. An answer to the catalogue suffices for the eventual real-product assertion
+    lean: Circulant.Conditional.original_of_catalogue
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: MathOverflow 176987. Eventual bound with 0 < s < n, first rows and real products
+    lean: Circulant.Conditional.original
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Clifford, Jalsenius and Sach, Conjecture 1. One pair of positive constants for every positive
+      height
+    lean: BinaryToeplitz.cjs
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 7. Exact width at a power of two
+    lean: BinaryToeplitz.width_pow
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 7. A Toeplitz matrix of height 2^e and width e times 2^e
+    lean: BinaryToeplitz.power_matrix
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 8, entropy retained by the first row. first_injective
+    lean: Circulant.Conditional.first_injective
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 8. Entropy of a uniform string
+    lean: Circulant.Conditional.entropy_bits
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 8. Entropy of a nonempty prefix of the random circulant
+    lean: Circulant.Conditional.entropy_matrix
+    module: lean/Math/InformationTheory/CirculantEntropy/SourceComparison.lean
+    status: proved
+  - source: Section 7, entropy of consecutive blocks. pair_le
+    lean: BinaryToeplitz.pair_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, entropy of consecutive blocks. prefix_le
+    lean: BinaryToeplitz.prefix_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, entropy of consecutive blocks. split_le
+    lean: BinaryToeplitz.split_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, entropy of consecutive blocks. many_le
+    lean: BinaryToeplitz.many_le
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Theorem 1.2, size inequalities. sizes
+    lean: BinaryToeplitz.sizes
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, Toeplitz diagonals and cyclic shifts. mod_shift
+    lean: BinaryToeplitz.mod_shift
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, Toeplitz diagonals and cyclic shifts. diagonals
+    lean: BinaryToeplitz.diagonals
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, Toeplitz diagonals and cyclic shifts. selected_block
+    lean: BinaryToeplitz.selected_block
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, Toeplitz diagonals and cyclic shifts. rotate_twice
+    lean: BinaryToeplitz.rotate_twice
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, Toeplitz diagonals and cyclic shifts. stationary
+    lean: BinaryToeplitz.stationary
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Theorem 1.2, first-row average and existence. projected
+    lean: BinaryToeplitz.projected
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Theorem 1.2, first-row average and existence. long_average
+    lean: BinaryToeplitz.long_average
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Theorem 1.2. Average over the first row
+    lean: BinaryToeplitz.average
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Theorem 1.2. Choice of a first row at least as good as the bound on the mean
+    lean: BinaryToeplitz.fixed_row
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7, explicit constants and all heights. conjecture_one
+    lean: BinaryToeplitz.conjecture_one
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 7. Matrix bound for every natural height, with zero width at heights zero and one
+    lean: BinaryToeplitz.all_heights
+    module: lean/Math/InformationTheory/CirculantEntropy/Toeplitz.lean
+    status: proved
+  - source: Section 8, two-bit example and exact fibre computation. period_two
+    lean: Circulant.Conditional.Example.period_two
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - source: Section 8, two-bit example and exact fibre computation. count_eq
+    lean: Circulant.Conditional.Example.count_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - source: Section 8, two-bit example and exact fibre computation. tally
+    lean: Circulant.Conditional.Example.tally
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - source: Section 8, two-bit example and exact fibre computation. collision
+    lean: Circulant.Conditional.Example.collision
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - source: Section 8, two-bit example and exact fibre computation. information
+    lean: Circulant.Conditional.Example.information
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - source: Section 8, two-bit example and exact fibre computation. conditioned
+    lean: Circulant.Conditional.Example.conditioned
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - source: Section 8. Conditional entropy 11/8 bits and shared-input collision probability 15/32
+    lean: Circulant.Conditional.Example.at_rows
+    module: lean/Math/InformationTheory/CirculantEntropy/TwoBits.lean
+    status: proved
+  - lean: BinaryToeplitz.Online.message_mass
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeMessage.lean
+    status: proved
+    source: Corollary 7.1. The sum of 2 raised to the negative record length over all transfer messages
+      is at most one.
+  - lean: BinaryToeplitz.Online.message_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeMessage.lean
+    status: proved
+    source: Corollary 7.1. If the message determines an observation of a finite uniform input, its expected
+      length bounds the entropy of the observation.
+  - lean: BinaryToeplitz.Online.sent_iff
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeModel.lean
+    status: proved
+    source: Corollary 7.1. An address is listed exactly when it occurs on both sides of the cut in the chosen
+      intervals.
+  - lean: BinaryToeplitz.Online.decode
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeModel.lean
+    status: proved
+    source: Corollary 7.1. Two runs with the same outside inputs and transfer message give the same replies
+      throughout the gap and the output block.
+  - lean: BinaryToeplitz.Online.sum_replace
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeInput.lean
+    status: proved
+    source: Corollary 7.1. Averaging over every replacement of a fixed input block preserves the uniform
+      input average.
+  - lean: BinaryToeplitz.Online.output_difference
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeInput.lean
+    status: proved
+    source: Corollary 7.1. Changing only the first block changes the final answers by the corresponding
+      difference of matrix products.
+  - lean: BinaryToeplitz.Online.block_entropy
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeInput.lean
+    status: proved
+    source: Corollary 7.1. The mean length of the transfer message is at least the entropy of the image
+      of the uniform input block.
+  - lean: BinaryToeplitz.Online.transfer_lower
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeLower.lean
+    status: proved
+    source: Corollary 7.1. For one admissible block the mean number of transmitted addresses is at least
+      hL/(7200w) when the entropy is at least hL/1200 and hL is at least 2400.
+  - lean: BinaryToeplitz.Online.toll_nonneg
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeCount.lean
+    status: proved
+    source: Corollary 7.1. Every weight assigned to a cell at an update is nonnegative.
+  - lean: BinaryToeplitz.Online.amount_upper
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeCount.lean
+    status: proved
+    source: Corollary 7.1. Summing the contributions of touched addresses bounds the number of transferred
+      cells for a fixed scale and start.
+  - lean: BinaryToeplitz.Online.start_count
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeWeight.lean
+    status: proved
+    source: Corollary 7.1. An update can belong to a fixed-length interval at no more starting positions
+      than its length.
+  - lean: BinaryToeplitz.Online.one_probe
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeWeight.lean
+    status: proved
+    source: Corollary 7.1. For a fixed cell and update, the weight summed over all starts and scales is
+      at most one plus the sum of gap-to-height ratios.
+  - lean: BinaryToeplitz.Online.weighted_total
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeUpper.lean
+    status: proved
+    source: Corollary 7.1. Under separation and fit the weighted sum of transfer counts is bounded by the
+      total number of distinct cell visits per update times one plus the ratio sum.
+  - lean: BinaryToeplitz.Online.scale_family
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeMean.lean
+    status: proved
+    source: Corollary 7.1. One fixed vector gives the average cost bound for a family satisfying the size,
+      separation, gap sum and entropy scale conditions.
+  - lean: BinaryToeplitz.Online.Schedule.stride_pos
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. The exponent stride k is positive.
+  - lean: BinaryToeplitz.Online.Schedule.count_cost
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. If b is the number of scales, then D is at most 4kb.
+  - lean: BinaryToeplitz.Online.Schedule.level
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Each selected exponent e satisfies D ≤ 4e.
+  - lean: BinaryToeplitz.Online.Schedule.top
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Every exponent is at most twice the integer part of D/4 plus one.
+  - lean: BinaryToeplitz.Online.Schedule.wide
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. For D at least 65, 2(D+2) is at most 2 raised to the integer part of D/4.
+  - lean: BinaryToeplitz.Online.Schedule.height
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Every block height is at least D.
+  - lean: BinaryToeplitz.Online.Schedule.short
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. The length of the gap does not exceed the height.
+  - lean: BinaryToeplitz.Online.Schedule.length_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. The total length of the three intervals is at most h(D+2).
+  - lean: BinaryToeplitz.Online.Schedule.fit
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Each triple of intervals fits in the stream for every chosen start.
+  - lean: BinaryToeplitz.Online.Schedule.wide_gap
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. Two raised to the stride k is at least 4D².
+  - lean: BinaryToeplitz.Online.Schedule.separated
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeSchedule.lean
+    status: proved
+    source: Corollary 7.1. A later scale has a gap longer than the entire triple at an earlier scale.
+  - lean: BinaryToeplitz.Online.Schedule.delay_sum
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeUniform.lean
+    status: proved
+    source: Corollary 7.1. The sum of the ratios g/h is at most two.
+  - lean: BinaryToeplitz.Online.Schedule.mean
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeUniform.lean
+    status: proved
+    source: Corollary 7.1. For the chosen integer scales there is a common vector with an average lower
+      bound at every word size.
+  - lean: BinaryToeplitz.Online.log_bounds
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. The real base-two logarithm of a positive integer lies between its integer logarithm
+      and the next integer.
+  - lean: BinaryToeplitz.Online.log_mono
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. The base-two logarithm is increasing on positive arguments.
+  - lean: BinaryToeplitz.Online.one_le_lg
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. An argument of at least two has base-two logarithm at least one.
+  - lean: BinaryToeplitz.Online.scale_count
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. For N at least 2^64, L is at least 64 and the number of scales is at least L/(32
+      log₂ L).
+  - lean: BinaryToeplitz.Online.deterministic
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeLog.lean
+    status: proved
+    source: Corollary 7.1. A fixed vector forces the explicit mean lower bound for every deterministic machine
+      computing the specified answers.
+  - lean: BinaryToeplitz.Online.Plan.card_le
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. The number of distinct addresses touched by a decision tree is at most the number
+      of probes on its execution path.
+  - lean: BinaryToeplitz.Online.Plan.no_write
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. An untouched address retains its value.
+  - lean: BinaryToeplitz.Online.Plan.locality
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. Agreement on touched addresses suffices for the same local behavior of an adaptive
+      decision tree.
+  - lean: BinaryToeplitz.Online.total_le_probes
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbePlan.lean
+    status: proved
+    source: Corollary 7.1. The sum of distinct address counts over updates is at most the number of probes,
+      counting repetitions.
+  - lean: BinaryToeplitz.Online.online_convolution
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeRandom.lean
+    status: proved
+    source: Corollary 7.1. The expectation bound holds on some deterministic input for zero-error random
+      tapes on any probability space with measurable costs up to null sets.
+  - lean: CirculantClaim.CellProbe.run_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Corollary 7.1. The independent decision tree interpreter and the proof model have the same answer,
+      memory and probe count.
+  - lean: CirculantClaim.CellProbe.memory_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Corollary 7.1. The independent interface and the proof model agree on the memory before every
+      update.
+  - lean: CirculantClaim.CellProbe.probes_eq
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Corollary 7.1. The total probe count in the independent statement equals that of its translated
+      algorithm.
+  - lean: CirculantClaim.CellProbe.correct_to
+    module: lean/Math/InformationTheory/CirculantEntropy/Main.lean
+    status: proved
+    source: Corollary 7.1. Correctness for an individual input in the independent statement implies correctness
+      in the transfer model.
+  - lean: Circulant.RowCount.coordinate
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. Each integer correlation lies between zero and n for every input.
+  - lean: Circulant.RowCount.range_size
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. The whole output takes at most (n+1)^s values, even if rows repeat.
+  - lean: Circulant.RowCount.entropy_range
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. A finite observation has entropy at most the base-two logarithm of any positive bound
+      on its range size.
+  - lean: Circulant.RowCount.necessary
+    module: lean/Math/InformationTheory/CirculantEntropy/ProbeRows.lean
+    status: proved
+    source: Section 1. Entropy of s successive rows is at most s log₂(n+1), so retaining n/10 bits requires
+      at least n/(10 log₂(n+1)) rows.
+  - lean: Circulant.BlockCount.at_least
+    module: lean/Math/InformationTheory/CirculantEntropy/BlockCount.lean
+    status: proved
+    source: Section 2. An observation of d binary columns has at least 2^(n−d) inputs in its zero fibre.
+  - lean: Circulant.BlockCount.exact_count
+    module: lean/Math/InformationTheory/CirculantEntropy/BlockCount.lean
+    status: proved
+    source: Section 2. For every nonzero binary row and every admissible window of d columns, the annihilation
+      event has exactly 2^(n−d) inputs.
+  - lean: Circulant.BlockCount.bad_bound
+    module: lean/Math/InformationTheory/CirculantEntropy/BlockCount.lean
+    status: proved
+    source: Section 2. Counting nonzero rows gives the union bound for 22 blocks and the strict probability
+      bounds 22/2^15 and 1/1000.
+  - source: Section 1, literature comparison
+    status: not-formalized
+    note: The comparison with the unrestricted detecting matrices of Cantor and Mills is a citation. The
+      elementary row-count bound is proved separately.
+  - source: Section 2, auxiliary estimates in the exposition
+    status: not-formalized
+    note: The exact one-row count and the strict probability estimates for 22 blocks are formalized in block_count.
+      The paper also gives a cyclic-polynomial argument and intermediate numerical relaxations. Lean derives
+      the entropy bounds without separately stating each of those steps.
+  - source: Proposition 3.1, Lemma 4.1 and Proposition 5.1 in their precise paper forms
+    status: not-formalized
+    note: The formal proof of (1.4) bounds the integral of the collision expression directly. It does not
+      need an independent volume theorem for the exceptional set. The paper gives a second-moment identity
+      by differentiation and a covolume bound. Lean uses a one-sided perturbation, a lower bound on translated
+      sums and a finite ideal sum.
+  - source: Section 8, enumeration through length eight
+    status: not-formalized
+    note: The exact example for two bits is proved in Lean. The remaining finite enumeration is a Python
+      calculation.
+acknowledgements: trnorga (formal statement), para1lel (binary projection and finite Fourier arguments),
+  wtho704 (related Fourier proposal), domotorp (early collision idea). The paper records the Gaussian and
+  information transfer sources.

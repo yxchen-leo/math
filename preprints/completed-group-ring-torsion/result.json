@@ -1,0 +1,98 @@
+{
+  "slug": "completed-group-ring-torsion",
+  "title": "Torsion in algebraic tensor products of completed group rings",
+  "short_title": "Completed group rings",
+  "area": "Algebra",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Counterexample",
+  "scope": "full",
+  "summary": "For every prime p and positive integer e, a dense subgroup isomorphic to ℤ⁶ in the p-adic plane gives a tensor square of the completed group ring over the subgroup ring containing a countably infinite direct sum of cyclic groups of order pᵉ. This refutes universal torsion-freeness.",
+  "references": {
+    "problem": "MO 300445",
+    "pull_requests": [
+      307328
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/mo-300445/"
+  },
+  "source": {
+    "repository": "yxchen-leo/completed-group-ring-torsion",
+    "revision": "cf579e4a84c028cb15285ac6f66f562e30757a5a",
+    "release": "v1.1.0",
+    "release_revision": "cf579e4a84c028cb15285ac6f66f562e30757a5a",
+    "paper": "output/pdf/GroupRingTorsion.pdf",
+    "paper_sha256": "c5ded0f510c39ada32071a1f9efd5dbdac2f2033ee920720d995eebd47047196",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "GroupRingTorsionClaim.counterexample",
+      "GroupRingTorsionClaim.balance_span",
+      "GroupRingTorsionClaim.torsion_criterion",
+      "GroupRingTorsionClaim.comparison",
+      "GroupRingTorsionClaim.binary_family",
+      "GroupRingTorsionClaim.direct_sum",
+      "GroupRingTorsionClaim.catalogue_iff_original",
+      "GroupRingTorsionClaim.original_false",
+      "GroupRingTorsionClaim.actual_torsion",
+      "TensorBalance.ring_presentation",
+      "TensorBalance.relation_space",
+      "TensorBalance.prime_test",
+      "IntegralGrid.binomial_remainder",
+      "IntegralGrid.entry_identities",
+      "IntegralGrid.annihilation",
+      "IntegralGrid.direct_sum"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/completed-group-ring-torsion/blob/cf579e4a84c028cb15285ac6f66f562e30757a5a/output/pdf/GroupRingTorsion.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "b0a6d3311499d814ec97436ef8b6475061dae03db9f30ee6e0d5a87d1daa5b2a",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "registration": {
+      "id": "PALOMAR-2026-12-22-000146",
+      "version": 1,
+      "commit": "0fe22add6892cd6019544a1f877d45b28d111160",
+      "targets": [
+        "GroupRingTorsionClaim.counterexample",
+        "GroupRingTorsionClaim.balance_span",
+        "GroupRingTorsionClaim.torsion_criterion",
+        "GroupRingTorsionClaim.comparison",
+        "GroupRingTorsionClaim.binary_family",
+        "GroupRingTorsionClaim.direct_sum",
+        "GroupRingTorsionClaim.catalogue_iff_original",
+        "GroupRingTorsionClaim.original_false",
+        "GroupRingTorsionClaim.actual_torsion",
+        "TensorBalance.ring_presentation",
+        "TensorBalance.relation_space",
+        "TensorBalance.prime_test",
+        "IntegralGrid.binomial_remainder",
+        "IntegralGrid.entry_identities",
+        "IntegralGrid.annihilation",
+        "IntegralGrid.direct_sum"
+      ]
+    },
+    "local_paper": "preprints/completed-group-ring-torsion/paper.pdf",
+    "local_source": "preprints/completed-group-ring-torsion/tex/main.tex",
+    "pages": 21,
+    "rights": "preprints/completed-group-ring-torsion/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "400733c2020da747da3c482056095febe1e89217dc7e7b96e3bc3ce32c7b7055"
+    }
+  },
+  "summary_zh": "对每个素数 p 和正整数 e，构造含可数无穷多个 pᵉ 阶循环群直和的例子，否定代数张量积总无挠的猜想。论文进一步讨论全部挠子群及生成元数。",
+  "coverage": "Lean 以 p = 2、e = 1 的具体反例否定原题，并证明两个挠性判据等价。一般素数幂族、平面分类和最小生成元数的完整论证见论文。",
+  "lean": {
+    "config": "lean/ComparatorChallenges/GroupRingTorsion.json",
+    "metadata": "lean/Palomar/GroupRingTorsion/formalization.yaml",
+    "project": "lean"
+  },
+  "related": [
+    "completed-torsion-early-manuscript"
+  ]
+}

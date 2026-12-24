@@ -1,0 +1,220 @@
+\section{An integral counterexample}\label{sec:direct}
+We first construct the independent classes of Theorem~\ref{th:exist}.
+We express balancing as a finite set of equations in an algebraic
+tensor product of power series rings. The choice of the subgroup
+will ensure that we can cancel certain elements after reduction modulo $m$.
+
+\subsection{The algebraic quotient}\label{ss:1}
+Fix $p$, let $G=D^2$ with coordinate vectors $e_1,e_2$, and write
+\[
+ A=D[[x,y]],\qquad X=1+x,\quad Y=1+y,\qquad [(a,b)]=X^aY^b.
+\]
+Powers are taken by the binomial series. Equivalently, approximate the
+exponents by integers in $D$ and use coefficientwise $p$-adic limits.
+
+\head{Completed group algebra}
+The map $[(a,b)]\mapsto X^aY^b$ identifies $D[[G]]$ with $A$. The subgroups $p^sG$ are
+cofinal among open subgroups. Reducing coefficients modulo $p^r$ in the
+finite group rings, we obtain the ideals
+\[
+ (p^r,X^{p^s}-1,Y^{p^s}-1).
+\]
+These are cofinal with powers of $(p,x,y)$. Each quotient has $p$ nilpotent
+and $x,y$ nilpotent modulo $p$. In the reverse direction each fixed positive
+degree coefficient in $X^{p^s}-1$ tends to zero $p$-adically, and likewise
+for $Y$. At a fixed finite level, the quotient by the displayed ideal
+is the ordinary group ring of $(\Z/p^s\Z)^2$ over $D/p^rD$.
+Indeed both augmentation variables are nilpotent there, so evaluation
+of a series is a finite operation. Iterating inverse limits in either
+order gives the claim.
+
+\head{Balancing}
+Suppose $\G$ contains $e_1,e_2$. Start with the algebraic tensor product
+\[
+ E=A\otimes_{D[x,y]} A,\quad
+ \rho_g=[g]\otimes[-g],\quad d_g=\rho_g-1,\quad
+ \mu:E\longrightarrow A,\quad a\otimes b\longmapsto ab.
+\]
+The two copies of $x,y$ agree. Conversely these two equalities impose
+balancing for the coordinate generators and their inverses. Balancing for
+a further $g$ imposes $d_g=0$, since the group elements are units. As
+$\rho_{g+h}=\rho_g\rho_h$, it suffices to impose this on a generating set.
+Thus $M$ is a quotient of $E$ by an ordinary ideal.
+
+\head{Flatness and truncation}
+Since $D[x,y]$ is Noetherian, its $(x,y)$-adic completion $A$ is flat
+over $D[x,y]$ \cite[Tag \stag{00MB}]{Stacks}.
+Hence $E$ is flat over the left $A$. In particular $x,y$ act injectively.
+These statements also hold with $D$ replaced throughout by $D/p^rD$.
+Reduction commutes with the tensor product defining $E$ and with passage to $M$.
+
+If $g=(a,0)$ then $d_g$ lies in $x^j E$ for every $j\ge1$. Indeed, the
+two copies of $X^a$ have the same polynomial truncation modulo $x^j$.
+Likewise $d_{(0,b)}\in\bigcap_{k\ge1}y^k E$.
+Both axis differences therefore map to zero in
+$\varprojlim_N E/(x,y)^NE$. In $E$ itself we can divide them uniquely
+by each finite power of the corresponding coordinate.
+
+\subsection{An integral family of torsion classes}\label{ss:2}
+To construct classes of order $m=p^e$, we place two generators on the first axis. For $i=1,2$ choose $a_i,b_i\in D$ as in Section~\ref{ss:4} and put
+\[
+ u_i=(m a_i,0),\qquad w_i=(a_i,b_i),\qquad
+ \G=\langle e_1,e_2,u_1,u_2,w_1,w_2\rangle.
+\]
+The coordinate vectors give density. We require both triples
+$1,a_1,a_2$ and $1,b_1,b_2$ to be rationally independent. In an
+integral relation the second coordinate then gives zero coefficients
+at $e_2,w_1,w_2$, and the first gives zero at $e_1,u_1,u_2$.
+In $E$ put
+\[
+ r_i=d_{(a_i,0)},\quad t_i=d_{(0,-b_i)},\quad
+ s_i=r_i-t_i,\quad h_i=(1+r_i)^m-1.
+\]
+Then $h_i=d_{u_i}$ and $s_i=(1+t_i)d_{w_i}$. Hence
+$M=E/(h_1,h_2,s_1,s_2)$. Write
+$(1+z)^m-1=mz+z^2g(z)$ and $g_i=g(r_i)$.
+
+For positive $j,k$ set $q=x^j$, $v=y^k$, $B_i=r_i/q$, $C_i=t_i/v$.
+The divisions are unique by Section~\ref{ss:1}. Define in $E$, and then in $M$,
+\[
+ T_{jk}=q(B_1^2 C_2 g_1-B_2^2 C_1 g_2).
+\]
+Modulo $(s_1,s_2)$ we have $qB_i=vC_i$ and therefore
+\begin{align}
+ qT_{jk}&=h_1 C_2-h_2 C_1,&
+ vT_{jk}&=h_1 B_2-h_2 B_1,\label{eq:cross}\\
+ T_{jk}&=v C_1 C_2(B_1g_1-B_2g_2).\label{eq:edge}
+\end{align}
+In \eqref{eq:cross} the linear terms cancel since $r_i=vC_i=qB_i$.
+In $M$ we have $(m+r_1g_1)vC_1=h_1=0$. Thus
+$(m+r_1g_1)T_{jk}=0$ by \eqref{eq:edge}. Since $r_1=qB_1$ and
+$qT_{jk}=0$, we obtain
+\[
+             x^j T_{jk}=y^k T_{jk}=mT_{jk}=0.
+\]
+
+\head{Independence from one coefficient}
+Uniqueness of division gives $xT_{j+1,k}=yT_{j,k+1}=T_{jk}$.
+Suppose $\overline T_{11}$ has order $m$ in $M/mM$.
+In a nontrivial relation $\sum c_{ab}\overline T_{ab}=0$
+over $D_m=D/mD$, choose a coordinatewise maximal pair $(j,k)$ with
+$c_{jk}\ne0$. For every other nonzero coefficient we have $a<j$
+or $b<k$. Hence
+\[
+ 0=x^{j-1}y^{k-1}\sum c_{ab}\overline T_{ab}
+   = c_{jk}\overline T_{11},
+\]
+a contradiction. Thus the family is independent in $M/mM$, and
+the $D_m$-linear map given by the $T_{jk}$ into $M[m]$ is injective.
+
+\subsection{Detecting the order by a single coefficient}\label{ss:3}
+To prove the order assertion we work over $D_m$, retaining $A,E,M$ for their
+reductions. Take $j=k=1$ and $T=T_{11}$. We will use the following
+cancellations. Regularity means injectivity of multiplication.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item In $E[1/(xy)]$, $h_1$ is regular modulo $(h_2,s_1,s_2)$
+and $s_2$ is regular modulo $(h_2,s_1)$.
+\item For every $N\ge1$, $s_2$ is regular modulo $(s_1,y^N)$ after
+inverting $x$, and modulo $(s_1,x^N)$ after inverting $y$.
+\end{itemize}
+
+Suppose $n\in D_m$ and $nT=0$ in $M$. Write $nT=a h_1+b h_2$
+modulo $(s_1,s_2)$ in $E$. By \eqref{eq:cross} with $q=x,v=y$ we have
+$h_1(xa-nC_2)=h_1(ya-nB_2)=0$ modulo $(h_2,s_1,s_2)$.
+After inverting $xy$ we may cancel $h_1$ in this quotient.
+Clearing denominators with $L=(xy)^N$ for some $N\ge1$, we obtain
+\begin{align}
+ L(xa-nC_2)&=P h_2+Q s_1+U s_2, \label{eq:ux}\\
+ L(ya-nB_2)&=P' h_2+Q' s_1+V s_2. \label{eq:vy}
+\end{align}
+Subtracting $x$ times \eqref{eq:vy} from $y$ times \eqref{eq:ux}
+gives $(yU-xV-nL)s_2=0$ modulo $(h_2,s_1)$. We cancel $s_2$
+after inverting $xy$ and apply $\mu$. As $xy$ acts injectively on $A$,
+\begin{equation}\label{eq:obstruction}
+                  y\mu(U)-x\mu(V)=n x^N y^N\quad\text{in }A.
+\end{equation}
+
+Modulo $y^N$ we have $t_i=0$, whence $s_i=r_i$ and
+$h_2=s_2^2g(s_2)$ because $m=0$. In $E[1/x]/(s_1,y^N)$, \eqref{eq:ux} becomes
+\[
+             s_2\big(U+P s_2g(s_2)\big)=0.
+\]
+Cancelling $s_2$ and applying $\mu$ gives $\mu(U)=0$ in $(A/y^N)[1/x]$.
+Multiplication by $x$ is injective on $A/y^N$, so $y^N\mid\mu(U)$.
+Modulo $x^N$, the identities $r_i=h_i=0$ and \eqref{eq:vy} similarly
+give $x^N\mid\mu(V)$.
+
+The coefficient of $x^N y^N$ on the left of \eqref{eq:obstruction}
+is consequently zero. This proves $n=0$ even when $D_m$ has zero
+divisors. Subject to the two regularity conditions, the integral
+family is therefore independent even after reduction modulo $m$.
+
+\subsection{Choosing parameters by countable avoidance}\label{ss:4}
+The regularity conditions of Section~\ref{ss:3} concern a countable
+collection of localizations and quotients. We first prove that for each
+of them the exceptional parameters form a countable set.
+
+\begin{lem}\label{lem:avoid}
+Let $A$ be a commutative Noetherian ring with a countable subring $R$.
+In any family of elements of $A$ with pairwise invertible differences,
+all but countably many $f$ have $f\otimes1-1\otimes f$ regular in
+$A\otimes_R A$.
+\end{lem}
+\begin{proof}
+For each finitely presented $R[Z]$-module $W$, the module
+$A\otimes_R W$ is Noetherian over $A[Z]$. The kernels of $Z-f$ form
+a direct sum. In any finite relation, multiply by all the other $Z-g$
+to isolate the chosen summand, where each $f-g$ acts invertibly.
+Thus only finitely many kernels are nonzero for this $W$.
+
+There are only countably many finite presentation matrices. Outside
+their combined exceptional set, $Z-f$ is injective for \emph{every}
+$W$, by exactness of filtered colimits \cite[Tag \stag{00DB}]{Stacks}. Indeed any presentation is
+obtained as a filtered colimit using finite sets of generators and relations, including
+the supports of the chosen relations. Take $W=A$ with $Z$ acting by $f$.
+Uniformity permits this dependence on $f$.
+\end{proof}
+
+The coefficient ring on every chart of Section~\ref{ss:3} is the
+finite ring $D_m$. For example, on $y^N=0$ with $x$ inverted we have
+\[
+ (E/y^NE)[1/x]\simeq A'\otimes_{R'} A',\qquad
+ A'=(D_m[[x,y]]/(y^N))[1/x],\quad
+ R'=D_m[x,y,1/x]/(y^N),
+\]
+where $E$ denotes the reduction. Indeed, the two copies of the
+coordinates already agree. The same argument works with $x,y$
+interchanged or with both inverted and no truncation.
+Balancing a character amounts to adjoining it to the countable
+polynomial base inside the Noetherian ring $A'$.
+This base remains countable after adjoining the finitely many
+characters from preceding choices. In particular the relation $s_i=0$ is
+balancing for $X^{a_i}Y^{b_i}$, as $1+t_i$ is a unit. When $a_i$ is
+fixed and $b_i$ varies, the extra common factor $X^{a_i}$ on the
+series side does not affect invertibility of differences.
+Where $x$ is inverted the family $X^a$, $a\in D$, has pairwise invertible
+differences. Modulo $p$ a difference is a unit times $x^{p^{v_p(a-a')}}$,
+and $p$ is nilpotent. This applies also to $X^{ma}$, and similarly to $Y$.
+
+We choose $a_2,b_2,a_1,b_1$ in this order. On every chart modulo $y^N$
+with $x$ inverted require successive regularity of $r_2,r_1$.
+Modulo $x^N$ with $y$ inverted require the same for $t_2,t_1$.
+Off both axes impose the following further conditions.
+\[
+\begin{array}{c|l}
+ b_2 & s_2\ \text{regular modulo } (h_2)\\
+ a_1 & h_1\ \text{regular modulo } (h_2,s_2)\\
+ b_1 & s_1\ \text{regular modulo } (h_2,s_2)\ \text{and }(h_2,s_2,h_1).
+\end{array}
+\]
+Each step excludes at most countably many choices by Lemma~\ref{lem:avoid}.
+The rational independence requirements on $1,a_1,a_2$ and $1,b_1,b_2$
+exclude only countably many further choices at each step.
+Finally, if $a$ is regular and $b$ regular modulo $a$, then $a$ is regular
+modulo $b$. Indeed $az=bu$ implies $u=au'$ and then $z=bu'$.
+Apply this observation to $(s_2,s_1)$ modulo $h_2$ and to
+$(h_1,s_1)$ modulo $(h_2,s_2)$ off the axes. On the truncated
+charts apply it to the two $r$'s or the two $t$'s.
+This gives precisely the cancellations in Section~\ref{ss:3} and finishes
+Theorem~\ref{th:exist}.

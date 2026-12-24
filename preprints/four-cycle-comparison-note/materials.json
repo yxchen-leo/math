@@ -1,0 +1,77 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "环形网络中对径相等张量的定量下界",
+      "bytes": 11094,
+      "sha256": "8e9c83ef2fb78f4e856bb94c7b2b23d4f1154cfbf3ce956910281de0b2254809"
+    },
+    {
+      "file": "02.md",
+      "title": "边宽分配和实数系数之间的权衡",
+      "bytes": 8517,
+      "sha256": "e807eb625ff3771d59844111c128c7e9448b302c6419746685cbd0669dbeeee1"
+    }
+  ],
+  "index": "cfec4abab98882b421259660acdb0bdebf7eaa0c75c98707c6a65d1c7ab1ffac",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "372690dfeb347beb4f33e5455b668d94b6e3e10f2487720d1bbab5185ff7d2c4",
+    "lean": 15,
+    "module_headers": 0,
+    "bytes": 27377,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric",
+      "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+      "OAI.NumberTheory.Transcendence.Tensor.Price.Sums",
+      "OAI.NumberTheory.Transcendence.Tensor.Price.Width",
+      "OAI.NumberTheory.Transcendence.Tensor.Robust.Final",
+      "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec",
+      "OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing",
+      "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing",
+      "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "4641afad5d5e0b704339df5405384ffe8d458d8aa3d1fcf317c7030d4cae9fc6",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/CycleAudit.lean": "9770306fc7733d89e36792b90237e289633c85dbed6ba211fc7cfecffc818a92",
+      "lean/CycleDigits.lean": "a653705619a70adc3c2629ac72b33a07a6601a1d1bef1d1bdf46da072c306232",
+      "lean/CycleEquivalence.lean": "eedd13516d5acb383f7166fb761ed920229d28e09e55f1bb7ed363fe612f9396",
+      "lean/CycleExpansion.lean": "849bfb4169aec3cbe283b52ccc20e1a47762514a6c3a4b6e7cf9a1c6a9c9d7fa",
+      "lean/CycleLower.lean": "83151046d7df02fc135a42991a91aa48b6e0729899385ec53c69e3f30881ada1",
+      "lean/CycleStatements.lean": "db8a8e7c6acd89454426fdc990831cc10465e01c201ce02d91b83141dc7d6f5b",
+      "lean/CycleViaOpenAI.lean": "ae9a875e00ecf84e213f71716b6587acc5627c36cb782b98c795a5350f83f227",
+      "lean/DiamondBound.lean": "b1b55d37d480fb2cc33ce33b9b09219df5d04ff24ad08399af60375b6fd0657f",
+      "lean/DiamondGeometry.lean": "bcf0b0dbe7db329ca6330fef598cc73e77e57742df953c5bb4501ec5695ca7bd",
+      "lean/DiamondPrice.lean": "ff4f3fbe6c2820c9b0ecb9629df65ee55aac1b87a7cbf8c3cdec3fffeaa048f6",
+      "lean/OpenAICrossing.lean": "3f672dbe01fe086ac6e574885eb4186e9699b3e9f6bbe6c589ad4d7d504f88ff",
+      "lean/OpenAIRobust.lean": "c7cff01e77493f742419e77340da3083fa592d42383d28315fc21aa01fbb5a5a",
+      "lean/RealCycle.lean": "b92eea970cd1160da104d2d7a8a17c11e51c38c949c982421a515317e7e53161",
+      "lean/RealCycleBound.lean": "3a880865839121d89718a854966ae768150e7e367e10a603906dac7fe0492301",
+      "lean/RealRounding.lean": "47c971fe859ea76222a9eaf725ca15d096bc9d3a74154aa6630bfb0ce6ce7474"
+    }
+  },
+  "computation": {
+    "files": {
+      "scripts/check_finite.py": "ef81b85e46c5ea680c7f69d029987b6bc2370c839d7ed501ccd349d9909c3c9a"
+    },
+    "packed": {}
+  },
+  "guide": "0efacae548202da2775439d3d1ec167d1c715c016bbc5088cf108e31375baf55"
+}

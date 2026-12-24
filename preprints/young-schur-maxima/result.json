@@ -1,0 +1,24 @@
+{
+  "slug": "young-schur-maxima",
+  "title": "Maximal dimensions in the Young and Schur graphs",
+  "short_title": "Maximum path counts in two graphs",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The maximum root-to-level path counts in the Young and Schur graphs are determined up to a factor exp(O(n^(1/4))). The paper identifies the two constants and the limiting frequencies of finite boundary words.",
+  "summary_zh": "给出 Young 图和 Schur 图第 n 层最大路径数的两项常数，乘法误差为 exp(O(n^(1/4)))，并确定极大图形中任意固定边界词的极限频率。",
+  "coverage": "普通分拆的极限存在性已有先行工作，稿件另处理常数、误差和严格分拆。",
+  "references": {
+    "problem": "arXiv 2006.10183"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/young-schur-maxima/paper.pdf",
+    "local_source": "preprints/young-schur-maxima/tex/main.tex",
+    "pages": 16,
+    "paper_sha256": "416ded5bda0693bd0eab84d70812cd67f69740082f4759fc314e7e8c6065de66",
+    "materials": "preprints/young-schur-maxima/materials.json"
+  }
+}

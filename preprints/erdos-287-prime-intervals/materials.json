@@ -1,0 +1,450 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Erdős 287 素数变体",
+      "bytes": 4071,
+      "sha256": "c74758cb5e3b2642c2bd3812298dabf5df46f547d6b3f1c0592a3297f0c36c9c"
+    },
+    {
+      "file": "02.md",
+      "title": "Erdős 287 的素数变体与换元筛",
+      "bytes": 10417,
+      "sha256": "2c43b836520996d1430e6cece1880611cb2f2bb82fc24e4960720f36ce54b438"
+    },
+    {
+      "file": "03.md",
+      "title": "集合 S 的相邻间隔及其局部因子",
+      "bytes": 14030,
+      "sha256": "04ef40c91de7ae06de4b5a9210444d84f100919b79a01de7b9940061326da90e"
+    },
+    {
+      "file": "04.md",
+      "title": "若通过筛选的搭档中有三分之一的素因子个数为奇数",
+      "bytes": 21383,
+      "sha256": "144d4387f9ad727e31c8be2986e30ea6dd935a46020ddccb340c0c2051a3689e"
+    },
+    {
+      "file": "05.md",
+      "title": "消去偶数编号的搭档，得到两个整数行列式的判据",
+      "bytes": 10448,
+      "sha256": "34d0acaacffeb20ccd9710c175add5b0b75335c428ea33303228c0ee1fcd4a99"
+    },
+    {
+      "file": "06.md",
+      "title": "用整数算出 50 个一次式所需的变分下界",
+      "bytes": 9483,
+      "sha256": "af000581f1683a97b7fa36d50aecb4578506b20f167109dd1a4a79b2a40f0959"
+    },
+    {
+      "file": "07.md",
+      "title": "在长间隔里保留指定系数，允许少数素数缺席",
+      "bytes": 7926,
+      "sha256": "e6638a61efcd8d2e95de137818057387f400e37a231ed791502ca08d7054909b"
+    },
+    {
+      "file": "08.md",
+      "title": "固定一个倍增次数后能否得到无穷多对素数",
+      "bytes": 3384,
+      "sha256": "225c195fad43e8665c825a8937cc46c81cccec7213f41229831a82adb3671e37"
+    },
+    {
+      "file": "09.md",
+      "title": "倍数位置的密度",
+      "bytes": 15555,
+      "sha256": "c5c6052fc2ed3385c99d31e70c6c925615e9cefe11ba7d47c6c82bac85a576fc"
+    },
+    {
+      "file": "10.md",
+      "title": "参数改变时，Lucas 辅助数的素因子能取哪些值",
+      "bytes": 5926,
+      "sha256": "318eb8b229364f2ba00cb95bf135b977bd5a3cb3112cd4f8ec10a1e467b18bd6"
+    },
+    {
+      "file": "11.md",
+      "title": "在 83 组一次式中找相距 21 至 62 组的两个素数",
+      "bytes": 18987,
+      "sha256": "4fbdc16d8bfcf98580cf9c8e5cfdef4a6c569b651615a2a4a94b93a8605e6034"
+    },
+    {
+      "file": "12.md",
+      "title": "两种筛选所需的分布估计",
+      "bytes": 16970,
+      "sha256": "8a56d979413eb7547d7de32db2fa41b047eb396c18c1c81dbd99e17a559bdd13"
+    },
+    {
+      "file": "13.md",
+      "title": "找 Lucas 参数平均需要几步",
+      "bytes": 14647,
+      "sha256": "3425073774673b87a156578a25b1bded6094b5b3b765319276e97a01c43a5ad6"
+    },
+    {
+      "file": "14.md",
+      "title": "一次 Lucas 检验与两条剩余类中的素数间隔",
+      "bytes": 5689,
+      "sha256": "8f5ba475d59d6e9a2c9f75a9ad1ecaeef9849e777c5574de4b2140f2ab91432e"
+    },
+    {
+      "file": "15.md",
+      "title": "从固定参数改为变参数，得到充要条件",
+      "bytes": 14676,
+      "sha256": "cd8b546088248e39f9875093de8b81cf19da08ce5637de9b99cc3408f5551363"
+    },
+    {
+      "file": "16.md",
+      "title": "使头两个素数的位置落到一个指定的区间里",
+      "bytes": 5622,
+      "sha256": "06030dca1022034f9e3f01fc391ffd881870e0daccfda87c1eff6d4b69a8c6b5"
+    },
+    {
+      "file": "17.md",
+      "title": "指定最小素因子，构造能通过大范围筛选的合数",
+      "bytes": 5898,
+      "sha256": "4136d58b11a9d622cbedaff4814f14b26b204fcb36a98b167855ebec2b1ae713"
+    },
+    {
+      "file": "18.md",
+      "title": "从短素数间隔的筛到四十个不同斜率的一次式",
+      "bytes": 14246,
+      "sha256": "0c3a1d8e2e981f5a8413e21243ca6263d502561ad980b99b8b24f64bb6df8ccd"
+    },
+    {
+      "file": "19.md",
+      "title": "固定因子数的渐近式",
+      "bytes": 13880,
+      "sha256": "985528fa95ea5b22829724653205d70ffc4c9f1e6712442ac72b9f3299a754ac"
+    },
+    {
+      "file": "20.md",
+      "title": "同一个迭代次数、同一组因子个数和任意长等差数列",
+      "bytes": 5000,
+      "sha256": "f747a383074fef97817e9653ee124a84bcf66c8bdb3a8a07aeb1faefe9a6fdbf"
+    },
+    {
+      "file": "21.md",
+      "title": "在很多相邻位置上可以实现的长间隔",
+      "bytes": 11773,
+      "sha256": "89570420a811ecaf55ad62db130ea19f198a639513c26a0210bd17a019207ae6"
+    },
+    {
+      "file": "22.md",
+      "title": "从大素因子到两个素数",
+      "bytes": 10338,
+      "sha256": "170f81f958c7889b2793a8fd78b2c53be8e50882c2c51a0bc596a79b5b0e44f9"
+    },
+    {
+      "file": "23.md",
+      "title": "即使在许多等差数列上控制了奇偶性，还差什么",
+      "bytes": 19425,
+      "sha256": "cab74fdf8fb758537fa41ba29d3724a5d5a591a5a7fdac456e8ca54547fc3551"
+    },
+    {
+      "file": "24.md",
+      "title": "许多连续素数挤在一起，搭档仍可全是合数",
+      "bytes": 8840,
+      "sha256": "13f25790d78260792c8cdea03576995047394ca4fb4ef911b77cc262b07e518f"
+    },
+    {
+      "file": "25.md",
+      "title": "任意多个连续间隔和倍增位置的共同空段",
+      "bytes": 20482,
+      "sha256": "c80dfee1ac4ecaf81b3c48ab40d04d740416559f7df6917d1bb0c415d136fc68"
+    },
+    {
+      "file": "26.md",
+      "title": "一个没有硬筛限的带符号条件",
+      "bytes": 14063,
+      "sha256": "cbef82716c1d8b16e624b9c2e5336a69d6fc4f3e16c08d1cc26cfe4f72eabdc6"
+    },
+    {
+      "file": "27.md",
+      "title": "一条有条件的证明及其逆否命题",
+      "bytes": 14269,
+      "sha256": "55eaeb4ba2cd4bf445d6b6b5594ab24e286bff378854593e1c15910daacb61d1"
+    },
+    {
+      "file": "28.md",
+      "title": "截断除数和与算子",
+      "bytes": 14877,
+      "sha256": "18ac4cab7f1aaec9516d6b4d7bc4a254dae219c26a3854a81a3cbcdc9b2a2fa7"
+    },
+    {
+      "file": "29.md",
+      "title": "再展开一次换元上界，得到 34.9% 的充分条件",
+      "bytes": 17171,
+      "sha256": "d2c890631feb9dc4815ee687809d760b04a1ee54e8e18f23adf8c3d9c4c81398"
+    },
+    {
+      "file": "30.md",
+      "title": "搭档附近的素数",
+      "bytes": 10408,
+      "sha256": "57f5cc7c795ff6bd0d9d892a227556f6ecc2bc0b00c4610343f73f7f73b56b47"
+    },
+    {
+      "file": "31.md",
+      "title": "用前六个素因子的大小改进筛限",
+      "bytes": 10027,
+      "sha256": "8b3130376330a5a37f148aafdf95a0e23a0d3a9f1be630e810236df2f73e0419"
+    },
+    {
+      "file": "32.md",
+      "title": "保留普通间隔和等差数列统计却没有倍增配对的整数集",
+      "bytes": 17179,
+      "sha256": "761e085f2c94eb5cad4f0c1b2e626f32a718e66bcd206ec77361dba2af8bd2a7"
+    },
+    {
+      "file": "33.md",
+      "title": "普通素数间隔和整除统计能否识别素数对",
+      "bytes": 10722,
+      "sha256": "3d232aac9c377106e3ee26f0c578c9a2f08a69b331d36d61895da33efc91fb90"
+    },
+    {
+      "file": "34.md",
+      "title": "用三个素因子中最大的一个做卷积变量",
+      "bytes": 5171,
+      "sha256": "a779db49b01885c55153eeda0f947e2a2493f184cd865e43bc840abe51392ea6"
+    },
+    {
+      "file": "35.md",
+      "title": "第三个素因子带来的改进",
+      "bytes": 13267,
+      "sha256": "a3ea495854d5c34292e1fa577f6a7227c4624c2c549cefd2b340c037a51c64cd"
+    },
+    {
+      "file": "36.md",
+      "title": "等差数列和重复出现的短素数间隔",
+      "bytes": 7869,
+      "sha256": "11f71cb3429b7c6f5d19e71483b4fafb88ccde992c45558c3faea504767b7a12"
+    },
+    {
+      "file": "37.md",
+      "title": "等差数列的头两个素数",
+      "bytes": 7719,
+      "sha256": "f79a6faeb654707907c62776591f139f7727eb0dea06bdcaa0d91e0f2a035773"
+    },
+    {
+      "file": "38.md",
+      "title": "通过小素数检验以后，间隔怎样分布",
+      "bytes": 12051,
+      "sha256": "52753e62c456f46e5a3296883f784bbbf970012c86391e9676b41576c448a27b"
+    },
+    {
+      "file": "39.md",
+      "title": "为什么把整除频率估得很精确仍有缺口",
+      "bytes": 7641,
+      "sha256": "74362f3cb561c6eba3fa6aac5020ca31d947089c4628e7639e90411a9cefa4aa"
+    },
+    {
+      "file": "40.md",
+      "title": "素数判据",
+      "bytes": 9755,
+      "sha256": "e367ac64393b2268d088c30d2dcc4cf6c457448b6e641537bc2e90040f7777f6"
+    },
+    {
+      "file": "41.md",
+      "title": "指定一个很大的素因子，剩下几个素因子",
+      "bytes": 10128,
+      "sha256": "ae714920871d9abd4ab9d5fae4e3e652670d99a0756f598515b835aa32d4d5fa"
+    },
+    {
+      "file": "42.md",
+      "title": "让素因子个数任意缓慢地趋于无穷",
+      "bytes": 13788,
+      "sha256": "829281ca498ecd1d41825c50039ec45c350dee93183ab33eef4182233c5b3ab5"
+    },
+    {
+      "file": "43.md",
+      "title": "可以达到的奇偶平衡和指定素因子个数的结果",
+      "bytes": 9255,
+      "sha256": "b06aaa9adc1b62128df3d7f429e3c6745588d28c91aa43b5ea4f9158bbe92515"
+    },
+    {
+      "file": "44.md",
+      "title": "连续多个素数的搭档可以落在同一个长间隔里",
+      "bytes": 17506,
+      "sha256": "6652785318363efe47ca89e67cd9192988e19ea74770d95d27250edb99fc2ce3"
+    },
+    {
+      "file": "45.md",
+      "title": "当预筛模数达到固定幂时，怎样在同一个剩余类中找等差数列",
+      "bytes": 5854,
+      "sha256": "315a4ee91f750d702b241c2492cae2ddccdc0b8e64dc29ace9674198063e8f22"
+    },
+    {
+      "file": "46.md",
+      "title": "从长素数间隔到佩尔数最小素因子的下界",
+      "bytes": 4901,
+      "sha256": "d4439e78ba1f5f9ca34ed89ad6067e80d86d4aa8f30de7f7fee0100feaeee057"
+    },
+    {
+      "file": "47.md",
+      "title": "如果这些素数对的间隔都不超过常数倍的对数平方",
+      "bytes": 6940,
+      "sha256": "058e893d7c51c4db01faa06adc8b6541a835fcf572a21ab8982eeef8399cfc3b"
+    },
+    {
+      "file": "48.md",
+      "title": "陈氏权与孤立的搭档",
+      "bytes": 11456,
+      "sha256": "075ae687b13cccea1da97a7145bf05302ed9db300c0179db49349e01be8a29e7"
+    },
+    {
+      "file": "49.md",
+      "title": "除数和的对称性与素数判据",
+      "bytes": 10226,
+      "sha256": "9da04ec390158526d10ac47f2f2dd09744891c99d056c2226b41299de50b6ba4"
+    },
+    {
+      "file": "50.md",
+      "title": "只有一到两个素因子的搭档，也能处在两段长空区的中心",
+      "bytes": 17478,
+      "sha256": "e9a57b68f3e9213bd93d12361e30fba0252de2b83fbcf5943dfcee3912f1f2d1"
+    },
+    {
+      "file": "51.md",
+      "title": "正权、频率采样与素数对计数",
+      "bytes": 16643,
+      "sha256": "66f1620e3514e94ef6e88e731bee2de2a3c8de5b2045d11a2329b7b832b587a4"
+    },
+    {
+      "file": "52.md",
+      "title": "两个素数与倍数的距离",
+      "bytes": 7302,
+      "sha256": "d2cf29f52b52a8723080812ad676736729cae59208a9cd9586bbac36050c301d"
+    },
+    {
+      "file": "53.md",
+      "title": "普通素数间隔与这道题所需的间隔",
+      "bytes": 6604,
+      "sha256": "fb6b4a286ed015c241857a1598282bca46d31c1305e7409c24bd47c8fe9a30e9"
+    }
+  ],
+  "index": "6e668c0560ce5bb6ab162018f9b692ce4b1185f09e097d68093a09c8499f88a5",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "a5582e5d19347dabe2e7c463d8aed6fa2c4f7f321e808ed6f0c3ca89fc886952",
+    "lean": 56,
+    "module_headers": 0,
+    "bytes": 144871,
+    "imports": [
+      "FormalConjectures.ErdosProblems.«287»"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "Cover.lean": "bf82e15cbad1804d6dc37e4e9170426c60425599fd7314f67cb5af49c4ecacf8",
+      "Gaps.lean": "4b5b2b5b469c662362b0fea552a1ddc858730c88336baa8fc31c3c0bf7137e7a",
+      "INDEX.txt": "dbec979ff0a23f0f1ac877f03e1eaa1c80e36d338ea0440382ff4e21f4f6eb76",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Proth.lean": "c578e9033586a3f2b08bf6c19b261ca6e672a803d48742fa722bd370f09c3f7a",
+      "Results.lean": "9b827dae71194f4c312349453ba52a806987ebac952a5493b2553df6e4368de0",
+      "Switched.lean": "af147dd13c705739f7f2a8b9a755499298125202645d8e0b42fb0d9187254956",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "inputs/Certificate.lean": "233b0af1b86dd06bf315d9fdda67b0eee06f0e08f52e3d12582aa94595e00eac",
+      "无上界/Bands.lean": "c2ac5646f7e4b6c81915759eff6046423026824f5883f116752e5bc51669f6b7",
+      "无上界/Big.lean": "46effbad9beb7bc79ef39737c3cef02b8ea411971450a401ba29a5fb65b50a06",
+      "无上界/Blocks.lean": "4d4960b16a4892412dd3b94f71a19596fd8932461ce016dd6e026b17a1b1f403",
+      "无上界/Characters.lean": "c106c16a8ae27db08bcc54ed82157c56ccc85e8c4fd5e67a5b922eedef159b31",
+      "无上界/Checks.lean": "86ee87b3d6fea0cf1ac699798fc757dae96a9e8e04c01e603a8dafe40c260028",
+      "无上界/Counter.lean": "224fae31e1c0c68a97ae9d19394898b00e94ce2cecb5976d1273048c473cf24f",
+      "无上界/Deleted.lean": "05d7027857726a597bd84e823d72ea140338cdcadff50c21285fead5fef68654",
+      "无上界/DilatedGap.lean": "3b3af414fffed8ebc6b4fe8cdaf1282e3b559a1026c4f57dad8cf95539e82fd0",
+      "无上界/Dilation.lean": "d8377c8da290dab4211ff9fcc564fc1815a8257e2c9d8119d7d94cea94ba8a9f",
+      "无上界/Evaluate.lean": "1c4b3380e6b3cca77ba08f225c1695185753d19987d902b037ffbbe672ebf4e5",
+      "无上界/Extended.lean": "170071bdbd319fc3d8aff1ea556de8d167e3c26f022e09b192cc1ad3e70f644b",
+      "无上界/Fifth.lean": "5f4db0cd2f4b8492f498fe7ae1be2cb22da3784791c8466e758f55913dde8a3d",
+      "无上界/First.lean": "6854aaead04956b4b8650e2f20399b7cf1ed0507ddcc46cdf033432d85a32b2e",
+      "无上界/GapData.lean": "da6dc8f4ee8510563e59a378a0f344abe93e6ce83852fe603c3915107c15282c",
+      "无上界/Groups.lean": "53024f90a7c03dc1a2b606f857bb90a883c4ecba7f3ff4cb16280e932ab8af11",
+      "无上界/Growth.lean": "0a6fbc008bd685269ba7684ab3eb1cccb8438695b86a6114bd5ce82d1992068d",
+      "无上界/Half.lean": "4b40b9009b397c59f8d158e71fb9d97f0aa4fe1ed530912f739d08ac247b03ab",
+      "无上界/Interval.lean": "8c3c08d7c1796505683b358890292f1669507b0c251340d49247bbb188329482",
+      "无上界/Largest.lean": "cd2ba3855f95be0700525f5cb3bdebbbd6a27a8270cabb672884c3e8ebfef78a",
+      "无上界/Local.lean": "1da212625e517cd8b7bd7e06904e3dc2615fe3ee5c585b262dd7d901f8588a3a",
+      "无上界/LocalCount.lean": "f74d34a16dca3cd6b5970c5601023b404d80df019975a4f600bfe99d5e2ba936",
+      "无上界/Lucas.lean": "7e2dae568a5df181c057c76fdea65d78ae2fe1200bcae39506f26b4eeba3b9e2",
+      "无上界/Marker.lean": "f6a239fe7558b4a6a5f27422c8e81099925c6af25e8ab79dd871218731682323",
+      "无上界/Minimum.lean": "8e07412ec03fb6eff6498659991a1bb30cd7ca6250721e29010ddfdf9da6840d",
+      "无上界/Mirror.lean": "f8f076ce3f46fd2dca2b0e301a47f0a82fec471fe34c6ce16b02d048286da19e",
+      "无上界/NextPrime.lean": "e8231b1d45e15efe2fa2e86b735e7f044e97b85d5ef1bcd71ae914ed6b466e49",
+      "无上界/Obstruction.lean": "3d9657fe1f79d8322ae837e5122c3777cf2ea8c451408834bec7d8aae6a6b911",
+      "无上界/Packing.lean": "a7a17fc3fe8c90497f2f4a3fa7e924b673dfe278d46a56843c0b999005092548",
+      "无上界/PairGap.lean": "ae533af73e037f62184ec616016b42aecac459233362d1b39fe99a74eb9f07a7",
+      "无上界/Parameter.lean": "c61fc5006d8fd602e371b135b57f1072aee87c6fcc8883507a3443ec2aaabe2e",
+      "无上界/Parity.lean": "cfb7b73b8404b615d6667cea81dfd4d52119324bc467766a6070175576d35564",
+      "无上界/Pell.lean": "e67b8da3fc8017cf65f1a7dadb929e8abbca4643b24e3cffc2adf4d86998fd6f",
+      "无上界/Positive.lean": "a582f7fec424d53d9260c9c99d64306f6668a34e8048d0f4eea1cb04def44b9f",
+      "无上界/Probe.lean": "27e4bfa62d9015a7d54d76229ad6c98b607effe851ae26eafec670a00bb2d06b",
+      "无上界/Product.lean": "f2f9ec97968683aae1767fb122f0b36d3ea52ddb127c528c0b288ed640865348",
+      "无上界/RecordGap.lean": "4f614ee453bb4a272d9c880e979a8929ecdf521f151e408aba043980247783fa",
+      "无上界/Returns.lean": "c0734aa92098196a0a1dcc9ed010edf92c9ee94746dec083148cccb24e45daf1",
+      "无上界/Roots.lean": "d7437ba95d7f9f47c25da934663711a4f67b6a353f93a983f99330d4fceecd89",
+      "无上界/Six.lean": "191e7fabf12ba805d3cfba9126ba20dc4df9ed6163f3403fc0660410c1b9a772",
+      "无上界/Slopes.lean": "cc28386eae7dc3df6eb37a69a6350db99b5a2cba303e55e57328a546dca0c51f",
+      "无上界/Slots.lean": "73d7d8119c56733c6fe57cba8b35ebcdf8f5e7348887402e1eaa07cabb3741c5",
+      "无上界/Smooth.lean": "e0c02627d19b478bd91ed758aaf6c445d4258489085908ad013fcf8493d5d276",
+      "无上界/Spectrum.lean": "fd846acfd64b8631c13cb953697e039d4f8399ab6440fb396656e9ba070aa4d2",
+      "无上界/Stop.lean": "fc41f4f9051977482e9ccc3331ba6fc992ffb8225a6678f334de6aeed28d8ded",
+      "无上界/Stretch.lean": "7f88f562c8d40ea31f8c7ab23edc99446874d938e19b7a47c45708bd24b834a4",
+      "无上界/Third.lean": "712954c548e2c12d0e3399ffbf75e32948d11978b8da6f0e383290879e569b3b",
+      "无上界/Threshold.lean": "4ed0562cedf3409e5fc0fc3190902c7af5ed9e953d58d43b143a6f586ef6c6a8",
+      "无上界/Weights.lean": "21c46aab55a946f7c8935a9264452832e8e3b330ef68f5c7b19d6de14fcb9c16",
+      "无上界/Wilson.lean": "83ad4b575c6b683882f81633702d84513e2447d3404111252c5a0b1584148e2a",
+      "无上界/Witness.lean": "c808dc1971bbb7bde7076128648077cd3f0630876a46afafd3974f8bdd96c44e"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_constants.py": "daa90dc4d379d23ad17ca4a953865403a9bda83c641282c93e74fc0f7cf465af",
+      "make_certificate.py": "212991d3fb4b7acfa4da78851ca52901f46433b42e3a1e16fbd0415083f20165",
+      "proth_chain.py": "a99166a33a00bdceba76130fde62c8b0b13969747f1f2dee20229200ad4f48de",
+      "statistics287.py": "cea775022c4d597a1cfde09c066e4f43fb431cf184175e6c1520b2509ba8d603",
+      "无上界/bounds.py": "27701fb24e911d7b290c8a050fa3a01eabf9b9a11b7e0fdeb8b049ddef25ee0d",
+      "无上界/chen_window.py": "2f4744f0a3a168ee9f75ea5d4c81df44170a6ea9edf1c016d301f8254dfb2505",
+      "无上界/composites.py": "25f923fbd8d7c5fea91f83603b2da1046077cc880fc3d3c19d6e8816c0655a95",
+      "无上界/cost.py": "5a7769a9dc7d7e9a9fcf0d932864cc437ae29c30b8b5ce1ebead063bc93e20e6",
+      "无上界/determinant.py": "c19c64c70db5d669b58b8cd39c0d3c12f70020b944a5d5eda0de64f964e3bc18",
+      "无上界/extend_bounds.py": "fd0a6411592b5ba791244531cc1db4d88d0254bdaebc63b6c9db30573337af9b",
+      "无上界/fifth_bounds.py": "fcdbbc3087746272227481b84ccdac99b120525d605a43b4aad96672c0b22968",
+      "无上界/four_groups.py": "f89b98f32361b466edefee923ee7c581d31feef5822604394719ae107ee1c08c",
+      "无上界/frequency.py": "e9f5366fe1de86b4154ac2c6c684599935d0f0ee9233d0ac13ebf758e0a3ce80",
+      "无上界/frequency_data.py": "600428ce5963f3e0d1b0905200bb9f4d218fec1957ca502559387394de55c833",
+      "无上界/gap.py": "e480053be8cdf930bdf5fc54fcd6848011eb538c00801a7e073e741b559b5f41",
+      "无上界/half_bounds.py": "0951a33b6e3979c9ba1de213c138c06ca93ed3090b78f292860dfbe0a86023f3",
+      "无上界/largest.py": "9ab4f0792b0372e8d0b8b8fc95adbf4db5106f196db36b264d6d8ebddfa3e9d7",
+      "无上界/make_record.py": "b29ff837ed593390208608a08c7205466156c4d874a6c06154b65da1eba01b3e",
+      "无上界/moments.py": "c55d0e46e53eea53625471d7f8f6bf7853c926fb0276f5d4240c35fb3f69afcd",
+      "无上界/pair_stats.py": "89e11c30728e7fa162edf3d307df179cbdcad34700ad97260da9c96f3fd60ffb",
+      "无上界/probe.py": "d4de6e601c1f0ef7915658709a62cb0898864742c9badb6426ec31520d4cb2dd",
+      "无上界/simplex.py": "0fdc60e2ccfee05715f795ed53cd0817fdda0831c070e4e38140a6912a5a82de",
+      "无上界/simplex_audit.py": "9a37eefde659a2ef7c0d3853f511a634a6fd4523db672ef5982559585de54e3e",
+      "无上界/six_bounds.py": "488d317ea30d5899639ec147b4088402465b1e703a0ceff7d73a0d9f9b728dbf",
+      "无上界/third_check.py": "2938c9c71aac27ece5c1b1d24ad2dbb7b5f27c0aa3922e160554bca8d032cac8",
+      "无上界/audit.c": "5abef823687aadc438b07fc8fae3a031a856873f9ee736998f6d2b4c5e383113",
+      "无上界/extend.c": "ff8296553dcf24c89928ff2e610819939e562d38761b30d3a46ce5a3f79cf23a",
+      "无上界/extend_audit.c": "93176c1e94730b3b9b908b9d2e4afc337e4912808bad9480a04eea7ec8828e13",
+      "无上界/fifth.c": "5434a864321f8c6afbd91f595f52dbbd98ca38004518e71295bfcfb8fd487ac9",
+      "无上界/fifth_audit.c": "92b1f487ae4d593fa53f059cc9150fd2abc892b2f0d38553e60e59a8524267af",
+      "无上界/pair_check.c": "6b64365eea83c3c0de73dcdc960826c4791b58a7974a19e945ff4297a7aa9c2e",
+      "无上界/pair_gaps.c": "3c06880241f26f733dd15b469e67846a797dc5097afcdf004ce612b4e7a6d6fa",
+      "无上界/positive.c": "a7bd61663b0702ecd0a9e10580660dec391d88ff52b9ec4c1148f5b7b1b3b3cf",
+      "无上界/positive_audit.c": "8c6aec6abc53df4c2fb3b769176856eacf9a165685a23d225f444e6e1a7d1195",
+      "无上界/scan.c": "a327abb0b4af8d0adac892f30170ef9b94d91de53c4945549ff4384c35c35bff",
+      "无上界/smooth_bins.c": "c0376602bd5adc68039ace9640997f4b7a22f9f7998983688014433465a3a0ef",
+      "无上界/switched.c": "a7c8f1292c6c9dfca3b0c6f57eedefd70c01470f9600271999843da31f160c8e",
+      "无上界/switched_audit.c": "08099f35431dd338314ea17b68fd74e6e5acddf4a0ad804588389225ccf55d69",
+      "无上界/third.c": "8f459a9728ab5ab5d7e12527af10bef8bb28d171f203f83555c3646948f10456",
+      "chain.csv": "60568b685865485b727aa82731df873f1f68c2af8f236f1706d6b63e13411d7e",
+      "statistics.csv": "b6033b4bcf71e30a34e24dca420804ca3bfa631be1a7f563b697b326968fa329",
+      "无上界/counts.csv": "541f05ce99203f79c80787d2781bea7a6d5acf0851c8d8161c45c41cd261dd61",
+      "无上界/counts27.csv": "11eb57600c22a5dee044ac6088c46502cccf49cbbb72739541299f04c6335da4",
+      "无上界/counts274.csv": "e87cb9b3ca51f49e5b6515845a19d5a9fff8b9132e4fe41476d635b4a934735a",
+      "无上界/pair_gaps.csv": "e4cbfbc3a374c7195f4176fabdb5720a5fdde339b7731d35466afdf5a2b03d95",
+      "无上界/smooth_bins.csv": "0ef034cd558ace46a496cf52d1bda0d7c00d088d43ac390a47d23f0801eed4ca"
+    },
+    "packed": {}
+  },
+  "guide": "95565e34ad5e96c63d8ee628390644ee0c05b838fda85cf3ddb7d5da250e9255"
+}

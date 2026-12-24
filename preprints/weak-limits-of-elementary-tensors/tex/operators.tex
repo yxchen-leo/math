@@ -1,0 +1,83 @@
+\section{An operator criterion}\label{sec:criterion}
+
+For a reflexive space $E$, every bounded bilinear form on $E^*\times E$
+is $(f,x)\mapsto f(Tx)$ with $T\in\cL(E)$, by identifying $E^{**}=E$.
+There is no complex conjugation. We write $\pair{w}{T}$ for this duality
+on $E^*\pt E$ and $\cK(E)$ for the compact operators.
+The compact approximation property (CAP) means that $I$ is in the
+closure of $\cK(E)$ for uniform convergence on compact subsets of $E$.
+We recall a duality argument to specify the topology precisely.
+
+\begin{lemma}\label{lem:cap}
+A Banach space $E$ fails the CAP if and only if there is $z\in E^*\pt E$
+with $\pair{z}{I}=1$ and $\pair{z}{K}=0$ for every $K\in\cK(E)$.
+This pairing with operators is defined even without reflexivity.
+\end{lemma}
+
+\begin{proof}
+Every such tensor induces a functional continuous for uniform convergence
+on compact sets. Indeed write $z=\sum_i f_i\otimes x_i$ with
+$\sum_i\norm{f_i}\norm{x_i}<\infty$, by telescoping a rapidly converging
+sequence of algebraic tensors and decomposing each difference near its
+infimum. Discard zero terms. Choose positive $a_i\to\infty$ so slowly
+that $\sum_i a_i\norm{f_i}\norm{x_i}<\infty$, possible by grouping
+small tails. Rescale the factors by $a_i\norm{x_i}$ and its reciprocal.
+The new vectors tend to zero and the dual norms are summable. Taking
+the supremum over the compact set of these vectors and zero proves
+continuity. The finite sum case is immediate.
+
+Conversely, if CAP fails, Hahn--Banach separation gives a linear
+functional $L$ on $\cL(E)$ vanishing on $\cK(E)$, with $L(I)=1$ and
+$|L(T)|\le C\sup_{x\in K}\norm{Tx}$ for some compact set $K\subset E$.
+There is a null sequence $(v_i)$ with every $x\in K$ a sum
+$\sum_i b_i v_i$ for $\sum_i|b_i|\le1$. To see this choose finite
+$4^{-j}$-nets $N_j$ of $K$ for $j\ge1$, put $N_0=\{0\}$ and take
+the vectors $2^j(u-v)$, $u\in N_j$, $v\in N_{j-1}$. From level two on
+keep only pairs at distance at most $4^{-j}+4^{1-j}$. Enumerate by
+level. Telescoping approximants of $x$ gives coefficients $2^{-j}$.
+Thus $L$ factors through $T\mapsto(Tv_i)_i\in c_0(E)$ and is bounded
+on that range. Extend it by Hahn--Banach and use
+$c_0(E)^*=\ell_1(E^*)$ to obtain
+$L(T)=\sum_i f_i(Tv_i)$ with $\sum_i\norm{f_i}<\infty$.
+The tensor $\sum_i f_i\otimes v_i$ works.
+\end{proof}
+
+\begin{proposition}\label{prop:operator}
+Let $E$ be infinite dimensional and reflexive, with
+$\cL(E)=\K I+\cK(E)$. The following are equivalent.
+\begin{enumerate}
+\item $E$ fails the CAP.
+\item There is $z\in E^*\pt E$ representing the scalar part of every
+operator on $E$.
+\item Some two weakly null sequences in $E^*$ and $E$ have elementary
+products converging weakly to a nonzero tensor.
+\end{enumerate}
+In that case the tensor in (2) is unique and has norm one. For any
+bounded weakly null factors the products converge weakly if and only
+if the scalar pairings converge, and their limit is the scalar limit
+times $z$.
+\end{proposition}
+
+\begin{proof}
+The scalar part is unique since the identity is noncompact.
+Lemma~\ref{lem:cap} gives the equivalence of (1) and (2). Reflexivity
+gives uniqueness of the tensor. The scalar functional has norm one
+because $\norm{\lambda I+K}\ge|\lambda|$ by testing on normalized
+weakly null vectors. Such vectors exist by taking a separated sequence
+in the unit ball, extracting a weakly convergent subsequence, and
+normalizing pairwise differences.
+
+For bounded weakly null $g_j,y_j$ the compact term $g_j(Ky_j)$ tends
+to zero for every compact $K$. Thus a nonzero weak limit yields (2)
+after division by its pairing with $I$, which must be nonzero. In
+the presence of (2), convergence of $g_j(y_j)$ to $a$ implies weak
+convergence of $g_j\otimes y_j$ to $az$, and testing on $I$ gives
+necessity. To realize a nonzero limit, take normalized weakly null
+$y_j$ and norm-one functionals $h_j$ with $h_j(y_j)=1$. On a
+subsequence $h_j\wto h$ by reflexivity. Then $g_j=h_j-h$ is weakly
+null and $g_j(y_j)\to1$.
+\end{proof}
+
+The norm-one assertion for \emph{both} sequences in
+Theorem~\ref{thm:main} will follow from interval projections in the
+specific example.

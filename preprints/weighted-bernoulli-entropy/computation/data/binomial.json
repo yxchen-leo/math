@@ -1,0 +1,56 @@
+[
+  {
+    "m": 2,
+    "bound": [
+      6,
+      5
+    ],
+    "denominator": 2,
+    "minimum_positive_coefficient": 2294646404
+  },
+  {
+    "m": 3,
+    "bound": [
+      6,
+      5
+    ],
+    "denominator": 2,
+    "minimum_positive_coefficient": 6531850908
+  },
+  {
+    "m": 4,
+    "bound": [
+      6,
+      5
+    ],
+    "denominator": 2,
+    "minimum_positive_coefficient": 9651707216
+  },
+  {
+    "m": 5,
+    "bound": [
+      6,
+      5
+    ],
+    "denominator": 2,
+    "minimum_positive_coefficient": 9506380592
+  },
+  {
+    "m": 6,
+    "bound": [
+      6,
+      5
+    ],
+    "denominator": 2,
+    "minimum_positive_coefficient": 1289713164
+  },
+  {
+    "m": 7,
+    "bound": [
+      23,
+      20
+    ],
+    "denominator": 2,
+    "minimum_positive_coefficient": 35712436224
+  }
+]

@@ -1,0 +1,194 @@
+\section{The finite comparison}\label{sec:finite}
+
+Below $5\,000\,000$ the error in \eqref{eq:estimateT} can exceed
+the expected gain in the main term. We instead bound $M(n)$ by
+counting marked vectors in a square and subtracting the overlaps
+due to one rational rotation. Four pairs will require a direct
+enumeration. For $x>0$,
+$y\ge0$ define
+\[
+  h_1(x,y)=\max(x,y),\qquad h_5(x,y)=\max(2x+y,x+2y).
+\]
+For $p=1,5$, let $P_p(k)$ count coprime integer pairs $x>0$, $y\ge0$
+with $h_p(x,y)\le k$. Set
+\begin{equation}\label{eq:finiteC}
+ C_p(n)=\sum_{g\mid 2n/p}gP_p(\floor{n/g})\quad(p\mid n),
+ \qquad C_5(n)=0\quad(5\nmid n).
+\end{equation}
+
+We interpret the two summands in $C_1(n)-C_5(n)$ as the numbers
+of vertices and edges of a forest.
+
+\begin{lem}\label{lem:intersection}
+We have $M(n)\le C_1(n)-C_5(n)$. If $S(2n)=1$ then $M(n)=C_1(n)$.
+\end{lem}
+\begin{proof}
+For each embedded lattice $L$ of index $2n$, mark a primitive vector
+$v\in L$ with $\boxn{v}\le n$. We take as vertices the pairs $(L,v)$
+modulo simultaneous multiplication by a unit. By
+Definition~\ref{def:pairs} and the count in Section~\ref{subsec:mark},
+there are $B(2n,n,[-1,1]^2)=C_1(n)$ such vertices. Indeed each unit
+orbit of nonzero vectors has a unique representative with $x>0$ and
+$y\ge0$.
+
+Identifying vertices under all rotations gives $M(n)$ classes.
+For a fixed rotation class of $L$, the $2b(L)$ vectors representing
+directions in $V(L)$ have free orbits of size $2a(L)$ under the
+rotational symmetries of $L$. If $S(2n)=1$, the classification in
+Section~\ref{subsec:remove} shows that all integral embeddings
+differ by units. When $5\nmid n$ the inequality follows from
+$C_5(n)=0$.
+
+Suppose $5\mid n$ and write $\pi=2+i$. Join two marked pairs
+by an edge whenever they have the form
+\[
+  (\pi K,\pi z),\qquad (\bar\pi K,\bar\pi z)
+\]
+for a lattice $K$ of index $2n/5$ and a vector $z$ primitive in $K$,
+with both displayed vectors fitting in the square. These pairs
+become equal on identifying rotations. In the unit representative
+$z=x+iy$ with $x>0,y\ge0$ the two tests are exactly
+$2x+y\le n$ and $x+2y\le n$. For $z=gz_0$ with $z_0$ primitive
+in $\Z^2$, the count in Section~\ref{subsec:mark} at index $2n/5$
+gives $g$ choices of $K$ if $g\mid 2n/5$, and none otherwise.
+The test on $z_0$ is $h_5(z_0)\le\floor{n/g}$. The number of
+pairs $(K,z)$ modulo units is therefore $C_5(n)$.
+
+To justify subtracting every edge, orient it from the first pair
+to the second. The minimum of the $\pi$-valuations of the nonzero
+vectors in $\pi K$ is one more than the corresponding minimum
+in $\bar\pi K$, since $\pi$ and $\bar\pi$ are coprime. From the
+source we recover $(K,z)$ up to units by division by $\pi$.
+In particular there are no repeated edges.
+An undirected cycle would have a vertex of maximal valuation
+with two outgoing edges. The graph is therefore a forest.
+Collapsing its edges reduces the count by exactly $C_5(n)$, and
+identifying any remaining rotations can only reduce it further.
+\end{proof}
+
+We apply Lemma~\ref{lem:intersection} at both indices and compare
+the resulting bounds in increasing order of $n$.
+
+\begin{prop}\label{prop:sieve}
+Theorem~\ref{thm:compare} holds for $106\le n\le5\,000\,000$.
+\end{prop}
+\begin{proof}
+For $n$ in the indicated range with $6\nmid n$, use
+\[
+ U(n)=C_1(n)-C_5(n)\ge 2T(n).
+\]
+For $0<m<n$ with $6\mid m$ and $S(2m)=1$, use
+\[
+ L(m)=C_1(m)-\sigma_1(2m)+1\le 2T(m).
+\]
+Both bounds follow from Lemma~\ref{lem:intersection},
+\eqref{eq:exact}, \eqref{eq:iso} and \eqref{eq:H}.
+
+We give the sieve used in \texttt{range.c}.
+Put $N=5\,000\,000$. For $p=1,5$ count points on $h_p=k$ without
+a coprimality condition, for $1\le k\le N$. The first count is $2k$.
+For the second, let $c$ count integers $y$ with
+$0\le y\le\floor{k/3}$ and $y\equiv k\pmod2$.
+These are the solutions with $x\ge y$ and $2x+y=k$.
+Reflecting across the diagonal gives
+\[
+ 2c-\mathbf 1_{2\mid k}-\mathbf 1_{3\mid k},
+\]
+where the subtractions remove the vertical axis and a repeated diagonal.
+We process $k$ in increasing order, subtracting its current count
+from each proper multiple. Every nonprimitive pair is thereby
+removed precisely once, at the shell of its primitive quotient.
+We recover $P_p$ by taking prefix sums.
+
+For each $g\le2\floor{N/p}$ we add $gP_p(\floor{pt/g})$ to $C_p(pt)$
+at the multiples $t$ of $g/\gcd(2,g)$ up to $N/p$.
+This is \eqref{eq:finiteC} since $g\mid 2t$ exactly for these $t$.
+We compute $\sigma_1(2m)$ by adding $g$ at the multiples $m$ of
+$g/\gcd(2,g)$ for $g\le2N$. Sieving out the multiples of the split
+primes specifies the admissible $m$. As $n$ increases we maintain
+\[
+  \max\{L(m):0<m<n,\ 6\mid m,\ S(2m)=1\}
+\]
+and a maximizing index. For $106\le n\le N$ with $6\nmid n$ we
+first test whether this maximum exceeds $C_1(n)$. If that fails,
+we test whether it exceeds $U(n)$. Either strict inequality proves
+$T(m)>T(n)$.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Outcome & Number of indices\\
+\midrule
+$C_1(n)$ already smaller & $4\,166\,480$\\
+Only $U(n)$ smaller & $95$\\
+Direct count required & $4$\\
+\midrule
+Total & $4\,166\,579$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All comparisons are integral. Shell counts and their partial sums
+are nonnegative and the latter are bounded by $(N+1)^2$.
+For either $p$, $P_p(l)\le(l+1)^2$, with $P_p(0)=0$.
+Hence each sum in \eqref{eq:finiteC} is at most
+$4N^2\sum_{g\le2N}1/g<72N^2$. The sum $\sigma_1(2m)$ is at most $36N$.
+These bounds fit signed 64-bit arithmetic. The second implementation
+\texttt{independent.py} uses $P_1(k)=2\sum_{r\le k}\vf(r)$,
+complementary divisors and recursive removal of nonprimitive points
+in the polygon $h_5(x,y)\le k$. It gives the same three totals.
+
+It remains to count the following four pairs of indices directly.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $m$ & $T(n)$ & $T(m)$ & $T(m)-T(n)$\\
+\midrule
+117 & 108 & 9\,144 & 9\,966 & 822\\
+189 & 180 & 27\,731 & 27\,892 & 161\\
+315 & 312 & 77\,727 & 77\,845 & 118\\
+567 & 540 & 251\,044 & 256\,098 & 5\,054\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We specify the direct count in \texttt{small\_cases.py}. Among the
+three vertices, at least two attain a horizontal extreme and at
+least two attain a vertical extreme. A common vertex can be moved
+to zero by translation and reflections so that the others are
+$(p,q),(x,y)$ in the nonnegative square. Choose the order to give
+$py-qx=2n$. For $n>0$ we have $p>0$. We take $1\le p\le n$ and
+$0\le q\le n$. A solution requires $g=\gcd(p,q)$ to divide $2n$.
+If $g\mid 2n$, write $u=p/g,v=q/g$. There is a unique $0\le x_0<u$
+solving
+$v x_0\equiv-2n/g\pmod u$, including $x_0=0$ if $u=1$. Set
+$y_0=(qx_0+2n)/p$. The solutions in the square are the pairs
+$(x_0+ju,y_0+jv)$ for $j\ge0$ with both coordinates at most $n$.
+We retain one copy of each sorted triple of squared side lengths.
+By the side-side-side criterion, two triangles are congruent precisely
+when they have the same triple.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:compare} and \ref{thm:records}]
+Theorem~\ref{thm:compare} follows from Propositions~\ref{prop:large}
+and~\ref{prop:sieve}. The same direct enumeration through $105$
+gives the first $32$ strict record indices, including $0$,
+\[
+\begin{gathered}
+0,\ 2,\ 3,\ 4,\ 5,\ 6,\ 8,\ 9,\ 10,\ 12,\ 14,\ 15,\ 16,\ 18,\ 21,\ 24,\\
+27,\ 28,\ 30,\ 33,\ 36,\ 42,\ 48,\ 54,\ 60,\ 63,\ 66,\ 72,\ 84,\ 90,\ 96,\ 105 .
+\end{gathered}
+\]
+Of these indices only $r_5=5$ is coprime to six. If $n$ is a
+later record, then $n\ge106$. If $6\nmid n$, the earlier index
+$m$ of Theorem~\ref{thm:compare} contradicts $T(m)<T(n)$. Thus
+$6\mid n$.
+
+Finally, for $n\ge2$ consider the triangles with vertices
+\[
+ (0,0),\quad (2,0),\quad (j+1,n),\qquad 0\le j<n.
+\]
+All have area $n$. The sum of their three squared side lengths is
+$6+2n^2+2j^2$, strictly increasing in $j$. Thus $T(n)\ge n$.
+The first index at which $T$ exceeds the maximum on any finite
+initial segment is a later strict record. This proves infinitude.
+\end{proof}

@@ -1,0 +1,11 @@
+{
+  "crude_limit": 166833,
+  "candidates_over_500": 8177,
+  "survivors_over_500": 1759,
+  "maximum": 6930,
+  "witness": [
+    6803,
+    6817
+  ],
+  "gap": 14
+}

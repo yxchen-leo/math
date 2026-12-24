@@ -1,0 +1,21 @@
+{
+  "slug": "spherical-volume-integrals",
+  "title": "Spherical volumes and rational parameters",
+  "short_title": "Spherical volumes and rational parameters",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "The inverse-cosine integral is a spherical volume. Under hypotheses A and B of the cited preprint, for rational −1/10 < t < 1/10 its normalized value is algebraic exactly at zero.",
+  "summary_zh": "把所给反余弦积分识别为球面体积。在所引有理单形预印本的假设 A、B 下，对满足 −1/10 < t < 1/10 的有理数 t，归一化积分 I(t) 为代数数当且仅当 t = 0。",
+  "coverage": "几何换算可单独使用。超越性及其向全部有理参数的推广依赖外部假设 A、B。",
+  "references": {
+    "problem": "MO 129710"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/spherical-volume-integrals/notes/01.md",
+    "materials": "preprints/spherical-volume-integrals/materials.json"
+  }
+}

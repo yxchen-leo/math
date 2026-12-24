@@ -1,0 +1,49 @@
+{
+  "checks": "passed",
+  "families": 32768,
+  "derivative_cases": 60,
+  "examples": [
+    {
+      "groups": 16,
+      "bits": 145,
+      "representations": 24310,
+      "sufficient_bound_numerator": 1800,
+      "denominator": 16
+    },
+    {
+      "groups": 32,
+      "bits": 353,
+      "representations": 1166803110,
+      "sufficient_bound_numerator": 2592,
+      "denominator": 32
+    },
+    {
+      "groups": 64,
+      "bits": 833,
+      "representations": 3609714217008132870,
+      "sufficient_bound_numerator": 3528,
+      "denominator": 64
+    },
+    {
+      "groups": 128,
+      "bits": 1921,
+      "representations": 47533812913980349072792166510047556550,
+      "sufficient_bound_numerator": 4608,
+      "denominator": 128
+    },
+    {
+      "groups": 256,
+      "bits": 4353,
+      "representations": 11492599361445318053403607193570602559296390755097803429305179827806056736070,
+      "sufficient_bound_numerator": 5832,
+      "denominator": 256
+    },
+    {
+      "groups": 512,
+      "bits": 9729,
+      "representations": 943267877503879402799063197806453765767790261185187571059026088504978187092056069001189119502995428422322421289831241846876761184896422020815800589387846,
+      "sufficient_bound_numerator": 7200,
+      "denominator": 512
+    }
+  ]
+}

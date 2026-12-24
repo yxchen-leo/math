@@ -1,0 +1,31 @@
+{
+  "slug": "stern-diatomic-growth-moments",
+  "title": "Moment obstruction for growth on the Stern diatomic tree",
+  "short_title": "Moment obstruction for growth on the Stern diatomic tree",
+  "area": "NumberTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The exponential growth rates of normalized power sums on the Stern tree cannot be represented even eventually along any positive-step arithmetic progression by moments of a compactly supported finite signed measure. The conclusion extends to all nonzero nonnegative initial pairs.",
+  "references": {
+    "problem": "Alkauskas, Problem 12 (arXiv:1609.09842), bounded variation interpretation",
+    "pull_requests": [
+      348358
+    ]
+  },
+  "summary_zh": "对任意非负、非零的初值对，Stern 树归一化幂和的指数增长率，在任何正步长等差数列的尾部都不可能是有界实支撑有限符号测度的矩。",
+  "coverage": "PR #348358 处理原题。任意非零非负初值及正步长等差尾列的加强见本组第二篇笔记，以及公共库 SternTree、SternPressure 中带有明确测度假设的结论。",
+  "library": [
+    "Math.Library.NumberTheory.SternTree",
+    "Math.Library.NumberTheory.SternPressure",
+    "Math.Library.Analysis.MomentSeparation",
+    "Math.Library.Analysis.PowerBrackets"
+  ],
+  "source": {
+    "local_paper": "preprints/stern-diatomic-growth-moments/notes/01.md",
+    "materials": "preprints/stern-diatomic-growth-moments/materials.json"
+  }
+}

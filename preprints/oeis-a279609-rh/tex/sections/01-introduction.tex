@@ -1,0 +1,85 @@
+\section{Smith's conjecture}\label{intro}
+For \(n\ge 1\), write \(H_n=\sum_{j=1}^n 1/j\) and
+\(\sigma(n)=\sum_{d\mid n}d\). The Lagarias difference \(D\) and its
+integer part \(F\) are given by
+\begin{equation}\label{def}
+ B(n)=H_n+e^{H_n}\log H_n,\qquad
+ D(n)=B(n)-\sigma(n),\qquad F(n)=\floor{D(n)} .
+\end{equation}
+An integer \(n>1\) is \emph{colossally abundant} if for some \(\eps>0\),
+\begin{equation}\label{ca}
+ \frac{\sigma(n)}{n^{1+\eps}}\ge
+ \frac{\sigma(k)}{k^{1+\eps}}\qquad\text{for all integers } k\ge 2.
+\end{equation}
+We call \(\eps\) a supporting parameter. Let
+\(\CA=\{c_1<c_2<\cdots\}\) be the union, over all \(\eps>0\), of the
+sets of maximizers in \eqref{ca}. In particular we retain every tie.
+The set is unbounded by the argument in Section~\ref{support}.
+
+Since \(\sigma(n)\) is an integer,
+\(F(n)=\floor{B(n)}-\sigma(n)\). Gene Ward Smith \cite{Smith}
+conjectured that \(F(c_j)\), the sequence defined by OEIS A279609,
+is nondecreasing. The first six values are \(0,0,0,2,6,34\).
+Lagarias \cite[Theorem~1.1]{Lagarias} proved that the Riemann hypothesis
+is equivalent to \(D(n)\ge0\) for every positive integer \(n\), with
+equality only at \(1\). This sign criterion gives no comparison between
+two positive values. Smith observed that his conjecture would imply the
+Riemann hypothesis. We prove the converse as well.
+
+Smith also suggested that \(F(c_j)/2^j\) might be nondecreasing.
+Theorem~\ref{scaled} below gives an unconditional counterexample to
+this stronger assertion. The ordinary monotonicity criterion survives
+removing any finite initial segment, so the offset of the sequence
+does not affect it.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent.
+\begin{enumerate}
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item[\rm (i)] The Riemann hypothesis (RH) holds.
+  \item[\rm (ii)] The sequence \(F(c_j)\) is nondecreasing.
+  \item[\rm (iii)] The sequence \(F(c_j)\) is eventually nondecreasing.
+  \item[\rm (iv)] The values \(D(n)\), \(n\in\CA\), are bounded below.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{sign}
+RH is equivalent to \(F(c_j)\ge0\) for all \(j\ge1\).
+\end{corollary}
+\begin{proof}
+Under RH, Lagarias's criterion gives \(D(c_j)>0\), hence
+\(F(c_j)\ge0\). Conversely, \(D(c_j)\ge F(c_j)\ge0\) gives
+condition (iv) of Theorem~\ref{main}.
+\end{proof}
+
+The floor matters even at the beginning. We have
+\(0.83<D(6)<0.84\) and \(0.32<D(12)<0.33\), yet \(F(6)=F(12)=0\).
+Under RH this is the only consecutive pair on which \(D\) fails to
+increase strictly. On all sufficiently large pairs we obtain the
+quantitative lower bound \eqref{growth}.
+
+\block{Organization}
+Conditions (ii) and (iii) each imply the next one, since an eventually
+nondecreasing sequence is bounded below and \(D\ge F\).
+Section~\ref{support} proves a comparison on each interval
+\([c_j,c_{j+1}]\). Section~\ref{reverse} uses it to deduce (i) from
+(iv). Sections~\ref{exponent} and~\ref{derivatives} prove that (i)
+implies (iii) without a numerical check. Sections~\ref{finite}
+and~\ref{intervals} cover the remaining pairs and establish (ii) under
+RH. We then locate the first decrease after scaling.
+Section~\ref{rep} gives the verification details, and
+Appendix~\ref{code} contains the integer calculation.
+
+\block{Conventions and notation}
+All logarithms are natural. Write \(s_k=\log k\),
+\(K=e^\gamma\), where \(\gamma\) is Euler's constant, and count
+positions from \(c_1=2\) as in OEIS A004490. The
+\href{https://oeis.org/A279609/b279609.txt}{A279609 table} gives the
+first entry the label 2. We use the formula throughout. The 22 entries
+retrieved on 15 and 21 December 2026 (UTC) agree with the
+\href{https://github.com/oeis/oeisdata/blob/5d3c6f683f5e0f2876df39773b7e49710c4f5f80/seq/A279/A279609.seq}{archived sequence data}.
+They agree with the formula through position 13. The entries at
+positions 14 through 22 were smaller than the exact floors,
+beginning with \(81\,053\,635\) in place of
+\(F(367\,567\,200)=81\,053\,642\). Section~\ref{rep} describes how to
+check each entry.

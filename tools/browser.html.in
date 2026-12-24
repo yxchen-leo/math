@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>math · 数学研究目录</title>
+<style>
+:root{color-scheme:light dark;--ink:#182923;--paper:#fdfcf8;--quiet:#53635c;--rule:#cfd9d2;--mark:#136953;--tint:#ebf3ed;--warm:#875523}
+@media(prefers-color-scheme:dark){:root{--ink:#e3ece6;--paper:#141b19;--quiet:#b1beb5;--rule:#394740;--mark:#8adbb5;--tint:#1e302a;--warm:#e6b677}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:1130px;margin:auto;padding:26px 38px 60px}
+a{color:var(--mark);text-underline-offset:4px;text-decoration-thickness:1px}
+header,nav,.meta,.links,.snippet,.foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header,.foot{justify-content:space-between}header{border-bottom:1px solid var(--ink);padding-bottom:14px}
+.brand{font:italic 600 30px Georgia,serif;letter-spacing:-1.3px}
+nav,.meta,.links,.foot{font-size:14px}.foot,p,.muted{color:var(--quiet)}
+.browse{margin-block:22px 4px;border-top:1px solid var(--rule);padding-top:14px}
+.browse h3{font-weight:600;font-size:16px;margin:0 0 4px}
+.browse ul{padding:0;list-style:none;margin:8px 0}
+.browse li{border-top:1px solid var(--rule);padding:10px 0}
+.browse li small{line-height:1.55}.browse li a{font-family:Consolas,monospace;font-size:14px}
+.browse .tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.browse .tools small{margin-top:0}.browse .tools button{min-width:64px}
+.browse .tools button:disabled{opacity:.45;cursor:default}
+.views{margin:22px 0 14px;gap:6px}
+.views button{font-size:14px;padding:6px 12px}
+.views button[aria-pressed=true]{background:var(--mark);color:var(--paper);border-color:var(--mark)}
+.refs{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:4px 0}
+.browse .refs a{font:inherit}
+.statement{border:1px solid var(--rule);border-radius:4px;padding:12px 14px;margin:10px 0}
+.statement code{display:block}
+.browse li>button{margin:4px 8px 0 0}
+.steps{border-top:1px solid var(--rule);margin-top:22px}
+.steps h3{font-size:16px;font-weight:600;margin:18px 0 6px}
+.library-item{padding:16px 0 26px;border-top:1px solid var(--rule)}
+.library-item h2{margin:0;font-size:19px}
+.library-item li{padding:5px 0}
+.library-item ul{padding-left:20px}
+.library-item li a{font-family:Consolas,monospace}
+.focus-step .body>.browse,.focus-step .body>.snippet,.focus-step .body>.paper-links{display:none}
+.focus-step .steps{border:none;margin-top:0}
+[hidden]{display:none!important}
+.browse .snippet{margin-top:8px;padding:7px 10px}.browse pre{font-size:13px}
+h1{font:600 clamp(25px,4vw,38px)/1.35 Georgia,"Songti SC","SimSun",serif;margin:30px 0 10px}
+p{margin:6px 0 14px}.meta{color:var(--quiet);gap:6px 15px}.meta strong{color:var(--mark);font-weight:600}
+form{display:grid;grid-template-columns:2fr 1fr 1.6fr 1fr 1fr;gap:12px;margin-top:8px}
+input,select,button{font:inherit;border-radius:5px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:7px 10px;min-height:42px}
+input,select,label{min-width:0;width:100%}label{font-size:13px;color:var(--quiet)}input,select{display:block;font-size:14px;margin-top:4px}
+button,select,summary{cursor:pointer}button{font-size:13px;color:var(--mark);padding:3px 10px;min-height:33px}
+button:hover,summary:hover,details[open] summary{background:var(--tint)}
+.foot{padding:18px 0 10px;font-variant-numeric:tabular-nums}
+#reset{border:0;text-decoration:underline;text-underline-offset:4px}
+#list{border-top:1px solid var(--ink)}details{border-bottom:1px solid var(--rule)}
+summary,.columns{display:grid;grid-template-columns:90px minmax(0,1fr) 115px 108px 98px 21px;gap:12px;align-items:center;padding:17px 10px;list-style:none}
+summary::-webkit-details-marker{display:none}.columns{font-size:13px;color:var(--quiet);padding-block:9px;border-bottom:1px solid var(--rule)}
+summary::after{content:"+";font-size:20px;color:var(--mark);text-align:center}details[open] summary::after{content:"−"}
+summary span{font-size:14px}summary strong{display:block;font:600 18px/1.4 Georgia,serif}
+small{display:block;font-size:13px;color:var(--quiet);margin-top:4px}
+.accent{color:var(--mark)}.caution{color:var(--warm)}.body{max-width:900px;padding:18px 12px 26px;margin-left:100px}
+.body h2{font:500 21px/1.38 Georgia,"Microsoft YaHei",serif;margin:0 0 8px}.body p{margin:8px 0 14px}
+.body .lead{color:var(--ink);font-size:16px}.links{margin-top:14px}
+code,pre{font:14px/1.8 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.snippet{border-left:3px solid var(--mark);background:var(--tint);padding:13px 15px;margin-top:15px;align-items:flex-start}
+.snippet pre{flex:1;min-width:0;margin:0}#empty{padding:20px 0}
+footer{font-size:13px;color:var(--quiet);margin-top:24px}
+@media(max-width:930px){form{grid-template-columns:repeat(4,1fr)}label:first-child{grid-column:1/-1}
+summary,.columns{grid-template-columns:70px minmax(0,1fr) 94px 90px 86px 16px;gap:7px}.body{margin-left:77px}}
+@media(max-width:730px){main{padding:18px 16px 35px}form{grid-template-columns:repeat(2,1fr);gap:10px}
+input,select{font-size:16px}summary{display:flex;flex-wrap:wrap;gap:5px 13px;position:relative;padding:16px 25px 16px 5px}
+.columns{display:none}summary::after{position:absolute;right:3px;top:12px}.name{order:-1;width:100%}summary span{font-size:13px}
+.body{margin:0;padding:16px 5px 22px}.snippet{display:block}button{min-height:42px}.snippet button{margin-top:8px}nav{font-size:13px;gap:13px}}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+label,input,select,.name,.browse,.body{min-width:0}
+select{max-width:100%;text-overflow:ellipsis}
+details[open]{border-bottom:1px solid var(--mark)}
+@media(max-width:520px){.views{display:grid;grid-template-columns:repeat(2,1fr)}.views button{padding:4px 5px}.meta{font-size:13px;gap:2px 10px}.foot{align-items:baseline;gap:7px}#matches{max-width:70%}}
+</style>
+</head>
+<body><main>
+<header><span class="brand">math</span><nav aria-label="仓库导航"><a href="../topics/README.md">专题</a><a href="../docs/Manuscripts.md">论文</a><a href="../docs/Research.md">笔记</a><a href="../docs/Contributions.md">贡献</a><a href="../lean/CATALOGUE.md">Lean 模块</a><a href="../docs/Palomar.md">核验与登记</a></nav></header>
+<h1>数学研究目录</h1>
+<div class="meta" id="counts"></div>
+<nav class="views" id="views" aria-label="查阅内容">
+<button data-mode="">全部成果</button>
+<button data-mode="papers">论文 PDF</button>
+<button data-mode="progress">阶段性研究</button>
+<button data-mode="notes">研究笔记</button>
+<button data-mode="library">公共 Lean 库</button>
+<button data-mode="full">Lean 对照</button>
+<button data-mode="step">Lean 分步证明</button>
+<button data-mode="link">独立仓库</button>
+</nav>
+<form role="search" id="filters">
+<label>检索<input id="query" type="search" placeholder="题号、PR、定理名或关键词" autocomplete="off"></label>
+<label>领域<select id="area"><option value="">全部领域</option></select></label>
+<label>研究主题<select id="topic"><option value="">全部主题</option></select></label>
+<label>结论范围<select id="scope"><option value="">全部范围</option></select></label>
+<label>Palomar<select id="reg"><option value="">全部记录</option><option value="yes">有登记链接</option><option value="no">未收录登记</option></select></label>
+</form>
+<div class="foot"><span id="matches" role="status"></span><button id="reset" type="button">清除筛选</button></div>
+<section id="library" aria-label="公共 Lean 库" hidden></section>
+<section id="list" aria-label="研究成果">
+<div class="columns" aria-hidden="true"><span>领域</span><span>成果与问题</span><span>结论范围</span><span>Lean 材料</span><span>登记版本</span></div>
+</section>
+<p id="empty" hidden>没有匹配项。可以缩短关键词或清除筛选条件。</p>
+<noscript>请启用 JavaScript 或查看<a href="../CONTENTS.md">静态目录</a>。</noscript>
+<footer>可离线检索本地论文、笔记、源码和计算材料。对照目标已包含在证明声明中。早期源码独立归档，未并入中央工程。外部 PR 与 Palomar 登记的范围以各自固定提交为准。</footer>
+</main>
+<script type="application/json" id="catalog">__CATALOGUE__</script>
+<script type="application/json" id="public-modules">__LIBRARY__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const rows = JSON.parse(get("catalog").textContent);
+const library = JSON.parse(get("public-modules").textContent);
+const topics = new Map(rows.map(r=>[r.topic,r.topic_title]));
+let view = "";
+const areas = {Analysis:"分析",InformationTheory:"信息论",Geometry:"几何",NumberTheory:"数论",
+  Algebra:"代数",LinearAlgebra:"线性代数",Combinatorics:"组合数学",Logic:"逻辑",Dynamics:"动力系统",Topology:"拓扑",AlgebraicGeometry:"代数几何",Probability:"概率论"};
+const scopes = {full:"题述结论",partial:"限定范围",equivalence:"等价性",hybrid:"计算机辅助",
+  conditional:"条件结论",progress:"中间步骤",candidate:"候选论证"};
+const state = {withdrawn:"已撤回",research:"研究笔记",preprint:"预印本",published:"独立仓库版本"};
+const count = pred => rows.filter(pred).length;
+const total = rows.reduce((n,r)=>n+r.goals.length,0);
+const alignmentCount=new Set(rows.flatMap(r=>r.declarations.map(d=>d[0]))).size;
+const steps=new Set(rows.flatMap(r=>r.steps.map(s=>s.module)));
+const element = (tag,txt,cls="") => {
+  const node=document.createElement(tag);
+  node.textContent=txt;
+  node.className=cls;
+  return node;
+};
+function link(container,name,url) {
+  if (!url || !(url.startsWith("../") || url.startsWith("https://"))) return;
+  const a=element("a",name);
+  a.href=url;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  container.append(a);
+}
+for(const label of [topics.size+" 个研究主题",rows.length+" 项成果", count(r=>r.pages)+" 篇论文",rows.reduce((a,r)=>a+r.notes,0)+" 篇笔记",library.length+" 个公共模块",
+    alignmentCount.toLocaleString("zh-CN")+" 项证明声明", "其中 "+total+" 个独立对照目标",steps.size+" 个阶段模块",count(r=>r.reg)+" 项有登记链接"]){
+  get("counts").append(element("strong",label));
+}
+for(const [key,labels] of [["area",areas],["scope",scopes],["topic",Object.fromEntries(topics)]]){
+  const source=key==="area"?rows.concat(library):rows;
+  const values=[...new Set(source.map(r=>r[key]))];
+  if(key!=="scope") values.sort((a,b)=>(labels[a]||a).localeCompare(labels[b]||b,"zh-Hans-CN"));
+  for(const v of values) get(key).add(new Option(labels[v]||v,v));
+}
+function snippet(parent,mod,names){
+  const code=["import "+mod,"",...names.map(n=>"#check "+n)].join("\n");
+  const box=element("div","","snippet"), pre=element("pre",code), btn=element("button","复制 Lean 代码");
+  btn.type="button";
+  btn.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(code);
+      btn.textContent="已复制";
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(pre);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      btn.textContent="已选中，请复制";
+    }
+    setTimeout(()=>{btn.textContent="复制 Lean 代码";},2200);
+  };
+  box.append(pre,btn);
+  parent.append(box);
+}
+function directory(parent,r){
+  const box=element("section","","browse");
+  const key=element("input","");
+  const title=element("h3","声明索引 · "+r.declarations.length+" 项");
+  const label=element("label","查找本篇定理、引理或出处");
+  key.type="search"; key.placeholder="输入声明名、文件名或论文编号"; key.autocomplete="off";
+  label.append(key);
+  const prev=element("button","上一页"), next=element("button","下一页");
+  prev.type=next.type="button";
+  const status=element("small","");
+  status.setAttribute("role","status");
+  const controls=element("div","","tools");
+  controls.append(prev,status,next);
+  const list=element("ul","");
+  box.append(title,label,list,controls);
+  parent.append(box);
+  let offset=0, page=6;
+  const indexed=r.declarations.map(a=>[...a,r.targets[a[0]]?.label].join(" ").toLocaleLowerCase());
+  function show(){
+    title.textContent=view==="full" ? "独立对照目标 · "+r.goals.length+" 项" : "声明索引 · "+r.declarations.length+" 项";
+    const words=key.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const filtered=r.declarations.filter((a,i)=>(view!=="full"||r.targets[a[0]])&&words.every(w=>indexed[i].includes(w)));
+    const end=Math.min(offset+page,filtered.length);
+    list.replaceChildren();
+    prev.disabled=offset===0; next.disabled=end===filtered.length;
+    status.textContent=end ? (offset+1)+"–"+end+" / "+filtered.length : "没有符合条件的声明";
+    for(const [name,file,source] of filtered.slice(offset,end)){
+      const li=element("li","");
+      const target=r.targets[name];
+      link(li,name,"../"+(target?.proof||file));
+      li.append(element("small",(target?"对照目标":"辅助声明")+" · "+source));
+      if(target){
+        if(target.label) li.append(element("small",target.label,"accent"));
+        const refs=element("div","","refs");
+        link(refs,"题面 L"+target.claim.split("#L")[1],"../"+target.claim);
+        link(refs,"证明 L"+target.proof.split("#L")[1],"../"+target.proof);
+        link(refs,"对照配置","../"+r.config);
+        li.append(refs);
+        if(target.statement){
+          const toggle=element("button","查看题面");
+          toggle.type="button";
+          toggle.setAttribute("aria-expanded","false");
+          const box=element("div","","statement");
+          box.hidden=true;
+          box.append(element("code",target.statement),
+            element("small","摘自独立题面。局部记号、变量和定义见题面文件。"));
+          toggle.onclick=()=>{
+            box.hidden=!box.hidden;
+            toggle.textContent=box.hidden?"查看题面":"收起题面";
+            toggle.setAttribute("aria-expanded",String(!box.hidden));
+          };
+          li.append(box,toggle);
+        }
+      }
+      const button=element("button","生成导入示例");
+      li.append(button);
+      button.type="button";
+      button.onclick=()=>{
+        button.remove();
+        const mod=file.slice(5,-5).replaceAll("/",".");
+        snippet(li,mod,[name]);
+      };
+      list.append(li);
+    }
+  }
+  const reset=()=>{offset=0;show();};
+  key.addEventListener("input",reset);
+  prev.onclick=()=>{offset=Math.max(offset-page,0);show();};
+  next.onclick=()=>{offset+=page;show();};
+  return (words)=>{
+    const eligible=indexed.filter((line,i)=>view!=="full"||r.targets[r.declarations[i][0]]);
+    const local=words.filter(w=>eligible.some(line=>line.includes(w)));
+    key.value=eligible.some(line=>local.every(w=>line.includes(w))) ? local.join(" ") : "";
+    reset();
+  };
+}
+function article(r){
+  const item=element("details","");
+  item.id=r.slug;
+  const top=element("summary",""), title=element("span","","name");
+  const format = r.pages ? "PDF "+r.pages+" 页" : r.notes ? r.notes+" 篇笔记" : "";
+  title.append(element("strong",r.label),element("small",[r.topic_title,r.question,format].filter(Boolean).join(" · ")));
+  const lean=r.goals.length ? r.goals.length+" 个目标"+(r.steps.length?" + 阶段":"") : r.steps.length ? "阶段性模块" : r.final ? "独立 "+r.final.names.length+" 项" : r.library.length?"关联模块":r.original.length?"原仓库":r.archive?"源码归档":"—";
+  const reg=r.reg ? "v"+r.reg.version+" · "+r.reg.targets.length+" 项" : "—";
+  top.append(element("span",areas[r.area]||r.area,"muted"),title,
+    element("span",r.status==="withdrawn"?state[r.status]:scopes[r.scope],r.scope==="full"?"":"caution"),
+    element("span",r.status==="withdrawn"?"停用":lean,r.goals.length?"accent":"muted"),
+    element("span",reg,r.reg?"accent":"muted"));
+  const body=element("div","","body"), links=element("div","","links");
+  body.append(element("h2",r.title));
+  const milestones=element("section","","steps");
+  if (r.zh) body.append(element("p",r.zh,"lead"));
+  body.append(element("p",r.summary));
+  if(r.coverage) body.append(element("p","核验范围　"+r.coverage,r.final?"":"caution"));
+  link(links,"成果页","../preprints/"+r.slug+"/README.md");
+  const prefix="../preprints/"+r.slug+"/";
+  link(links,"专题导读","../topics/"+r.topic+"/README.md");
+  if(r.goals.length||r.steps.length||r.original.length) link(links,"证明对照","../lean/docs/"+r.topic+".md");
+  link(links,r.pages?"论文 PDF · "+r.pages+" 页":"正文",r.paper);
+  if(r.source) link(links,r.source.endsWith(".tex")?"TeX 源文件":"排版程序","../"+r.source);
+  if(r.notes) link(links,r.notes+" 篇笔记",prefix+"notes.md");
+  if(r.archive||r.computation) link(links,"材料清单",prefix+"sources.md");
+  if(r.archive) link(links,"Lean 源码包",prefix+"lean-sources.zip");
+  if(r.computation) link(links,"计算文件",prefix+"computation/");
+  if(r.external) link(links,"Left to Solve",r.external);
+  for(const n of r.prs) link(links,"PR #"+n,"https://github.com/lefttosolve2/open-math-agents/pull/"+n);
+  if(r.original_pr) link(links,"原题 PR #"+r.original_pr,"https://github.com/lefttosolve2/open-math-agents/pull/"+r.original_pr);
+  for(const mod of r.library) link(links,mod.split(".").at(-1),"../lean/"+mod.replaceAll(".","/")+".lean");
+  if (r.repository && r.commit) link(links,"原仓库 · "+r.commit.slice(0,7),"https://github.com/"+r.repository+"/tree/"+r.commit);
+  if (r.reg) link(links,(r.local_reg?"本库 Palomar v":"原仓库 Palomar v")+r.reg.version,
+    "https://palomar-registry.org/entry?id="+encodeURIComponent(r.reg.id)+"&version="+r.reg.version);
+  if (r.prior) link(links,"原仓库 Palomar v"+r.prior.version,
+    "https://palomar-registry.org/entry?id="+encodeURIComponent(r.prior.id)+"&version="+r.prior.version);
+  body.append(links);
+  body.append(element("small",[state[r.status],r.version&&"原发布 "+r.version,r.lean&&"原项目 Lean "+r.lean].filter(Boolean).join("  ·  ")));
+  if (r.final){
+    const files=element("div","","links");
+    for (const [key,label] of [["specification","独立题面"],["proof","证明"],["log","类型对照日志"],["manifest","核验清单"]]){
+      link(files,label,r.final.files[key]);
+    }
+    body.append(element("h3","独立工程的最终命题 · "+r.final.names.length+" 项","accent"),
+      files,element("pre",r.final.names.join("\n")));
+  }
+  if (r.original.length && !r.goals.length){
+    if (r.final) body.append(element("h3","早期比较器的命题 · "+r.original.length+" 项","caution"));
+    const files=element("div","","links");
+    link(files,"原命题",r.original_claim);
+    link(files,"原证明入口",r.original_solution);
+    body.append(files,element("small","原项目的 "+r.original.length+" 个对照目标，使用时需核对原命题中的前提。"));
+    body.append(element("pre",r.original.join("\n")));
+  }
+  if (r.reg && r.goals.length){
+    const delta=r.goals.filter(t=>!r.reg.targets.includes(t));
+    if (delta.length) body.append(element("p","有 "+delta.length+" 个本地目标名称不在这份登记中。","caution"));
+    body.append(element("small","登记核验的是当时的固定提交。同名目标仍需核对当前命题和证明。"));
+  }
+  const setQuery=r.declarations.length ? directory(body,r) : null;
+  if (r.module){
+    const files=element("div","","links paper-links");
+    for (const [label,path] of [["证明",r.proof],["独立命题",r.challenge],["对照配置",r.config],["元数据",r.metadata]]) link(files,label,"../"+path);
+    body.append(files);
+    snippet(body,r.module,r.goals);
+  }
+  for(const st of r.steps){
+    const info=element("h3",st.kind==="conditional"?"条件推导":"已证步骤",st.kind==="conditional"?"caution":"accent");
+    const refs=element("div","","refs");
+    link(refs,"导入入口","../"+st.file);
+    for(const [name,path] of Object.entries(st.links)) link(refs,name,"../"+path);
+    milestones.append(info,element("p",st.summary_zh||st.claim+" "+st.boundary),refs);
+    snippet(milestones,st.module,st.declarations);
+  }
+  if (r.steps.length) body.append(milestones);
+  item.append(top,body);
+  get("list").append(item);
+  const base=[r.slug,r.title,r.label,r.area,areas[r.area],r.question,r.zh,r.summary,r.kind,
+    scopes[r.scope],r.coverage,r.topic,r.topic_title,r.topic_question,r.module,r.reg?.id,r.prior?.id,...r.prs.map(n=>"PR #"+n),r.original_pr,...r.library,...r.credits,...r.studies,r.commit,r.version,r.reg?.commit];
+  const papers=r.declarations.filter(d=>r.targets[d[0]]).flat().concat(Object.values(r.targets).map(t=>t.label));
+  const progress=r.steps.flatMap(s=>[s.module,...s.declarations,s.claim,s.boundary,s.summary_zh]);
+  const lower=arr=>arr.join(" ").toLocaleLowerCase();
+  return {item,r,setQuery,milestones,body,base:lower(base),full:lower(papers),step:lower(progress),
+          text:lower([...papers,...progress,...r.declarations.flat(),...r.original,...(r.final?.names||[])])};
+}
+const all=rows.map(article);
+function showLibrary(words){
+  const box=get("library");
+  box.replaceChildren();
+  let n=0;
+  for(const r of library){
+    if(get("area").value&&get("area").value!==r.area) continue;
+    const base=[r.module,r.title,r.summary,r.area,areas[r.area]].join(" ").toLocaleLowerCase();
+    const names=r.declarations.filter(d=>words.every(w=>base.includes(w)||d.join(" ").toLocaleLowerCase().includes(w)));
+    if(!names.length) continue;
+    n++;
+    const div=element("article","","library-item"),title=element("h2","");
+    link(title,r.title,"../"+r.file);
+    div.append(title,element("p",r.summary));
+    snippet(div,r.module,names.map(d=>d[0]));
+    const list=element("ul","");
+    for(const [name,path,note] of names){
+      const li=element("li","");
+      link(li,name,"../"+path);
+      li.append(document.createTextNode(" · "+note));
+      list.append(li);
+    }
+    div.append(list);
+    box.append(div);
+  }
+  box.hidden=!n;
+  return n;
+}
+function update(){
+  const words=get("query").value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const libraryOnly=view==="library", stepOnly=view==="step";
+  for(const btn of get("views").children) btn.setAttribute("aria-pressed",String(btn.dataset.mode===view));
+  for(const id of ["topic","scope","reg"]) get(id).disabled=libraryOnly;
+  const extra=libraryOnly||(!view&&words.length&&!get("topic").value&&!get("scope").value&&!get("reg").value);
+  const tools=extra?showLibrary(words):0;
+  get("library").hidden=!tools;
+  get("list").hidden=libraryOnly;
+  get("list").classList.toggle("focus-step",stepOnly);
+  let n=0;
+  for(const a of all){
+    const {item,r,setQuery,body,milestones}=a;
+    const fields={area:r.area,scope:r.scope,topic:r.topic,reg:r.reg?"yes":"no"};
+    const intermediate=["partial","progress","conditional","candidate"].includes(r.scope);
+    const enabled=!view||(view==="full"&&r.goals.length)||(stepOnly&&r.steps.length)||
+      (view==="papers"&&r.pages)||(view==="notes"&&r.notes)||
+      (view==="progress"&&intermediate)||(view==="link"&&r.repository&&r.status!=="withdrawn");
+    const text=view==="full"?a.full:stepOnly?a.step:a.text;
+    item.hidden=!(enabled && words.every(w=>a.base.includes(w)||text.includes(w)) &&
+      Object.keys(fields).every(k=>!get(k).value||fields[k]===get(k).value));
+    if(!item.hidden){
+      n++;
+      if(r.steps.length){
+        if(stepOnly) body.prepend(milestones);
+        else body.append(milestones);
+        milestones.hidden=view==="full";
+      }
+      if(setQuery&&!stepOnly) setQuery(words);
+    }
+  }
+  const desc=view==="progress"?"限定范围、条件结论、中间步骤和候选论证":"";
+  get("matches").textContent=[desc,libraryOnly?"":"显示 "+n+" / "+rows.length+" 项成果",
+    (tools||libraryOnly)?tools+" 个公共模块":""].filter(Boolean).join(" · ");
+  get("empty").hidden=n+tools>0;
+}
+for(const btn of get("views").children) btn.onclick=()=>{view=btn.dataset.mode;update();};
+get("filters").addEventListener("input",update);
+get("filters").addEventListener("submit",ev=>ev.preventDefault());
+get("reset").onclick=()=>{get("filters").reset();view="";update();};
+update();
+const focusItem=all.find(x=>"#"+x.r.slug===location.hash);
+if(focusItem){focusItem.item.open=true;focusItem.item.scrollIntoView();}
+</script>
+</body>
+</html>

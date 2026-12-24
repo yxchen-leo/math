@@ -1,0 +1,125 @@
+\section{Counting the remaining square factors}\label{sec:count}
+
+For $A<32$, Lemma~\ref{lem:square} and Proposition~\ref{prop:small}
+with $k=1$ and $\alpha=1/2$ show that $d$ is bounded on $\exc$. Thus Proposition~\ref{prop:kernels}
+bounds the number of exceptional $n$ in $[X,X^2]$, since $m,d$
+determine $n$. Iterating $X\mapsto\sqrt X$ gives the first part of
+Theorem~\ref{th:ps}. In particular for $s=6,10$ every sufficiently
+large exception has squarefree $D$, by Remark~\ref{rem:square}.
+
+For larger $A$ we use that for fixed $m$ compatible roots can be
+made affine functions of $d$. The relevant frequencies are shifted
+fractions. Merely discarding the shift would generally change the
+sums by too much.
+
+\begin{lem}\label{lem:spacing}
+Suppose $1<m\ll\sqrt X$ is squarefree, $B,Q\asymp X^{1/4}$,
+$1\le J\ll X^{1/2}$, and $r_q$ is an integer for each $q$
+in a subset of $[Q,2Q]$. Assume that
+\[
+ r_q\equiv r_0\pmod B,\qquad r_q^2\equiv 4m\pmod q .
+\]
+For each fixed nonzero integer $l$, an arc of length $1/J$ on
+$\TT$ contains at most $X^{o(1)}(1+Q/\sqrt J)$ of the frequencies
+$l r_q/(Bq)$ counted with multiplicity.
+\end{lem}
+\begin{proof}
+Lift the arc around a real number $\alpha$. For each frequency in it
+write the lift as $(u_q+\xi)/q$ with $u_q$ integral and
+$\xi=l r_0/B$, so that $Bu_q+l r_0\equiv l r_q\pmod q$.
+Choose $r_0\in[0,B)$ and use Dirichlet approximation to find integers
+$v,w$ with $1\le v\le\sqrt J$ and $|v\alpha-w|\le 2/\sqrt J$.
+Then the integer $z=v u_q-wq$ satisfies
+\[
+ |z+v\xi|\ll Q/\sqrt J,\qquad
+ q\mid (Bz+vl r_0)^2-4m v^2 l^2 .
+\]
+The integer on the right is nonzero since $m>1$ is squarefree,
+and is of size $X^{O(1)}$. The divisor bound for each possible $z$
+proves the assertion.
+\end{proof}
+
+\begin{prop}\label{prop:dcount}
+For fixed $A,b$ and $1<m\ll\sqrt X$ squarefree, the number of
+$n\in\exc\cap[X,2X]$ having squarefree part $m$ is at most
+$X^{o(1)}(X/m)^{1/4}$.
+\end{prop}
+\begin{proof}
+Write $J=\lceil C\sqrt{X/m}\rceil$ with $C$ large enough that $d\le J$.
+Take $Q=X^{1/4}/4$ and choose $B$ least with $BQ\ge\sqrt{2X}$.
+By Lemma~\ref{lem:supply} there are $\gg QX^{-o(1)}$ squarefree
+products $q$ of split primes in $[Q,2Q]$ coprime to $2ABm$.
+Each $M=Bq$ is practical since $q<B$, and $M^2\ge2X$.
+Also $M<2\rho\sqrt{2X}$. Thus there is a fixed $\eta>0$
+such that for an exception the normalized roots modulo $M$
+all avoid $(0,\eta)$, for every such $q$.
+
+Consider a nonempty class of exceptional $d$ modulo $4A$.
+Choose any one of them, $d_0$, put $n_0=(md_0^2-b^2)/(4A)$,
+and write $d=d_0+4A z$ with $|z|\le J$.
+Let $j_B$ solve $F(j_B)\equiv n_0\pmod B$.
+There exists an integer $r_0$ such that
+\[
+ F(j_B+r_0 z)\equiv n_0+2md_0z+4Am z^2\pmod B
+ \qquad(z\in\Z).
+\]
+In case (i) use $r_0=2(2Aj_B+b)d_0^{-1}$ modulo $B$.
+The inverse exists since $D$ is odd. Identity \eqref{eq:disc}
+gives the two coefficients. In case (ii) use the same formula
+modulo the power of $3$, since $3\nmid D$, and prescribe $r_0$
+even. The congruence modulo $2$ is then automatic.
+
+For each $q$ choose $y_q^2\equiv m\pmod q$. A root at $q$
+is $(d_0y_q-b)\inv{2A}+2y_qz$.
+Combining the constant terms and slopes separately gives a root
+$j_q+r_qz$ modulo $Bq$, where
+$r_q\equiv r_0\pmod B$ and $r_q\equiv 2y_q\pmod q$.
+This works even when $q$ and $d$ have common factors.
+
+Let $\mathcal Z$ be the set of $z$ in the chosen class.
+By the Erd\H os--Tur\'an inequality, avoidance of $(0,\eta)$ implies,
+for each $q$, that for some $1\le l\le C_\eta$,
+\[
+ \left|\sum_{z\in\mathcal Z}
+ \mathrm e\left(\frac{l r_q z}{Bq}\right)\right|
+ \gg_\eta |\mathcal Z|.
+\]
+The constant phase from $j_q$ drops out in absolute value.
+Equivalently one may use a fixed trigonometric polynomial minorant
+of the indicator of the arc with positive mean.
+Use a single $l$ working for $\gg_\eta QX^{-o(1)}$ moduli.
+By Lemma~\ref{lem:spacing} a greedy selection gives
+$\gg QX^{-o(1)}/(1+Q/\sqrt J)$ frequencies spaced by $1/J$
+on the circle. The additive large sieve \cite[Theorem 1]{Harcos},
+applied to the indicator of $\mathcal Z$ on $[-J,J]$, yields
+\[
+ |\mathcal Z|\ll X^{o(1)}\left(\frac JQ+\sqrt J\right)
+ \ll X^{o(1)}(X/m)^{1/4}.
+\]
+Summing over the bounded number of classes proves the result.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:ps}]
+For the general estimate fix $0<\alpha<2/(k+2)$ close to this upper
+endpoint. In $[X,2X]$ there are boundedly many $m$ by
+Proposition~\ref{prop:kernels}. The $d<H$ account for $O(1)$
+values for each. For $d\ge H$ we have $m\ll\sqrt X$ by
+Lemma~\ref{lem:square}, and $m>X^\alpha$ for all sufficiently
+large exceptions by Proposition~\ref{prop:small}.
+Proposition~\ref{prop:dcount} therefore bounds the total in this
+interval by $X^{(1-\alpha)/4+o(1)}+O(1)$.
+Letting $\alpha$ approach $2/(k+2)$ and summing over dyadic
+intervals proves the stated bound. The first part was proved at
+the start of this section.
+\end{proof}
+
+\subsection*{What remains}
+
+For $A<32$ an infinite exceptional sequence would already have
+bounded square factors $d$ and would have only a bounded number
+of terms between $X$ and $X^2$. Lemma~\ref{lem:fewsplit} places
+a further restriction on each of its quadratic characters.
+Ruling out even one such character at each sufficiently large
+scale would be a different conclusion. The estimates here provide
+neither that step nor an effective cutoff for any of the proposed
+maximal exceptions.

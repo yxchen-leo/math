@@ -1,0 +1,45 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO467188　平移格中的素元与有限测试",
+      "bytes": 11563,
+      "sha256": "3f2534a52828d74a47011f6e8f0667412f8cfb462adc142d1fa09ca2b0f23055"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 467188 的题意与已知结果",
+      "bytes": 2441,
+      "sha256": "de0559f7735c698d116da8f6b3e90fa011cfc26dca35dad81d4c556f1767daf3"
+    }
+  ],
+  "index": "cc7e79097cf9a389f770c3d0e3098232e465fc75540eed49736672bb535d9b4b",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3e5c1f0cb25cc792cc414dc9730f5727092ec2e7e9e3f7a733c6db2dfdf7bc0a",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 13237,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "GaussianAffine.lean": "324999c2c1c485a74bb6a81a3316f31c085a86f033e3786d493305fba84a09c5",
+      "INDEX.txt": "3ce724ced5427d946f88019d4950ef74b58a9cd63c0674944ca175ddcd15a15e",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/verify_cubic.py": "e78ad7fbcd00ca8058de72df5732d9bcaa00661838dcd12a0eae35a1488da6a9",
+      "computations/verify_orbit.py": "d2c2cdaeda5407e2f3d37a72df7066aa8db96bf6f5661ac0d0cc603bcb971ee5",
+      "computations/cubic.json": "befdb331a2a70a0677d44f3206d802bf786101d4df0f94178986c253cd9effd6",
+      "computations/orbit.json": "9de48699902b5fa4ba4d0c83cabc423aaf88e01eb22644604b3e9d97e7a4933b"
+    },
+    "packed": {}
+  },
+  "guide": "d294c2938958c562e86999fccb0a650fb08fd61ac05438c5375850f0504aeede"
+}

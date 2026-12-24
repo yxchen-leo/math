@@ -1,0 +1,108 @@
+\section{Comparison with the original series}\label{s:offset}
+
+By \eqref{eq:BF} the error in approximating $D(s)$ by $F(s)$ is
+\[
+ D(s)-F(s)=S(s)-B(s)+R(s).
+\]
+For positive integers $s$ both terms on the right are nonnegative.
+To bound their sum from above we estimate the contributions from
+all scales. For every integer $p\ge1$ and $x>0$,
+\begin{equation}\label{eq:dyad}
+ \sum_{j\in\Z}(x2^{-j})^p\ee^{-x2^{-j}}
+ \le 2^p\int_0^\infty t^{p-1}\ee^{-t}\dd t
+ = 2^p(p-1)! .
+\end{equation}
+In fact, for $y=x2^{-j}$, the integral over $[y/2,y]$ is at least $(y/2)^p\ee^{-y}$. These intervals partition the positive half-line up to endpoints. In particular the bounds for $p=1,\ldots,5$ are $2,4,16,96,768$.
+
+For $s\ge1$ and $0<y\le s/2$ define
+\[
+ a_s(y)=-s\log(1-y/s)-y,\qquad
+ \delta_s(y)=\ee^{-y}-(1-y/s)^s=\ee^{-y}(1-\ee^{-a_s(y)}).
+\]
+Since $a_s(y)=s\sum_{n\ge2}(y/s)^n/n$, we use
+\[
+ s\sum_{n\ge r}\frac{(y/s)^n}{n}
+ \le\frac{s(y/s)^r}{r(1-y/s)}\qquad (r=2,3)
+\]
+to obtain
+\begin{equation}\label{eq:a}
+ \frac{y^2}{2s}\le a_s(y)\le\frac{y^2}s,\qquad
+ 0\le a_s(y)-\frac{y^2}{2s}\le\frac{2y^3}{3s^2}.
+\end{equation}
+In particular $0<\delta_s(y)\le y^2\ee^{-y}/s$. We can now sum
+the contributions from changing one factor at a time.
+
+\begin{lemma}\label{l:replace}
+Let $s$ be a positive integer and $y_j=s2^{-j}$ for $j\ge1$. Then
+\[
+ S(s)-B(s)=\sum_{j\ge1}T_{j-1}(s)\delta_s(y_j)B(y_j).
+\]
+\end{lemma}
+\begin{proof}
+In $P_k(s)$ replace the factors by those of $T_k(s)$, from the first to the last. The change at step $j$ is
+$T_{j-1}(s)\delta_s(y_j) P_{k-j}(y_j)$.
+We sum over $k\ge1$ and interchange the two sums of nonnegative terms.
+\end{proof}
+
+For the lower bound it suffices to retain one summand with
+$1\le y_j<2$ when $s\ge2$. At $s=1$ we use $R(1)$ instead.
+
+\begin{proposition}\label{p:margin}
+For every positive integer $s$,
+\[
+ \frac1{10s}<D(s)-F(s)\le \frac{26}s .
+\]
+\end{proposition}
+\begin{proof}
+Write $y_j=s2^{-j}$ for $j\in\Z$. By Lemma~\ref{l:replace}, $B(y)\le1+y$ and \eqref{eq:dyad},
+\[
+ 0<S(s)-B(s)\le \frac1s\sum_{j\ge1}(y_j^2+y_j^3)\ee^{-y_j}
+ \le \frac{20}s .
+\]
+For $j\le0$ we have $y_j\ge s$, so
+\[
+ R(s)\le\frac1s\sum_{j\le0}(y_j+y_j^2)\ee^{-y_j}\le\frac6s.
+\]
+This proves the upper bound since $D(s)-F(s)=S(s)-B(s)+R(s)$.
+
+For $s=1$, $R(1)\ge\ee^{-1}$. For $s\ge2$ take $m=\lfloor\logtwo s\rfloor$, $y=y_m\in[1,2)$. Then
+\[
+ T_{m-1}(s)\ge P_{m-1}(s)
+ \ge 1-\sum_{h\ge1}\ee^{-2^h y}
+ \ge 1-\frac1{\ee^2-1}>\frac56 ,
+\]
+using $2^h\ge2h$. By \eqref{eq:a} and $1-\ee^{-v}\ge v/(1+v)$ for $v\ge0$,
+\[
+ \delta_s(y)\ge\frac{y^2\ee^{-y}}{2s+y^2}\ge\frac1{3\ee s}.
+\]
+Here $y\le2^m$ gives $y^2\le s$ and $y^2\ee^{-y}$ is increasing on $[1,2]$. Retaining the $m$th summand in Lemma~\ref{l:replace} gives the result, since $B(y)\ge1$ and $5/(18\ee)>1/10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:bounds} apart from \eqref{eq:values}]
+For $x\in[1,2]$ let $s_n=\lfloor2^nx\rfloor$. Since $F(s_n)=F(2^{-n}s_n)$, continuity and Proposition~\ref{p:margin} give
+\[
+ \lim_{n\to\infty}D(s_n)=F(x).
+\]
+The indices $s_n$ increase strictly, and $F([1,2])$ is a compact
+interval. By invariance under doubling, $F(s)$ lies in this interval
+for every $s\ge1$. Proposition~\ref{p:margin} gives
+$|D(s)-F(s)|\le26/s$, so every subsequential limit belongs to the
+same interval. Its endpoints are therefore $\cl$ and $\ch$.
+
+Since $F(s)\ge\cl$, Proposition~\ref{p:margin} gives \eqref{eq:margin}.
+If $D(s)\ge c$ for all positive integers, choosing a minimizer $x$
+of $F$ on $[1,2]$ gives $c\le\lim_n D(s_n)=\cl$. This proves
+$\inf_{s\ge1}D(s)=\cl$ and optimality.
+
+At $s=0$ only the empty product contributes. For $m\ge1$, let $U_k=\prod_{j=1}^k(1-2^{-j})$. Separating the first factor and bounding the remaining product below by $1-\sum_{j\ge2}2^{-j}$ gives $U_k\ge1/4$. Then
+\[
+ T_k(-m)=(-1)^k\frac{T_k(m)}{U_k^m},\qquad
+ |T_k(-m)|\le4^m\frac{m^k}{k!},
+\]
+because $1-(1-2^{-j})^m\le m2^{-j}\le m/j$. This proves absolute convergence. The even terms are nonnegative, so
+\[
+ S(-m)\ge 1-4^m\sum_{\substack{k\ge1\\ k\ \mathrm{odd}}}
+                     \frac{m^k}{k!}
+       =1-4^m\sinh m.\qedhere
+\]
+\end{proof}

@@ -1,0 +1,135 @@
+\section{The logarithmic mean and the remainder}\label{s:strong}
+
+We now derive \eqref{eq:strong}. In the proof of~\cite[(15)]{cheng}, Cheng and Liu use the inequality between the logarithmic and geometric means. A quantitative comparison of their reciprocals will give the commutator term.
+
+\begin{lemma}\label{l:loggap}
+For $0<b<a\le M$,
+\begin{equation}\label{eq:gap}
+ \frac1{\sqrt{ab}}-\frac{\log a-\log b}{a-b}
+ >\frac{(a-b)^2}{24M^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $t=(\log a-\log b)/2>0$. Since $\log(b/a)<b/a-1$, we have $t>(a-b)/(2M)$. Multiplying the left-hand side of \eqref{eq:gap} by $a-b$ gives $2(\sinh t-t)\ge t^3/3$ by the positive power series. The claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:strong}]
+The proof compares the endpoint values of one trace integral. The lower bound for their difference gives the commutator term. For the upper bound we express that difference as a mixture of scalar resolvents and apply Lemma~\ref{lem:weight}.
+
+\textbf{Step 1. A lower bound involving the commutator.}
+Assume first that $X>0$ and $Y\succeq0$. Write $W=X^{1+s/2}$, let $S_r=X+rY$, and define, for $r\ge0$,
+\begin{equation}
+ h(r)=\int_0^\infty
+   \operatorname{tr}\big[W(S_r+wI)^{-1}W(S_r+wI)^{-1}\big]\,dw .
+ \label{eq:h}
+\end{equation}
+In a basis diagonalizing \(S_r\), each \(|W_{ij}|^2\) is multiplied by
+\begin{equation}
+ \int_0^\infty\frac{dw}{(a+w)(b+w)}
+ =\int_0^1\frac{d\theta}{\theta a+(1-\theta)b}
+ =\frac{\log a-\log b}{a-b}
+ \le\frac1{\sqrt{ab}},
+ \label{eq:mean}
+\end{equation}
+where \(a,b>0\) are the two eigenvalues. At \(a=b\) take the continuous value \(1/a\). For $a\ne b$ we use Lemma~\ref{l:loggap} at $r=1$.
+We have \(h(0)=\operatorname{tr} X^{1+s}\). With \(D=(X+Y)^{-1/2}\),
+\begin{equation}
+ h(1)\le \operatorname{tr}(WDWD)\le\operatorname{tr}(X^{1+s}DXD).
+ \label{eq:step}
+\end{equation}
+For the second inequality in \eqref{eq:step}, we use an eigenbasis of \(X\) and the identity
+\[
+ \operatorname{tr}(X^{1+s}DXD)-\operatorname{tr}(WDWD)
+ =\frac12\sum_{i,j} x_i x_j(x_i^{s/2}-x_j^{s/2})^2 |D_{ij}|^2 .
+\]
+
+In a basis with $S=\operatorname{diag}(a_i)$, each $a_i$ belongs to $(0,M]$. By \eqref{eq:gap} and \eqref{eq:mean},
+\begin{equation}\label{eq:rem}
+ \begin{aligned}
+ \tr(WDWD)-h(1)
+ &\ge\frac{1}{24 M^3}\sum_{i,j}(a_i-a_j)^2 |W_{ij}|^2\\
+ &=\frac{\norm{[W,S]}_{\hs}^2}{24 M^3}
+ =\frac{\norm{[W,Y]}_{\hs}^2}{24 M^3}.
+ \end{aligned}
+\end{equation}
+If $[W,S]\ne0$, then $(a_i-a_j)W_{ij}\ne0$ for some pair. The corresponding term is strictly larger than its bound by \eqref{eq:gap}.
+
+\textbf{Step 2. Scalar resolvents.}
+For $P\succeq0$ and $\theta\in[0,1]$ define a self-adjoint operator on the Hilbert space of matrices with inner product $\langle U,V\rangle=\tr(U^*V)$ by
+\[
+ \mathcal L_\theta(P)U=\theta P U+(1-\theta)U P .
+\]
+The quadratic form is
+\[
+ \theta\norm{P^{1/2}U}_{\hs}^2+(1-\theta)\norm{UP^{1/2}}_{\hs}^2.
+\]
+It is nonnegative, and strictly positive for $P>0$ and $U\ne0$. Applying \eqref{eq:mean} in an eigenbasis of $S_r$, we can write \eqref{eq:h} as
+\[
+ h(r)=\int_0^1\left\langle W,
+    (\mathcal L_\theta(X)+r\mathcal L_\theta(Y))^{-1} W\right\rangle d\theta .
+\]
+For fixed $\theta$ put $E=\mathcal L_\theta(X)>0$ and $F=\mathcal L_\theta(Y)\succeq0$. Let $U_j$ be an orthonormal eigenbasis of $E^{-1/2}FE^{-1/2}$, with eigenvalues $\lambda_j\ge0$. The integrand has the expansion
+\[
+ \sum_j\frac{|\langle U_j,E^{-1/2}W\rangle|^2}{1+r\lambda_j},
+\]
+with weights independent of $r$. For every $\lambda\ge0$ we have
+\[
+ \frac{\lambda}{1+\lambda}
+ \le\kappa_s\lambda^s
+ =\kappa_s c_s\int_0^\infty r^{-1-s}
+          \left(1-\frac1{1+r\lambda}\right)\,dr .
+\]
+The maximum of \(\lambda^{1-s}/(1+\lambda)\) is \(\kappa_s\) at \((1-s)/s\). For $\lambda>0$ the integral follows by substituting $u=r\lambda$ and using $c_s=c_{1-s}$, which follows by inversion. For $\lambda=0$ both sides vanish. Multiplying by the weights, summing over $j$ and applying Tonelli to the nonnegative differences, we obtain
+\begin{equation}
+ h(0)-h(1)\le\kappa_s c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr .
+ \label{eq:mixture}
+\end{equation}
+
+\textbf{Step 3. An upper bound for the integral in \eqref{eq:mixture}.}
+In \eqref{eq:h}, the difference of the two integrands defining \(h(0)-h(r)\) is nonnegative. Indeed, the inverse decreases in the positive semidefinite order, and \(0\le U\le V\) implies \(\operatorname{tr}U^2\le\operatorname{tr}V^2\). Here we take $U=W^{1/2}(S_r+wI)^{-1}W^{1/2}$ and $V=W^{1/2}(X+wI)^{-1}W^{1/2}$.
+
+For $r>0$ we substitute $w=rv$ in both terms and put
+\[
+ K_v=X^{-1/2}(Y+vI)X^{-1/2},\qquad K_v^0=v X^{-1}.
+\]
+Writing \(F_r(K)=\operatorname{tr}[Z(I+rK)^{-1} Z(I+rK)^{-1}]\) with \(Z=X^{s/2}\), we get
+\[
+ c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr
+ =\int_0^\infty c_s\int_0^\infty r^{-s}
+       [F_r(K_v^0)-F_r(K_v)]\,dr\,dv .
+\]
+Nonnegativity justifies the order of integration. For fixed \(v>0\) both inner terms are integrable separately. Substituting \(u=1/r\) in each gives precisely the integral in \eqref{eq:weight}. The first one equals \(s v^{s-1}\operatorname{tr}X\) by \eqref{eq:sc}, since \(K_v^0\) commutes with \(X\). The second one is at least \(s\operatorname{tr}X(Y+vI)^{s-1}\) by \eqref{eq:weight}. Consequently
+\begin{equation}
+ c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr
+ \le s\int_0^\infty
+  \operatorname{tr}\big[X(v^{s-1}I-(Y+vI)^{s-1})\big]\,dv
+ =\operatorname{tr}XY^s.
+ \label{eq:finish}
+\end{equation}
+For the evaluation in \eqref{eq:finish}, each eigenvalue $y\ge0$ of $Y$ satisfies
+\[
+ s\int_0^L(v^{s-1}-(y+v)^{s-1})\dd v
+ = y^s+L^s-(L+y)^s\longrightarrow y^s
+\]
+as $L\to\infty$, since $0<s<1$.
+
+\textbf{Step 4. Singular matrices, equality and optimality.}
+Since $B=DYD=I-DXD$ when $C>0$, we obtain
+\[
+\begin{aligned}
+ \tr(X^{1+s}B)+\frac{\norm{[W,Y]}_{\hs}^2}{24M^3}
+ &\le h(0)-h(1)\\
+ &\le\kappa_s\tr(XY^s)
+\end{aligned}
+\]
+by \eqref{eq:step}, \eqref{eq:rem}, \eqref{eq:mixture} and \eqref{eq:finish}.
+
+On $\operatorname{ran}C$ the sum $X+Y$ is positive definite, and compressing $A,B,C$ to that subspace leaves the traces and the commutator norm unchanged. The case $C=0$ is immediate. If $X$ is singular on this subspace, replace it by $X_\varepsilon=X+\varepsilon I$, and take $D_\varepsilon=(X_\varepsilon+Y)^{-1/2}$ and $B_\varepsilon=D_\varepsilon YD_\varepsilon$. The hypotheses hold there with $C_\varepsilon=D_\varepsilon^{-1}$, $A_\varepsilon=I-B_\varepsilon$ and upper bound $M+\varepsilon$. Letting $\varepsilon\downarrow0$, we obtain \eqref{eq:strong} by continuity. The intermediate term $h(1)$ also converges, by \eqref{eq:h} and the uniform integrable bound given by a constant times $(\lambda_{\min}(S)+w)^{-2}$.
+
+We can now use \eqref{eq:rem} directly on $\operatorname{ran}C$, since $S>0$ there even if $X$ is singular. If $[W,S]\ne0$, we have
+\[
+ \tr(X^{1+s}B)+\frac{\norm{[W,Y]}_{\hs}^2}{24M^3}
+ <\tr(X^{1+s})-h(1)\le\kappa_s\tr(XY^s).
+\]
+Here the strict inequality follows from \eqref{eq:step} and \eqref{eq:rem} on the compressed space. Only the upper bound requires the limit. The function $x\mapsto x^{1+s/2}$ is injective on $[0,\infty)$, so $[W,S]=0$ is equivalent to $[X,Y]=0$. When $[X,Y]=0$ we can test equality on each joint eigenspace in $\operatorname{ran}C$. The corresponding entry of the compressed $B=DYD$ is $y/(x+y)$. For $x,y>0$, the ratio of the summands in the two traces before multiplying by $\kappa_s$ is $(y/x)^{1-s}/(1+y/x)$. It is maximal precisely at $y/x=(1-s)/s$. A zero eigenvalue in the pair gives zero on both sides. This proves the equality criterion. In every positive dimension, $A=sI$, $B=(1-s)I$ and $C=\sqrt M\, I$ give equality with $\tr(XY^s)>0$. Thus no smaller coefficient works even for a prescribed $M>0$.
+\end{proof}

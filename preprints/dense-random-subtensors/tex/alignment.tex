@@ -1,0 +1,121 @@
+\section{The cost of dependence between selected sets}\label{sec:alignment}
+We now prove a finite comparison for Gaussian entries. For a prescribed subset of bit patterns we add a reward for selecting these patterns more often than their frequency under the product law.
+A random matching permits a comparison with an independent Gaussian field, uniformly in the size of the reward.
+
+\subsection{Comparison with deterministic offsets}
+We shall use Gaussian comparison in the presence of an arbitrary reward.
+For centered finite Gaussian families $(U_I),(V_I)$, suppose
+$\E(U_I-U_J)^2\le\E(V_I-V_J)^2$ for all $I,J$.
+Then for deterministic real numbers $(z_I)$ the Sudakov--Fernique inequality gives
+\begin{equation}\label{eq:sf}
+ \E\max_I(z_I+U_I)\le\E\max_I(z_I+V_I).
+\end{equation}
+Indeed, take independent copies of the families and let $p_I$ be the normalized weights proportional to
+$\exp(\beta(z_I+\sqrt t V_I+\sqrt{1-t}U_I))$.
+By Gaussian integration by parts the derivative of the expected log sum of these exponentials divided by $\beta$ is
+\[
+ \frac\beta4\E\sum_{I,J}p_Ip_J
+  \big(\E(V_I-V_J)^2-\E(U_I-U_J)^2\big)\ge0 .
+\]
+Here the inner expectations denote deterministic variances. Integrating and then taking $\beta\to\infty$ proves \eqref{eq:sf}.
+
+For $r_j=|I_j\cap J_j|/k_j$ and
+$D(I,J)=\sum_j|I_j\triangle J_j|$, we have
+\begin{equation}\label{eq:metric}
+ \E(H_I-H_J)^2=2nv\Big(1-\prod_j r_j\Big)
+ \ge\frac{v}{s}D(I,J),
+\end{equation}
+since $D(I,J)=2n\sum_j a_j(1-r_j)$.
+The next lemma treats one random permutation. It is useful to allow a different coefficient vector for every $I$.
+
+\begin{lemma}\label{lem:pair}
+Fix $j$ and let $\sigma$ be a uniform permutation of $[n]$.
+Suppose $c_i(I)\in[-1,1]$ depends on $I$ only through the bits of axes $1,\ldots,j-1$ at prescribed positions $\sigma_\ell(i)$, where each $\sigma_\ell$ is a fixed permutation.
+Set
+\[
+ Y_I=\sum_i c_i(I)\big(b_j(\sigma(i))-a_j\big).
+\]
+For arbitrary offsets $z_I$ and real $\lambda$,
+\[
+ \E_\sigma\max_{I\in\A}(z_I+\lambda Y_I)
+ \le \E_G\max_{I\in\A}\big(z_I+\lambda\sqrt{8\pi s/v}\,H_I\big).
+\]
+\end{lemma}
+\begin{proof}
+Choose independently a uniform matching of $[n]$ leaving one uniformly random vertex unmatched if $n$ is odd and none if $n$ is even.
+Let $\tau$ exchange the endpoints of each pair and fix any unmatched vertex.
+Write $x_i(I)=b_j(\sigma(i))$.
+For even $n$ the partner of $i$ is uniform off $i$, and for odd $n$ the value $\tau(i)$ is uniform on $[n]$.
+It follows for $q=(n-1)/n$ in the even case and $q=1$ in the odd case that
+\begin{align}
+ Y_I
+ &=q\,\E_\tau\sum_i c_i(I)(x_i(I)-x_{\tau(i)}(I))\notag\\
+ &=q\,\E_\tau\sum_{\{u,w\}\text{ paired}}
+       \underbrace{(c_u(I)-c_w(I))(x_u(I)-x_w(I))}_{D_{uw}(I)} .
+ \label{eq:pairing}
+\end{align}
+We move the expectation in \eqref{eq:pairing} outside the maximum by Jensen's inequality.
+For fixed matching, composing $\sigma$ on the right with independent fair swaps within the pairs preserves its uniform law.
+Each swap changes the sign of the corresponding $D_{uw}(I)$ simultaneously for all $I$.
+We can therefore insert independent symmetric signs in the sum.
+
+Conditional on $\sigma$ and the matching, these signs can in turn be replaced for an upper bound by independent $\sqrt{\pi/2}\,g_{uw}$, where $g_{uw}$ are standard normals.
+Indeed each sign is the conditional expectation of the scaled normal given its sign, so Jensen applies again.
+For a given pair $I,J$, only pairs of positions meeting a changed bit can contribute to
+$\sum_{\{u,w\}}(D_{uw}(I)-D_{uw}(J))^2$.
+Each changed bit occurs at one position under the fixed permutations, and $|D_{uw}(I)|\le2$.
+Hence the conditional variance of an increment of the substituted process, before multiplication by $\lambda$, is bounded by
+\[
+ q^2\frac{\pi}{2}\sum_{\{u,w\}}(D_{uw}(I)-D_{uw}(J))^2
+ \le8\pi D(I,J)
+ \le\frac{8\pi s}{v}\E(H_I-H_J)^2.
+\]
+Apply \eqref{eq:sf} with the same offsets and an independent copy of $H$, then average over the conditioning variables.
+\end{proof}
+
+\subsection{Joint empirical distributions}
+For $C\subseteq\{0,1\}^d$ put
+$F_C(I)=n(\nu_I(C)-\rho_{\avec}(C))$ and $K=8\pi(d-1)s/v$.
+The comparison holds at every penalty parameter.
+
+\begin{proposition}\label{prop:penalty}
+For standard Gaussian entries and $\lambda\in\R$,
+\begin{equation}\label{eq:mg}
+ \frac1n\E\max_{I\in\A}(H_I+\lambda F_C(I))
+ \le m_G(\A)\sqrt{1+K\lambda^2}.
+\end{equation}
+If $\varnothing\ne\B\subseteq\A$ and $F_C(I)\ge n\delta$ throughout $\B$ for $\delta\ge0$, then
+\begin{equation}\label{eq:pen}
+ m_G(\B)^2+\delta^2/K\le m_G(\A)^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may replace $b_j(i)$ in $F_C$ by $b_j(\sigma_j(i))$ for independent uniform permutations $\sigma_j$ independent of the Gaussian entries.
+Indeed for fixed permutations a relabeling of the boxes preserves the law of $H$.
+Let $f_j$ be $\ind_C$ averaged over the last $d-j$ bits drawn from their product law.
+In particular $f_0=\rho_{\avec}(C)$ and $f_d=\ind_C$.
+The sum over $i$ of $f_1(b_1(\sigma_1(i)))-f_0$ is zero.
+For each $j\ge2$ the sum of $f_j-f_{j-1}$ on the relabeled bits has the form $Y_I$ of Lemma~\ref{lem:pair}, with coefficient
+\[
+ f_j(b_1(\sigma_1(i)),\dots,b_{j-1}(\sigma_{j-1}(i)),1)
+ -f_j(b_1(\sigma_1(i)),\dots,b_{j-1}(\sigma_{j-1}(i)),0).
+\]
+We apply the lemma successively for $j=d,d-1,\ldots,2$, conditioning each time on all Gaussian fields already present and the earlier permutations.
+The remaining offsets depend only on those variables.
+The sum of the original Gaussian field and the $d-1$ new independent fields has law $\sqrt{1+K\lambda^2}\,H$.
+This proves \eqref{eq:mg}.
+
+For $\lambda\ge0$ the left side of \eqref{eq:mg} is at least $m_G(\B)+\lambda\delta$.
+The supremum of $(m_G(\B)+\lambda\delta)/\sqrt{1+K\lambda^2}$ over $\lambda\ge0$ equals $\sqrt{m_G(\B)^2+\delta^2/K}$, since $m_G(\B)\ge0$.
+This gives \eqref{eq:pen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:alignment}]
+For each $C$ take $\B=\{I:F_C(I)\ge n\delta\}$ and discard empty families.
+As $n\to\infty$ the constant $K$ remains bounded and
+$m_G(\A)\le\sqrt{2vd\log 2}$ by the exponential moment bound.
+Thus \eqref{eq:pen} gives $m_G(\A)-m_G(\B)\ge c_0\delta^2$ for some $c_0>0$ depending only on $d,\al$.
+Lemma~\ref{lem:replace} transfers the mean bound up to $o(1)$ to $X$ and bounds the variances of the normalized maxima by $1/n$.
+There are only $2^{2^d}$ sets $C$.
+Chebyshev's inequality and a union bound give the assertion with $c=c_0/2$.
+\end{proof}

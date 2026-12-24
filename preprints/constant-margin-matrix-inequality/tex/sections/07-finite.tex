@@ -1,0 +1,146 @@
+\section{The finite calculation}\label{sec:finite}
+
+Two finite calculations remain. We verify~\eqref{eq:grid} for
+the range $N\ge8m$ and treat the 396 pairs with $1\le m\le11$,
+$2m\le N<8m$. We first describe the computation in
+\texttt{computations/check\_four.py}. All sign tests use integer
+or rational arithmetic.
+
+\subsection*{Bounds for logarithms}
+For a positive integer $v$, write $v=2^a x$ with $1\le x<2$.
+We use $\log v=a\log 2+\log x$ and bound each logarithm as follows.
+For $1\le x\le2$
+let $z=(x-1)/(x+1)$. The series for the inverse hyperbolic tangent gives
+\[
+ 0\le\log x-2\sum_{j=0}^{29}\frac{z^{2j+1}}{2j+1}
+ \le \frac{2z^{61}}{61(1-z^2)}.
+\]
+We round these endpoints outwards to multiples of $10^{-25}$
+before forming integer linear combinations. For an upper bound
+we use the upper endpoint at positive coefficients and the lower
+endpoint at negative coefficients, reversing these choices for a
+lower bound. This applies to sums for $\log(j!)$ and differences
+for $\log\binom ab$. For~\eqref{eq:grid} we enumerate the
+nondecreasing four-tuples of sum $m$ with last entry below $m$.
+Table~\ref{tab:grid} gives lower bounds on $L_m$ minus the largest
+left side, rounded down in units of $1/1000$.
+\begin{table}[ht]
+\caption{Grid vertices and lower bounds on the gaps}\label{tab:grid}
+\centering
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+$m$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\\midrule
+Number of rows & 1&2&4&5&8&10&14&17&22&26\\
+Gap $\times 1000$ &232&172&160&290&369&422&460&525&575&615\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Rows for small margins}
+The pairs in the range $1\le m\le11$, $2m\le N<8m$ number
+$\sum_{m=1}^{11}6m=396$. Write $bm=Ni+r$ with $0\le r<N$.
+By interpolation,
+\begin{align*}
+ N\ell(b)
+  &=(N-r)\log\binom{N-b}{m-i}+r\log\binom{N-b}{m-i-1}
+       -N\log\binom Nm\\
+  &\qquad-b\big(m\log m+(N-m)\log(N-m)-N\log N\big),
+\end{align*}
+where the second term is omitted for $r=0$. With the
+$10^{-25}$ logarithm bounds and signed endpoint choices, we
+compute an upper bound $w(b)$ on
+$(N^2+3(N-b)^2)N\ell(b)$ for $0\le b<N$.
+Each nonpure row has four such entries and sum $N$.
+For $a$ entries with sum $u$ we maximize their total weight
+recursively. We take $D_0(0)=0$, $D_0(u)=-\infty$ for
+$1\le u\le N$, and
+\[
+ D_{a+1}(u)=\max_{0\le b\le\min(u,N-1)}
+                  \big(D_a(u-b)+w(b)\big),\qquad 0\le a<4 .
+\]
+At $a+1=4$ and $u=N$ this covers exactly the nonpure rows,
+including repetitions. Adding an upper bound for $N^3\log g$
+to $D_4(N)$ gives an upper bound for $N^3S_i$ on these rows.
+It is negative for 390 pairs.
+
+For each of the six remaining pairs, the divisor $d$ and the
+bounds in Table~\ref{tab:cases} satisfy
+\[
+ S_i\le A \quad\text{on nonpure rows},\qquad
+ S_i\le A' \quad\text{if }d\nmid b_{ij}\text{ for some }j.
+\]
+We obtain the second bound by enumerating nondecreasing rows
+with the same weights. We round both bounds up to millionths.
+Since $d\mid N$, every column with one entry indivisible by $d$ has
+at least two. Thus at least two rows satisfy the stronger bound as
+soon as one entry fails divisibility. The other two rows, including
+any pure rows, have score at most $A$. Now $2(A+A')<0$ in all six
+cases, so~\eqref{eq:average} gives strictness. The last three
+columns of Table~\ref{tab:cases} refer only to matrices with
+$d\mid b_{ij}$ for every $i,j$. The minimum is taken over
+those with $Z>1$.
+
+\begin{table}[ht]
+\caption{Row bounds and matrix counts for the six exceptional pairs}
+\label{tab:cases}
+\centering
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$N$&$m$&$d$& $10^6 A$ & $10^6 A'$ & Labelled & Orbits & Minimum\\\midrule
+4 &2&2& 26059& $-477385$&282&5&3\\
+6 &3&2&113101& $-312316$&2008&12&3\\
+9 &3&3&  9621& $-265719$&2008&12&$1911/500$\\
+8 &4&2&138781& $-288937$&10147&43&3\\
+12&4&3& 26255& $-255764$&10147&43&4\\
+10&5&2& 17811& $-266256$&40176&106&3\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Divisible matrices}
+It remains to take $B=dB_0$ with $B_0\in\cD_{4,N/d}$, $N/d\le5$.
+We enumerate $B_0$ by filling successive rows subject to the remaining
+column sums, which determine the fourth row. For each column
+permutation we sort the rows and keep the lexicographically least
+list among these permutations. This identifies
+exactly the orbits under independent row and column permutations,
+which preserve~\eqref{eq:Z}. Across the six parameter pairs this
+gives 64,768 labelled matrices and 221 orbits.
+
+For each representative we enumerate in row $i$ the vectors $a$ of sum
+$m$ with $0\le a_j\le b_{ij}$. Set
+\[
+ W_i(a)=\prod_{j=1}^4
+   \frac{\binom{b_{ij}}{a_j}}{\binom{N-b_{ij}}{m-a_j}}.
+\]
+With $T_0(0)=1$ and $T_0(u)=0$ otherwise, the recursion is
+$T_i(u)=\sum_a W_i(a)T_{i-1}(u-a)$ for $u\in\{0,\ldots,m\}^4$,
+taking outside values to be zero. Row denominators can be cleared
+before the recurrence and restored at the end. Then
+$Z=C^8T_4(m,m,m,m)$. Direct comparison gives $Z=1$ on the scaled
+permutations and $Z>1$ on all other representatives, with minima as in
+Table~\ref{tab:cases}. This completes the remaining range in
+Theorem~\ref{thm:main}(1).
+
+\subsection*{Independent calculation}
+The separate program \texttt{audit\_four.py} uses a different
+logarithm series. For $v=2^a x$ as before and for $x=2$ itself, it
+sets $z=1-1/x$ and uses
+\[
+ 0\le -\log(1-z)-\sum_{j=1}^{69}\frac{z^j}{j}
+ \le \frac{z^{70}}{70(1-z)},\qquad 0\le z\le\tfrac12 .
+\]
+It rounds each term down in units of $10^{-16}$. The tail is less
+than one unit, so adding 70 units to the sum gives an upper bound.
+With these bounds the program checks~\eqref{eq:grid} on all 109
+rows and enumerates the 357,095 sorted nonpure rows over the
+396 pairs. It recovers the six exceptions and verifies negativity
+of the sum of the two corresponding upper bounds. The rounded
+columns of Tables~\ref{tab:grid} and~\ref{tab:cases} come from
+the first calculation.
+
+The program constructs $B_0$ and $A$ as sums of permutation
+matrices, removing duplicates. Indeed, in a bipartite multigraph
+regular of degree $s>0$, a set of $a$ rows sends $as$ edges
+to columns of degree $s$, so it has at least $a$ neighbours.
+By Hall's theorem there is a perfect matching. Removing it
+reduces the degree by one, proving the decomposition by induction.
+Direct evaluation of~\eqref{eq:profile} gives the same counts of
+labelled matrices and orbits, the same equality test and the same
+strict minima in each case.

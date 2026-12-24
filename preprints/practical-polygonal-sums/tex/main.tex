@@ -1,0 +1,133 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Sparse exceptions for sums of a practical number and a polygonal number},
+  pdfsubject={Exceptional sets in additive number theory},
+  pdfkeywords={practical numbers, polygonal numbers, quadratic characters, large sieve}}
+\title[Practical numbers and polygonal numbers]{Sparse exceptions for sums of a practical number and a polygonal number}
+\author{Chen Yanxi}
+\date{December 19, 2026}
+\subjclass[2020]{Primary 11P05. Secondary 11N25, 11L40, 11N36}
+\keywords{practical numbers, polygonal numbers, quadratic characters, large sieve, modular inverses}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\fac}{\mathcal F}
+\newcommand{\ket}{\mathcal K}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\inv}[1]{\overline{#1}}
+\newcommand{\eb}[2]{\mathrm e_{#1}(#2)}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\begin{abstract}
+Let $E_s(X)$ count positive integers up to $X$ which are not the sum
+of a practical number and an ordinary $s$-gonal number, with zero
+allowed as an index. We prove $E_s(X)\ll_s\log\log(3X)$ for every
+$s$ in the one-summand conjecture of Somu and Tran with $5\le s\le18$.
+For each such $s$ there are only $O_s(1)$ exceptions in $[X,X^2]$.
+For every fixed order in their conjecture we obtain a power saving
+over $X^{1/4}$.
+We first bound the number of squarefree parts of exceptional
+discriminants by the multiplicative large sieve. A second argument
+controls the square factors. Its key step is a simultaneous distribution
+result for a difference and a sum of roots, obtained by differencing
+a product of periodic functions. The unconditional bounds allow infinitely many
+exceptions. We also give a sufficient condition for finiteness
+in terms of quadratic $L$-values and independently check all twelve
+orders in the indicated range through $10^{10}$.
+\end{abstract}
+\maketitle
+
+\section{The exceptional sets}
+
+An integer $v>0$ is \emph{practical} if every integer between $1$
+and $v$ is a sum of distinct positive divisors of $v$. We use
+\[
+ P_s(t)=(s-2)\binom{t}{2}+t,\qquad t\in\Z_{\ge0}.
+\]
+Write $\exc_s$ for the set of positive integers with no representation
+$v+P_s(t)$ with $v$ practical, and $E_s(X)=|\exc_s\cap[1,X]|$.
+Somu and Tran \cite[Conjecture 13]{ST} conjecture that $\exc_s$ is finite
+for every $s>3$ with $s\not\equiv0,4\pmod {12}$.
+These exclusions reflect actual obstructions \cite[Proposition 12]{ST}.
+They list computational records up to $10^8$.
+Their Conjecture 14 allows \emph{two} polygonal numbers and is a
+different problem, treated for example in \cite{Romman}.
+
+\begin{thm}\label{th:ps}
+Let $s>3$ satisfy $s\not\equiv0,4\pmod {12}$. Define
+\[
+ A=\begin{cases}2(s-2)&s\text{ odd},\\ (s-2)/2&s\text{ even}.\end{cases}
+\]
+If $A<32$, then
+\[
+ |\exc_s\cap[X,X^2]|\ll_s1,\qquad E_s(X)\ll_s\log\log(3X)
+ \qquad (X\ge2).
+\]
+For every fixed admissible $s$, if $k\ge1$ is an integer with
+$A<2\cdot4^{k+1}$, then for every $\epsilon>0$,
+\[
+ E_s(X)\ll_{s,k,\epsilon} X^{k/(4(k+2))+\epsilon}.
+\]
+\end{thm}
+
+The first assertion applies to every order in the following table.
+The upper bound on each interval allows an infinite, very sparse set.
+In particular it leaves open the proposed maxima in the individual
+problems that have yet to be solved.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$s$ &5&6&7&8&9&10\\
+$A$ &6&2&10&3&14&4\\
+OEIS & A373421 & A373443 & A373444 & A373610 & A373611 & A373613\\
+\midrule
+$s$ &11&13&14&15&17&18\\
+$A$ &18&22&6&26&30&8\\
+OEIS & A373615 & A373616 & A373617 & A373633 & A373634 & A373646\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Scope and prior work}
+The argument was motivated by the public Lean problem collection
+Left to Solve. In particular, workboard notes by
+\texttt{brennanmceachran} and \texttt{jiyongparkphysics}
+use separated roots followed by a sieve over the integers $n$.
+They give estimates on the scale of $\sqrt X$ with logarithmic factors
+for $s=6,8,10$ and a bound of order $\sqrt X$ for $s=14$.
+There are stronger results for some individual orders.
+See the pentagonal contributions \cite{pent}, the proof for
+$s=17$ \cite{seventeen}, and the proof of finiteness for $s=14$
+\cite{fourteen}. The square-divisor construction also occurs
+in the reductions \cite{hex,square}.
+We use the boards for context and give the arguments needed here
+independently. No status of an online submission is an input.
+
+We work with a quadratic $F(j)=Aj^2+bj$.
+For odd $s$ use $F(j)=P_s(2j)$ and $b=4-s$.
+For even $s$ use $F(j)=P_s(j)$ and $b=1-A$.
+Restricting the index for odd $s$ can only enlarge the exceptional set.
+In both cases $A\ge2$, $-A<b<0$, $(A,b)=1$, and either
+\[
+ \text{(i) } A\text{ is even},\qquad\text{or}\qquad
+ \text{(ii) } 3\mid A,\ A\text{ odd},\ b\text{ even}.
+\]
+Throughout the proof $\exc$ denotes the exceptional set for this $F$.
+For $n>0$ put
+\[
+ D=D_n=b^2+4An=md^2,\qquad m\text{ squarefree},\quad d>0.
+\]
+All implied constants may depend on $A,b$. We will prove three
+statements. First, only boundedly many $m$ occur among exceptions
+in $[X,X^2]$. Second, if $A<32$, the factor $d$ is bounded on $\exc$.
+For general $A$ a spacing argument in $d$ gives the remaining bound.
+In statements with $X^{o(1)}$ the estimates are uniform in the other
+parameters in the specified ranges. All logarithms are natural.
+
+\input{local}
+\input{kernels}
+\input{split}
+\input{rotation}
+\input{count}
+\input{conditional}
+\input{finite}
+\input{references}
+\end{document}

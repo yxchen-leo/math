@@ -1,0 +1,218 @@
+\section{Hop counts and passage times}
+
+In a simulation of travel through a dense random geometric graph, Budd
+\cite{Budd} observed that the path of least delay used about twice as many
+edges as the distance to its destination, in units of the connection radius.
+He asked whether the ratio tends to two when one first sends the distance
+to infinity and then increases the density. We prove that the answer is
+negative even for exponential delays. The asymptotic ratio is
+$2.172476\ldots$ for every distribution with a positive continuous density
+at zero. We compute the corresponding constant for a larger class of
+distributions.
+
+Let $\Rho$ be a homogeneous Poisson process of intensity $\rho$ in
+$\R^2$. Add the origin as a root and join two distinct vertices if their
+Euclidean distance is less than one. Write $\mathcal C_0$ for the component
+of the root. Conditional on the positions, assign independent delays
+$\tau_e$ of common distribution function $F$ to the undirected edges.
+The delays are strictly positive and finite almost surely. For
+$x\in\mathcal C_0$, let $T(x)$ be the infimum of the total delays of paths
+from $0$ to $x$. A path attaining this infimum is a geodesic, and its hop
+count is its number of edges. We allow ties.
+
+Suppose $F(t)>0$ for $t>0$ and, for some $\gamma>0$,
+\begin{equation}\label{eq:rv}
+       \lim_{t\downarrow0}\frac{F(ut)}{F(t)}=u^\gamma
+                     \qquad (u>0).
+\end{equation}
+Let $U$ be the uniform probability measure on the open unit disk. Define
+\begin{equation}\label{eq:constants}
+ \begin{aligned}
+ M(t)&=\int \ee^{t z_1} U(\dd z),&
+ \TT M'(\TT)&=\gamma M(\TT),\\
+ \SSS&=M(\TT)^{1/\gamma},&
+ \HH&=\TT/\gamma,\qquad \CC=\TT/\SSS .
+ \end{aligned}
+\end{equation}
+Here $\TT$ is the unique positive solution, as we verify in
+Section~\ref{sec:tilt}. The number $1/\HH$ is the mean displacement in
+the direction of travel under the exponential tilt of $U$ by $\TT$.
+
+We give a uniform formulation which does not require a law of large
+numbers for hop counts at a fixed intensity.
+\begin{theorem}\label{thm:main}
+Suppose \eqref{eq:rv} holds. For every $\varepsilon>0$ and every
+sufficiently large $\rho$, the event that $\mathcal C_0$ is unbounded has
+positive probability. We call this event root survival. Almost surely on it, every sufficiently
+distant $x\in\mathcal C_0$ admits a geodesic. Every such geodesic
+$(x_0=0,x_1,\ldots,x_k=x)$ satisfies
+\begin{equation}\label{eq:main}
+  \left|\frac{k}{|x|}-\HH\right|<\varepsilon,
+  \qquad
+  \max_{0\le j\le k}\left|x_j-\frac{j}{k}x\right|<\varepsilon |x|.
+\end{equation}
+\end{theorem}
+
+When $F(t)\sim f_0t$ at zero with $0<f_0<\infty$, we have $\gamma=1$.
+Then $\HH=\TT$ and
+\begin{equation}\label{eq:numbers}
+       2.17247615<\HH<2.17247616,\qquad
+       1.26447869<\CC<1.26447870 .
+\end{equation}
+Consequently, if almost sure hop rates $h_\rho$ exist at all sufficiently
+large intensities, they tend to $\HH$. The same conclusion holds along
+any sequence tending to infinity on which they exist. The prediction
+of the equation in \eqref{eq:constants} for $\gamma=1$ and of the
+numerical values in \eqref{eq:numbers} appears in two public notes
+\cite{board}. The issue is to pass from a branching calculation to
+paths in a single Poisson configuration.
+
+We also determine the distribution of steps as seen along a geodesic.
+For $\lambda=\pi\rho>1$ put
+\begin{equation}\label{eq:scale}
+   a_\rho=F^\leftarrow(1/\lambda),\qquad
+   b_\rho=\Gamma(\gamma+1)^{1/\gamma}/a_\rho,\qquad
+   W_e=b_\rho\tau_e ,
+\end{equation}
+where $F^\leftarrow(p)=\inf\{t:F(t)\ge p\}$. For a unit vector $u$,
+let $Q_u$ be the rotation taking $u$ to $\one=(1,0)$. Define the probability law
+\begin{equation}\label{eq:step}
+   \nu(\dd z,\dd w)
+       =\frac{\ee^{\TT z_1}}{M(\TT)}U(\dd z)\,
+        \frac{\SSS^\gamma w^{\gamma-1}\ee^{-\SSS w}}{\Gamma(\gamma)}
+                   \dd w,\qquad w>0 .
+\end{equation}
+Thus the cost has a gamma distribution with rate $\SSS$ and is independent
+of the displacement. The empirical assertion below concerns overlapping
+windows of any fixed length.
+
+\begin{theorem}\label{thm:emp}
+Assume \eqref{eq:rv}. Fix an integer $d\ge1$ and a bounded Lipschitz
+function $g$ of $d$ successive pairs in $\R^2\times [0,\infty)$. For
+every $\varepsilon>0$ and every sufficiently large $\rho$, almost surely
+on root survival, every geodesic to a sufficiently distant
+$x\in\mathcal C_0$ satisfies
+\begin{equation}\label{eq:emp}
+ \left|\frac{1}{k-d+1}\sum_{j=1}^{k-d+1}
+         g(Y_j,\ldots,Y_{j+d-1})-\int g\dd\nu^{\otimes d}\right|
+       <\varepsilon ,
+\end{equation}
+where $Y_j=(Q_{x/|x|}(x_j-x_{j-1}),W_{\{x_{j-1},x_j\}})$.
+\end{theorem}
+
+For the time constant we need control over all the delays on a path.
+Coletti, de Lima, Hinsen, Jahnel and Valesin \cite[Theorem 1.1]{shape}
+proved a shape theorem which for positive delays in the plane assumes
+a moment of order greater than six. We use their geometric estimates
+to show that a second moment suffices and is necessary. We prove the
+criterion for all supercritical intensities in any dimension $d\ge2$
+in Appendix~\ref{sec:moment}, where the exact order is $d$. Together
+with the high-density estimates this gives the following consequence.
+
+\begin{corollary}\label{cor:time}
+Under \eqref{eq:rv}, suppose in addition that $\E\tau_e^2<\infty$. At all sufficiently high intensities, almost surely on
+root survival,
+\[
+   \lim_{\substack{|x|\to\infty\\x\in\mathcal C_0}}\frac{T(x)}{|x|}
+     =\mu_\rho,\qquad
+   \lim_{\rho\to\infty} b_\rho\mu_\rho=\CC .
+\]
+In particular, if $F(t)\sim f_0t$ at zero with $0<f_0<\infty$,
+then $\pi\rho f_0\mu_\rho\to\CC$.
+\end{corollary}
+
+The distinction between times and hop counts matters for heavy-tailed
+delays. A vertex with a single slow incident edge can require a long
+time for just one hop. We compare geodesics up to their last crossing of
+a small square around the endpoint. The rest of the path uses few
+vertices, however large their delays may be.
+
+
+Budd also asked about optimal paths at high density for a fixed
+separation. To specify two locations, insert a second deterministic
+vertex $x_\rho\ne0$ with independent incident delays. In this part
+the root and destination are both prescribed. Write
+\begin{equation}\label{eq:scaleq}
+ r_\rho=|x_\rho|,\qquad A_\rho=r_\rho+\log\lambda,\qquad
+             \frac{r_\rho}{A_\rho}\longrightarrow q\in[0,1].
+\end{equation}
+For this $q$ let $\theta_q\ge0$ be the unique solution of
+\begin{equation}\label{eq:paramq}
+ (1-q+q\theta_q)\frac{M'(\theta_q)}{M(\theta_q)}=\gamma q ,
+\end{equation}
+and put
+\[
+ s_q=M(\theta_q)^{1/\gamma},\qquad
+ h_q=\frac{1-q+q\theta_q}{\gamma},\qquad
+ c_q=\frac{1-q+q\theta_q}{s_q}.
+\]
+For $q=0$ we have $\theta_0=0$, and for $q>0$ the left side of
+\eqref{eq:paramq} increases strictly from zero to infinity as a
+function of the unknown. The endpoints $q=0$ and $q=1$ correspond to
+distances small and large compared with $\log\lambda$.
+
+\begin{theorem}\label{thm:prescribed}
+Under \eqref{eq:rv} and \eqref{eq:scaleq}, the two prescribed vertices
+are connected with probability tending to one. As $\rho\to\infty$,
+\begin{equation}\label{eq:joint}
+       \frac{b_\rho T(x_\rho)}{A_\rho}\longrightarrow c_q,\qquad
+       \frac{k}{A_\rho}\longrightarrow h_q
+                     \qquad\text{in probability}.
+\end{equation}
+The hop count convergence holds uniformly over the geodesics, as
+does convergence in probability to zero of both quantities below.
+\[
+ \frac{1}{A_\rho}\max_{0\le i\le k}\left|x_i-\frac{i}{k}x_\rho\right|,
+ \qquad
+ \left|\frac{1}{k-d+1}\sum_{j=1}^{k-d+1} g(Y_j,\ldots,Y_{j+d-1})
+                       -\int g\dd \nu_q^{\otimes d}\right|.
+\]
+Here $d,g,Y_j$ are as in Theorem~\ref{thm:emp}, with $x=x_\rho$, and
+$\nu_q$ is \eqref{eq:step} with $(\TT,\SSS)$ replaced by
+$(\theta_q,s_q)$. The assertions concern the event of connection
+and $k\ge d$, whose probability tends to one.
+\end{theorem}
+
+At a fixed nonzero separation and with $\gamma=1$, \eqref{eq:joint}
+gives both the scaled passage time and the hop count asymptotic in
+probability to $\log(\pi\rho)$. At $q=1$ we recover the constants in
+\eqref{eq:constants}. The factor that interpolates between these
+regimes comes from having to find one specified final vertex.
+
+Related transitions and branching approximations for finite graphs
+have been studied by Dey and Kim. Their results concern spread-out
+cycles with Weibull weights \cite{cycle} and finite graphs satisfying
+spectral and return-probability bounds \cite{kernel}. For the Poisson
+graph we grow two populations in the same region while keeping
+unexamined points conditionally Poisson. At distances comparable to
+$\log\lambda$ the required growth rate depends on the speed at which
+the populations approach one another.
+
+Budd also suggested in a comment on \cite{Budd} that the limiting
+hop count should be the same for a regular lattice. We prove this
+for all deterministic point sets whose counts in each fixed square,
+divided by the density parameter, converge to its area uniformly
+over translations. The conclusion concerns the same order of limits
+as in Theorem~\ref{thm:main} as well as prescribed locations.
+
+\noindent\textbf{Organization.}
+We estimate the expected number of fast paths in Section~\ref{sec:tilt}.
+For the matching construction, Section~\ref{sec:tree} gives a finite
+branching tree with two prescribed exit regions. In
+Section~\ref{sec:rectangle} we realize enough of the tree in the graph
+to use oriented percolation in disjoint rectangles. Short paths across
+a second family of rectangles in Section~\ref{sec:mesh} connect these
+routes to arbitrary geodesics. In Section~\ref{sec:finish}
+we conclude the assertions for the rooted graph. In
+Section~\ref{sec:two} we count and construct paths to a prescribed
+destination. Section~\ref{sec:grid} adapts the constructions to
+deterministic sets. Appendix~\ref{sec:moment} treats the integrability
+question for passage times.
+
+\noindent\textbf{Conventions and notation.}
+We write $|\cdot|$
+for Euclidean length or absolute value and $\|\cdot\|_\infty$ for the
+maximum norm. A path of $k$ hops has $k+1$ vertices. The term cost refers
+to the sum of the scaled delays in \eqref{eq:scale}. Statements about
+all sufficiently distant vertices allow a random threshold at each
+fixed $\rho$.

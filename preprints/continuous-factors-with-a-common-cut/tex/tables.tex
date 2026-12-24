@@ -1,0 +1,133 @@
+\section{Finite tests on a triangle}\label{sec:tables}
+
+The criterion has a formulation using just dyadic samples, finite
+linear programs and limits. We keep $n$ fixed in this section.
+For $m\ge n+1$ take the mesh $\delta=2^{-m}$ on $I_n$ and $I$.
+Both intervals have grid endpoints. Use all pairs $(x_i,v_j)$ of
+nodes with $v_j\le x_i$. Define $\beta_m(K)$ to be the least
+$\sum_{\sigma,\tau}|c_{\sigma,\tau}|$ for a representation
+\[
+ K(x_i,v_j)=\sum_{\sigma,\tau}c_{\sigma,\tau}\sigma_i\tau_j
+ \qquad(v_j\le x_i),
+\]
+where each $\sigma,\tau$ runs over all sign vectors on its respective
+grid. The minimum exists by finite dimensionality. Indeed the sign
+vectors span their coordinate spaces, and the minimization can be
+restricted to a compact coefficient ball after choosing one feasible
+point. Equivalently,
+\begin{equation}\label{eq:dual}
+ \beta_m(K)=
+ \max_D \sum_{v_j\le x_i}D_{ij}K(x_i,v_j),\quad
+ \left|\sum_{v_j\le x_i}D_{ij}\sigma_i\tau_j\right|\le1
+ \quad\text{for all }\sigma,\tau .
+\end{equation}
+This follows by duality for a norm whose unit ball is the convex
+hull of these restricted sign matrices. Set
+$\beta(K)=\sup_{m\ge n+1}\beta_m(K)$. The terms increase by restriction
+of the sign vectors. Every vector in a unit cube is a convex combination
+of its vertices. Applying this to the two sampled factors of every
+separated term gives $\beta(K)\le p_n(K)$, including for a countable
+expansion by continuity of the finite matrix norms. Also
+$\norm K\le\beta(K)$ by density of the nodes.
+
+Write $a_i,b_j$ for the linear nodal hats on the two grids and
+$w_j=\max(0,v_j-2\delta)$. Define
+\begin{equation}\label{eq:grid}
+ T_mK(x,v)=
+ \sum_{w_j\le x_i} a_i(x)b_j(v)K(x_i,w_j)
+ \qquad ((x,v)\in D_n).
+\end{equation}
+The shift by two steps avoids asking for a value outside the triangle.
+Indeed any nonzero hat product there satisfies
+$v_j\le v+\delta\le x+\delta\le x_i+2\delta$.
+The weights therefore sum to one and $T_m K\to K$ uniformly.
+
+\begin{theorem}\label{thm:finite}
+A continuous $K$ on $D_n$ has $p_n(K)<\infty$ exactly when
+\[
+ \lim_{m\to\infty}\ \sup_{\ell\ge m}\beta_\ell(K-T_mK)=0.
+\]
+In this case $p_n(K)=\lim_m\beta_m(K)$. In particular these tests
+and~\eqref{eq:tail} use no search over unknown bivariate factors.
+\end{theorem}
+\begin{proof}
+On a sign outer product, $T_m$ interpolates $\sigma_i$ on the
+first grid and the signs at the shifted nodes $w_j$ on the second.
+Their product has cost at most one, so
+$p_n(T_mK)\le\beta_m(K)$.
+On any separated term $A(x)B(v)$ the two interpolants converge
+uniformly to the corresponding factors. Subtract the original product
+by changing one factor at a time. This proves convergence in $p_n$
+on finite sums. The contraction estimate just proved and truncation
+of the absolutely summable costs prove it whenever $p_n(K)<\infty$.
+In particular
+\[
+ p_n(K)=\lim_m p_n(T_mK)\le\beta(K)\le p_n(K).
+\]
+This proves necessity.
+
+Conversely $T_mK-T_jK$ has a finite separated expansion. Thus
+\[
+ p_n(T_mK-T_jK)=\beta(T_mK-T_jK)
+ \le\beta(K-T_mK)+\beta(K-T_jK).
+\]
+By monotonicity the supremum defining $\beta$ may always be taken
+over grids finer than any prescribed grid. The right side tends
+to zero by assumption. Choose a subsequence with successive
+differences of $p_n$-norm at most $2^{-r}$, $r\ge1$. Take finite-cost
+expansions of these differences within $2^{-r}$ of their infima and
+telescope from the first interpolant. This gives a finite-cost
+expansion of $K$ because the uniform limit is $K$.
+\end{proof}
+
+The function $a$ in Theorem~\ref{thm:criterion} can also be found
+from the data. Take the limit of $H(x_n,v)$ at each dyadic $v<1$,
+impose the value zero at 1, and require a continuous extension.
+If this fails there is no factorization. Otherwise the extension is
+the only possible $a$ and the remaining tests apply to $H-a$.
+
+\subsection{A finite obstruction}
+We use the Sylvester sign matrices $W_1=(1)$ and
+\[
+ W_{2q}=\begin{pmatrix}W_q&W_q\\ W_q&-W_q\end{pmatrix}.
+\]
+Then $W_qW_q^{\mathsf T}=q\,\mathrm{Id}$. On a full $q$-by-$q$ table
+the cost of $W_q/\sqrt q$ is at least one. Indeed
+$|\sigma^{\mathsf T}W_q\tau|\le q^{3/2}$ by Cauchy--Schwarz, and
+the dual test $D=q^{-3/2}W_q$ gives one. This bound also works
+for any $q$-by-$q$ subtable, and is unchanged as a lower bound if
+each row of $W_q/\sqrt q$ is multiplied by a number at least one.
+
+\begin{proposition}\label{prop:gaps}
+There is a continuous kernel supported strictly inside the lower
+triangle, in a single strip, with $\sup_m\beta_m(K)\le K_0$ and
+$p_n(K)=\infty$ on that strip.
+\end{proposition}
+\begin{proof}
+Fix a dyadic closed rectangle in the interior of $D_n$. In each
+coordinate take pairwise disjoint dyadic subintervals accumulating
+at one point, say from the right. Pair the $k$th intervals in the
+two coordinates to form a rectangle $Q_k$ shrinking to $(x_*,v_*)$.
+In $Q_k$ use $q=2^k$ disjoint triangular hats of height one along
+each side, with dyadic peak locations and zero at the endpoints
+of their supports. Write $a$ and $b$ for the respective columns
+of hats and use the kernel
+\[
+ a(x)^{\mathsf T}W_q b(v)/\sqrt q
+\]
+there and zero off the rectangles. Its size on $Q_k$ is at most
+$1/\sqrt q$, so this defines a continuous kernel.
+
+Each finite table of its values is a matrix of Hilbert pairings of
+unit-ball vectors. Use the orthogonal direct sum over the rectangles,
+put $a(x)$ in the first vector and $W_q b(v)/\sqrt q$ in the second,
+in the corresponding summands. The disjoint intervals give the
+norm bounds. The finite sign argument in Lemma~\ref{lem:hilbert}
+gives $\beta_m(K)\le K_0$.
+On the other hand, any finite-cost expansion restricted to $Q_k$
+has norm tending to zero there. To see this, subtract its value at
+$(x_*,v_*)$, which is zero. For any finite partial sum subtract
+each term's value there and use continuity of its factors, then
+bound the corresponding tail by twice its cost. This contradicts
+the lower bound of one on the peak subtable for every $k$.
+\end{proof}

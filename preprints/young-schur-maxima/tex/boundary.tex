@@ -1,0 +1,99 @@
+\section{Hooks along the boundary and doubling}\label{sec:boundary}
+
+We first express both logarithms in Theorem~\ref{thm:max} in terms
+of ordinary hook lengths. The position of the central step in a doubled
+diagram matters because it determines a power of two in the answer.
+
+\begin{definition}\label{def:boundary}
+A boundary is a continuous function $f$ on $\R$ of slope
+$s_i\in\{-1,1\}$ on each open unit interval $(i,i+1)$, equal to $|x|$
+for all sufficiently large $|x|$. We call an index with slope $+1$
+an up step and one with slope $-1$ a down step. Put
+\[
+ |f|=\frac12\int_{\R}(f(x)-|x|)\dd x .
+\]
+\end{definition}
+
+Here and below $f\ge |x|$ by the Lipschitz bound and the two ends.
+The correspondence with partitions is the usual rotation of
+\cite[\S2.2]{AE}. In our coordinates the down and up steps of
+$\lambda$ have respective indices
+\begin{equation}\label{eq:content}
+ q_i=\lambda_i-i,\qquad p_j=j-1-\lambda'_j,\qquad i,j\ge1.
+\end{equation}
+Indeed these are the contents at the beginnings of the vertical and
+horizontal segments when the southeast boundary is traversed from
+southwest to northeast, with content equal to column coordinate
+minus row coordinate. The sequences $(q_i)$ and $(p_j)$ are strictly
+decreasing and increasing, respectively.
+
+For a direct verification, $q_i>p_j$ if $j\le\lambda_i$ and
+$q_i<p_j$ otherwise. For any integer $m$ at least the width and
+height of the diagram, the first $m$ terms of the two sequences are
+therefore distinct and exhaust $[-m,m)\cap\Z$.
+Conversely, there are $m$ steps of each type on $[-m,m)$ for any
+boundary with both ends fixed outside that interval. Read the down
+steps from right to left. The numbers of up steps to their left
+form a partition after the trailing zeros are removed.
+For each box the hook length is $q_i-p_j$. Exchanging a consecutive
+down and up step to add one box increases $|f|$ by one.
+Starting at $|x|$ and adding boxes proves $|f|=|\lambda|$.
+
+We write $H(f)=H(\lambda)$ and measure the two path counts by
+\begin{equation}\label{eq:defQ}
+ Q(f)=\log H(f)-\tfrac12\log(N!),\qquad
+ G(S)=\tfrac12\log(n!)-\tfrac n2\log 2-\log g^S ,
+\end{equation}
+where $N=|f|$ and $n=\sum_{a\in S}a$. Minimizing $Q$ or $G$ at
+fixed size is equivalent to maximizing the respective path count.
+
+\begin{construction}\label{cons:double}
+For a finite set $S$ of distinct positive integers, let $D(S)$
+be the ordinary boundary whose up steps at negative indices are
+exactly $-a$, $a\in S$, and whose down steps at nonnegative indices
+are exactly $a$, $a\in S$. The two changes from $|x|$ have equal
+cardinality, so both ends agree with $|x|$. In \eqref{eq:content}
+the diagonal boxes have arm and leg lengths $(a,a-1)$ in decreasing
+order of $a$. This specifies our convention for the double
+\cite[\S2.2]{MSspin}.
+\end{construction}
+
+For example, the set $\{3,1\}$ gives the diagram $(4,3,1)$ of size
+eight, with an up step at zero and down steps at $1$ and $3$ on
+the nonnegative ray. We will use the following identities for an
+arbitrary set $S$.
+
+\begin{lemma}\label{lem:double}
+If $\sum_{a\in S}a=n$ and $|S|=\ell$, then $|D(S)|=2n$,
+$D(S)(0)=2\ell$, and
+\begin{equation}\label{eq:double}
+ H(D(S))(g^S)^2=2^\ell(n!)^2 .
+\end{equation}
+For $n\ge1$ this gives, uniformly in $S$,
+\begin{equation}\label{eq:transfer}
+ Q(D(S))=2G(S)+\ell\log 2+O(\log(2n)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The diagonal hooks partition the diagram and have lengths $2a$.
+Each down step on the nonnegative ray contributes two to the height
+at zero. To compute the product, put
+\[
+ B_a=\prod_{\substack{1\le j<a\\j\notin S}}(a-j)
+    =\frac{(a-1)!}{\prod_{b\in S,\,b<a}(a-b)} .
+\]
+Hooks with endpoints on opposite sides of zero, excluding zero,
+have lengths $a+b$ for all $a,b\in S$. The pairs on the negative
+ray give $\prod_a B_a$. On the nonnegative ray the additional
+position $0$ gives $\prod_a a$ as well. Hence
+\begin{align*}
+ H(D(S))
+ &=\prod_{a,b\in S}(a+b)\prod_{a\in S}a B_a^2\\
+ &=2^\ell\prod_{a\in S}(a!)^2
+      \prod_{\substack{a,b\in S\\a>b}}\left(\frac{a+b}{a-b}\right)^2 .
+\end{align*}
+This proves \eqref{eq:double} by \eqref{eq:strict}. In
+\eqref{eq:transfer} the exact remainder is
+$\log(n!)+n\log 2-\frac12\log((2n)!)=O(\log(2n))$ by Stirling's formula.
+\end{proof}

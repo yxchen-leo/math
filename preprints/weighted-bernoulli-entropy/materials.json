@@ -1,0 +1,293 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "一条同和关系的联合严格凹性",
+      "bytes": 10537,
+      "sha256": "e730a1dd53336e3603f44da8826c4cf2a23bab6d0a480c0cc36022d19c22bcd7"
+    },
+    {
+      "file": "02.md",
+      "title": "中心点处允许不同概率的曲率",
+      "bytes": 4445,
+      "sha256": "6c0819fd9b5f7592cb1a615e64e8ac0b6d846830601b20700fd4d7593fe31264"
+    },
+    {
+      "file": "03.md",
+      "title": "九个任意正实权重的熵曲率",
+      "bytes": 14417,
+      "sha256": "9fc7b347891a2345b9f3fd2163a0302951f1127555a6320a66d126ad5e72cbab"
+    },
+    {
+      "file": "04.md",
+      "title": "任意维数下至多九种等基数表示的严格凹性",
+      "bytes": 8982,
+      "sha256": "d9c38176656a1856f616e4ff69c7c79e62849df9b7b57b4f818265259d2bdb0f"
+    },
+    {
+      "file": "05.md",
+      "title": "二项分布二阶导数的尖锐界与七种等基数表示",
+      "bytes": 13133,
+      "sha256": "2bc3c78d5c4bef3c169500aef5df9d271f29190fc32459d099d9a46c052c5a7c"
+    },
+    {
+      "file": "06.md",
+      "title": "每个和至多有五种表示时的中心曲率",
+      "bytes": 15061,
+      "sha256": "07d078f389b2c65f57e193cba7d7691d12b4e5479be9a6f4f3ad1bc9a2797029"
+    },
+    {
+      "file": "07.md",
+      "title": "用输出熵控制任意维数的端点曲率",
+      "bytes": 10291,
+      "sha256": "5e5d47e8ef381d5bc8dd50aa206a15442957b56174da49db43b39d2dfc02bea0"
+    },
+    {
+      "file": "08.md",
+      "title": "任意维数的加权伯努利熵曲率",
+      "bytes": 11088,
+      "sha256": "6c2abf17ed81320de5efaeb595eb84670ae78faa78097769f15841ead9e2918b"
+    },
+    {
+      "file": "09.md",
+      "title": "任意表示上限时的非中心估计",
+      "bytes": 9796,
+      "sha256": "b37fcb97166f2d85320ebaa5fd3b034e00bc42c99ec2f794d908d701782db1bd"
+    },
+    {
+      "file": "10.md",
+      "title": "八个任意正实权重的全区间凹性",
+      "bytes": 14208,
+      "sha256": "77f58dae8030f3c81a55f6840263a8c98304da67ada416eb6f4e8ed7a43dfbc4"
+    },
+    {
+      "file": "11.md",
+      "title": "十一次表示的等基数情形",
+      "bytes": 11359,
+      "sha256": "418cb77d0cc29eedc65d7f1c8cb47a2f0c52ff5b42a8a4b2a676f3980d32b8bd"
+    },
+    {
+      "file": "12.md",
+      "title": "十一种表示与基数差",
+      "bytes": 8878,
+      "sha256": "dda495861410ad70058e520130cd49d62946d62498ff870af5b715b6e268d853"
+    },
+    {
+      "file": "13.md",
+      "title": "把后验协方差的半正定性用于熵的二阶导数",
+      "bytes": 12870,
+      "sha256": "8044852b11b1a9cc9e392e20add05e6c5776ea840ce742628e4bbac73a246e46"
+    },
+    {
+      "file": "14.md",
+      "title": "加权和的格点熵展开及其两阶导数",
+      "bytes": 14276,
+      "sha256": "eb9cd3bd9869ff07fe56f08e435bb225cae9ec4d3e6bddee217aa380f3af88ad"
+    },
+    {
+      "file": "15.md",
+      "title": "每个和至多有四种表示时，熵在整个区间严格凹",
+      "bytes": 15752,
+      "sha256": "cc0b3a45507b618c6b4ff6f69e954840870b4bd3f903c5391e863e570d57cf5d"
+    },
+    {
+      "file": "16.md",
+      "title": "图上插值能否证明加权和熵的凹性",
+      "bytes": 9804,
+      "sha256": "727518a67981c7c482dfca5d45777b0f8da5951f84b336762fd4d5df83829200"
+    },
+    {
+      "file": "17.md",
+      "title": "小模数伯努利和的统一曲率上界",
+      "bytes": 10394,
+      "sha256": "700b67985b79ced99342f0fe831e39e96ffb41f679d82fb7b69de659836e4bb1"
+    },
+    {
+      "file": "18.md",
+      "title": "用平均碰撞次数控制熵的二阶导数",
+      "bytes": 9628,
+      "sha256": "6eb89f877885aa7be8f8ecac2abc73dfd197465e7baa84ee1531638f2b776e0c"
+    },
+    {
+      "file": "19.md",
+      "title": "把加权和投到循环群，以及不同参数的反例",
+      "bytes": 8924,
+      "sha256": "f45fde67185dead518f8a6aeacc5f68913b8aefc6dd74037a3f5ed30045d6400"
+    },
+    {
+      "file": "20.md",
+      "title": "按条件概率分配正项，改善任意维数的端点区间",
+      "bytes": 8084,
+      "sha256": "f1b5985834d8db01d1cdbb5f21fc2898a2eaf27ccca0242e6dfbb5fa689162e0"
+    },
+    {
+      "file": "21.md",
+      "title": "按重数分块的曲率估计与一个 104 位的例子",
+      "bytes": 10539,
+      "sha256": "64f2a50ad339aba5ea6637371035ecc6bb0bcc67e9fde82523573bb4944dffcc"
+    },
+    {
+      "file": "22.md",
+      "title": "在任意维数中去掉端点区间的对数损失",
+      "bytes": 8268,
+      "sha256": "5e0d4a13611ae41760c2cde9c126ddf62f158dca259307b5fe6ad63880c268c3"
+    },
+    {
+      "file": "23.md",
+      "title": "正整数权重也能达到单个输出估计的极限",
+      "bytes": 12430,
+      "sha256": "45dfc7e61ce9163268096642e82143c13f9d2dfe9265fe8874d8c74eafa8f7ce"
+    },
+    {
+      "file": "24.md",
+      "title": "允许很多碰撞的稠密整数权重",
+      "bytes": 7355,
+      "sha256": "4a2ad05dfdfd9d5a5c9905583329be3051785babdcc93bd07f00af7aa95dca4c"
+    },
+    {
+      "file": "25.md",
+      "title": "等基数、固定大小抽样与独立抽样",
+      "bytes": 13162,
+      "sha256": "8b0dbada5856e8e60eec4acfc8b4c7fd105b701841d7f04488a0efa9c2302350"
+    },
+    {
+      "file": "26.md",
+      "title": "至多三种表示时，任意长度的熵严格凹",
+      "bytes": 11602,
+      "sha256": "0689d59efc9ea7db5f2d06a545417e47386ab6267e55fd65e2bdb496b88eff0a"
+    },
+    {
+      "file": "27.md",
+      "title": "至多四种表示时的中心曲率与显式邻域",
+      "bytes": 8356,
+      "sha256": "02592b9d75585ff0133a318392c86065db09703ed7e46e6b3f39c2382beabeb4"
+    },
+    {
+      "file": "28.md",
+      "title": "允许同一输出有不同基数的表示",
+      "bytes": 8380,
+      "sha256": "e23ddf8a35ae99353dffc0a0c25d606b6094fdfa86fde3bafc503aea13098ed4"
+    },
+    {
+      "file": "29.md",
+      "title": "单靠逐个输出的后验估计能走多远",
+      "bytes": 4702,
+      "sha256": "bfc026bf5cc7fbc85158cdb6887be3166d81789b0c61ebdde05c375db218d476"
+    },
+    {
+      "file": "30.md",
+      "title": "共同偏置下，单个比特的贡献可以有多负",
+      "bytes": 8761,
+      "sha256": "180d15e6bb4821b01a208dc810acf7be8e97f0df4c4dc50fb8f09ae58c5555d4"
+    },
+    {
+      "file": "31.md",
+      "title": "由后验概率逐行扣减，处理至多十五种表示的非中心区间",
+      "bytes": 7782,
+      "sha256": "b30e52d634e577cb95707346e945cdf9b1ec43b511ed0137a5b6ad7774e213e5"
+    },
+    {
+      "file": "32.md",
+      "title": "用同一个二元核处理不同基数的表示",
+      "bytes": 9568,
+      "sha256": "d44583f2a52b19b863b6e193154cc2c7cc7f9ac63c215b842abca8308a661aa2"
+    },
+    {
+      "file": "33.md",
+      "title": "加权伯努利和的熵何时严格凹？",
+      "bytes": 52550,
+      "sha256": "bb915a230279f5d22a69922558b421d56d6b8bfbd45d63034da7ba7e71225c31"
+    }
+  ],
+  "images": {
+    "figures/01.png": "b2b3750574fe48bd22afc8fc2f51284f9b459bbf7741b45c33d8954b184af5a8",
+    "figures/02.png": "b6ffa6469a64d7a24c699eef5a329475b7954e3d5bda8fa22ddb2f48b3bab48e",
+    "figures/03.png": "306ddba0b0451703fcadbd0de23fff26b196b3341b97bd6113150a2897732b6b"
+  },
+  "index": "98fa44e168e7e8a888ed4224dcc98e8c1a8d67b8f14ff3f9d42b0337091ec142",
+  "computation": {
+    "files": {
+      "arrangement.py": "dd4eecc9b925351c76f146fbe46b78a7f61a46ac5f9301f37ac5bcf6eec99cb5",
+      "audit_any_cap.py": "343ad8d14a6053e6b830308042508e36969ef9ed770a3effde171bb7a50646aa",
+      "audit_asymmetric.py": "778bb3df871da962aca048b7ce922770726a399b63d562ef6aa251c8cef4835a",
+      "audit_bridge.py": "d166e9aa29dfc6aea73739793c01a64c5301861cbd66cb2bb7eb20f3cd52ff63",
+      "audit_capped.py": "4c41d81fa3cd6b4aa03d5cf31a2525c42ea17196b737ecfc995febd9cafc6b57",
+      "audit_collision.py": "7043c2f000746641c34e1377eb0cba7429325246f444a7ca65127d073960b0e0",
+      "audit_covariance.py": "e2164f583f34359f0d9be8bb8a8a12cd5bb05c9bda235a1a0f425a3ffd7960f4",
+      "audit_cyclic.py": "d54e38e1dba1c2b077367c54546a6e76feba1fe5ab797f2f9c23f1b386a3aa24",
+      "audit_eleven.py": "dab50bcab45f1258963f7bfef93eebe60a751ae00329338ccf5290435ea5be25",
+      "audit_fiber.py": "4ebe78e31caa27d42b5b105c961cddbb4c892eba0e9b7cbbf5937debecda49b0",
+      "audit_five.py": "008e7b849175cebb0b696efc876edb57d46a52889f61d6574157619477a3a764",
+      "audit_four.py": "e762be75d03fe0aa4ba3274cc06e78ad76c3af40ae84b319c22dd0c9d04cacb7",
+      "audit_graph.py": "1b708312be23f8177bad57c7e1723d6207239d9a448b7fc0f18091b4c7efa709",
+      "audit_joint.py": "b4d8184f5e154cd06a5c1c411fb2bce55c383acb12e88a2ea42580fbdf4b0532",
+      "audit_lattice.py": "39ee6959277e2095d9f01310dc0573f6859e3aa453496c63e0c7509af33a18f8",
+      "audit_layers.py": "34144dee9050897d12faa363ed01248511ed215380eff57cc933e0ef83ec1216",
+      "audit_nine_equal.py": "3f7bf7f65535ad7604c86ccaef04267bfe540012c8de1f9df1d3e38e6c268074",
+      "audit_pairs.py": "204efca8c102a27c6eaea93cc96211d769c9e3c446f718fe9321870ac8fa0ba4",
+      "audit_residue.py": "04737a04b4b1713ea35e8e7482d20e7be8927af787415bfda6e3c8b78c61aaa8",
+      "audit_row.py": "1e0de326755b41fd6e47e9b983169e363b7f0b01a684bce4ec6ab3031499ebf9",
+      "audit_sharp.py": "a647f6a74f7996a84a99c4720b0593f922be11090191c6b4cfd9d8880552e7d5",
+      "audit_small_eleven.py": "ed64b2fd03177d6f0f0db3270bf4a1bafc0d1869a2cc028704c3507e9e77a544",
+      "audit_spread.py": "15ef174f3902179904aee669ea79c9357c6782e84c9863b1c882d532d8a9184d",
+      "audit_surprise.py": "9cefba08cb5b0d00ccc7ff7738c8fdf32e5496a7e47ed4f2c8cc64f597078f71",
+      "audit_tilt.py": "93c7cf7521f9f40f72b12b4485197d1e7f22fb547741f18d3cf9b9a740517466",
+      "audit_triples.py": "0bb4950ee9dafbe372e18700b127d19383454f4e515180c2ccdfcc00f36d8588",
+      "binomial_audit.py": "d60d3ebbeca983bf20b1bf0a4b88e864df589e8f84c2e473be4d9ec3a4445362",
+      "compare_nine.py": "272b3ec6b27f502a394b72f5e8d7f9fd1de58eb03875bd8043a04d54367f771d",
+      "curvature.py": "2434f1e74c8cec0e6f7876c24f08c116002f1755090e2799cceb8ecdf2fb03b5",
+      "excess.py": "c6fd915249c3b344132d32bc7763a0cc048cb7eec51c0f569508d911864fbb15",
+      "fiber_model.py": "ba21d6a6433024a35904760ae8032a3e9b31c23aa6a3e8c7632455746b85bbd2",
+      "minors_audit.py": "0432926e76a77fda54753efe60c96518d8315bee38b3eb37818f1f5a0bfe59eb",
+      "pair_moments.py": "ad6679d6fccc1d645f16288bd0033552297abd12d8fc62034855a1f7441a8932",
+      "second_curvature.py": "a34f124721cf60b920c316b0e671e5c6fccb7a849baa0bf8324082c660c20ea4",
+      "second_enumeration.py": "3cb9ae5d559e45b0c8735537f82e9f563cf1090f4f4fa87de069bb5fd8f58026",
+      "second_tilt.py": "d8fefe19c694c401902d879ad28def4b17f9fb945df27acb61774a60bb4206f9",
+      "test_five.py": "1db42934e61caef641def2547ad81d9fd6fad053065017356c71a1f1d7f6fbde",
+      "verify_all.py": "50384236ba59e688fd69ead48cb99e0a168016ebaa846a461386ebc944c5dd02",
+      "check_nine.c": "ef9fc7899c01da507c523a21d7a0379b8d70a8ba4241d3f3a58543cf8a6c5087",
+      "fibers.c": "c920a6fb54852f0c23690b56b7896acf0dc5a64804146baf9c33e88cdf740d5a",
+      "fibers_minors.c": "8ede420cc8af61aa35583331d0ecf10506e89f3c95be4d96a3c4323991b37980",
+      "minors.c": "7835d992ed4d009be66735e9292bb396b4c4c06da5b140f240921a9625f4bb0a",
+      "nine_minors.c": "9cb6b517fc03720a76a83ef1b07243f6e534ba00c9414fed7210bbb257ba95e5",
+      "residue_grid.c": "7966bfab9f35fae3d57907da7a20030e6e8bbbb4790660ceee839e17dc724d71",
+      "tilt_boxes.c": "25521b34501b7c894098cec5723af2c545d8a798484d868a0d914b8db21709d6",
+      "data/audit_any_cap.json": "b60f0b760e9d8edec382b0d3311084dfa49eebad635a42e80993238bd30c1446",
+      "data/audit_asymmetric.json": "eeea5916d71c6c6355185cf90e110f9b7424bf0ce3bfb5e6500f094c31cad60b",
+      "data/audit_bridge.json": "5e736ac6b68beb7b421a6e0b72a8da682809a76463cf289b7b183b586e8e8bd0",
+      "data/audit_capped.json": "4b90982febbbfeea75a2581f7e7d31c0742fa0f3d707f47e87db972129ffe6d9",
+      "data/audit_collision.json": "87c0f5dd1e972174e5a3dfda736a1efc40de94e693aaaeeced3c58bf7f761c6a",
+      "data/audit_covariance.json": "86f33cba3e731b449d45b4265076876f3e2e6b764bbabc7f7ac5965cc3f6e09b",
+      "data/audit_cyclic.json": "757257d2c772978139834cf74e79a58ca9d78ab9be6a587198f2c8e7e816a5ae",
+      "data/audit_eight.json": "cf50ce85659c1f92a87c9ff5671051ddc065523962ded74b572d8a11b2581b41",
+      "data/audit_eleven.json": "b2d9fb10b0c20fe52776b41f987835c63c8fdb11f7c84115b89204ef0a1bc251",
+      "data/audit_fiber.json": "e6e2b29eab6963b613b35c7b4d9c29de43a5f36a2c9b28d3dce80575620e56f1",
+      "data/audit_five.json": "53e75f4f6e0d4f83e6da5c8abb31965869d86c92ff2b2eafd33cbc6dd3319470",
+      "data/audit_four.json": "29d3b7e5761982af507db54176d8a0cc5adf65eb91629f89905455a6f2903e2c",
+      "data/audit_graph.json": "f6df988075ea9a95f3b2382110075caa2053213d9517015a54f87a424a5e6d32",
+      "data/audit_joint.json": "93227460b7ea8bd3b4aaf9f2c0a27d4c7c4eaab12f1b3e45c57e9ed5d3f807d3",
+      "data/audit_kernel.json": "079b9d7f08611e8041e7b43ff1ebb94c21b48a285d6960acc0309d2a7612109f",
+      "data/audit_lattice.json": "56f5c6d898d37e355d09c99fe80cba8db306690ade104d4be1374d611fd60881",
+      "data/audit_layers.json": "730d8a816617e38f984041b4b5a546123de574149a5ae6bf347fd2fea5ea24f7",
+      "data/audit_nine.json": "e07868e9744ece48dd93b8063f6cdad72152725a70ea4b8f3edac56689e2ef03",
+      "data/audit_nine_equal.json": "a1d13f6d30102dc4a65e0b3433e6c5dcf97235abf714f976794bc753067bb3c1",
+      "data/audit_pairs.json": "97528f1c16dfd18bc4f0e7ab314dbd604a094315d60701ae4241090ca772d972",
+      "data/audit_residue.json": "3df09f13e3eced5d80a29e7015c8294fc55d8eeeb061b3ef276f20bf6cc0b55d",
+      "data/audit_row.json": "3ae3e933324f8f165d17163935af307b02f6840e08d3d78c4aa2d1e0447d59a4",
+      "data/audit_sharp.json": "2b726ebce38b54bd288399ee1063e5a166a66beca0058fbbc2177c615c9fe4b1",
+      "data/audit_small_eleven.json": "7fe1825ce70b14227bfbbe4fffc680ec32ae4be611df5d65252cf87e4a8d073d",
+      "data/audit_spread.json": "6361d1daa0cf44a0fa7236978375c8af315bbbcb2ca6e688a7e18866e2fe4bad",
+      "data/audit_surprise.json": "dd74f0fd18d49ec11579ff544600fa82e40d19ab71b4d0b9fd0d9ae2f0b0d120",
+      "data/audit_tilt.json": "8327198bde47078d852905845d7a9ce3cabde63dd878ef6023ae3a8646ff8df8",
+      "data/audit_triples.json": "10cafbd72558afc0428dddedd9f1668660ac295d8061a00fad47708f8958e5dc",
+      "data/binomial.json": "29eac82cf3c41aa5de55a2ad23ccef0787c7dcecaf743c9f153c1e42d1b77c94",
+      "data/compare_nine.json": "a7297f603d7c3d0a48b34fba5fce0efbf8633c30115904ee4928f67e7102890a",
+      "data/second_eight.json": "ecf4fff25d75d95c8f63565ab61f8c829da1bf741d27e90953ddb725d121f810",
+      "data/second_nine.json": "7fc7810658d58c817dde523e1d1497e4e114c7aca5984d3c0d2926498ec5723c",
+      "data/second_tilt.json": "f00fe3f45843dad5e20918ffe902b0292af18014ba7b1afbd7da848d28dd08b7",
+      "data/test_five.json": "43fd2a3149f99f88b3b6c5dd6b14bf0393725293e25b7ace2950e1725d8572c6"
+    },
+    "packed": {}
+  },
+  "guide": "bb7633b755a97ee9716701a323d376231866e1168ed373e0af3bde3182d90194"
+}

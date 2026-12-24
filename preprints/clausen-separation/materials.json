@@ -1,0 +1,67 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "第八阶为什么不同？六次单位根处的 Clausen 值与对数正弦积分",
+      "bytes": 16769,
+      "sha256": "fe6e309b08a05ff10cdaed87b84b639209772f0501139328625e6ef05f7cc8d2"
+    },
+    {
+      "file": "02.md",
+      "title": "补上七阶对数正弦积分的等式",
+      "bytes": 14281,
+      "sha256": "abb0600f1273a75beb41c9730b42c19f9a3adab3a18af8db2d414fc28853e3bd"
+    },
+    {
+      "file": "03.md",
+      "title": "用不完全 Beta 积分推导八阶恒等式",
+      "bytes": 9481,
+      "sha256": "0df22d17a5486fdde474df80d2c4351a23bb7630af3f19534d0914195e4ff2f9"
+    },
+    {
+      "file": "04.md",
+      "title": "对数正弦积分与倒二项式级数的全阶下降",
+      "bytes": 12787,
+      "sha256": "b9d4257dbbff9be0615f877d410d47a225401802612be5b0a794a1888689bbac"
+    },
+    {
+      "file": "05.md",
+      "title": "六次单位根所需的周期单射及 Lean 条件",
+      "bytes": 9876,
+      "sha256": "4eab1b23b3dca9d8384158571d69174da8a883d2468e0759be6a69e2b05306db"
+    }
+  ],
+  "index": "a2495bad120a2f65181ce71e2abd96d6a632a18754fcee0eddd6f2bba61b25c8",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "022a01666914c7683dc8e813eebfd9bb2886402c15d87b32f3a67c3812401fea",
+    "lean": 6,
+    "module_headers": 6,
+    "bytes": 15810,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "BetaSymmetry.lean": "c796d10dab96b95ce88d7941fc01ae4cd91bbcf1ee93b428c792134fc0e89e1d",
+      "ClausenBrackets.lean": "7899ee3df0b0d6534fe8dc1b483f69a35c7aa60cf6e3a11f5318c0df5496c723",
+      "ClausenField.lean": "9ab9ea733a9bde3d46300ff5113ca178cb0ca0144c5ec9ca77940b0f1ba917e5",
+      "DerivationCoordinates.lean": "1cdf347b640569828f19f5f78137ab62af3cae8777b59cbb9fa4ea55e06f4873",
+      "INDEX.txt": "8ba031290cfbd8dbefbe3add40ebda6bd25fe8d564c6c1880efbf0c68a35f244",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MSE3257042.lean": "ee5627a494c68025b72a56546cde984540fdbebe5e1a79ffe6d1e0af48c4aa4f",
+      "MatsusakaBrackets.lean": "0907b697e1651620cc41031c77fabdb45d2ce476062140d7e0084753cc4b81f3",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "beta_cert.py": "daf4a9eda9bd77729215e6ab91a208febb5f0f614ab0f3c2a090844dea960e0e",
+      "check_values.py": "a4fb2f87062bbbb1989115c504da73703f17d7380dcf1d734d3dffe23eba1e04",
+      "cubic_certificate.py": "a31d49aa4c07d0c4c9421fa5a38ac41715f314c001cc6f90c4c68838d647c9b0"
+    },
+    "packed": {}
+  },
+  "guide": "fce4d1edbe0c3a4a5c86d206c341e887a12484bd19cabad7595d7566447b8888"
+}

@@ -1,0 +1,53 @@
+\usepackage[letterpaper,textwidth=6.23in,top=1.0in,bottom=1.0in,
+  includeheadfoot,headheight=14pt,headsep=17pt,footskip=22pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{links}{RGB}{13,66,101}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\newtheorem{exmp}[thm]{Example}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\radsp}{\operatorname{sp}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\euc}[1]{\lvert #1\rvert}
+\newcommand{\boxn}[1]{\norm{#1}_{\infty}}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\vsp}{\nu}
+\newcommand{\sig}{\sigma_{-1}}
+\newcommand{\mug}{\mu_{\rm G}}
+\newcommand{\cc}{\mathcal{C}}
+\newcommand{\vf}{\varphi}
+\newcommand{\tin}{\mathfrak{t}}
+\DeclareMathOperator{\area}{area}

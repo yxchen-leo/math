@@ -1,0 +1,148 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A000009 第一猜想　按目标选取高位加数，使整个固定区间靠近目标",
+      "bytes": 10651,
+      "sha256": "cc67c502ed108549279ff3a24121041f3d3560c926d44ecce2cd03e81f137f63"
+    },
+    {
+      "file": "02.md",
+      "title": "A000009 第一猜想　按目标更换不相容的低位加数，再按实际余差更换高位加数",
+      "bytes": 6273,
+      "sha256": "8fdce348e95dc38ead1ec276835e9225b52bf48440b794bd3c6027e21def4618"
+    },
+    {
+      "file": "03.md",
+      "title": "A000009 第一猜想　如何把指定的偶数加数移到任意高的下标",
+      "bytes": 3574,
+      "sha256": "332d25ffacf61dd11c880588fb20efdcb7aff5746304a2665a633d117349bcba"
+    },
+    {
+      "file": "04.md",
+      "title": "A000009 第一猜想　保留多个共同加数的单位替换",
+      "bytes": 9623,
+      "sha256": "3bc4fed5b6487999e120fc55f0bbeaf025392aec20e9d10a3f754b954e409e38"
+    },
+    {
+      "file": "05.md",
+      "title": "A000009 第一猜想：针对指定加数的零关系消元与固定背景的障碍",
+      "bytes": 6791,
+      "sha256": "35fd4e60cb3654023871f3c4c9abf73a94d838ee567eff4becb7100df8dd3ad6"
+    },
+    {
+      "file": "06.md",
+      "title": "A000009 的单侧近似与二进制剩余类",
+      "bytes": 9162,
+      "sha256": "65bc48db76ac95f037690b16962b62ae07c6e693a008156eb946ebf190d15d3e"
+    },
+    {
+      "file": "07.md",
+      "title": "A000009　用四个随目标改变的奇分拆数接合区间",
+      "bytes": 10000,
+      "sha256": "8c461b0b2030261c6b885bfe758fa49ccf27bc745681995bbc86dac68859c0e0"
+    },
+    {
+      "file": "08.md",
+      "title": "A000009 第一猜想　根据目标更换不相容的加数",
+      "bytes": 7251,
+      "sha256": "c971103d433afbc733a660c2d2a8151ca13d12f71a917d9be4368e5368899a37"
+    },
+    {
+      "file": "09.md",
+      "title": "A000009 第一猜想　不预设项数的精确递归",
+      "bytes": 7152,
+      "sha256": "7adf499b87ecc7318f67ccf73ebde6c66a51727e9c85823a952e00f15d4c91e0"
+    },
+    {
+      "file": "10.md",
+      "title": "A000009　递归中的禁项与精确收尾",
+      "bytes": 6659,
+      "sha256": "d94d5a8536151a67713d8974a3ba0824a184de85c28b42bddd86c199169feb03"
+    },
+    {
+      "file": "11.md",
+      "title": "A000009 第一猜想　以余数为变量的递归与差商避整除估计",
+      "bytes": 9910,
+      "sha256": "7092766ceb6e2750bcc7e121c16a75825a58d0fe83fa4241c1cccc7747ceb0b1"
+    },
+    {
+      "file": "12.md",
+      "title": "A000009 第一猜想　递归中除以大模数后，怎样判断小余数能否收尾",
+      "bytes": 4179,
+      "sha256": "ae9c8e96098af5d46ff75bbfe1d26a102d48ed5fb32da911267c9eb16563ccd3"
+    },
+    {
+      "file": "13.md",
+      "title": "A000009 第一猜想：无穷多个完整的精确表示区间",
+      "bytes": 6234,
+      "sha256": "c1e44e341ed67fbedd76591ee77332f0bce682757f6fe90fc2e3b2f3e0f9f801"
+    },
+    {
+      "file": "14.md",
+      "title": "A000009 第一猜想的模 $2^k$ 表示",
+      "bytes": 10975,
+      "sha256": "701ba7816b52f7ffaa8dc1bbfc12ab9a1864b336304cc7ed487c84735fdb1025"
+    }
+  ],
+  "index": "50d87f806d3687e74e1b7a9c89b3b49340860b60e5ee287341c03ce71574bda4",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "8b9622f8530aea7391abb492139db66bbed071be65169cdd415a2219a36a4f49",
+    "lean": 20,
+    "module_headers": 0,
+    "bytes": 149705,
+    "imports": [
+      "OMAReductions.R_oeis_a000009_R1",
+      "OMAReductions.R_oeis_a000009_R10",
+      "OMAReductions.R_oeis_a000009_R3",
+      "OMAReductions.R_oeis_a000009_R3_H1_R1"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "A000009Carry.lean": "2ef91965d1433e2e391a7beb745cb68e0eb44697879263918a80f1bd9f159a3a",
+      "A000009Finite.lean": "42723cee4865f5c1c2ba71b2a0d4592e89fb19b7f12837b9a83d16930c64fc61",
+      "A000009Growth.lean": "09fecb89c30ecd13b59303109103539543b3bf02737a92df6a3cc8317d47ecc0",
+      "A000009Packed.lean": "8058021fa3c2e832f8106d81d6dcda6f17e555ff297a0fccbb1b3aa54a9df8a7",
+      "A000009Recurrent.lean": "df81fd076c38d4bf7ba2e3cf75627aac569c58ac80c09fd45cfc14ac1ff96dce",
+      "A000009Seed.lean": "f0c6341b84b505d3f346a3987ede7f7366d26fa0e579b13d96d731d4645cb2f2",
+      "INDEX.txt": "8e1941b9e8c62d072f50d6f72dbb0feee9a4227095f151da7e446cb2d3b5ef93",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "单位交换证明/BridgeCoefficients.lean": "71d3448301b44a345c86026c67566bd44e76dc1d7e75d9056eb112c039ec321d",
+      "单位交换证明/BridgeFinite.lean": "ec829976dc200cbbf9d399172b43c323696b774e045c29f8f167baca8001cc5e",
+      "单位交换证明/BridgeGlue.lean": "e217863b122436427917f083bd9154a083127606095e305f696bb1047446ab0f",
+      "单位交换证明/BridgeNumbers.lean": "93a7518b3c41f2d07f537ad9bbc077b51c6a502ecda58797a4cf1280d79d25cf",
+      "单位交换证明/UnitBridgeResult.lean": "0ec01a948b1b80dd8dc8d84c1f81bf7d6205b4523b5e95e58d8e7de837ddd959",
+      "按目标换项/Lean/AdaptiveCoefficients.lean": "aaa6817e430afcf5a874bdcba39e2e475932d28309448dffad5ef5e4820cefc2",
+      "按目标换项/Lean/AdaptiveFinite.lean": "6059abc5ba0763de42274234b3c879b906cc6b8fa45add93318c88b3b00e7128",
+      "按目标换项/Lean/AdaptiveGlue.lean": "e48707d483395c74f975e00ca53ac85bd14e423f0ca5ae5ec1227ea0ff7a04bd",
+      "按目标换项/Lean/AdaptiveNumbers.lean": "54a09f9b3294a327ee53165ba3424c5015c7fa84e5d4e230d321b13db1895997",
+      "按目标换项/Lean/AdaptiveResult.lean": "95fba0fddd8103dfb172f6f0861b74234d17356e25ccb7a0b190ae02e4cc751f",
+      "按目标换项/Lean/ConflictPreserved.lean": "0e3b50cfbbcfba124f68ddd033b995910d6ad941b3bd18398c050728cf5d8b62",
+      "按目标换项/Lean/ExplicitHost.lean": "9733b62c9f629160516692e1aaf2298b61efbd15d1237820c9b592b895347511",
+      "按目标换项/Lean/FourOddJoin.lean": "2393bcf6251c1f6ce4df12576451fcb30cd015b0e5e1627324fcdec8babf0475",
+      "无预设层数递归/RecursiveChoice.lean": "92b55f42ba51ba01871245dc1a5ee6fcbb4767c4c04302d666762703851b5a7f"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_c2.py": "fbcc5a66a0c063c8245fb62add386100fe2714eada5174ee62332eeb1461f1b6",
+      "four_odd_routes.py": "d6969c6006c700666c1d6c7614273616003f1566d55d63c881cf343fa2252521",
+      "unit_bridge_certificate.py": "9ee61cf1282a648a25793e4755d3a3886127213992299260ffade71597c0e1ae",
+      "verify_mod35.py": "c40580da551c41b337cdbbc5f3b095634b547729d96c7b5aa44660c2ebfc6f53",
+      "verify_unit_repair.py": "a1e3b44475c3e368cf8d4128f497959935d7b6ee9693d20a992486ef1ad634c5",
+      "双素数区间证书.py": "2bee4a644fbebbb81b4a3354dfe45e30bb9b28cfd8e7d814b8f9d74cb63600e5",
+      "按目标换项/verify_recurrent_gap.py": "68be9d95ec11c33f97cf1d9c9bc2fd65bb99cb09e343a776005ac7aa67bf28ef",
+      "按目标换项/verify_routing.py": "bcddeba0f530f20b6178107bc24d7071141c3d6dfa4de82a16920e39b5ddff72",
+      "无预设层数递归/priority_recursion.py": "05da869be4574d8588e0f8d22a36103b731d11060302d95efd2a1c0d011b3130",
+      "无预设层数递归/核验收尾阻断数.py": "813b12c6fbdd280b592a9200d3f7b1c70e84aa502cedce348efab04ebc9c7e59",
+      "按目标换项/routing_data.json": "6162727b96e1e66f1cd4a828bbd8b312175a3c006659149d98a31d1742422cdf"
+    },
+    "packed": {}
+  },
+  "guide": "e43a60f0c79da163ca7d28e37ae83237a1784ecfe0041472c384c360bff204cd"
+}

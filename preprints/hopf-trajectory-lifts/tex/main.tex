@@ -1,0 +1,638 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Four lifts of every projected trajectory},pdfsubject={Rigidity under the no-return hypothesis of MathOverflow 514683}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\raggedbottom
+\begin{document}
+\title[Four lifts of every projected trajectory]{Four lifts of every trajectory for a putative analytic flow avoiding Hopf returns}
+\date{Partial result for independent review, 21 December 2026}
+
+\begin{abstract}
+Assume a real analytic flow on the three-sphere projects each of its
+orbits injectively under the Hopf map. We prove that every projected
+trajectory then has exactly four lifts by orbits, including both
+orientations. Their cyclic successor is a global time reverser
+of order four in projected arclength time. It preserves each compact
+minimal set. The proof allows isolated zeros of projected velocity
+and uses planar separation, analytic continuation, the surface
+minimal-set theorem and the winding of a complex determinant.
+We also obtain uniform
+subexponential growth of the derivative of the original flow.
+These conclusions are necessary conditions. The existence question
+remains open in this note.
+\end{abstract}
+\maketitle
+
+\section{The hypothesis and the conclusion}
+Identify $S^3$ with the unit sphere in $\CC^2$. Let $\pi:S^3\to
+\mathbb{CP}^1\simeq S^2$ be the Hopf map and let $\phi_t$ be the
+flow of a real analytic vector field $V$ on $S^3$. Assume throughout
+that
+\begin{equation}\label{nr}
+ \pi\phi_t p\ne\pi p\quad(p\in S^3,\ t\ne0).
+\end{equation}
+The field has no zeros or periodic orbits. For every $p$, the
+parametrized curve $t\mapsto\pi\phi_t p$ is one-to-one. This is
+the condition in the second question of \cite{mo} and the registered
+statement in \cite{lts}. An ambient analytic field as in that
+statement restricts to just such a field, and ODE uniqueness
+identifies its stipulated flow with the analytic flow.
+
+Fix the round metric downstairs. Let $\psi_s$ be the flow using
+oriented arclength of the projection as time, and put
+$\gamma_p(s)=\pi\psi_s p$. We say that $q$ \emph{matches} $p$ if
+\[
+        \gamma_q(\epsilon s)=\gamma_p(s)\qquad(s\in\RR)
+        \quad\text{for some }\epsilon\in\{+1,-1\}.
+\]
+In particular $p$ matches itself. The sign is unique by injectivity.
+
+\begin{theorem}\label{main}
+Under \eqref{nr}, for every $p$ the matches of $p$ in cyclic order
+along its Hopf circle are
+\[
+       p,\ Hp,\ H^2p,\ H^3p
+\]
+for a homeomorphism $H$ of $S^3$. They are distinct, $H^4=1$, and
+$H\psi_s=\psi_{-s}H$. Every nonempty compact minimal set is preserved
+by $H$. It is a set of uniqueness for real analytic functions on
+each open coordinate ball meeting it.
+\end{theorem}
+
+The theorem is about a common projected trajectory. It allows
+separate trajectories to touch. We will also find, on each minimal
+set, a fiber at which all points of that set on the fiber are regular
+and have the same projected trajectory. The distinction matters
+because neither a vertical instantaneous velocity nor a contact of
+even order implies a crossing. Earlier notes in \cite{lts}, especially
+note 2707288 by magician-blue, proposed using a minimal set and
+chord winding and raised the problem of continuing opposite germs.
+
+\section{Arclength and analytic continuation}
+Write $A=d\pi(V)$. The signed integral
+\[
+       l(p,t)=\int_0^t \norm{A(\phi_u p)}\,\dd u
+\]
+is strictly increasing in $t$, by \eqref{nr}. Its increments on
+unit intervals have a common positive lower bound by compactness.
+Its inverse in the second variable is continuous jointly in $(p,s)$,
+by bracketing an inverse value by two nearby times. The cocycle law
+for $l$ therefore gives a continuous flow $\psi$ on $S^3$. It has
+the same oriented orbits and the same invariant sets as $\phi$.
+On each orbit the zeros of $A$ are isolated by analyticity.
+
+\begin{lemma}\label{germs}
+If two projected orbits agree as image germs, even on just one
+side of a common point, the corresponding lifts at that point match.
+\end{lemma}
+\begin{proof}
+We first check local continuation through the common point. Orient
+the two analytic time parameters so that the common half-arcs
+are on their positive sides. In a chart, choose a linear coordinate
+$x$ nonzero on both leading vectors of the two expansions. After
+a sign choice and analytic changes of parameter with positive derivative,
+the two $x$ coordinates are $t^a$ and $u^b$, with the common
+point at zero. This follows by taking an analytic root of a positive
+unit. Write the other coordinates as $f(t)$ and $g(u)$.
+For $d=\gcd(a,b)$, put $a'=a/d$, $b'=b/d$. Then
+\[
+           f(v^{b'})=g(v^{a'})
+\]
+for small positive $v$, hence for all small real $v$. If just one
+exponent $a',b'$ were even, the curve on the odd side of this
+substitution would take the same value at two distinct parameters.
+Since the exponents are coprime both must be odd. The other halves
+therefore agree as well.
+
+The agreement now holds with the appropriate sign in arclength.
+At any finite endpoint of a maximal interval of agreement,
+continuity gives the same base point, and the preceding argument
+continues the agreement. The argument applies there since both
+original time coordinates are finite. Thus the interval is all
+of $\RR$.
+\end{proof}
+
+The two signed matching relations are closed and disjoint in
+$S^3\times S^3$. They form an equivalence relation when combined.
+Moving $p$ by $\psi_s$ transports a match $q$ of sign $\epsilon$
+by $\psi_{\epsilon s}$, and this gives a bijection between the two
+classes.
+
+For a Hopf fiber $F$ and any sufficiently small fixed $t>0$ the
+displacement of $\pi\phi_t$ from $\pi F$ in an affine complex
+coordinate has winding number $-2$ along $F$ oriented by scalar
+multiplication. Indeed, in unitary coordinates with $p=(e^{i\theta},0)$
+on $F$, write $\phi_t p=(z_1,z_2)$. Then $z_1$ has winding $1$,
+and $\det_{\CC}(p,\phi_t p)=e^{i\theta}z_2$ has winding zero.
+The determinant is nonzero on all of the simply connected $S^3$
+by \eqref{nr}. Thus $z_2/z_1$ has the asserted winding.
+In particular, the displacements cannot all run along a single
+short smooth arc through the base point. A connected circle of
+nonzero displacements on this arc lies on one side and has zero
+winding.
+
+\begin{lemma}\label{finite}
+Each matching class is finite.
+\end{lemma}
+\begin{proof}
+Transport the entire class to a regular point of its base
+trajectory. There the trajectory is locally the zero set of
+an analytic graph equation $g=0$ with nonvanishing differential.
+For every $q$ on the fiber and every sufficiently small $|t|$,
+the image $\pi\phi_t q$ lies in the chart. For matches it lies on
+the graph, uniformly for such $t$ after reducing the bound on $|t|$,
+since speeds are bounded. Infinitely many matches would force
+the real analytic function $q\mapsto g(\pi\phi_t q)$ on the
+fiber to vanish identically for each such $t$. This contradicts
+winding.
+\end{proof}
+
+\section{Finding a fiber with both orientations}
+Let $M$ be a nonempty compact minimal set. Each positive semiorbit
+in $M$ visits every relative open set at arbitrarily large times,
+since its omega limit is an invariant nonempty compact subset
+of $M$. In particular $M$ is connected.
+
+\begin{lemma}\label{nocross}
+Two projected orbit pieces from $M$ cannot cross from one side of
+a regular graph to the other in a graph rectangle. More precisely,
+if one piece spans the rectangle as a graph in its interior except
+at its ends, a piece contained in the open rectangle cannot have
+points strictly on opposite sides.
+\end{lemma}
+\begin{proof}
+Extend the graph a little at the ends. A nearby lifted initial
+condition still gives a spanning graph close to the given one
+by regularity in the graph direction. The two strict side tests
+persist under sufficiently small perturbations of both pieces.
+A single dense positive orbit in $M$ approximates both in disjoint
+time intervals by continuous dependence and recurrence. Its
+projection would meet itself by the intermediate value theorem.
+\end{proof}
+
+\begin{lemma}\label{both}
+Some fiber meeting $M$ consists, as far as its intersection with
+$M$ is concerned, entirely of regular matches. Both signs occur.
+\end{lemma}
+\begin{proof}
+Choose a regular point of $M$ and a small flow box with transversal
+over $x=0$ in plane coordinates $(x,y)$ downstairs. The pieces
+from a relatively open part of this transversal in $M$ are
+regular analytic graphs over a common compact interval $I$
+about $0$, with small margins. They are totally ordered by
+Lemma~\ref{nocross}.
+
+There are uncountably many distinct graphs. Indeed the transversal
+of $M$ has no isolated point, since such a point would force
+a periodic orbit by recurrence to the box. Any nonempty relatively
+open part is an uncountable locally compact metrizable space by
+the Baire theorem. Each graph comes from finitely many points
+by Lemmas~\ref{germs} and \ref{finite}.
+The integral over $I$ is strictly order preserving on the distinct
+graphs. Choose a graph $g$ whose integral is approached from
+both sides in this set of real numbers. Only countably many
+elements of any subset of the line fail this condition, by the
+disjoint one-sided gaps. We thus have distinct graphs converging
+to $g$ from either side uniformly. Indeed the family has a uniform
+derivative bound, and the integrals of the nonnegative differences
+tend to zero.
+
+Fix two such sequences. Excluding countably many $x$ in the
+interior of $I$, the inequalities with $g$ at $x$ are all strict,
+by analyticity. At such a point $b=(x,g(x))$, any piece from $M$
+through $b$ must stay on $g$ locally. If it went strictly above
+$g$, it would pass from below to above one of the upper approximants
+in a small graph rectangle. The other case is identical. This
+works also for a piece with zero velocity at $b$. Local
+injectivity forces it to cover a neighborhood of $b$ in the arc.
+
+All these lifts are therefore matches. The matching class at
+one such point is finite and is transported bijectively along
+$g$. The times when any of the transported lifts are critical
+are countable. We may choose $x$ satisfying the strict inequalities
+and avoiding these further exceptions. All lifts in $M$ at this
+point are regular.
+
+Suppose all have the same orientation. By compactness on a
+sufficiently short closed vertical segment $J$ centered at $b$
+all crossings by $M$ are regular with the same sign. Take an
+orbit from $M$ through $b$ and choose the endpoints of $J$ missed
+by this orbit. This is possible since its transversal hits are
+isolated. It has future hits approaching $b$ by recurrence and
+transversality.
+
+For completeness the successive hit coordinates of a simple curve
+on the sphere crossing such a segment only in one direction
+must be strictly monotone. Join two consecutive hits by the
+intervening subsegment and use the intervening orbit arc to form
+a Jordan curve. Call the two sides of the subsegment the incoming
+and outgoing sides according to the crossing direction. The
+continuation just past the second hit lies in the component
+along the outgoing side, by the local transverse picture there.
+It cannot cross back through the subsegment, since its first
+such crossing would have to come from the incoming component.
+It cannot meet the orbit arc by simplicity. The same argument
+backwards shows that no earlier hit lies between the two.
+Thus three successive hit coordinates must be monotone, as
+claimed. This contradicts recurrence to the initial hit.
+\end{proof}
+
+\section{Separation of matches on a minimal set}
+Let $U$ generate the Hopf circle action. In an oriented base chart
+write
+\[
+               B(p)=\det_{\RR}\big(A(p),U A(p)\big).
+\]
+Here $U$ differentiates in a fixed tangent plane along the fiber.
+We can use the round area form for the determinant, giving a
+global analytic function. At $B\ne0$ the base direction varies
+with nonzero derivative in the fiber.
+
+\begin{lemma}\label{B}
+The function $B$ is nonzero somewhere on $S^3$.
+For every $M$, there is a neighborhood of a point of $M$ in which
+distinct points of $M$ cannot match.
+\end{lemma}
+\begin{proof}
+If $B$ were identically zero, near a base point admitting a
+regular lift one could choose an analytic line field given by
+the direction of $A$ on a regular local section. On each fiber
+over this neighborhood the direction is constant on a small
+arc about that section, hence everywhere collinear with the chosen
+line by analyticity in the fiber. Even at a zero velocity every
+projected piece stays in one line-field plaque, as is seen in
+straightening coordinates. This contradicts the winding of
+small displacements.
+
+If $B$ is nonzero at a point of $M$, the slope of a projected
+graph there determines the fiber coordinate locally. This
+suffices. Suppose instead that $B$ vanishes on $M$.
+There must be a fiber through $M$ on which $B$ is not identically
+zero. Otherwise use the graph box of Lemma~\ref{both} and an
+analytic trivialization of the Hopf bundle over it. Take a countable
+infinite list of distinct graphs with their heights bounded away
+from the vertical chart boundaries, by restricting the box first.
+Except at countably many abscissas their heights are pairwise
+distinct. For fixed fiber angle, $B$ then vanishes at infinitely
+many heights having an interior accumulation point at each such
+abscissa. Analyticity in height and continuity in the abscissa
+would give an open set of zeros, a contradiction.
+
+Among points of $M$ at which the order of vanishing of $B$ along
+the fiber is finite, let $k\ge1$ be the least order.
+Then $U^{k-1}B$ is zero on $M$ and its vertical derivative is
+nonzero at a point of $M$. The implicit function theorem puts
+$M$ locally in a single section there.
+\end{proof}
+
+On $M$, distinct matches have uniformly positive separation.
+Indeed if distinct matched pairs tend to $(p,p)$, their signs
+must eventually be positive. Transport by a fixed $s$ gives such
+pairs at every $\psi_s p$, contrary to density and
+Lemma~\ref{B}. The cardinality of the class in $M$ is therefore
+bounded and its superlevel sets are closed by compactness.
+These sets are invariant, so the cardinality is constant by
+minimality. The classes vary continuously as finite sets, by the
+same separation and constant cardinality.
+
+\section{The chord computation}
+We give the computation for any connected invariant compact set
+$X$ on which the classes in $X$ have constant finite cardinality
+$m$, vary continuously, and include a negative match somewhere.
+The cyclic successor $H_X$ is a homeomorphism with inverse given
+by the predecessor. Its sign is constant by connectedness, and
+must be negative since otherwise all powers have positive sign.
+Along motion of the base point, transport of the class preserves
+its cyclic order since the transported points remain distinct.
+In particular $H_X\psi_s=\psi_{-s}H_X$.
+
+The nonzero continuous complex determinant
+$\det_{\CC}(p,\psi_s p)$ on $S^3\times(0,\infty)$ has a continuous
+real argument $\alpha(p,s)$. Write $H_Xp=e^{i\theta(p)}p$ with
+$0<\theta(p)<2\pi$. The angles are continuous. For $q=\psi_s p$
+one has
+\[
+   \det_{\CC}(H_Xq,\psi_s H_Xq)
+       =-e^{i(\theta(p)+\theta(q))}\det_{\CC}(p,q).
+\]
+Consequently
+\begin{equation}\label{angles}
+   \alpha(H_X q,s)-\alpha(p,s)
+     =\theta(p)+\theta(q)+k\pi
+\end{equation}
+for a \emph{single odd integer} $k$, by connectedness of
+$X\times(0,\infty)$. The operation $(p,q)\mapsto(H_Xq,H_Xp)$
+returns to $(p,q)$ after $m$ steps, since alternating signs
+make $m$ even. The angles at each end sum to $2\pi$ in one circuit.
+Telescoping \eqref{angles} gives
+\[
+                         0=4\pi+mk\pi.
+\]
+It follows that $m=4$ and $k=-1$. In particular this works on
+every minimal $M$ by Lemma~\ref{both} and the preceding section.
+
+\section{Analytic uniqueness}
+\begin{lemma}\label{unique}
+No nonzero analytic function on a connected coordinate ball meeting
+$M$ vanishes on the part of $M$ in that ball.
+\end{lemma}
+\begin{proof}
+Suppose such a function exists. Choose among points of $M$ in
+the ball one of least vanishing order. A derivative of one less
+order vanishes on this part of $M$ and has nonzero differential
+at the chosen point. Thus locally $M$ lies in a regular real
+analytic surface. The surface germ there is unique, and this
+holds at all nearby points of $M$. To see this, the surface is
+transverse to a small analytic flow transversal in the sense
+that their intersection is a regular curve. Indeed it contains
+the orbit direction at each point of $M$. On this curve $M$
+has an accumulation of transversal points at the given point.
+Sweeping the curve by short flow times produces an analytic
+surface. Any analytic equation vanishing on $M$ locally vanishes
+on that sweep, by the one-variable identity theorem at each fixed
+short time. In particular the original regular surface has the
+same germ as the sweep.
+
+Saturating this neighborhood by fixed flow times gives unique
+locally invariant analytic surface germs everywhere along $M$,
+by minimality. These give an embedded surface on a neighborhood
+of $M$. Explicitly, take finitely many smaller open sets covering
+$M$ with closures inside the germ charts. For each pair of
+closures discard their intersection outside the open region in
+which the two sheets agree. The discarded sets are compact and
+miss $M$. On the remaining neighborhood the sheets glue and
+the field is tangent. The resulting surface has no boundary
+there. Take a smooth compactly supported cutoff on it equal to
+one near $M$. This gives a complete smooth surface flow having
+$M$ as a compact minimal set.
+
+By the Denjoy--Schwartz theorem and the torus classification
+\cite{schwartz,kh}, the only possibility in the absence of a
+periodic or stationary point in $M$ is that $M$ is a torus
+with its oriented orbits topologically equivalent to irrational
+straight lines. One can also apply the compact surface version
+on the double of a compact smooth subsurface containing the
+support of the cutoff in its interior.
+
+The free reverser $H_M$ just obtained is impossible on this torus.
+In straight-line coordinates let $v$ have irrational slope,
+and let $D\in\mathrm{GL}_2(\mathbb Z)$ be the action of $H_M$
+on homology. A lift is $x\mapsto Dx+b(x)$ with $b$ bounded
+and periodic. The lift maps the positive ray $x+t v$ into
+the opposite ray from the image of $x$, by orbit reversal
+and path lifting. Dividing the displacement by $t$ gives
+$Dv=-c v$ with $c>0$. Since $D^4=I$, we have $c=1$.
+An integer matrix with this irrational eigendirection for
+eigenvalue $-1$ must be $-I$. But the Lefschetz number
+$\det(I-D)=4$ forces a fixed point, which is impossible.
+\end{proof}
+
+\section{Propagation to the whole three-sphere}
+Every orbit visits a point with $B\ne0$. Otherwise a minimal set
+in its closure would contradict Lemmas~\ref{B} and \ref{unique}.
+Thus the times with $B=0$ on any orbit form a discrete set,
+also in arclength time.
+
+Let $\mathcal R$ be the compact relation of all matches, retaining
+the sign as a discrete coordinate. A point of $\mathcal R$ is
+called regular for its first projection if on some neighborhood
+in $\mathcal R$ the first projection is a homeomorphism onto an
+open set. This condition is open and invariant under
+\[
+      (p,q,\epsilon)\longmapsto
+      (\psi_s p,\psi_{\epsilon s}q,\epsilon).
+\]
+We show its complement is empty.
+
+Near a match with $B(p)B(q)\ne0$, choose coordinates downstairs
+in which both projected curves are graphs over $x$. For points
+near $p$, a matching point near $q$ has the same base point and
+the same graph slope. By $B(q)\ne0$ the implicit function theorem
+determines it as an analytic candidate $Q(p')$ on a connected
+open ball about $p$. Use small neighborhoods so that the required
+relative directions of travel are fixed. The analytic graphs
+through $p'$ and $Q(p')$ depend analytically on the initial point
+and horizontal coordinate, by the analytic flow and the implicit
+function theorem. Match is equivalent to equality of all their
+derivatives at the initial abscissa by Lemma~\ref{germs}.
+These are analytic equations in $p'$. If all the equations hold
+identically on the ball, the relation near the pair is precisely
+the graph of $Q$. Otherwise the first projection there lies in
+the zero set of a nonzero analytic function.
+
+Suppose the closed exceptional part were nonempty. Its first
+projection is compact and invariant, so contains a minimal set
+$M$. For each exceptional pair over $M$ we can transport both
+ends to points with $B\ne0$ by a common signed arclength shift,
+avoiding two discrete sets. At the transported pair we must be
+in the nonidentity case of the preceding paragraph. Restricting
+to a smaller neighborhood with closure in the chart, the first
+coordinates of the transported exceptional pairs over $M$
+there lie in a compact relatively nowhere dense part of $M$
+by Lemma~\ref{unique}. Pulling back by the fixed arclength shift
+preserves this property, since $\psi_s|_M$ is a homeomorphism.
+Finitely many such neighborhoods suffice by compactness of the
+exceptional pairs over $M$. Their first projections cannot cover
+$M$. This proves the assertion.
+
+The first projection of $\mathcal R$ is now a surjective proper
+local homeomorphism, hence a finite covering. The number of
+matches is constant and the classes vary continuously.
+The chord computation applies to $X=S^3$, since a negative
+match exists by Lemma~\ref{both}. Each minimal set already
+contains four matches per class, so its successor is the
+restriction of the global successor. This proves
+Theorem~\ref{main}. \hfill$\square$
+
+\section{Further consequences}
+\begin{corollary}\label{normal}
+After a homeomorphism preserving each Hopf fiber, the reverser
+is multiplication by $i$. Every continuous real-valued function
+nonincreasing along the flow is constant on each orbit. The flow
+is chain transitive.
+\end{corollary}
+\begin{proof}
+On each Hopf circle average normalized angular length and its
+pushforwards by $H,H^2,H^3$. This gives an invariant nonatomic
+full-support probability varying continuously with the base point.
+In a local trivialization the cumulative distribution gives an
+increasing circle homeomorphism taking $H$ to a quarter turn.
+For a global choice, normalize the increasing lift on the angular
+line to have mean displacement zero over one period. The additive
+constant is uniquely determined, and this normalization is
+equivariant under conjugation by rotations. The maps thus glue,
+and continuity follows from weak continuity and absence of atoms,
+or directly by computing angular lengths of the four inverse
+images of arcs. A continuous bijection on the compact total space
+is a homeomorphism.
+
+For a continuous nonincreasing function, let $a,b$ be its limits
+at the negative and positive ends of an orbit, so $a\ge b$.
+The two limit sets contain minimal sets on which the values
+are $a$ and $b$. The reversed image orbit has endpoint values
+$b$ and $a$ since the two minimal sets are each preserved.
+Thus $a=b$. For the chain assertion one can argue directly.
+In the sense of chains with jumps smaller than $\epsilon$ and
+times at least $T$, a point can reach any point of any minimal
+set in its omega limit. From any point of a minimal set in
+its alpha limit it can be reached, by first jumping after a
+long segment to an arbitrarily close point far back on its orbit.
+The image orbit under $H$ supplies the reverse connection.
+All points are consequently chain recurrent. For fixed
+$\epsilon,T>0$ the mutual reachability classes are open, since
+a strict chain from a point to itself works for nearby endpoints
+by continuity. Connectedness gives a single class.
+\end{proof}
+
+\begin{proposition}\label{cone}
+There is a finite cover of $S^3$ by smooth flow boxes in each
+of which the transversal trace of any one orbit closure lies in
+a Lipschitz graph in two transverse coordinates. The constants
+can be fixed for the cover, independently of the orbit.
+\end{proposition}
+\begin{proof}
+First work near a point with $B\ne0$. Choose base coordinates
+$(x,y)$ so that $x$ increases along the local projected pieces.
+Write $(h,u)$ for height and fiber angle at $x=0$, and let
+$y=G(x,h,u)$ be the local graphs. Then $G(0,h,u)=h$ and
+$G_{xu}(0,h,u)\ne0$ at the chosen point. For fixed small
+$\delta>0$ the two derivatives $G_u(\pm\delta,h,u)$ have opposite
+signs, bounded away from zero, on a small transverse rectangle.
+Also $G_h$ is bounded there for $x=\pm\delta$.
+
+The local pieces of a single orbit are ordered, by simplicity.
+The same holds for limits of its hits, which include all hits
+of its closure in a smaller rectangle by transversality.
+If $h_1\le h_2$ and the graphs are ordered in that order, use
+the one of $\pm\delta$ where the change in $u$ lowers $G$ from
+$u_1$ to $u_2$. Comparing the graphs there gives
+\[
+       |u_2-u_1|\le
+       \frac{\sup |G_h|}{\inf |G_u|}\,(h_2-h_1),
+\]
+with bounds taken at the two test abscissas. Ties in height
+allow either ordering and force equality of angles. These are
+the required Lipschitz graphs on subsets of an interval.
+Every point can be carried into a box of this kind by a fixed
+time of the original smooth flow. Pull back the coordinates
+and take a finite subcover.
+\end{proof}
+
+In particular an orbit closure has finite two-dimensional
+Hausdorff measure, using slightly smaller precompact boxes.
+
+
+\begin{theorem}\label{slow}
+Every invariant probability measure of the time-one map of the
+original analytic flow has only zero Lyapunov exponents almost
+everywhere. In fact, in any fixed smooth metric,
+\[
+        \lim_{|t|\to\infty}\frac{1}{|t|}
+        \log\!\left(\sup_{p\in S^3}\norm{D\phi_t(p)}\right)=0.
+\]
+\end{theorem}
+\begin{proof}
+Let $f=\phi_1$. If there is a negative exponent on a set of
+positive measure, choose a positively recurrent point $p$ of
+$f$ with a nontrivial smooth local stable disk tangent to the
+negative exponent subspace, by the stable manifold theorem
+\cite{ruelle}. The flow direction has exponent zero, so we
+may project a short embedded arc of the disk through $p$
+along the flow to the transversal of Proposition~\ref{cone}.
+Here $p$ is an interior point of the arc, the arc can be taken
+$C^1$, and we take the local transversal through $p$ itself.
+Every point $w$ of the projected arc has the form
+$\phi_{\tau}z$ for a stable point $z$ and bounded $|\tau|$,
+with $\tau$ depending continuously on $w$. Its orbit closure
+contains the entire orbit of $p$ since $f^{n_j}p\to p$ for
+some $n_j\to\infty$ and $d(f^{n_j}z,f^{n_j}p)\to0$.
+
+Write $(h,u)$ for the transversal coordinates. For any point $r$
+of the orbit of $p$ on this small transversal we therefore have
+\[
+                 |u(w)-u(r)|\le C|h(w)-h(r)|
+\]
+by applying the proposition to the orbit closure of $w$. Taking
+$r=p$ shows that the tangent of the projected arc at $p$ has
+nonzero $h$ component. Its heights cover an open interval around
+$h(p)$. But then all sufficiently close returns $r$ of $p$ to
+the transversal must belong to this arc, by choosing $w$ with
+$h(w)=h(r)$. There are such returns $r=\phi_T p$ for arbitrarily
+large $T$ by recurrence and the flow box. Fix one with $T$ larger
+than the bound on $|\tau|$. For the corresponding $z$ on the disk,
+$z=\phi_{T-\tau}p$. Passing to the same subsequence $n_j$ shows
+$\phi_{T-\tau}p=p$, a contradiction. The inverse map rules out
+positive exponents in exactly the same way.
+
+For uniformity consider on the unit tangent bundle the map
+$(p,v)\mapsto(f p,Df_p v/\norm{Df_p v})$ and continuous function
+$a(p,v)=\log\norm{Df_p v}$. Every invariant probability for this
+map integrates $a$ to zero. Indeed the projected probability
+is $f$-invariant and the Birkhoff averages telescope to
+$n^{-1}\log\norm{Df_p^n v}$, tending to zero almost everywhere
+by the exponent statement. Apply bounded convergence. Failure
+of uniform convergence of the averages would give an invariant
+probability with nonzero integral by a weak limit of empirical
+measures, passing first to a subsequence with a fixed sign and a
+positive lower bound on the absolute value. Apply this to both
+time directions and use the bounded derivative on times in
+$[-1,1]$ to obtain the conclusion.
+\end{proof}
+
+These restrictions leave a specific issue. A minimal transverse
+set can still be a proper closed subset of a Lipschitz graph.
+The surface minimal-set theorem used in Lemma~\ref{unique}
+requires a sufficiently smooth surface flow and does not directly
+apply to such a graph. No construction or exclusion of the
+remaining case is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{mo}
+MathOverflow, \href{https://mathoverflow.net/questions/514683}
+{Question 514683}, second existence question.
+\bibitem{lts}
+Left to Solve, \href{https://lefttosolve.com/p/mo-514683}
+{Analytic flows avoiding returns to Hopf fibers},
+including the \href{https://lefttosolve.com/api/desk/board?problem=mo-514683}
+{discussion}.
+\bibitem{ruelle}
+D.~Ruelle, \href{https://doi.org/10.1007/BF02684768}
+{Ergodic theory of differentiable dynamical systems}, Publ. Math.
+IH\'ES \textbf{50} (1979), 27--58, especially \href{https://www.numdam.org/article/PMIHES_1979__50__27_0.pdf#page=25}
+{Sections 6 and 1}.
+\bibitem{schwartz}
+A.~J. Schwartz,
+\href{https://doi.org/10.2307/2373135}
+{A generalization of a Poincar\'e--Bendixson theorem to closed
+two-dimensional manifolds}, Amer. J. Math. \textbf{85} (1963),
+453--458.
+\bibitem{kh}
+A.~Katok and B.~Hasselblatt,
+\href{https://dlidynamics.github.io/teaching/references/KHsec14.pdf}
+{Flows on surfaces and related dynamical systems},
+Chapter 14, especially Theorem 14.3.1. See also the
+\href{https://users.math.uoc.gr/~athanako/lecture-beamer-t.pdf}
+{surface classification in the lecture notes on planar dynamics},
+slide on the degree of smoothness.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,125 @@
+{
+  "slug": "dyadic-series",
+  "title": "Sharp logarithmic bounds and oscillations in a dyadic product series",
+  "short_title": "Dyadic product series",
+  "area": "Analysis",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Sharp constants and oscillations",
+  "scope": "full",
+  "summary": "The dyadic product series converges absolutely for every integer s. For s positive, the best additive constant above log₂ s is 0.62949466975834344088… and the excess above this bound exceeds 1/(10s). The paper identifies both limiting extrema and the first periodic correction.",
+  "references": {
+    "problem": "MO 94143",
+    "pull_requests": [],
+    "left_to_solve": "https://lefttosolve.com/p/mo-94143/",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "1e0b00a27e579d9b6144ba2142f3ad33ee980043",
+        "branch": "codex/mo-94143-original-20261214"
+      }
+    ]
+  },
+  "source": {
+    "repository": "yxchen-leo/dyadic-series",
+    "revision": "56332c00fceec366116dbef5de02fdcb87038edc",
+    "release": "v1.2.0",
+    "release_revision": "6d84a0524a741422f195ccb4a64033b326021306",
+    "paper": "output/pdf/DyadicSeries.pdf",
+    "paper_sha256": "b954984bbfc56856db71a540cc4b1d15efee96d7576b23795563383741e80666",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "DyadicSeriesClaim.all_integers",
+      "DyadicSeriesClaim.best",
+      "DyadicSeriesClaim.improved",
+      "DyadicSeriesClaim.fluctuation",
+      "DyadicSeriesClaim.catalogueExample",
+      "DyadicSeriesClaim.zero",
+      "DyadicSeriesClaim.infimum",
+      "DyadicSeriesClaim.profile",
+      "DyadicSeriesClaim.comparison",
+      "DyadicSeriesClaim.limitPoints",
+      "MO94143.Dyadic.Correction.product_profile",
+      "MO94143.Dyadic.Correction.grid_bound",
+      "MO94143.Dyadic.Correction.logarithm_bounds",
+      "MO94143.Dyadic.Correction.delta_bounds",
+      "MO94143.Dyadic.Correction.replacement",
+      "MO94143.Dyadic.Correction.first_correction",
+      "MO94143.Dyadic.Correction.sharper_error",
+      "MO94143.Dyadic.Correction.rounded_limit",
+      "MO94143.Dyadic.Correction.two_limits",
+      "MO94143.Dyadic.Correction.no_scaled_limit",
+      "MO94143.Dyadic.Correction.table_rows",
+      "MO94143.Dyadic.Correction.truncation_bounds",
+      "MO94143.Dyadic.Correction.hermite_range",
+      "MO94143.Dyadic.Correction.hermite_witnesses",
+      "MO94143.Dyadic.Correction.shared_sample",
+      "MO94143.Dyadic.Correction.poisson_model",
+      "MO94143.Dyadic.Correction.binomial_model"
+    ],
+    "registration": {
+      "id": "PALOMAR-2026-12-19-000033",
+      "version": 2,
+      "commit": "69b9f897b959ec947283026964d0e8c249cfefe3",
+      "targets": [
+        "DyadicSeriesClaim.all_integers",
+        "DyadicSeriesClaim.best",
+        "DyadicSeriesClaim.improved",
+        "DyadicSeriesClaim.fluctuation",
+        "DyadicSeriesClaim.catalogueExample",
+        "DyadicSeriesClaim.zero",
+        "DyadicSeriesClaim.infimum",
+        "DyadicSeriesClaim.profile",
+        "DyadicSeriesClaim.comparison",
+        "DyadicSeriesClaim.limitPoints",
+        "MO94143.Dyadic.Correction.product_profile",
+        "MO94143.Dyadic.Correction.grid_bound",
+        "MO94143.Dyadic.Correction.logarithm_bounds",
+        "MO94143.Dyadic.Correction.delta_bounds",
+        "MO94143.Dyadic.Correction.replacement",
+        "MO94143.Dyadic.Correction.first_correction",
+        "MO94143.Dyadic.Correction.sharper_error",
+        "MO94143.Dyadic.Correction.rounded_limit",
+        "MO94143.Dyadic.Correction.two_limits",
+        "MO94143.Dyadic.Correction.no_scaled_limit",
+        "MO94143.Dyadic.Correction.table_rows",
+        "MO94143.Dyadic.Correction.truncation_bounds",
+        "MO94143.Dyadic.Correction.hermite_range",
+        "MO94143.Dyadic.Correction.hermite_witnesses",
+        "MO94143.Dyadic.Correction.shared_sample",
+        "MO94143.Dyadic.Correction.poisson_model",
+        "MO94143.Dyadic.Correction.binomial_model"
+      ]
+    },
+    "paper_url": "https://github.com/yxchen-leo/dyadic-series/blob/56332c00fceec366116dbef5de02fdcb87038edc/output/pdf/DyadicSeries.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "433997af38277c0ded0e068c9149237c5d9b2ff3fc40af57252254bf3d66a0ca",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "comparison_revision": "6d84a0524a741422f195ccb4a64033b326021306",
+    "local_paper": "preprints/dyadic-series/paper.pdf",
+    "local_source": "preprints/dyadic-series/tex/main.tex",
+    "pages": 10,
+    "materials": "preprints/dyadic-series/materials.json",
+    "rights": "preprints/dyadic-series/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "df7f130ba781ba9eaeca25ae2af51d4b8d0ba944396edd81f8ff01bdfb5e5935"
+    }
+  },
+  "lean": {
+    "config": "lean/ComparatorChallenges/DyadicSeries.json",
+    "metadata": "lean/Palomar/DyadicSeries/formalization.yaml",
+    "project": "lean",
+    "support_module": "Math.Analysis.DyadicSeries.PaperChecks"
+  },
+  "summary_zh": "证明任意整数参数下的绝对收敛，给出正整数情形的最佳加法常数和严格余量。论文还分析了两个不同的渐近极值与周期修正。",
+  "coverage": "Lean 证明两个主定理、缩放极限与一阶周期修正，给出独立计数模型、双边乘积、矩估计与逐因子替换。六行数值表、173 段插值估计与两个见证点也有内核核验，另保留原有 131 段证明。"
+}

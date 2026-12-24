@@ -1,0 +1,147 @@
+\section{Primitive forms in rank at least four}\label{sec:four}
+
+By \cite[Theorem 4.1]{CY} the possible images starting in rank four
+are exactly $\V(F)+2^m\Zt$, for $F$ ternary and $m\ge0$. A primitive
+image requires $F$ primitive when $m>0$. For $m=0$ any primitive
+ternary form suffices. Thus the measures in question are precisely
+\[
+        d_m(F)=2^{-m}\#\{F(x)\bmod2^m:x\in\Zt^3\}
+\]
+for primitive $F$. We write $\mP^+,\mQ^+,\B^+$ for these measures
+as $m$ varies, using the respective block types in Section~\ref{sec:three}.
+Always $d_0=d_1=1$.
+
+Define
+\[
+ U(x)=5/8+x/4,\quad V(x)=1/2+x/4,\qquad
+ T_k=U^k(1)=5/6+1/(6\cdot4^k).
+\]
+Let $T=\{T_k:k\ge0\}$ and put
+\[
+      \A=T\cup\bigcup_{s\ge0} L^sG(T),\qquad
+      E_*=\bigcup_{s\ge0} V^sG(T).
+\]
+\begin{prop}\label{prop:four}
+One has
+\[
+ \mP^+=\A\cup E_*,\quad \B^+=\A,\quad
+ \mQ^+=\A\sqcup S(\mP^+)\sqcup R(\mQ^+),
+\]
+where the last recursion takes finite iterates only.
+The full primitive set is $D_4=\mP^+\sqcup S(\mP^+)\sqcup R(\mQ^+)$.
+\end{prop}
+
+\begin{proof}
+We reuse the changes of variables in Proposition~\ref{prop:three}.
+For $m\ge3$ the odd part is already exact. When the even part
+is divided by two or four the remaining precision is $m-1$ or
+$m-2$, respectively.
+
+Three unit lines give $d_2=1$ at precision two. When their coefficients
+agree modulo four, $d_m=U(d_{m-2})$ for $m\ge3$. Otherwise
+the form is universal. The measures obtained are $T$, even if
+we restrict to $m\ge2$.
+
+Take $x^2+u y^2+2^b v z^2$ with $u\equiv1\bmod4$. For $b=1$
+the value at precision two is one. At higher precision apply $G$
+to the three unit lines at precision $m-1$, giving $G(T)$. For
+$b\ge2$ the residues modulo four are $0,1,2$, giving $3/4=L(1)$.
+At higher precision apply $L$ and reduce $b,m$ by one. All the
+iterates are attained starting at $b=1,m\ge2$, with $u=v=1$,
+and increasing $b,m$ together. Together with the preceding paragraph
+this gives $\A$.
+
+Write $e_{b,m}$ for the result for $E+2^b v z^2$ and $x_m$ for
+$v z^2+2E$. Unit scaling of the image of $E$ has no effect. We have
+$e_{0,m}=1$ and $e_{1,2}=x_2=1$. For $m\ge3$,
+\[
+                e_{1,m}=G(x_{m-1}),\qquad x_m=W(e_{1,m-1}).
+\]
+Since $WG=U$, the two sequences range over $G(T)$ and $T$,
+respectively. For $b\ge2$, $e_{b,2}=3/4=V(1)$ and
+$e_{b,m}=V(e_{b-2,m-2})$ for $m\ge3$. The complete set is $E_*$.
+To realize the iterates start at $b=1$ and increase $b,m$ by two
+at each step. The other plane $H$ gives one. Equation~\eqref{eq:plane}
+shows that the case of two unit lines with $u\equiv3\bmod4$ adds
+nothing, since $1,3/4$ are already present. This proves the first
+assertion.
+
+For a single unit line with next exponent one, the two plane cases
+give one and the sequence $x_m$. For $x^2+2u y^2+2^b v z^2$,
+$b\ge1$, precision two gives one. At higher precision $b=1$ gives
+$W(G(T))$ by the two-unit-line case with remaining exponent one.
+Together with the initial value the set is $T$. The next exponent
+$b=2$ gives $G(T)$ and further steps apply $L$. Starting at
+$u=v=1,b=1,m\ge2$ realizes all these values by simultaneous
+increments. Hence $\B^+=\A$.
+
+Finally $x^2+2^a B$ for $a\ge2$ gives $1/2=S(1)$ at precision
+two. For $m\ge3$ divide its even part by four. When $a=2$ this
+gives $S(\mP^+)$, since the image of $E$ can again be obtained
+with two unit lines. For $a\ge3$ we obtain $R(\mQ^+)$. The three
+parts of $\mQ^+$ lie in $(1/2,1]$, $(3/8,1/2]$ and $(1/6,3/8]$.
+\end{proof}
+
+The passage to finite precision is essential. For example
+$x^2+2y^2+8zw$ represents every even element and just the odd
+elements congruent to $1,3\bmod8$. Its measure $3/4$ also occurs
+in rank three, as above. To see why no ternary form has
+this image, an unscaled plane would give all units and two unit
+lines would give a residue and its translate by four. Write the
+putative form as $ux^2+2B$. The image of $B$ modulo four must
+consist of zero and one odd residue, as is seen by letting $x$
+be odd. A plane cannot do this. A second unit line would give
+the other odd residue or two, and a line at exponent one would
+give two. Thus $2B=2v y^2+2^c w z^2$ with $c\ge3$ and $u,v,w$
+odd. Order one forces $x$ even and $y$ odd. If $c\ge4$ this
+gives at most two classes at order one, so $c=3$.
+Order two forces $x,y$ even. After division by four the odd
+residues lie in $u+\{0,2v\}+\{0,2w\}$ modulo eight, at most
+three classes. This contradicts the claimed image.
+
+\subsection{Counting the union}
+Table~\ref{tab:offset} lists the heights and the offsets
+$w=2^h(d-1/2)$ of all values other than one. At a fixed height
+equal offsets mean equal measures.
+\begin{table}[ht]
+\centering\small
+\caption{Offsets for the two starting sets.}
+\label{tab:offset}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$d$ & Range & $h$ & $w$\\
+\midrule
+$T_k$ & $k\ge1$ & $2k+1$ & $(2\cdot4^k+1)/3$\\
+$L^sG(T_0)$ & $s\ge1$ & $s+1$ & $1$\\
+$L^sG(T_k)$ & $k\ge1,\ s\ge0$ & $2k+2+s$ & $(5\cdot4^k+1)/3$\\
+$V^j(1)$ & $j\ge1$ & $2j$ & $(4^j+2)/6$\\
+$V^sG(T_k)$ & $k\ge1,\ j=k+s+1$ & $2j$ & $(4^j+2)/6+4^k$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The third row exceeds $3/4$ only for $s=0$, in which case its
+values are greater than $11/12$. The first row lies in $(5/6,7/8]$.
+These observations and the distinct offsets within each row give
+$\lceil h/2\rceil$ values of $\A$ for $h\ge2$, one for height zero
+and none for height one. In $E_*$ the heights are even. At height
+$2j>0$ there are $j$ values. All are greater than $2/3$. If
+$j\ge2$, the only element of $\A$ at that height above $5/8$
+is $G(T_{j-1})$, already in $E_*$. At height two the common value
+is $3/4$. Thus $\mP^+$ has $2j-1$ elements at height $2j>0$,
+and its odd layers are those of $\A$.
+
+Writing $a=\GF{\A}, p=\GF{\mP^+}, q=\GF{\mQ^+}$ and
+$s=\GF{S(\mP^+)}$ gives
+\[
+ a=1+\frac{t^2+2t^3-t^5}{g^2},\qquad p=a+\frac{t^4}{g^2},
+ \qquad s=t+t^2(p-1).
+\]
+In $\mQ^+$ the only heights below two occur at $1,1/2$. Their
+images under $R$ have heights three and two, respectively.
+All other heights increase by two. The two exceptions thus cancel
+in the series. Hence
+\[
+       q=(a+s)/g,\qquad
+       \GF{D_4}=p+s+t^2q=\frac{1+t-t^2+3t^4+2t^5-t^7}{g^3}.
+\]

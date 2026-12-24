@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=22mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp trace inequality for positive semidefinite matrices},
+  pdfsubject={MathOverflow 431996. Weighted resolvents and fractional matrix powers}}
+\pagestyle{empty}
+\setlength{\parskip}{4pt plus 1pt minus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{2pt}
+\emergencystretch=2em
+\newcommand{\subhead}[1]{\par\vspace{5pt}{\large\bfseries #1}\par\nobreak\vspace{1pt}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+{\raggedright\fontsize{20}{23}\selectfont\bfseries A sharp trace inequality for positive\\[1pt]
+semidefinite matrices\par}
+\vspace{5pt}
+Cheng and Liu proved the sharp bound in \href{https://arxiv.org/pdf/2610.39598\#page=4}{\emph{Sharp Tilting Inequalities}},
+Proposition~5 (29 October 2026). Take their matrices to be \(X^{1+s},Y^{1+s}\) and
+\(\alpha=1/(1+s)\) on the range of \(C\). We give an independent resolvent proof
+and characterize equality, including singular inputs.
+
+\subhead{Theorem}
+For arbitrary finite complex positive semidefinite matrices \(A,B,C\) of the same size with \(A+B=I\), let \(X=CAC,\ Y=CBC\). If \(0<s<1\), then
+\[
+ \operatorname{tr} X^{1+s}B\le
+ \kappa_s\operatorname{tr}XY^s,\qquad \kappa_s=s^s(1-s)^{1-s}.
+ \tag{1}
+\]
+The coefficient is optimal in every positive dimension. Equality holds exactly when \(X,Y\) commute and every common eigenvalue pair \((x,y)\) satisfies \(xy=0\) or \(sy=(1-s)x\).
+We use the positive constant
+\[
+ c_s=\left(\int_0^\infty \frac{u^{s-1}}{1+u}\,du\right)^{-1}.
+\]
+For every \(P>0\), substitution and integration by parts on its eigenvalues give
+\[
+ c_s\int_0^\infty u^{s-1}(P+uI)^{-1}\,du=P^{s-1},\qquad
+ c_s\int_0^\infty u^s(P+uI)^{-2}\,du=sP^{s-1}.
+ \tag{2}
+\]
+
+\subhead{1. A weighted resolvent inequality}
+For positive definite \(X,P\), write
+\[
+ K=X^{-1/2}P X^{-1/2},\qquad Z=X^{s/2},\qquad R=(K+uI)^{-1}.
+\]
+Our main estimate is
+\[
+ \boxed{\displaystyle
+ c_s\int_0^\infty u^s\operatorname{tr}(ZRZR)\,du
+ \ \ge\ s\operatorname{tr}(XP^{s-1}).}
+ \tag{3}
+\]
+
+Work in an eigenbasis of \(X\), with eigenvalues \(x_i>0\). For a real cutoff \(t>0\), let
+\[
+ M_t=\operatorname{diag}(\min(x_i,t)),\qquad
+ E_t=X^{-1}M_t,\qquad R_t=(K+uE_t)^{-1},
+ \]
+and define a scalar function by
+\[
+ g(t)=c_s\int_0^\infty u^{s-1}\operatorname{tr}(M_t^s R_t)\,du .
+\]
+For \(t\ge\max_i x_i\), this equals \(\operatorname{tr}X^s K^{s-1}\) by (2). For \(t\le\min_i x_i\), we have
+\[
+ R_t=X^{1/2}(P+utI)^{-1}X^{1/2},\qquad
+ g(t)=\operatorname{tr}(XP^{s-1}),
+\]
+where the second identity follows by substituting \(ut\) for \(u\) in (2). Our aim is to bound the increase of \(g\) between these endpoints from below. The bound will exactly compensate for replacing \(\operatorname{tr}(X^sR^2)\) by \(\operatorname{tr}(ZRZR)\).
+
+
+\newpage
+\subhead{Proof of the resolvent inequality}
+Take \(t\) distinct from all the eigenvalues. Put \(H_t=\{i:x_i>t\}\) and \(m_j=\min(x_j,t)\). Differentiate under the integral, using
+\(\partial_t R_t=-u R_t E_t'R_t\). Integrating the first term by parts in \(u\) uses
+\[
+ s\int_0^\infty u^{s-1}(R_t)_{ii}\,du
+ =\int_0^\infty u^s \sum_j \frac{m_j}{x_j}|(R_t)_{ij}|^2\,du .
+\]
+Thus
+\[
+ g'(t)=c_s\int_0^\infty u^s
+ \sum_{i\in H_t,\ j}\left(t^{s-1}\frac{m_j}{x_j}
+                 -\frac{m_j^s}{x_i}\right)|(R_t)_{ij}|^2\,du .
+\]
+The terms with both indices in \(H_t\) cancel in pairs, since the coefficient there is \(t^s(1/x_j-1/x_i)\). This yields the nonnegative formula
+\[
+ g'(t)=c_s\int_0^\infty u^s
+ \sum_{x_i>t\ge x_j}
+ \left(t^{s-1}-\frac{x_j^s}{x_i}\right)|(R_t)_{ij}|^2\,du .
+ \tag{4}
+\]
+These calculations hold on each of the finitely many intervals of smoothness. Between the two extreme eigenvalues, \(E_t\) is uniformly positive definite, hence \(R_t=O((1+u)^{-1})\) and \(\partial_t R_t=O(u(1+u)^{-2})\) uniformly. This justifies differentiation, continuity at the breakpoints and the vanishing boundary terms.
+
+For fixed \(u>0\), set \(L_t=I-E_t\) and \(h_j(t)=((R_t-R)/u)_{jj}\). The resolvent identities imply
+\[
+ R L_t R\ \preceq\ (R_t-R)/u\ \preceq\ R_t L_t R_t .
+ \tag{5}
+\]
+Indeed, the two positive remainders are \(uR L_t R_t L_t R\) and \(uR_t L_t R L_t R_t\), respectively. Also
+\[
+ h_j'(t)=-\sum_{x_i>t}\frac{|(R_t)_{ij}|^2}{x_i}.
+\]
+For \(t\ge x_j\) the sum in (4) with second index \(j\) is therefore
+\[
+ t^{s-1}(R_t L_t R_t)_{jj}-(t^s-x_j^s)h_j'(t)
+ \ \ge\ t^{s-1}h_j(t)-(t^s-x_j^s)h_j'(t).
+\]
+Integrate this inequality from \(x_j\) to \(\max_i x_i\). The boundary term at the lower endpoint vanishes because \(t^s-x_j^s=0\), and at the upper endpoint because \(R_t=R\). Using (5) once more, the result is bounded below by
+\[
+ (1+s)\int_{x_j}^{\max_i x_i} t^{s-1}h_j(t)\,dt
+ \ \ge\ \frac1s\sum_{x_i>x_j}|R_{ij}|^2
+ \left[x_i^s-(1+s)x_j^s+s\,\frac{x_j^{s+1}}{x_i}\right].
+ \tag{6}
+\]
+Here we used \((L_t)_{ii}=(1-t/x_i)_+\) and integrated the scalar function exactly.
+
+The bracket in (6) is at least \((x_i^{s/2}-x_j^{s/2})^2\). For \(r=x_i/x_j\ge1\) this reduces to
+\(2(r^{s/2}-1)\ge s(1-r^{-1})\), which follows from \(e^z\ge1+z\) and \(\log r\ge1-1/r\).
+The nonnegativity in (4) permits Tonelli's theorem. Integrating (4) over \(t\), using (6) and summing over \(j\), gives
+\[
+ \operatorname{tr}X^s K^{s-1}-\operatorname{tr}XP^{s-1}
+ \ge\frac{c_s}{s}\int_0^\infty u^s
+        \sum_{x_i>x_j}(x_i^{s/2}-x_j^{s/2})^2|R_{ij}|^2\,du.
+\]
+The sum over unordered pairs is exactly \(\operatorname{tr}(X^sR^2)-\operatorname{tr}(ZRZR)\). Apply (2) to the first trace and cancel it from both sides. This proves (3).
+
+
+\newpage
+\subhead{2. Reduction to a positive mixture of scalar resolvents}
+First assume \(X>0,\ Y\ge0\), and put \(W=X^{1+s/2}\). For \(r\ge0\) write \(S_r=X+rY\) and
+\[
+ h(r)=\int_0^\infty
+   \operatorname{tr}\big[W(S_r+wI)^{-1}W(S_r+wI)^{-1}\big]\,dw .
+ \tag{7}
+\]
+In a basis diagonalizing \(S_r\), each \(|W_{ij}|^2\) is multiplied by
+\[
+ \int_0^\infty\frac{dw}{(a+w)(b+w)}
+ =\int_0^1\frac{d\theta}{\theta a+(1-\theta)b}
+ =\frac{\log a-\log b}{a-b}
+ \le\frac1{\sqrt{ab}},
+ \tag{8}
+\]
+where \(a,b>0\) are the two eigenvalues. At \(a=b\) take the continuous value \(1/a\). The last inequality is strict for \(a\ne b\), by \(\sinh z>z\) for \(z>0\).
+We have \(h(0)=\operatorname{tr} X^{1+s}\). With \(D=(X+Y)^{-1/2}\),
+\[
+ h(1)\le \operatorname{tr}(WDWD)\le\operatorname{tr}(X^{1+s}DXD).
+ \tag{9}
+\]
+For the second inequality, use the eigenbasis of \(X\) and the identity
+\[
+ \operatorname{tr}(X^{1+s}DXD)-\operatorname{tr}(WDWD)
+ =\frac12\sum_{i,j} x_i x_j(x_i^{s/2}-x_j^{s/2})^2 |D_{ij}|^2 .
+\]
+
+For a fixed \(\theta\in[0,1]\) define a positive self-adjoint linear operator on the Hilbert space of matrices, with \(\langle U,V\rangle=\operatorname{tr}(U^*V)\), by
+\[
+ \mathcal L_\theta(P)U=\theta P U+(1-\theta)U P .
+\]
+Equation (8) rewrites (7) as
+\[
+ h(r)=\int_0^1\left\langle W,
+    (\mathcal L_\theta(X)+r\mathcal L_\theta(Y))^{-1} W\right\rangle d\theta .
+\]
+For each \(\theta\), put \(E=\mathcal L_\theta(X)>0\) and \(F=\mathcal L_\theta(Y)\ge0\). Diagonalize \(E^{-1/2}F E^{-1/2}\). The integrand is a nonnegative linear combination of functions \((1+r\lambda)^{-1}\), \(\lambda\ge0\), with coefficients independent of \(r\). In fact, writing \(U_j\) for an orthonormal eigenbasis of this operator and \(\lambda_j\) for its eigenvalues, the integrand is
+\[
+ \sum_j\frac{|\langle U_j,E^{-1/2}W\rangle|^2}{1+r\lambda_j}.
+\]
+
+For each such function,
+\[
+ \frac{\lambda}{1+\lambda}
+ \le\kappa_s\lambda^s
+ =\kappa_s c_s\int_0^\infty r^{-1-s}
+          \left(1-\frac1{1+r\lambda}\right)\,dr .
+\]
+The maximum of \(\lambda^{1-s}/(1+\lambda)\) is \(\kappa_s\) at \((1-s)/s\). The integral follows by substitution, with both sides zero if \(\lambda=0\). Adding the estimates and using Tonelli on the nonnegative differences gives
+\[
+ h(0)-h(1)\le\kappa_s c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr .
+ \tag{10}
+\]
+
+
+\newpage
+\subhead{3. Evaluation of the moment bound}
+In (7), the difference of the two integrands defining \(h(0)-h(r)\) is nonnegative. Indeed, the inverse decreases in the positive semidefinite order, and \(0\le U\le V\) implies \(\operatorname{tr}U^2\le\operatorname{tr}V^2\). Apply this to the inverses sandwiched by \(W^{1/2}\).
+
+Use \(w=rv\) in both terms, and set
+\[
+ K_v=X^{-1/2}(Y+vI)X^{-1/2},\qquad K_v^0=v X^{-1}.
+\]
+Writing \(F_r(K)=\operatorname{tr}[Z(I+rK)^{-1} Z(I+rK)^{-1}]\) with \(Z=X^{s/2}\), we get
+\[
+ c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr
+ =\int_0^\infty c_s\int_0^\infty r^{-s}
+       [F_r(K_v^0)-F_r(K_v)]\,dr\,dv .
+\]
+Nonnegativity justifies the order of integration. For fixed \(v>0\) both inner terms are integrable separately. Substituting \(u=1/r\) in each gives precisely the integral in (3). The first one equals \(s v^{s-1}\operatorname{tr}X\) by (2), since \(K_v^0\) commutes with \(X\). The second one is at least \(s\operatorname{tr}X(Y+vI)^{s-1}\) by (3). Consequently
+\[
+ c_s\int_0^\infty r^{-1-s}(h(0)-h(r))\,dr
+ \le s\int_0^\infty
+  \operatorname{tr}\big[X(v^{s-1}I-(Y+vI)^{s-1})\big]\,dv
+ =\operatorname{tr}XY^s.
+ \tag{11}
+\]
+The last equality follows by integrating on the eigenvalues \(y\ge0\) of \(Y\) up to \(M\) and sending \(M\) to infinity, since \(M^s-(M+y)^s\to0\).
+
+Finally \(B=DYD=I-DXD\) when \(C>0\). Thus (9)--(11) give
+\[
+ \begin{aligned}
+ \operatorname{tr}(X^{1+s} B)
+ &=h(0)-\operatorname{tr}(X^{1+s}DXD)\\
+ &\le h(0)-h(1)
+ \le \kappa_s\operatorname{tr}(XY^s).
+ \end{aligned}
+\]
+
+\subhead{4. Singular inputs and equality}
+On the range of \(C\) one has \(X+Y>0\), and compressing \(A,B,C\) to that range leaves both traces unchanged. Indeed, with respect to \(\operatorname{ran}C\oplus\ker C\), only the first diagonal block of \(B\) can contribute to the left trace, and \(X,Y\) vanish on the second block. If \(C=0\) everything vanishes. For \(X\) singular on that range apply the preceding proof to \(X+\varepsilon I\) and \(Y\), taking \(D_\varepsilon=(X+\varepsilon I+Y)^{-1/2}\) and \(B_\varepsilon=D_\varepsilon Y D_\varepsilon\). Pass to the limit as \(\varepsilon\downarrow0\) by continuity. In particular \(h(1)\) is continuous here by (7) and a uniform integrable bound proportional to \((\lambda_{\min}(X+Y)+w)^{-2}\).
+
+If \(X\) and \(Y\) do not commute, neither do \(X^{1+s/2}\) and \(X+Y\), by injectivity of the scalar power on \([0,\infty)\). Thus the first inequality in (9) is strict, including after the limiting step. If \(X,Y\) commute, diagonalize them simultaneously on the range of \(C\). For \(x,y>0\), the ratio of the two summands before multiplying by \(\kappa_s\) is \((y/x)^{1-s}/(1+y/x)\), and either zero eigenvalue gives zero on both sides. This proves the stated equality criterion. The choice \(A=sI,\ B=(1-s)I,\ C=I\) proves optimality.\hfill $\square$
+\par\vspace{5pt}\hrule\vspace{5pt}
+{\small\textbf{Sources.}
+gondolf, \href{https://mathoverflow.net/questions/431996/a-matrix-inequality}{\emph{A matrix inequality}}, MathOverflow 431996, 8 October 2022.
+The displayed question has coefficient one.
+\href{https://mathoverflow.net/questions/431996/a-matrix-inequality\#comment1112021_431996}{Joseph Van Name's comment 1112021} proposes the optimal coefficient in (1).\par}
+\end{document}

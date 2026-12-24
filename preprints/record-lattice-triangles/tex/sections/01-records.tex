@@ -1,0 +1,92 @@
+\section{The two record conjectures}\label{sec:records}
+
+We take the grid to have $n$ unit intervals on each side, hence
+$n+1$ possible coordinates. A triangle is nondegenerate and unlabelled,
+and congruence allows reflection. Put $T(0)=0$. For $n\ge1$ let $T(n)$
+be the number of congruence classes having a representative with vertices
+in $\Z^2\cap[0,n]^2$ and area $n$. Write
+\[
+  r_1<r_2<\cdots
+  \quad\text{for the indices }n\ge0
+  \text{ such that } T(j)<T(n)\text{ for all }0\le j<n .
+\]
+Thus $r_1=0$. These are the conventions of OEIS A372915 and
+A372916 \cite{huberT,huberR}. Huber conjectured that only one record
+index is coprime to six and that all but an explicit initial segment
+are divisible by six. We prove both assertions.
+
+\begin{thm}\label{thm:records}
+The sequence of records is infinite. We have
+$\gcd(r_k,6)=1$ exactly when $k=5$, in which case $r_5=5$.
+For every $k\ge33$ we have $6\mid r_k$.
+\end{thm}
+
+The first 32 record indices end with $r_{32}=105$, which is divisible
+by three but not by two. In the reduction by para1lel \cite{reduction}
+one computes the counts through $105$ and then seeks, for each
+$n\ge106$ with $6\nmid n$, an earlier multiple $m$ of six with
+$T(m)\ge T(n)$. We prove the following strict inequality.
+
+\begin{thm}\label{thm:compare}
+If $n\ge106$ and $6\nmid n$, there is a positive multiple $m$ of six
+with $m<n$ and $T(m)>T(n)$.
+\end{thm}
+
+We also prove Theorems~\ref{thm:records} and~\ref{thm:compare} in Lean.
+The count depends on which rotations of a given integral triangle
+are again integral. A concrete comparison is
+\[
+  T(312)=77\,845,\qquad T(315)=77\,727 .
+\]
+Counting embeddings up to the symmetries of the square alone would
+overcount some shapes. We first mark a direction in the lattice generated
+by the sides, then identify embeddings under all rotations. The
+description of rational rotations by Gaussian integers is classical
+\cite[Section~2]{loquias}. The additional restriction here is that at least one
+embedding must fit in a prescribed box.
+
+To compare two nearby indices we separate the growth in $n$ from
+the arithmetic of $2n$. We prove that
+\[
+  2T(n)=\frac{n^2}{\zeta(2)}W(2n)+O(n^{4/3}\log(2n)).
+\]
+The factor $W(d)$ depends on the prime powers dividing $d$. At primes
+$p\equiv1\pmod4$ it involves the areas of unions of rotated squares.
+Bounding these areas separately would lose too much in a comparison
+such as that of $312$ with $315$. Instead we show that for a prime $p$
+and a positive integer $d$,
+\[
+ 1\le \frac{W(dp)}{W(d)}
+ \le \frac{\sum_{k\mid dp}1/k}{\sum_{k\mid d}1/k}.
+\]
+For $p=2,3$ we have equality on the right. For large $n$ with $6\nmid n$, we can therefore replace a divisor
+of $n$ by a slightly smaller integer divisible by the missing factors
+of six and still increase the main term.
+
+We also study the divisors common to large record indices.
+By Theorem~\ref{thm:growing}, for each $0<\theta<2/3$ every sufficiently
+large record index $n$ is divisible by all the integers from $1$ to
+$\floor{(\log n)^\theta}$. This argument is independent of the finite
+calculations for Theorem~\ref{thm:records}.
+
+\noindent\textbf{Organization.}
+In Sections~\ref{sec:directions} and~\ref{sec:rotations} we count the
+triangles by their longest sides and identify the integral embeddings
+related by rotations. In Section~\ref{sec:estimate} we estimate the
+number of marked directions and deduce the estimate for $2T(n)$.
+We use the change in $W$ and a finite divisor calculation in
+Section~\ref{sec:comparison} to prove Theorem~\ref{thm:compare} for
+$n\ge5\,000\,000$. In Section~\ref{sec:finite} we treat the remaining
+indices by an integer sieve and direct counts, and prove
+Theorem~\ref{thm:records}. Section~\ref{sec:growing} concerns divisibility
+by growing integers. In Section~\ref{sec:verification} we describe
+the separate checks of the calculations and the scope of the Lean proofs.
+
+\noindent\textbf{Conventions and notation.}
+We write $|v|$ for Euclidean length and $\boxn{v}$ for the maximum
+of the absolute coordinates. We put $D=2n$. For any positive integer
+$d$, let $S(d)$ be its largest divisor supported on the primes
+$p\equiv1\pmod4$, which we call split primes, and put $d_0=d/S(d)$.
+All divisors in sums are positive. We write
+$\sigma_j(d)=\sum_{k\mid d}k^j$, $\tau(d)=\sigma_0(d)$ and $\nu_p(d)$
+for the exponent of $p$ in $d$. All logarithms are natural.

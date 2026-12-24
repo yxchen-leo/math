@@ -1,0 +1,335 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Maxwell 多项式界 · 平衡点研究",
+      "bytes": 4947,
+      "sha256": "c8872ac1e6becfc31b43eb5d31534ceb9250c0f897bbcf542a56a41cb002b479"
+    },
+    {
+      "file": "02.md",
+      "title": "一批弱荷瞄准既有平衡点的线性增量界",
+      "bytes": 14447,
+      "sha256": "016f89602074f7a2afcff471cf9bbc1d1d77a9f5b413df3a433e825ae5c91033"
+    },
+    {
+      "file": "03.md",
+      "title": "一批新电荷同时分裂多个中心；什么情况下多轮增长有上界",
+      "bytes": 41234,
+      "sha256": "5d3b14b048dc3c0ee5c1528e33fd640f53e4240099da4b5468ba5c3b80b6a181"
+    },
+    {
+      "file": "04.md",
+      "title": "一枚弱荷使全空间非退化平衡点净增二次数量",
+      "bytes": 10584,
+      "sha256": "91a5100654f7e534bd620470fc65be92438ab7ef0811c9a8bfe7d2651120aa01"
+    },
+    {
+      "file": "05.md",
+      "title": "一般一参数扰动下，重复奇方向的实分裂只有二次上界",
+      "bytes": 6397,
+      "sha256": "eff638c32224ef94a4bd3fbde44c26605e3522181ed66de5805abdfe1c2c3c01"
+    },
+    {
+      "file": "06.md",
+      "title": "三个固定正电荷的任意短拓扑条",
+      "bytes": 6980,
+      "sha256": "10a29a4371443f6043fb7f37a2c7df0a45af3a32394dde9e3bdb9cfc618c5b5d"
+    },
+    {
+      "file": "07.md",
+      "title": "三维电场抵消后的相对倍增与全空间计数",
+      "bytes": 13780,
+      "sha256": "00c9a96793b0c012926af8f2d1a3e9fa027f4cf37f4cb108cfe3e7c5cdf0e0eb"
+    },
+    {
+      "file": "08.md",
+      "title": "Maxwell 多项式界　空间中可彼此分辨的平衡点",
+      "bytes": 3568,
+      "sha256": "6eb752b7be65e3e2e3c30db6ac7a13009f8b869a4a29f4fa251276172e01de7a"
+    },
+    {
+      "file": "09.md",
+      "title": "固定两条射线上的电荷：同一奇方向反复出现时的精确局部重数与实分裂",
+      "bytes": 15682,
+      "sha256": "cd726f4a3828c95a3bc83f33d8439a386f6078db05ee139fde085b8d4e1373d5"
+    },
+    {
+      "file": "10.md",
+      "title": "交替正多边形单荷离面后的三维全空间精确计数",
+      "bytes": 5260,
+      "sha256": "4f75df3565ad94a04323ac5d5ebc48925b20577596a36bd8a090a60cbfab4d46"
+    },
+    {
+      "file": "11.md",
+      "title": "任删一枚都损失三次数量平衡点的反例",
+      "bytes": 7039,
+      "sha256": "815d79251224411debb0bb1521db5e64863d743a02a209a9fff7ff7ce1b85e90"
+    },
+    {
+      "file": "12.md",
+      "title": "从共线配置到任意三维目标：只计一条展平路径上的平衡点出生事件",
+      "bytes": 7009,
+      "sha256": "38e0a60c82adaf791d9f699337ebcbf3fd1e6541740d8e6e12cc487d11251855"
+    },
+    {
+      "file": "13.md",
+      "title": "任意临界直线与临界圆的消因子及六根分裂界",
+      "bytes": 10453,
+      "sha256": "da7f4cc3b418b4a14a9339109014ece9400d1c03e3b9fa533b9359f9b26bf118"
+    },
+    {
+      "file": "14.md",
+      "title": "任意固定电量下按相对曲率的确定性二次计数",
+      "bytes": 7023,
+      "sha256": "2753fe1b244a1c08e1f756a520b95666addddc87baaf9a0142ad6f0c3decec4f"
+    },
+    {
+      "file": "15.md",
+      "title": "三维库仑平衡点沿奇异方向的精确递归",
+      "bytes": 11286,
+      "sha256": "b90036922ac548ad8918dd0ef8b8b646802e5033c179d5327f7ecfa7195c72d6"
+    },
+    {
+      "file": "16.md",
+      "title": "全配置的临界圆总数及横向高阶分裂",
+      "bytes": 11585,
+      "sha256": "6002526546e80c746ae8b310e7218a8648bd346ee3e78a3ac0098836526f1ae9"
+    },
+    {
+      "file": "17.md",
+      "title": "共线配置横向移动一个电荷后的全空间计数",
+      "bytes": 12224,
+      "sha256": "008058e1a8fc8111fdc5b39577a658298b44b8831d05644a7ce813beead4815f"
+    },
+    {
+      "file": "18.md",
+      "title": "共轴多圈共享弱电荷的同时分裂与任意强度层次上界",
+      "bytes": 24927,
+      "sha256": "7b9a43b4529fcdf67fff70a476a51785f13b6cd15a905fac1be4100e5644b559"
+    },
+    {
+      "file": "19.md",
+      "title": "Maxwell 平衡点　电荷簇收缩时的全空间精确计数",
+      "bytes": 13257,
+      "sha256": "d3ed05ee8ceac3f4dfa84fd2dc8f8bc463ca471c25aa8aeaae4cc9be4475f122"
+    },
+    {
+      "file": "20.md",
+      "title": "同一奇方向可以无限次消去低阶项，何时仍可直接数实根",
+      "bytes": 5991,
+      "sha256": "3c1e52444aecc75f430b8fddaf594bf6e868297714faf13b145b6c4966f2aba0"
+    },
+    {
+      "file": "21.md",
+      "title": "可任意深的多尺度电荷树：中性簇、矩抵消与总交数界",
+      "bytes": 10305,
+      "sha256": "fc20191d7bdd06a406a646902d01a4d063a69db6ca3364fbb44c12f07a638d7e"
+    },
+    {
+      "file": "22.md",
+      "title": "可删性反例所需的三次下界核验",
+      "bytes": 6968,
+      "sha256": "bff0514f7dda061bf9555e11ff0f76e88dfca3d3999c03facb210a54a0730280"
+    },
+    {
+      "file": "23.md",
+      "title": "三维库仑势中，单个秩二平衡点可以分裂出二次量级的实平衡点",
+      "bytes": 5953,
+      "sha256": "7eaab1a1f63d5aa49fcaa7ba343a8ff280b7cb894bcc46c03d085bd8881585f8"
+    },
+    {
+      "file": "24.md",
+      "title": "同一收缩电荷团的有效多极与多圆分裂上界",
+      "bytes": 8016,
+      "sha256": "e5b26c330d99d76220a8d770f21fb911173ccf3ddc20c4625c73a45d61ce39ca"
+    },
+    {
+      "file": "25.md",
+      "title": "同时删除一枚或多枚电荷的精确计数反例",
+      "bytes": 7944,
+      "sha256": "69b48abdb6806d49e70fa210652bf247af41e6fe3b6a253b2f7007b4c1ff78d3"
+    },
+    {
+      "file": "26.md",
+      "title": "四个共面电荷的离面平衡点",
+      "bytes": 2862,
+      "sha256": "a47db93f9c76c1a96c60e88a4dcdd9556ee43b19fe402ed8fe9aa5882a673a01"
+    },
+    {
+      "file": "27.md",
+      "title": "固定正电荷展平路径的双向折叠与抵消",
+      "bytes": 20276,
+      "sha256": "1198a78890f0ce1bb2f432219d9c9d6566ee2b5d425a272a7ada86d3bc61430d"
+    },
+    {
+      "file": "28.md",
+      "title": "固定符号电荷在均匀相对扰动下的全路径折叠界",
+      "bytes": 8602,
+      "sha256": "8e63451d0d36cb14e3f831ce398f3c6e745f2fd51640c78e3201b481b58b93fc"
+    },
+    {
+      "file": "29.md",
+      "title": "固定符号的净折叠数与电势区间长度",
+      "bytes": 9220,
+      "sha256": "7275c21e82ef1afba45faca581574367c455855ed296e4dfebc292bbb0982994"
+    },
+    {
+      "file": "30.md",
+      "title": "固定符号的均匀电量扰动与净折叠数",
+      "bytes": 9899,
+      "sha256": "f86d1038807a8011c5e7ca5c9d033f5cd0c2d40ad7dfdccfd90ab8b4d714dd63"
+    },
+    {
+      "file": "31.md",
+      "title": "固定配置中接近普通折叠的平衡点计数",
+      "bytes": 21059,
+      "sha256": "264bc65d9ee0da897078409c9dcff2c44560a4da24c31c41814323e36b50c457"
+    },
+    {
+      "file": "32.md",
+      "title": "Maxwell 电势的两个计数结果",
+      "bytes": 7659,
+      "sha256": "76c8f5cc7dad388a50d998b86e17ba91966398f1850b656d673fd27b0f61a0b7"
+    },
+    {
+      "file": "33.md",
+      "title": "整个 Hessian 变小时的全空间计数",
+      "bytes": 8524,
+      "sha256": "9c204277cb325f08f91a8448ba10a6ef8fd97cf8fe349d8f670c01aa8b35be43"
+    },
+    {
+      "file": "34.md",
+      "title": "平方净增构造中逐类删荷的全空间计数",
+      "bytes": 8977,
+      "sha256": "f624b0a15b7303548580ce3bd14b7641e315ea2b3c579e17c090e0567ab0960d"
+    },
+    {
+      "file": "35.md",
+      "title": "整条轴上 Hessian 恒零时的勒让德分裂与无穷远排除",
+      "bytes": 14004,
+      "sha256": "18d8cc5901d2713ed09c13188516018851be092b526136a9ed53f833b3753c86"
+    },
+    {
+      "file": "36.md",
+      "title": "Maxwell 平衡点　在解析配置族中同时计算所有逃向无穷的根",
+      "bytes": 6771,
+      "sha256": "0862bdce3f03ea497575a736fbd7e8ce019817be1ede42ae6aeab225b17f5c67"
+    },
+    {
+      "file": "37.md",
+      "title": "有限个距离幂乘积的消因子与复增长",
+      "bytes": 11169,
+      "sha256": "760a315ba3b49928845882fad75f4c36d3ef40efe11af34567a19f5aa0237452"
+    },
+    {
+      "file": "38.md",
+      "title": "核直线上势恒零时，横向移动仍能产生孤立平衡点",
+      "bytes": 4303,
+      "sha256": "52c79f086e804baca43ff6f0dca5c741f7b5d950eea96e97e0a9eb3059fa6665"
+    },
+    {
+      "file": "39.md",
+      "title": "横向可逆时任意有限阶的全空间计数",
+      "bytes": 8898,
+      "sha256": "3a005b2d6e02e19353ae094c0ef72fcf86ebdbddd3eb2fce714ce3d0049363af"
+    },
+    {
+      "file": "40.md",
+      "title": "正负荷分居正交两轴的精确线性极值",
+      "bytes": 6793,
+      "sha256": "0dec467ddaa28450f9ebcf641c1e316f1459c705e25391848b65a70709a2ee32"
+    },
+    {
+      "file": "41.md",
+      "title": "球面扫掠可见的平衡点与分支合并上界",
+      "bytes": 8986,
+      "sha256": "35c45242a6e868e63a2e780c36ef7d769479bb5e4b05f213b790d91bf40f9a68"
+    },
+    {
+      "file": "42.md",
+      "title": "相对电势误差下可传递的一维条数",
+      "bytes": 4839,
+      "sha256": "c5a5fe850cfedb0fb351ee6827ca0a644288d88d620277bda1a3ceca6f17fa58"
+    },
+    {
+      "file": "43.md",
+      "title": "空间临界曲线的公共因子与分裂数",
+      "bytes": 20051,
+      "sha256": "cb554496b86bf2417f40a9c262b7e83d8f14a3e9442717b08fdf85f0c7d2bf49"
+    },
+    {
+      "file": "44.md",
+      "title": "Maxwell 平衡点的两种计数",
+      "bytes": 5439,
+      "sha256": "0ba8ee8128510c0b1cf63dfda4ffc246943989ad34e7d34af162b6b974ce5bfc"
+    },
+    {
+      "file": "45.md",
+      "title": "Maxwell 多项式界　为什么符号平均难以控制指定的正负号",
+      "bytes": 5357,
+      "sha256": "9d8e0d022c7232ecffb34d006e6453cd9a29af9efc5a06384de3a1cc894ab6d6"
+    },
+    {
+      "file": "46.md",
+      "title": "线段合并与保偶极矩合并均可损失三次数量",
+      "bytes": 17154,
+      "sha256": "49ae37e84ca828d0d0fef431e09792345573545cea5928a23ca47200c1553f60"
+    },
+    {
+      "file": "47.md",
+      "title": "Maxwell 多项式界　一个退化平衡点附近最多能分裂出多少点",
+      "bytes": 5804,
+      "sha256": "635f5304253c71a96d68b58b2ca7370164856984e135546447bfd8f0c02b0fc5"
+    },
+    {
+      "file": "48.md",
+      "title": "逐根自选多项式消元行的全空间计数",
+      "bytes": 11435,
+      "sha256": "6d28c1ba6aca5c67b2e3881d8bcf4573dad492aaba3d317dc68e54a640edea6e"
+    },
+    {
+      "file": "49.md",
+      "title": "随空间位置变化的多项式消元行",
+      "bytes": 10444,
+      "sha256": "23234cf1eb3cf12fe163c8f14afcc3bfc359992b121b7f9977aff2be5a246d1b"
+    }
+  ],
+  "index": "925491c70ce0df2fe3ed53e46c0bad35280a88520050e86ba5f82627637cca2a",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "8f75150143280ff4a5fbbfd1c11bd6b9f35d490e0f4914841b980ecea6a77a9c",
+    "lean": 10,
+    "module_headers": 0,
+    "bytes": 16810,
+    "imports": [
+      "FormalConjectures.Arxiv.«2607.27197».MaxwellConjecture"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "31aead2d47dd3a4afe1140337947f357d0fc4336730dbab51f7df60fac113b63",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "MaxwellCircleBudget.lean": "7fddc922e1171937dd48ef53465cfcb5cd55deddc8ff15fc1d6a1da8d38c76f2",
+      "MaxwellDeletionTransfer.lean": "5f8484598e6e34e9bc49f793662c0ae9e031c3237431f2686dd1fe773160ad40",
+      "MaxwellFoldMarker.lean": "65dd7a6ab6a712c97ff174da44e4b18dc867d255c292dd25f5edbc49a1c8cfea",
+      "MaxwellForce.lean": "5be6f896bab2067c43b5be9730da6ac8418e3bd20e566f966024e6cd3c6d08d4",
+      "MaxwellMergeMoments.lean": "32a2a1c3e0ca0337508d77eaa1bf8d7d51b2f0c1208d645fe7be1af3208999e2",
+      "MaxwellNearest.lean": "32d84dde4f47b5f37145928439a6a26ed4e13ea3e968c53ee45d9d5eee65a244",
+      "MaxwellSignedAxes.lean": "6e75b56480a2210a0aa108d15c2a0f9b95d95686bb37d06cb32aa7946f781a80",
+      "MaxwellSplitSecular.lean": "aba994ff71df50703f897c2c2bc84da4eec65b0e7070aab05f8b9ceefb3f4ab1",
+      "MaxwellTwo.lean": "41d1448fdc857164e3e4bc97aa052132e25744d7f00d5d652bad64c164248491",
+      "MaxwellVariance.lean": "00af4a82a838d8f49450c46606819df146bd99d108fd1219c2ef8bacb1d2102f",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "核验两射线的局部代数.py": "7bde3032b3c06e3aecc93fa612f2f319a5c09ff2e639fdf5c0eae240543f1e87"
+    },
+    "packed": {}
+  },
+  "guide": "a62a64afc354db2968f8828620e43e5d198448e30b73d6728151b938e66c0c33"
+}

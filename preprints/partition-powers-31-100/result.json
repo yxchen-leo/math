@@ -1,0 +1,27 @@
+{
+  "slug": "partition-powers-31-100",
+  "title": "Partitions that are not perfect powers",
+  "short_title": "Partitions that are not perfect powers",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For every integer n from 31 to 100, the partition number p(n) is never a natural number raised to an integer exponent at least two.",
+  "summary_zh": "证明对每个 31 ≤ n ≤ 100 的整数 n，分拆数 p(n) 不等于任意自然数底、至少二次的幂。",
+  "coverage": "有限区间内底和指数的量词完整。此前已有更大范围的数值检验，全域问题另行保留。",
+  "references": {
+    "problem": "MO 315828",
+    "pull_requests": [
+      350086
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Combinatorics.PackedPartitions"
+  ],
+  "source": {
+    "local_paper": "preprints/partition-powers-31-100/notes/01.md",
+    "materials": "preprints/partition-powers-31-100/materials.json"
+  }
+}

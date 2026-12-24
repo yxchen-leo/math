@@ -1,0 +1,24 @@
+{
+  "challenge_module": "ComparatorChallenges.PermutationAvoidance",
+  "solution_module": "Math.Combinatorics.PermutationAvoidance.Main",
+  "theorem_names": [
+    "PermutationAvoidanceClaim.no_recurrence",
+    "PermutationAvoidanceClaim.no_polynomial_rhs",
+    "PermutationAvoidanceClaim.not_d_finite",
+    "PermutationAvoidanceClaim.no_field_recurrence",
+    "PermutationAvoidanceClaim.original",
+    "PermutationAvoidanceClaim.dfinite_iff",
+    "PermutationAvoidanceClaim.eventual_iff",
+    "PermutationAvoidanceClaim.polynomial_rhs",
+    "PermutationAvoidanceClaim.complement",
+    "PermutationAvoidanceClaim.quadratic_mod_two",
+    "PermutationAvoidanceClaim.quadratic",
+    "PermutationAvoidanceClaim.hankel"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

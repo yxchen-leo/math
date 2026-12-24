@@ -1,0 +1,17 @@
+{
+  "local": {
+    "derivative_tests": 386,
+    "tail_intervals": 37,
+    "tail_slack_millionths": 75705
+  },
+  "gaussian_millionths": 986056,
+  "total_millionths": 999434,
+  "grid": {
+    "nodes": 25088,
+    "millionths": 979879,
+    "first_peak": [
+      1004,
+      0
+    ]
+  }
+}

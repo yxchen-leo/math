@@ -1,0 +1,387 @@
+{
+  "brute_force": [
+    {
+      "n": 1,
+      "J": 0,
+      "vectors": 6,
+      "feasible": 3,
+      "maximum": "2/5"
+    },
+    {
+      "n": 1,
+      "J": 1,
+      "vectors": 6,
+      "feasible": 4,
+      "maximum": "3/5"
+    },
+    {
+      "n": 2,
+      "J": 0,
+      "vectors": 90,
+      "feasible": 5,
+      "maximum": "4/25"
+    },
+    {
+      "n": 2,
+      "J": 1,
+      "vectors": 90,
+      "feasible": 8,
+      "maximum": "6/25"
+    },
+    {
+      "n": 2,
+      "J": 2,
+      "vectors": 90,
+      "feasible": 16,
+      "maximum": "9/25"
+    },
+    {
+      "n": 3,
+      "J": 0,
+      "vectors": 60750,
+      "feasible": 9,
+      "maximum": "8/125"
+    },
+    {
+      "n": 3,
+      "J": 1,
+      "vectors": 60750,
+      "feasible": 16,
+      "maximum": "12/125"
+    },
+    {
+      "n": 3,
+      "J": 2,
+      "vectors": 60750,
+      "feasible": 52,
+      "maximum": "18/125"
+    },
+    {
+      "n": 3,
+      "J": 3,
+      "vectors": 60750,
+      "feasible": 154,
+      "maximum": "27/125"
+    }
+  ],
+  "knapsack_bounds": [
+    {
+      "n": 1,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "2/5"
+    },
+    {
+      "n": 1,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "3/5"
+    },
+    {
+      "n": 2,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "4/25"
+    },
+    {
+      "n": 2,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "6/25"
+    },
+    {
+      "n": 2,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "9/25"
+    },
+    {
+      "n": 3,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "8/125"
+    },
+    {
+      "n": 3,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "12/125"
+    },
+    {
+      "n": 3,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "18/125"
+    },
+    {
+      "n": 3,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "27/125"
+    },
+    {
+      "n": 4,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "16/625"
+    },
+    {
+      "n": 4,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "24/625"
+    },
+    {
+      "n": 4,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "36/625"
+    },
+    {
+      "n": 4,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "54/625"
+    },
+    {
+      "n": 4,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "81/625"
+    },
+    {
+      "n": 5,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "32/3125"
+    },
+    {
+      "n": 5,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "48/3125"
+    },
+    {
+      "n": 5,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "72/3125"
+    },
+    {
+      "n": 5,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "108/3125"
+    },
+    {
+      "n": 5,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "162/3125"
+    },
+    {
+      "n": 5,
+      "J": 5,
+      "denominator": 4,
+      "verified_max_mass": "243/3125"
+    },
+    {
+      "n": 6,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "64/15625"
+    },
+    {
+      "n": 6,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "96/15625"
+    },
+    {
+      "n": 6,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "144/15625"
+    },
+    {
+      "n": 6,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "216/15625"
+    },
+    {
+      "n": 6,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "324/15625"
+    },
+    {
+      "n": 6,
+      "J": 5,
+      "denominator": 4,
+      "verified_max_mass": "486/15625"
+    },
+    {
+      "n": 7,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "128/78125"
+    },
+    {
+      "n": 7,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "192/78125"
+    },
+    {
+      "n": 7,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "288/78125"
+    },
+    {
+      "n": 7,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "432/78125"
+    },
+    {
+      "n": 7,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "648/78125"
+    },
+    {
+      "n": 7,
+      "J": 5,
+      "denominator": 4,
+      "verified_max_mass": "972/78125"
+    },
+    {
+      "n": 8,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "256/390625"
+    },
+    {
+      "n": 8,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "384/390625"
+    },
+    {
+      "n": 8,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "576/390625"
+    },
+    {
+      "n": 8,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "864/390625"
+    },
+    {
+      "n": 8,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "1296/390625"
+    },
+    {
+      "n": 8,
+      "J": 5,
+      "denominator": 4,
+      "verified_max_mass": "1944/390625"
+    },
+    {
+      "n": 9,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "512/1953125"
+    },
+    {
+      "n": 9,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "768/1953125"
+    },
+    {
+      "n": 9,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "1152/1953125"
+    },
+    {
+      "n": 9,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "1728/1953125"
+    },
+    {
+      "n": 9,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "2592/1953125"
+    },
+    {
+      "n": 9,
+      "J": 5,
+      "denominator": 4,
+      "verified_max_mass": "3888/1953125"
+    },
+    {
+      "n": 10,
+      "J": 0,
+      "denominator": 1,
+      "verified_max_mass": "1024/9765625"
+    },
+    {
+      "n": 10,
+      "J": 1,
+      "denominator": 1,
+      "verified_max_mass": "1536/9765625"
+    },
+    {
+      "n": 10,
+      "J": 2,
+      "denominator": 4,
+      "verified_max_mass": "2304/9765625"
+    },
+    {
+      "n": 10,
+      "J": 3,
+      "denominator": 1,
+      "verified_max_mass": "3456/9765625"
+    },
+    {
+      "n": 10,
+      "J": 4,
+      "denominator": 4,
+      "verified_max_mass": "5184/9765625"
+    },
+    {
+      "n": 10,
+      "J": 5,
+      "denominator": 4,
+      "verified_max_mass": "7776/9765625"
+    },
+    {
+      "n": 12,
+      "J": 6,
+      "denominator": 4,
+      "verified_max_mass": "46656/244140625"
+    },
+    {
+      "n": 14,
+      "J": 7,
+      "denominator": 2,
+      "verified_max_mass": "279936/6103515625"
+    },
+    {
+      "n": 16,
+      "J": 8,
+      "denominator": 2,
+      "verified_max_mass": "1679616/152587890625"
+    }
+  ]
+}

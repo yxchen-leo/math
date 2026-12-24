@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "周期三角波的最优三角多项式上界",
+      "bytes": 8788,
+      "sha256": "1afe7e8b1a3e4a608806c9c81070692972a162b9fc97a23be46d916d08d7af63"
+    }
+  ],
+  "index": "a786e6584c5aab313c8487d94ae101ef0c3192316ff79d2840049d6546f603fd",
+  "computation": {
+    "files": {
+      "check.py": "735d5b0b918a3025027d5e253d06e950335712e03ebaf1a7a7a35b3a33929262"
+    },
+    "packed": {}
+  },
+  "guide": "6ec2a40ba2604e79fb39ba91d97db86493a33c4272a42980fedf533764e3dc75"
+}

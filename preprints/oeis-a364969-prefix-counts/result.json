@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a364969-prefix-counts",
+  "title": "A uniform bound for prefix counts",
+  "short_title": "A uniform bound for prefix counts",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For n ≥ x ≥ 2, the inequality x(Cₓ(n)+2) ≤ 2n yields the H1 frequency bound with constant 2 for all nonnegative parameters. The notes credit earlier counting work by MMexicann.",
+  "summary_zh": "当 n ≥ x ≥ 2 时证明 x(Cₓ(n)+2) ≤ 2n，进而得到所有非负参数上的 H1 频次界，常数为 2。",
+  "coverage": "只证明频次上界。计数思路的已有版本见 MMexicann 的工作。",
+  "references": {
+    "problem": "OEIS A364969"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a364969-prefix-counts/notes/01.md",
+    "materials": "preprints/oeis-a364969-prefix-counts/materials.json"
+  }
+}

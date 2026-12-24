@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a076427-fixed-gap",
+  "title": "Pairs of perfect powers with a fixed gap",
+  "short_title": "Pairs of perfect powers with a fixed gap",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Literature comparison",
+  "scope": "conditional",
+  "summary": "A comparison with Kika Zen-U Hotta’s endpoint bound treats finiteness of pairs of perfect-power values, including base one. A second derivation states its abc input explicitly.",
+  "summary_zh": "将 Kika Zen-U Hotta 的已有端点界对照到完全幂数值对的有限性，补充底数为一的边界。另从明确的 abc 输入推导有限性。",
+  "coverage": "只计数值对，表示方式不重复计入。已有结果只作出处对照，另一路线保留外部 abc 输入。",
+  "references": {
+    "problem": "OEIS A076427"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a076427-fixed-gap/notes/01.md",
+    "materials": "preprints/oeis-a076427-fixed-gap/materials.json"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "ratios-of-prime-logarithms",
+  "title": "Ratios of prime logarithms",
+  "short_title": "Ratios of prime logarithms",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Under the cited independence input, the ratios log p₀ / log pⱼ for distinct primes p₀ through pₘ are linearly independent over the rationals, including the first ratio 1.",
+  "summary_zh": "对互不相同的素数 p₀,…,pₘ，证明 log p₀ / log pⱼ 在有理数上线性无关，其中第零项为一。另讨论同时改变分子、分母的情形。",
+  "coverage": "使用文中列明的外部代数无关性输入。不同有序对与恒等于一的对角项分别处理。",
+  "references": {
+    "problem": "MO 76372",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "19ed877a2c4661d079509ebd3c814867ec2590b7",
+        "branch": "codex/mo-76372-prime-log-laurent"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/ratios-of-prime-logarithms/notes/01.md",
+    "materials": "preprints/ratios-of-prime-logarithms/materials.json"
+  }
+}

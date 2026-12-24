@@ -1,0 +1,118 @@
+\section{The extremal value}\label{s:result}
+
+Soudry~\cite{problem} asked whether three equally weighted cosines
+in a hexagonal arrangement maximize the minimum of a normalized sum of
+plane waves. There is a difficulty with the minimum itself. A sum can
+approach its infimum without ever taking that value
+(Remark~\ref{r:inf}). We compare every competitor with the hexagonal wave
+at an actual point of the plane.
+
+\begin{theorem}\label{t:opt}
+Fix $N\ge3$. Let $\mathcal U_N$ consist of the functions
+\[
+ U(z)=\sum_{i=1}^N a_i\cos(u_i\cdot z+\phi_i),\qquad
+ u_i=(\cos\theta_i,\sin\theta_i),\quad z\in\R^2,
+\]
+where the $\theta_i\in[0,\pi)$ are distinct, $\phi_i\in[0,\pi)$ and $a_i\in\R$ satisfy $\sum_i a_i^2=1$. Let $U_*$ have directions $0,\pi/3,2\pi/3$, coefficients $1/\sq$ and zero phases, with any remaining coefficients zero on distinct unused directions. Then
+\begin{equation}\label{eq:point}
+ \boxed{\displaystyle \forall U\in\mathcal U_N\quad \exists z\in\R^2\quad
+ U(z)\le\min_{w\in\R^2}U_*(w)=-\frac{\sq}{2}.}
+\end{equation}
+Consequently
+\[
+ \max_{U\in\mathcal U_N}\inf_z U(z)
+ =\max_{\substack{U\in\mathcal U_N\\ \min U\ \mathrm{exists}}}\min_z U(z)
+ =-\frac{\sq}{2}.
+\]
+Every wave maximizing the infimum attains its minimum.
+\end{theorem}
+
+Changing the sign of a coefficient shifts its phase by $\pi$, so the
+restriction on phases allows arbitrary real phases after a change of
+signs. The question permits zero coefficients and asks for a maximizer.
+We do not address uniqueness.
+
+The minimum for the fixed triple is classical. The triangular-lattice symbol in \cite[\S5.4]{avila} is $2\sq\,U_*$ at equal hopping strengths. The square identity below is the $A_2$ case of \cite[proof of Theorem~5.3]{dutour}. The issue in \eqref{eq:point} is that all directions, phases and weights of the competing wave can vary.
+
+\begin{proof}[The hexagon and the consequences of \eqref{eq:point}]
+Put $B=u_2\cdot z$ and $C=u_3\cdot z$ for the indicated triple. Since $u_1=u_2-u_3$,
+\[
+ 2\sq\, U_*(z)=2\big(\cos(B-C)+\cos B+\cos C\big)=\abs{1+e^{iB}+e^{iC}}^2-3.
+\]
+The forms $B,C$ are independent. Taking $B=2\pi/3$ and $C=-2\pi/3$ makes the square vanish. The hexagon has two independent periods $(\pm 2\pi,2\pi/\sq)$. Its range is not symmetric about zero, since $U_*(0)=\sq$.
+
+Put $m_*=-\sq/2$. By \eqref{eq:point} each competitor satisfies
+$\inf U\le U(z)\le m_*$ for some $z$. If $\inf U=m_*$, both inequalities
+are equalities. Since $U_*$ attains $m_*$, this proves both maximum
+formulas and identifies $m_*$ as the largest $b$ for which some
+$U\in\mathcal U_N$ satisfies $U\ge b$ everywhere. It remains to prove the pointwise
+inequality in~\eqref{eq:point}.
+\end{proof}
+
+\begin{remark}\label{r:inf}
+Take the unit directions $(1,0)$, $(0,1)$ and $(1,1)/\sqrt2$, each
+with weight $1/\sq$ and zero phase. At equality in the lower bound
+$-\sqrt3$, both coordinates would be odd multiples of $\pi$. The third
+argument would be $\sqrt2\,m\pi$ for an integer $m$, never an odd multiple
+of $\pi$. Conversely, choosing the coordinates $\pi,(2m-1)\pi$ realizes
+every $m$. Density of the irrational rotation by $\sqrt2\pi$ modulo
+$2\pi$ gives values arbitrarily close to the lower bound.
+\end{remark}
+
+The comparison also limits how much of a nonnegative wave can
+come from the unit circle. We first bound the mean square in terms
+of the mean, then express this restriction in Fourier coefficients.
+
+\begin{corollary}\label{c:moment}
+Let $U\in\mathcal U_N$ with $N\ge3$, and take $b,r\in\R$ with $r\ge0$.
+Suppose $W=b+rU$ is nonnegative on the plane. With $\E$ denoting the
+spatial mean over expanding squares, we have
+\[
+ \E W=b,\qquad \E W^2=b^2+r^2/2\le\tfrac53(\E W)^2.
+\]
+Equality is possible with $r>0$.
+\end{corollary}
+\begin{proof}
+Expand in exponentials as in Section~\ref{s:grad} to obtain the two
+mean identities. Evaluating $W$ at a point from \eqref{eq:point}
+gives $b\ge r\sq/2$, hence the inequality. For $U=U_*$ and
+$b=r\sq/2$ equality holds. Conversely, set $r=1$ and $b=-\inf U$.
+Then $W\ge0$ and $b=\E W\ge0$, so the moment inequality implies
+$\inf U\le-\sq/2$. This converse alone gives no point of attainment.
+\end{proof}
+
+\begin{corollary}\label{c:share}
+Under the hypotheses of Corollary~\ref{c:moment}, suppose
+$\E W^2=1$. Summing one squared Fourier amplitude from each conjugate
+pair on the unit circle gives the sharp bound
+\[
+ \sum_{i=1}^N \left|\frac{ra_i}{2}e^{i\phi_i}\right|^2\le\frac15.
+\]
+\end{corollary}
+\begin{proof}
+Distinct unoriented directions give distinct conjugate pairs. The sum is $r^2/4=(1-b^2)/2$, and Corollary~\ref{c:moment} gives $b^2\ge3/5$. Equality holds for $U_*$ with $(b,r)=(\sqrt{3/5},2/\sqrt5)$.
+\end{proof}
+
+This gives an exact single-circle bound for the value $0.2$ observed numerically for three base modes in \cite[2D Solutions]{dordek}. The constant contributes to the normalization but is excluded from the sum. The bound concerns a single frequency circle and does not cover additional harmonics.
+
+\noindent\textbf{Organization.}
+Sections~\ref{s:grad}--\ref{s:moment} argue by contradiction. If
+\eqref{eq:point} fails, a gradient estimate forces
+$\mathcal M=4/3-\E f^4+(7/3)\E f^3$ above $0.797$, where
+$f=2U/\sq$. We group the directions by angle modulo $\pi/3$.
+Averaging over the periods of one class bounds its minimum and gives a
+two-point inequality, even when the entire sum has no common period.
+Sections~\ref{s:pair} and~\ref{s:large} use these constraints to
+exclude any class of mass at least $16/25$. The remaining classes
+give $\mathcal M<0.795$ in Section~\ref{s:moment}.
+Section~\ref{s:arith} supplies the scalar estimates.
+Section~\ref{s:lean} describes the formal proof and earlier work.
+
+\medskip
+\noindent\textbf{Conventions and notation.}
+A direction means an unoriented line unless we specify a signed
+unit vector. The mass of a class is the sum of the squared coefficients
+of $U$ on its lines. We sum only over classes of positive mass.
+The symbol $\E$ always refers to the limiting mean over squares
+$[-L,L]^2$ as $L\to\infty$. All terminating decimals are exact
+rationals.

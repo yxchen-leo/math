@@ -1,0 +1,87 @@
+\section{The terms of the comparison}\label{sec:modes}
+
+We first record estimates valid for all the choices of $c$ used below.
+Away from the roots, $m=m(h)$ denotes the number of roots greater
+than $h$. Our choices give $m<k/2$ on $(c,b)$. For $c=a$ or $c=d$
+this follows from $m=1$. For $c=2k$ it follows from the mean $\mu$.
+
+\subsection{The compact interval}
+In the integrand of $B(s)-1$ on $[0,c]$, add $s^kP(h)/k!$ to the
+expression multiplying $\rho(h)$. To compensate, include the term
+\begin{equation}\label{eq:linear}
+ \frac{s^k c\rho(c)P'(c)}{k\,k!},
+\end{equation}
+since $(h\rho P')'=-k\rho P$ and $h\rho P'\to0$ at zero.
+Only its negative part contributes to $E$. The adjusted integrand
+on $[0,c]$ is nonnegative wherever $P(h)\le0$. Otherwise put $x=sU(h)$
+and set
+\begin{equation}\label{eq:tau}
+ \tau=\left(\frac{(3k)!}{(2k)!}\right)^{1/k}>\frac{12}{5}k,
+ \qquad
+ J(x)=\frac1k\sum_{\substack{1\le j<2k\\j\ \mathrm{odd}}}
+            \exp\bigl(x\cos(j\pi/k)\bigr).
+\end{equation}
+For the inequality on $\tau$, compare the sum of the logarithms with
+the integral of $\log u$ between $2k$ and $3k$ to obtain
+$\tau\ge27k/(4\ee)$. For $x\le\tau$ the alternating series
+$E_k(-x^k)-1+x^k/k!$ starts with a positive term and decreases in
+absolute term size. For $x>\tau$, we have $x^k/k!\ge1$, so the
+expression is at least $-J(x)$. In what follows $\delta G$ will cover the
+whole loss on this compact interval. Convexity and $J'(0)=0$ show that
+$J$ is nondecreasing on the positive axis.
+
+\subsection{Surviving real exponentials}
+At $c<h<b$, write the angles of the $k$ roots of $-P(h)$ as $j\pi/k$.
+The allowed indices are those of parity $m+1$ modulo $2k$. The two rays
+for an angle $\ell\pi/k\in\Theta$ remove the indices $\pm(m+\ell)$.
+All removed indices are distinct because $m+\ell<k$.
+Every index with $m<|j|<k/2$ is removed, and $|j|=m$ has the wrong
+parity. On $(\max\{a,c\},b)$ the only remaining index with positive
+cosine is therefore $0$. The starting point for $G$ is
+\begin{equation}\label{eq:peak}
+ G(s)\ \le\ \frac1k\int_{\max\{a,c\}}^b \ee^{sU(h)}\rho(h)\dd h .
+\end{equation}
+If $c<a$, the additional loss from indices with positive cosine on
+$(c,a)$ is bounded by
+\begin{equation}\label{eq:middle}
+ \int_c^a\frac{m(h)}{k}\exp\bigl(sU(h)\cos(\pi/k)\bigr)\rho(h)\dd h .
+\end{equation}
+Indeed at most $m$ such indices survive, and index $0$, if present,
+makes a positive contribution. The constant term $-1$ and all terms
+with nonpositive cosine on $[c,\infty)$ cost at most
+$2\erfc(\sqrt c)$ together. For $k=3$, $c=d$, there is only one survivor
+on each of $(d,b)$ and $(b,\infty)$, positive in both cases.
+We may use $\erfc(\sqrt c)$ instead.
+
+\subsection{Ray integrals}
+The contribution of a pair of rays has absolute value bounded by
+\begin{equation}\label{eq:ray}
+ \frac{2\ee^{-c}}{k\sqrt\pi}
+ \int_0^\infty (c^2+y^2)^{-1/4}\ee^{s p_\theta(y)}\dd y,
+ \qquad p_\theta(y)=\re(\ee^{\ii\theta}V(c+\ii y)).
+\end{equation}
+To estimate the real and imaginary parts of $V$, put $W(z)=V(kz)/k$
+and $u=\mu/k$. Then
+\begin{equation}\label{eq:pick}
+ W(z)=z-u-\int\frac{\dd\nu(x)}{z-x},
+ \qquad \dd\nu(x)=\frac{\im W(x+\ii0)}{\pi}\dd x .
+\end{equation}
+The density is nonnegative and supported on $[r_1/k,b/k]$.
+To prove the formula, reflect $W$ into the lower half-plane. It extends
+across the complement of the indicated real interval. Apply Cauchy's
+integral formula to $W(z)-z+u$ along the two banks of the cut and a large
+circle. The circle contribution tends to zero by the expansion at
+infinity, the root endpoints give vanishing contributions by boundedness,
+and the jump is $2\ii\im W(x+\ii0)$.
+
+Write $m_j=k^{-1}\sum_i(r_i/k-u)^j$. Expanding $\log(W(z)/(z-u))$
+in inverse powers of $z-u$ gives
+$-\sum_{j\ge2}m_j/(j(z-u)^j)$. Exponentiating and comparing with
+\eqref{eq:pick}, the moments of $\nu$ about $u$ of orders $0,1,2$
+are $m_2/2$, $m_3/3$ and $m_4/4-m_2^2/8$.
+In particular $m_2/2=(k-1)(2k-1)/(4k^2)\le1/2$ by \eqref{eq:poly}.
+Using $|v|/(v^2+t^2)\le1/(2t)$ for $t>0$, we have
+\begin{equation}\label{eq:basicvertical}
+ \im V(c+\ii y)\ge y,\qquad
+ \re V(c+\ii y)\le c-\mu+\frac{k^2}{4y}\quad(y>0).
+\end{equation}

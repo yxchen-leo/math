@@ -1,0 +1,27 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={A trace inequality for positive matrices and a commutator remainder},
+pdfsubject={Functional Analysis},
+pdfkeywords={trace inequality, fractional power, resolvent, positive semidefinite matrix, Lean}}
+\title[A trace inequality and a commutator remainder]{A trace inequality for positive matrices\\ and a commutator remainder}
+\author{Chen Yanxi}
+\date{December 16, 2026. Revised December 22, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 15A45. Secondary 47A63, 03B35}
+\keywords{trace inequality, fractional power, resolvent, positive semidefinite matrix, Lean}
+\begin{document}
+\begin{abstract}
+For complex positive semidefinite matrices $A,B,C$ with $A+B=I$, put $X=CAC$ and $Y=CBC$.
+We give a resolvent proof of $\tr(X^{1+s}B)\le\tr(XY^s)$ for $0<s<1$ and show that equality holds exactly when $XY=0$.
+Cheng and Liu proved that the optimal factor on the right is $s^s(1-s)^{1-s}$.
+We bound the gap in their inequality from below by $\norm{[X^{1+s/2},Y]}_{\hs}^2/(24M^3)$, where $M>0$ bounds the operator norm of $C^2$.
+We characterize equality with and without this remainder, including for singular matrices.
+\end{abstract}
+\maketitle
+
+\input{sections/01-statements}
+\input{sections/02-resolvents}
+\input{sections/03-spectral-cutoff}
+\input{sections/04-commutator}
+\input{sections/05-verification}
+\input{references}
+\end{document}

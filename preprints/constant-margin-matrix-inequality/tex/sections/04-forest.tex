@@ -1,0 +1,137 @@
+\section{A uniform range in every order}\label{sec:large}
+
+We prove Theorem~\ref{thm:main}(2) first, since it also covers
+large margins in order four. Let
+$\theta=\max_e\min(x_e,1-x_e)$. When $\theta\ge1/k$ we set aside
+a row and estimate the cost of the edges outside a forest.
+When $0<\theta<1/k$ we set aside a single edge and bound its
+largest probability mass. The first estimate will also be used
+in order four and the second in order three.
+
+\begin{lem}\label{lem:forest}
+On any subgraph of the support put $y_e=2x_e-x_e^2$. For any
+nonnegative weights $w_e$, a maximum weight forest captures at
+least $\sum_e y_e w_e$. More generally, for real weights there is
+a forest $L$ for which
+\begin{equation}\label{eq:charge}
+ \sum_{e\notin L} w_e\le\sum_e(1-x_e)^2 w_e.
+\end{equation}
+\end{lem}
+\begin{proof}
+For every set of edges $U$ we claim that $\sum_{e\in U}y_e$ is at
+most the maximum size of a forest in $U$. Consider one connected
+component of $U$ with $a$ rows and $b$ columns. Its fractional mass
+$s=\sum x_e$ is at most $\min(a,b)$, so if $a\ne b$ we have
+$\sum y_e\le2s\le a+b-1$. If $a=b$, there are at most $a^2$ edges.
+The tangent inequality
+$2x-x^2\le(2-2/a)x+1/a^2$ gives $\sum y_e\le 2a-1$.
+Add the component bounds.
+
+We process the edges in decreasing weight order, keeping an edge
+if it creates no cycle. On each prefix the forest spans every
+connected component, since the endpoints of a rejected edge were
+already connected. The number kept therefore bounds the sum of
+$y_e$ over that prefix from above. For nonnegative weights we
+multiply the successive inequalities by the consecutive weight
+differences, using zero after the last weight, and sum. For~\eqref{eq:charge}, skip edges with negative weight.
+Their contribution to the left side is at most their contribution to
+the right side.
+\end{proof}
+
+For a reserved edge of size $b$, the mass $h_b(0)$ admits a
+direct product estimate. We bound the other masses by comparing
+each with its two neighbours.
+
+\begin{lem}\label{lem:peak}
+Suppose $N\ge7$, $3\le m\le N/2$ and $3\le b\le N/2$.
+For $s\ge1$ one has $h_b(s)<(2/3)^{3/2}$.
+\end{lem}
+\begin{proof}
+Assume $h_b(s)>0$. Write
+\[
+ a=s,\quad c=b-s,\quad d=m-s,\quad u=N-b-m+s\ge a+|c-d|.
+\]
+With zero mass outside the support, the adjacent ratios are
+\[
+ L=\frac{h_b(s-1)}{h_b(s)}=\frac{au}{(c+1)(d+1)},\qquad
+ T=\frac{h_b(s+1)}{h_b(s)}=\frac{cd}{(a+1)(u+1)} .
+\]
+Hence $h_b(s)\le (1+L+T)^{-1}$. Whenever $LT\ge8/45$ we have
+$(1+L+T)^{-1}\le(1+2\sqrt{8/45})^{-1}<(2/3)^{3/2}$.
+It also suffices to have $L+T\ge1$.
+
+If $a,c,d,u\ge2$ then
+$LT\ge(2/3)^4>8/45$. If $a\ge2$ and $\min(c,d)\le1$, assume $c\le d$.
+For $c=0$ use $u\ge a+d$, and for $c=1$ use $u\ge a+d-1$.
+In both cases $L\ge1$.
+
+It remains to take $a=1$, so $c,d\ge2$. If $u\ge4$, then
+$LT\ge(1/2)(2/3)^2(4/5)=8/45$. If $u\le3$ and $cd\ge8$,
+then $T\ge1$. For $cd=6$ we have $T\ge1$ unless $u=3$, in which
+case $L+T=1$. Finally $c=d=2$ and $u\le3$ give $N=7,8$ and masses
+$18/35,30/56$, respectively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+\textbf{Case 1.} Suppose $\theta\ge1/k$. We choose a row $r$
+through an edge $e$ with $\min(x_e,1-x_e)=\theta$.
+Using $\prod(1-t_j)\ge1-\sum t_j$ for $0\le t_j\le1$ on the
+other entries of that row gives
+\begin{equation}\label{eq:bigrow}
+ \prod_j(1-x_{rj})\ge\theta(1-\theta)\ge(k-1)/k^2 .
+\end{equation}
+In the graph outside $r$ we include all isolated full edges in the
+forest. On the edges with $x_e<1$ we apply Lemma~\ref{lem:forest}
+to the weights $-\log(1-x_e)$.
+The total of these weights outside the forest is at most
+\[
+ \sum_{i\ne r,j} f(x_{ij}),\qquad
+ f(x)=-(1-x)^2\log(1-x),\qquad f(1)=0.
+\]
+The tangent to $f$ at $1/D$ lies above $f$ on $[0,1]$.
+Indeed $f'(x)=(1-x)(1+2\log(1-x))$ and
+$f''(x)=-3-2\log(1-x)$. The function is concave up to its maximum
+at $1-e^{-1/2}>1/3$, then decreasing while the tangent is increasing.
+Write the tangent as $a x+c$. Since $f(0)=0$, we have $c\ge0$.
+Each remaining row has $d_i\le D$ positive entries and sum 1
+after normalization. Its contribution is therefore at most
+$a+d_i c\le a+Dc=Df(1/D)$. This gives
+\[
+ \sum_{i\ne r,j} f(x_{ij})
+ \le (k-1)D f(1/D)
+ =\frac{(k-1)(D-1)^2}{D}\log\frac D{D-1}.
+\]
+Proposition~\ref{prop:row}, Lemma~\ref{lem:rho},
+\eqref{eq:bigrow} and $q\ge1/2$ now give
+\begin{equation}\label{eq:large}
+ Z(B,m)>
+ \sqrt{\frac{\pi m(k-1)}{k^2}}\,
+ \left(\frac{D-1}{D}\right)^{(k-1)(D-1)^2/(2D)} .
+\end{equation}
+At $m=T(k,D)$ the right side is 1, so $Z(B,m)>1$ for
+$m\ge T(k,D)$.
+
+\textbf{Case 2.} Suppose $\theta<1/k$. At $\theta=0$, $B$ is
+a scaled permutation and $Z=1$. Otherwise each row and column
+contains exactly one fraction at least $1-\theta$. Indeed, all
+other fractions are at most $\theta$, and $k\theta<1$.
+We reserve an edge $e$ with $\min(x_e,1-x_e)=\theta$ in
+Proposition~\ref{prop:edge}. All large edges other than $e$
+form a matching, which we use as our forest. The remaining edges
+are small, of total fractional mass at most $k\theta$. For
+$0\le x\le\theta$, concavity gives
+$\log(1-x)\ge(x/\theta)\log(1-\theta)$.
+The complement of a group exchanges $s$ with $m-s$, so
+$H_b=H_{N-b}$. With $b=N\theta$, Lemma~\ref{lem:rho} and
+\eqref{eq:edge} give
+\[
+ Z(B,m)\ge(1-\theta)^{k/2}/H_b .
+\]
+When $m\ge\max\{3,k/2\}$, sampling without replacement gives
+$h_b(0)<(1-\theta)^m\le(1-\theta)^{k/2}$.
+For $b=1$, $H_b=h_b(0)$ since $p\le1/2$. For $b=2$, $N>2k$ gives
+$h_b(1)\le N/(2N-2)\le9/16$ and $h_b(2)\le1/4$.
+For $b\ge3$ use Lemma~\ref{lem:peak}. In all cases
+$(1-\theta)^{k/2}>(1-1/k)^{k/2}\ge9/16$, using monotonicity of
+$(1-1/k)^k$. This completes the proof.
+\end{proof}

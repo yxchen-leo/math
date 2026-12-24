@@ -1,0 +1,27 @@
+{
+  "slug": "caro-graswald-odd-sums",
+  "title": "Largest odd sums in two mean matrices",
+  "short_title": "Largest odd sums in two mean matrices",
+  "area": "LinearAlgebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For an n-term probability vector, take the largest 2m+1 entries separately in its arithmetic and geometric mean matrices. The notes give the exact maximum of the combined sum and all equality cases for 0 ≤ m < n.",
+  "summary_zh": "任取 n 项概率向量，在算术与几何均值矩阵中各自选取最大的 2m+1 项。给出 0 ≤ m < n 时两部分之和的精确最大值与全部取等向量。",
+  "coverage": "有序位置分别计数，允许对角元。包括原题 m = n−3，不覆盖偶数项或超过 2n−1 的奇数项。",
+  "references": {
+    "problem": "Caro–Graswald",
+    "pull_requests": [
+      348572
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Analysis.SharpMeans"
+  ],
+  "source": {
+    "local_paper": "preprints/caro-graswald-odd-sums/notes/01.md",
+    "materials": "preprints/caro-graswald-odd-sums/materials.json"
+  }
+}

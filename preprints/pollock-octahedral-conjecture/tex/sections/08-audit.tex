@@ -1,0 +1,171 @@
+\section{Replication and proof status}\label{sec:audit}
+
+\subsection{Inputs and programs}
+The \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/tree/v1.1.0}{versioned repository}
+provides a directory \file{computations/} with the Python and C
+sources and the two lists \file{forms1.json} and \file{forms2.json}.
+Each record consists of $f$ and pairs $(h,g)$. For each regular
+triple $g$ one can generate candidates by taking $h\mid62208$ and
+all square divisors $b_i^2$ of $h g_i$, forming $h g_i/b_i^2$ and
+sorting the result. In the first pass it suffices to consider
+$h\le432$ and entries at most $192$, in the second $h\le720$
+and entries at most $240$. The lists contain selected candidates.
+Any omissions can only make it harder to establish coverage.
+
+With Python 3.10 or newer and a C11 compiler supporting signed
+128-bit integers, the first command below runs the checks of the
+finite range, both traversals, and a separate audit of the local
+tables. Start in the repository root with a new directory name
+\file{results}. For the second command, download \file{row-logs.zip}
+from the \href{https://github.com/yxchen-leo/pollock-octahedral-conjecture/releases/tag/v1.1.0}{release}.
+\begin{quote}\small
+\verb|python -B scripts/verify_all.py --out results --jobs 4|\\
+\verb|python -B scripts/check_records.py --archive row-logs.zip|
+\end{quote}
+The second command checks the accounting of the saved runs,
+including the raw masks. This check alone cannot establish coverage.
+The full run uses \file{tables.py} to construct the tables by bit
+vectors and check each proposed witness. Separately,
+\file{check_tables.py} constructs the square sums by lists of residues.
+It compares every full table entry with the result and checks the
+recursion for every lower precision. The numbers of comparisons for
+the two passes are $8\,989\,695$ and $176\,145\,788$.
+The $95$ distinct regular triples used in the inputs agree with
+the two lists in \file{OctahedralLarge.lean} and the one in
+\file{RegularTransfer.lean}. The script \file{check_interfaces.py}
+checks these lists and several small examples.
+
+The files \file{positive_residuals.c} and \file{positive_five.c}
+implement the four-sum gap and shifted-vector tests of
+Lemma~\ref{lem:small}. The corresponding files beginning with
+\file{pollock} check a companion five-sum calculation with $0$
+allowed, used by the separate reduction \cite{LTS}. The endpoint
+checks are in \file{check_positive.py}. In the large calculation
+\file{cover.c} performs the common rectangle tests. The traversals in
+\file{direct.h} and \file{grouped.h} use distinct evaluations of
+the local polynomials and different bookkeeping for the children.
+They share the geometry and the generated tables.
+
+For the grouped traversal the ordinary and last-level work limits
+per cell and class are $(333,4444)$ in the first pass and
+$(1800,20000)$ in the second. For the direct traversal they are
+$(9000,120000)$ and $(48601,540001)$. These caps refer to calls
+in the respective recursive procedures. Exceeding a cap leaves the
+case pending. The driver accounts for each input row and checks the
+subdivision counts. It reconstructs the set of unresolved cells with
+their residue classes, counts all lifts of each class and checks
+that the final pass has no unresolved input.
+
+\subsection{Arithmetic}
+The covering check uses no floating-point decisions. Lengths scaled
+by $R$ have integral endpoints at every level. Signed 128-bit
+integers suffice for cube comparisons, since $w<2^{26}$,
+$f_i\le240$ and the sums of cubes with their multipliers have
+absolute value below $2^{106}$. For the modular calculations
+$v\le2^{25}$, $j<12v$, $q\le3^{13}$,
+$D\le3\cdot240^3$ and $U\le720$. In \eqref{eq:odd} the constant
+numerator is computed to one extra trit before division by $3$.
+With $m=3^{18}$ the largest modulus in this step is
+$3m=1162261467$. Products are reduced before cubing.
+For example the common-denominator constant, after reducing
+$v^2$, $j^2$ and $q^3$ modulo $3m$, has absolute value bounded by
+\[
+ (3m)^2+2(3m)(12\cdot2^{25})+4(3\cdot240^3)(3m)<2^{62}.
+\]
+The sum of four products of residues modulo $m$ plus one residue
+is below $4m^2+m<2^{60}$. The implementation uses signed 64-bit
+temporaries for these products and unsigned words for sets.
+The option \file{--trap} also enables compiler overflow traps for
+signed arithmetic.
+
+\subsection{Five intervals of four-sums in Lean}
+A separate computation in \file{FourBands.lean} proves the finite
+inclusion of Lemma~\ref{lem:small} for five summands. Here we give
+the details with \emph{positive} indices and no shift. Denote by
+$S_k$ the sums of $k$ positive octahedral numbers. Starting with
+$E_0=\{0\}$, compute
+\[
+ E_i=\bigl(E_{i-1}+\{P(1),\ldots,P(d_i)\}\bigr)
+                    \cap[0,T_i-1]\qquad (1\le i\le4)
+\]
+for
+\[
+ \begin{aligned}
+ (d_1,d_2,d_3,d_4)&=(300,384,490,641),\\
+ (T_1,T_2,T_3,T_4)&=(18000001,48000000,115000000,176067297).
+ \end{aligned}
+\]
+The only invariant needed is $E_i\subset S_i$. Truncation can lose
+representations, so we use only the presence of bits. Each stage
+takes unions of shifts of the same incoming mask. After each batch
+we save the resulting natural number together with a proof of the
+invariant. The kernel checks the numeral by conversion. For example,
+$P(300)=18000100$ is too large for the first mask, which therefore
+contains $299$ bits set to one. The next three masks have
+$69521$, $15142199$ and $176013488$ such bits, respectively.
+
+The following five intervals $[L,V]$ are contained in $E_4$.
+In each row $2a(a+1)\le V-L$, so the gap argument in
+Lemma~\ref{lem:extend} gives $[L+1,V+P(a+1)]\subset S_5$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$L$ & $V$ & $a$ & $V+P(a+1)$\\
+\midrule
+8111856 & 8164995 & 162 & 11052214\\
+8637417 & 8712978 & 193 & 13580632\\
+12712735 & 12855376 & 266 & 25544907\\
+21193243 & 21975905 & 625 & 185519031\\
+65285684 & 176067296 & 7442 & 275062181315\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row $V-L=110781612=2\cdot7442\cdot7443$.
+Thus the last two translates just meet at consecutive integers.
+The five intervals in $S_5$ overlap. The kernel also checks
+$[14174,8388607]\subset S_5$ by direct iteration with indices at
+most $233$. Thus $[14174,274877906948]\subset S_5$. Subtracting
+five gives \file{ShiftedFive}. Two further extensions as in
+Proposition~\ref{prop:small} and the small checks prove both
+versions of the theorem unconditionally in Lean through
+$1475643280855662681412611$. The positive version starts at $251$.
+For a shorter numerical check, \file{scripts/check_bands.py}
+recomputes the five intervals using Python integers. It also verifies
+that $[14174,8111856]$ is covered by $E_4+P(i)$ for $1\le i\le11$.
+This interval ends just before the lower endpoint in $S_5$ obtained
+from the first row. The masks and their sizes computed by the script
+are never read by Lean.
+
+\subsection{Remaining inputs in Lean}
+The kernel also checks the obstructions at $17$ and $250$, the
+count of $85$ exceptions up to $250$ and Example~\ref{ex:cutoff}.
+The large-range proof uses the integer formulation of
+\eqref{eq:round}. The full-range implications in \file{Solution.lean}
+have two explicit premises.
+\begin{itemize}
+\item \file{JonesPall} asserts regularity of the $95$ triples, with
+local representability expressed by congruences for every positive
+modulus. This is equivalent to solubility in all $\Z_p$ by the
+Chinese remainder theorem and compactness. The modules
+\file{PrecisionLift} and \file{RegularTransfer} deduce the finite
+criterion \file{H2} of Lemma~\ref{lem:regular} from this input.
+\item \file{H3} follows from Lemma~\ref{lem:cover}. Its formulation
+permits any positive lower bound on the coefficients in place of
+their minimum and drops the bound $240$. One can reorder $f$ to
+match $g$ in \eqref{eq:compatible}.
+\end{itemize}
+These premises are discharged in the mathematical argument outside
+Lean. The kernel replays the finite proof and the implications. The
+covering computation and the regularity theorem remain external.
+
+\subsection*{Acknowledgments and disclosure}
+The Left to Solve discussions helped identify the target and the
+finite range. The interval extension by successive gaps already
+appears in a note by \texttt{thehalvo} \cite{Gap}. The submission
+by \texttt{ddanila} \cite{Earlier} studies equal centres via three
+squares and a density estimate. Our earlier work \cite{Prior}
+gave a bound of $10^{300}$ for the positive statement. The present
+covering argument brings the two ranges into overlap. OpenAI Codex
+(\texttt{gpt-6.3-astra}) assisted with mathematical development,
+searches, programming, formalization, and preparation of this
+manuscript. This preprint is presented for independent review.

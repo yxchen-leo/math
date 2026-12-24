@@ -1,0 +1,16 @@
+{
+  "hessians": 248,
+  "carry_tests": 1488,
+  "common_p": "1/8",
+  "weights": [
+    1,
+    1,
+    2
+  ],
+  "direction": [
+    1,
+    -1,
+    0
+  ],
+  "positive_derivative": "log(256/7)/4"
+}

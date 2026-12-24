@@ -1,0 +1,45 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Torsion in algebraic tensor products of completed group rings},
+  pdfsubject={Commutative algebra and profinite groups},pdfkeywords={completed group rings, algebraic tensor products, torsion, pro-p groups}}
+\title[Torsion in completed group rings]{Torsion in algebraic tensor products\\ of completed group rings}
+\author{Chen Yanxi}
+\date{December 20, 2026\quad Version 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 16S34. Secondary 13D45, 20E18}
+\keywords{completed group rings, algebraic tensor products, torsion, pro-p groups}
+\begin{document}
+\begin{abstract}
+Let $D=\Z_p$ and let $\Gamma$ be a finitely generated dense subgroup
+of a pro-$p$ group $G$. We answer a question of Jaikin by proving that
+the algebraic tensor product $D[[G]]\otimes_{D[\Gamma]}D[[G]]$ can
+have additive torsion. For $G=D^2$ we compute the torsion from the
+intersections of $\Gamma$ with the $\Q_p$-lines in $\Q_p^2$.
+The least possible rank giving nonzero torsion is six. For each $e\ge1$
+we give a rank-six example whose entire torsion subgroup is a countably
+infinite direct sum of cyclic groups of order $p^e$. When the ambient
+group may vary, two generators suffice even among torsion-free virtually
+abelian pro-$p$ groups. We also give a Lean proof of the negative answer
+and of the existence of a countably infinite independent family of
+classes of order two.
+\end{abstract}
+\maketitle
+
+\input{sections/01-introduction}
+\input{sections/02-direct}
+\input{sections/03-support}
+\input{sections/04-local}
+\input{sections/05-examples}
+\input{sections/06-generators}
+\input{sections/07-verification}
+
+\filbreak
+\subsection*{Materials and acknowledgments}
+The \href{https://github.com/yxchen-leo/completed-group-ring-torsion/tree/v1.1.0}{companion repository} contains the manuscript sources,
+Lean development, reproducible checks and a statement of their scope.
+The original formal statement is due to \href{https://github.com/lefttosolve2/open-math-agents/pull/141155}{\texttt{@romechenko}} in the Left to Solve
+project. OpenAI Codex contributed to the mathematical constructions, the proofs,
+formalization, checks and manuscript preparation. Details of AI use and source attribution
+appear in the repository.
+
+\input{references}
+\end{document}

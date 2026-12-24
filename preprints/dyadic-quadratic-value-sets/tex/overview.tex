@@ -1,0 +1,131 @@
+\section{Counting conventions and results}
+For a nondegenerate quadratic form $F\in\Zt[x_1,\ldots,x_n]$ let
+$\V(F)=F(\Zt^n)$, including zero. Let $d(F)=\mu(\V(F))$ be its additive Haar
+measure with $\mu(\Zt)=1$. A form is primitive if at least one
+polynomial coefficient is a unit, allowing mixed coefficients.
+Equivalently its image contains a unit. For example, if every
+square coefficient is even, evaluate on the sum of two coordinate
+vectors belonging to an odd mixed coefficient.
+
+We count distinct images and distinct measures separately. A table
+records the least order in each of the eight square classes indexed
+by the parity of the order and the unit part modulo eight. Write $T_s$
+for the entry of class $s$, with $\infty$ for nonrepresentation.
+The finite entries describe the whole image since multiplying by unit
+squares fills each indicated layer and scaling the variables fills
+every second layer above it. In the notation of Clark, Pollack,
+Rouse and Thompson \cite[Theorem 2.2]{CPRT},
+\begin{equation}\label{eq:mass}
+             6d(F)=\sum_{T_s<\infty}2^{-T_s}.
+\end{equation}
+The height of the image is the largest finite $T_s$. The height of
+a measure is $h(d)=v_2(\den(d))$, with the fraction reduced.
+These conventions generally give different heights.
+
+For a set $X$ of measures denote its counting series by
+$\GF X=\sum_{d\in X} t^{h(d)}$. Use the analogous convention
+for images. Write $r=\min(n,4)$ and $g=1-t^2$.
+
+\begin{thm}\label{thm:measures}
+In rank $n\ge1$ the counting series of the measures has the form
+$P(t)/g^{r-1}$ for primitive forms and $P(t)/g^r$ for unrestricted
+integral forms. Table~\ref{tab:measures} gives the two numerators.
+In particular the primitive counts in rank three are
+\[
+ c_0=2,\qquad c_h=2h\ \ (h\text{ odd}),\qquad
+ c_h=3(h-1)\ \ (h>0\text{ even}).
+\]
+For every $n\ge4$ the primitive counts are
+\[
+          c_{2j}=1+j(3j-1)/2,\qquad
+          c_{2j+1}=\max\{1,j(j+2)\}\qquad(j\ge0).
+\]
+\end{thm}
+
+\begin{table}[ht]
+\centering\small
+\caption{Measure numerators in order of increasing degree.}
+\label{tab:measures}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$r$ & Primitive & Unrestricted\\
+\midrule
+1 & $0,1$ & $0,1,1$\\
+2 & $2,1,1$ & $3,2,-2,0,1,0,1,2,1$\\
+3 & $2,2,-1,2,5$ & $2,3,-1,-1,5,4,0,2,5,5,1,-3,-2$\\
+4 & $1,1,-1,0,3,2,0,-1$ & $1,1,-2,0,5,1,-2,1,2,4,3,-2,-2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theorem~\ref{thm:measures} will follow by hand. For example there are
+$127$ primitive ternary measures with denominator dividing $3\cdot2^{10}$.
+Theorem~\ref{thm:images} below gives a separate, computer-assisted count
+of the images, with the same denominator convention. Its proof also
+recovers the measure series independently of the explicit classification.
+The last section states precisely which computations are used.
+
+At the end of \cite[\S2.1]{CPRT} the authors explain the local inverse
+problem and eventual stabilization. They treat nondyadic rings, isotropic
+binary forms over $\Zt$ and dyadic ADC forms. See also
+\cite[Theorem 3.15]{He} for ADC lattices. This supplement uses the
+block decomposition, exact rank reduction and minimum rule proved in
+the companion manuscript \cite{CY}. We need these results for general
+integral forms. A local measure here counts represented elements once.
+There is no claim about the frequency by height of global densities.
+
+\subsection{The elementary blocks}
+By \cite[Lemma 2.1]{CY} we may use orthogonal sums of powers of two
+times
+\[
+       u x^2\quad (u\in\{1,3,5,7\}),\qquad
+       H=xy,\qquad E=x^2+xy+y^2 .
+\]
+For the planes this is a statement about images. An odd mixed
+coefficient gives a binary block whose polar matrix is invertible.
+If this block has a primitive zero modulo two, its image is $\Zt$
+as for $H$. Otherwise it takes all units on primitive vectors and
+its image is zero together with all elements of even order, as for $E$.
+This follows by simple-root lifting. If every mixed coefficient is
+even, a unit square coefficient splits off a line.
+We call the exponent of two in the scaling the block exponent.
+Multiplying the form by a unit preserves its measure.
+
+We will repeatedly use the affine maps
+\[
+ \begin{gathered}
+ S(x)=(1+x)/4,\qquad R(x)=1/8+x/4,\\
+ L(x)=1/4+x/2,\qquad G(x)=1/2+x/2,\qquad W(x)=3/8+x/2 .
+ \end{gathered}
+\]
+They act pointwise on sets and juxtaposition denotes composition.
+If a form takes $A$ distinct odd classes modulo eight, its odd
+part contributes $A/8$. A represented class of order one modulo
+sixteen contributes $1/16$. Both assertions follow from multiplication
+by unit squares.
+
+\subsection{Ranks one and two}
+A primitive line has measure $1/6$ and successive halvings give
+the unrestricted series $t/(1-t)$. In rank two the primitive set is
+\[
+ D_2=\{1,2/3,3/4\}\ \sqcup\
+     \bigsqcup_{i\ge0}R^i(\{1/2,3/8,5/12,7/16\}).
+\]
+Indeed $H,E$ give $1,2/3$. Write the other forms as
+$x^2+2^a u y^2$ up to unit scaling. If $a=0$ and $u\equiv1\bmod4$,
+or if $a=1$, two odd classes and two classes of order one occur.
+The values divisible by four require both coordinates even, giving
+$d=1/4+1/8+d/4=1/2$. For $a=0$ and $u\equiv3\bmod4$ all units occur.
+The even values, by $x=y+2X$, are the values of
+\begin{equation}\label{eq:plane}
+             4\bigl(X^2+Xy+((1+u)/4)y^2\bigr).
+\end{equation}
+The plane in parentheses has image of type $E$ or $H$ according as
+$u\equiv3$ or $7\bmod8$. This gives $2/3$ or $3/4$.
+At $a=2$ apply $S$ to the cases $a=0$, since the odd part has
+measure $1/4$ and the even values are divisible by four. For $a\ge3$
+apply $R$ to the case $a-2$. The odd part now has measure $1/8$.
+Each positive iterate in the display is at most $1/4$, while each
+starting value is at least $3/8$. Injectivity of $R$ gives disjointness.
+Since $R(1/2)=1/4$ and the other starting values and subsequent
+iterates gain two in height, we get $\GF{D_2}=(2+t+t^2)/g$.

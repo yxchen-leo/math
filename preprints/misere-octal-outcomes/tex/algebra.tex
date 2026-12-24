@@ -1,0 +1,174 @@
+\section{Bounded quotients and integer matrices}
+Restrict $\gb$ to heap sizes at most $m\ge1$, both in positions and
+in testing contexts. Write $\quot_m$ for the resulting finite quotient.
+Let $H_m$ be its context matrix, with $H_m(x,y)=1$ if $xy$ is losing,
+zero otherwise. Put
+\[
+ K=\lfloor(m-1)/2\rfloor,\qquad D=\max(0,K-1),\qquad b=\max(1,D).
+\]
+
+\begin{theorem}\label{thm:matrix}
+The number of classes and the rank over \emph{any} field are as follows.
+\[
+\begin{array}{c|cc}
+ &|\quot_m|&\operatorname{rank} H_m\\\midrule
+ m=1&2&2\\
+ 2\le m\le4 &6&5\\
+ m\ge5&4K+2\lfloor(K-2)^2/4\rfloor&4K
+\end{array}
+\]
+In each case there is a minor of full rank with determinant $\pm1$.
+\end{theorem}
+\begin{proof}
+Only singletons are available when $m=1$, giving the exchange matrix.
+Now assume $m\ge2$. Since $L\le\min(K,F)$, $R\le D$. An exact invariant
+for bounded equivalence is
+\begin{equation}\label{eq:bounded}
+ (t,F\bmod2,\min(F,b),R).
+\end{equation}
+It suffices by \eqref{eq:product} and the outcome test, since a context
+cannot have excess greater than $D$, and $b\ge1$ detects $F=0$.
+For necessity the large even-mass test of Theorem~\ref{thm:quot} uses
+only twos and a possible singleton, and recovers $t,F\bmod2$. A test
+consisting of zero or one singletons with total parity adjusted to be
+odd distinguishes $F=0$ from $F>0$. If both half-sums are positive,
+the test with $G=\min(R_1,R_2)$ and zero context excess detects any
+difference of excesses. Finally if $0<F_1<F_2$ with $F_1<b$, we have
+$b=D$ and can use one odd heap of half-size $F_1+2\le K$.
+It has excess $F_1+1$. The original equal excesses are at most $F_1$,
+and we may adjust parity with a singleton. This separates the positions.
+
+For each fixed $t$, there are $b+2$ classes with $R=0$, realized by
+twos and a possible singleton. If $R=j>0$, the possibilities are
+\[
+ 1\le j\le D,\qquad F=j+1,j+3,\ldots,2K-j-1.
+\]
+Indeed $F=2L-j-1$ and $j+1\le L\le K$. Conversely take the odd heap
+$2L+1$, add $F-L$ twos and adjust parity. At each $j$ these contribute
+$1+\lfloor(D-j)/2\rfloor$ classes after capping $F$. Summing gives the
+class counts, including the case $D=0$.
+
+For the rank, view the rows as indexed by representatives of the
+classes. Define integer feature columns, for $\tau,e\in\{0,1\}$, by
+\[
+ A_{\tau e}=\ind_{\{t=\tau,\ F\bmod2=e\}},\qquad
+ Z=(-1)^t\ind_{\{F=0\}}.
+\]
+The base matrix $\sum_{\tau,e} A_{\tau e}A_{\tau e}^{\mathsf T}$
+is the parity test at zero excess and positive total half-sum. For
+$F=G=0$ one must reverse the parity decision, a correction $-ZZ^{\mathsf T}$.
+For $D=0$ this finishes the decomposition. The four rows at $F=1,2$
+with both parities and one at $F=0$ give a unimodular feature matrix.
+The rank is five.
+
+For $D\ge1$ also use the columns
+\[
+ U_{\tau i}=(-1)^F\ind_{\{t=\tau,F=i\}}\quad(0\le i<D),\qquad
+ V_{\tau j}=(-1)^F\ind_{\{t=\tau,R=j\}}\quad(1\le j\le D).
+\]
+Here $Z=U_{00}-U_{10}$. In addition to the base and corner terms,
+subtract
+\begin{equation}\label{eq:stairs}
+ \sum_{\tau=0}^1\sum_{0\le i<j\le D}
+  (U_{\tau i}V_{\tau j}^{\mathsf T}+V_{\tau j}U_{\tau i}^{\mathsf T}).
+\end{equation}
+To verify this identity note that $R>G$ and $S>F$ are mutually
+exclusive as $R\le F$, $S\le G$. On either event with $t=u$ the parity
+test is reversed, changing the value by $-(-1)^{F+G}$, as required.
+
+Let $X$ collect the $4+4D$ columns $A,U,V$. We have $H_m=XJX^{\mathsf T}$.
+The matrix $J$ has an identity block on $A$ and on $U,V$ a block
+$\left(\begin{smallmatrix}C&-M\\-M^{\mathsf T}&0\end{smallmatrix}\right)$,
+where $C$ encodes the corner correction and $M$ is the direct sum of two
+upper triangular matrices of ones on and above the diagonal. Swapping
+the block columns shows $|\det J|=1$. For each $\tau$ take two zero-excess
+rows of different $F$-parities with $F\ge D$, one zero-excess row for
+each $F=i<D$, and one row of each positive excess. Their feature
+submatrix is block triangular with diagonal entries $\pm1$ after
+ordering the parity columns appropriately. Thus the corresponding
+principal minor of $H_m$ is unimodular, proving the theorem.
+\end{proof}
+
+\subsection{A translation between the two pairs}
+For $m=5,6$, one has $D=1$. An explicit outcome-preserving monoid
+isomorphism from $\ga$ onto $\quot_m$ uses the substitution
+\[
+ A\mapsto(1),\qquad B\mapsto(3),\qquad
+ C\mapsto(5),\qquad D\mapsto(4,1).
+\]
+Here the letter $D$ in the display means the heap type. Extend the map by
+concatenation. Indeed $t$ of the image is $n\bmod2$, $F\bmod2$ is
+$b\bmod2$ for the number $b$ of type $B$ heaps, $F=0$ corresponds to
+all $A$, and $R=1$ corresponds to exactly one $C$ with only $A$ otherwise.
+The remaining four classes have $F>0,R=0$. Thus this is a bijection of
+the eight classes and preserves the two losing classes. In reverse,
+representatives for the six possible input sizes $1,\ldots,6$ are
+\[
+ (1),\quad(4,1),\quad(4),\quad(4,4),\quad(9),\quad(4,1).
+\]
+The correspondence preserves the outcome of every sum. It makes no
+assertion about correspondence of legal moves.
+
+\subsection{The integral algebra}
+Form the free abelian group on the monoid, with multiplication extended
+bilinearly, and let $\ell$ be the linear extension of the losing
+indicator. Quotient by the ideal $\{v:\ell(vw)=0\text{ for all }w\}$.
+Call the result $\mathcal R_m$. The ideal is the kernel of the map
+sending a linear combination of positions to its vector of evaluations
+against contexts. Thus $\mathcal R_m$ is free abelian of rank
+$\operatorname{rank}H_m$.
+
+\begin{theorem}\label{thm:ring}
+When $D\ge1$ the integral algebra has the presentation
+\[
+ \mathcal R_m\simeq
+ \Z[a,z,y]/(a^2-1,\ z^D(z^2-1),\ z^D y,\ y^2).
+\]
+In particular it is a product of $\Z[a,z]/(a^2-1,z^2-1)$ and
+$\Z[a,z,y]/(a^2-1,z^D,y^2)$.
+\end{theorem}
+\begin{proof}
+Let $a$ be a singleton and $z$ a heap of two. For $1\le j\le D$
+write $w_j$ for the position $(2j+3,1)$ with data $(j+1,0,j)$ and put
+$y_j=w_j-z^{j+1}$. The row for a position $(F,t,j)$ of positive excess
+minus the row for $(F,t,0)$ depends only on $j,t$ and $F\bmod2$, by
+\eqref{eq:stairs}. As $F\equiv j+1\bmod2$, this difference is exactly
+the row of $a^t y_j$. Thus every monoid element in the algebra is
+$a^t z^F$ or $a^t(z^F+y_j)$. A two decreases positive excess by one,
+giving $zy_j=y_{j-1}$ with $y_0=0$. Put $y=y_D$.
+Hence $z^D y=0$, and $y^2=0$ since $w_D^2,w_D z^{D+1},z^{2D+2}$
+have the same data. The two remaining relations follow from
+\eqref{eq:bounded}. The resulting surjective presentation is generated
+as a module by
+\[
+ a^s z^i\quad(s=0,1,\ 0\le i<D+2),\qquad
+ a^s z^i y\quad(s=0,1,\ 0\le i<D).
+\]
+There are $4D+4$ elements, the rank already proved. A spanning family
+of that size in a free abelian group of equal rank is a basis, so there
+are no additional relations. The two displayed factors follow by the
+Chinese remainder theorem because $z^D$ and $z^2-1$ are comaximal.
+\end{proof}
+
+\subsection{Multilinear consequence}
+At $s\ge2$ sites take the tensor with entry $\ell(x_1\cdots x_s)$
+indexed by classes at the sites. Every nontrivial flattening has rank
+$\rho=\operatorname{rank} H_m$ over every field. Multiplication within
+each side factors the flattening through $H_m$, and setting all but one
+site per side to the identity recovers $H_m$ as a submatrix. Moreover
+its nonzero Smith factors are all one by Theorem~\ref{thm:matrix}.
+
+In the wire model of~\cite{atg}, place the sites in increasing order
+at real coordinates $x_1<\cdots<x_s$ on a line. A wire of dimension
+$q$ is an index shared between two sites, costing their distance times
+$\log_2 q$. Local maps may be chosen over $\Z$ or over a field.
+The exact minimum wire cost is
+\[
+ (x_s-x_1)\log_2\rho .
+\]
+For the lower bound every intervening cut has rank $\rho$ and the product
+of the crossing dimensions must be at least that large. Multiply the
+log inequalities by the consecutive gaps and add. For the upper bound
+one passes the coordinates of the running product in a basis of
+$\mathcal R_m$ along each successive wire, evaluating by $\ell$ at the
+last site. The integral maps also work over every field.

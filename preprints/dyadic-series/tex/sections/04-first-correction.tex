@@ -1,0 +1,126 @@
+\section{The first correction term}\label{s:second}
+
+We refine Lemma~\ref{l:replace} to determine the coefficient of $1/s$.
+To compare $S(s)-B(s)$ with $G(s)/s$, we approximate the change
+in a single factor, replace the preceding product and extend the sum
+to all integer indices. It then remains to bound $R(s)$ separately.
+
+\begin{proof}[Proof of Theorem~\ref{t:expansion}]
+The function $Q$ is positive and continuous by Section~\ref{s:profile}.
+Since $B(y)\le1+y$ and $Q(2y)\le1$, the terms of \eqref{eq:G}
+are bounded by $(y_j^2+y_j^3)\ee^{-y_j}/2$. On compact subintervals
+of $(0,\infty)$ this bound decays geometrically as $j\to+\infty$
+and faster than geometrically as $j\to-\infty$. Hence $G$ is
+continuous. All its terms are positive, and shifting the index by
+one gives $G(2x)=G(x)$.
+
+\textbf{Change in one factor.}
+Let $y_j=s2^{-j}$. Since $0\le a-(1-\ee^{-a})\le a^2/2$
+for $a\ge0$, we obtain from \eqref{eq:a}
+\[
+ \left|\delta_s(y)-\frac{y^2\ee^{-y}}{2s}\right|
+ \le \frac{\ee^{-y}}{s^2}\left(\frac23 y^3+\frac12y^4\right)
+ \qquad(0<y\le s/2).
+\]
+Summing this error against $T_{j-1}(s)B(y_j)$ costs at most
+\[
+ \frac1{s^2}\left(\frac23(16+96)+\frac12(96+768)\right)
+ <\frac{507}{s^2}
+\]
+by \eqref{eq:dyad}.
+
+\textbf{Preceding product.}
+For $j\ge1$ we have $Q(2y_j)=P_{j-1}(s)Q(s)$. Telescoping gives
+$\bigl|\prod_i a_i-\prod_i b_i\bigr|\le\sum_i |a_i-b_i|$
+for finite products with factors in $[0,1]$. Consequently
+\[
+\begin{aligned}
+ 0\le T_{j-1}(s)-Q(2y_j)
+ &\le\sum_{\ell=1}^{j-1}\delta_s(y_\ell)+1-Q(s)\\
+ &\le\frac4s+\frac1{\ee^s-1}\le\frac5s .
+ \end{aligned}
+\]
+Here $2^h\ge h+1$ gives $1-Q(s)\le1/(\ee^s-1)$.
+After the preceding approximation to $\delta_s$, the error from
+replacing $T_{j-1}(s)$ by $Q(2y_j)$ is at most
+\[
+ \frac5s\sum_{j\ge1}\frac{y_j^2\ee^{-y_j}B(y_j)}{2s}
+ \le\frac{5(4+16)}{2s^2}=\frac{50}{s^2}
+\]
+by \eqref{eq:dyad}.
+
+\textbf{Extension of the sum.}
+Since $y_j\ge s$ for $j\le0$, the additional terms of $G(s)/s$
+have sum at most
+\[
+ \frac1{2s^2}\sum_{j\le0}(y_j^3+y_j^4)\ee^{-y_j}\le\frac{56}{s^2}.
+\]
+Finally $R(s)\le s^{-2}\sum_{j\le0}(y_j^2+y_j^3)\ee^{-y_j}
+\le20/s^2$. Adding the four bounds gives
+$507+50+56+20=633$, so the stated constant $640$ can be replaced
+by $633$.
+\end{proof}
+
+For $x\in[1,2]$ and $s_n=\lfloor 2^nx\rfloor$, Theorem~\ref{t:expansion}
+and $G(s_n)=G(2^{-n}s_n)\to G(x)$ give
+\[
+ s_n\bigl(D(s_n)-F(s_n)\bigr)\longrightarrow G(x).
+\]
+Subtracting $F(x)$ instead would add the term $s_n(F(s_n)-F(x))$.
+For $x=1$ and $x=3/2$ this term vanishes for $n\ge1$. The two
+resulting limits are distinct.
+
+\begin{corollary}\label{c:two}
+The scaled residual $s(D(s)-F(s))$ has different limits along the
+sequences $2^n$ and $3\cdot 2^n$. In particular $G$ is nonconstant.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:expansion} these limits are $G(1)$ and $G(3/2)$.
+We obtain the disjoint enclosures
+\[
+ 1.2372926<G(1)<1.2372927,\qquad
+ 1.2368777<G(3/2)<1.2368778 .
+\]
+For these bounds we use the outward rounding
+in Section~\ref{s:digits}, implemented for \eqref{eq:G} in
+\tx{correction} in \tx{computations/finite.py}. We retain the terms
+$y=2^ix$ with $-21\le i\le5$. For $i\le-22$ each term is bounded
+by $y^2$, so their sum is at most $4\cdot2^{-44}/(1-1/4)<2^{-41}$.
+For $i\ge6$ we have $y\ge64$ and $y^3\le\ee^{y/2}$.
+Thus the upper tail is bounded by
+$\sum_{h\ge0}\ee^{-32(h+1)}<2^{-31}$.
+
+We start with $1-2^{-63}\le Q(64x)\le1$, since
+$1-Q(64x)\le\sum_{h\ge0}\ee^{-64(h+1)}<2^{-63}$.
+For decreasing $i$ we use $Q(y)=(1-\ee^{-y})Q(2y)$.
+In the other direction we start at $u=x/2^{50}$ with
+$1\le B(u)\le1+u$ and enclose $\ee^{-u}$ by Taylor sums of
+degrees 11 and 12. At each doubling we use \eqref{eq:double}
+for $B$ and square the exponential.
+\end{proof}
+
+To illustrate the approach to these two limits, the table gives
+strict lower bounds for $s(D(s)-F(s))$. Adding $10^{-7}$ to each
+entry in the last column gives a strict upper bound. Here
+$x=s/2^{\lfloor\logtwo s\rfloor}$.
+\[
+\begin{array}{@{}rrc@{}}
+\toprule
+x&s&s(D(s)-F(s))\\
+\midrule
+1&8&1.1882053\\
+1&32&1.2244729\\
+1&512&1.2364782\\
+1&2048&1.2370889\\
+3/2&96&1.2324203\\
+3/2&384&1.2357630\\
+\bottomrule
+\end{array}
+\]
+For each row we use $F(s)=F(x)$ and evaluate the finite sum
+$H$ of Section~\ref{s:digits} on the singleton $\{x\}$. We widen
+the resulting interval by $10^{-24}$ at both ends by
+Lemma~\ref{l:error}. We sum $S(s)$ through $k=80$, with remaining
+tail at most $s2^{-80}$ since $T_k(s)\le s2^{-k}$ for $k>0$.
+After subtracting $\lfloor\logtwo s\rfloor+\logtwo x$ and the
+enclosure for $F(x)$, we multiply by $s$.

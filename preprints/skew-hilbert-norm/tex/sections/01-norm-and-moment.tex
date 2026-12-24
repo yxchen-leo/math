@@ -1,0 +1,78 @@
+\section{The norm and a one-sided moment}\label{s:intro}
+
+Let $R$ be a positive integer and put
+\[
+ (T_R)_{jk}=
+ \begin{cases}
+  (j-k)^{-1}& j\ne k,\\
+  0 & j=k,
+ \end{cases}
+ \qquad 0\le j,k<R.
+\]
+The operator norm is taken on $\C^R$ with its Euclidean norm.
+This skew-symmetric Toeplitz matrix occurs in Hilbert's second inequality \cite[p.~1]{Matthews}.
+The Matthews reference in the comment on OEIS A076823 \cite{OEIS} concerns $T_R$. The sequence itself uses the Hankel matrix with entries $1/(j+k+1)$.
+
+For $T_R$, Preissmann and L\'ev\^eque \cite[Section~2.1, p.~201]{PL} give bounds of the form
+\[
+ \frac{a}{R}<\pi-\norm{T_R}<b\,\frac{\log R}{R}\qquad(R\ge2)
+\]
+with $a,b>0$. They attribute to Preissmann in his 1985 thesis, and independently to Montgomery, the conjecture that the deficit is asymptotic to a positive multiple of $(\log R)/R$.
+Matthews \cite[p.~1]{Matthews} records Montgomery's formulation in terms of an eigenvalue. We determine the constant in both formulations.
+
+\begin{theorem}\label{t:main}
+As $R$ tends to infinity,
+\[
+ \lim_{R\to\infty}\frac{R}{\log R}\bigl(\pi-\norm{T_R}\bigr)=\frac{2}{\pi}.
+\]
+For $R\ge2$, the eigenvalue of $T_R$ with largest imaginary part is $\ii\mu_R$, where $\mu_R=\norm{T_R}>0$. Thus $\pi-\mu_R\sim (2/\pi)(\log R)/R$.
+\end{theorem}
+
+In a research note, \tx{nixhound} \cite{nix} gave an argument for the lower bound $\pi-\norm{T_R}\gg(\log R)/R$ using polynomial approximation near zero.
+This determines the order in conjunction with \cite{PL}. Finding the leading coefficient requires matching estimates.
+The value $2/\pi$ was proposed by \tx{dzako} \cite{dzako}, who reduced the problem to two estimates and gave Lean proofs of the Rayleigh bound and the Fourier identity used in Proposition~\ref{p:ray}.
+We establish both estimates by proving a uniform lower bound for a first moment and exhibiting trial vectors for the matching upper bound.
+
+A unit vector $v$ determines a trigonometric polynomial $P_v$ whose squared modulus has mean one. By \eqref{e:variational}, minimizing the first moment of this mass on $[0,2\pi]$ gives the norm deficit.
+The periodic extension of the multiplier $t$ jumps from $2\pi$ to zero. A small moment therefore requires concentration just to the right of zero, with very little mass immediately to the left.
+
+\noindent\textbf{Organization.}
+After the common reduction in Proposition~\ref{p:ray}, we prove the bounds independently.
+In Section~\ref{s:lower} we use the degree restriction to limit how quickly $|P_v|$ can increase across zero. In Section~\ref{s:upper} we construct a vector by sampling a function whose phase varies logarithmically at the endpoints.
+Section~\ref{s:check} gives finite examples and identifies the formal results.
+
+\noindent\textbf{Conventions and notation.}
+All logarithms are natural. The inner product is conjugate-linear in the first argument. We use $\norm{\cdot}$ for the Euclidean norm and its induced operator norm.
+The normalized measure on a period is $\dd t/(2\pi)$.
+
+\subsection{The variational formula}
+To express the moment in terms of the quadratic form of $\ii T_R$, we write, for $v=(v_0,\ldots,v_{R-1})\in\C^R$,
+\[
+ P_v(t)=\sum_{j=0}^{R-1}v_j\ee^{-\ii jt},\qquad
+ \Lag(v)=\mn\int_0^{2\pi}t\,\abs{P_v(t)}^2\dd t .
+\]
+Parseval's identity gives $\mn\int_0^{2\pi}|P_v(t)|^2\dd t=\norm v^2$.
+We now minimize the moment over all choices of the coefficients with this integral equal to one.
+
+\begin{proposition}\label{p:ray}
+The norm deficit satisfies
+\begin{equation}\label{e:variational}
+ \gap_R:=\pi-\norm{T_R}=\min_{\norm v=1}\Lag(v).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For an integer $k\ne0$, integration by parts gives
+\[
+ \mn\int_0^{2\pi}(\pi-t)\ee^{\ii kt}\dd t=\frac{\ii}{k}.
+\]
+The mean at $k=0$ is zero. Expanding the square gives
+\begin{equation}\label{e:form}
+ \langle v,\ii T_R v\rangle
+ =\mn\int_0^{2\pi}(\pi-t)|P_v(t)|^2\dd t
+ =\pi\norm v^2-\Lag(v).
+\end{equation}
+The matrix $\ii T_R$ is Hermitian. If $\ii T_Rv=\lambda v$, then $\ii T_R\bar v=-\lambda\bar v$, since $T_R$ is real and $\lambda$ is real.
+Thus the largest eigenvalue of $\ii T_R$ is $\norm{T_R}$ and the smallest is $-\norm{T_R}$.
+Maximizing the left side of \eqref{e:form} on the unit sphere proves \eqref{e:variational}, with the minimum attained.
+The smallest eigenvalue of $\ii T_R$ corresponds to the point $\ii\norm{T_R}$ of the spectrum of $T_R$. Hence $\mu_R=\norm{T_R}$, which is positive for $R\ge2$ since $(T_R)_{10}=1$. In size one the matrix is zero.
+\end{proof}

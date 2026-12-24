@@ -1,0 +1,151 @@
+\section{Sampling and stable contractions}\label{sec:stable}
+
+To express \eqref{eq:Z} as an expectation, we partition the $N$
+positions at a vertex $v$ into groups of sizes $b_e$ for $e\ni v$.
+An edge of size zero corresponds to an empty group. Independently
+at each vertex we select a uniform $m$-subset. Write $s_{v,e}$ for
+the count selected in group $e$. The joint law at $v$ and the
+marginal for a group of size $b$ are
+\begin{equation}\label{eq:law}
+ P_v(s)=\indic_{\{\sum s_e=m\}} C^{-1}\prod_{e\ni v}\binom{b_e}{s_e},
+ \qquad h_b(s)=C^{-1}\binom bs\binom{N-b}{m-s}.
+\end{equation}
+On its support $\max(0,m+b-N)\le s\le\min(b,m)$ the latter is
+positive. We use zero outside this interval and write $H_b=\max_s h_b(s)$.
+For $e=uv$ with row $u$ and column $v$, let $K_e$ be the indicator
+of $s_{u,e}=s_{v,e}$ divided by $h_{b_e}(s_{u,e})$. Define
+\begin{equation}\label{eq:match}
+ Z_J=\EE\prod_{e\in J}K_e=\EE\prod_{e=uv\in J}
+ \frac{\indic_{\{s_{u,e}=s_{v,e}\}}}{h_{b_e}(s_{u,e})}.
+\end{equation}
+For the full set of positive edges, each common count is an entry
+of $A$. Multiplication of the $2k$ vertex laws contributes $C^{-2k}$.
+For each edge the factor $K_e$ cancels one copy of
+$\binom{b_e}{a_e}$ and contributes $C/\binom{N-b_e}{m-a_e}$.
+For $b_e=0$ this last ratio is 1. Hence $Z_J=Z(B,m)$, and independence
+gives a product over the connected components of the support.
+
+\subsection*{A polynomial for the unprocessed positions}
+We need the distribution of the positions left over after matching
+the counts on the edges in $J$. Let $R_J$ and $S_J$ be the sets
+of row and column positions on edges outside $J$. For a position
+$a$ write $I_a$ for its selection indicator. We use the polynomial
+\[
+ G_J(z)=\EE\left[
+ \prod_{e\in J} K_e
+ \prod_{a\in R_J} z_a^{I_a}
+ \prod_{a\in S_J} z_a^{1-I_a}\right].
+\]
+Thus $G_J(\mathbf{1})=Z_J$. In $G_{\varnothing}$ each row
+contributes an elementary symmetric polynomial $e_m/C$ and each
+column contributes $e_{N-m}/C$, in disjoint variables. Recording
+nonselections at the columns will allow us to match a pair of
+positions by taking a linear coefficient.
+
+A real polynomial is stable if it has no zero when all its variables
+have positive imaginary part. We use the usual closure properties
+under products, diagonalization, positive rescaling, derivatives,
+real specialization and polarization. Derivatives and specialization
+may give the zero polynomial. See \cite[Lemma~2.4 and
+Proposition~5.1]{Wagner}. For example, the stability of $e_h$ follows
+by extracting a coefficient in $t$ from $\prod_i(t+x_i)$.
+Polarization of a variable $z$ of degree at most $d$ replaces
+$z^j$ by $e_j(y_1,\ldots,y_d)/\binom dj$.
+
+Our first use of stability concerns the joint law on a forest.
+We will also need its one-vertex marginals to bound an infimum.
+
+\begin{lem}[Attaching a vertex]\label{lem:tree}
+After matching a forest, the polynomial in the remaining positions
+is multiaffine and real stable. It has value 1 at the all-ones vector.
+The induced weighted distribution at each vertex, viewed separately,
+is still uniform on the $m$-subsets.
+\end{lem}
+\begin{proof}
+We root each tree and build it by attaching one fresh vertex at
+a time, introducing its sample only when it is attached. At an edge of
+size $b$, identify all $b$ old variables on the edge with $z$ and put
+$d=N-b$. If the old vertex is a row, an exponent $s$ records $s$
+selections. The new column has the required count with probability
+$h_b(s)$, cancelling the denominator in~\eqref{eq:match}. It must have
+$d-m+s$ unselected positions among the $d$ remaining positions, uniformly
+located. Multiply the diagonalized polynomial by $z^{d-m}$ and
+polarize into $d$ variables.
+
+If the old vertex is a column, the exponent $s$ records $b-s$
+selections. The new row has $m-b+s$ selections left. This time multiply
+by $z^{m-b}$ and polarize. In either case the new exponents lie in
+$[0,d]$ by feasibility, including when the shift is negative. Removing
+a common power of $z$ introduces no zero in the open upper half-plane.
+For $d=0$ the result is independent of $z$.
+
+Conditionally on the old configuration the new law has mass 1, so the
+old law is unchanged. The old endpoint has marginal $h_b$. Mixing
+the new conditional laws with these probabilities restores the uniform
+distribution at the new vertex. This proves the induction. Different
+trees use disjoint sets of variables.
+\end{proof}
+
+For a polynomial $G$ with nonnegative coefficients and a vector
+$\alpha$ of nonnegative real indices, its capacity is
+\[
+ \capA_\alpha G=\inf_{z_a>0}\frac{G(z)}{\prod_a z_a^{\alpha_a}} .
+\]
+Use $\alpha_a=p$ at a row position and $\alpha_a=q$ at a column
+position. If $J$ is a forest then $\capA_\alpha G_J=1$.
+Indeed, by Lemma~\ref{lem:tree} the weights have sum 1, and the
+expected exponent of $z_a$ is $\alpha_a$. By the weighted
+arithmetic--geometric mean inequality,
+$G_J(z)\ge\prod_a z_a^{\alpha_a}$, with equality at all ones.
+Replacing $z_a$ by $t z_a$ and multiplying $G_J$ by $t^{-\alpha_a}$
+preserves its capacity for every $t>0$.
+
+After the forest is matched, both endpoints of an edge may already
+belong to the same tree. We can still match one position at each
+endpoint by the following operation.
+
+\begin{lem}[A binary pair]\label{lem:binary}
+Let $G=A+Bx+Cy+Dxy$ be real stable and multiaffine with nonnegative
+coefficients, where $A,B,C,D$ are polynomials in the other variables.
+If $\capA_{(p,q,\beta)}G>0$ with $p,q$ the capacity indices of
+$x,y$, then $B/p+C/q$ is real stable and
+$\capA_\beta(B/p+C/q)\ge\capA_{(p,q,\beta)}G$.
+\end{lem}
+\begin{proof}
+This is the binary contraction of \cite[notes 2386522 and 2502968]{board}.
+Fix positive values $z$ of the remaining variables. By real
+specialization, $G$ is stable in $x,y$. The positive capacity excludes
+the zero polynomial. Thus $AD\le BC$, since otherwise the zero
+$y=-(A+Bx)/(C+Dx)$ would lie in the upper half-plane when $x$ does.
+When $A,B,C>0$ take
+\[
+ t=\frac{A}{pq},\quad u=\frac{B}{p^2},\quad v=\frac{C}{q^2},
+ \qquad x=\frac{t}{u},\quad y=\frac{t}{v}.
+\]
+Now $Dxy\le A$, whence $G\le 2A+t(p^2+q^2)=t$. Consequently
+\[
+ \inf_{x,y>0}\frac{G}{x^p y^q}
+ \le u^p v^q\le pu+qv=B/p+C/q.
+\]
+To include zero coefficients, increase $B,C$ by $\epsilon>0$ and $A$
+by $\epsilon^2/(1+D)$. We still have
+\[
+ \big(A+\epsilon^2/(1+D)\big)D\le BC+\epsilon^2
+ \le (B+\epsilon)(C+\epsilon).
+\]
+The increased polynomial dominates $G$ for $x,y>0$. Letting
+$\epsilon$ decrease to zero proves the same bound for $G$.
+We divide by $z^\beta$ and take the infimum over $z>0$ to obtain
+the capacity inequality. Finally, $B/p+C/q$ is the coefficient of
+$w$ after setting $x=w/p$ and $y=w/q$. Differentiating in $w$ and
+setting $w=0$ preserves stability here, since the positive capacity
+excludes the zero polynomial.
+\end{proof}
+
+The operation in Lemma~\ref{lem:binary} matches two actual selection
+indicators, with weight $1/p$ for two selections and $1/q$ for two
+nonselections. To see the effect on $Z_J$, suppose
+that the edges of $J$ of size at least two form a forest.
+We first match their counts by Lemma~\ref{lem:tree} and then match
+each unit edge by Lemma~\ref{lem:binary}. At all ones the remaining
+polynomial is at least its capacity, so $Z_J\ge1$.

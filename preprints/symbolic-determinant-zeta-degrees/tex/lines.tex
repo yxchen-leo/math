@@ -1,0 +1,82 @@
+\begin{proposition}\label{prop:three}
+At three collinear sites, with the middle site between the endpoints
+and span $L$, both functionals on the indicated factor equal $L\log R$
+in either of the following arrangements.
+\begin{enumerate}
+\item For $\Gamma_{m,w}$ place $u$ input legs at each endpoint and
+all remaining legs, including the output, in the middle, where
+$1\le 2u\le m$. Then $R=\binom{w+u-1}{u}$.
+\item For $\eps_m$ place $t$ legs at each endpoint and the others
+in the middle, where $1\le t$ and $3t\le m$. Then
+$R=\binom mt$.
+\end{enumerate}
+The arrangements may be chosen independently for the two factors.
+\end{proposition}
+
+\begin{proof}
+For the upper bound use the row classes from
+Proposition~\ref{prop:smith} at each endpoint. Start with the product
+of a size-$R$ diagonal tensor from the left to the middle and one from
+the middle to the right. A map at the middle assigns to each pair of
+endpoint classes the appropriate vector of coefficients, using fixed
+representatives. At the endpoints send each basis vector to the sum
+of the words in its class, with signs for reordering in the alternating
+case. This recovers the tensor by integral maps and costs $L\log R$.
+
+For the reverse bound it suffices to restrict the $k$-th tensor power
+to a three-site unit diagonal of size $R^k\exp(-o(k))$ or larger, by
+additivity and the direct sum rule. We use coordinate restrictions
+and signs only.
+
+For the first tensor fix the extra input letters in the middle.
+Restrict each endpoint to one word for each degree-$u$ exponent vector.
+In the $k$-th power write such sequences as vectors
+$x\in\ZZ^{wk}$. Among the $R^k$ choices a common squared norm occurs
+at least $R^k/(ku^2+1)$ times. Retain this set at each endpoint.
+Keep only outputs twice a member of this set plus the fixed
+contribution. If $x+y=2z$ among members, strict convexity gives
+$x=y=z$. This is the required diagonal.
+
+For the second tensor we spell out a version of the
+Coppersmith--Winograd selection argument for tight triples
+\cite[Section 4]{cvz}. Select sorted representatives within each
+site. The support consists of ordered partitions $(A,B,C)$ into
+sets of sizes $t,t,m-2t$, with $A,B$ at the endpoints. Put
+$D=\binom{m-t}t$. In the $k$-th power there are $(RD)^k$ triples.
+Each endpoint word belongs to $D^k$ triples, and each middle word
+to $\binom{2t}{t}^k\le D^k$. Any two words in a triple determine the
+third. Regard words as indicator vectors in $mk$ coordinates, so
+$A+B+C=\mathbf1$.
+
+Choose an odd integer $M$ between $6D^k$ and $6D^k+2$. There is a
+subset $S$ of $\ZZ/M\ZZ$ of size at least $M\exp(-O(\sqrt{\log M}))$
+with $x+y=2z$ in $S$ only for equal terms. For completeness choose
+$l=\lfloor\sqrt{\log M}\rfloor$, $b=\lfloor(M/2)^{1/l}/2\rfloor$
+for large $M$, and use $l$ base-$2b$ digits in $[0,b-1]$. All numbers
+are below $M/2$ and there is no carry in sums of two of them. One
+common digit squared norm contains at least $b^l/(lb^2+1)$ numbers,
+which has the asserted size. Apply the same strict convexity argument
+to their digit vectors.
+
+Take independent uniform $X\in(\ZZ/M\ZZ)^{mk}$ and
+$\alpha,\beta\in\ZZ/M\ZZ$. Retain words whose respective labels
+\[
+ \alpha+A\cdot X,\qquad \beta+B\cdot X,\qquad
+ \big(\alpha+\beta+(\mathbf1-C)\cdot X\big)/2
+\]
+belong to $S$. The third label is the average of the first two.
+A given triple survives with probability $|S|/M^2$. Conditional
+on survival, $X$ is still uniform because the two shifts make this
+probability independent of $X$. Any distinct triple sharing a word
+can survive only with the same common label. Comparing labels at
+one of the differing endpoints forces the dot product of $X$ with
+a nonzero difference of indicator vectors to vanish. This has
+probability $1/M$ since some entry is $\pm1$.
+
+At most $3D^k$ other triples touch a given triple. By a union bound
+the expected number of surviving triples meeting no other survivor
+is at least $(RD)^k |S|/(2M^2)$. This is $R^k\exp(-o(k))$ or larger.
+Restrict to the words of these isolated triples. No cross triple
+can remain by isolation. Their signs can be removed by integral
+diagonal changes at one site. This proves the lower bound.
+\end{proof}

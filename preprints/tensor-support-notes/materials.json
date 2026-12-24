@@ -1,0 +1,67 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Sawin 行列式不变量在二元四因子张量上的支撑分类",
+      "bytes": 11533,
+      "sha256": "6301485f9fcb4bf6c37ed16edf7fa488bd708117cee97ae5fdb2e399107fccb4"
+    },
+    {
+      "file": "02.md",
+      "title": "Sawin 不变量、半正定展平与图的交替矩阵",
+      "bytes": 9354,
+      "sha256": "cf4931cf416b1c0e7d7d9bf346aa9117b924588559225623d67df70e38409101"
+    },
+    {
+      "file": "03.md",
+      "title": "从局部读数到可逆网络的几何估值",
+      "bytes": 14850,
+      "sha256": "4de0f3fae49571d2efc29d62d70c2c0cf92de73e029f7a8660deb100326bc0cc"
+    },
+    {
+      "file": "04.md",
+      "title": "奇环反对称矩阵空间的张量平方",
+      "bytes": 8573,
+      "sha256": "3a9524d31cf2c2fbe8d4efcf30a979b2bc35f3a4337331987742f4792c8257dd"
+    },
+    {
+      "file": "05.md",
+      "title": "同一普通几何谱值下有多少个不同的群张量",
+      "bytes": 9867,
+      "sha256": "faff92804abd07a38ba967e6ee6a319fea3994a82aaf31d567af9b64cd2e1e53"
+    }
+  ],
+  "index": "3246b1610ebf1e68d47d3ed5d372fa5672b72601546f7ddabf8e9ab61b608206",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f06dfd9c254b8d5d0949ab3fbd3ccb6e123850d03fd5a03d5afccb81d221c928",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 7171,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "ColumnObstruction.lean": "eb1282750ecc17d3831518e849f688fdc947b9ae95da62b0b61bc265bd96b5a2",
+      "INDEX.txt": "f0daa7660d92d8b21058ab31af4393b0fd26384aad3908c6a2d06a2ffc46d273",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_networks.py": "631cb32516d56e3508e9650731e77f7b353726c3e7c20e512c9ca1a6c2de12cc",
+      "classify_supports.py": "e3356ba08a2c2526aeedc0f32580706fecc019372c33c989e8249a1019c8ae2a",
+      "group_cut_check.py": "6eea889cea387828ccd2fec8ba2d6b58189aa30eb63373beb1fbcd322ff7f37a",
+      "odd_cycle_check.py": "c0037b14b9447245b5ead3731f9c09f2f6cf7fe81e2186fa6dc990eb4c3b16db",
+      "group_cut_data.json": "1df925034c5adcd1d9d361eba748c65404a1fc7c2395b2e5095d3484f976db40",
+      "network_proof_data.json": "6f9ac30cbff14f8b6b91cc21dfb42b97450585d8e96b2b0aadeb3a7b93300559",
+      "odd_cycle_data.json": "63c4275621f7cd378220a7bba6457fe0e9f20a57aa5ad0dfa96562e83e58ea37",
+      "support_proof_data.json": "cb5f33c89240e6bb79b8804af165b1ed402b5848992e767b807dfd8db63d8ffe"
+    },
+    "packed": {}
+  },
+  "guide": "16328443d1fcd2944f7e69a683927bfb1a3cfdc42dec9140061c29079788b022"
+}

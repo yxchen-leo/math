@@ -1,0 +1,241 @@
+\section{Finite sets and compatible symmetries}\label{sec:diag}
+
+The ratio tests of Lemma~\ref{lem:ratios} use constants from $G$.
+To remove constants in $H$, we will quantify over enumerations of
+two finite sets. One generates $H$. The other records which
+symmetries of $H$ are compatible with the quotient by units.
+
+Write $P$ additively. Since $xy\in U$ with $x,y\in D$ implies $x,y\in U$,
+$P_+\cap(-P_+)=\{0\}$. Write
+\[
+ P^\circ=P_+\setminus\{0\},\qquad
+ A_0=P^\circ\setminus(P^\circ+P^\circ).
+\]
+The set $A_0$ is definable without parameters and equals any minimal
+finite generating set of $P_+$ with zero removed. Indeed, every
+indecomposable element belongs to every generating set. If a generator
+were a sum of two nonzero elements, we could express both as sums of
+generators. If the chosen generator occurred on the right, cancellation
+would give a nonempty sum of elements of $P^\circ$ equal to zero.
+Otherwise the chosen generator would be redundant. Thus $A_0$ is
+finite and generates $P_+$ as a monoid and $P$ as a group.
+
+We next specify which permutations of the two generating sets
+can occur together.
+
+\begin{lem}[Finite orbit test]\label{lem:orbit}
+There is a finite parameter-free definable subset $B\subseteq G$
+generating $H$ such that every compatible pair permutes $B$ and $A_0$
+in its respective sorts. Given enumerations of these two finite sets,
+their joint orbit under the compatible pairs is definable without
+parameters. In particular, there are only finitely many such pairs.
+\end{lem}
+\begin{proof}
+For $U$ finite take $B=\pi^{-1}(\{0\}\cup A_0)$. Every fibre is finite,
+and this set generates $G$. For infinite $U$, take any finite generating
+list of the subgroup $H$. For each entry $h$ choose $m\ge1$ and a
+group word $w$ such that $h^m=w(\mathbf b)$ for a tuple from $B_S$.
+Include in $B$ every root of $x^m=w(\mathbf y)$ as $\mathbf y$ ranges
+over all tuples of the specified length from $B_S$. Allow the empty
+word $1$ for torsion elements. Finally include all of $B_S$. The
+set is finite since a fixed power map has finite kernel on $G$. It
+lies in $H$, contains the generators, and is invariant under $\eta$
+by~\eqref{eq:pair}. This construction needs no named element of $G$.
+
+Let $\mathbf b,\mathbf a$ enumerate $B,A_0$, respectively. For a
+permutation of each list we compare the following tests before
+and after permutation. Here $u,v$ are group words on the appropriate
+list, and $w$ is a word in the additive group $P$.
+\[
+\begin{gathered}
+ u(\mathbf b)=v(\mathbf b),\qquad
+ u(\mathbf a)=v(\mathbf a),\\
+ S(u(\mathbf b),v(\mathbf b)),\qquad
+ \pi(b_i)=w(\mathbf a).
+\end{gathered}
+\]
+If all word equalities have the same truth values, evaluating words
+on the permuted lists gives automorphisms of $H$ and $P$.
+The second row expresses preservation of $S$ and compatibility
+with $\pi$ on generators. Since $A_0$ generates $P_+$, the resulting
+pair satisfies \eqref{eq:pair}. Conversely, every compatible pair
+preserves the tests.
+
+For each
+inadmissible permutation choose one test it fails, with the correct
+truth value specified. There are finitely many permutations. The
+conjunction of these finitely many tests, together with the condition
+that each list enumerates the full corresponding set without repetition,
+defines the orbit. Empty generating lists are allowed.
+\end{proof}
+
+Suppose a formula $\varphi(\mathbf x,\mathbf h)$ uses a tuple of
+constants in $H$ and, for every compatible pair,
+\[
+ \mathcal G\models\forall\mathbf x\,
+ \bigl(\varphi(\mathbf x,\mathbf h)
+       \leftrightarrow\varphi(\mathbf x,\eta(\mathbf h))\bigr).
+\]
+We write $\mathbf h$ as words in $\mathbf b$ and existentially
+quantify both enumerations over the joint orbit of
+Lemma~\ref{lem:orbit}. The resulting formula has no parameters.
+In Section~\ref{sec:criterion-proof} the invariant data will be the
+full lists $R_{I,j}$, though a pair may move individual entries.
+
+\section{The case of infinitely many units}\label{sec:ultra}
+
+Suppose $U$ is infinite. To prove necessity in Theorem~\ref{th:main}
+we must recognize the elements of $G$ that lie in finite parameter-free
+definable sets and compare the types of tuples from $H$.
+A compatible pair need not lift to an automorphism of $G$, as
+Example~\ref{ex:nolift} shows. We use a sequence of embeddings of
+finite index to obtain an elementary embedding of an ultrapower.
+
+In this section we also write the group law of $G$ additively.
+The relation $S$ still means the fixed set of pairs defined by
+complex addition in Section~1. In group formulas $+$ now denotes
+the abstract group operation.
+
+\begin{lem}[Elementary embedding in an ultrapower]\label{lem:pure}
+Let $f_n:G\to G$ be injective homomorphisms, for $n\ge1$, mapping
+$S$ onto $S$ under the coordinatewise action. Suppose they induce
+automorphisms of $P$ preserving $P_+$ and have finite indices
+$[G:f_n(G)]$ relatively prime to $n!$. For any nonprincipal ultrafilter
+on the positive integers, the induced map $f=[f_n]$ on the ultrapower
+$\mathcal G^*$ is an elementary embedding.
+\end{lem}
+\begin{proof}
+Write $E=f(G^*)$. The map to the induced structure on $E$ is an
+isomorphism, because $D=\pi^{-1}(P_+)$ and all relations are preserved
+and reflected. We prove $E\preccurlyeq\mathcal G^*$.
+
+Fix the nonprincipal ultrafilter $\mathcal U$. The action on $P$
+gives $G=f_n(G)+U$, and multiplication by $n!$ is invertible on
+$G/f_n(G)$. Consequently any $w=[w_n]$ has a decomposition
+\[
+ w=e+v,\qquad e\in E,\quad v=[n!u_n],\quad u_n\in U .
+\]
+Fix $w\notin E$. Then $v\notin E$. The finite torsion subgroup of
+$G$ is permuted by each $f_n$, so all torsion of $G^*$ is in $E$.
+In particular $v$ has infinite order. The rule
+$qv=[(q n!)u_n]$ defines a homomorphism $\Q\to U^*$, using arbitrary
+values at the finitely many indices before the denominator divides
+$n!$. It is injective, since the image of $1$ has infinite order.
+
+For any $x=[x_n]\in G^*$ and fixed integer $k\ge1$ we have
+\[
+ x\in E\ \Longleftrightarrow\ \{n:x_n\in f_n(G)\}\in\mathcal U,
+ \qquad kx\in E\ \Longrightarrow\ x\in E .
+\]
+Indeed, for $n\ge k$, multiplication by $k$ is invertible on
+$G/f_n(G)$. Hence the image of $v$ in $V=G^*\otimes_\Z\Q$ lies
+outside the rational span of $E$. Otherwise clearing denominators
+would give $dv-e_0$ torsion for some $d\ge1$ and $e_0\in E$.
+Multiplication by its order would give a positive multiple of $v$
+in $E$.
+
+The subgroup $E\cap U^*$ contains infinitely many rational lines
+independent in $V$. Take $u\in U$ of infinite order and define
+\[
+ v_j=[f_n(n!\,n^j u)],\qquad
+ qv_j=[f_n((q n!)n^j u)]\qquad(j\ge0,\ q\in\Q).
+\]
+We set the representative equal to zero at the finitely many indices
+where $q n!$ is nonintegral. Each $f_n$ maps $U$ into $U$, so all
+these elements lie in $E\cap U^*$. Every nontrivial integral
+combination of the $v_j$ has infinite order, since a nonzero
+polynomial in $n$ has only finitely many integer roots and the $f_n$
+are injective.
+
+Take finitely many parameters from $E$ and add $e$ and all coordinates
+of $S^*$ to them. This is a finite list in $E$, since $S$ is finite
+and mapped onto itself. Choose $v'=v_j$ outside its rational span in
+$V$. The images of $v,v'$ are independent modulo that span. Choose
+linear forms $\lambda,\mu$ on $V$ vanishing on the span and taking values
+$(1,0)$ and $(0,1)$, respectively, on $(v,v')$. Composing with
+$G^*\to V$ in the notation, put
+\[
+ \sigma(x)=x+(\mu(x)-\lambda(x))v+(\lambda(x)-\mu(x))v'.
+\]
+The maps $q\mapsto qv$ and $q\mapsto qv'$ take values in $G^*$,
+so $\sigma$ is an endomorphism of $G^*$ even when $G$ has torsion. Since $\lambda$ and $\mu$
+exchange values under $\sigma$, it is an involution. It fixes all
+listed parameters and is the identity modulo $U^*$, so it preserves
+$D^*$ and $S^*$. It sends $w$ to $e+v'\in E$.
+
+Any witness to a formula with finitely many parameters from $E$ can
+therefore be moved into $E$ by an automorphism fixing the parameters.
+The Tarski--Vaught criterion finishes the proof.
+\end{proof}
+
+We apply Lemma~\ref{lem:pure} first to maps fixing $H$ and moving
+a given element outside $H$, then to maps realizing a prescribed
+compatible pair.
+
+\begin{prop}\label{prop:acl}
+In $\mathcal G$, the elements lying in finite parameter-free definable
+subsets of the group sort are precisely $H$. For any compatible
+$(\eta,\beta)$ and any finite tuple $\mathbf h$ in $H$, the tuples
+$\mathbf h$ and $\eta(\mathbf h)$ have the same parameter-free type
+in $\mathcal G$.
+\end{prop}
+\begin{proof}
+\head{Finite definable sets}
+Each element of $H$ is a word in the generators $B$ of
+Lemma~\ref{lem:orbit}. Evaluating the word on all tuples of the
+same length from $B$ gives a finite parameter-free definable set
+containing that element. For $g\notin H$ choose a homomorphism
+$\chi:G\to\Z$ vanishing on $H$ with $\chi(g)\ne0$, using the
+free quotient $G/H$. Fix $u\in U$ of infinite order and set
+\[
+ f_n(x)=x+n!\chi(x)u .
+\]
+These maps fix $H$ and induce the identity on $P$. The determinant
+on the free part is $1+n!\chi(u)$ by the rank-one determinant formula.
+It is eventually nonzero and relatively prime to $n!$. The maps are
+the identity on torsion, hence are eventually injective with index
+the absolute determinant. At finitely many exceptional indices use
+the identity. If $g$ lay in a parameter-free definable finite set,
+its image $[f_n(g)]$ under Lemma~\ref{lem:pure} would lie in the
+ultrapower of that same finite set, by \L o\'s's theorem. This is
+impossible since the images eventually leave every fixed finite set.
+
+\head{Types of tuples}
+Put $L=G/H$, $K=P/\pi(H)$ and let
+$q:L\to K$ be the quotient map. The given $\beta$ induces an
+automorphism $\gamma$ of $K$. We need endomorphisms $T_n$ of $L$ with
+\begin{equation}\label{eq:lift}
+ qT_n=\gamma q,\qquad \det T_n\ne0,\qquad
+ \gcd(|\det T_n|,n!)=1.
+\end{equation}
+When $L=0$ take determinant one. Otherwise lift $\gamma q$ arbitrarily
+on a basis to obtain $T$, and put $R=\ker q$. For each prime $p\mid2n!$
+write $V_p=L/pL$ and let $\overline R$ be the image of $R$ in $V_p$.
+The induced map on $V_p/\overline R\simeq K/pK$ is invertible.
+On a complement of $\overline R$ we keep the reduction of $T$.
+On $\overline R$ we use the identity. This gives an invertible map
+on $V_p$ since it induces an automorphism on $V_p/\overline R$.
+The difference from $T$ has image in $\overline R$. Lifting its
+columns to $R$ gives a map $C_p:L\to R$. By the Chinese remainder
+theorem we can choose integers $c_p$ such that
+$c_p\equiv\delta_{pr}\pmod r$ for all primes $p,r\mid 2n!$.
+Then
+\[
+ T_n=T+\sum_{p\mid 2n!} c_p C_p
+\]
+has the required reduction at every such prime and $qT_n=qT$.
+Including $2$ ensures $\det T_n\ne0$ even when $n=1$.
+
+Choose a splitting $G=H\oplus L$. On $H$ set $f_n=\eta$.
+For a basis element $b$ of $L$, regarded as an element of $G$,
+choose $y\in G$ lifting $T_n b$. By~\eqref{eq:lift},
+$\beta(\pi(b))-\pi(y)\in\pi(H)$. Thus we can take $h\in H$
+with $\pi(h)=\beta(\pi(b))-\pi(y)$ and set $f_n(b)=y+h$.
+Now $\pi f_n=\beta\pi$ on both summands.
+The map is injective, with index $|\det T_n|$, since it maps $H$
+onto $H$ and has the stated action on the quotient. It preserves
+$S$ setwise and induces $\beta$ on $P$. Lemma~\ref{lem:pure} gives
+an elementary embedding sending the standard tuple $\mathbf h$
+to the standard tuple $\eta(\mathbf h)$. By elementarity of the
+diagonal embedding these tuples have the same type in $\mathcal G$.
+\end{proof}

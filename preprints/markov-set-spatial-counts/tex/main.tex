@@ -1,0 +1,149 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdftitle={A strong approximation for the spatial counts of a Markovian set},
+ pdfsubject={Research draft on MathOverflow 102188}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\K}{\widehat K}
+\newcommand{\cm}{\widehat\mu}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fs}{\mathcal F}
+\newcommand{\GN}{\mathcal G}
+\newcommand{\dis}{\mathcal D}
+\begin{document}
+\title[Spatial counts of a Markovian set]{A strong approximation for the spatial\\ counts of a Markovian set}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+Insert one uniform point of the unit interval at each step and, after
+the first step, delete the least available point above an independent
+uniform threshold whenever possible. We couple the centered counts in
+all initial intervals, at all times through $n$, to a single Gaussian
+field with almost sure uniform error $O(\sqrt n/(\log n)^a)$ for
+every $0<a<3/16$. At a fixed time the spatial limit is a Brownian
+bridge plus an independent linear term. In time the total count has
+a time-changed Brownian limit. We also obtain the limiting spatial
+distribution, laws of the iterated logarithm and an exact finite
+recursion for the deterministic centering. A multiscale lower bound,
+a Brownian coupling of signed Poisson counts, and concentration after
+restriction to a deterministic band give the required estimates.
+\end{abstract}
+\maketitle
+\section{Statement and consequences}
+Let $U_i,V_i$, $i\ge1$, be mutually independent uniforms on $[0,1]$.
+Start with $S_1=\{U_1\}$. For $i\ge2$, insert $U_i$ and remove the
+least point strictly greater than $V_i$ if it exists. Put $S_0=\varnothing$
+and define
+\[
+ K_m(x)=\#(S_m\cap[0,x]),\qquad \mu_m(x)=\E K_m(x),\quad 0\le x\le1.
+\]
+The unused $V_1$ is convenient. Since the marks are distinct almost
+surely, none of the tie conventions for comparisons of marks matters.
+
+The question of Jouneau-Sion \cite{MO} is about $K_m(1)$. The public
+discussion \cite{desk} identifies the connection to stochastic upward
+matching. A proposed proof in the description of \cite{PR} gives the
+scalar central limit theorem using diagonal localization, a common
+Gaussian grid and an influence estimate. Its associated Lean reduction
+has two open inputs. We use the same basic insight about the diagonal.
+Our aim here is a simultaneous approximation on the time and space
+rectangle. We give all the growth and localization estimates used for
+the approximation, including a band restriction that gives summable
+error probabilities. The scalar normal law is also recovered.
+
+Let $W$ be real Gaussian white noise with Lebesgue control measure on
+$(0,\infty)\times[0,1]$. For $t>0$ put
+\begin{equation}\label{eq:G}
+ G(t,x)=\sqrt2\int_{(0,t]\times[0,1]}
+       \left(\ind_{\{u\le xs/t\}}-\frac{xs}{t}\right)W(\dd s,\dd u),
+ \qquad G(0,x)=0 .
+\end{equation}
+Take the continuous version. We verify continuity below.
+
+\begin{theorem}\label{thm:strong}
+There is a coupling of the uniform marks with one white noise on the
+whole half-strip such that, for every $0<a<3/16$,
+\begin{equation}\label{eq:S}
+ \sup_{\substack{0\le m\le n,\ m\in\Z\\0\le x\le1}}
+ |K_m(x)-\mu_m(x)-G(m,x)|
+       =O\big(\sqrt n(\log n)^{-a}\big)\quad\text{almost surely}.
+\end{equation}
+The same approximation holds with $G(nt,x)$ in place of
+$G(\lfloor nt\rfloor,x)$, uniformly for $0\le t,x\le1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:field}
+The centered field at $(\lfloor nt\rfloor,x)$, divided by $\sqrt n$,
+converges to $G(t,x)$ on the unit square, in the uniform sense of
+continuous grid interpolations. For $s,t>0$ and $h=\min(s,t)$,
+\begin{equation}\label{eq:cov}
+ \Cov(G(s,x),G(t,y))=
+ h^2\min(x/s,y/t)-\frac{2xyh^3}{3st}.
+\end{equation}
+In particular,
+\begin{align}
+ G(1,x)&\ \stackrel{\rm law}{=}\ B^\circ(x)+xZ/\sqrt3
+      &&\text{as a process in }x,\label{eq:space}\\
+ G(t,x)&\ \stackrel{\rm law}{=}\ \sqrt{v(x)}\,B(t^3)/t
+      &&\text{as a process in }t\text{ for fixed }x,\label{eq:time}\\
+ v(x)&=x-2x^2/3.\nonumber
+\end{align}
+Here $B^\circ$ is a standard Brownian bridge independent of a standard
+normal $Z$, and $B$ is a standard Brownian motion. At $t=0$ the
+quotient is defined by continuity. In particular
+\[
+ \frac{|S_n|-\E |S_n|}{\sqrt{n/3}}\ \Longrightarrow\
+ \mathcal N(0,1),\qquad \Var |S_n|\sim n/3 .
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:shape}
+Almost surely
+\[
+ \sup_{0\le t,x\le1}
+ \left|\frac{K_{\lfloor nt\rfloor}(x)}{|S_n|}-\sqrt{tx}\right|\to0.
+\]
+In particular the empirical distribution of the surviving points
+converges to the distribution with density $1/(2\sqrt x)$ on $(0,1)$.
+For every fixed $x>0$ the almost sure upper and lower limits of
+$(K_n(x)-\mu_n(x))/\sqrt{2n\log\log n}$ are $\sqrt{v(x)}$ and
+$-\sqrt{v(x)}$. Furthermore, almost surely,
+\begin{equation}\label{eq:LIL}
+ \limsup_{n\to\infty}
+ \frac{\sup_{0\le x\le1}|K_n(x)-\mu_n(x)|}
+      {\sqrt{2n\log\log n}}=\sqrt{3/8}.
+\end{equation}
+\end{corollary}
+
+The expectation is a specific deterministic centering, computable by the
+finite transfer in Section~\ref{sec:finite}. The leading shape and order
+of growth alone do not justify replacing the centering on the
+$\sqrt n$ scale.
+
+\input{cuts}
+\input{width}
+\input{local}
+\input{coupling}
+\input{limits}
+\input{finite}
+\input{references}
+\end{document}

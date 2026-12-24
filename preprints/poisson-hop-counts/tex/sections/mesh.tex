@@ -1,0 +1,129 @@
+\section{Short connections near remote vertices}\label{sec:mesh}
+
+The starting points and destinations of Proposition~\ref{prop:ray}
+are random. We construct a connected family of lattice paths which
+nearly every long route must meet. This permits travel between nearby
+routes at a linear cost. The constant in this comparison may depend
+on $\rho$. We fix the intensity before choosing the directions needed
+in Proposition~\ref{prop:ray}.
+
+\subsection{Crossing rectangles by good sites}
+Tile the plane by half-open square cells of side $a=1/10$ with centers
+$a z$, $z\in\Z^2$. Use only the Poisson points and the pair marks
+between them. For a finite number $K$, a site $z$ is good if its cell
+is nonempty and all edges with both endpoints in the union of the
+cells indexed by $\|z'-z\|_\infty\le 12$ have scaled cost at most $K$.
+Pick a representative point in each good cell. Representatives of
+nearest-neighbor good sites are joined by an edge of cost at most $K$.
+
+For any prescribed small $p_0>0$ and all sufficiently large $\rho$
+we can choose $K=K(\rho)<\infty$ so the probability of a bad site
+is at most $p_0$. First bound the empty-cell probability
+$\exp(-\rho a^2)$, then use that a bounded window contains only
+finitely many edges with finite delays. Sites with distinct indices
+in one residue class modulo $25\Z^2$ use disjoint windows.
+
+We use lattice coordinates in units of $a$. For a large integer $R$ let
+$s=\lceil R^{1/3}\rceil$. At each
+$z\in s\Z^2\cap[-40R,40R]^2$ consider the two lattice rectangles
+\begin{equation}\label{eq:grids}
+ z+[-3s,3s]\times[-s,s],\qquad
+ z+[-s,s]\times[-3s,3s].
+\end{equation}
+Each crossing will join the two short sides by nearest-neighbor
+steps. We identify this lattice path with its polygonal interpolation
+between cell centers when considering intersections in the plane.
+
+\begin{lemma}\label{lem:mesh}
+If $p_0$ is sufficiently small, almost surely for all sufficiently large
+integers $R$, each rectangle in \eqref{eq:grids} has a crossing of good
+sites of length at most $30s$. Moreover, all boxes of the form
+$a(z+[-3s-20,3s+20]^2)$ for the same $z$ contain at most
+$C_\rho s^2$ Poisson points, for a deterministic $C_\rho$.
+\end{lemma}
+
+\begin{proof}
+Call two distinct sites star neighbors when their maximum-norm
+distance is one. For a fixed simple star path on $m$ sites, the
+probability that at least half its sites are bad is at most
+$2^m p_0^{m/(2\cdot25^2)}$. Indeed, in each chosen subset of at
+least $m/2$ sites, one color class contains at least $m/(2\cdot25^2)$
+independent sites. There are at most $8^{m-1}$ such paths from any
+one start. Choose $p_0$ so that $16p_0^{1/(2\cdot25^2)}<1$.
+By a union bound over starts in $[-50R,50R]^2$ and $m\ge s$, the
+exception probability for existence of such a path is at most
+$C R^2\ee^{-c s}$. This is summable in $R$.
+
+Consider the horizontal rectangle. If there were fewer than $s$
+vertex-disjoint good left-to-right crossings, we could delete fewer
+than $s$ good sites to destroy all such crossings, by the vertex form
+of Menger's theorem \cite[Theorem 3.3.1]{Diestel}. There would then
+be a top-to-bottom simple star path of bad or deleted sites.
+To see this, place an extra column on each side. Color the left
+column and the surviving good cells reachable from it by side contacts.
+The right column is uncolored. The edges between colored and
+uncolored cells form a graph of even interior degrees, with an odd
+number of ends on each of the top and bottom sides and none on the
+lateral sides. Some chain joins top to bottom. Its successive
+uncolored neighbors are equal or star adjacent, and are bad or
+deleted since no colored cell reaches the right side of the original
+rectangle. Erasing loops gives the required star path.
+
+Such a path has at least $2s+1$ sites and more than half are bad,
+a contradiction. Of $s$ disjoint good crossings, one uses at most
+$(6s+1)(2s+1)/s\le30s$ sites. The vertical argument interchanges
+coordinates. For the second claim, each indicated box has Poisson
+mean at most a constant times $\rho s^2$. A Poisson exponential
+bound and a union bound give an exceptional probability at most
+$C R^2\ee^{-c_\rho s^2}$ when $C_\rho$ is large. Apply
+Borel--Cantelli to both estimates.
+\end{proof}
+
+\subsection{Intersections with paths in the graph}
+Choose crossings as in Lemma~\ref{lem:mesh}. Let $H_z,V_z$ denote
+the horizontal and vertical choices. If $\|z-z'\|_\infty\le s$ then
+$H_z$ meets $V_{z'}$. In the square obtained by intersecting the
+horizontal strip of the first and vertical strip of the second, each
+contains a crossing in the indicated direction. They intersect at a
+lattice vertex by planarity. Thus the representatives along all the
+crossings belong to one component. Traveling between crossings at
+centers $z,z'$ costs at most
+\begin{equation}\label{eq:link}
+                 C K\big(\|z-z'\|_\infty+s\big),
+\end{equation}
+by following neighboring centers of $s\Z^2$ and using at most a
+constant number of crossings per center.
+
+For any point $x$ with $|x|\le 2R$ choose a nearest center $z\in s\Z^2$
+to $x/a$. Every continuous curve from $x$ out of the box
+$a(z+[-3s,3s]^2)$ must meet one of
+\begin{equation}\label{eq:fence}
+         H_{z+2s\mathbf e_2},\quad H_{z-2s\mathbf e_2},
+         \quad V_{z+2s\one},\quad V_{z-2s\one},
+\end{equation}
+where $\mathbf e_2=(0,1)$. For example, a first exit at the top
+requires a crossing of the upper horizontal strip from bottom to
+top, which meets its left-to-right crossing. The same conclusion
+holds for the other sides. Figure~\ref{fig:fence} illustrates the case
+of an exit to the right, with distances in lattice units.
+\input{sections/barrier}
+
+Suppose a graph path meets one of these polygonal crossings
+when its edges are drawn as line segments. At an intersection a
+nearer endpoint $x'$ of the graph edge is at distance at most $1/2$
+from the intersection. A lattice site of the crossing is within
+$a/2$ of it, and its representative within an additional $a/\sqrt2$.
+Thus the graph endpoint and the representative are either identical
+or at distance strictly less than one. When the endpoint is a Poisson
+point, this connection costs at most $K$ by the definition of goodness.
+For boxes centered near remote targets with $R/2\le |x|\le 2R$, the
+edge at the intersection cannot be incident to the root.
+
+It follows also that every two unbounded components would be connected.
+For two fixed vertices each with paths to arbitrarily large distances,
+use \eqref{eq:fence} around each with the same sufficiently large $R$.
+All four crossings around either vertex lie at distances tending to
+infinity from the origin, so the representative argument applies also
+in the presence of the added root. By \eqref{eq:link} the two vertices
+communicate. This reasoning works simultaneously for all fixed pairs
+on the event of Lemma~\ref{lem:mesh}.

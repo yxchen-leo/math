@@ -1,0 +1,71 @@
+\section{Excluding a large class under the contradiction hypothesis}\label{s:large}
+Still assuming $f>-1$ everywhere, we show that each class has mass
+less than $16/25$.
+Suppose some class has $x\ge4/5$. Relabel the normalized coefficients $b_j$ as $a\ge b\ge c$ and set $M=-\min g/x$. Then $a\ge1$ and \eqref{eq:class} gives
+\[
+ M<(0.55+0.45x^2)/x\le1.0475.
+\]
+The function $0.55/x+0.45x$ is decreasing on $[4/5,1]$.
+
+\subsection*{Controlling imbalance within a class}
+For $0\le z\le1$, choose $\alpha$ with $\cos\alpha=-z$ and prescribe
+either $\alpha$ or $-\alpha$ on the $a$ term. Let $S=\sum_j\eta_j$.
+The sum $\delta$ of the other two arguments is $S-\alpha$ or
+$S+\alpha$, and
+\[
+ \tfrac12\big(\cos(S-\alpha)+\cos(S+\alpha)\big)
+ =-z\cos S\ge-z.
+\]
+Choose the sign giving $\cos\delta\ge-z$. Keeping this sum fixed,
+we may vary either of its two arguments freely because the
+corresponding direction and the first direction are independent.
+The minimum of $b\cos t+c\cos(\delta-t)$ is
+$-\sqrt{b^2+c^2+2bc\cos\delta}$. We obtain
+\begin{equation}\label{eq:imbalance}
+ \tfrac32M\ge az+\sqrt{b^2+c^2-2bcz}.
+\end{equation}
+Take $z=1-(3-a^2)/(4a^2)\in[0,1]$. Since $2bc\le3-a^2$, the
+radical is at least $\sqrt{(3-a^2)(1-z)}=(3-a^2)/(2a)$.
+Substitution gives
+\begin{equation}\label{eq:min}
+ M\ge(a+1/a)/2.
+\end{equation}
+Combining~\eqref{eq:min} with $M<1.0475$ gives $a<11/8$,
+since $(a+1/a)/2$ increases for $a\ge1$. We also have $w>15/16$.
+Otherwise $b+c\le45/16-a$ and \eqref{eq:imbalance} at $z=0.8$
+would imply
+\[
+ \tfrac32M\ge0.8a+\sqrt{1.8(3-a^2)-0.8(45/16-a)^2}.
+\]
+The radicand is a concave quadratic positive at both endpoints of
+$[1,11/8]$. The right-hand side is therefore concave. At each endpoint
+it exceeds $1.575$, contradicting $M<1.0475$.
+
+\subsection*{Two ranges for the remaining mass}
+For $0.8\le x\le0.95$, \eqref{eq:mass} fails because $p\ge15x/16$ and the difference
+\[
+ (1-15x/16)(1-0.965\cdot15x/16)-13(1-x^2)/60
+\]
+is convex and negative at both endpoints. Here $(1-p)(1-0.965p)$ decreases on $[0,1]$.
+
+For $0.95\le x\le1$, put $u=\sqrt{1-w}<1/4$. Since $a-b_j\ge0$,
+\[
+ \sum_j(a-b_j)^2\le\Big(\sum_j(a-b_j)\Big)^2=9(a-w)^2.
+\]
+Subtracting $3(a-w)^2$ gives
+$\sum_j(b_j-w)^2=3(1-w^2)\le6(a-w)^2$. Consequently
+\[
+ a\ge w+\sqrt{(1-w^2)/2}
+   =1+u\big(\sqrt{1-u^2/2}-u\big)\ge1+0.73u.
+\]
+By \eqref{eq:min} and monotonicity, $M\ge1+0.73^2u^2/(2(1+0.73u))\ge1+u^2/5$. Apply \eqref{eq:class} and $xu^2=x-p$ to obtain
+\[
+ 1-p<(6-2.25(1+x))(1-x)\le1.62(1-x).
+\]
+This excludes $x=1$. Otherwise \eqref{eq:mass} implies
+\[
+ 13(1+x)/60<1.62\big(0.035+1.62(1-x)\big).
+\]
+At $x=0.95$ the left side already exceeds the right side.
+As $x$ increases, the left side increases while the right side
+decreases. This completes the exclusion of $x\ge4/5$.

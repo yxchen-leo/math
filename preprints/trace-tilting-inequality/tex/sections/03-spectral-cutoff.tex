@@ -1,0 +1,126 @@
+\section{An estimate by spectral cutoffs}\label{s:weight}
+
+The proof of Theorem~\ref{t:strong} requires an integral of two resolvents separated by a matrix. The order of these factors matters. For a single positive definite matrix $P$, substitution and integration by parts on its eigenvalues give
+\begin{equation}\label{eq:sc}
+\begin{aligned}
+ c_s\int_0^\infty u^{s-1}(P+uI)^{-1}\dd u &= P^{s-1},\\
+ c_s\int_0^\infty u^s(P+uI)^{-2}\dd u &= sP^{s-1}.
+\end{aligned}
+\end{equation}
+
+We need a lower bound when the weight and the resolvent need not commute. For commuting positive definite $X$ and $P$ the bound is an equality by \eqref{eq:sc}.
+
+\begin{lemma}\label{lem:weight}
+Let $X,P$ be positive definite and put
+\[
+ K=X^{-1/2}P X^{-1/2},\qquad Z=X^{s/2},\qquad R=(K+uI)^{-1}.
+\]
+Then
+\begin{equation}\label{eq:weight}
+ c_s\int_0^\infty u^s\tr(ZRZR)\dd u
+ \ge s\tr(XP^{s-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cutoff below interpolates between two traces. Its derivative counts only pairs of eigenvalues on opposite sides of the cutoff. In dimension zero both traces vanish, so assume the dimension is positive.
+
+\textbf{Step 1. The two endpoints.}
+We work in an eigenbasis of $X$, with eigenvalues $x_i>0$. For a real cutoff \(t>0\), let
+\[
+ M_t=\operatorname{diag}(\min(x_i,t)),\qquad
+ E_t=X^{-1}M_t,\qquad R_t=(K+uE_t)^{-1},
+ \]
+and define a scalar function by
+\[
+ g(t)=c_s\int_0^\infty u^{s-1}\operatorname{tr}(M_t^s R_t)\,du .
+\]
+For $t\ge\max_i x_i$, we have $E_t=I$ and $g(t)=\tr(X^s K^{s-1})$ by \eqref{eq:sc}. For \(t\le\min_i x_i\), we have
+\[
+ R_t=X^{1/2}(P+utI)^{-1}X^{1/2},\qquad
+ g(t)=\operatorname{tr}(XP^{s-1}),
+\]
+where the second identity follows by substituting \(ut\) for \(u\) in \eqref{eq:sc}. We will bound the increase in $g$ from below by an integral of $\tr(X^sR^2)-\tr(ZRZR)$.
+
+\textbf{Step 2. Differentiation between consecutive eigenvalues.}
+Fix $t>0$ distinct from all $x_i$. Put $H_t=\{i:x_i>t\}$, $m_i=\min(x_i,t)$ and $e_i=m_i/x_i$. We first find the derivative of one diagonal entry. Let $E$ and $F$ be positive diagonal matrices with entries $e_i$ and $f_i$, and write
+\[
+ U=K+uE,\qquad V=K+uF,\qquad \Delta=U-V .
+\]
+The resolvent identity, applied twice, gives
+\[
+ V^{-1}-U^{-1}
+ =U^{-1}\Delta U^{-1}+U^{-1}\Delta V^{-1}\Delta U^{-1}.
+\]
+The second term is positive semidefinite. Replacing $V^{-1}$ there by $(uF)^{-1}$ gives an upper bound. Taking entry $jj$ and writing $R_t=U^{-1}$ when $E=E_t$, we obtain
+\[
+ u\sum_i(e_i-f_i)|(R_t)_{ij}|^2
+ \le (V^{-1}-R_t)_{jj}
+ \le u\sum_i(e_i-f_i)\frac{e_i}{f_i}|(R_t)_{ij}|^2.
+\]
+Take $F=E_z$ with $z$ close to $t$. Only $i\in H_t$ contribute. For these indices, $e_i-f_i=(t-z)/x_i$ and $e_i/f_i=t/z$. Thus both bounds have the same derivative at $z=t$. The bounds remain valid after integration against $u^{s-1}\dd u$. This proves the derivative formula for the integrated diagonal entry as well.
+
+The other terms in $g'(t)$ come from differentiating $m_i^s$. For each $i\in H_t$, the factor is $s t^{s-1}$. Integration by parts in $u$, using $\partial_u R_t=-R_t E_t R_t$, gives
+\[
+ s\int_0^\infty u^{s-1}(R_t)_{ii}\,du
+ =\int_0^\infty u^s\sum_j \frac{m_j}{x_j}|(R_t)_{ij}|^2\,du .
+\]
+Combining the two contributions yields
+\[
+ g'(t)=c_s\int_0^\infty u^s
+ \sum_{i\in H_t,\ j}\left(t^{s-1}\frac{m_j}{x_j}
+                 -\frac{m_j^s}{x_i}\right)|(R_t)_{ij}|^2\,du .
+\]
+The terms with both indices in \(H_t\) cancel in pairs, since the coefficient there is \(t^s(1/x_j-1/x_i)\). This yields the nonnegative formula
+\begin{equation}
+ g'(t)=c_s\int_0^\infty u^s
+ \sum_{x_i>t\ge x_j}
+ \left(t^{s-1}-\frac{x_j^s}{x_i}\right)|(R_t)_{ij}|^2\,du .
+ \label{eq:dcut}
+\end{equation}
+Each coefficient is nonnegative since $x_j^s\le t^s$ and $t<x_i$. On compact subintervals of $(0,\infty)$ the matrices $E_t$ have a common positive lower bound. Hence $\norm{R_t}_{\op}=O((1+u)^{-1})$ uniformly. This proves convergence of the integrals above, makes the boundary terms in $u$ vanish and gives continuity of $g$ at the eigenvalues by dominated convergence. It also bounds $g'$ on each intervening interval, so we can integrate up to the endpoints.
+
+\textbf{Step 3. Integrating the derivative.}
+For fixed \(u>0\), set \(L_t=I-E_t\) and \(h_j(t)=((R_t-R)/u)_{jj}\). The resolvent identities imply
+\begin{equation}
+ R L_t R\ \preceq\ (R_t-R)/u\ \preceq\ R_t L_t R_t .
+ \label{eq:cut}
+\end{equation}
+The two positive semidefinite remainders are \(uR L_t R_t L_t R\) and \(uR_t L_t R L_t R_t\), respectively. The diagonal bounds in Step~2 give
+\[
+ h_j'(t)=-\sum_{x_i>t}\frac{|(R_t)_{ij}|^2}{x_i}.
+\]
+For \(t\ge x_j\) the sum in \eqref{eq:dcut} with second index \(j\) is therefore
+\[
+ t^{s-1}(R_t L_t R_t)_{jj}-(t^s-x_j^s)h_j'(t)
+ \ \ge\ t^{s-1}h_j(t)-(t^s-x_j^s)h_j'(t).
+\]
+We integrate from $x_j$ to $\max_i x_i$ and integrate the term containing $h_j^\prime$ by parts. The boundary term at the lower endpoint vanishes because \(t^s-x_j^s=0\), and at the upper endpoint because \(R_t=R\). Using \eqref{eq:cut} once more, the result is bounded below by
+\begin{equation}
+ (1+s)\int_{x_j}^{\max_i x_i} t^{s-1}h_j(t)\,dt
+ \ \ge\ \frac1s\sum_{x_i>x_j}|R_{ij}|^2
+ \left[x_i^s-(1+s)x_j^s+s\,\frac{x_j^{s+1}}{x_i}\right].
+ \label{eq:pair}
+\end{equation}
+Indeed, $(L_t)_{ii}=(1-t/x_i)_+$ vanishes for $t\ge x_i$. For $x_i>x_j$ we integrate $t^{s-1}(1-t/x_i)$ from $x_j$ to $x_i$ using the primitive $t^s/s-t^{s+1}/((s+1)x_i)$.
+
+The bracket in \eqref{eq:pair} is at least \((x_i^{s/2}-x_j^{s/2})^2\). For \(r=x_i/x_j\ge1\) this reduces to
+\(2(r^{s/2}-1)\ge s(1-r^{-1})\), which follows from \(e^z\ge1+z\) and \(\log r\ge1-1/r\).
+The nonnegativity in \eqref{eq:dcut} permits Tonelli's theorem. Integrating \eqref{eq:dcut} over \(t\), using \eqref{eq:pair} and summing over \(j\), gives
+\[
+ \tr(X^s K^{s-1})-\tr(XP^{s-1})
+ \ge\frac{c_s}{s}\int_0^\infty u^s
+        \sum_{x_i>x_j}(x_i^{s/2}-x_j^{s/2})^2|R_{ij}|^2\,du.
+\]
+Since $R$ is Hermitian, we have
+\[
+ \sum_{x_i>x_j}(x_i^{s/2}-x_j^{s/2})^2|R_{ij}|^2
+ =\tr(X^sR^2)-\tr(ZRZR).
+\]
+Taking $P=K$ in \eqref{eq:sc}, we also obtain
+\[
+ \frac{c_s}{s}\int_0^\infty u^s\tr(X^sR^2)\dd u
+ =\tr(X^sK^{s-1}).
+\]
+After cancelling $\tr(X^sK^{s-1})$, we obtain \eqref{eq:weight}.
+\end{proof}

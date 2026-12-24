@@ -1,0 +1,35 @@
+{
+  "slug": "distinct-partitions-residues",
+  "title": "A000009 第一猜想的模 2ᵏ 表示",
+  "short_title": "Partition sums modulo powers of two",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "There is a strictly increasing sequence of pairwise nondividing distinct-partition numbers with 2-adic valuations 0, 1, 2, … . Subset sums of the first k terms form a complete residue system modulo 2ᵏ.",
+  "summary_zh": "可选出严格递增且两两互不整除的严格分拆数，二进赋值依次为 0、1、2、… 。对每个 k ≥ 1，前 k 项的子集和在模 2ᵏ 下形成完全剩余系。",
+  "coverage": "剩余类覆盖仍未推出每个正整数都可精确表示。阅读版仅调整版心与标题，保留原始 TeX。",
+  "references": {
+    "problem": "OEIS A000009 · first conjecture",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "eb2f5a3878bdc9bda2dda084f75e2d1d7e4c426b",
+        "branch": "codex/a000009-prime-seed"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "related": [
+    "distinct-partitions-second-conjecture"
+  ],
+  "source": {
+    "local_paper": "preprints/distinct-partitions-residues/paper.pdf",
+    "local_source": "preprints/distinct-partitions-residues/tex/reading.tex",
+    "pages": 4,
+    "paper_sha256": "1867094275390f212edba0c29eeb92f387dfab9c1c66c4cc03a0b08cac5d9853",
+    "layout": "reading-copy",
+    "materials": "preprints/distinct-partitions-residues/materials.json"
+  }
+}

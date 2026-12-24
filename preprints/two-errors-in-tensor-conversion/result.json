@@ -1,0 +1,26 @@
+{
+  "slug": "two-errors-in-tensor-conversion",
+  "title": "Equal flattening ranks and two errors in tensor conversion",
+  "short_title": "Equal flattening ranks and two errors in tensor conversion",
+  "area": "LinearAlgebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A pair of three-party tensors from the cited work has equal flattening ranks across every cut. The given spectral estimate yields a strict gap starting at dimension 25. The notes also derive quantitative consequences of a two-error bound.",
+  "summary_zh": "把算术张量几何中的一对三方张量逐切割比较，再看取幂后的差距。展平秩相同，给定的谱估计在 d ≥ 25 时却有严格间隙。另给出双误差估计的数值推论。",
+  "coverage": "张量例子、上游框架与来源引文分别标注。25 是这条估计得到严格间隙的首个维数。Lean 只覆盖列明的几何、估值和数值推论。上游论文与定理保留原有假设。",
+  "references": {
+    "problem": "Arithmetic tensor geometry · worked examples"
+  },
+  "byline": "unlisted",
+  "related": [
+    "entropy-and-the-asymptotic-spectrum",
+    "erdos-137-simple-prime-factors",
+    "tree-spectra-and-heights"
+  ],
+  "source": {
+    "local_paper": "preprints/two-errors-in-tensor-conversion/notes/01.md",
+    "materials": "preprints/two-errors-in-tensor-conversion/materials.json"
+  }
+}

@@ -1,0 +1,2 @@
+P: aa aaaba aabba ab aba abaa abaaaaaaaa abaaaaaaaaaa abaaaaaaaaaaaba abaaaaaaaaaabba abaaaaaaaaaba abaaaba abaabba ababba abbba bba
+Q: a aaaa aaaaa aaaaaabbabb aaaaabbabb aaababb aababb aabbabb abbabb b ba baaaa baaaaa baaaaaabbabb baaaaabbabb baaababb baababb baabbabb -babb babbabb

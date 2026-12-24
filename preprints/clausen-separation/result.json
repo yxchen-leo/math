@@ -1,0 +1,21 @@
+{
+  "slug": "clausen-separation",
+  "title": "Clausen values and inverse binomial series",
+  "short_title": "Clausen values and inverse binomial series",
+  "area": "Analysis",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "Assuming the specified period injectivity, the even Clausen values at π/3 from order eight onward are algebraically independent over the field of log-sine integrals, inverse binomial sums and other values listed in the notes.",
+  "summary_zh": "在给定周期单射输入下，π/3 处从八阶开始的偶数阶 Clausen 值在笔记所列的对数正弦积分、倒二项式和、多重 ζ 值等生成的域上联合代数独立。",
+  "coverage": "八阶分离保留周期单射前提。低阶恒等式及不完全 Beta 函数的推导单独说明。",
+  "references": {
+    "problem": "MSE 3257042"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/clausen-separation/notes/01.md",
+    "materials": "preprints/clausen-separation/materials.json"
+  }
+}

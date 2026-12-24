@@ -1,0 +1,312 @@
+{
+ "1/image/all/primitive": {
+  "power": 0,
+  "numerator": [
+   4
+  ]
+ },
+ "1/image/all/arbitrary": {
+  "power": 1,
+  "numerator": [
+   4,
+   4
+  ]
+ },
+ "1/measure/all/primitive": {
+  "power": 0,
+  "numerator": [
+   0,
+   1
+  ]
+ },
+ "1/measure/all/arbitrary": {
+  "power": 1,
+  "numerator": [
+   0,
+   1,
+   1
+  ]
+ },
+ "2/image/all/primitive": {
+  "power": 1,
+  "numerator": [
+   1,
+   13,
+   1,
+   8,
+   2,
+   5,
+   0,
+   2
+  ]
+ },
+ "2/image/all/arbitrary": {
+  "power": 2,
+  "numerator": [
+   1,
+   14,
+   14,
+   9,
+   10,
+   7,
+   5,
+   2,
+   2
+  ]
+ },
+ "2/measure/all/primitive": {
+  "power": 1,
+  "numerator": [
+   2,
+   1,
+   1
+  ]
+ },
+ "2/measure/all/arbitrary": {
+  "power": 2,
+  "numerator": [
+   3,
+   2,
+   -2,
+   0,
+   1,
+   0,
+   1,
+   2,
+   1
+  ]
+ },
+ "3/image/all/primitive": {
+  "power": 2,
+  "numerator": [
+   0,
+   9,
+   18,
+   65,
+   34,
+   22,
+   22,
+   12,
+   14
+  ]
+ },
+ "3/image/all/arbitrary": {
+  "power": 3,
+  "numerator": [
+   0,
+   9,
+   27,
+   83,
+   99,
+   56,
+   44,
+   34,
+   26,
+   14
+  ]
+ },
+ "3/image/anisotropic/primitive": {
+  "power": 2,
+  "numerator": [
+   0,
+   8,
+   12,
+   52,
+   20,
+   0,
+   12,
+   4,
+   4
+  ]
+ },
+ "3/image/anisotropic/arbitrary": {
+  "power": 3,
+  "numerator": [
+   0,
+   8,
+   20,
+   64,
+   72,
+   20,
+   12,
+   16,
+   8,
+   4
+  ]
+ },
+ "3/image/isotropic/primitive": {
+  "power": 2,
+  "numerator": [
+   0,
+   1,
+   6,
+   13,
+   14,
+   22,
+   10,
+   8,
+   10
+  ]
+ },
+ "3/image/isotropic/arbitrary": {
+  "power": 3,
+  "numerator": [
+   0,
+   1,
+   7,
+   19,
+   27,
+   36,
+   32,
+   18,
+   18,
+   10
+  ]
+ },
+ "3/measure/all/primitive": {
+  "power": 2,
+  "numerator": [
+   2,
+   2,
+   -1,
+   2,
+   5
+  ]
+ },
+ "3/measure/all/arbitrary": {
+  "power": 3,
+  "numerator": [
+   2,
+   3,
+   -1,
+   -1,
+   5,
+   4,
+   0,
+   2,
+   5,
+   5,
+   1,
+   -3,
+   -2
+  ]
+ },
+ "3/measure/anisotropic/primitive": {
+  "power": 2,
+  "numerator": [
+   1,
+   1,
+   -1,
+   1,
+   3
+  ]
+ },
+ "3/measure/anisotropic/arbitrary": {
+  "power": 3,
+  "numerator": [
+   1,
+   2,
+   0,
+   -2,
+   1,
+   3,
+   1,
+   2,
+   3,
+   0,
+   -1
+  ]
+ },
+ "3/measure/isotropic/primitive": {
+  "power": 2,
+  "numerator": [
+   1,
+   1,
+   0,
+   1,
+   2
+  ]
+ },
+ "3/measure/isotropic/arbitrary": {
+  "power": 3,
+  "numerator": [
+   1,
+   1,
+   -1,
+   1,
+   4,
+   1,
+   -1,
+   0,
+   2,
+   5,
+   2,
+   -3,
+   -2
+  ]
+ },
+ "4/image/all/primitive": {
+  "power": 3,
+  "numerator": [
+   0,
+   1,
+   10,
+   20,
+   24,
+   33,
+   8,
+   6,
+   4,
+   4,
+   2
+  ]
+ },
+ "4/image/all/arbitrary": {
+  "power": 4,
+  "numerator": [
+   0,
+   1,
+   11,
+   30,
+   44,
+   57,
+   41,
+   14,
+   10,
+   8,
+   6,
+   2
+  ]
+ },
+ "4/measure/all/primitive": {
+  "power": 3,
+  "numerator": [
+   1,
+   1,
+   -1,
+   0,
+   3,
+   2,
+   0,
+   -1
+  ]
+ },
+ "4/measure/all/arbitrary": {
+  "power": 4,
+  "numerator": [
+   1,
+   1,
+   -2,
+   0,
+   5,
+   1,
+   -2,
+   1,
+   2,
+   4,
+   3,
+   -2,
+   -2
+  ]
+ }
+}

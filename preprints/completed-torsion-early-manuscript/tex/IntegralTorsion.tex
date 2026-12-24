@@ -1,0 +1,1241 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=30mm,right=30mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Torsion in algebraic tensor products of completed group rings},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Torsion in algebraic tensor products\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\linespread{1.16}
+\setlength{\parskip}{3.5pt plus .5pt minus 1pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage{graphicx}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\Gamma}
+\newcommand{\g}{\gamma}
+\newcommand{\Lk}{\mathcal L}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\fr}{\operatorname{Frac}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dl}{\operatorname{dlog}}
+\newcommand{\wh}{\widehat}
+\newcommand{\la}{\lambda}
+\newcommand{\Kz}{\mathcal K}
+\newcommand{\I}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Sh}{\mathcal H}
+\newcommand{\CT}{\mathcal C}
+\newcommand{\ex}[1]{\bigwedge\nolimits^{#1}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\slab}[1]{\par\noindent{\small\color{teal}\sffamily\bfseries #1}\par\medskip}
+\newcommand{\pg}[2]{\newpage\slab{#1}{\noindent\color{ink}\Large\bfseries #2\par}\medskip}
+\newcommand{\stag}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}
+\begin{document}
+\thispagestyle{empty}
+\slab{MATHOVERFLOW 300445 \quad / \quad GROUP RINGS \quad / \quad 17 DECEMBER 2026}
+{\noindent\color{ink}\LARGE\bfseries Torsion in algebraic tensor products\\[3pt]
+of completed group rings\par}
+\medskip
+\noindent{\itshape A counterexample, its order, and a rank criterion in dimension two}\par
+\bigskip
+
+\noindent
+Let $D=\Z_p$ and let $\G$ be a finitely generated dense subgroup of a pro-$p$
+group $G$. In 2018 Andrei Jaikin asked whether
+\[
+             M(G,\G)=D[[G]]\otimes_{D[\G]}D[[G]]
+\]
+is torsion-free as an abelian group \cite{MO}. The tensor product here is
+algebraic. The answer is negative even for a torsion-free abelian group $G$.
+
+\begin{thm}\label{th:exist}
+For every prime $p$ and every $m=p^e$ with $e\ge1$, there is a dense
+$\G\simeq\Z^6$ in $G=\Z_p^2$ such that $M(G,\G)$ contains a direct sum
+of countably many cyclic groups of order $m$.
+\end{thm}
+
+\noindent
+The first proof occupies pages 2--5. It uses power series, a countability
+argument and a coefficient comparison. The rest of the paper gives a
+formula for \emph{all} the torsion when $G=\Z_p^2$. It shows that rank six
+is minimal in this group and supplies explicit generators. If the ambient
+group may vary, two generators suffice even with torsion-free $G$.
+The construction in Part IV works in a fixed group for each prime.
+
+\medskip
+\noindent\IfFileExists{TorsionGrid.pdf}{\includegraphics[width=\linewidth]{TorsionGrid.pdf}}{%
+\begin{center}$xT_{j+1,k}=T_{j,k},\quad yT_{j,k+1}=T_{j,k},\quad
+xT_{1,k}=yT_{j,1}=0.$\end{center}}
+
+\medskip
+\noindent
+{\small\textbf{Verification scope.} The separate Lean proof \cite{Lean}
+refutes the universal assertion using $p=2$. It uses a finite linear
+algebra version of the countability argument. A local Lean extension
+checks infinite independence for $p=m=2$. The general order, classification
+and two-generator results are paper proofs for independent review.}
+
+\pg{PART I \quad / \quad 1}{The algebraic quotient}
+Fix $p$, let $G=D^2$ with coordinate vectors $e_1,e_2$, and write
+\[
+ A=D[[x,y]],\qquad X=1+x,\quad Y=1+y,\qquad [(a,b)]=X^aY^b.
+\]
+Powers are taken by the binomial series. Equivalently, approximate the
+exponents by integers in $D$ and use coefficientwise $p$-adic limits.
+We use the following two facts about the ring.
+
+\head{Completed group algebra}
+The displayed map identifies $D[[G]]$ with $A$. The subgroups $p^sG$ are
+cofinal among open subgroups. Reducing coefficients modulo $p^r$ in the
+finite group rings, we obtain the ideals
+\[
+ (p^r,X^{p^s}-1,Y^{p^s}-1).
+\]
+These are cofinal with powers of $(p,x,y)$. Each quotient has $p$ nilpotent
+and $x,y$ nilpotent modulo $p$. In the reverse direction each fixed positive
+degree coefficient in $X^{p^s}-1$ tends to zero $p$-adically, and likewise
+for $Y$. Iterating inverse limits in either order gives the claim.
+
+\head{Balancing}
+Suppose $\G$ contains $e_1,e_2$. Start with the algebraic tensor product
+\[
+ E=A\otimes_{D[x,y]} A,\quad
+ \rho_g=[g]\otimes[-g],\quad d_g=\rho_g-1,\quad
+ \mu:E\longrightarrow A,\quad a\otimes b\longmapsto ab.
+\]
+The two copies of $x,y$ agree. Conversely these two equalities impose
+balancing for the coordinate generators and their inverses. Balancing for
+a further $g$ imposes $d_g=0$, since the group elements are units. As
+$\rho_{g+h}=\rho_g\rho_h$, it suffices to impose this on a generating set.
+Thus $M$ is a quotient of $E$ by an ordinary ideal.
+
+\head{Flatness and truncation}
+The $(x,y)$-adic completion of $D[x,y]$ is flat over it \cite{Stacks}.
+Hence $E$ is flat over the left $A$. In particular $x,y$ act injectively.
+These statements also hold with $D$ replaced throughout by $D/p^rD$.
+Reduction commutes with the displayed tensor product and quotient.
+
+If $g=(a,0)$ then $d_g$ lies in $x^j E$ for every $j\ge1$. Indeed, the
+two copies of $X^a$ have the same polynomial truncation modulo $x^j$.
+The analogous assertion holds on the other axis. We will divide by
+arbitrarily large \emph{finite} powers. Replacing this algebraic tensor
+product by its separated completion would lose the relevant elements.
+
+\pg{PART I \quad / \quad 2}{An integral family of torsion classes}
+Take $m=p^e$. For $i=1,2$ choose $a_i,b_i\in D$ as on page 5 and put
+\[
+ u_i=(m a_i,0),\qquad w_i=(a_i,b_i),\qquad
+ \G=\langle e_1,e_2,u_1,u_2,w_1,w_2\rangle.
+\]
+The coordinate vectors give density. In $E$ put
+\[
+ r_i=d_{(a_i,0)},\quad t_i=d_{(0,-b_i)},\quad
+ s_i=r_i-t_i,\quad h_i=(1+r_i)^m-1.
+\]
+Then $h_i=d_{u_i}$ and $s_i=(1+t_i)d_{w_i}$. Hence
+$M=E/(h_1,h_2,s_1,s_2)$. Write
+$(1+z)^m-1=mz+z^2g(z)$ and $g_i=g(r_i)$.
+
+For positive $j,k$ set $q=x^j$, $v=y^k$, $B_i=r_i/q$, $C_i=t_i/v$.
+The divisions are unique by page 2. Define in $E$, and then in $M$,
+\[
+ T_{jk}=q(B_1^2 C_2 g_1-B_2^2 C_1 g_2).
+\]
+Modulo $(s_1,s_2)$ we have $qB_i=vC_i$ and therefore
+\begin{align*}
+ qT_{jk}&=h_1 C_2-h_2 C_1,&
+ vT_{jk}&=h_1 B_2-h_2 B_1,\\
+ T_{jk}&=v C_1 C_2(B_1g_1-B_2g_2).
+\end{align*}
+In the first identity the linear terms cancel because $r_i=vC_i$.
+In the second they cancel because $r_i=qB_i$. The last line shows that
+$(m+r_1g_1)T_{jk}=0$ in $M$ since $(m+r_1g_1)vC_1=h_1$ there.
+As $qT_{jk}=0$, we conclude that
+\[
+             x^j T_{jk}=y^k T_{jk}=mT_{jk}=0.
+\]
+
+\head{Independence from one coefficient}
+Uniqueness of division gives $xT_{j+1,k}=yT_{j,k+1}=T_{jk}$.
+Suppose $T_{11}$ has exact order $m$ even in $M/mM$. In a nontrivial
+finite relation over $D/mD$, choose a coordinatewise maximal index $(j,k)$
+with nonzero coefficient. Multiplication by $x^{j-1}y^{k-1}$ kills
+every other term and leaves this coefficient times $T_{11}$, a
+contradiction. The same conclusion holds in $M$. It remains to prove
+the assertion about $T_{11}$.
+
+\pg{PART I \quad / \quad 3}{Detecting the order by a single coefficient}
+Throughout this page work over $D_m=D/mD$, retaining $A,E,M$ for their
+reductions. Take $j=k=1$ and $T=T_{11}$. We will use the following
+cancellations. Regularity means injectivity of multiplication.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item In $E[1/(xy)]$, $h_1$ is regular modulo $(h_2,s_1,s_2)$
+and $s_2$ is regular modulo $(h_2,s_1)$.
+\item For every $N\ge1$, $s_2$ is regular modulo $(s_1,y^N)$ after
+inverting $x$, and modulo $(s_1,x^N)$ after inverting $y$.
+\end{itemize}
+
+Suppose $n\in D_m$ and $nT=0$ in $M$. Write $nT=a h_1+b h_2$
+modulo $(s_1,s_2)$ in $E$. Multiply by $x$ and $y$ in turn and use the
+two identities on page 3. Upon inverting $xy$, cancel $h_1$ modulo
+$(h_2,s_1,s_2)$. Clear denominators with $L=(xy)^N$, $N\ge1$, to obtain
+\begin{align}
+ L(xa-nC_2)&=P h_2+Q s_1+U s_2, \label{eq:ux}\\
+ L(ya-nB_2)&=P' h_2+Q' s_1+V s_2. \label{eq:vy}
+\end{align}
+Multiply \eqref{eq:ux} by $y$ and subtract $x$ times \eqref{eq:vy}.
+The left side is $nL s_2$. After inverting $xy$, cancel $s_2$ modulo
+$(h_2,s_1)$ and apply $\mu$. As $xy$ acts injectively on $A$,
+\begin{equation}\label{eq:obstruction}
+                  y\mu(U)-x\mu(V)=n x^N y^N\quad\text{in }A.
+\end{equation}
+
+Modulo $y^N$ we have $t_i=0$, whence $s_i=r_i$ and
+$h_2=s_2^2g(s_2)$ because $m=0$. In \eqref{eq:ux}, after inverting $x$,
+cancel $s_2$ modulo $s_1$. We get $U=-P s_2g(s_2)$ modulo $(s_1,y^N)$
+on this chart. Thus $\mu(U)$ vanishes in $(A/y^N)[1/x]$.
+Multiplication by $x$ is injective on $A/y^N$, so $y^N\mid\mu(U)$.
+Modulo $x^N$, the identities $r_i=h_i=0$ and \eqref{eq:vy} similarly
+give $x^N\mid\mu(V)$.
+
+The coefficient of $x^N y^N$ on the left of \eqref{eq:obstruction}
+is consequently zero. This proves $n=0$ even when $D_m$ has zero
+divisors, as required.
+
+\head{What survived reduction}
+The test concerns the class of an integral element in $M/mM$.
+It needs no cancellation of $m$ in the original tensor product.
+In fact the entire family on page 3 remains independent modulo $m$.
+This also rules out a hidden division of the order-$m$ class by $m$
+inside $M$.
+
+\pg{PART I \quad / \quad 4}{Choosing parameters by countable avoidance}
+\begin{lem}\label{lem:avoid}
+Let $A$ be a commutative Noetherian ring with a countable subring $R$.
+In any family of elements of $A$ with pairwise invertible differences,
+all but countably many $f$ have $f\otimes1-1\otimes f$ regular in
+$A\otimes_R A$.
+\end{lem}
+\begin{proof}
+For each finitely presented $R[Z]$-module $W$, the module
+$A\otimes_R W$ is Noetherian over $A[Z]$. The kernels of $Z-f$ form
+a direct sum. In any finite relation, multiply by all the other $Z-g$
+to isolate the chosen summand, where each $f-g$ acts invertibly.
+Thus only finitely many kernels are nonzero for this $W$.
+
+There are only countably many finite presentation matrices. Outside
+their combined exceptional set, $Z-f$ is injective for \emph{every}
+$W$, by exactness of filtered colimits. Indeed any presentation is
+the filtered union of finite sets of generators and relations, including
+the supports of the chosen relations. Take $W=A$ with $Z$ acting by $f$.
+Uniformity permits this dependence on $f$.
+\end{proof}
+
+On each chart of page 4 the ring is the tensor square of the corresponding
+localized or truncated series ring over the matching polynomial ring.
+Balancing a character amounts to adjoining it to that countable base.
+Where $x$ is inverted the family $X^a$, $a\in D$, has pairwise invertible
+differences. Modulo $p$ a difference is a unit times $x^{p^{v_p(a-a')}}$,
+and $p$ is nilpotent. This applies also to $X^{ma}$, and similarly to $Y$.
+
+Choose $a_2,b_2,a_1,b_1$ in this order. On every chart modulo $y^N$
+with $x$ inverted require successive regularity of $r_2,r_1$.
+Modulo $x^N$ with $y$ inverted require the same for $t_2,t_1$.
+Off both axes impose the following further conditions.
+\[
+\begin{array}{c|l}
+ b_2 & s_2\ \text{regular modulo } (h_2)\\
+ a_1 & h_1\ \text{regular modulo } (h_2,s_2)\\
+ b_1 & s_1\ \text{regular modulo } (h_2,s_2)\ \text{and }(h_2,s_2,h_1).
+\end{array}
+\]
+Each step excludes at most countably many choices by Lemma~\ref{lem:avoid}.
+Also require each triple $1,a_1,a_2$ and $1,b_1,b_2$ to be rationally
+independent, giving rank six by the second then first coordinate.
+Finally, if $a$ is regular and $b$ regular modulo $a$, then $a$ is regular
+modulo $b$. In $az=bu$, first infer $u=au'$ and then $z=bu'$.
+This gives precisely the cancellations on page 4 and finishes
+Theorem~\ref{th:exist}.
+
+\pg{PART II \quad / \quad 5}{The torsion formula for the plane}
+
+Let $\G\subset D^2$ now be \emph{any} finitely generated dense subgroup,
+of rank $n$. It is free abelian. Put
+\[
+ L=D\otimes_{\Z}\G,\qquad V=\ker(L\longrightarrow D^2).
+\]
+Density makes the map onto. Choose two members of a $\Z$-basis of
+$\G$ independent modulo $p$, and take them as the coordinates of $D^2$.
+Thus $V$ is free of rank $n-2$.
+
+For each line $\ell$ in $\Q_p^2$ through the origin, put
+\[
+ \G_\ell=\G\cap\ell,\qquad
+ W_\ell=V\cap(D\otimes_{\Z}\G_\ell),\qquad
+ B=\sum_\ell\ex2 W_\ell\ \subset\ \ex2 V.
+\]
+The subgroup $\G_\ell$ is saturated, so $W_\ell$ is a direct summand
+of $V$. If $\G_\ell$ has positive rank $k$, then $W_\ell$ has rank
+$k-1$, even if the image of $D\otimes\G_\ell$ in $D^2$ is divisible by
+$p$. Only lines with $k\ge3$ contribute. The sum means the submodule
+of finite sums, automatically finitely generated over $D$.
+
+\begin{thm}\label{th:formula}
+For $A=D[[x,y]]$, $I=(x,y)$ and $G=D^2$, there is an isomorphism of
+left $A$-modules
+\[
+ \boxed{\quad M(G,\G)_{\tor}\ \simeq\
+       H^2_I(A)\otimes_D\big( (\ex2 V)/B\big)_{\tor}.\quad}
+\]
+Here torsion refers to the additive group. Explicitly
+$H^2_I(A)=A_{xy}/(A_x+A_y)=\bigoplus_{j,k\ge1}D x^{-j}y^{-k}$
+with multiplication followed by discarding all nonnegative exponents
+in either variable.
+\end{thm}
+
+\head{Strategy}
+The balanced quotient is degree zero of a Koszul complex. Its part
+with support at $I$ maps to $M$ with source $H^2_I(A)\otimes_D\ex2 V$.
+We calculate the kernel modulo every $p^a$ by looking on the punctured
+spectrum. We then lift the degree-one classes on that open set to $D$.
+This last step proves that the quotient outside the displayed image
+has no additive torsion. All other primes are units in $D$.
+
+\pg{PART II \quad / \quad 6}{A Koszul complex and two coordinates}
+In pages 7--9 the coefficient ring $R$ denotes $D$ or $D/p^aD$
+for any $a\ge1$. Set
+\[
+ S=R[[x,y]],\qquad T=S\otimes_R S,\qquad
+ \Kz=K_T(d_\g:\g\text{ in a basis of }\G).
+\]
+Here $d_\g=[\g]\otimes[-\g]-1$ in $T$, before balancing.
+The complex is homological with one generator in degree one per basis
+element and differential that sends the generator to $d_\g$.
+We have $H_0(\Kz)=M\otimes_D R$. Its terms are flat over the left $S$,
+since $S$ is flat over $R$ by polynomial completion.
+
+Multiplication $\mu:T\to S$ induces a chain map to
+$S\otimes_D\ex{\bullet}L$ with zero differential. The map is compatible
+with changes of basis. For example, replacing $\g$ by $\g+\eta$ sends
+the new generator to $E_\g+(1+d_\g)E_\eta$ in the old complex.
+Inversion uses $-(1+d_\g)^{-1}E_\g$. These changes are invertible and
+give the ordinary integral basis changes after applying $\mu$.
+
+\head{Eliminating two entries}
+Let $\alpha,\beta$ be part of a basis of $\G$ and independent over
+$\Q_p$. Set $f=[\alpha]-1$, $h=[\beta]-1$. The subgroup they span
+over $D$ is open in $G$. Consequently $S$ is finite free over $R[[f,h]]$.
+Indeed, decompose the finite group algebras by coset representatives for
+this subgroup and take inverse limits using open subgroups inside it.
+In particular $S$ is flat over $R[f,h]$, by completion.
+
+The elements $d_\alpha,d_\beta$ differ by units from the differences of
+the two copies of $f,h$. They are a regular sequence in $T$ by flat base
+change of the polynomial diagonal sequence on both sides. The Koszul
+complex on the pair therefore resolves
+\[
+                     E'=S\otimes_{R[f,h]}S.
+\]
+Projecting away the pair and using $E'$ gives a quasi-isomorphism
+to the Koszul complex on the remaining differences. This projection
+also works after localization on the left. We use the full complex to
+compare different pairs, and the shorter one for local calculations.
+
+\pg{PART II \quad / \quad 7}{Cohomology with support}
+
+Write $J=(f,h)$ for a pair as on page 7, allowing $J=I$. Let $U_J$
+be the complement of $V(J)$ in $\Spec S$. Use the two-open \v Cech
+complex $\Kz_f\oplus\Kz_h\to\Kz_{fh}$ in cohomological degrees $0,1$.
+Write $H_i(U_J,\Kz)$ for the homology of its total complex, with
+total index equal to Koszul degree minus \v Cech degree.
+
+For $H_i^J(\Kz)$ use the augmented complex starting with $\Kz$ in
+\v Cech degree zero, followed by the two terms above in degrees $1,2$.
+In particular there is an exact sequence
+\begin{equation}\label{eq:row}
+ H_1(\Kz)\to H_1(U_J,\Kz)\xrightarrow{\delta_J} H_0^J(\Kz)
+       \longrightarrow H_0(\Kz)\longrightarrow H_0(U_J,\Kz).
+\end{equation}
+We use the usual naturality under restriction to smaller opens and
+enlargement of the closed support \cite{Stacks}. Equivalently one can
+compare the two covers by their common affine refinement.
+
+\begin{lem}\label{lem:support}
+Put $\Sh_J(S)=S_{fh}/(S_f+S_h)$. The map induced by $\mu$ embeds
+$H_i^J(\Kz)$ in $\Sh_J(S)\otimes_D\ex{i+2}L$ with image
+\[
+              \Sh_J(S)\otimes_D\ex{i+2}V.
+\]
+These identifications commute with reduction of coefficients and
+enlargement of support.
+\end{lem}
+
+\begin{proof}
+As $f,h$ are a regular sequence of coordinates of a finite free base
+and the terms of $\Kz$ are $S$-flat, the augmented \v Cech cohomology
+of each term is concentrated in degree two. Taking it first gives
+\[
+ H_i^J(\Kz)=\varinjlim_N H_{i+2}\big(\Kz/(f^N,h^N)\Kz\big),
+\]
+with transitions multiplication by $fh$. Indeed
+$\Sh_J(S)=\varinjlim S/(f^N,h^N)$ by fractions with denominator
+$f^N h^N$ and filtered colimits are exact. The quotient acts on the
+\emph{left} factor. We calculate each of these homology groups next.
+
+\pg{PART II \quad / \quad 8}{Thickened support and the diagonal}
+Let $P=S/(f^N,h^N)$. The coefficient ring in the last formula is
+$P\otimes_R S$. In this ring the two differences for the actual
+coordinates $e_1,e_2$ form a regular sequence with quotient $P$.
+For regularity, start with the two monic differences in the right
+polynomial variables over $P$, then use flatness of the right $S$ over
+$R[x,y]$. For the quotient we need $P\otimes_{R[x,y]} S=P$.
+
+To verify this, choose $b$ with $p^bG\subset D\alpha+D\beta$.
+Both $X^{p^b}-1$ and $Y^{p^b}-1$ lie in $J$, since they are products
+of powers of $1+f,1+h$ minus one. Their respective $2N$-th powers
+annihilate $P$. The quotient by those two monic polynomials is the same
+in $R[x,y]$ and $S$. For instance before raising to powers, the separate
+variables are distinguished by reduction modulo $p$. For the powers as
+well, polynomial division reduces to bounded degree, with convergence
+$p$-adically because each reduction of a sufficiently high power adds
+a factor $p$. Equivalently use Weierstrass division successively.
+More explicitly, put $B_0=R[x,y]$ and let $J_0$ be the ideal there
+of the two powers. Since $J_0 P=0$, tensoring $P$ over $B_0$ with
+$S$ amounts to tensoring over $B_0/J_0$ with $S/J_0S=B_0/J_0$.
+
+Every other $d_\g$ in $P\otimes_R S$ is thus a combination
+$c_1d_{e_1}+c_2d_{e_2}$. For $\g=(a,b')$, differentiate with respect
+to the right variables, and then apply multiplication to $P$. The
+logarithmic derivatives $X\partial_X,Y\partial_Y$ give
+\[
+                     \mu(c_1)=a,\qquad \mu(c_2)=b'
+                    \quad\text{in }P.
+\]
+Indeed the right derivatives of $d_\g$ on the diagonal are $-a,-b'$.
+Formal differentiation of the binomial series is valid over $D$ and
+descends to each quotient. Replacing each remaining degree-one generator
+by $E_\g-c_1 E_{e_1}-c_2E_{e_2}$ makes its differential zero. The
+regular pair then leaves the exterior algebra on these generators over
+$P$, with image under $\mu$ exactly $P\otimes_D\ex{\bullet}V$.
+
+Taking the direct limit gives the lemma. Naturality follows from the
+single chain map $\mu$ on the full complex and the split inclusion
+$V\subset L$.
+\end{proof}
+
+\pg{PART II \quad / \quad 9}{An estimate over a formal curve}
+
+We need to locate the possible positive Koszul homology on a punctured
+plane in characteristic $p$. The following descending-field argument
+is inspired by Kowalski \cite[Proposition 3.2]{Kowalski}. We include it
+to handle a finite extension of the residue field.
+
+\begin{lem}\label{lem:curve}
+Let $k=\F_p$, $K=k'((s))$ for $k'$ finite and let
+$h_1,\ldots,h_n\in 1+sk'[[s]]$ be multiplicatively independent, with at
+least one outside $K^p$. Suppose their $\Z_p$-span, using continuous
+powers, has rank at most two. Then
+$\trdeg_k k(h_1,\ldots,h_n)\ge n-1$.
+\end{lem}
+\begin{proof}
+Take $F=k(h_1,\ldots,h_n)$, $d=\trdeg_k F$ and $C=F\cap k'$.
+The $p$-saturation of the subgroup generated by the $h_i$ inside
+$F^\times$ consists of principal units. It is free of rank $n$.
+Indeed, on a normal projective model of $F$ the divisors of these
+elements are supported on the finite union of the supports of the
+$\operatorname{div}(h_i)$. The kernel of the divisor map consists of
+constants, and only $1$ is also a principal unit. Thus the saturation
+is a subgroup of a finite-rank free abelian group and some fixed
+$p$-power of it lies in the original group.
+
+Choose a basis $z_1,\ldots,z_n$ of the saturation. The forms
+$\dl z_i=\dd z_i/z_i$ in $\Omega_{F/k}$ are independent over $k$.
+Indeed a relation forces the corresponding monomial to lie in $F^p$
+because $\ker(\dd)=F^p$. Saturation then forces all exponents to
+vanish modulo $p$. More explicitly, for a monomial $z=\prod_i z_i^{a_i}$
+with $z=y^p$ in $F$, some $p^u$-th power of $z$ belongs to the
+original group. The $p^{u+1}$-st power of $y$ then does too, so $y$
+has integral coordinates in the chosen basis.
+
+They are also independent over $C$. For a partial derivative $\partial$
+from a $p$-basis of $F$ one has
+\[
+      \partial^{p-1}\big(\partial z/z\big)=-(\partial z/z)^p .
+\]
+Write $z$ as a polynomial of degree below $p$ in that basis variable,
+over the field generated by $F^p$ and the other variables. Factor the
+polynomial over an algebraic closure and differentiate its logarithmic
+derivative as a rational function before evaluation. Each term uses
+$(p-1)!=-1$ in $k$, and the evaluation has no pole since $z\ne0$.
+
+\pg{PART II \quad / \quad 10}{The descending fields}
+Evaluating a $C$-linear relation on each $\partial$ and applying this
+identity shows that taking $p$-th roots of the coefficients preserves
+the relation. A shortest relation normalized to have one coefficient $1$
+would be fixed by this operation, by subtraction. Its coefficients
+would be in $k$, a contradiction.
+
+The kernel of the continuous map
+\[
+ \Z_p^n\longrightarrow 1+sk'[[s]],\qquad
+       c\longmapsto\prod_i z_i^{c_i}
+\]
+has rank at least $n-2$ by the fixed $p$-power observation above. It
+is saturated because principal units have no $p$-torsion. Select $n-2$
+vectors in the kernel independent modulo $p$ (the cases $n\le2$ are
+immediate). For every $m\ge1$ truncate their coordinates modulo $p^m$.
+The resulting monomials belong to
+\[
+                     F_m=F\cap K^{p^m}.
+\]
+Indeed the omitted exponents are all divisible by $p^m$. The logarithmic
+differentials of these monomials in $\Omega_{F/k}$ are the same $n-2$
+forms for every $m$, and are independent over $C$ by the first part.
+
+Because $F^{p^m}\subset F_m\subset F$, the field $F_m$ is finitely
+generated of transcendence degree $d$ over the perfect field $k$.
+Thus $\dim_{F_m}\Omega_{F_m/k}=d$ by the $p$-basis theorem
+\cite{Stacks}. The $F_m$-linear map to $\Omega_{F/k}$ has rank at most
+$d-1$. In fact, if $h_i\notin K^p$, then
+$h_i^{p^m}\in F_m\setminus F_m^p$ and its differential maps to zero.
+
+If $n-2>d-1$, our fixed forms have a nonzero relation with coefficients
+in $F_m$ for every $m$. Choose a support of minimal size recurring for
+arbitrarily large $m$, and normalize one coefficient to $1$. Eventually
+no smaller support occurs. Any two of these normalized relations for
+large indices coincide by subtraction in the field for the smaller
+index. The common coefficients belong to $\bigcap_m F_m=C$, a
+contradiction. This proves the estimate.
+\end{proof}
+
+\head{Where it is used}
+The loss of one dimension in this argument bounds the height of
+the contraction of every curve on which no nontrivial group element
+becomes $1$. The remaining curves are accounted for by the lines
+$\ell$ of page 6.
+
+\pg{PART II \quad / \quad 11}{Where positive homology can occur}
+
+Throughout the rest of Part II let $S_a=(D/p^aD)[[x,y]]$ and $\Kz_a$ be the
+corresponding complex. Write $U=\Spec S_a\setminus V(I)$ and
+$k=\F_p$. A point of $U$ is either the generic point of $\Spec S_1$ or
+a height-one prime $P$ there. At the generic point $k[\G]$ embeds
+in $S_1$. Indeed every finite set of distinct group elements remains
+distinct in some finite quotient of $G$.
+
+Suppose first that $P$ contains $[g]-1$ for some nonzero $g\in\G$.
+Write $g=p^s g_0$ with $g_0$ primitive in $G$. In characteristic $p$,
+$[g]-1=([g_0]-1)^{p^s}$. The element $[g_0]-1$ is a coordinate after
+a $D$-linear basis change of $G$. Thus
+\[
+                   P=P_\ell=([g_0]-1),\qquad \ell=\Q_p g_0 .
+\]
+Distinct lines give distinct primes, as the resulting quotient is the
+completed group algebra of $G/Dg_0$.
+
+Otherwise put $K=\fr(S_1/P)$. Here $P\ne(x)$, so Weierstrass
+preparation gives a finite extension of $k((x))$. Hence
+$K=k'((s))$ with $k'$ finite, by the structure of complete discretely
+valued fields in equal characteristic. The images of a basis of $\G$
+are multiplicatively independent principal units and lie in the
+$D$-span of $X,Y$. At least one of $X,Y$ lies outside $K^p$, since
+otherwise this closed subfield would contain $S_1/P$ and then $K$.
+Lemma~\ref{lem:curve} gives transcendence degree at least $n-1$ for
+the image of the Laurent ring $k[\G]$. Thus the contraction of $P$
+has height at most one.
+
+At all points other than the indicated $P_\ell$, the localized base
+$k[\G]$ is therefore a field or a DVR. The left localized $S_1$ is
+torsion-free over it, hence flat. The diagonal Koszul resolution of a
+Laurent polynomial ring shows that
+\[
+ H_i(\Kz_1)_P=\operatorname{Tor}^{k[\G]}_i((S_1)_P,S_1)=0
+                       \qquad(i>0).
+\]
+Indeed tensor the diagonal resolution first on the right with $S_1$,
+giving a free left resolution, then on the left with $(S_1)_P$.
+Filtering by powers of $p$ gives the same vanishing for $\Kz_a$, since
+every term is flat over $D/p^aD$.
+
+\pg{PART II \quad / \quad 12}{A neighborhood of a line}
+
+Fix a contributing point $P_\ell$ with $\rk\G_\ell=k_0\ge1$.
+Choose a basis $\alpha,\g_1,\ldots,\g_{k_0-1}$ of $\G_\ell$ in which
+$\alpha$ has least $p$-adic valuation $s$ on the line. Such an element
+occurs in any basis. Write $\g_i=c_i\alpha$ with $c_i\in D$.
+Extend to a basis of $\G$, picking among the additional vectors a
+$\beta$ whose projection to $G/(G\cap\ell)$ is primitive. This is
+possible by density. The other vectors are denoted $\eta_j$.
+
+Put $f=[\alpha]-1,\ h=[\beta]-1$, and eliminate $\alpha,\beta$
+as on page 7. Write $\mathcal L$ for the reduced Koszul complex over
+$E'=S_a\otimes_{(D/p^aD)[f,h]}S_a$. For all $N\ge1$,
+\[
+         d_{\g_i}\in f^N E'\qquad\text{since }[\g_i]=(1+f)^{c_i}.
+\]
+This holds integrally as well. The elements $f,h$ are a regular pair
+on $E'$ by flatness over the left series ring.
+
+\begin{lem}\label{lem:line}
+On $(E')_{P_\ell}/f^N$ the Koszul complex on the $d_{\eta_j}$ is
+exact in positive degrees. Consequently the degree-two homology of
+$\mathcal L_{P_\ell}/f^N$ is represented by sums of multiples of
+$E_{\g_i}\wedge E_{\g_j}$.
+\end{lem}
+\begin{proof}
+Filter first by $f$ and then by $p$. The graded pieces reduce the
+problem to $a=N=1$ because $f$ is regular and $E'/f$ is flat over
+$D/p^aD$. The latter follows from flatness over $S_a$ and the finite
+free description of $S_a$ over $(D/p^aD)[[f,h]]$.
+
+Put $w=[p^{-s}\alpha]-1$. Then $w,h$ are coordinates and modulo $p$
+we have $f=w^{p^s}$. After quotienting by $f$ and inverting $h$, the
+left ring is local Artinian with residue field $k((h))$. Hence this
+already effects localization on the left at $P_\ell$. More generally,
+modulo $p^a$ and $f^N$, inverting $h$ has the same effect, since a
+nilpotent thickening leaves the underlying prime spectrum unchanged. The second copy
+of $h$ is inverted as well. The resulting tensor is
+\[
+ \big(k((h))\otimes_{k(h)} k((h))\big)
+       [w_L,w_R]/(w_L^{p^s},w_R^{p^s}).
+\]
+
+\pg{PART II \quad / \quad 13}{Representatives on the punctured plane}
+Filter by the nilpotent ideal $(w_L,w_R)$. Modulo that ideal the
+differences for the $\eta_j$ are normalized differences of powers
+$(1+h)^{b_j}$, with $b_j$ the coordinates of their projections relative
+to $\beta$. The numbers $1,b_1,\ldots$ are rationally independent,
+since $\beta,\eta_1,\ldots$ form a basis of $\G/\G_\ell$.
+Consequently these powers are algebraically independent over $k(h)$.
+Clear denominators, expand in powers of $1+h$ and use linear independence
+of distinct group elements in $k[[\Z_p]]$ as on page 12.
+
+Their differences are a regular sequence by the polynomial diagonal
+resolution and flat extension on both sides to $k((h))$. Each graded
+piece is free over the tensor of the two fields. Exactness therefore
+lifts through all the finite filtrations. The remaining differentials
+$d_{\g_i}$ are zero modulo $f^N$, proving the last assertion.
+\end{proof}
+
+\head{From local to global}
+On each of $D(x),D(y),D(xy)$, the positive homology modules are direct
+sums of their stalks at the indicated closed points. Indeed the
+coordinate rings are Noetherian of dimension at most one and the
+generic stalks are zero. Each cyclic submodule has zero-dimensional
+support, hence decomposes over a finite Artinian quotient. Passage to
+the union gives the claim. Taking Koszul homology first on the two-open
+cover, the difference map in positive degrees onto the intersection
+is surjective. Thus
+\begin{equation}\label{eq:stalk}
+                 H_1(U,\Kz_a)\simeq
+                   \bigoplus_\ell H_1(\Kz_a)_{P_\ell}.
+\end{equation}
+
+A local class on the right is killed by some $f^N$, since inverting $f$
+at $P_\ell$ leaves just the generic point. It comes by the connecting
+map from degree two modulo $f^N$, as $f$ is regular on the terms.
+By Lemma~\ref{lem:line} it is a sum of classes represented by
+\[
+       \lambda\,\frac{\partial(E_{\g_i}\wedge E_{\g_j})}{f^N h^M}
+              \quad\text{in }\mathcal L_h,\qquad
+       \lambda\in E',\quad M\ge1 .
+\]
+The numerator is divisible by $f^N$ there. Indeed the coefficients
+modulo $f^N$ can be lifted from $E'[1/h]$, since $S_a[1/h]/f^N$ is
+already local Artinian. The displayed cycle is a boundary off $f=0$.
+
+\pg{PART II \quad / \quad 14}{The boundary of a line contribution}
+
+We now return to $A=D[[x,y]]$ for the same $\ell,\alpha,\beta$. Use
+$J=(f,h)$ and write $\Kz_D$ and $\mathcal L_D$ for the full and reduced
+complexes over $D$. Lift the coefficient $\lambda$ from page 14 to
+$A\otimes_{D[f,h]}A$. In degree one on $U_J$ take the zero cycle on
+$D(f)$, the displayed cycle on $D(h)$, and the filling
+\[
+              b=\frac{\lambda E_{\g_i}\wedge E_{\g_j}}{f^N h^M}
+                  \quad\text{on }D(fh).
+\]
+This is an integral \v Cech cycle. It is defined because
+$d_{\g_i},d_{\g_j}\in f^N E'$ integrally. The projection on page 7
+induces an isomorphism on the total homology, so it gives a class
+$\xi$ in $H_1(U_J,\Kz_D)$. Its reduction gives precisely the desired
+stalk class and zero on every other stalk. Indeed modulo $p^a$,
+$V(f,h)=V(I)$, and away from $P_\ell$ on this open $f$ is a unit.
+
+Put $v_i=E_{\g_i}-c_iE_\alpha$ in $L$. These vectors form a basis of
+$W_\ell$. With the sign of the connecting map fixed by the order of
+the two opens, we have, up to this common sign,
+\begin{equation}\label{eq:delta}
+             \delta_J(\xi)=
+            \left[\frac{\mu(\lambda)}{f^N h^M}\right]\otimes v_i\wedge v_j
+               \quad\text{in }\Sh_J(A)\otimes_D\ex2 V .
+\end{equation}
+
+Indeed, projection away from $\alpha,\beta$ commutes with $\mu$ on
+coefficients. In the reduced complex the image under $\mu$ of the
+boundary is the fraction from $b$, with exterior vector
+$E_{\g_i}\wedge E_{\g_j}$. This follows directly from the augmented
+\v Cech complex, since the Koszul differential becomes zero under
+$\mu$. The projection
+$V\to L/(D E_\alpha+D E_\beta)$ becomes an isomorphism over $\Q_p$.
+Also $\Sh_J(A)$ is $D$-free, by the finite free description over
+$D[[f,h]]$ and the negative monomial description of local cohomology.
+Thus projection is injective on these integral exterior classes.
+This proves \eqref{eq:delta} before reduction, even when $s>0$.
+It would be unsafe to infer this injectivity directly modulo $p$.
+
+\head{The role of $s$}
+If the minimal element on the line equals $p^s$ times a primitive
+one, the map on lattices used here can have cokernel $D/p^sD$.
+Projection after reduction could then suppress exterior coefficients.
+The calculation above uses the torsion-free integral module first and
+reduces the resulting equality, which has no divisions by $p$.
+
+\pg{PART II \quad / \quad 15}{Lifting from the punctured special fiber}
+
+From \eqref{eq:stalk} and \eqref{eq:delta}, the boundary image for
+$\Kz_a$ with support $I$ is exactly
+\begin{equation}\label{eq:image}
+  \im\big(\Sh_I(S_a)\otimes_D B
+             \longrightarrow \Sh_I(S_a)\otimes_D\ex2 V\big).
+\end{equation}
+For the reverse inclusion, every coefficient in $\Sh_J(S_a)$ can be
+written as a fraction with denominator $f^Nh^M$. Choose its numerator
+in the left copy. The local cohomology groups agree here because $I$ and
+$J$ have the same radical over $D/p^aD$.
+
+\begin{lem}\label{lem:lift}
+Reduction induces a surjection
+$H_1(U_I,\Kz_D)\to H_1(U,\Kz_a)$ for every $a\ge1$.
+\end{lem}
+\begin{proof}
+It suffices to handle each representative on page 14. Its integral
+class $\xi$ on page 15 has so far been constructed only on $U_J$.
+Over $D$, $J\subset I$ and $U_J\subset U_I$. Write
+$\iota:\Sh_I(A)\to\Sh_J(A)$ for enlargement of support. Modulo $p^a$
+this is an isomorphism, since both local cohomology modules commute
+with reduction by the fraction description, and the supports then agree.
+
+Let $c$ denote the scalar in \eqref{eq:delta}, including its sign.
+Choose $d\in\Sh_I(A)$ with $c=\iota(d)+p^a c'$.
+By the same fraction construction on page 15 there is another integral
+class on $U_J$ with boundary $c'\otimes v_i\wedge v_j$.
+Subtract $p^a$ times this class from $\xi$. Its reduction is unchanged
+and the new boundary is $\iota(d)\otimes v_i\wedge v_j$.
+
+By naturality of \eqref{eq:row}, $d\otimes v_i\wedge v_j$ maps to zero
+in $H_0(\Kz_D)$, because its image with support $J$ does. Hence it is
+the boundary of a class on $U_I$. Restrict that class to $U_J$.
+Its difference from our adjusted class has zero boundary and therefore
+comes from $H_1(\Kz_D)$, again by \eqref{eq:row}. Adding the appropriate
+global class gives an extension to $U_I$ with exactly the required
+reduction. The sums in \eqref{eq:stalk} are finite for each element.
+\end{proof}
+
+\head{The support comparison}
+Integral extension was needed only for particular homology classes,
+not for arbitrary functions on the smaller open. In particular, no
+identification of $U_J$ and $U_I$ over $D$ was used. When $s>0$, the
+equation $(1+w)^{p^s}-1=0$ also sees nontrivial roots of unity in
+characteristic zero. Replacing $f$ by $w$ in the integral fraction
+would require an extra argument.
+
+\pg{PART II \quad / \quad 16}{Recovering the integral torsion}
+
+\begin{proof}[Proof of Theorem~\ref{th:formula}]
+Let $F=\Sh_I(A)\otimes_D\ex2 V$. By \eqref{eq:row} and
+Lemma~\ref{lem:support} there is a map $\psi:F\to M$.
+We claim that
+\[
+                         \ker\psi=\Sh_I(A)\otimes_D B.
+\]
+First take a pure wedge $v_i\wedge v_j$ from $W_\ell$ and any coefficient
+$d\in\Sh_I(A)$. After enlarging support to $J=(f,h)$, its image with
+coefficient $\iota(d)$ is a boundary by \eqref{eq:delta}. Thus its
+image in $M$ vanishes by naturality, giving one inclusion.
+
+Conversely an element of the kernel reduces for every $a\ge1$ into
+the boundary image \eqref{eq:image}. Its image in
+\[
+                  \Sh_I(A)\otimes_D\big((\ex2 V)/B\big)
+\]
+is therefore divisible by $p^a$ for every $a$. This module is a direct
+sum of copies of the finitely generated $D$-module $(\ex2 V)/B$,
+so the intersection of its $p^a$-multiples is zero. This proves the
+claim without assuming any separatedness of $M$.
+
+Finally $H_0(U_I,\Kz_D)$ has no additive torsion. Indeed the two-open
+total complex has $D$-flat terms, and reduction modulo $p^a$ gives the
+corresponding complex on $U$. Its homology sequence gives
+\[
+ H_1(U_I,\Kz_D)\to H_1(U,\Kz_a)\to
+      H_0(U_I,\Kz_D)\xrightarrow{p^a}H_0(U_I,\Kz_D).
+\]
+The first arrow is onto by Lemma~\ref{lem:lift}. Now \eqref{eq:row}
+puts every torsion element of $M$ inside $\im\psi$, which is the
+displayed direct sum. Taking its additive torsion proves the formula.
+\end{proof}
+
+\head{A finite invariant}
+If $B^{\mathrm{sat}}=(B\otimes_D\Q_p)\cap\ex2 V$, then
+$(\ex2 V/B)_{\tor}=B^{\mathrm{sat}}/B$.
+Hence for each fixed $\G$ the torsion has bounded exponent. It
+vanishes or is an infinite direct sum of copies of a single nonzero
+finite $p$-group. This concerns additive torsion, without excluding
+annihilators in the larger power series ring.
+
+\pg{PART III \quad / \quad 17}{Six is the least rank in the plane}
+
+\begin{cor}
+If $G=\Z_p^2$ and the dense subgroup $\G$ is generated by at most
+five elements, then $M(G,\G)$ is torsion-free.
+\end{cor}
+\begin{proof}
+For distinct lines the subgroups $\G_\ell$ have zero intersection.
+Their ranks add in their sum, so at most one can have rank at least
+three. Accordingly $B$ is zero or a single $\ex2 W_\ell$, a direct
+summand of $\ex2 V$. Apply Theorem~\ref{th:formula}.
+\end{proof}
+
+\head{An explicit example}
+Return to the six generators on page 3. Choose $t\in D$ with
+$1,t,\ldots,t^8$ rationally independent and set
+\[
+                    (a_1,a_2)=(t,t^2),\qquad (b_1,b_2)=(t^3,t^6).
+\]
+For example, choose a prime $q\ne p$ with $q\ge 11$ and a positive
+integer $c\equiv1\pmod p$ of valuation one at some other prime.
+A root in $D$ of $t^q=c$ exists by Hensel's lemma at $1$ and has
+degree $q$ by Eisenstein. For $p=2$ one may simply take $t^9=3$.
+
+The nine products of members of $(1,a_1,a_2)$ and $(1,b_1,b_2)$
+are independent. A line other than the axes therefore meets $\G$ in
+rank at most one. Indeed, write two nonzero vectors on it as $(a,b)$
+and $(a',b')$, using their rational coefficient vectors in the two
+triples. The equality $ab'=a'b$ says exactly that the corresponding
+nonzero pure tensors are equal, so both coordinate vectors change by
+the same rational scalar. Thus only the axes enter $B$.
+
+In $V$ use the basis
+\[
+ U_i=E_{u_i}-ma_i E_{e_1},\qquad
+ Z_i=E_{w_i}-a_i E_{e_1}-b_i E_{e_2}.
+\]
+The horizontal $W$ is spanned by $U_i$, the vertical one by $mZ_i-U_i$.
+Indeed the vertical subgroup has basis $e_2,mw_i-u_i$, by independence
+of $1,a_1,a_2$. The horizontal statement follows in the same way.
+Consequently $B$ is generated by
+\[
+         U_1\wedge U_2,\qquad
+                  (m Z_1-U_1)\wedge(m Z_2-U_2).
+\]
+
+\pg{PART III \quad / \quad 18}{Orders and additional examples}
+After dividing out the first generator, the second becomes
+\[
+     m\big(mZ_1\wedge Z_2-Z_1\wedge U_2-U_1\wedge Z_2\big).
+\]
+The vector in parentheses is primitive by any one of its unit
+coefficients. The torsion of $(\ex2 V)/B$ is therefore precisely
+$D/mD$. For this explicit example Theorem~\ref{th:formula} gives the
+entire torsion as
+\[
+           M_{\tor}\simeq H^2_I(A)/mH^2_I(A)
+                    \simeq\bigoplus_{j,k\ge1}\Z/m\Z .
+\]
+This proves existence for explicit generators independently of the
+countable choices on page 5. No identification of a particular element
+under the abstract isomorphism is needed.
+
+\head{Different orders in one group}
+For $r\ge2$ take $a_i=t^i$, $b_i=t^{(r+1)i}$ for $1\le i\le r$
+with $t$ of degree at least $(r+1)^2$.
+Use $u_i=(m_i a_i,0)$ and $w_i=(a_i,b_i)$ for arbitrary powers
+$m_i=p^{a'_i}$ with $a'_i\ge0$. The same pure tensor argument applies.
+After killing all $U_i\wedge U_j$, the remaining relations, one for
+each pair $i<j$, are
+\[
+      m_i m_j Z_i\wedge Z_j-m_i Z_i\wedge U_j-m_j U_i\wedge Z_j.
+\]
+Distinct pairs use disjoint basis coordinates. Therefore
+\[
+      \big((\ex2 V)/B\big)_{\tor}
+          \simeq\bigoplus_{i<j}D/\big(p^{\min(a'_i,a'_j)}\big).
+\]
+For example, exponents $1,2,3$ give two copies of $D/pD$ and one
+of $D/p^2D$ in the finite module.
+
+\head{Products with arbitrary pro-$p$ groups}
+If $H$ has a finitely generated dense subgroup $\Delta$, then $M(G,\G)$
+is a direct summand as a $D$-module of
+$M(G\times H,\G\times\Delta)$. The inclusion and projection of groups
+induce compatible maps of completed group rings and of the algebraic
+balanced tensor products, with composite the identity. In particular the
+counterexample extends to higher dimensions and to nonabelian products.
+The minimality statement above is specific to $G=\Z_p^2$.
+
+\pg{PART III \quad / \quad 19}{Open subgroups and the one-dimensional case}
+
+\begin{lem}\label{lem:open}
+If $H$ is open in a pro-$p$ group $G$, $\G$ dense in $G$, and
+$\Lambda=\G\cap H$, then, as $D$-modules,
+\[
+            M(G,\G)\simeq M(H,\Lambda)^{\oplus [G:H]} .
+\]
+\end{lem}
+\begin{proof}
+Write $S=D[[G]],\,C=D[[H]]$. Choose right coset representatives
+for $H\backslash G$ in $\G$. Decomposition by these cosets, first
+in the finite group rings and then in the limit, identifies
+$C\otimes_{D[\Lambda]}D[\G]$ with $S$ as a left $C$, right $D[\G]$
+bimodule. Thus $M(G,\G)$ is $C\otimes_{D[\Lambda]}S$. Decomposing
+the last factor as a left $C$-module proves the formula. Density gives
+$\overline{\Lambda}=H$.
+\end{proof}
+
+\begin{prop}\label{prop:cyclic}
+If $G$ is finite or has an open subgroup isomorphic to $\Z_p$,
+then $M(G,\G)$ has no additive torsion.
+\end{prop}
+\begin{proof}
+In the finite case $\G=G$. Otherwise reduce to $G=D$ by
+Lemma~\ref{lem:open} and finite-index finite generation. Choose a
+basis of $\G$ containing a unit of $D$, and take that unit as the
+coordinate generator. Put $C=D[[x]]$ and $E=C\otimes_{D[x]}C$.
+Use the Koszul complex $K$ over $E$ on the other normalized differences.
+Its terms are $D$-flat, and $H_0(K)=M$.
+
+Modulo $p$ and after inverting $x$, we have
+$(E/pE)[1/x]=\F_p((x))\otimes_{\F_p(x)}\F_p((x))$.
+The remaining powers of $1+x$ are algebraically independent over
+$\F_p(x)$ by the finite quotient argument on page 14. Hence the
+localized complex is exact in positive degrees. Every degree-one cycle
+$z$ modulo $p$ satisfies $x^N z=\partial b$ in $K/pK$,
+for some integral power $x^N$ and a degree-two chain $b$ modulo $p$.
+
+Lift $b$ to $\widetilde b$ in $K$. Every difference belongs to $x^N E$
+integrally, so $\partial\widetilde b/x^N$ is an integral cycle lifting
+$z$ by regularity of $x$ over both coefficient rings. Thus $H_1(K)$
+surjects onto $H_1(K/pK)$, and multiplication by $p$ is injective on
+$H_0(K)$.
+\end{proof}
+
+In particular any group with a dense one-generator subgroup gives
+a positive answer. More generally, Lemma~\ref{lem:open} applies to a
+group with open subgroup $D^2$ and reduces its torsion to the invariant
+of the intersection with that subgroup. This also permits the ambient
+group to be noncommutative.
+
+\pg{PART IV \quad / \quad 20}{Two generators suffice in a torsion-free group}
+
+\begin{thm}\label{th:two}
+For each prime $p$ there is a fixed torsion-free, virtually abelian
+pro-$p$ group $G$ with the following property. For every $a\ge1$
+there is a dense, abstractly two-generated $\G_a\subset G$ such that
+$M(G,\G_a)$ contains $\bigoplus_{\N}\Z/p^a\Z$.
+Two is minimal when $G$ is allowed to vary.
+\end{thm}
+
+A pro-$p$ group with a dense cyclic subgroup is finite cyclic or
+$\Z_p$, so minimality follows from Proposition~\ref{prop:cyclic}.
+We give a construction using only Theorem~\ref{th:exist} and
+Lemma~\ref{lem:open}. This also provides a route independent of Part II.
+
+\head{Transfer at finite index}
+Let $\Delta$ be a dense abelian subgroup of a pro-$p$ group $L_0$
+and $\Lambda$ a subgroup of $\Delta$ of index $l<\infty$.
+Use $N(L_0,\Lambda)$ for the same tensor even when $\Lambda$ is
+not dense. The map
+\[
+ \tau:M(L_0,\Delta)\longrightarrow N(L_0,\Lambda),\qquad
+ u\otimes v\longmapsto
+       \sum_{s\in\Delta/\Lambda}u[s]^{-1}\otimes [s]v
+\]
+is well defined. A change of representative cancels by balancing,
+and balancing for $\Delta$ just reindexes the sum. Its composite with
+the natural projection back is multiplication by $l$.
+
+Put $H=\overline\Lambda$. It is open in $L_0$ since finitely many
+closed translates cover $L_0$ and $H$ has finite index. Decomposing
+both factors by cosets as right and left modules gives
+\[
+                   N(L_0,\Lambda)\simeq
+                 M(H,\Lambda)^{\oplus [L_0:H]^2}.
+\]
+It is important here to take the actual closure of $\Lambda$.
+
+\head{Choice of the initial group}
+Use a single quadruple from page 5 for all $m=p^e$. The same successive
+choices work because only countably many conditions are added. Let
+$\Delta_e\subset D^2$ have the six ordered generators $g_0,\ldots,g_5$
+on page 3, depending on $e$. Only the generators $u_i$ vary with $e$.
+Alternatively the explicit family of page 18 works by Part II.
+
+\pg{PART IV \quad / \quad 21}{A finite action and six coordinate projections}
+
+Set $c=1$ for odd $p$ and $c=2$ for $p=2$. Choose $b\ge1$ with $N=p^b\ge6$
+and put
+\[
+      q=p^{b+c},\qquad r=1+p^c,\qquad d=\varphi(q).
+\]
+For a primitive $q$-th root $\zeta$, let $A_0$ be multiplication by
+$\zeta$ on the integral lattice $\Z[\zeta]$ with basis
+$1,\zeta,\ldots,\zeta^{d-1}$, and $B_0$ the automorphism
+$\zeta\mapsto\zeta^r$. We use their integral matrices. By the binomial
+theorem $v_p(r^{p^j}-1)=c+j$ by induction, including $p=2$ since $c=2$
+then. Hence the powers of $r$ modulo $q$ are exactly the $N$ residues
+congruent to $1$ modulo $p^c$.
+The matrices generate a finite $p$-group
+\[
+ P=\langle A_0,B_0\rangle,\qquad
+ B_0 A_0 B_0^{-1}=A_0^r .
+\]
+Its elements have unique form $A_0^i B_0^j$ with $i$ modulo $q$ and
+$j$ modulo $N$, as is seen by applying them first to $1$ and then to
+$\zeta$.
+
+Let $L_1=(D^2)^d$, with this matrix action on the $d$ positions.
+We use $\zeta^i\otimes g$ as notation for the vector obtained from the
+coefficient column of $\zeta^i$ and $g\in D^2$. Put
+\[
+ v_e=\sum_{i=0}^{5}\zeta^i\otimes g_i,\qquad
+ C_i=\sum_{j=0}^{N-1} A_0^{-r^j i} B_0^j\quad (0\le i\le5).
+\]
+Then $C_i v_e=N(1\otimes g_i)$. Indeed, for $0\le t\le5$,
+\[
+       C_i(\zeta^t)
+       =\sum_{j=0}^{N-1}\zeta^{r^j(t-i)}
+       =\zeta^{t-i}\sum_{j=0}^{N-1}(\zeta^{p^c(t-i)})^j
+       =N\,\mathbf 1_{t=i}
+\]
+since $|t-i|<N$. Acting subsequently by powers of $A_0$ places the
+selected generator in any basis position. This gives explicit control
+of the index lost when the generators are combined.
+
+\pg{PART IV \quad / \quad 22}{Removing torsion from the ambient group}
+
+Give $L_2=D^N\oplus D$ the action where $A_0$ acts trivially and
+$B_0$ cyclically shifts the first $N$ entries, fixing the last.
+Use the shift $(B_0 z)_i=z_{i-1}$ with indices modulo $N$. Choose
+$z_i=r^{-i}\in D$, so $z_0=1$ and $B_0 z\equiv r z\pmod q$.
+In the pro-$p$ group $(L_1\oplus L_2)\rtimes P$ take
+\[
+        X_0=(0,z,0\mid A_0),\qquad
+        Y_e=(v_e,0,1\mid B_0),\qquad
+        \G^{(e)}=\langle X_0,Y_e\rangle,\quad G_e=\overline{\G^{(e)}}.
+\]
+For every element $(u,w,t\mid A_0^i B_0^j)$ of $G_e$,
+\[
+                        w\equiv i z\pmod q,\qquad t\equiv j\pmod N .
+\]
+These closed conditions hold on both generators and define a subgroup
+by the semidirect product law $i''=i+r^j i'$ modulo $q$. An element of
+finite order has $t=0$, hence $j=0$. Then it acts trivially on $D^N$,
+so $w=0$ as well. Thus $i=0$ and the element belongs to the torsion-free
+translation group. This proves that $G_e$ is torsion-free.
+
+\head{Pure translations}
+Write $\Lambda=\G^{(e)}\cap(L_1\oplus L_2)$, a subgroup of finite
+index. The word $Y_eX_0Y_e^{-1}X_0^{-r}$ is a translation with
+first component $(1-A_0^r)v_e$. Commuting this translation with
+$X_0$ eliminates the entire $L_2$ component. Thus $\Lambda$ contains
+the pure vector
+\[
+                      (A_0-1)(1-A_0^r)v_e\in L_1 .
+\]
+Conjugation allows all integral combinations of its $P$-translates.
+For $s=1,r$ we have $\sum_{j=0}^{p-1} A_0^{s j q/p}=0$, so $p$ times
+the identity is a polynomial multiple of $1-A_0^s$. Consequently
+$p^2 v_e$ is a pure translation in $\Lambda$. Page 22 now gives
+\[
+                 p^2 N\Delta_e^d\oplus0\ \subset\ \Lambda .
+\]
+
+Here the last inclusion uses integral operators only. In detail,
+$p=\sum_{j=0}^{p-1}(1-A_0^{s j q/p})$ as an operator, and each summand
+has the geometric factor $1-A_0^s$. Applying both such polynomials
+extracts $p^2v_e$ up to sign. The six coordinate projections then
+isolate all $g_i$ in all $d$ positions.
+
+\pg{PART IV \quad / \quad 23}{An index bound and a fixed ambient group}
+
+Let $\Delta'$ be the projection of $\Lambda$ to $L_2$. It is finitely
+generated, since $\Lambda$ has finite index in $\G^{(e)}$. Set
+$\Delta=\Delta_e^d\oplus\Delta'$ and
+$L_0=L_1\oplus\overline{\Delta'}$. The first components of words
+are integral sums of $P$-translates of $v_e$, so $\Lambda\subset\Delta$.
+Every coset in $\Delta/\Lambda$ has a representative in $\Delta_e^d$.
+Page 23 therefore implies
+\[
+        l=[\Delta:\Lambda]\mid p^{C},\qquad C=6d(b+2).
+\]
+The closure $H=\overline\Lambda$ in $L_0$ is also the kernel of
+$G_e\to P$, since the kernel is open and $\G^{(e)}$ is dense.
+
+\head{Survival of the order}
+By projection and inclusion of a single $D^2$ factor, $M(L_0,\Delta)$
+contains a subgroup $Q\simeq\bigoplus_{\N}\Z/p^e\Z$.
+Given $a\ge1$ take $e=a+C$. By transfer on page 21,
+$p^{a-1}\tau(Q)$ maps onto $p^{a-1}l Q$, an infinite group. It is
+itself of bounded $p$-power exponent, so its subgroup killed by $p$
+is infinite. Indeed if the kernel of $p$ were finite, induction on the
+exponent using multiplication by $p$ would give finiteness.
+
+The coset decomposition on page 21 then shows that
+$(p^{a-1}M(H,\Lambda))[p]$ is infinite. Choose countably many linearly
+independent vectors there over $\F_p$ and lift them through $p^{a-1}$.
+These lifts have order $p^a$ and are independent over $\Z/p^a\Z$.
+In a putative relation multiply by the power of $p$ that brings its
+coefficients of least valuation to valuation $a-1$ and all others to
+zero. Lemma~\ref{lem:open} carries this subgroup into
+$M(G_e,\G^{(e)})$.
+
+\head{Why the group is fixed}
+For all $e\ge b+2$ the same pure subgroup $p^2 N L_1$ belongs to $G_e$
+by density. The only varying generator $Y_e$ changes by a translation
+in this subgroup, since $p^{b+2}$ divides $p^e$ and the $a_i,b_i$
+were fixed. All these closed groups are thus equal. Taking this common
+group as $G$ and $\G_a=\G^{(a+C)}$ proves Theorem~\ref{th:two}.
+\hfill$\square$
+
+\head{Size of the construction}
+For $p=2$ one may take $b=3$, $q=32$, $d=16$, and $C=480$. An initial
+example of exponent $2^{481}$ suffices to force order two after transfer.
+This bound is deliberately coarse. It controls the index without
+requiring a presentation of the abstract kernel of the map to $P$.
+
+\pg{VERIFICATION \quad / \quad 24}{What the formal proof verifies}
+
+The linked source \cite{Lean} proves the negation of the exact Lean
+statement \cite{OMA}. There the completed group algebra is the inverse
+limit over open normal subgroups. In the tensor over $D$, membership
+in the span of the balancing relations means precisely vanishing in
+the algebraic tensor over $D[\G]$. The Lean proof gives a representative
+outside that span whose double belongs to it.
+
+\head{How the proof is organized}
+The following guide uses the line numbers of the submitted file.
+The main construction is existential for $p=2$. The roles of the
+coordinates and the cancellation tests are the same as in Part I.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Lines & Contents of the checked argument\\
+\midrule
+25--251 & Cancellation, the coefficient obstruction and doubling\\
+252--504 & Finite spanning sets, eigenvalues and exceptional choices\\
+505--685 & The simultaneous choices on the required quotients\\
+686--935 & Character powers and separation for $2$-adic exponents\\
+936--1021 & The quotient over two-variable series in characteristic two\\
+1022--1220 & Tensor maps and survival of the integral expression\\
+1221--1417 & The dense subgroup and divisibility by compactness\\
+1418--1603 & Continuous finite quotients and a map to power series\\
+1604--1730 & The original balanced span, the witness and the negation\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The countability step in the file groups finite tensor relations by
+the kernels of the linear combination maps of their right columns.
+Equal kernels permit transfer by extending a linear map on a subspace.
+On the left a finite spanning family over a Noetherian ring bounds
+the exceptional choices by eigenvalue separation. This avoids needing
+a formal account of the full filtered-colimit argument on page 5.
+
+\head{Scope}
+The local theorem
+\texttt{PadicBalance.infinite\_binary\_torsion} produces classes
+indexed by $\N^2$ killed by two, such that no nonempty finite subsum
+becomes zero even modulo two. It uses compactness for simultaneous
+Taylor coefficients and a remainder, and the maximal index test on
+page 3. This module is outside the submitted file. The classification
+and Theorem~\ref{th:two} have no accompanying formal proof.
+
+\pg{NOTES \quad / \quad 25}{Reading guide and references}
+
+\head{Independent routes}
+For the original yes-or-no question it suffices to read pages 2--5
+and specialize to $p=m=2$. For the minimal rank in $G=D^2$ the full
+support calculation on pages 6--18 is needed. The two-generator
+construction on pages 21--24 uses only the first route and the elementary
+open subgroup argument on page 20. In that construction the dense
+subgroup is allowed to vary with the order sought.
+
+\head{Checks on the construction}
+The supplementary Python calculation in \texttt{finite\_action.py}
+uses the integral cyclotomic basis to check the position projections,
+the congruences and the commutator calculations in eight examples.
+Those checks serve to detect sign and indexing errors. The argument
+for all primes is on pages 22--24.
+
+\head{Notation}
+A subscript $f$ on a module denotes localization by powers of $f$.
+All tensor products of two group algebras in the argument are ordinary
+algebraic tensors. The variables of a localization or a Koszul
+support calculation act on the left copy unless specified otherwise.
+The symbol $\mu$ always denotes multiplication on the two copies of
+a commutative ring. The terms \emph{integral} and \emph{reduction}
+refer to $D$ and $D/p^aD$, respectively.
+
+\begingroup
+\renewcommand{\refname}{References}
+\small
+\begin{thebibliography}{9}
+\bibitem{MO}
+A. Jaikin, \emph{Torsion in a tensor product over a group ring},
+MathOverflow, 17 May 2018.
+\href{https://mathoverflow.net/questions/300445}{Question 300445}.
+\bibitem{OMA}
+Left to Solve, \href{https://lefttosolve.com/p/mo-300445/agent.txt}{problem instructions}
+and
+\href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-300445.lean}{Lean statement for MO300445}.
+\bibitem{Kowalski}
+P. Kowalski, \emph{Ax-Schanuel condition in arbitrary characteristic},
+\href{https://arxiv.org/abs/1402.1951}{arXiv:1402.1951},
+especially \href{https://arxiv.org/pdf/1402.1951\#page=22}{Proposition 3.2}.
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}.
+See Tags \stag{00DB} (filtered colimits), \stag{00MB} (flatness
+of completion), \stag{0621} and \stag{062D} (Koszul complexes),
+\stag{07P0} (field extensions), \stag{032A} (coefficient fields),
+and \stag{0952}, \stag{0A6R} (local cohomology).
+\bibitem{Lean}
+\href{https://github.com/lefttosolve2/open-math-agents/blob/712f7b324d705448e383d299ee7af41ca10daa93/proofs/mo-300445.lean}{The submitted Lean source at commit \texttt{712f7b324d}},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/307328}{pull request 307328},
+and \href{https://github.com/lefttosolve2/open-math-agents/actions/runs/50044599995/job/154275250213}{the remote check}.
+\end{thebibliography}
+\endgroup
+
+\end{document}

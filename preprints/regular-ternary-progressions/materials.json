@@ -1,0 +1,21 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "正则对角三元型的缩放像与等差数列",
+      "bytes": 15144,
+      "sha256": "339fb0214bf7c222d0d71fcc2f6fd7d2f9bb76bef01a202bfc445aabce7fc9c9"
+    }
+  ],
+  "index": "3468a7a6f7099d016300ee4427539db9ba25c63d42ab8127b97b3812c9f0ad6e",
+  "computation": {
+    "files": {
+      "核验/density.py": "b2b1ce556ea51d62bdb8b4d5c009bd88c429fefc3d04d5eafc25624800b45c66",
+      "核验/density_check.py": "daecacf137d38f618ac1ea04ed668d87a0ac0f2213a70741ef6c3b9f3ae4a380",
+      "核验/progressions.py": "dd0f20b3250918c7c07bc5dc382708a171e900281998204b7c87dc216bf4f989",
+      "核验/progressions_check.py": "8c1022fc8067a34346dcec5f735b33350fd018218770dbb9d2b562968db27842"
+    },
+    "packed": {}
+  },
+  "guide": "a6d4420abb311b86acdecf8c7bbce206d8aec84e09886de855542629857b9243"
+}

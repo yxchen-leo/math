@@ -1,0 +1,44 @@
+% Count the running title and page numbers inside the one-inch margins.
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{booktabs,xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdfauthor={Chen Yanxi}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+% In 11pt amsart, \small is 10pt. Keep the abstract, notes, references
+% and running heads at that size. Mathematical scripts scale normally.
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+% Keep short reference lists together and allow long identifiers to wrap.
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\tx}[1]{\texttt{#1}}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}

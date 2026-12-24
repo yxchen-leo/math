@@ -1,0 +1,27 @@
+{
+  "slug": "constant-margins-order-five",
+  "title": "Order five and equality in a margin inequality",
+  "short_title": "Order five and equality in a margin inequality",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A computer-assisted argument covers order five. The exchange and equality analysis assumes the general inequality, proved earlier in yukiiqwq245/Math.",
+  "summary_zh": "补充五阶矩阵的全参数计算机辅助证明，以及以一般不等式为前提的循环交换与等号分类。",
+  "coverage": "yukiiqwq245/Math 已更早证明任意阶不等式。这里区分该先行结果、独立仓库的三四阶论文和本条五阶论证，不主张首解。",
+  "references": {
+    "problem": "MO 198423",
+    "prior": {
+      "Earlier general result": "https://github.com/yukiiqwq245/Math"
+    }
+  },
+  "byline": "unlisted",
+  "related": [
+    "constant-margin-matrix-inequality"
+  ],
+  "source": {
+    "local_paper": "preprints/constant-margins-order-five/notes/01.md",
+    "materials": "preprints/constant-margins-order-five/materials.json"
+  }
+}

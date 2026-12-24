@@ -1,0 +1,39 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Five quadratic differentials on a surface of general type",
+      "bytes": 3339,
+      "sha256": "2681110ed5052a96f8064377c5c47e957f25caf81b65c5ee6b678eb9800ee93c"
+    }
+  ],
+  "index": "8277ed8146ebdbaf49a014865151765de923c3a4fa57944c2d2945dc90bd5bb5",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "4f24b7caa77db4c7b13ff8df92d38c591566bb99f8ec83be4f87116e8f99c5e1",
+    "lean": 2,
+    "module_headers": 1,
+    "bytes": 8825,
+    "imports": [
+      "OMAStatements.S_mo_430570"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "ca780af6a13e7f4768c4c1e3d5b0de55f098a68c921954066843958bb7be3b28",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/BinaryPowers.lean": "9e39f7caf321b3477e3f493565883e6feff3b79e731cffeb51e410e8d9e09599",
+      "lean/SDPlatform.lean": "735930a96b7b648100c9394105a931028a4e7e9ce378824a0d0460cdf95c6cd7"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/groups.py": "5c8accebab4e810a268f2f34155632bf9566053427940fc921cc25878e5cc968"
+    },
+    "packed": {}
+  },
+  "guide": "9b419dafe631b868e9c137ff1c0547c2bcd3d0a14f413e725765a2f8e958ac30"
+}

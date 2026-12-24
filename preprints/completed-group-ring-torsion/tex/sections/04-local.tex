@@ -1,0 +1,340 @@
+\section{Line contributions and integral lifting}\label{sec:local}
+The kernel of $H_0^I(\Kz)\to H_0(\Kz)$ in \eqref{eq:row} comes from degree-one homology on
+the punctured plane. We first determine where this homology can be
+nonzero modulo $p^a$. The calculation at each such point will give
+both an integral lift and its boundary.
+\subsection{Where positive homology can occur}\label{ss:11}
+Let $k=\F_p$, $D_a=D/p^aD$ and $S_a=D_a[[x,y]]$.
+Write $\Kz_a$ for the corresponding complex and
+$U=\Spec S_a\setminus V(I)$. Its points are the generic point of
+$\Spec S_1$ and the height-one primes of $S_1$.
+At the generic point the map $k[\G]\to S_1$ is injective.
+Indeed every finite set of distinct group elements remains
+distinct in some finite quotient of $G$.
+
+Suppose first that $P$ contains $[g]-1$ for some nonzero $g\in\G$.
+Write $g=p^s g_0$ with $g_0$ primitive in $G$. In characteristic $p$,
+$[g]-1=([g_0]-1)^{p^s}$. The element $[g_0]-1$ is a coordinate after
+a $D$-linear basis change of $G$. Thus
+\[
+                   P=P_\ell=([g_0]-1),\qquad \ell=\Q_p g_0 .
+\]
+Distinct lines give distinct primes, as the resulting quotient is the
+completed group algebra of $G/Dg_0$.
+
+Suppose now that no $[g]-1$ for $0\ne g\in\G$ belongs to $P$.
+Put $K=\fr(S_1/P)$. Since $P\ne(x)$, Weierstrass preparation
+in $y$ gives a finite extension of $k((x))$. Its valuation ring
+is a complete discrete valuation ring with finite residue field $k'$.
+By the equal-characteristic coefficient field theorem
+\cite[Tag \stag{032A}]{Stacks}, expansion in a uniformizer $s$ gives
+$K=k'((s))$. The images of $X,Y$ and of all basis elements of $\G$
+are principal units. Since $K^p=k'((s^p))$ is closed, if $X,Y$
+both belonged to $K^p$ then so would $S_1/P$ and its fraction field.
+Thus at least one of $X,Y$ lies outside $K^p$.
+
+The images of the basis elements of $\G$ are multiplicatively
+independent by the assumption on $P$. They lie in the $D$-span of
+$X,Y$, which themselves occur among the basis images. Thus for the
+contraction $\mathfrak q=P\cap k[\G]$, Lemma~\ref{lem:curve} gives
+\[
+ \trdeg_k\fr(k[\G]/\mathfrak q)\ge n-1,\qquad
+ \operatorname{ht}(\mathfrak q)\le1,
+\]
+since $k[\G]$ is a Laurent polynomial ring in $n$ variables.
+At the generic point the contraction is zero. Hence, away from the
+$P_\ell$ with $\G_\ell\ne0$, the local ring $k[\G]_{\mathfrak q}$
+is a field or a discrete valuation ring. The module $(S_1)_P$ is
+torsion-free over it, hence flat. The diagonal Koszul resolution gives
+\[
+ H_i(\Kz_1)_P=\operatorname{Tor}^{k[\G]}_i((S_1)_P,S_1)=0
+                       \qquad(i>0).
+\]
+Indeed, after multiplication by units the differences $d_\g$
+are the differences of the Laurent generators. The diagonal
+resolution splits as a complex of right modules augmented to the free
+module $k[\G]$. Tensoring on the right with $S_1$ yields a free left
+resolution of $S_1$, since $S_1$ is a vector space over $k$.
+Tensoring on the left with $(S_1)_P$ computes the indicated Tor group.
+Filtering by powers of $p$ gives the same vanishing for $\Kz_a$, since
+every term is flat over $D/p^aD$. More precisely the successive
+quotients of the filtered complex at a fixed point identify with
+the corresponding localization of $\Kz_1$. Their positive homology
+vanishes, and induction on the filtration gives the claim.
+
+\subsection{A neighborhood of a line}\label{ss:12}
+It remains to examine the points $P_\ell$ with
+$k_0=\rk_{\Z}\G_\ell\ge1$. This includes ranks one and two,
+although $\ex2 W_\ell=0$ in those cases.
+Choose a basis $\alpha,\g_1,\ldots,\g_{k_0-1}$ of $\G_\ell$ in which
+$\alpha$ has least $p$-adic valuation $s$ on the line. Such an element
+occurs in any basis. Write $\g_i=c_i\alpha$ with $c_i\in D$.
+Extend to a basis of $\G$, picking among the additional vectors a
+$\beta$ whose projection to $G/(G\cap\ell)$ is primitive. This is
+possible by density. The other vectors are denoted $\eta_j$.
+
+Put $f=[\alpha]-1$, $h=[\beta]-1$ and eliminate $\alpha,\beta$
+as in Section~\ref{ss:6}. The resulting Koszul complex $\Lk_a$
+has coefficient ring $E'_a=S_a\otimes_{D_a[f,h]}S_a$.
+For all $N\ge1$,
+\[
+ d_{\g_i}\in f^N E'_a\qquad\text{since }[\g_i]=(1+f)^{c_i}.
+\]
+The same divisibility holds over $D$, since the two copies of
+the binomial series agree modulo $f^N$. The pair $f,h$ is regular
+on $E'_a$ by flatness over the left series ring.
+We next show that, modulo $f^N$, only the generators on the line
+can contribute to degree-two homology.
+\begin{lem}\label{lem:line}
+On $(E'_a)_{P_\ell}/f^N$ the Koszul complex on the $d_{\eta_j}$ is
+exact in positive degrees. Consequently the degree-two homology of
+$(\Lk_a)_{P_\ell}/f^N$ is represented by sums of multiples of
+$E_{\g_i}\wedge E_{\g_j}$.
+\end{lem}
+\begin{proof}
+We filter first by $f$ and then by $p$.
+Since $f$ is regular and $E'_a/f$ is flat over $D_a$, the graded
+pieces reduce the assertion to $a=N=1$. Flatness follows from
+that of $E'_a$ over $S_a$ and the finite free description of $S_a$
+over $D_a[[f,h]]$.
+
+Put $w=[p^{-s}\alpha]-1$. Then $w,h$ are coordinates and modulo $p$
+we have $f=w^{p^s}$. After quotienting by $f$ and inverting $h$, the
+left ring is local Artinian with residue field $k((h))$. Hence this
+already effects localization on the left at $P_\ell$. More generally,
+modulo $p^a$ and $f^N$, inverting $h$ has the same effect, since a
+nilpotent thickening leaves the underlying prime spectrum unchanged. The second copy
+of $h$ is inverted as well. In the case $a=N=1$ the resulting tensor is
+\[
+ \big(k((h))\otimes_{k(h)} k((h))\big)
+       [w_L,w_R]/(w_L^{p^s},w_R^{p^s}).
+\]
+
+
+Indeed both copies of $f$ vanish, both copies of $h$ are invertible,
+and every nonzero polynomial in $h$ acts invertibly on each factor.
+We filter by the nilpotent ideal $(w_L,w_R)$. Modulo this ideal the
+differences for the $\eta_j$ are normalized differences of powers
+$(1+h)^{b_j}$, with $b_j$ the coordinates of their projections relative
+to $\beta$. The numbers $1,b_1,\ldots$ are rationally independent,
+since $\beta,\eta_1,\ldots$ form a basis of $\G/\G_\ell$.
+Consequently the $(1+h)^{b_j}$ are algebraically independent
+over $k(h)$. After clearing denominators and writing polynomials in
+$1+h$, any relation would be a $k$-linear combination of distinct
+group elements in $k[[\Z_p]]$. Such elements are independent by the
+finite-quotient argument of Section~\ref{ss:11}.
+
+In the tensor of the two fields the differences of the $(1+h)^{b_j}$
+form a regular sequence. Indeed the field $k((h))$ is flat over
+the polynomial ring $k(h)[(1+h)^{b_j}:j]$ by passage to its
+fraction field. Thus on both sides we may extend the polynomial
+diagonal sequence by flatness. Each graded piece is free over the
+tensor of the two fields, so exactness lifts through the finite
+filtrations. The remaining differentials
+$d_{\g_i}$ are zero modulo $f^N$, proving the last assertion.
+\end{proof}
+
+\subsection{Representatives on the punctured plane}\label{ss:13}
+We pass from the local calculation to classes on $U$. On each
+of $D(x),D(y),D(xy)$, the positive homology modules are direct sums
+of their stalks at the points $P_\ell$ lying in that open with
+$\G_\ell\ne0$. Indeed the coordinate ring is Noetherian of dimension
+at most one and the generic stalk is zero. Every finitely generated
+submodule therefore has finite support and decomposes over an
+Artinian quotient. Localization commutes with the filtered union
+of these submodules.
+
+Write $\Delta_i$ for the restriction difference
+\[
+ H_i(\Kz_a)_x\oplus H_i(\Kz_a)_y\longrightarrow H_i(\Kz_a)_{xy}.
+\]
+For $i>0$ each summand on the right occurs on both opens, so
+$\Delta_i$ is onto. The two-open complex gives an exact sequence
+\[
+ 0\longrightarrow\operatorname{coker}\Delta_2\longrightarrow H_1(U,\Kz_a)
+ \longrightarrow\ker\Delta_1\longrightarrow0 .
+\]
+The cokernel is zero, and the kernel is the direct sum of one
+copy of each stalk.
+Thus
+\begin{equation}\label{eq:stalk}
+                 H_1(U,\Kz_a)\simeq
+ \bigoplus_{\ell:\,\G_\ell\ne0} H_1(\Kz_a)_{P_\ell}.
+\end{equation}
+
+At $P_\ell$, inverting $f$ leaves just the generic point.
+Thus each local class is annihilated by some $f^N$. Under the
+projection of Section~\ref{ss:6}, it belongs to the image of
+the connecting map
+\[
+ H_2((\Lk_a)_{P_\ell}/f^N)\longrightarrow H_1((\Lk_a)_{P_\ell})
+\]
+for multiplication by $f^N$, which is injective on the terms.
+By Lemma~\ref{lem:line} representatives are sums of cycles of the form
+\begin{equation}\label{eq:linecycle}
+ \lambda\,\frac{\partial(E_{\g_i}\wedge E_{\g_j})}{f^N h^M}
+ \quad\text{in }(\Lk_a)_h,\qquad
+ \lambda\in E'_a,\quad M\ge1 .
+\end{equation}
+Indeed $S_a[1/h]/f^N$ is local Artinian, so the coefficients
+modulo $f^N$ lift to $E'_a[1/h]$. The numerator in
+\eqref{eq:linecycle} is divisible by $f^N$, and the cycle becomes
+a boundary after inverting $f$.
+
+\subsection{The boundary of a line contribution}\label{ss:14}
+We compute the boundary of \eqref{eq:linecycle} before reduction.
+For the same $\ell,\alpha,\beta$, set $J=(f,h)$,
+$E'_D=A\otimes_{D[f,h]} A$ and write $\Kz_D,\Lk_D$ for the full
+and reduced complexes over $D$. Choose a lift $\widetilde\lambda\in E'_D$
+of $\lambda$. On $U_J$ take zero on $D(f)$, the integral version of
+\eqref{eq:linecycle} with coefficient $\widetilde\lambda$ on $D(h)$,
+and on $D(fh)$ take
+\[
+ b=\frac{\widetilde\lambda E_{\g_i}\wedge E_{\g_j}}{f^N h^M}.
+\]
+Indeed $d_{\g_i},d_{\g_j}\in f^N E'_D$. The difference of the two
+degree-one components in the order $h$ minus $f$ is $\partial b$.
+With the convention of Section~\ref{ss:7} this is a total cycle.
+
+Projection induces an isomorphism
+$H_1(U_J,\Kz_D)\xrightarrow{\sim}H_1(U_J,\Lk_D)$ by
+Section~\ref{ss:6}. Let $\xi$ be the inverse image of the class
+just constructed. Modulo $p^a$, the ideals $J$ and $I$ have the same
+radical, since $D\alpha+D\beta$ is open. Moreover $f$ is a unit at
+all other points of $U$ apart from $P_\ell$. Hence $\xi$ reduces to the
+prescribed stalk class at $P_\ell$ and to zero at all other stalks.
+
+The vectors $v_i=E_{\g_i}-c_iE_\alpha$ form a basis of $W_\ell$,
+since $\g_i=c_i\alpha$ in $D^2$. Up to the common sign of the
+connecting map, we have
+\begin{equation}\label{eq:delta}
+             \delta_J(\xi)=
+\left[\frac{\mu(\widetilde\lambda)}{f^N h^M}\right]\otimes v_i\wedge v_j
+               \quad\text{in }\Sh_J(A)\otimes_D\ex2 V .
+\end{equation}
+
+Indeed, projection away from $\alpha,\beta$ commutes with $\mu$ on
+coefficients. In the reduced complex the image under $\mu$ of the
+boundary is the fraction from $b$, with exterior vector
+$E_{\g_i}\wedge E_{\g_j}$. This follows directly from the augmented
+\v Cech complex, since the Koszul differential becomes zero under
+$\mu$. The projection
+$V\to L/(D E_\alpha+D E_\beta)$ becomes an isomorphism over $\Q_p$.
+Also $\Sh_J(A)$ is $D$-free, by the finite free description over
+$D[[f,h]]$ and the negative monomial description of local cohomology.
+Thus projection is injective on these integral exterior classes.
+Since $v_i\wedge v_j$ projects to $E_{\g_i}\wedge E_{\g_j}$,
+we obtain \eqref{eq:delta} before reduction even when $s>0$.
+
+\head{The role of $s$}
+If the minimal element on the line equals $p^s$ times a primitive
+one, the map on lattices used here can have cokernel $D/p^sD$.
+Projection after reduction could then suppress exterior coefficients.
+The calculation above uses the torsion-free integral module first and
+reduces the resulting equality, which has no divisions by $p$.
+
+\subsection{Lifting from the punctured special fiber}\label{ss:15}
+By \eqref{eq:stalk} and reduction of \eqref{eq:delta}, the image
+of $\delta_I$ for $\Kz_a$ is exactly
+\begin{equation}\label{eq:image}
+  \im\big(\Sh_I(S_a)\otimes_D B
+             \longrightarrow \Sh_I(S_a)\otimes_D\ex2 V\big).
+\end{equation}
+For the reverse inclusion, every coefficient in $\Sh_J(S_a)$ can be
+written as a fraction with denominator $f^Nh^M$. Choose its numerator
+in the left copy, and use the basis wedges of each $W_\ell$ in
+\eqref{eq:delta}. The supported modules agree because $I$ and $J$
+have the same radical over $D_a$.
+
+To exclude torsion on $U_I$ we must also lift the classes themselves.
+Over $D$ the open set $U_J$ used for \eqref{eq:linecycle} can be
+smaller than $U_I$. For example, when $s>0$ we have
+$f=(1+w)^{p^s}-1$, with $w=[p^{-s}\alpha]-1$.
+In characteristic zero $1+w$ can then be a nontrivial root of unity.
+\begin{lem}\label{lem:lift}
+Reduction induces a surjection
+$H_1(U_I,\Kz_D)\to H_1(U,\Kz_a)$ for every $a\ge1$.
+\end{lem}
+\begin{proof}
+It suffices to lift \eqref{eq:linecycle} one summand at a time.
+We have $\xi$ on $U_J$ and $J\subset I$, so $U_J\subset U_I$.
+Let $\iota:\Sh_I(A)\to\Sh_J(A)$ denote enlargement of support. Modulo $p^a$
+this is an isomorphism, since both local cohomology modules commute
+with reduction by the fraction description, and the supports then agree.
+
+Let $c$ denote the scalar in \eqref{eq:delta}, including its sign.
+There exist $d\in\Sh_I(A)$ and $c'\in\Sh_J(A)$ with
+$c=\iota(d)+p^ac'$. By \eqref{eq:delta}, using a numerator in
+the left copy, we may choose $\xi'$ on $U_J$ with boundary
+$c'\otimes v_i\wedge v_j$. Then $\zeta=\xi-p^a\xi'$ has the
+same reduction as $\xi$ and boundary $\iota(d)\otimes v_i\wedge v_j$.
+
+By naturality of \eqref{eq:row}, $d\otimes v_i\wedge v_j$ maps to zero
+in $H_0(\Kz_D)$ because its image with support $J$ does. Hence it is the
+boundary of some class $\eta$ on $U_I$. The difference
+$\zeta-\eta|_{U_J}$ has zero boundary and therefore comes from
+$\theta\in H_1(\Kz_D)$, again by \eqref{eq:row}. Thus
+$\eta+\theta|_{U_I}$ extends $\zeta$ and has the required
+reduction. The sums in \eqref{eq:stalk} are finite for each element.
+\end{proof}
+
+\subsection{Recovering the integral torsion}\label{ss:16}
+We can now identify the kernel of the map from supported homology
+and apply Lemma~\ref{lem:lift} to its cokernel.
+\begin{proof}[Proof of Theorem~\ref{th:formula}]
+By Lemma~\ref{lem:support}, the middle part of \eqref{eq:row}
+with support $I$ is
+\[
+ F=\Sh_I(A)\otimes_D\ex2 V
+       \xrightarrow{\psi} M\longrightarrow H_0(U_I,\Kz_D).
+\]
+We first compute $\ker\psi$ and then show that $M/\im\psi$
+is torsion-free.
+
+\head{Step 1. The kernel}
+We claim that
+\[
+                         \ker\psi=\Sh_I(A)\otimes_D B.
+\]
+Take a basis wedge $v_i\wedge v_j$ from any $W_\ell$ and a coefficient
+$d\in\Sh_I(A)$. After enlarging support to $J=(f,h)$, its image with
+coefficient $\iota(d)$ is a boundary by \eqref{eq:delta}. Thus its
+image in $M$ vanishes by naturality, giving one inclusion.
+
+Conversely an element of the kernel reduces for every $a\ge1$ into
+the boundary image \eqref{eq:image}. Its image in
+\[
+                  \Sh_I(A)\otimes_D\big((\ex2 V)/B\big)
+\]
+is therefore divisible by $p^a$ for every $a$. This module is a direct
+sum of copies of the finitely generated $D$-module $(\ex2 V)/B$,
+so the intersection of its $p^a$-multiples is zero. This proves the
+claim without assuming any separatedness of $M$.
+
+\head{Step 2. Torsion on the punctured plane}
+The module $H_0(U_I,\Kz_D)$ has no additive torsion. Indeed the two-open
+total complex has $D$-flat terms, and reduction modulo $p^a$ gives the
+corresponding complex on $U$. Its homology sequence gives
+\[
+ H_1(U_I,\Kz_D)\to H_1(U,\Kz_a)\to
+      H_0(U_I,\Kz_D)\xrightarrow{p^a}H_0(U_I,\Kz_D).
+\]
+The first arrow is onto by Lemma~\ref{lem:lift}, so multiplication
+by $p^a$ on $H_0(U_I,\Kz_D)$ is injective. Integers prime to $p$
+act by units. Since $M/\im\psi$ embeds in $H_0(U_I,\Kz_D)$,
+\[
+ M_{\tor}=(\im\psi)_{\tor}
+ \simeq\Big(\Sh_I(A)\otimes_D\big((\ex2 V)/B\big)\Big)_{\tor}
+ \simeq \Sh_I(A)\otimes_D\big((\ex2 V)/B\big)_{\tor}.
+\]
+The last isomorphism uses the freeness of $\Sh_I(A)$ over $D$,
+and $\Sh_I(A)=H^2_I(A)$.
+\end{proof}
+
+\head{A finite invariant}
+If $B^{\mathrm{sat}}=(B\otimes_D\Q_p)\cap\ex2 V$, then
+$(\ex2 V/B)_{\tor}=B^{\mathrm{sat}}/B$.
+Hence for each fixed $\G$ the torsion has bounded exponent. It
+vanishes or is an infinite direct sum of copies of a single nonzero
+finite $p$-group. This concerns additive torsion, without excluding
+annihilators in the larger power series ring.

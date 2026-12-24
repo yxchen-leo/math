@@ -1,0 +1,155 @@
+\section{Maximal estimates and tightness}\label{sec:max}
+
+Proposition~\ref{prop:T} gives control on rectangles whose sides are
+at least one. To deal with thinner strips we shall sandwich the full
+length between nearby grid values. We begin with the two polynomial
+terms that relate length to $T$.
+
+\subsection{The second and fourth orders}
+We use two facts about Gaussian polynomials. For a homogeneous chaos
+variable $Z$ of fixed order $q$ and an even integer $p\ge2$,
+\begin{equation}\label{eq:hyper}
+ \norm{Z}_p\le C_{p,q}\norm{Z}_2 .
+\end{equation}
+Also, the covariance of two copies of a fixed Hermite polynomial of
+total order $q$ on standard Gaussian vectors is bounded by a constant
+times the $q$th power of the largest absolute cross correlation.
+
+For completeness, represent $Z$ by a symmetric tensor $f$ of order
+$q$ in the Gaussian Hilbert space. The map $I_q$ on such tensors is
+given on pure powers by the coefficient of $t^q/q!$ in
+$\exp(tX(h)-t^2\norm{h}^2/2)$ for $f=h^{\otimes q}$, where $X(h)$
+is the Gaussian variable represented by $h$. Taking expectations of
+products of these exponentials gives
+$\exp(\sum_{i<j}t_i t_j\langle h_i,h_j\rangle)$.
+By polarization the moment of a product of $I_{q_i}(f_i)$ is the
+sum over pairings of tensor indices between distinct factors. In
+particular $\E Z^2=q!\norm{f}^2$. Every complete pairing has modulus
+at most $\prod_i\norm{f_i}$ by Cauchy--Schwarz. Indeed one may join two
+factors by summing over all of their common indices, which gives a
+tensor of norm at most the product of the two norms, and iterate.
+This proves \eqref{eq:hyper} in finite dimensions and then by
+completion. For a covariance every pairing goes across the two
+factors, giving the second fact.
+
+For a rectangle $U\subset[0,1]^2$ and $R\ge2$,
+\eqref{eq:phase} and \eqref{eq:flux} give
+\begin{equation}\label{eq:low}
+ \norm{L_2(RU)}_8\le C\sqrt{R\log R},\qquad
+ \norm{L_4(RU)}_4\le C R\sqrt{|U|\log R}.
+\end{equation}
+Indeed on each side the flux density has mean zero and covariance
+bounded by $C/(1+|x-y|)$. Its double integral on a side of length
+at most $R$ is $O(R\log R)$. Add the four $L^2$ norms. For the fourth
+order the covariance bound is $C/(1+|x-y|)^2$, whose integral in
+$y\in RU$ is $O(\log R)$ uniformly in $x$. Both higher moment bounds
+now follow from \eqref{eq:hyper}.
+
+\subsection{Dyadic rectangles}
+Write $\omega(f,h)=\sup_{|s-t|_\infty\le h}|f(s)-f(t)|$ on the unit
+square. We first describe a bound also valid on a finite grid.
+Suppose $Z$ vanishes on both lower edges and $\Delta_U Z$ denotes
+its alternating sum at the corners of a rectangle $U$, positive at
+the upper right and lower left. Write
+$\mathcal G_b=(2^{-b}\Z\cap[0,1])^2$. If on dyadic blocks with
+coordinate depths $j,k\le b$,
+\begin{equation}\label{eq:dyadicinput}
+ \norm{\Delta_U Z}_4\le H\,2^{-(j+k)/2},
+\end{equation}
+then on $\mathcal G_b$,
+\begin{equation}\label{eq:dyadic}
+ \norm{\omega(Z,2^{-l})}_4\le CH\,2^{-l/4},
+ \qquad 0\le l\le b .
+\end{equation}
+In fact at depths $j,k$ the maximum of the absolute increments has
+$L^4$ norm at most $H2^{-(j+k)/4}$ by summing their fourth moments.
+A difference of two path values is a signed sum over at most two
+strips with one side of length at most $2^{-l}$. Splitting both
+intervals into maximal dyadic subintervals uses at most two per
+depth in each coordinate, since only the intervals at the two ends of
+a level can have their sibling outside the interval being split.
+Sum the bounds on block maxima over $\max(j,k)\ge l$.
+For continuous $Z$ the same conclusion holds on the full square
+if \eqref{eq:dyadicinput} holds at all depths.
+
+By \eqref{eq:low} this argument applies to $Q_R$ with bounded $H$.
+In particular
+\begin{equation}\label{eq:Qmod}
+ \sup_{R\ge2}\norm{\omega(Q_R,2^{-l})}_4\le C 2^{-l/4}.
+\end{equation}
+
+\subsection{Interpolation by length}
+We will show that both families in \eqref{eq:two} are tight and that
+$\norm{\norm{V_R}_\infty}_4$ is bounded for $R\ge2$. First take a
+dyadic integer $N\ge2$ in place of $R$. For a fixed dyadic integer
+$K\ge1$, take the grid with $2^b=NK$. Write
+\[
+ Z_N(t)=N^{-1}T(ND_t),\qquad B_N(t)=N^{-1}L_2(ND_t),
+ \qquad V_N=Z_N+B_N .
+\]
+A block of depths $j,k\le b$ in the parameter square corresponds to
+a rectangle of sides $a=N2^{-j}$ and $d=N2^{-k}$, both at least
+$1/K$. It meets at most $(a+2)(d+2)\le 9K^2ad$ unit lattice cells
+in positive area. By Proposition~\ref{prop:T},
+\eqref{eq:dyadicinput} holds for $Z_N$ with $H=CK$. For $B_N$ we
+use the first bound of \eqref{eq:low} at the grid points, obtaining
+\begin{equation}\label{eq:grid}
+ \norm{\omega(V_N|_{\mathcal G_b},2^{-l})}_4
+ \le CK2^{-l/4}+C(NK)^{1/4}\sqrt{(\log N)/N},
+ \qquad 0\le l\le b.
+\end{equation}
+
+For any $t$, let $t^-,t^+$ be its lower and upper grid corners.
+The inequalities
+$L(ND_{t^-})\le L(ND_t)\le L(ND_{t^+})$ imply
+\begin{equation}\label{eq:sandwich}
+ V_N(t^-)-A_{N,K}\le V_N(t)\le V_N(t^+)+A_{N,K},\qquad
+ A_{N,K}=\frac{2m}{K}+\sqrt{\log N}\,\omega(Q_N,2^{-b}).
+\end{equation}
+Here the area difference is at most $2N/K$ before division by $N$.
+By \eqref{eq:Qmod},
+$\norm{A_{N,K}}_4\le 2m/K+C\sqrt{\log N}(NK)^{-1/4}$.
+Taking $K=1$, $l=0$ in \eqref{eq:grid} and using
+\eqref{eq:sandwich} proves the uniform fourth moment bound for
+the supremum. For $l\ge1$ and $b\ge l+1$, opposite grid corners for
+two points within $2^{-l}$ are at distance at most $2^{1-l}$.
+Consequently for each fixed $K$,
+\[
+ \limsup_{N\to\infty}\norm{\omega(V_N,2^{-l})}_4
+ \le C K2^{-l/4}+4m/K .
+\]
+We first let $l\to\infty$ and then $K\to\infty$. This order of
+limits removes the area error on the scale of $V_N$.
+
+All the estimates extend to real $R\ge2$ by choosing a power of two
+$N\in[R,2R)$, restricting the argument of each path by the factor
+$R/N$ and multiplying by the corresponding bounded normalization
+ratio. On any bounded range $2\le R\le A$ one may use a single $F$.
+The paths then depend jointly continuously on $(R,t)$ almost surely,
+by Lemma~\ref{lem:regular} and \eqref{eq:Lq}. This coupling applies
+to the laws even for unrelated realizations, since the evaluations
+on a countable dense set determine the continuous field law.
+
+We have thus proved equicontinuity in probability uniformly for all
+$R\ge2$. To see the compact set assertion explicitly, choose
+$h_j\downarrow0$ so that the probability that either modulus at
+$h_j$ exceeds $2^{-j}$ is at most $\epsilon 2^{-j}$ for $j\ge1$.
+Paths vanishing at zero and obeying all these bounds form a compact
+set by Arzel\`a--Ascoli. The first modulus bound also gives uniform
+boundedness by subdivision. This proves joint tightness.
+
+\begin{proof}[Proof of Theorem~\ref{th:target}]
+The versions of Section~\ref{sec:field} satisfy
+\[
+ X_E=\sqrt{\frac{512\pi\log R}{\log E}}\,Q_R+
+     \sqrt{\frac{512\pi}{\log E}}\,V_R .
+\]
+The two coefficients are bounded for $E\ge2$. The continuous image
+of the compact sets just constructed times a compact set of coefficients
+gives the required compact set for $X_E$. By
+\cite[Proposition~1.2]{NPV}, the finite-dimensional distributions
+of \eqref{eq:target} converge to those of $W$. They determine the
+limit law in $\cC$. This proves the theorem. An independent derivation
+of the finite-dimensional limit follows from
+Theorem~\ref{th:two}, since $\log R/\log E\to1/2$.
+\end{proof}

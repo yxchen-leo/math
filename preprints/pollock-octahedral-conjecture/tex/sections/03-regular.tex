@@ -1,0 +1,128 @@
+\section{Local conditions with a fixed precision}\label{sec:local}
+
+For a positive triple $g$, let $F_g$ be the diagonal form defined
+as above. Recall that a positive definite integral quadratic form is
+regular if each positive integer represented over every $\Z_p$ and
+over $\R$ is represented over $\Z$. We use the following classical
+input.
+
+\begin{thm}[Jones and Pall {\cite[Table I, p.~190]{JP}}]\label{thm:JP}
+The diagonal forms in Table~I of Jones and Pall are regular.
+\end{thm}
+
+There are $102$ triples in the table, written in increasing
+order within each triple (with equality allowed). Discard the six
+triples whose product is divisible by $7$, and also $(1,12,36)$,
+which is unused. Write $\Gset$ for the remaining $95$ triples.
+All prime factors of $g_1g_2g_3$ for $g\in\Gset$ belong to
+$\{2,3,5\}$. We use only the regularity of the listed forms.
+No completeness of the list is needed. Let $h$ be a positive divisor of $2^8 3^5=62208$.
+For $p=2,3,5$ set
+\begin{equation}\label{eq:digits}
+\begin{array}{c|rrrr}
+p&m_p&\epsilon_p&p^{m_p}&p^{m_p+1+\epsilon_p}\\ \hline
+2&8&3&256&4096\\
+3&5&1&243&2187\\
+5&1&1&5&125
+\end{array}
+\end{equation}
+Use $B=2^8 3^5 5=311040$. Write $D_p=p^{m_p+1+\epsilon_p}$.
+
+\begin{defn}\label{def:local}
+For $0\le j\le m_p$, let $\Bset_p(h,g,j)$ be the set of classes
+$t\bmod p^j$ for which \emph{every} class modulo $D_p$ reducing
+to $t$ is represented by $hF_g$ modulo $D_p$.
+\end{defn}
+
+\begin{lem}\label{lem:square}
+If $z\in\Z_p$ and $z\equiv1\bmod p^{\epsilon_p}$, then $z$ is
+a square in $\Z_p$.
+\end{lem}
+\begin{proof}
+At an odd prime a root $r\equiv1\bmod p$ of $r^2=z$ lifts one
+digit at a time since $2r$ is a unit. At $2$ start with $r=1$
+modulo $8$. Given an odd root modulo $2^k$ with $k\ge3$,
+one of $r$ and $r+2^{k-1}$ is a root modulo $2^{k+1}$.
+The successive changes tend to zero $2$-adically, so the roots
+converge in $\Z_2$.
+\end{proof}
+
+\begin{lem}\label{lem:regular}
+Let $g\in\Gset$, $h\mid62208$, and $M\in\NN$. If
+\begin{equation}\label{eq:tests}
+       M\bmod p^{m_p}\in\Bset_p(h,g,m_p)
+       \qquad(p=2,3,5),
+\end{equation}
+then $M=h F_g(\mathbf X)$ for some $\mathbf X\in\Z^3$.
+\end{lem}
+\begin{proof}
+We may assume $M>0$. Fix one of the three primes and put
+$k=\ord_p M$, $m=m_p$ and $\epsilon=\epsilon_p$. If $k\le m+1$,
+the hypothesis gives $\mathbf x$ with
+$h F_g(\mathbf x)\equiv M\bmod p^{k+\epsilon}$.
+In particular $hF_g(\mathbf x)$ has order exactly $k$. Cancel
+the common power $p^k$. The quotient
+\[
+             \frac{M/p^k}{hF_g(\mathbf x)/p^k}
+             \equiv 1\pmod{p^\epsilon}
+\]
+is a square unit by Lemma~\ref{lem:square}. Multiply all three
+coordinates of $\mathbf x$ by its square root. Homogeneity gives
+an exact $p$-adic representation.
+
+If $k\ge m+2$, choose $d$ with $k-2d\in\{m,m+1\}$.
+Then $M/p^{2d}$ and $M$ are both zero modulo $p^m$.
+Definition~\ref{def:local} therefore gives the preceding argument
+for $M/p^{2d}$. Multiply all three coordinates by $p^d$.
+
+For each $p>5$, all coefficients $hg_i$ are units. Fix the third
+coordinate at $1$. In $\mathbb F_p$ the two sets of values
+$hg_1x^2$ and $M-hg_3-hg_2y^2$ each have $(p+1)/2$ elements.
+They intersect. Lift this solution by varying the third coordinate,
+whose partial derivative is a unit.
+
+We have proved that $hF_g$ represents $M$ everywhere locally.
+In particular $\ord_p M\ge\ord_p h$ at every prime dividing $h$,
+so $M/h$ is an integer. The form $F_g$ represents $M/h$ over
+every $\Z_p$ and over $\R$. Apply Theorem~\ref{thm:JP}.
+\end{proof}
+
+\begin{defn}\label{def:compatible}
+A pair $(h,g)$ as above is \emph{compatible} with $f$ if, after
+reordering $f$, there are positive integers $b_1,b_2,b_3$ with
+\begin{equation}\label{eq:compatible}
+                    f_i b_i^2=h g_i\quad (i=1,2,3).
+\end{equation}
+A residue $r\bmod B$ is \emph{admissible for $f$} if some compatible
+pair passes all three tests \eqref{eq:tests} with $r$ in place of $M$.
+\end{defn}
+
+\begin{cor}\label{cor:local}
+If $M\ge0$ and $M\bmod B$ is admissible for $f$, then $F_f$
+represents $M$ over $\Z$.
+\end{cor}
+\begin{proof}
+Take a solution given by Lemma~\ref{lem:regular} and multiply
+coordinate $i$ by $b_i$. Undo the permutation in
+Definition~\ref{def:compatible}.
+\end{proof}
+
+\begin{exmp}\label{ex:mix}
+Consider $f=(4,6,9)$. Among the compatible forms are
+\[
+  2F_{(2,3,18)}=4X^2+6Y^2+36Z^2,\quad
+  3F_{(2,3,12)}=6X^2+9Y^2+36Z^2.
+\]
+Take $M=1$. The first passes the tests at $3$ and $5$ by the
+term $4X^2$, since $4$ is a square unit there. The second passes
+the test at $2$ by the term $9Y^2$. Each assertion follows from
+Lemma~\ref{lem:square} for all lifts. Yet $F_f$ cannot represent
+$1$ over $\Z$, as its least positive value is $4$. This explains
+the order of the quantifiers in Definition~\ref{def:compatible}.
+\end{exmp}
+
+In applying the criterion we will sometimes replace the local
+target by its product with a square unit. This preserves each set
+$\Bset_p(h,g,j)$, since multiplication by that square permutes
+lifts bijectively, and scaling the three coordinates by its root
+permutes representations.

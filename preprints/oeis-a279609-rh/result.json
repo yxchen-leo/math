@@ -1,0 +1,120 @@
+{
+  "slug": "oeis-a279609-rh",
+  "title": "The Riemann hypothesis and the Lagarias difference on colossally abundant numbers",
+  "short_title": "OEIS A279609 and the Riemann hypothesis",
+  "area": "NumberTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "RH equivalence and scaled counterexample",
+  "scope": "equivalence",
+  "summary": "Nondecrease of OEIS A279609, even after any fixed finite prefix, and the non-strict Robin bound H3 are each equivalent to the Riemann hypothesis. Dividing the j-th term by 2ʲ gives a different sequence whose first decrease is from position 24 to 25. The unscaled term increases there. Both ordinary monotonicity and RH remain open.",
+  "references": {
+    "problem": "OEIS A279609",
+    "pull_requests": [
+      227278,
+      262051,
+      262049,
+      262048
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/oeis-a279609/"
+  },
+  "source": {
+    "repository": "yxchen-leo/A279609-RH",
+    "revision": "3d02388e5425b7304b047733e0febdd7c00f11d2",
+    "release": "v1.1.2",
+    "release_revision": "3d02388e5425b7304b047733e0febdd7c00f11d2",
+    "paper": "output/A279609.pdf",
+    "paper_sha256": "aceee9919ef0ff69bd219be408b425d54d91f96dcd7100db3dd9f1cb1c3143c2",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "A279609Registry.criteria",
+      "A279609Registry.all_pairs",
+      "A279609Registry.shifted",
+      "A279609Registry.nonnegative",
+      "A279609Registry.robin_criterion",
+      "A279609Registry.excursions",
+      "A279609Registry.growth",
+      "A279609Registry.exception",
+      "A279609Registry.inputs",
+      "A279609Registry.values",
+      "A279609Registry.deficit",
+      "A279609Registry.first_scaled_drop",
+      "A279609Registry.scaled_failure"
+    ],
+    "registration": {
+      "id": "PALOMAR-2026-12-14-000023",
+      "version": 2,
+      "commit": "1470cb02f60207e90b4cd53a7900bd949346e756",
+      "targets": [
+        "A279609Registry.criteria",
+        "A279609Registry.all_pairs",
+        "A279609Registry.shifted",
+        "A279609Registry.nonnegative",
+        "A279609Registry.robin_criterion",
+        "A279609Registry.excursions",
+        "A279609Registry.growth",
+        "A279609Registry.exception",
+        "A279609Registry.inputs",
+        "A279609Registry.values",
+        "A279609Registry.deficit",
+        "A279609Registry.first_scaled_drop",
+        "A279609Registry.scaled_failure"
+      ]
+    },
+    "paper_url": "https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/output/A279609.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "b66123a6a8d39f310dee799f73364b82ca8f0676f0fe4d95b849fd0a4c7d7621",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/oeis-a279609-rh/paper.pdf",
+    "local_source": "preprints/oeis-a279609-rh/tex/main.tex",
+    "pages": 17,
+    "materials": "preprints/oeis-a279609-rh/materials.json",
+    "rights": "preprints/oeis-a279609-rh/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "f181cea952eb1e8dadd9e147217390f2e4a6d15d832016432c1a3b0ddf475eea"
+    },
+    "notice_file": "NOTICE.md"
+  },
+  "progress": [
+    {
+      "module": "Math.Progress.NumberTheory.OEISA279609.RobinReduction",
+      "implementation": "Math.Support.NumberTheory.OEISA279609.RobinReduction",
+      "kind": "proved-step",
+      "declarations": [
+        "A279609Replay.h1",
+        "CA279609.supportBound",
+        "A279609.smoothBound"
+      ],
+      "claim": "The finite prefix H1, the supporting exponent bound H2 and the smooth interpolation estimate H4 hold.",
+      "boundary": "These steps leave the non-strict Robin inequality H3 as a premise for the all-pairs argument.",
+      "summary_zh": "已证有限前缀 H1、支撑指数界 H2 和光滑插值估计 H4。由这三步推出全体单调性还需要非严格 Robin 界 H3。"
+    },
+    {
+      "module": "Math.Progress.NumberTheory.OEISA279609.RobinReduction",
+      "implementation": "Math.Support.NumberTheory.OEISA279609.RobinReduction",
+      "kind": "conditional",
+      "declarations": [
+        "A279609FromRobin.monotone"
+      ],
+      "claim": "The strict Robin bound for every integer n > 5040 implies nondecrease of OEIS A279609.",
+      "boundary": "The strict bound is an explicit hypothesis. The separate equivalence theorem does not decide RH.",
+      "summary_zh": "若对每个整数 n > 5040 都有 σ(n) < exp(γ) n log log n，则原序列单调不减。此处严格界是前提，RH 的真值仍未确定。"
+    }
+  ],
+  "summary_zh": "原序列的单调不减性、删去任意固定有限前缀后的单调性，以及非严格 Robin 界 H3，分别等价于黎曼猜想。按位置 j 除以 2ʲ 后首次在第 24 项到第 25 项下降，原整数项在这一步仍增加。无条件的原猜想仍未解决。",
+  "coverage": "Lean 证明原序列的单调不减性与 RH 等价，证明非严格 Robin 判据、缩放反例及首次下降位置。按位置 24 到 25 对应从 0 开始的下标 23 到 24。优先队列正确性和 22 个固定整数上的历史比较已有 Lean 证明，历史来源、外部程序及展示另作复核。RH 仍然开放。",
+  "lean": {
+    "config": "lean/ComparatorChallenges/OEISA279609.json",
+    "metadata": "lean/Palomar/OEISA279609/formalization.yaml",
+    "project": "lean"
+  }
+}

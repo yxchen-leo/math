@@ -1,0 +1,24 @@
+{
+  "slug": "lcm-consecutive-sums",
+  "title": "A complete interval for sums with prescribed lcm",
+  "short_title": "A complete interval for sums with prescribed lcm",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For sufficiently large k, the possible sums of k positive integers whose least common multiple is the product of some k consecutive positive integers form the full integer ray starting at an explicit Lₖ.",
+  "summary_zh": "当 k 充分大时，最小公倍数为某 k 个连续正整数之积的 k 个正整数的所有可能和，恰从显式 Lₖ 起覆盖每个整数。",
+  "coverage": "书面论证中的阈值与和的大小无关。配套的 Lean 子结论未覆盖整个证明。",
+  "references": {
+    "problem": "MO 507228",
+    "pull_requests": [
+      303083
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/lcm-consecutive-sums/notes/01.md",
+    "materials": "preprints/lcm-consecutive-sums/materials.json"
+  }
+}

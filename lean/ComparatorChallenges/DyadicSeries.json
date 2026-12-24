@@ -1,0 +1,39 @@
+{
+  "challenge_module": "ComparatorChallenges.DyadicSeries",
+  "solution_module": "Math.Analysis.DyadicSeries.Main",
+  "theorem_names": [
+    "DyadicSeriesClaim.all_integers",
+    "DyadicSeriesClaim.best",
+    "DyadicSeriesClaim.improved",
+    "DyadicSeriesClaim.fluctuation",
+    "DyadicSeriesClaim.catalogueExample",
+    "DyadicSeriesClaim.zero",
+    "DyadicSeriesClaim.infimum",
+    "DyadicSeriesClaim.profile",
+    "DyadicSeriesClaim.comparison",
+    "DyadicSeriesClaim.limitPoints",
+    "MO94143.Dyadic.Correction.product_profile",
+    "MO94143.Dyadic.Correction.grid_bound",
+    "MO94143.Dyadic.Correction.logarithm_bounds",
+    "MO94143.Dyadic.Correction.delta_bounds",
+    "MO94143.Dyadic.Correction.replacement",
+    "MO94143.Dyadic.Correction.first_correction",
+    "MO94143.Dyadic.Correction.sharper_error",
+    "MO94143.Dyadic.Correction.rounded_limit",
+    "MO94143.Dyadic.Correction.two_limits",
+    "MO94143.Dyadic.Correction.no_scaled_limit",
+    "MO94143.Dyadic.Correction.table_rows",
+    "MO94143.Dyadic.Correction.truncation_bounds",
+    "MO94143.Dyadic.Correction.hermite_range",
+    "MO94143.Dyadic.Correction.hermite_witnesses",
+    "MO94143.Dyadic.Correction.shared_sample",
+    "MO94143.Dyadic.Correction.poisson_model",
+    "MO94143.Dyadic.Correction.binomial_model"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

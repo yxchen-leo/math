@@ -1,0 +1,157 @@
+\clearpage
+\appendix
+\section{Integer verification program}\label{code}
+Save the following three listings in a single file, preserving
+indentation and the newline at the end of each listing. The first
+defines the arithmetic, the second evaluates the functions and the
+third checks each comparison.
+\subsection{Rational intervals and logarithms}
+\proofcode
+\begin{verbatim}
+"""A279609: independent integer certificate. Run with Python 3.10+."""
+from functools import cache
+from hashlib import sha256
+from heapq import heapify, heappop, heappush
+from math import factorial, isqrt
+Q, T = 2**96, 65536
+def check(ok):
+    if not ok:
+        raise ArithmeticError("uncertified comparison")
+def up(a, b):
+    return -((-a) // b)
+def rat(a, b=1):
+    check(b > 0)
+    return a*Q // b, up(a*Q, b)
+def add(x, y):
+    return x[0]+y[0], x[1]+y[1]
+def sub(x, y):
+    return x[0]-y[1], x[1]-y[0]
+def scale(x, a, b=1):
+    check(a >= 0 and b > 0)
+    return x[0]*a // b, up(x[1]*a, b)
+def mul(x, y):
+    check(x[0] >= 0 and y[0] >= 0)
+    return x[0]*y[0] // Q, up(x[1]*y[1], Q)
+def mant(a, b):
+    check(0 < b <= a <= 2*b)
+    z = rat(a-b, a+b)
+    z2, term, total = mul(z, z), z, (0, 0)
+    for j in range(40):
+        total = add(total, scale(term, 2, 2*j+1))
+        term = mul(term, z2)
+    return total[0], total[1]+1
+LOG2 = mant(2, 1)
+def logq(a, b=1):
+    check(a >= b > 0)
+    k = a.bit_length() - b.bit_length()
+    if a < (b << k):
+        k -= 1
+    return add(scale(LOG2, k), mant(a, b << k))
+\end{verbatim}
+\endgroup
+
+\clearpage
+\subsection{Exponentials, prime rates and normalized differences}
+\proofcode
+\begin{verbatim}
+def expi(x):
+    check(0 <= x[0] <= x[1] <= 16*Q)
+    t = scale(x, 1, 16)
+    term = total = rat(1)
+    for j in range(1, 33):
+        term = scale(mul(term, t), 1, j)
+        total = add(total, term)
+    y = total[0], total[1]+1
+    for _ in range(4):
+        y = mul(y, y)
+    return y
+@cache
+def logp(p):
+    return logq(p)
+def rate(p, s):
+    d = p*s
+    a, b = logq(d+1, d)
+    l, h = logp(p)
+    check(a > 0 and l > 0)
+    return a*Q // h, up(b*Q, l)
+def primes():
+    flag = [True]*(T+1)
+    for p in range(2, isqrt(T)+1):
+        if flag[p]:
+            for j in range(p*p, T+1, p):
+                flag[j] = False
+    return [p for p in range(2, T+1) if flag[p]]
+def normalized(n, sigma, H, gamma):
+    if n <= 5040:
+        h, w = H[n], scale(expi(H[n]), 1, n)
+    else:
+        r = add(gamma, (0, up(Q, n)))
+        h, w = add(logq(n), r), expi(r)
+    lh = logq(h[0], Q)[0], logq(h[1], Q)[1]
+    return sub(add(scale(h, 1, n), mul(w, lh)), rat(sigma, n))
+def entry(p, s):
+    lo, hi = rate(p, s)
+    return -hi, p, s, lo
+\end{verbatim}
+\endgroup
+
+\clearpage
+\subsection{Enumeration and verification of the comparisons}
+\proofcode
+\begin{verbatim}
+def verify():
+    check(9*Q < 4*81*3**81 and 2*Q < factorial(33))
+    H = [(0, 0)]
+    for j in range(1, T+1):
+        H.append(add(H[-1], rat(1, j)))
+    gamma = sub(H[T], logq(T+1))[0], sub(H[T], logq(T))[1]
+    check(56*Q < 100*gamma[0] and gamma[1] < Q)
+    check(690*Q < 1000*LOG2[0] and 1000*LOG2[1] < 695*Q)
+    cutoff = rate(T, 1)
+    heap = [entry(p, 1) for p in primes()]
+    heapify(heap)
+    n = sigma = 1
+    previous, trace, floors = None, [], []
+    margin = separation = Q
+    small = {}
+    while -heap[0][0] >= cutoff[0]:
+        _, p, s, lo = heappop(heap)
+        sep = lo - max(cutoff[1], -heap[0][0])
+        check(sep > 0)
+        separation = min(separation, sep)
+        quotient, rem = divmod(sigma, s)
+        check(rem == 0)
+        s = p*s+1
+        n, sigma = n*p, quotient*s
+        heappush(heap, entry(p, s))
+        trace.append(p)
+        gap = normalized(n, sigma, H, gamma)
+        if n in (2, 6, 12):
+            small[n] = scale(gap, n)
+        if previous is not None:
+            delta = gap[0] - up(previous[1], p)
+            if delta > 0:
+                margin = min(margin, delta)
+            else:
+                a, b = scale(previous, n//p), scale(gap, n)
+                check(a[1]//Q <= b[0]//Q)
+                floors.append((n//p, n, a[1]//Q, b[0]//Q))
+        previous = gap
+    for k, j in [(2, 31), (6, 83), (12, 32)]:
+        a, b = small[k]
+        check(j*Q < 100*a <= 100*b < (j+1)*Q)
+    check(len(heap) == 6542 and len(trace) == 6664)
+    check(floors == [(6, 12, 0, 0)] and 10000*margin > 24*Q)
+    a, b = logq(n)
+    check(655878090*Q < 10000*a <= 10000*b < 655878091*Q)
+    check(logq(2*n)[0] > 65588*Q)
+    data = b"".join(p.to_bytes(2, "little") for p in trace[1:])
+    print("primes, states, strict:", len(heap), len(trace), len(trace)-2)
+    print("exception:", floors, "terminal bits:", n.bit_length())
+    print("margin, separation:", margin, separation)
+    print("log(v) numerators:", a, b)
+    print("SHA256:", sha256(data).hexdigest())
+if __name__ == "__main__":
+    verify()
+\end{verbatim}
+\endgroup

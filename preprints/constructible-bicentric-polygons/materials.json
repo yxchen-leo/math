@@ -1,0 +1,51 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "从椭圆曲线扭点到尺规可作的双心多边形",
+      "bytes": 7670,
+      "sha256": "9db7f731913b4fc1aaf6eef1be80e0408601c5f0225e5bcda01e19988199909d"
+    },
+    {
+      "file": "02.md",
+      "title": "MO386051 题意核对",
+      "bytes": 2576,
+      "sha256": "3b05f188a22a241639e5131735bccb300ee8d98e948fcd295251d621e6fa8822"
+    }
+  ],
+  "index": "312e281a724e34e20520f22cd35db39785aad03b75f72219c359a8b8213ea233",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "4951f5c2d6b8a333ae2ea0a4f8ad1c67814caec45f487efa57442a8d02185a69",
+    "lean": 5,
+    "module_headers": 0,
+    "bytes": 12951,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "d1a645df2c7a5b6df4611f7e9d787fe22448e316048a038592180d0a0d7e95aa",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/BicentricAlgebra.lean": "c806a6c6daef843be29c20fc7bf9cf813529530832770bddcc96a32c0e2ec5a9",
+      "lean/BicentricAudit.lean": "0e7783360924282e8c5869d1f9da7fc6a4c728ffd6eea9471f3bf27cdab67115",
+      "lean/BicentricDescent.lean": "8c3ab3f3b2917df37353d2319cb31ae5e4d1b1bd43034abd2330b0eb4226b43c",
+      "lean/BicentricSeed.lean": "d46acde4374e6fc73d3dbd0bcfeabb514bcf6e7cdcca9d2749fb2a2ae040a518",
+      "lean/PonceletTable.lean": "3bec27a23be6bedfa94b357615ec3a7e422c1f5043bc2ab739583a6b0d6286e1"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/check15.py": "65a4bf4f93e5ccc42e64cf75fb4ac531e755abf71b2a7c3fcfbba449d1c717d1",
+      "computations/check21.py": "2124308470a7c0bc9c15484abbc2821fa88b17d7499c7075d9ed9c95aa09e05a",
+      "computations/check35.py": "626ec302de7eb6943263be89fb7a01b9cdd652c2b1b2fb13bfd24550343e01ab",
+      "computations/check66.py": "157bb864e6ec3853c026a8452dfb69e01d3c114e34373a23bd55a07ed22d2a9f",
+      "computations/coordinates.py": "1e8ae038f49a033829017a0eef3dccdcc89e2b7c17a1ee120378e93ef670ffc1",
+      "computations/polygons.json": "f435d6ede5feae1121a5c85937a1303383acba3c04fc3ea847c464a9aba07493"
+    },
+    "packed": {}
+  },
+  "guide": "86bd79e6349e5ab1c96ae8604453089151c4e59b04d2fd785c470b8c0ca083d2"
+}

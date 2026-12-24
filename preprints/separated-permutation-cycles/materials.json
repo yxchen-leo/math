@@ -1,0 +1,25 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Counting separated permutations by insertion",
+      "bytes": 4345,
+      "sha256": "147507e82db41aa3a8898ff8d3efccbb969e2dc0a34fa32caadfa0b7b74f56c1"
+    }
+  ],
+  "index": "f7d7c6a38441dc14efbfb69dfbaf1f8b7d63d4b497d7e1bd88ccf6f4d3143d2c",
+  "computation": {
+    "files": {
+      "checks/regular.py": "baa74069e1bea49216f10cd1cb6ab72f4f4cc17ae6eb763c398f142317701dca",
+      "checks/runs.py": "9a668c3242adbe2cd2ddb7387b37623390c3a35846def7cebed6d07a125bc3ad",
+      "checks/saddle.py": "1c620c1e58f4a95186c5fcfc7f80e5d4f808143817fc44303ee390f96b39b1a7",
+      "checks/verify.py": "be97e0eeb7393823c371a14e97682cd143992b9c87b4e4c97c9a9ccbe0fa093c",
+      "checks/bell_coefficients.csv": "74f974de85dd7e7c2a4d64448561ecee8166eefa790849fafc99657c8cca3f80",
+      "checks/distance_two.csv": "caeda73a90b868816f11f3faa81c8c4db4e07da0805566f02d14053a1d79eb0a",
+      "checks/numeric.csv": "ddff98ea3ae4d5ac961be34da4c5cf7a8c8e9dfe93354977168c2732e5132c0f",
+      "checks/triangle.csv": "369e0ef8ce357b9bf74e31f1ac54dfd148acdac1463fb8cd56c0ebf5c3b6348f"
+    },
+    "packed": {}
+  },
+  "guide": "87a3d1106c16c41903174745c9f03f0d10cd2e93253ca26f1117f3e74226bc74"
+}

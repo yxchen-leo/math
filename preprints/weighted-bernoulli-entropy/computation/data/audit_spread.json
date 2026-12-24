@@ -1,0 +1,138 @@
+{
+  "parameters": [
+    {
+      "R": 4,
+      "n": 8,
+      "D": "73/100",
+      "divisor": 8,
+      "cap": "513/1000",
+      "residual_millionths": 36684
+    },
+    {
+      "R": 4,
+      "n": 24,
+      "D": "27/50",
+      "divisor": 6,
+      "cap": "513/1000",
+      "residual_millionths": 11627
+    },
+    {
+      "R": 4,
+      "n": 45,
+      "D": "49/100",
+      "divisor": 5,
+      "cap": "49/100",
+      "residual_millionths": 1123
+    },
+    {
+      "R": 5,
+      "n": 10,
+      "D": "22/25",
+      "divisor": 10,
+      "cap": "2473/5000",
+      "residual_millionths": 466
+    },
+    {
+      "R": 5,
+      "n": 11,
+      "D": "22/25",
+      "divisor": 11,
+      "cap": "1/2",
+      "residual_millionths": 8820
+    },
+    {
+      "R": 5,
+      "n": 36,
+      "D": "33/50",
+      "divisor": 9,
+      "cap": "49/100",
+      "residual_millionths": 21416
+    },
+    {
+      "R": 5,
+      "n": 96,
+      "D": "31/50",
+      "divisor": 8,
+      "cap": "49/100",
+      "residual_millionths": 4895
+    },
+    {
+      "R": 6,
+      "n": 18,
+      "D": "11/10",
+      "divisor": 18,
+      "cap": "491/1000",
+      "residual_millionths": 5207
+    },
+    {
+      "R": 6,
+      "n": 64,
+      "D": "17/20",
+      "divisor": 15,
+      "cap": "49/100",
+      "residual_millionths": 3531
+    },
+    {
+      "R": 7,
+      "n": 45,
+      "D": "7/5",
+      "divisor": 45,
+      "cap": "49/100",
+      "residual_millionths": 1121
+    },
+    {
+      "R": 7,
+      "n": 96,
+      "D": "11/10",
+      "divisor": 41,
+      "cap": "49/100",
+      "residual_millionths": 1694
+    }
+  ],
+  "intervals": [
+    {
+      "first": 10,
+      "last": 10,
+      "nodes": 129,
+      "peak": [
+        10,
+        86
+      ],
+      "cap": "2473/5000",
+      "upper_millionths": 494432
+    },
+    {
+      "first": 11,
+      "last": 17,
+      "nodes": 231,
+      "peak": [
+        11,
+        29
+      ],
+      "cap": "1/2",
+      "upper_millionths": 494330
+    },
+    {
+      "first": 18,
+      "last": 31,
+      "nodes": 574,
+      "peak": [
+        18,
+        38
+      ],
+      "cap": "491/1000",
+      "upper_millionths": 490599
+    },
+    {
+      "first": 32,
+      "last": 511,
+      "nodes": 19680,
+      "peak": [
+        37,
+        32
+      ],
+      "cap": "49/100",
+      "upper_millionths": 486740
+    }
+  ]
+}

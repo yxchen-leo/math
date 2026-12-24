@@ -1,0 +1,28 @@
+{
+  "slug": "small-fibre-disk-homotopy",
+  "title": "Deforming a disk map through small-fiber maps",
+  "short_title": "Deforming a disk map through small-fiber maps",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "In every dimension and for every ε > 0, some δ > 0 lets any continuous map from the closed ball to Euclidean space of the same dimension with fibres of diameter at most δ deform to an embedding through maps with fibres of diameter at most ε.",
+  "summary_zh": "对任意维数和 ε > 0，选取 δ > 0，将每个纤维直径至多 δ 的闭球到同维欧氏空间的连续映射，经纤维直径至多 ε 的映射形变到嵌入。",
+  "coverage": "无满射或边界条件。区间情形与高维情形分别论证。",
+  "references": {
+    "problem": "MO 407006",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "e4c8a1253fca838f0d084d1062d83074ce65de1e",
+        "branch": "codex/research-mo-407006"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/small-fibre-disk-homotopy/notes/01.md",
+    "materials": "preprints/small-fibre-disk-homotopy/materials.json"
+  }
+}

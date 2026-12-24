@@ -1,0 +1,150 @@
+\section{The finite verification}\label{sec:finite}
+
+Here we specify all remaining checks. The source
+\textcode{computations/verify.py} uses exact integers and real balls
+from Arb \cite{Arb}. No plot, statistical test, or floating-point root
+approximation is used to decide a sign.
+
+\subsection{Common calculations}
+For each $3\le k\le1023$ we use Lemma~\ref{lem:init} with
+\[
+ M=\begin{cases}
+ 32&3\le k\le10,\\
+ 8&11\le k\le25,\\
+ 2&26\le k\le1023.
+ \end{cases}
+\]
+For $M>2$ the finite coefficients are exact rational numbers before
+enclosure. We generate them by ordinary integer polynomial multiplication,
+using
+\[
+ 4^k P(X^2/2)=
+ \sum_{\ell=0}^k
+ \frac{(-1)^{k-\ell}(2k)!\,2^\ell}{(k-\ell)!\,(2\ell)!}\,X^{2\ell},
+ \qquad \E X^{2j}=(2j-1)!! .
+\]
+For $M=2$ we discard the positive quadratic coefficient and use $D_2$.
+
+Twice the zeros of $P$ are the eigenvalues of a symmetric tridiagonal
+matrix of size $k$. With rows numbered from $0$, the diagonal consists
+of $4i+j$ and the squared entries between rows $i-1$ and $i$ are
+$2i(2i+j-2)$ for $i\ge1$, with $j=1$. For $P'$ take size $k-1$ and
+$j=3$. These assertions follow from the three-term Laguerre recurrence
+and $(L_k^{-1/2})'=-L_{k-1}^{1/2}$ \cite[Sec.~18.9]{DLMF}. For a
+trial endpoint $x$, compute
+\begin{equation}\label{eq:sturm}
+ D_0=1,\quad D_{-1}=0,\qquad
+ D_{i+1}=(2x-4i-j)D_i-2i(2i+j-2)D_{i-1}.
+\end{equation}
+The number of sign changes in $D_0,\ldots,D_n$ equals the number of
+eigenvalues greater than $2x$, by inertia of the elimination pivots
+$D_{i+1}/D_i$. Each computed ball for a determinant must be strictly
+positive or strictly negative. The two endpoints must have the
+prescribed counts, differing by one. Ordinary bisection only suggests
+these endpoints. For $j=1$, $D_k/2^k=P(x)$.
+
+For $80\le k\le1023$ the program isolates $a,b,d$. If the last
+bracket is $[l,r]$ of width less than $1$, the proof of
+Lemma~\ref{lem:energy} on $0\le x\le r-l$ gives
+\[
+ U(l)\le A\le
+ U(l)\left(1-\frac{k(r-l)^2}{2l}\right)^{-1/k}.
+\]
+The program checks $d-a>1$, $a>2k$ and the slope conditions following
+\eqref{eq:miderr}. It uses \eqref{eq:parameters}--\eqref{eq:miderr},
+except that on each of $40$ equal cells $[l,r]$ of $[c,a]$ it bounds
+the exponential in \eqref{eq:miderr} by the larger of its two endpoint
+values, by convexity, and replaces $\sqrt h$ in the denominator by
+$\sqrt l$. This preserves the required shape conditions.
+
+\subsection{The orders from 3 through 79}
+Here all roots and critical points are isolated. We use
+\[
+ c=\begin{cases}
+ d&3\le k\le8,\\
+ a&9\le k\le18,\\
+ 2k&19\le k\le79 .
+ \end{cases}
+\]
+The successive choices of $100T$ for $k=3,\ldots,8$ are
+$100,116,125,132,139,148$. We use $100T=145$ for $9\le k\le18$ and
+$100T=158$ for $19\le k\le79$.
+
+For each cell $[l,r]$ the mass is
+$w=\erfc(\sqrt l)-\erfc(\sqrt r)$. Split at roots so that the
+minimum of $U$ is at an endpoint and the maximum is at an endpoint
+or the unique interior critical point. The program checks interlacing.
+On the interval from zero to the first root the maximum is at the left
+endpoint of each cell.
+
+\paragraph{Lower bound for the growing term.}
+Partition $[\max(a,c),b]$ into $128$ equal cells. Denote the minima by
+$v_i$ and the masses divided by $k$ by $w_i$. Set
+\begin{equation}\label{eq:finiteG}
+ G(T)=\sum_i w_i\ee^{T v_i},\qquad
+ \lambda=\frac{\sum_i w_iv_i\ee^{T v_i}}{G(T)},\qquad
+ G(s)=G(T)\ee^{\lambda(s-T)}.
+\end{equation}
+The lower sum for \eqref{eq:peak} is $\sum_i w_i\ee^{sv_i}$.
+Jensen's inequality with probabilities $w_i\ee^{Tv_i}/G(T)$ proves
+\eqref{eq:peak} for all $s\ge1$.
+
+\paragraph{Compact and middle intervals.}
+In each component of $\{P>0\}\cap[0,c]$ take 96 equal cells if $k\le18$,
+16 otherwise. For each cell of mass $w$ and maximum $U$ equal to $v$,
+check $v\cos(\pi/k)<\lambda$. Add
+\[
+ w\,J(\tau)/G(\tau/v)
+\]
+to $\delta$. This suffices because for $sv\le\tau$ there is no loss,
+whereas for $sv>\tau$ the loss is at most $wJ(sv)$ and
+$J(sv)/G(s)$ is decreasing. For \eqref{eq:middle}, partition the
+intervals with fixed $m$ into $96$ cells for $m\le3$ and $32$ cells
+otherwise. Use the maximum of $U$ in each cell, multiply by its mass
+and $m/k$, and check the slopes against $\lambda$. For
+\eqref{eq:linear}, use $P'(c)=0$ when $c=d$, and otherwise calculate
+$P'(c)$ from the critical points and leading coefficient $k$.
+Whenever the $s^k$ correction is included check $\lambda T\ge k$.
+
+\paragraph{Upper sums for the rays.}
+Put $Y_*=k^2$. For $0\le y\le Y_*$ take the ordered mesh
+$Y_*(i/N)^2$, $0\le i\le N$, with $N=480$ for $k\le18$ and $N=280$
+otherwise. On a cell $[l,r]$ bound $|V|$ by its endpoint range,
+since each modulus is increasing. Sum endpoint ranges for
+$\arg(c-r_i+\ii y)$ and divide by $k$. These angles are individually
+monotone. If $c=r_i$, use the limit $\pi/2$ at zero. This yields
+an interval for $p_\theta$ by multiplication and cosine. For $k\ge19$,
+each pair can instead use the upper bound for the smallest angle
+$\theta=\pi/k$, enlarged to at least zero. Indeed the total phase is
+in $[0,3\pi/2]$ and its cosine is nonpositive past $\pi/2$.
+Use the upper endpoint for the slope, require it to be smaller than
+$\lambda$, and bound $(c^2+y^2)^{-1/4}$ by its value at $l$.
+
+Finally $c>k$, and \eqref{eq:basicvertical} for $y\ge Y_*$ gives
+\begin{align*}
+ p_\theta(y)&\le \beta-(y-Y_*)\sin\theta,\\
+ \beta&=\left(c-\mu+\frac{k^2}{4Y_*}\right)\cos(\pi/k)
+                      -Y_*\sin(\pi/k).
+\end{align*}
+The program checks $\beta<0$. The integral over this tail in
+\eqref{eq:ray}, before its prefactor, costs at most
+$\ee^{s\beta}/(\sqrt c\sin\theta)$ for $s\ge1$.
+
+\subsection{Outcome}
+For the small orders write $\eta=C_*S^k$ in \eqref{eq:eta} and take
+$S=(0.85/C_*)^{1/k}$ when $C_*>0$, and $S=4$ if $C_*=0$.
+The verifier checks $1\le T\le S$ throughout. The three right columns
+give strict upper bounds, simultaneously over each indicated range,
+for the quantities in Proposition~\ref{prop:comparison}.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order $k$ & $\delta+j$ & $\eta$ & $\eta/(2kHG(S))$\\
+\midrule
+$3$ to $79$ & $0.70$ & $0.86$ & $0.010$\\
+$80$ to $1023$ & $0.16$ & $0.009$ & $0.005$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the required inequalities in all remaining cases and
+completes the proof of Theorem~\ref{thm:result}.

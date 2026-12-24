@@ -1,0 +1,829 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage{geometry,amsmath,amssymb,xcolor,graphicx,hyperref}
+\geometry{left=22.8mm,right=22.8mm,top=24mm,bottom=24mm}
+\pagestyle{empty}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\definecolor{Teal}{HTML}{006C65}
+\definecolor{Deep}{HTML}{112F45}
+\definecolor{Ink}{HTML}{152E3E}
+\definecolor{Stone}{HTML}{4B6472}
+\definecolor{Rust}{HTML}{A24320}
+\definecolor{Light}{HTML}{E9F3F0}
+\definecolor{Line}{HTML}{9BBEBC}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Teal}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus .5pt minus .2pt}
+\linespread{1.08}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\cover}[2]{{\sffamily\bfseries\color{Teal}\fontsize{10.5}{13}\selectfont #1\par}
+\vspace{3pt}{\sffamily\heiti\color{Deep}\fontsize{25}{32}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\chapterpage}[2]{\clearpage\noindent{\fontsize{19}{26}\selectfont\sffamily\bfseries\color{Teal}#1\hspace{10pt}{\mdseries\heiti\color{Deep}#2}}\par\vspace{6pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\heiti\color{Teal}\fontsize{13.2}{19}\selectfont #1}\par\nopagebreak}
+\newcommand{\pf}[1]{{\sffamily\heiti\color{Teal}#1}\hspace{.45em}}
+\newcommand{\note}[1]{\par{\color{Stone}\small #1\par}}
+\newcommand{\result}[1]{\par\vspace{3pt}\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{Light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{Deep}#1\end{minipage}}\endgroup\par\vspace{3pt}}
+\newcommand{\panel}[1]{{\centering\includegraphics[width=\linewidth]{#1.pdf}\par}}
+\newcommand{\web}[2]{\href{#1}{\textsf{#2}}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\spn}{\operatorname{span}_{\Q}}
+\newcommand{\vol}{\operatorname{Var}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\II}{\mathrm{i}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathSizes{11.3}{11.3}{8}{7}
+\DeclareMathSizes{10}{10}{8}{7}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\raggedbottom
+\begin{document}
+\color{Ink}
+\fontsize{11.3}{17.6}\selectfont
+
+\cover{MO 514729\quad ·\quad 概率论与信息论}{加权伯努利和的熵何时严格凹？}
+对独立同分布的伯努利变量 $X_1,\ldots,X_m$，写 $p=\pr(X_i=1)$、$q=1-p$、$u=pq$。给定正实权重 $w_i$，研究
+\[
+         Y=\sum_i w_i X_i,\qquad H(p)=H(Y)=-\sum_s\pr(Y=s)\log\pr(Y=s).
+\]
+使用自然对数，约定 $0\log0=0$。Neunhäuserer 的猜想问 $H$ 在 $[0,1]$ 上是否总是凹的。
+
+\result{\pf{本稿主要结论。}点态曲率均指开区间内的 $H''(p)<0$。
+
+\pf{至多九枚硬币。}任意正实权重均成立。七枚及以下若不全等权，则 $H(p)-H(\operatorname{Bin}(m,p))$ 也严格凹。此项为计算机辅助证明。
+
+\pf{每个和至多有四种表示。}硬币数任意，子集大小可不同。至多三种有解析证明，四种另用区间算术。
+
+\pf{任意维数的两个端点。}允许权重有正有负且不全为零。令 $r=\min(p,1-p)$。当 $m$ 充分大且 $0<r\le 1.275549\,m^{-1/3}$ 时成立。第 3 节给出显式条件，第 13、14 节给出改进。}
+
+\panel{sums}
+\note{取权重 $1,2,3,4,5$。横轴是和，每格中的数字列出所选权重，颜色表示子集大小，短横线表示空集。例如和为 $6$ 的一列有 $\{1,5\},\{2,4\},\{1,2,3\}$ 三种表示。}
+
+\sub{与原递推题的对应}
+平台从 $a(0)=2$ 的严格递增整数序列出发，第 $n$ 步恰有 $m=n+1$ 个比特，权重为 $1,a(1)-a(0),\ldots,a(n)-a(n-1)$。最大和是 $a(n)-1$，故递推中的截断不损失质量。平台把 $1-p$ 作为取 $1$ 的概率。全体取补只将输出变为 $\sum w_i-Y$，所以熵相同。下文可设 $0<p\le1/2$。
+
+\note{尚未解决全题。任何正权重反例都至少需要十枚硬币，并且有一个和至少有五种表示。所有端点的严格凹性由内点曲率和连续性得到。}
+
+\chapterpage{01}{从两位的后验概率得到精确曲率}
+令 $N=\sum_i X_i$，给定 $Y$ 后写
+\[
+    a_i=\pr(X_i=1\mid Y),\qquad M=\sum_i a_i=\Ex(N\mid Y),
+    \qquad V=\sum_i\Ex(a_i-p)^2 .
+\]
+因为 $\sum w_i a_i=Y$，Cauchy–Schwarz 不等式和独立性给出
+\[
+         V\ge\frac{\Ex(\sum_i w_i(a_i-p))^2}{\sum_i w_i^2}
+          =\frac{\vol Y}{\sum_i w_i^2}=u.                            \tag{1}
+\]
+该式对不全为零的任意实权重成立。以下先不限制权重的符号。
+
+\sub{在给定输出的条件下比较联合分布和边缘分布之积}
+令 $\phi(x,y)=x\log(x/y)-x+y$，$\phi(0,y)=y$。对 $i\ne j$，将 $\phi$ 作用于条件联合概率 $\pr(X_i=s,X_j=t\mid Y)$ 及其边缘概率之积，所得记为 $\Phi^{ij}_{st}$。四项均非负。下式中的求和按有序对计算。
+\result{\[
+ -u^2H''=V+\Ex\sum_{i\ne j}\left[q^2\Phi^{ij}_{11}+p^2\Phi^{ij}_{00}
+                   -u\left(\Phi^{ij}_{10}+\Phi^{ij}_{01}\right)\right]. \tag{2}
+\]}
+
+\pf{证明。}把各位参数暂时分开。记 $P$ 为输出分布，$P_i^s,P_{ij}^{st}$ 为固定相应输入后的分布。共同参数处有
+\[
+ \partial_iP=P_i^1-P_i^0,\quad\partial_{ii}P=0,\quad
+ \partial_{ij}P=P_{ij}^{11}+P_{ij}^{00}-P_{ij}^{10}-P_{ij}^{01}.
+\]
+微分给出 $-\partial_{ij}H=\sum\partial_{ij}P\log P+\sum(\partial_iP)(\partial_jP)/P$。又 $u\partial_iP/P=a_i-p$，所以对角项贡献 $V$。
+
+置 $\pi_1=p,\pi_0=q,\epsilon_1=1,\epsilon_0=-1$。由 Bayes 公式，
+\[
+ \frac{\Ex\Phi_{st}^{ij}}{\pi_s\pi_t}
+   =\sum P_{ij}^{st}\log\frac{P_{ij}^{st}P}{P_i^s P_j^t}
+                 -1+\sum\frac{P_i^s P_j^t}{P}.
+\]
+乘 $\epsilon_s\epsilon_t$ 再求和。四个 $P_{ij}^{st}$ 是同一分布的平移，故自身对数项相消。固定 $t$ 时，$P_{ij}^{st}$ 和 $P_i^s$ 随 $s$ 同时平移 $sw_i$，故含 $\log P_i^s$ 的项也相消。对另一位同理。仅剩 $-\partial_{ij}H$ 的两项。乘 $u^2$ 并把所有方向加在一起即得式 (2)。
+
+\chapterpage{02}{把负项按同一个坐标合并}
+固定 $j$，令 $b=1-a_j$。在 $b>0$ 时，记 $t_i=\pr(X_i=1\mid Y,X_j=0)$、$M_{j0}=\sum_{i\ne j}t_i$。若 $b=0$，令两者为零。设 $c_0=q/(2p)$，定义
+\[
+ R_j=\sum_{i\ne j}\big(\Phi_{10}^{ij}-c_0\Phi_{11}^{ij}\big),\qquad
+ J_j=\ind_{\{0<b<4p/q\}},\qquad K=\sum_j J_j.
+\]
+由有序对的对称性，式 (2) 中舍去 $00$ 项后得到
+\[
+                    -u^2H''\ \ge\ V-2u\sum_j\Ex R_j.                \tag{3}
+\]
+\result{\pf{行估计。}对每一个给定的输出，
+\[
+        R_j\le\frac p q J_j(M+M_{j0}),\qquad
+        R_j\le\frac p q J_j(m-1).                                  \tag{4}
+\]
+第一式用两个条件下的平均基数，第二式只用硬币数。}
+
+\pf{证明。}设 $b>0,a_i>0$，写 $r_i=t_i/a_i,\ f(r)=r\log r-r+1$。为零的情形直接检查。由 $\phi(x,y)\ge(x-y)^2/(2\max(x,y))$，得到
+\[
+ \Phi_{10}^{ij}=b a_i f(r_i),\qquad
+ \Phi_{11}^{ij}=\phi(a_i-bt_i,a_i(1-b))
+          \ge b^2 a_i(r_i-1)^2/2.
+\]
+若 $b\ge2/c_0$，由 $f(r)\le(r-1)^2$ 可知每项均非正。否则，当 $r\le1$ 时用 $f(r)\le1-r$。当 $r\ge1$ 时用 $f(r)\le(r-1)\log r$。由于 $(\log r)/\sqrt r\le2/e$，两种情况下均有 $f(r)^2\le(r-1)^2(1+r)$。对 $b|r-1|$ 配平方得
+\[
+       b f(r)-c_0 b^2(r-1)^2/2\le(1+r)/(2c_0).
+\]
+乘 $a_i$ 并相加得第一式。要得第二式，在 $r_i\le1$ 时直接用 $a_i\le1$，在 $r_i\ge1$ 时用 $a_i r_i=t_i\le1$，两种情况的每项均至多为 $1/(2c_0)$。
+
+\sub{一个简单的显式区间}
+当 $q>4p/q$ 时，$\Ex K\le V/(q-4p/q)^2$。故只要 $\sqrt{2(m-1)}\,p+4p/q<q$，由式 (3) 和式 (4) 第二式即得 $H''<0$。特别地，
+\[
+                     p\le\frac1{\sqrt{2(m-1)}+6}                    \tag{5}
+\]
+足够，因为此时 $q\ge5/6$，从而 $4p/q<5p$。
+
+
+\chapterpage{03}{端点估计没有对数损失}
+\result{设 $\lambda=mp$、$L_p=\log(1/p)$。若 $p\le1/16$ 且
+\[
+                    p^2(18\lambda+100L_p)<1,                        \tag{6}
+\]
+则 $H''(p)<0$。此外，取 $\alpha=\max_{x>0}\log(1+x)/\sqrt x$，则每个 $c<(2\alpha^2)^{-1/3}$ 在 $m$ 充分大时都可用于 $p\le c m^{-1/3}$。该阈值约为 $0.917386$。}
+
+\sub{有限维的尾部控制}
+对 $T>0$ 写 $\eta=\exp((e-1)\lambda-T)$。由条件 Jensen 不等式，
+\[
+      \Ex(M-T)_+\le\eta,\qquad \Ex[b\ind_{\{M_{j0}>T\}}]\le\eta .
+\]
+后者保留了条件事件的概率，使用 $\Ex[b e^{M_{j0}}]\le\Ex[e^N\ind_{\{X_j=0\}}]$。因 $bt_i\le a_i$，直接舍去扣减项得
+\[
+    R_j\le b[M+M_{j0}\log(1/b)]\le2m\sqrt b .
+\]
+对 $M_{j0}>T$ 使用此式和 Cauchy–Schwarz。其余用式 (4) 第一式，得到
+\[
+ \sum_j\Ex R_j\le(p/q)(2T\Ex K+m\eta)+2m^2\sqrt\eta.
+\]
+由 $V\ge u$ 和 $\Ex K\le V/(q-4p/q)^2$，当 $p\le1/16$ 时，
+\[
+  \frac{-u^2H''}V\ge 1-\frac{4p^2T}{(q-4p/q)^2}
+                         -2\lambda\eta/q-4m^2\sqrt\eta.             \tag{7}
+\]
+令 $T=2\lambda+10L_p$，则 $\eta\le p^{10}e^{-\lambda/4}$。三项依次不超过 $9p^2T,4p^{10},140p^3$，用到 $q-4p/q>2/3$ 及 $\sup t^2e^{-t/8}=256/e^2<35$。由 $4p^8+140p<10L_p$ 得到式 (6)。
+
+\sub{使主项更精确}
+由式 (6) 只需考虑 $\tfrac14m^{-1/3}\le p\le cm^{-1/3}$。令 $\delta=\lambda^{-1/4}$。当 $M$ 与 $M_{j0}$ 都在 $(1\pm\delta)\lambda$ 范围内时称为好事件。对其余事件，带权概率 $\Ex[b\ind_{\rm bad}]$ 不超过 $4e^{-\delta^2\lambda/3}$。这是对条件期望使用指数矩界，分别取参数 $\log(1+\delta)$ 和 $\log(1-\delta)$。结合 $R_j\le2m\sqrt b$，坏事件的扣减总量除以 $V$ 后是 $O(m^2e^{-\sqrt\lambda/6})=o(1)$。
+
+\chapterpage{04}{由条件基数转到同一和的不同表示}
+\sub{完成渐近常数的计算}
+好事件上记 $A=M-a_j,\ B_0=M_{j0}$，$U=\sum_{i\ne j}(t_i-a_i)^2/a_i$，省去 $a_i=0$ 的项。则 $A,B_0=(1+o(1))\lambda$，$|B_0-A|\le\sqrt{AU}$。对归一化的两列用 Jensen 不等式，得
+\[
+ \begin{aligned}
+ \sum_{i\ne j} a_i f(t_i/a_i)
+  &\le B_0\log\left(\frac{A}{B_0^2}\sum_{i\ne j}\frac{t_i^2}{a_i}\right)
+                 +\phi(B_0,A)\\
+  &\le B_0\log(1+AU/B_0^2)+(B_0-A)^2/A\\
+  &\le (\alpha+|B_0-A|/A)\sqrt{AU}.
+ \end{aligned}
+\]
+对 $b\sqrt U$ 配平方，得 $R_j\le J_j(\alpha^2+o(1))p\lambda/q$。由 $\Ex K\le (1+o(1))V$ 及式 (3)，有 $-u^2H''/V\ge1-2\alpha^2c^3-o(1)>0$。小量在上述区间一致。若 $t>2$ 满足 $\log t=2-2/t$，则 $\alpha^2=4(t-1)/t^2$。由对数级数得 $t>4.92$，故 $c=0.917$ 可取。
+
+\sub{第二条路线从每个输出的条件分布出发}
+从此处起假定权重均正。把给出同一输出的所有子集称为一个纤维，按子集大小 $k_1\le\cdots\le k_r$ 排序。下面的下标 $i$ 指同一纤维的不同表示。重新定义
+\[
+ a_i=\frac{p^{k_i}q^{m-k_i}}{\sum_jp^{k_j}q^{m-k_j}},\quad
+ \ell_i=-\log a_i,\quad h=\sum a_i\ell_i,\quad L=\log2 ,
+\]
+\[
+ b=\frac{q-p}{2\sqrt u},\quad B=b^2,\quad
+ x_i=\frac{k_i-mp}{\sqrt u}-b,\qquad \bar x=\sum_i a_i x_i.
+\]
+有 $a_1\ge\cdots\ge a_r$，$x_1\le\cdots\le x_r$。对单个子集质量 $v=p^k q^{m-k}$，有 $\sqrt u\,v'/v=x+b$ 及 $u v''/v=x^2-m-B$。由 $\sum v=1,\sum kv=mp$ 得 $\sum v''\log v=0$。对输出熵求两次导数便给出
+\[
+              -uH''=\Ex\left[(\bar x+b)^2+
+                       \sum_i a_i\ell_i(x_i^2-m-B)\right].          \tag{8}
+\]
+此处期望按输出分布取。无条件下 $N$ 服从二项分布，故 $\Ex\bar x=-b$，$\Ex\sum_i a_ix_i^2=m+B$。
+
+\chapterpage{05}{对称差以外的坐标可以自由翻转}
+设同一纤维中第 $i,j$ 个子集的对称差大小为 $d_{ij}$。正权重保证 $d_{ij}\ge2$，等号要求这两个子集大小相同。令
+\[
+ e_{ij}=(a_i+a_j)\log(a_i+a_j)-a_i\log a_i-a_j\log a_j .
+\]
+\result{\pf{成对修正恒等式。}每个纤维内部按无序对求和，则
+\[
+ \Ex\sum_{i<j}e_{ij}
+ \left[\left(\frac{x_i+x_j}{2}\right)^2-(m-d_{ij})-B(d_{ij}-1)^2\right]=0.
+\]}
+
+\pf{证明。}固定不交且权重和相等的非空子集 $U,V$。所有形如 $U\cup C,V\cup C$ 的对放在一起，其中 $C$ 任取于其余 $m-d$ 位，$d=|U|+|V|$。每一对恰属于一组。乘以纤维总质量后，$e_{ij}$ 由一次齐次性成为在两个原质量上取同一函数，还能提出 $C$ 的概率作为公因子。其他表示即使随 $C$ 改变，也不会改变这个平均。又
+\[
+      \frac{x_i+x_j}{2}=\frac{|C|-(m-d)p}{\sqrt u}+b(d-1).
+\]
+随机项的均值是零，方差为 $m-d$。展开平方即得恒等式。
+
+\sub{将曲率分成两项}
+定义二次型 $Q$、数 $R$ 和两个依赖于对称差的量
+\[
+ \begin{aligned}
+ Q(x)&=\left(\sum_i a_i x_i\right)^2+\sum_i a_i(\ell_i-L)x_i^2
+      -\sum_{i<j}e_{ij}\left(\frac{x_i+x_j}{2}\right)^2,\\
+ R&=Q(\mathbf1)=1-L+h-\sum_{i<j}e_{ij},\\
+ \Gamma&=m(L-h)+\sum_{i<j}e_{ij}(m-d_{ij}),\\
+ D&=\sum_{i<j}e_{ij}d_{ij}(d_{ij}-2).
+ \end{aligned}
+\]
+在式 (8) 的期望中把 $(\bar x+b)^2$ 换成 $\bar x^2-B$，再减去均值为零的 $L\sum a_i(x_i^2-m-B)$ 和上面的成对修正，得到
+\[
+                   \boxed{-uH''=\Ex[Q(x)+\Gamma+B(D-R)] .}          \tag{9}
+\]
+
+式 (9) 对表示数没有限制。当 $m\ge3$，$B\le m/2$，且每个纤维至多三种表示时，可以分别证明 $Q(x)$ 和余项 $\Gamma+B(D-R)$ 非负。后一项在单元素纤维上严格正。
+
+
+\chapterpage{06}{三种表示的有序二次型}
+\result{\pf{引理。}若 $r\le3$，$a_1\ge\cdots\ge a_r>0$，$\sum_i a_i=1$，则 $Q(x)\ge0$ 对所有 $x_1\le\cdots\le x_r$ 成立，且 $0<R\le1-L$。}
+
+记 $Q(v,w)$ 为相应对称双线性形式。对 $|z|\le1$ 定义
+\[
+\begin{aligned}
+ J(z)&=\tfrac12[(1+z)\log(1+z)+(1-z)\log(1-z)],\\
+ g(z)&=z-\tfrac12[(1+z)\log(1+z)-(1-z)\log(1-z)],\\
+ A(z)&=z^2-J(z),\qquad
+ f(z)=A(z)-g(z)=(1-z)(-z-\log(1-z)).
+\end{aligned}
+\]
+端点取极限。$g$ 为奇函数，$g'(z)=-\tfrac12\log(1-z^2)\ge0$，$g(1)=1-L$。由 $f(z),f(-z)\ge0$ 知 $A(z)\ge |g(z)|$。
+
+\sub{只需在几个符号向量上计算}
+单元素情形 $Q(x)=(1-L)x^2$。当 $r=2,3$ 时，令 $v_i$ 在第 $i$ 位为 $1$，其余全为 $-1$，写 $s_i=1-2a_i$。有
+\[
+               Q(v_i)=A(s_i),\qquad Q(\mathbf1,v_i)=-g(s_i).         \tag{10}
+\]
+事实上，只有两端都不等于 $i$ 的配对留下 $e$ 项。删去 $i$ 后至多剩两项，其和恰为 $h-H_2(a_i)$，其中 $H_2$ 是单比特熵。代入得 $Q(v_i)=s_i^2+H_2(a_i)-L$ 和 $Q(\mathbf1,v_i)=-(1-L)s_i+2a_i\ell_i-H_2(a_i)$，即式 (10)。
+
+双元素时 $e_{12}=h$，$R=1-L$，在基 $\mathbf1,v_1$ 上有 $RA(s_1)\ge g(s_1)^2$，故 $Q$ 半正定。以下取 $r=3$。令 $s=s_1\le t=s_2\le v=s_3$，则 $s+t+v=1$，$0\le t\le v$，$t\ge-s$。由 $v_1+v_2+v_3=-\mathbf1$ 得
+\[
+            R=g(s)+g(t)+g(v)\ge g(v)>0.
+\]
+又 $(a_i+a_j)(a_i+a_k)=a_i+a_ja_k\ge a_i$。取对数后对 $i$ 以 $a_i$ 加权相加，即得 $\sum_{i<j}e_{ij}\ge h$，故 $R\le1-L$。
+
+\sub{依次消去常数部分}
+每个递增向量都可写成 $x=c\mathbf1-\lambda v_1+\mu v_3$，其中 $\lambda=(x_2-x_1)/2$、$\mu=(x_3-x_2)/2$ 均非负。对 $c$ 配平方后，$\lambda^2,\mu^2$ 的系数为 $A(s)-g(s)^2/R$ 和 $A(v)-g(v)^2/R$。由 $R\ge g(v)\ge |g(s)|$，两者均非负。
+
+\chapterpage{07}{交叉项与剩余项为何非负}
+配平方后还剩下 $2\lambda\mu[C-g(s)g(v)/R]$，其中 $C=-Q(v_1,v_3)$。对 $v_1+v_3=-\mathbf1-v_2$ 取二次型得 $2C=f(s)+f(v)-f(t)$。令 $y=1-v$，则 $t=y-s$。考察
+\[
+      F(y)=f(s)+f(1-y)-f(y-s).
+\]
+其导数 $-\log(y(1+s-y))-2(1-s)$ 在 $0<y\le(1+s)/2$ 单调不增，故 $F$ 凹。若 $s\le0$，在 $0,(1+s)/2$ 处的函数值为 $-2g(s),f(s)$，都非负，且 $g(s)g(v)\le0$。若 $s\ge0$，则 $y\ge s$，在 $s,(1+s)/2$ 两端的值均至少为 $f(s)$。又 $s\le1/3$，故
+\[
+ 2g(s)=\int_0^s-\log(1-z^2)\,dz\le
+ \frac{s^3}{3(1-s^2)}\le\frac{(1-s)s^2}2\le f(s).
+\]
+所以 $C\ge g(s)\ge g(s)g(v)/R$。这完成了有序二次型引理的证明。
+
+\sub{按坐标拆分余项}
+前两维直接由单比特或二项熵处理。设 $m\ge3$。排除式 (5) 已覆盖的区间，有 $4B=1/p+1/q-4\le\sqrt{2(m-1)}+4\le2m$。把 $\Gamma$ 按位置拆开。一个位置若各表示相同，贡献为 $1-R\ge L$。若分成两组，至少一组是单元素 $i$，该位置贡献 $L-H_2(a_i)\ge0$。故 $\Gamma\ge0$。若 $D\ge1-L$ 已足够，以下设 $D<1-L$。
+
+\pf{单元素。}$\Gamma+B(D-R)=mL-B(1-L)>0$。
+
+\pf{双元素。}写 $d=d_{12}$。余项为 $mL-B(1-L)+h[Bd(d-2)-d]$，只需检验 $h=0,L$。前者严格正，后者为 $L(m-d)+B[Ld(d-2)-(1-L)]$。当 $d\ge3$ 时非负。若 $d=2$，用 $L(m-2)\ge Lm/3>m(1-L)/2$。
+
+\pf{三元素。}使用 $e_{ij}\ge2L\min(a_i,a_j)$ 及 $H_2(z)\le z(1+\log(1/z))$。
+
+若三者等概率，$R=1+\log3-3L$，每位贡献至少 $5L/3-\log3>R/2$。若 $d_{12}\ge3$，则 $6La_2\le D<1-L$，从而 $a_2<1/12$，每位贡献至少 $L-H_2(1/6)>(1-L)/2$。
+
+若 $d_{12}=2$ 且不全等概率，则 $a_1=a_2>a_3$，$d_{13},d_{23}\ge3$，故 $12La_3\le D<1-L$，$a_3<1/24$。前两表示相同的 $m-2$ 位贡献至少 $(m-2)(L-H_2(1/24))>m(1-L)/2$。三种情况均有 $\Gamma>BR$。空集是正概率的单元素纤维，故式 (9) 严格正。
+
+\chapterpage{08}{如何穷尽七维的任意实权重}
+\sub{按等式分组，避免对权重大小作假设}
+权重排序后，设 $0<v_1<\cdots<v_d$ 为不同取值，重数为 $c_1,\ldots,c_d$。写 $x_i=v_i-v_{i-1}>0$，$v_0=0$。两个子集和之差恰为
+\[
+    \sum_j r_j v_j=\sum_i x_i\sum_{j\ge i} r_j,\qquad
+                       r_j\in\mathbb Z,\quad |r_j|\le c_j.
+\]
+只需知道这些有限个线性型中哪些为零。设当前等式的零空间为 $V$，用整数射线表示 $V\cap\RR_{\ge0}^d$。若新行 $h$ 在两条射线 $u,v$ 上有 $h(u)>0>h(v)$，则保留 $-h(v)u+h(u)v$。连同所有原先 $h=0$ 的射线，这些向量生成新的截面，因为正负贡献可逐对相抵。再除去非极小支撑和重复方向。射线的支撑并集必须覆盖所有坐标。
+
+\pf{唯一的遍历次序。}固定一个全序。对要到达的子空间 $W\subsetneq V$，总取在 $W$ 上恒零而在 $V$ 上不恒零的最早行。它在当前锥的相对内部变号。两行在当前空间上的限制成比例时只保留较早者，下一步只选比刚才编号大的行。任何更早且能在目标上恒零的行都不会因单边符号被删掉。因而这一规则给出唯一的路径。
+
+\pf{整数代表。}将所有本原射线当作从低到高的数位，底数取 $1+m\max_u\sum_i u_i$。每个子集和逐位无进位，所以相等恰好对应在所有射线上相等，即在整个 $V$ 上相等。由此得到一个不引入额外等式的正整数代表。
+
+\sub{完整统计}
+\begin{center}
+\begin{tabular}{r@{\hskip 20pt}r@{\hskip 24pt}r@{\hskip 24pt}r}
+\textcolor{Teal}{比特数}&\textcolor{Teal}{相等模式}&\textcolor{Teal}{直方图}&\textcolor{Teal}{非等权直方图}\\
+1&1&1&0\\
+2&2&2&1\\
+3&6&5&4\\
+4&36&23&22\\
+5&695&216&215\\
+6&69,806&6,767&6,766\\
+7&47,900,655&1,028,300&1,028,299
+\end{tabular}
+\end{center}
+\note{相等模式记录哪些带标号的子集有相同的和。直方图仅保留每个和内按子集大小统计的计数向量组成的多重集。相同直方图一定给出相同的熵函数，反向无需假定。}
+
+
+\chapterpage{09}{用整数运算检验整个概率区间}
+写 $G=-uH''$，$z=p/q$，则 $0<z\le1$。在一个含多种表示的纤维中，记 $c_k$ 为大小为 $k$ 的子集数，$a=\min\{k:c_k>0\}$，$f(z)=\sum_k c_k z^{k-a}$。纤维总质量为 $P_s=(1+z)^{-m}z^a f(z)$。定义
+\[
+ \begin{aligned}
+ C_k(z)&=k(k-1)-2k(m-k)z+(m-k)(m-k-1)z^2,\\
+ P(z)&=\sum_k c_k z^{k-1} C_k(z),\qquad
+ Q(z)=\sum_k (k-a)c_k z^{k-1} C_k(z).
+ \end{aligned}
+\]
+将 $G=u\sum P_s''\log P_s+u\sum(P_s')^2/P_s$ 与合并前的表达式相减。合并前第一项为零，第二项是 $m$。合并损失的第二项为 $\Ex[\vol(N\mid Y)]/u$。逐对展开条件方差即得
+\[
+ (1+z)^m(G-m)=\sum_s\left(P\log f-Q\log z-
+ \frac{(1+z)^2}{f}\sum_{k<l}(k-l)^2c_k c_l z^{k+l-a-1}\right).       \tag{11}
+\]
+单元素纤维贡献零。等权时只剩各项 $P$ 乘常数对数。
+
+\sub{正系数验证}
+对等权的归一化曲率 $G_0$，证明 $(1+z)^m(G_0-b)>0$。对非等权的每个直方图，证明 $(1+z)^m(G-G_0)/z>0$。每个非平凡纤维只含 $1\le k<m$，$P,Q$ 和方差项均有因子 $z$，故除以 $z$ 后没有负次幂。
+
+对子区间 $[A/D,B/D]$，置 $z=(A+BX)/(D(1+X))$，$X\ge0$。乘以 $D^d(1+X)^d$，其中 $d=m$ 或 $m-1$。每个多项式化为整数系数。对每一项，按其系数正负取对数因子的下界或上界。负的方差项用 $z^{k-a}/f(z)\le(B/D)^{k-a}/f(A/D)$。最高次系数也检验严格正，故包括右端点。
+
+当 $A=0$ 时令 $B/D\le1/4$。$(Q/z)(-\log z)$ 的常数乘子 $[z^1]Q\ge0$，其余使用 $0\le-z\log z\le-(B/D)\log(B/D)$。先提取 $2$ 的幂，把正有理数缩至 $1\le x\le2$，取 $v=(x-1)/(x+1)$。对数的误差界为
+\[
+ 0\le\log x-2\sum_{j=0}^{13}\frac{v^{2j+1}}{2j+1}
+       \le\frac{2v^{29}}{29(1-v^2)} .
+\]
+区间未通过就二等分。所有区间都通过才算完成，证明没有使用概率网格插值。
+
+\chapterpage{10}{七维复核与四种表示的困难}
+\result{对 $2\le m\le7$，主算法和复核均得到
+\[
+ -p(1-p)H''(p)\ge -p(1-p)\frac{d^2}{dp^2}H(\operatorname{Bin}(m,p))>
+  \begin{cases}6/5 &2\le m\le6,\\ 23/20&m=7.\end{cases}
+\]
+在任一内点，第一处等号成立当且仅当所有权重相同。}
+
+\sub{第二次计算改变了哪些步骤}
+\pf{分类。}六维及以下用 Fourier–Motzkin 消元判定严格不等式的可行性，逐一比对带标号分划。七维改用矩阵子式枚举。对秩 $r$ 的约束矩阵，每条极射线的支撑上核维数为一。将其中的独立列补足至 $r$ 列，再加回剩下的一列，用带符号的余子式恢复方向。程序遍历各组列并筛选非负方向。
+
+第二套程序与主算法共享有序选择的数学理由。七维按重数分拆的 64 个总数和按秩的 7 个总数全部相符。七维未逐个比对两套程序的四千多万个分划。
+
+\pf{曲率。}第二种算法直接用 $p$。写 $P_s=p^a F$，有
+\[
+       \frac{(P_s')^2}{P_s}=a^2p^{a-2}F+2ap^{a-1}F'
+                              +p^a(F')^2/F .
+\]
+最末项用 $(F')^2/F\ge 2tF'-t^2F$，取 $t$ 为子区间中点的 $F'/F$。对数界改用 $\sum_{j\ge1}(1-1/x)^j/j$，缩至 $1\le x\le2$ 后取前 32 项，尾和至多 $2^{-32}$。七维全部 1,028,299 种非等权直方图都在这次复核中通过。
+
+\sub{四种表示为何需要新方法}
+若同一纤维的四种表示等概率，则第 5 节的 $Q(\mathbf1)=1-2\log2<0$。因此第 6 节的逐纤维二次型引理无法原样推广。式 (9) 仍然正确。第 12 节用对所有输出求和为零的修正项，解决了这个困难。该负值只说明原引理有局限。
+
+\sub{原题与已有工作}
+原题见 \web{https://mathoverflow.net/questions/514729}{MathOverflow 514729}、\web{https://arxiv.org/abs/2609.05546}{Neunhäuserer 的预印本} 和 \web{https://lefttosolve.com/p/mo-514729}{Left to Solve}。Amir 讨论了低维情形。\web{https://github.com/lefttosolve2/open-math-agents/pull/226103}{ordinarybob} 与 \web{https://github.com/lefttosolve2/open-math-agents/pull/269714}{chaselario} 处理双表示路线。Ho2ru 已给出三种表示的中心点、等基数情形和带对数损失的端点估计。
+
+\note{完整来源、证明和运行记录见核验包。这里的解析证明未经 Lean 形式化，七维结论依赖精确整数程序。}
+
+
+\chapterpage{11}{八位与九位，只枚举单个输出}
+\result{记 $G=-p(1-p)H''$。当权重为任意正实数时，以下界在整个开区间成立
+\[
+          m=8\ \Longrightarrow\ G>1/4,\qquad
+          m=9\ \Longrightarrow\ G>1/100.
+\]
+这里不主张等权能够达到最小值。两项都是计算机辅助证明。}
+
+将 $d$ 个不同权重按从小到大排列，记重数为 $c_i$。用 $x_i\in\{0,\ldots,c_i\}$ 表示各组中的取一数，令 $s_i(x)=\sum_{j\ge i}x_j$，相邻权重之差为 $\lambda_i$，第一项取最小权重。对给定标签 $a$，同一输出的标签集合恰为
+\[
+ F=\{x:(s(x)-s(a))\cdot\lambda=0\},\qquad \lambda_i>0 .
+\]
+每个标签按 $\prod_i\binom{c_i}{x_i}$ 计重，得到按子集基数统计的直方图 $C$。设 $t_k=p^kq^{m-k}$，$P_C=\sum_k C_k t_k$，记
+\[
+ D_C=u\left(\frac{(P_C')^2}{P_C}
+       +\sum_k C_kt_k''\log\frac{P_C}{t_k}\right),\qquad
+ L_F=(D_C+D_{C^{\rm rev}})/2 .
+\]
+$\log t_k$ 关于 $k$ 仿射，取补将直方图反向。因此 $G=\sum_F L_F$。
+
+\sub{如何把单个输出的不等式合起来}
+在每个概率节点，给标签和标签对分别指定 $z_x$ 与 $b_{xy}$。验证
+\[
+ \sum_{x\in F}z_x+\sum_{\{x,y\}\subset F}b_{xy}\le L_F,\qquad
+             \sum_{x:\,x,x+\Delta\ \text{均合法}}b_{x,x+\Delta}\ge0
+             \quad(\Delta\ne0).
+\]
+给定真实权重，同一位移上的对要么全部同输出，要么全部不同输出。故求和后 $G\ge\sum_x z_x$。用整数与有理对数界检查这些不等式，寻找乘子的线性规划只用于生成候选值。
+
+\sub{完整性和插值}
+八位在取补筛选后逐个比对了 $2\,429\,890$ 条记录。九位共有 $755\,769\,343$ 个可能纤维。两套程序都完成枚举，比较了各秩、大小、节点下界和校验和。九位没有逐一比对全部标签集合。
+
+九位对 $p\le1/10$ 直接估计。在 $[1/10,1/2]$，对 $F_0=-H''$ 用 $u^2 F_0''<2020$，在 25 个节点之间用线性插值减去二阶导数上界乘区间长度平方的八分之一。这里的常数来自对条件期望正交投影 $\Pi$ 使用等距反射 $2\Pi-I$。完整证明见《九个任意正权重》。
+
+\chapterpage{12}{四种表示，怎样补齐中心与外侧之间的区间}
+\result{若同一个和至多来自四个不同的带标号子集，则任意个正实权重、任意共同偏置都给出严格凹性。允许这些子集的基数差很大。}
+
+$m\le7$ 可用第 10 节。对 $m\ge8$ 以取补对称性设 $p\le1/2$，写
+\[
+      s=\tfrac12\log(q/p),\qquad t=ms^2,\qquad B=\sinh^2s.
+\]
+$mB\ge0.73$ 时，齐次核估计已足够。若 $t\le0.00015$，则 $|1/2-p|\le1/(160\sqrt m)$，可用中心点邻域估计。因 $t\le mB$，余下只须覆盖 $0.00015\le t\le0.73$。
+
+\sub{把两个互补偏置一起计算}
+把输入写成符号行，选中记作 $+1$，未选记作 $-1$。同一输出的 $r\le4$ 行形成矩阵，各行符号和乘 $s$ 得到向量 $y$。对 $z=\pm y$ 定义
+\[
+ a_i^*=\frac{e^{z_i}}{\sum_j e^{z_j}},\quad \mu=\sum_i a_i^*z_i,\qquad
+ L(z)=\frac1r\sum_i e^{z_i}\left[(-\log a_i^*)(A+2Dz_i-z_i^2)+(z_i-\mu)^2\right].
+\]
+其中 $A=t(1-(m-1)\tanh^2s)$，$D=t(1-1/m)\tanh(s)/s$。以 $\Ex_0$ 表示均匀输入下的期望，直接代入偏置行的概率比可得
+\[
+           1+\frac um H''=\frac{\Ex_0[L(y)+L(-y)]}{2t(\cosh s)^{m-2}} .
+\]
+
+\sub{局部修正如何在总体消失}
+对两个不同列，记 $(++),(+-),(-+),(--)$ 的行数为 $a,b,c,d$。取 $f(0)=0$、$g(i,0)=0$ 且 $g$ 反对称，令
+\[
+ \Psi=f(a)-f(b)-f(c)+f(d)+g(a,b)-g(c,d)+g(a,c)-g(b,d).
+\]
+$\Ex_0(\Psi/r)=0$。因为除以 $r$ 抵消输出重数，四格计数来自删去这两列后的同一个计数函数的四次平移，各项对所有输出求和就抵消。
+
+用这种修正建立各列的半正定矩阵界，再以 18 组参数控制局部函数并插值。主程序核验 $529\,308$ 个盒子，另一套区间算法检查了 $6\,241\,827$ 个盒子。两套算法使用不同的偏导数估计。完整的尾部、端点和区间算术见《四种表示全区间》。
+
+\chapterpage{13}{用后验协方差改进端点常数}
+\result{权重可为任意不全为零的实数。令 $\rho$ 是区间 $(1/2,1)$ 内满足
+\[
+ \log(1+\rho)=\frac{2\rho}{1+2\rho}
+ \qquad\text{的唯一根，记}\qquad
+ C_*=\frac{8\rho}{(1+\rho)(1+2\rho)^2}<0.48184604 .
+\]
+则对固定 $c<C_*^{-1/3}$ 和充分大的 $m$，在 $0<\min(p,1-p)\le c m^{-1/3}$ 时有严格负曲率。例如可以取 $c=1.275549$。}
+
+\sub{第 3 节还舍去了哪些信息}
+第 3 节的证明先把正项分配给可能产生负值的行。后验协方差矩阵 $\Gamma$ 是半正定的，其普通坐标之间的正项也能控制这些行。以固定输出为条件，记
+\[
+ b_j=1-a_j,\quad P=\sum_{i\ne j}\Phi_{11}^{ij},\qquad
+ D_j=\sum_{i\ne j}\Phi_{10}^{ij},\qquad
+ V_\pi=\sum_i(a_i-p)^2 .
+\]
+由第 1 节 $-u^2H''$ 为 $V_\pi+q^2P+p^2\sum_{i\ne j}\Phi_{00}^{ij}-2u\sum_j D_j$ 的期望。固定 $K>8$，将 $0<b_j\le Kp$ 的列单列出来。其余列可用 $\Phi_{10}^{ij}\le2\Phi_{11}^{ij}/b_j$ 直接吸收。确定列无需估计。正项 $P$ 至少还保留 $q^2-4q/K$ 的系数。
+
+\sub{矩阵方法改进了什么}
+在 $mp^3$ 有固定正下界的情形，$\lambda=mp$ 趋于无穷。先分别控制过大的概率比、很小的边缘概率和异常的条件计数，再对剩余的跨组协方差作奇异值分解。半正定性把另一组内部的平方和下界传给跨组部分。必须先分离大概率比，因为相对熵不总能用整块协方差的平方和从下方控制。
+
+对特殊列配平方，再用这些列的期望个数至多为 $V/(q-Kp)^2$。让截断参数依次趋于极限，得到
+\[
+              -u^2H''/V\ \ge\ 1-(C_*+o(1))\,mp^3 .
+\]
+更小的 $mp^3$ 可由初步端点证明覆盖。接近 $1$ 的情形用取补对称性得到。
+
+\note{本页概述改进的步骤。详细的矩阵不等式、极限顺序和常数复算见《协方差与端点常数》。后验分布的单点估计已存在限制，不能据此断言全题的端点指数是最优的。}
+
+\chapterpage{14}{输出熵提供了另一种端点判据}
+设 $L=-\log P_Y(Y)$，$V=\sum_i\Ex(a_i-p)^2$。对任意维数和不全为零的实权重，
+\result{\[
+ \vol L\le V/u,\qquad
+ \frac{-u^2H''}{V}\ge1-o(1)-(2+o(1))\frac{p^2H(p)}{\log(1/p)}
+                       \quad(p\downarrow0).
+\]
+若可能输出有 $R$ 个，对每个 $0<c<1/2$ 及充分大的 $R$，严格凹性在
+$0<\min(p,1-p)\le c\sqrt{\log\log R/\log R}$ 成立。}
+
+\sub{信息方差为什么由后验方差控制}
+删除第 $i$ 位，记其余和的分布为 $\mu$。对其余和为 $s$ 的输入，两个输出 $y_0=s$ 与 $y_1=s+w_i$ 对应
+\[
+ A=\log\frac{\mu(s)}{P_Y(y_1)}=\log\frac{a_i(y_1)}p,\qquad
+ B=\log\frac{\mu(s)}{P_Y(y_0)}=\log\frac{1-a_i(y_0)}q.
+\]
+二者之差就是改变一位所引起的信息量之差。对独立坐标用方差的张量化，再用 $u(A-B)^2\le pA^2+qB^2$，得到
+\[
+ \vol L\le\sum_i\Ex\left[a_i\log^2(a_i/p)+(1-a_i)\log^2((1-a_i)/q)\right].
+\]
+因 $x\log^2 x\le(x-1)^2$，中括号至多为 $(a_i-p)^2/u$。令 $x=e^{2t}$ 即可把标量不等式化为 $|t|\le|\sinh t|$，零点用极限。
+
+\sub{利用高后验概率坐标的个数}
+取 $\eta=\sqrt p$，令 $k$ 为 $0<1-a_j\le\eta$ 的个数，$z=(1-\eta-p)^2$，$d$ 为参数 $1-\eta$ 相对参数 $p$ 的二元相对熵。则 $zk\le V_\pi$。另一方面，给定输出的后验相对于先验的散度等于 $L$，按边缘分解给出 $dk\le L$。所以
+\[
+ d\Ex k^2\le \Ex(kL)\le HV/z+\sqrt{\Ex k^2\cdot V/u}.
+\]
+将这个二次不等式代入第 1 节的正负项估计。用 $\sum_{j:\,0<b_j\le\eta}D_j\le k[1+(1+\eta\log^2(1/\eta))\sqrt{2P}]$ 并配平方，即得结果。完整行估计见《以输出熵控制端点》。
+
+\note{若整数权重的绝对值之和至多为 $m^A$，则 $H\le\log(1+m^A)$。相应区间可取任意固定的 $c'<1/(2\sqrt A)$ 乘 $\sqrt{\log\log m/\log m}$。}
+
+\chapterpage{15}{单个输出为负，整体曲率仍严格为正}
+\result{在一个有 104 个正整数权重的模型中，式 (2) 取期望前的局部量 $\mathcal K_\pi$ 在某个输出上小于 $-0.35445$。同一模型对所有 $0<p<1$ 均满足 $-uH''>4$。一个局部负值并不足以构成熵凹性的反例。}
+
+\sub{构造具体权重}
+取一组 15 位、三组各 28 位，取一数记为 $j,a_1,a_2,a_3$。另有五位 $z_1,z_2,z_3,x,x'$。令 $T$ 为总取一数，$M=64$，$(l_1,l_2,l_3)=(6,6,5)$。取
+\[
+ \begin{aligned}
+ Y={}&M^6 T+(j-15x)+M(z_1+z_2+z_3+2x)+M^2(x+x')\\
+    &+\sum_{g=1}^3 M^{g+2}(a_g-l_gx-15z_g).
+ \end{aligned}
+\]
+展开可知每个权重均正。低六个系数各自的取值宽度都小于 $64$，所以两个输入同输出等价于各项系数和总取一数分别相同。
+
+\sub{在一个输出上计算}
+取 $p=33/104$，$y=33M^6+2M+M^2$。若 $x=1$，则 $j=15$，$x'=0$，三个 $z_g$ 都为零，普通组各选 $6,6,5$ 位。若 $x=0$，则 $j=0$，$x'=1$，三个 $z_g$ 恰有两个为一，对应的组各选 15 位，其余组不选。两类基数都为 33，表示数是
+\[
+        A=\binom{28}{6}^2\binom{28}{5},\qquad B=3\binom{28}{15}^2.
+\]
+因此后者的条件质量为 $208658/900713$。按有序位置对分成 29 类，用有理区间运算得到
+\[
+ -0.354457411188\le\mathcal K_\pi\le-0.354457411187 .
+\]
+
+\sub{对所有输出求和}
+将等权组先压缩为组计数。记不同计数向量同输出的有序对的平方根概率乘积之和为 $D$。当 $x$ 不变时，必须交换两个标记位，两个普通组计数相差 15。若 $x$ 改变，第一组计数从 0 变到 15 或反向。分别用二项重叠界及直接概率计算，得
+\[
+ D\le6u e^{-225/28}+12u^{17/2}<u/100,\qquad
+               -uH''\ge5-26D/u>4 .
+\]
+详见《按重数分块与真实反例的区别》及 \textsf{audit\_fiber.py}。附加一枚权重为 $1$ 的硬币，其他权重全部乘二，还能满足原递推题的首权重要求。
+
+\chapterpage{16}{熵曲率与平面张量谱}
+\sub{两个变量在谱公式中分别做什么}
+为和本报告一致，本页对数仍取自然底。若 $p=a/b$，每枚硬币用 $b$ 个等可能标号中的 $a$ 个表示正面。写 $M=b^m$，在 $0,t,1$ 分别放完整输入、完整输入副本与加权和 $Y$。按输出分块，三端都是直和，每一块在前两端是共享标号。由
+\web{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry} 的定理 1.1，
+\[
+ (\ln2)P_2(T)-t\log M=F(t,p)=\log\sum_yP_y(p)^t .
+\]
+这里 $P_2$ 仍以比特计，所以左端乘 $\ln2$。右侧的有限概率公式对任意实偏置都成立。令 $\nu_t(y)=P_y^t/\sum_z P_z^t$，$K$ 为总取一数，$M_y=\Ex(K\mid Y=y)$，$V_y=\vol(K\mid Y=y)$。则
+\[
+ -F_t(1,p)=H(Y),\qquad F_{tt}(1,p)=\vol L\le V/u .
+\]
+可见第 14 节的估计也给出归一化谱曲线在右端的曲率上界。
+
+\result{置 $x=\log(p/q)$。由 $\partial_x\log P_y=M_y-mp$ 和 $\partial_x^2\log P_y=V_y-mu$，有
+\[
+ \frac{u^2}{t}F_{pp}=
+ \Ex_{\nu_t} V_y+t\vol_{\nu_t}M_y-mu
+ -(1-2p)(\Ex_{\nu_t}M_y-mp).
+\]
+右边在 $t=1$ 时恒为零。它在该处关于 $t$ 的导数等于 $-u^2H''(p)$。}
+
+\sub{还缺少哪条不等式}
+改变 $t$ 只移动标号位置。改变 $p$ 会改变输出的概率。要得到凹性，需要上式右边对 $t$ 在 $1$ 处的左导数非负。仅有 $F_{tt}\ge0$ 不足以确定这个混合导数的符号。下一步需要使用加法的平移结构，例如第 1 节的条件散度和第 11 节的同位移求和。
+
+\sub{核验入口}
+\textsf{audit\_surprise.py} 用概率多项式求导和后验公式两种办法，在 120 个模型中交叉检查了曲率和信息方差。第 11、12 节的严格不等式核验另有整数与区间算术程序。各稿列出命令与数据文件。伴随的《熵如何进入张量的渐近谱》给出谱公式、整数误差和多副本展开。
+
+\note{本报告是阶段研究稿。尚未得到一般共同偏置凹性的证明或反例，未就此申请 Left to Solve 整题认定。}
+\chapterpage{17}{单独改变一位，导数可以反向}
+\sub{共同参数的凹性不能逐行判号}
+把概率分别记为 $p_i$，记 $\mathbf c=(1/2,\ldots,1/2)$，取 $Q=-\nabla^2 H(\mathbf c)/4$。共同参数的归一化负曲率为 $\mathbf1^{\mathsf T}Q\mathbf1$。尽管所有行加起来是正数，单独一行的和可以为负。
+
+\result{取十二个互异的正整数权重
+\[
+      1,\ 9,\ 13,\ 15,\ 16,\ 17,\ 34,\ 68,\ 136,\ 272,\ 544,\ 1088.
+\]
+此例每个和至多有两种表示。第一位编号为零，有
+\[
+ Q_{00}=\frac{140}{2048},\qquad
+        (Q\mathbf1)_0=\frac{140-480(1-\ln2)}{2048}<0.
+\]
+在所有概率均为 $0.49$ 的位置，
+$-0.000096689<\partial_{p_0}H<-0.000096688$。}
+
+因此只把权重为 1 的位置调向公平，熵开始下降。若所有概率一起调向公平，至多两种表示时的严格凹性与取补对称性则给出熵严格上升。
+
+\sub{为什么能用连续整数段计数}
+先去掉权重 $1$，其余 $n$ 位的子集和互异。设它们形成 $R$ 个极大连续整数段 $[a_j,b_j]$，$h(s)$ 是和为 $s$ 时的唯一表示的基数。把第零位加回来，段内相邻的两个和各自对应同一输出的两种表示。中心概率处，第零位的条件符号均值只在段首和段尾加一处非零。把两类端点的贡献合并，得
+\[
+      Q_{00}=2^{-n}R,\qquad
+      (Q\mathbf1)_0=2^{-n}\!\left[R+
+                  (1-\ln2)\sum_j(h(b_j)-h(a_j))\right].
+\]
+上述例子中端点差之和是 $-480$。利用二进制借位制造大量负的端点差，还能使 $(Q\mathbf1)_0/Q_{00}$ 随位数线性趋于负无穷，同时保持至多两种表示。
+
+\note{一般构造、上界及倒数积分反例见《逐比特判号的障碍》。\textsf{audit\_row.py} 以有理数和对数的有理上下界复核例子。}
+
+\chapterpage{18}{只看互异且接近等权的系统就够了}
+设 $\varepsilon_N>0$ 可以任意快地趋于零，$D_N=o(N)$ 是任意非负整数列。对每个长度 $N$，只考虑相互不同的正整数权重，并要求
+\[
+   \frac{\max_i w_i}{\min_i w_i}<1+\varepsilon_N,\quad
+   S(A)=S(B),\ A\ne B\ \Longrightarrow\
+   |A|=|B|,\quad |A\triangle B|>D_N .
+\]
+这里 $S(A)$ 为子集 $A$ 的权重和。最后两个结论都以同和且不同为前提。
+
+\result{\pf{等价归约}若在任一无界长度序列上，上述小类中的所有模型均有共同偏置熵凹性，就能推出原题。甚至只需该类的最大三点凹性亏损为 $o(N)$。}
+
+\sub{复制、编码与标签}
+固定原模型的 $m$ 个整数权重 $a_i$，取 $r=\lfloor N/m\rfloor$ 个独立副本。把第 $j$ 份的权重乘 $A^j$，其中 $A>1+\sum_i|a_i|$ 为整数，空位补零。所得 $v_i$ 的和 $Y$ 能读出各副本，熵恰为 $rH_a(p)$。
+
+置 $d=\max(2,D_N)$，对充分大的 $N$ 取
+\[
+                   L=1+\sum_{j=1}^{d}2^j\binom Nj .
+\]
+在 $1,\ldots,L$ 中独立均匀选择 $t_i$。每条支撑至多 $d$ 的非零有符号关系失败概率至多 $1/L$，因此可选到无一短关系的标签。且 $\log L=o(N)$。
+
+\sub{额外信息只占次线性熵}
+令 $C=NL+1$，新权重为 $M+Cv_i+t_i$。取 $M$ 足够大以满足比例条件，且 $M>2\sum_i|Cv_i+t_i|$。从新和先读出基数 $K$，扣掉 $MK$ 后按模 $C$ 读出标签和 $T$，最后恢复 $Y$。新权重满足全部约束。新旧熵之差为
+\[
+        0\le H(K,T\mid Y)\le\log(N+1)+\log(NL+1)=o(N).
+\]
+除以 $r$ 取极限即可。这里对函数值使用三点不等式，整个论证无需对小误差求导。
+
+\note{完整证明与对有符号权重的处理见《等基数与固定大小抽样》第 1 节。}
+
+\chapterpage{19}{均匀抽取固定个数的标签}
+令 $\pi$ 是 $M$ 个标签的随机排列，$S_k=\sum_{j=1}^k w_{\pi_j}$，$F(k)=H(S_k)$。固定 $1\le k<M$，写 $A=\pi_k,\ B=\pi_{k+1}$。即使权重重复，两个标签仍加以区别。记 $\Delta^2 F(k)=F(k+1)-2F(k)+F(k-1)$。
+
+\result{\pf{三项条件互信息}
+\[
+  \Delta^2 F(k)=2I(A;B\mid S_k)
+       -I(A;B\mid S_{k-1})-I(A;B\mid S_{k+1}).
+\]
+三项分别对应两个位置一内一外、均在外和均在内。}
+
+\pf{推导}已知 $B$ 后，$S_k,S_{k+1}$ 相差平移，故
+$F(k+1)-F(k)=I(B;S_{k+1})-I(B;S_k)$。前一差分用 $A$。在 $S_{k-1}$ 和 $S_{k+1}$ 中，$A,B$ 各自可交换。再用 $I(A;B,S_{k+1})=I(A;B,S_k)$ 和另一侧的同类等式，展开链式法则即得。
+
+\sub{一种等价的稀疏问题}
+给 $h$ 个权重 $w$ 补 $M-h$ 个零，所得固定大小熵写作 $F_{M,w}$。任意闭区间 $J\subset(0,1)$ 内，$k$ 取离 $Mp$ 最近的整数，$1\le h\le c_J M$ 时有
+\[
+       \left|M^2\Delta^2F_{M,w}(k)-H_w''(p)\right|
+                            \le C_J h^{5/2}/M.
+\]
+特别地，取 $h=\lfloor\sqrt M\rfloor$，有
+\[
+ \lim_{M\to\infty}\sup_{w\in\mathbb Z^h}
+      \frac{M^2\Delta^2F_{M,w}(k)}{h}
+       =\sup_{n\ge1,\,a\in\mathbb Z^n}H_a''(p)/n .
+\]
+上界来自误差估计。下界用第 18 节的独立副本编码，余位补零即可。因此原题等价于对每个内点证明左边为零。在固定大小抽样中，给所有权重加同一常数只会平移输出。
+
+\note{用 \textsf{audit\_layers.py} 核验 205 组输入、799 条二阶差分恒等式。一般等价定理用书面证明。}
+
+\chapterpage{20}{为什么差分误差对权重一致}
+对 $h$ 个指定位置的一个输入串，记取一数为 $t$，令 $s=k/M,\ q=1-s,\ D=t-hs$。使用下降阶乘，比较两个概率
+\[
+ b=s^tq^{h-t},\qquad
+ a=\frac{(Ms)_{\underline t}(Mq)_{\underline{h-t}}}{(M)_{\underline h}} .
+\]
+在格点上，$a$ 就是固定大小抽样的概率。在内部闭区间上让 $s$ 连续变化，取 $h/M$ 充分小，各项都为正，概率总和由下降阶乘二项公式保持为一。
+
+\sub{输入上的估计可以传到输出}
+令 $\ell=\log(a/b)$。对 $\sum_{j=0}^{t-1}\log(1-j/(Ms))$ 作单调积分比较，另两项也如此，再对原和逐项求导。得到
+\[
+ -C(h+D^2)/M\le\ell\le Ch/M,\qquad
+ |\ell'|\le Ch(1+|D|)/M,\qquad |\ell''|\le Ch^2/M .
+\]
+在 $b$ 下 $\pr(|D|>z)\le 2e^{-2z^2/h}$。所以 $b/a$ 有所需的有限阶矩。将 $a,b$ 推到和上得 $Q,P$。导数之差除以 $P$ 等于相应输入量的条件期望。因此对所需固定阶数 $r$，有
+\[
+ \left\|\frac{Q^{(j)}-P^{(j)}}P\right\|_{L^r(P)}
+          =O(h^{1+j/2}/M)\quad (j=0,1,2).
+\]
+
+\sub{节省半次幂}
+对熵的二阶导数之差，平方项与含 $\log(Q/P)$ 的项共为 $O(h^2/M)$。另一个对数项利用总质量不变写成
+\[
+ \sum_y(Q''_y-P''_y)(\log P_y-\Ex_P\log P).
+\]
+第 14 节的方差界 $\vol_P(\log P)\le h$ 把它控制为 $O(h^{5/2}/M)$。同一估计给出两种熵函数的三阶导数均为 $O(h^2)$。在宽度 $1/M$ 上用三角核平均二阶导数，得到第 19 节的差分估计。
+
+\note{积分误差、逆矩以及输出处的条件期望估计详见《等基数与固定大小抽样》第 3 节。}
+
+\chapterpage{21}{两步流什么时候可以交换次序}
+考虑交换群上的有向边，$f_x$ 为质量，$g_i(x)$ 表示从 $x$ 走步长 $i$ 的流量，$h_{ij}(x)$ 表示从 $x$ 依次走 $i,j$ 的两步流量。设质量导数为入流减出流，边流的导数同样取两步流的入流减出流。写
+\[
+ z=x+i,\quad w=x+j,\quad y=x+i+j.
+\]
+\[
+ M=\frac{g_i(x)g_j(z)}{f_z},\quad U=\frac{g_i(x)g_j(x)}{f_x},
+ \quad V=\frac{g_j(z)g_i(w)}{f_y}.
+\]
+若 $h=h_{ij}(x)=h_{ji}(x)$，设 $\phi(a,b)=a\log(a/b)-a+b$，则
+\[
+                 -H''=\sum_{x,i,j}\{\phi(h,U)+\phi(h,V)-2\phi(h,M)\}.
+\]
+确实，熵的对数项在交换后含 $h\log(f_xf_y/(f_zf_w))$，代入上面各流量比值，线性项与质量导数的平方项合并即得。若 $h=M$，只剩非负项。
+
+\sub{独立比特的投影可能丢掉什么}
+对 $1,2,3,4$ 作均匀排列，逐步记录已选重量和与基数。图中每列隐含一步基数。第一层选到 1 后，第二层的 5 只能是 $\{1,4\}$。从 5 到第三层的 6 却要从 $\{2,3\}$ 出发再加入 1。
+
+\panel{blockflow}
+\note{左图保留真实路径，右图在给定中间和后独立选择前后两条边。实线的单边概率各为 $1/12$，中间和 5 的概率为 $1/3$。灰色虚线经过不存在的第二层和 2。}
+
+真实路径概率是零。若强制改为乘积则得到 $1/48$，换序后的路径仍为零。第 19 节的条件互信息恰好量化这类乘积替代的代价。
+
+\chapterpage{22}{为什么一般图上插值还不够}
+\sub{八维立方体上的例子}
+把八个标签分成两个四元组。令 $\eta=10^{-6}$。以概率 $1-\eta$，公平选择先后两组，各组内部独立均匀排列。以概率 $\eta$ 改用八个标签的完全均匀排列。每个标签的位置均匀。
+
+令 $P_k$ 为前 $k$ 个标签组成的集合的分布，$E_k(x,z)$ 为从第 $k$ 层的 $x$ 到第 $k+1$ 层的 $z$ 的联合概率。用 $b_{m,k}(t)=\binom mk t^k(1-t)^{m-k}$ 定义
+\[
+ \begin{aligned}
+ f_t(x)&=b_{8,k}(t) P_k(x),\qquad
+ g_t(x,z)=8b_{7,k}(t)E_k(x,z),\\
+ h_t(x,z,y)&=56b_{6,k}(t) E_k(x,z)E_{k+1}(z,y)/P_{k+1}(z).
+ \end{aligned}
+\]
+二项概率求导得到两条流量方程。直接相乘得到 $f_t(z)h_t(x,z,y)=g_t(x,z)g_t(z,y)$。所有增加坐标的边在内点都有正流量。用同一排列和同一组八个均匀随机数生成两个时刻的步数，平均距离等于基数期望之差，故曲线是 $W_1$ 测地线。
+
+\result{每个坐标被选概率都是 $t$。然而在 $t=1/2$ 处，熵二阶导数的严格包围区间为
+\[
+               (6.79938748,\ 6.79938750).
+\]
+因此只用一般流量方程和上述乘积关系不能推出熵凹性。}
+
+\sub{可以手算的检查}
+先置 $\eta=0$。各层分别在 $1,8,12,8,2,8,12,8,1$ 个点上均匀。按层分解熵后，中心二阶导数是 $7\log3+\tfrac{35}4\log35-32$。混入正的 $\eta$ 只改变各层的熵，曲率变化小于 $0.0046$。需要闭区间端点也有正流时，可把 $t$ 换成 $1/4+s/2$。
+
+\note{这里坐标相互依赖。例子只排除省去换序条件的推广，与 \web{https://arxiv.org/pdf/1406.5089\#page=12}{Hillion 定理 4.6} 的典范插值假设相容。详见《图上插值与换序条件》及 \textsf{audit\_graph.py}。}
+
+\chapterpage{23}{多项式权重的全区间结论}
+\result{\pf{任一固定的正整值多项式}令 $w_i=P(i)$，$P$ 对所有正整数取正整数值，$r=\deg P$。当 $m$ 充分大时，$H''(p)<0$ 对所有 $0<p<1$ 成立。任取固定 $0<\eta<1$，在 $u\ge m^{-1+\eta}$ 上一致有
+\[
+ -u^2 H''=\tfrac12-u+
+ \frac{(2r+1)^3}{6(3r+1)^2 m}\left(\frac1u-3\right)
+                       +O_{P,\eta}((mu)^{-2}).
+\]}
+
+\sub{连续整数、平方数与立方数}
+例如 $w_i=i$ 时，第二项的系数为 $9/(32m)$。对 $r\ge1$ 有 $(2r+1)^3>(3r+1)^2$，因而在上述区域，充分大 $m$ 时负曲率还严格高于等权二项熵。取 $\eta=1/4$ 后，$u<m^{-3/4}$ 的剩余部分直接由第 2 节端点不等式覆盖。
+
+\sub{用有限差分排除频率共振}
+约去所有 $P(i)$ 的公因子。记 $B=\max_{i\le m}P(i)$，$\|x\|$ 为到最近整数的距离。对于 $r\ge1$，在 $1/(100B)\le|\theta|\le1/2$ 有
+\[
+                        \sum_{i=1}^m\|\theta P(i)\|^2\gg_P m .
+\]
+若否，沿子序列，除 $o(m)$ 个位置外都有 $\|\theta P(i)\|\le\varepsilon_m\to0$。每个步长 $1\le h\le m/(2r)$ 都能找到 $r+1$ 个好位置组成的等差数列。在上面作 $r$ 次差分，得 $\|D\theta h^r\|\le2^r\varepsilon_m$，其中 $D$ 是非零整数，等于最高次系数乘 $r!$。
+
+写 $D\theta=b+\gamma$，$b$ 为最近整数。若 $|\gamma|h^r$ 首次超过 $2^r\varepsilon_m$，该次至多为 $4^r\varepsilon_m<1/2$，矛盾。故 $\theta=b/D+o(m^{-r})$。非整数的 $b/D$ 会使一整个正密度的剩余类都不合要求，因为已约去公因子。整数的情形又违反频率下界。
+
+\note{这项结论允许每个和有大量表示。门槛依赖于固定多项式，尚未给出可实际使用的最小 $m$。}
+
+\chapterpage{24}{熵的近似为什么可以求两次导数}
+写 $A_j=\sum w_i^j$，$\sigma^2=u A_2$，$\rho=B/\sigma$，$\mu=pA_1$。假设 $B$ 至多是 $m$ 的固定次幂，$\rho\le m^{-c}$，且第 23 节的频率和乘以 $u$ 后至少为 $\log^2m$。$O_{[2]}$ 表示余项在施加零至两次 $u\partial_p$ 后都保持原阶。
+
+\result{\pf{可微的格点展开}
+\[
+      H(Y)=\tfrac12\log(2\pi e\,u A_2)
+          -\frac{(1-2p)^2 A_3^2}{12u A_2^3}+O_{[2]}(\rho^4).
+\]
+由 $u^2\partial_p^2=(u\partial_p)^2-(1-2p)u\partial_p$，这给出了第 23 节所用的二阶曲率。}
+
+\sub{局部概率与尾部}
+反演每个格点概率。单个特征函数因子的模至多为 $\exp(-8u\|\theta w_i\|^2)$。至多两次参数求导只会从乘积中删去两个因子并增加多项式系数，远频仍小于任意指定的负幂。近零频率先中心化，再按累积量展开到足够高的固定阶数，以补偿固定格点求导对均值位移的放大。
+
+令 $z=(y-\mu)/\sigma$，$g_y=e^{-z^2/2}/(\sqrt{2\pi}\sigma)$。中央区的首个相对修正为
+\[
+ U_1=\frac{\lambda_3}{6}(z^3-3z),\qquad
+ \lambda_3=\frac{u(1-2p)A_3}{\sigma^3}.
+\]
+在全支撑求导之后，再把 $|z|>\sqrt{K\log m}$ 的部分按尾概率控制。这里的常数 $K$ 可按所需阶数选取。
+
+\sub{对数余项}
+从高斯主项中减去 $\sum P_y\log(P_y/g_y)$ 即得熵。对这个和先在格点上展开，再把高斯乘多项式作周期化。非零频率呈高斯衰减，所以可在两次求导下换成积分。奇次项消失，二次项只剩 $\Ex U_1^2/2=\lambda_3^2/12$，其余项是四阶以上。
+
+\note{详细证明见《可微的格点熵展开》。\textsf{audit\_lattice.py} 以整数精确计算概率分子和前两阶标记矩，最后一步对数和求和用浮点数。}
+
+\chapterpage{25}{从短区间任取许多整数}
+\result{\pf{定理 AC。}权重均为正整数，记 $B=\max_i w_i$。无论删去至多 $\lfloor(\log m)^5\rfloor$ 个位置，剩下的不同权重数都严格大于 $B/6$。则当 $m$ 充分大时，$H''(p)<0$ 对所有 $0<p<1$ 成立。}
+
+任给固定 $\eps>0$，从 $[1,(6-\eps)m]$ 任取 $m$ 个不同整数就适用。若最大重数为 $\Lambda$，只要 $B\Lambda\le(6-\eps)m$ 也适用。此时至多有 $6m^2+1$ 个不同的和，至少一个和有 $2^m/(6m^2+1)$ 种以上的表示。
+
+\panel{densesums}
+\note{横坐标为权重。三行依次示意无须约分、主体为偶数和主体为 5 的倍数。金色位置暂时分离到余数项。小图只说明分解方式，不用于确定充分大的位数。}
+
+\sub{为什么只剩五种模数}
+保留部分除以公因子 $d$ 后得到 $a_i$，最大值为 $A$。起初 $d=1$。如果在 $1/(100A)\le|\theta|\le1/2$ 上有 $\sum_i\|\theta a_i\|^2<(\log m)^4$，分离满足 $\|\theta a_i\|>10^{-6}$ 的位置。每次至多分离 $10^{12}(\log m)^4$ 个位置。
+
+剩余的不同整数超过 $A/6$ 个。加上零，必有长度至多 5 的小间隙。用《稠密整数权重》第 2 节的等差数列计数引理，所有剩余权重同时有一个 $2$ 至 $5$ 之间的因子。把它乘进 $d$。由于原权重仍有超过 $B/6$ 个不同值，必有 $d<6$。所以至多两次分离就得到满足远频估计的主和 $X$。
+
+\sub{主和仍保留大部分曲率}
+写 $Y=dX+W$，$W$ 为分离出的附加项，令 $R=W\bmod d$。对 $\min(p,q)\ge1/\log m$，按 $R$ 条件化，用上一节可微的格点展开得到
+\[
+           -u^2H''(Y)=\tfrac12-u-u^2H''(R)+o(1).
+\]
+下一节证明右端至少为 $1/100+o(1)$。余下端点利用 $H(Y)\le\log(6m^2+1)$ 与端点估计。全程不需限制单个和的表示数。
+
+\chapterpage{26}{余数熵可以消耗多少曲率}
+\result{\pf{引理 AD。}令 $R=\sum_i a_iX_i\bmod d$，其中 $a_i$ 是任意余数，$1\le d\le5$。取自然对数，则
+\[
+                  u^2 H''(R)\le\tfrac12-u-\tfrac1{100}.
+\]
+这里需要的是上界，允许余数熵本身存在正曲率。}
+
+$d=1$ 为常数。对 $d=2$，设奇权重有 $b$ 个。概率 $(1-(1-2p)^b)/2$ 在 $[0,1/2]$ 上单调、凹且至多为 $1/2$，复合二元熵仍凹。只用这两个模数，第 25 节就给出 $B/3$ 的纯解析版本。
+
+\sub{怎样把剩余问题缩到有限范围}
+以下取 $d=3,4,5$，删除零余数。设剩下 $n$ 位，利用对称性只看 $p\le1/2$。当 $\sqrt{2(n-1)}p+4p/q<q$ 时，第 3 节的方法给出 $H''(R)\le0$。它覆盖 $n\le63$ 且 $p\le1/20$，也覆盖 $n\ge64$ 且 $nu\le7/2$。位数大且 $nu\ge7/2$ 的范围在《小模数的曲率上界》第 2 节用有限 Fourier 反演处理。
+
+余下 $1\le n\le63$，按各非零余数的出现次数枚举。对每个概率节点 $p=j/400$，$20\le j\le200$，整数递推同时控制 $P_y=\pr(R=y)$、$uP'_y$ 和 $u^2P''_y$，取对数时使用有方向的有理界。得到下表。
+\[
+\begin{array}{c|r|r|c}
+ d&\text{节点与组合数}&2^{28}u^2H''\text{ 的最大上界}&\text{对应的 }j\\\hline
+ 3&376\,299&10\,088&194\\
+ 4&8\,282\,379&70\,924&200\\
+ 5&138\,732\,699&45\,971&199
+\end{array}
+\]
+\sub{从网格走到连续区间}
+每个网格点有 $u^2H''<1/32$。由标记矩估计 $u^2|H^{(4)}|<207000$，每格内 $u$ 的最大值和最小值之比不超过 $20/19$。对 $H''$ 作线性插值得
+\[
+ u^2H''\le (20/19)^2\left(\tfrac1{32}+\frac{207000}{8\cdot400^2}\right)<0.22<0.24 .
+\]
+\note{三行共 147,391,377 次比较，见 \textsf{residue\_grid.c} 与 \textsf{audit\_residue.py}。这项计算未形式化进 Lean。区间系数 6 取决于已覆盖的模数，未证明最优。}
+
+\end{document}

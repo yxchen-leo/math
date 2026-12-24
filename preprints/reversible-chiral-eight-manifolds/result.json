@@ -1,0 +1,28 @@
+{
+  "slug": "reversible-chiral-eight-manifolds",
+  "title": "Homotopically reversible but topologically chiral manifolds",
+  "short_title": "Homotopically reversible but topologically chiral manifolds",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Following the route in Ben Wieland’s correction, for every positive j there is a smooth simply connected closed eight-manifold homotopy equivalent to S⁴ × S⁴ with Pontryagin number p₁² equal to 32256j.",
+  "summary_zh": "对每个正整数 j 构造与 S⁴ × S⁴ 同伦等价的光滑单连通闭八维流形，第一 Pontryagin 类平方的特征数为 32256j。",
+  "coverage": "借助特征数排除反向自同胚。显式模型沿用 Ben Wieland 更正中指出的路线。",
+  "references": {
+    "problem": "MO 373348",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "8da34f6b85b5e366da8a3a49434263d55500c6cb",
+        "branch": "codex/research-mo-373348"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/reversible-chiral-eight-manifolds/notes/01.md",
+    "materials": "preprints/reversible-chiral-eight-manifolds/materials.json"
+  }
+}

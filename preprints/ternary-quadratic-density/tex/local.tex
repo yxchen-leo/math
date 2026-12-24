@@ -1,0 +1,117 @@
+\section{Finite tests over other local fields}\label{sec:local}
+
+The inverse test admits a general version in which the number of
+unit classes and the necessary precision depend on the field.
+For comparison, He \cite[Theorem 3.15]{He} gives explicit local
+measures for ADC lattices over non-archimedean local fields. Here
+we allow arbitrary nondegenerate integral forms. Our conclusion
+is an algorithm for possible tables and measures. The exact
+rank-four cutoff just proved concerns $\Zt$.
+
+Let $K$ be a non-archimedean local field of characteristic different
+from two, with valuation ring $R$, uniformizer $\pi$, normalized
+valuation $v$, and residue field of size $q$. Set
+\[
+    e=v(2),\qquad h=2e+1,\qquad
+    \nu=[R^\times:R^{\times2}],\qquad N=2\nu .
+\]
+These data and the finite quotients of $R$ are assumed available
+for computation. By Hensel's lemma $1+\pi^hR\subset R^{\times2}$.
+The classes of $K^\times$ modulo squares are indexed by the parity
+of the order and a unit square class. The representation table again
+records the first order in each such class.
+
+\begin{thm}\label{thm:general}
+For fixed $K$ one can decide which tables and which local
+representation measures arise in any given positive rank. The
+primitive blocks needed in a finite test can be computed modulo
+$\pi^{4e+3}$. For $n\ge N$ the set of tables is independent of $n$.
+\end{thm}
+
+\begin{proof}
+\emph{Primitive blocks.}
+For an integral form let $C$ be its polar matrix, so
+$\nabla F(x)=Cx$. Let $t$ be the smallest valuation among the
+entries of $C$. If a diagonal entry attains $t$, its line splits
+off integrally since all its polar pairings are divisible by that
+entry. Otherwise choose an off-diagonal entry of order $t$. The
+corresponding two-by-two block of $C$ is $\pi^t$ times an invertible
+integral matrix. All other pairings with this plane are divisible
+by $\pi^t$, so it splits off as well. Repeat on the complement.
+
+Remove the common power of $\pi$ from each polynomial block. For
+the resulting primitive block $U$ its polar matrix is $\pi^\ell$
+times an invertible integral matrix with $0\le\ell\le e$. The last
+inequality follows from a unit coefficient in $U$. Thus at every
+primitive vector at least one partial derivative has order $\ell$.
+If a primitive vector has value divisible by $\pi^{2\ell+1}$,
+one-variable Hensel lifting in this coordinate gives every value
+in $\pi^{2\ell+1}R$. Otherwise all primitive vectors take values
+of order at most $2\ell$. Since a common factor of $\pi$ in the
+coordinates raises the order by two, every finite entry of the
+primitive block table is at most $2e+2=h+1$.
+
+Consequently, to record the unit part to precision $h$ on every
+relevant layer we need only $\pi^{4e+3}$. Enumerate primitive
+unary and binary coefficient lists modulo that power, retaining
+those whose polar matrix is $\pi^\ell$ times a unit matrix in
+the sense of invertibility over $R$, for some $\ell\le e$.
+The test depends only on the indicated residue data. Each retained
+list lifts to genuine nondegenerate blocks with the same table.
+Conversely the splitting above uses only such blocks.
+
+\emph{Combining blocks.}
+For a sum $\perp_i\pi^{a_i}U_i$ repeat the minimum construction
+of \eqref{eq:min}. Choose a nonempty set of active blocks. On each
+choose a finite entry $c_i$ of its primitive table, a unit residue
+$w_i\bmod\pi^h$ in the corresponding unit square class, and a
+relative order $h_i$ between zero and $h-1$, with minimum zero.
+The integers $a_i+c_i-h_i$ must have common parity. Put
+\[
+                   M=\max_i(a_i+c_i-h_i).
+\]
+For a target class with parity $\epsilon$ and unit representative
+$u$, minimize $M+j$ subject to
+\[
+ 0\le j\le h+1,\qquad M+j\equiv\epsilon\bmod2,\qquad
+            \pi^ju\equiv\sum_i\pi^{h_i}w_i\bmod\pi^h .
+\]
+Here the target unit $u$ ranges over the residues in its class.
+The proof is unchanged. Terms of relative order at least $h$ may
+be discarded, the two offsets $h,h+1$ cover deeper cancellation,
+and one term of minimum order absorbs the error by a unit square.
+
+For the inverse test let $L$ be the largest finite target entry.
+Exponents above $L+h-1$ may first be replaced by $L+h$ or $L+h+1$
+according to parity. The proof is the same as in
+Theorem~\ref{thm:inverse}, using reduction modulo $\pi^{L+h}$.
+The resulting finite search suffices. One may again bound the
+number of candidates independently of $L$, since the inequalities
+for a chosen minimum are $a_i\le T_s-j+h_i-c_i$ with all three
+offsets bounded in terms of $h$.
+
+\emph{Measures and rank.}
+The local measure $d$ satisfies
+\[
+          \frac{\nu(q+1)}{q}\,d=\sum_{T_s<\infty} q^{-T_s}
+\]
+by \cite[Theorem 2.2]{CPRT}. Use the finite base-$q$ expansion
+of the left side when it exists, and split one power into $q$
+equal parts at a time, up to $N$ terms. The carrying argument of
+Corollary~\ref{cor:measure} gives the desired decision procedure.
+
+For the last claim, forms of rank at least four over $K$ represent
+every square class \cite[Remark 2.1(f)]{CPRT}, and $N\ge4$.
+Given a lattice of rank $n\ge N$, choose one vector realizing
+each table minimum. Their orders and unit classes persist in an
+open neighborhood of these $N$ vectors. The determinant of the
+polar Gram matrix of $N$ variable vectors is a nonzero polynomial,
+since the ambient space has a nondegenerate $N$-dimensional
+subspace. A nonzero polynomial over a local field cannot vanish
+on a nonempty open set, by induction on the number of variables.
+Thus one may choose the vectors with nonzero Gram determinant.
+Their $R$-span gives a rank-$N$ restriction realizing the same
+table. Conversely an image with every entry finite is a union of
+residue classes modulo $\pi^{L+h}$, by the square-class criterion.
+Padding with lines of exponent $L+h$ preserves that image.
+\end{proof}

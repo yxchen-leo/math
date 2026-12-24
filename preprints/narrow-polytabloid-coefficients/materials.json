@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO 86067 的两个窄形状族",
+      "bytes": 4499,
+      "sha256": "0eff9108b4201842400bb832a1b17a6470a467515a39d0941f52ae616ce1b456"
+    }
+  ],
+  "index": "9ec8f827a70b626cd4b2b5acc421b2333184f26b949fc36ce6ea87d7484c30ce",
+  "computation": {
+    "files": {
+      "check.py": "54f2a250bff1da40c8f0888df1c818b31a5b59a938f97dd1c6893af1a4c85cfa"
+    },
+    "packed": {}
+  },
+  "guide": "38d5168814dd121c32a7943a1fa4a4ef93e35590610670d4b927df05257e5c87"
+}

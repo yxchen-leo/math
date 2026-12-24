@@ -1,0 +1,27 @@
+{
+  "slug": "random-plane-wave-fluctuations",
+  "title": "Two fluctuation scales for the nodal length of the random plane wave",
+  "short_title": "Two nodal length scales",
+  "area": "Probability",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The normalized nodal length of the random plane wave, indexed by rectangles sharing a corner, converges to a Brownian sheet in the uniform topology. The paper separates two fluctuation scales.",
+  "summary_zh": "对共顶点矩形指标下的随机平面波零点集长度过程，给出一致拓扑下的布朗片极限，并区分两个尺度上相互独立的极限。",
+  "coverage": "紧性和联合极限由论文论证。配套形式化只覆盖其中若干步骤。",
+  "references": {
+    "problem": "arXiv 2512.17524"
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Analysis.RectMean"
+  ],
+  "source": {
+    "local_paper": "preprints/random-plane-wave-fluctuations/paper.pdf",
+    "local_source": "preprints/random-plane-wave-fluctuations/tex/main.tex",
+    "pages": 14,
+    "paper_sha256": "5ccb68178a842794fcbd15f35b3be883cdd230473cf2f8421a6b1e35381f8eb7",
+    "materials": "preprints/random-plane-wave-fluctuations/materials.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "notes": [],
+  "computation": {
+    "files": {
+      "checks/binary_faces.py": "9fd70b7c004632f4c28cf9342cc0500f773f39bca8091d1d3047b1b635ded0a8",
+      "checks/coefficients.py": "fde4e5afa1ebc78e809ce7ef6280a329977696bc7dee8e4042c197830db66782",
+      "checks/core_faces.py": "a7d8bd52f2ea2f44ef7b8970c284ba46cc1fae63c5fa9d595f028bbc61fbe18c",
+      "checks/inverse.py": "3bf17a4676f79b24de8c03721919cbcc3d8e4594f9ee5333ace3f869f10a4953",
+      "checks/pfaffian.py": "0d5ed4017c495d23d2f16259f3ffb406010646e0477dba5aca7132d7a88b59d6",
+      "checks/reflection.py": "06f38b100d685d2c73644bee1e69df2213ec56866ac0c13f4b21b723ae5f9346",
+      "checks/roundtrip.py": "e1ef2cdc2e954313d40706b8e9c3f3dc79486dba04144751fa0386cc2981c744",
+      "checks/scales.py": "fa15086e87119c4ab52a7a2b4e831768d982830c68d44152d2b341b4f6876631",
+      "checks/sections.py": "23faab2c77d937decbbf8607232783e61383aa603bb49d7cb5847c94e3375eba",
+      "checks/binary_faces.json": "97337f2e43034f9279494f31616bcff6413b841a51446e6645e28beef3372edd",
+      "checks/coefficients.csv": "6e52026b958000121d6c79da821aca3355a6f036cce8d62f732d59d51601b9ad",
+      "checks/core_faces.json": "64544d7b61a80a611500c4f024d4faca73a248a41343f6b9dd567d4296ad963c",
+      "checks/roundtrip.csv": "4b5ac21185b0e9c58fd1f737c06237593ec90ea9086daefc445b8d1a069ca2ca",
+      "checks/sections.json": "de9c3f010a14f122ea7b7695639fa6257a6bf00e51b0b75e9e27571c32cad788"
+    },
+    "packed": {}
+  },
+  "guide": "92559159498be25b94f930a8f4a370fd331f1447f270d7fbd9f22ddf37d2c766"
+}

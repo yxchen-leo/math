@@ -1,0 +1,31 @@
+{
+  "slug": "smooth-selection-of-isometric-embeddings",
+  "title": "Choosing isometric embeddings on the whole cone of metrics",
+  "short_title": "Selecting isometric embeddings",
+  "area": "Geometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "On a compact smooth boundaryless d-manifold with d ≥ 1, the paper constructs a smooth section of the induced metric map on free embeddings into dimension (7d² + 19d)/2.",
+  "summary_zh": "对任意 d ≥ 1 的紧致无边界光滑流形，在 (7d² + 19d)/2 维欧氏空间中，可在全部黎曼度量上光滑选取自由等距嵌入。",
+  "coverage": "可分别指定齐次性或要求像落入给定球内。此处处理原帖第二问。",
+  "references": {
+    "problem": "MO 368355 · second question",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "1c141b71e15c8632af4e8f44397675748bea4a92",
+        "branch": "codex/research-mo-368355"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/smooth-selection-of-isometric-embeddings/paper.pdf",
+    "local_source": "preprints/smooth-selection-of-isometric-embeddings/tex/main.tex",
+    "pages": 6,
+    "paper_sha256": "66340c3c0b546b4b48dcd8e764498065adf10ed8bf44c7443326d21276b31b9f",
+    "materials": "preprints/smooth-selection-of-isometric-embeddings/materials.json"
+  }
+}

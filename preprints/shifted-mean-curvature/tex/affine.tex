@@ -1,0 +1,110 @@
+\section{A zonoid with smaller projections in every direction}
+\label{sec:affine}
+We now pass from the weighted inequality to individual constraints on projection volumes.
+The crucial point is that a choice of segment lengths at a volume maximum gives all the constraints for a finite list at once.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dom}]
+Write $V=|K|>0$.
+Let $e_1,\ldots,e_N$ be unit vectors including an orthonormal basis and let $f_i=b_K(e_i)>0$.
+Choose $a_i\ge0$ maximizing
+\[
+ |Z|,\qquad Z=\sum_{i=1}^N a_i[-e_i,e_i],
+ \qquad\text{subject to}\qquad \sum_i a_i f_i=1.
+\]
+The feasible set is compact and the maximum is positive.
+For each $i$ and $t\ge0$ the zonotope $(Z+t[-e_i,e_i])/(1+t f_i)$ is feasible.
+By integration along lines parallel to $e_i$,
+\[
+ |Z+t[-e_i,e_i]|=|Z|+2t b_Z(e_i).
+\]
+The right derivative at zero of the volume of the feasible zonotope is nonpositive.
+Differentiating $(|Z|+2t b_Z(e_i))(1+t f_i)^{-n}$ gives
+\begin{equation}\label{eq:dir}
+ 2b_Z(e_i)\le n|Z| f_i .
+\end{equation}
+This also holds at an index with $a_i=0$.
+For $\mu=\sum_i a_i\delta_{e_i}$, \eqref{eq:weight} gives
+$n|Z|^{1/n}V^{m/n}\le 2$.
+By \eqref{eq:dir}, scaling $Z$ by $(V/|Z|)^{1/n}$ thus gives a zonotope $Z'$ of volume $V$ with
+\[
+ b_{Z'}(e_i)\le \tfrac n2 |Z|^{1/n}V^{m/n} f_i\le f_i .
+\]
+
+To pass to all directions, fix an orthonormal basis $u_1,\ldots,u_n$ included in every list.
+The convex projection formula, or its application to the facets of $Z'$, gives
+\[
+ b_{Z'}(u)\le\sum_{i=1}^n
+      |\langle u,u_i\rangle| b_{Z'}(u_i)
+       \le \sum_{i=1}^n b_K(u_i)=M_0 .
+\]
+If $h_{Z'}$ is the support function, integration along lines gives $V\le 2h_{Z'}(u)b_{Z'}(u)$.
+Consequently $Z'$ contains the ball of radius $\rho=V/(2M_0)$ about zero.
+The cone from any $z\in Z'$ to the central disk of radius $\rho$ perpendicular to $z$ has volume $|z|\omega_m\rho^m/n$.
+This bounds the circumradius uniformly in the list.
+
+Take increasing finite lists with dense union, and extract a Hausdorff convergent subsequence by compactness of uniformly bounded compact convex sets.
+Its limit is an origin-symmetric zonoid of volume $V$.
+The inequalities pass to the limit on the dense union by continuity of volume for compact convex sets.
+Continuity of the limiting zonoid's projection function and upper semicontinuity of $b_K$ extend them to every direction.
+\end{proof}
+
+\subsection{The negative moment of the projection volumes}
+For a convex body $Z$, Petty's projection inequality in the normalization of \cite[(1.3)--(1.4), Theorem~1.3]{MY} states that
+\[
+ \left(\int_{\Sd^{n-1}}(b_Z(e)/\omega_m)^{-n}
+                 \dd\bar\sigma(e)\right)^{-1/n}
+ \ge (|Z|/\omega_n)^{m/n},
+\]
+with equality precisely for ellipsoids.
+We use this convex case to treat compact sets, including disconnected ones.
+
+\begin{corollary}\label{cor:petty}
+For every compact $K\subset\R^n$ with $|K|>0$,
+\begin{equation}\label{eq:petty}
+ \left(\int_{\Sd^{n-1}}(b_K(e)/\omega_m)^{-n}
+                 \dd\bar\sigma(e)\right)^{-1/n}
+ \ge (|K|/\omega_n)^{m/n}.
+\end{equation}
+Equality holds if and only if $K$ contains a solid ellipsoid $E$ of volume $|K|$ and $b_K=b_E$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+Choose $Z$ as in Theorem~\ref{thm:dom} and use $b_K\ge b_Z$ in the negative moment.
+Equality requires $Z$ to be an ellipsoid and $b_K=b_Z$ almost everywhere.
+A nonsingular linear map $T$ taking $Z$ to a ball preserves the latter equality for the transformed sets.
+Indeed, for each unit $e$ the map $P_{(Te)^\perp}T$ factors through $P_{e^\perp}$ and the induced map on $e^\perp$ has absolute determinant $|\det T|/|Te|$.
+Also $e\mapsto Te/|Te|$ is a smooth diffeomorphism of the sphere.
+Thus $TK$ has the same mean hyperplane projection volume and volume as the ball $TZ$.
+By \cite[Theorem~1.1]{KPP}, $TK$ contains a translate of $TZ$.
+Applying $T^{-1}$ gives the required ellipsoid.
+The converse follows by the equality case for ellipsoids.
+\end{proof}
+
+The argument with nested projections from \cite[Remark~7.7]{MY} now applies to compact sets.
+We give the resulting exponent explicitly because it depends on the projection dimension.
+
+\begin{corollary}\label{cor:low}
+For every compact set $K$ of positive volume and each $1\le j<n$,
+\begin{equation}\label{eq:low}
+ \left(\int_{\Gr(n,j)}
+       (|P_L K|/\omega_j)^{-(j+1)}\dd L\right)^{-1/(j+1)}
+   \ge (|K|/\omega_n)^{j/n}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We argue downwards in $j$ starting with \eqref{eq:petty}.
+Write $X_i(L)=|P_LK|/\omega_i$ on $\Gr(n,i)$.
+Choose a uniform $(j+1)$-plane $U$ and, conditionally, a uniform $j$-plane $L$ inside $U$.
+The marginal of $L$ is uniform.
+Applying \eqref{eq:petty} to $P_U K$ in $U$ and then the power mean inequality, we have
+\[
+ \E X_j(L)^{-(j+1)}
+ \le \E X_{j+1}(U)^{-j}
+ \le \big(\E X_{j+1}(U)^{-(j+2)}\big)^{j/(j+2)}.
+\]
+The induction hypothesis bounds the last expression by $(|K|/\omega_n)^{-j(j+1)/n}$.
+\end{proof}
+
+For intermediate $1<j<n-1$, \eqref{eq:low} leaves open the corresponding exponent $-n$ for arbitrary compact sets.
+In the convex case that exponent holds by \cite[Theorem~1.3]{MY}.

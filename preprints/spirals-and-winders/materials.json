@@ -1,0 +1,205 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "阿基米德螺线与绕线器都不能倍立方",
+      "bytes": 11279,
+      "sha256": "fac482a1f9c9a6f2c81539efa0f0d4ddf525c59ce616f93cada5a50843afc327"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 116925",
+      "bytes": 735,
+      "sha256": "b3bee40b2f1a98e529433e05c1f8a042302a13ddfc062bb346e8a0ba22535eb9"
+    },
+    {
+      "file": "03.md",
+      "title": "改变渐开线参数时，两个可作域何时有额外的共同元素",
+      "bytes": 15145,
+      "sha256": "68917df6c944d1abc07df0c1f101b3360ea617b299449469c6f4ecdd941a021e"
+    },
+    {
+      "file": "04.md",
+      "title": "两种作图工具的共同部分与差别",
+      "bytes": 27956,
+      "sha256": "bcb68bce1ff1f507b7f77a0059a49d11b5082c743186e5b89175196add51beb6"
+    },
+    {
+      "file": "05.md",
+      "title": "从作图规则到一个有限伽罗瓦群判据",
+      "bytes": 16030,
+      "sha256": "ea41ce09868dfe3eda6d81b206fea3a8d20aeb87b2de83398863e2d5909cb2f2"
+    },
+    {
+      "file": "06.md",
+      "title": "一个不可约多项式可以有多少个可作根？",
+      "bytes": 17256,
+      "sha256": "b9959b1eae460147fa696f59e246db7eb0da24a18da19cbbc314b08b24b6e0ae"
+    },
+    {
+      "file": "07.md",
+      "title": "对数猜想与 Gel’fond 型代数独立性之间的形式障碍",
+      "bytes": 14983,
+      "sha256": "56f3fd817c75b2bd147234001651bfd0d96f401b1c9e0ca29fd3188ed9672161"
+    },
+    {
+      "file": "08.md",
+      "title": "指数塔在作图域上的联合代数独立性",
+      "bytes": 11664,
+      "sha256": "08d05d131619d3ba13ee97f4162a7a0ce58f3801c80024d0f738028d4311fe4c"
+    },
+    {
+      "file": "09.md",
+      "title": "正实共轭根的可作性可以不同",
+      "bytes": 5966,
+      "sha256": "e2f4b1b5711adb079766665a7d99aaf69f1d16ae05d2854c0590e8d4d2186d6a"
+    },
+    {
+      "file": "10.md",
+      "title": "上游审阅请求",
+      "bytes": 4652,
+      "sha256": "445baf8782a485dafb21321780fd0ecc3e101a7adfd2bccbac15f6985b8d5326"
+    },
+    {
+      "file": "11.md",
+      "title": "把两种工具混用，甚至允许任意复系数",
+      "bytes": 6125,
+      "sha256": "e93cb33109c5f947f94cf6f447eb3ab6136226e792faeafaece895f635f8fc43"
+    },
+    {
+      "file": "12.md",
+      "title": "只用整数运算生成指定可作根数的多项式",
+      "bytes": 8420,
+      "sha256": "0627655a1a8154d9aaa8f595ed2f90aff738fc42dfa4f5d64b4c9f8a80558ff2"
+    },
+    {
+      "file": "13.md",
+      "title": "题源、依赖与证明范围",
+      "bytes": 8848,
+      "sha256": "be51e39a18d98e7eb5989e2cfd2b43c3f3b0647eaf3e38c4e70bf1ac7f21d5dc"
+    },
+    {
+      "file": "14.md",
+      "title": "螺线与绕线器能作出哪些数？",
+      "bytes": 30741,
+      "sha256": "66485b09b4af720ba73c431bb12a9d49905a79566d475ba0aa2e5dfb5f6c0e60"
+    }
+  ],
+  "images": {
+    "figures/01.png": "813435dc26f7ecca3e7d5a41405b3c81b165187c854dfd16c41f0271a7c14889",
+    "figures/02.png": "1b316dfb38dd2583bfcf2692d43d2dbcc1a6d1cf635089989192521d54e30b0b",
+    "figures/03.png": "e6c10755010c86859639d05e82bfb68bf98dd4f5b53c0810d69339348dcac056"
+  },
+  "index": "84c78edf5ee87d52b17fbe3949c21659cb4a55101bd4a518fe01aca603d40b4f",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "be8756d49c8cdd43bf9e37d39071fb9757a7dde3b4ce1e9f9b4507c98e969930",
+    "lean": 77,
+    "module_headers": 5,
+    "bytes": 344200,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.Schanuel"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "Ethant35"
+    ],
+    "files": {
+      "INDEX.txt": "ddde6a5848f110c1dfa14d0e2f0a35fc6e7e1b29dcf246dd41c524ab1578944a",
+      "LICENSE-OMA": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "OPENAI-LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "combined/CountResults.lean": "319de972e46e9d7a4ec481038298b26cfa5988fc7c39266a904d9aeb9e4dc95a",
+      "combined/PublicCountResults.lean": "0e35042da1d9d98b2512ee63fe9b40c8934894b92df1ce86c44795bb6f769b32",
+      "combined/PublicSizeResults.lean": "02127d72caadf6d897be22147a5ce4d5d46fb7393161874fb5b86856eaac15cc",
+      "combined/PublicSpiralResults.lean": "6a7a1ad1a0a76a7386f577a76196006852c081974f46c669cc4c325f68203793",
+      "combined/PublicTowerResults.lean": "da1f52d8f93ee9940489346ba1d501998374ea5cd3efa1d99589e8079538aaf9",
+      "combined/SizeResults.lean": "885824a59d97ce6c28764438f90ae81cdba409284b13cefc417bbd581bd21ee6",
+      "combined/SpiralResults.lean": "1e91bf16c51c4565a3168a2f5f809340b8dbfd4dc53a376866597b63817c5e27",
+      "combined/TowerResults.lean": "33bedf47df9ad60095ff5322c1a4185f40f182ab8666695e925d23c6dc670fa9",
+      "lean/AffineCurves.lean": "7e40834b3267e0ab6338c6f19f7c5da3f9549c1fb5ae7679ef70a24fe018067d",
+      "lean/AlgebraicClassification.lean": "d56f42e6b74b09ac4743851824620f654cdeafff534a9d3ea327d3922760fc31",
+      "lean/AngleFields.lean": "960d25eba80292bd7d5397a9f7ac86c18d687fdd267e2aadb0215efbf84f56c9",
+      "lean/ArchimedeanSpiral.lean": "f0ce87d756b6cb5ed8ccc7d8aec3d3cb9f5d43eb036b464c75ae5809b7d8b88d",
+      "lean/CommonAngles.lean": "b63a0cda9a128b444430101a2545c4fb043a2905b9d21928cb2f864e336b1ee2",
+      "lean/CompassArithmetic.lean": "5141fa1d532674a994a4382520b946dc1b28a6bfaa23d4cec5d7e01cb6840161",
+      "lean/CompassGeometry.lean": "9359f41b57309957d0db5f5e43ffb06938d25d43e423d0b96f1c2758107aa8e8",
+      "lean/ComplexAutos.lean": "b6445d53c2ecc7cb64d80c442ad47b30483dded9aea150ba7a04e4bfb4be53c9",
+      "lean/ConjugateDisproof.lean": "6ba5bede54ff4f323527c75474397b7a426d4f85626d4626ce49fd01137bac2f",
+      "lean/ConjugateField.lean": "6aab54072cc130ab999c4dbd3d2161659bfd998b8929f7f3ffff588beff1ba73",
+      "lean/ConjugatePolynomial.lean": "dbe33d3dda5a2fef1964521e560bf0f00f65fa35d10c712029463c63c7510112",
+      "lean/ConjugationSeries.lean": "299980b17ea2e4e105965fbbf1c4b242eef5b21030afb5816cf5858e036a8234",
+      "lean/Constants.lean": "21586993713e2549a1ac62623d9a997ab1ce1101d753b179e7af595afe6644f4",
+      "lean/Coordinates.lean": "42c9096349232d8982d91ff71ad36eff3d8aafe540d3816e933bc4eccaee21e2",
+      "lean/CurveResults.lean": "050ec8502799d38261e5cb8e2254798958e4c1a96c75c94b14871a60bd559e8e",
+      "lean/CurveTargets.lean": "6f62592de597397168af961685381fe3c02e629bd7e69ca326d2858854ddd722",
+      "lean/ElementaryFinite.lean": "39d4d2b4fce052a2b37a9cf4b1241bb6e8eaa4afae6a15a6e3d1d0ddab826cf1",
+      "lean/ExponentialGraph.lean": "c932f74f28365336774d58725422c16b47c97ae666ee3f7e27dd83e873c0e70c",
+      "lean/FieldIndependence.lean": "1732354dfa6dcf1887e9d0563cde71cae5636280ad5fdd562761139d9e8a24b3",
+      "lean/GaloisCriterion.lean": "a30730ce6bcd1247de005723012aaad489e6bffe95ea9b4c58617cbc7760a80a",
+      "lean/IncidenceSteps.lean": "66132c066e72c8eed0d853ab6366b4cc83bd2267975165572e6e766258dfea35",
+      "lean/InfiniteExamples.lean": "d9d3b7e35a35bf55d050382eef40e89541b81e22c2b0bd49b8d3cde7eff4b722",
+      "lean/IteratedCubic.lean": "8918e6801099e49eaac3455e1139e6bb9e20cb6b6c0ac211ee9caf107dd3c943",
+      "lean/JointConstructions.lean": "bd085882b9fc4036ab9246f4b3a2db5f02b44626a5e87d91259c68806aef201e",
+      "lean/PointFields.lean": "429c6375fdffe0781961af8aa988e68a832a32fa520aff8ed416fac51be4d5b5",
+      "lean/PolygonalDescent.lean": "d6088490c1898123e8a934435b59c48fdc4b28ae63bc87e191c20dc71974fca7",
+      "lean/QuadratrixDescent.lean": "9171e38bcce108f6a702463fd08f933a89ff0b28ef8c06452211963efe90161a",
+      "lean/RadicalTrace.lean": "b4c8b8743c8342a68fbf20571534b29971b50df66299ccff0c67f58e77e60945",
+      "lean/RelativeAngles.lean": "0071e0036d703dafd60b5f4b3f1c1fb5e3bce5ce39f20a4a7596efe5c8263e40",
+      "lean/RelativeExponentials.lean": "3f689e6f72a7e34278bc58ac9c38d031a1a5ff30e2d1759176171d9fd833d13e",
+      "lean/Resolvents.lean": "ce4ef40b93d837687dac760e4fe1542eda1759ad136f3fd42b6db37e603d8738",
+      "lean/RootActions.lean": "f1cfc927479635d17097f5df1d7b49d7f3b7e99f8a0f88912ef5d8b1fe0f73d8",
+      "lean/RootSteps.lean": "e60adf4859464b4900cf09e8ad3892f3ca3d1f8c73ba916f4c24df72af29e9c4",
+      "lean/ToolEmbeddings.lean": "117c68bc8ddc73ec94701e20b79310e88b87863e6fef491a73e0fdf78aac4dc8",
+      "lean/UniqueReal.lean": "70b71153bb56a1f6426094c1948e13ba7167c7462412d1b3f89e3d7c4d5cafb3",
+      "lean/WinderAngles.lean": "ff9cb3562a0a8fd466b20abb88d78985d46550a738c358093ba21f9199ae9d87",
+      "lean/WinderIntersections.lean": "d8d25603ea4731d886b54d169895d5c8378d6bc9487d83c493c092a709a8cb7c",
+      "lean/WinderParameter.lean": "9c580365bd6c981571d8ec7977e3f783c8fc7a11b2e38525bf69dff7ff88a8bf",
+      "指数塔/lean/Additional.lean": "62df36501132af8dea335cc3be4fe2742751223dc29cc49fd25e8ff75b1b2ce0",
+      "指数塔/lean/DoubleTowers.lean": "7ce411bff55cac2c84cfea951fe72215443455315d117ec8d3518891c8950480",
+      "指数塔/lean/FurtherTargets.lean": "0d5ef43ff9d56cd497304792975e91ac55b8f215706054d8dea7d1fb13deed06",
+      "指数塔/lean/GelfondPowers.lean": "2ab7fc02f0c97162bc94001c7014cf9d2f2bbc6508372d582ac940f2fb18184e",
+      "指数塔/lean/LaurentStep.lean": "5f0bf0656deb29c3b8f5475cfe62d0d3c13ee5692d63aebeeda30486a6fc2601",
+      "指数塔/lean/LogPair.lean": "9b480fe43569d42c3f42916f8fb3074f54e8e88e98425e6814423c840ec48659",
+      "指数塔/lean/OmegaAnchor.lean": "1359a3b3b297d2f2e817adf539189b84daf90a6b677c45051cba56233f61fcb6",
+      "指数塔/lean/OmegaFamily.lean": "73654cd35762c48e882a8912418c36fa9dd27ba5b0a14c346c4386034a09f0b7",
+      "指数塔/lean/OmegaSeeds.lean": "dfd037a686aa5033aaff13b59f8c6fc5ddb3ddb3d6fe733ee10a6474cfd67f64",
+      "指数塔/lean/TowerCF.lean": "58a1c02782930c764125722d2e5965912904daef2c822efe642bae00a3194450",
+      "指数塔/lean/TowerChains.lean": "88164c5c6707f20715c02a43c6e837fb0fd44e915d19ce5ee6b1f0762a3711bf",
+      "指数塔/lean/TowerCriterion.lean": "5d020f4a7d8f53468cc27a6e884637f927bdbff215d32aa514eaed66e3435d2e",
+      "指数塔/lean/TowerDigits.lean": "8f5c8e648112d7e83fbe9b00aa594d6cfd590c30d66c3246b29a68b498665d64",
+      "指数塔/lean/TowerFamily.lean": "17e42d994a930cb767da8e1598bc46ef06927aab47d6adb064384aeb5d5498f9",
+      "指数塔/lean/TowerIntegers.lean": "856eec35bc171aa9cda795f2ec7ddaa8cc26bf963befb4a8dfd639e0310e2ea7",
+      "指数塔/lean/TowerRadicals.lean": "09fe06e3c98f6db5da82ede1a40e1a491e599c01e5009afa190e7fec6e2afb8b",
+      "指数塔/lean/TowerTargets.lean": "db27b63737b8748240f41a685fea59303061433a5c58113c2a4081ec8dd02ff2",
+      "核验/CheckLink.lean": "a412b92aa464919697b74868d9545871be658750a0b5c10490cf903eac4a82e0",
+      "核验/Final.lean": "db157ba62f1555dd9e60a8fb3841b6da6671d2de4a39f0f478dbc4bc9b2ecc8e",
+      "核验/PublicFinal.lean": "2d9fe37a243daf1893561254848bf80202cde5e61958e03f989ec37c304fe5be",
+      "计数/lean/CountBlocks.lean": "5871b2ffb4240d5ae06664ac50af0ba6a16dfcbb05cf86f1a7fe6f656c45aac3",
+      "计数/lean/CountComplex.lean": "a2a49cb859998fa2b14e07fbc246ec99d9b1fb62c1e4326a3517693ecf16e594",
+      "计数/lean/CountDouble.lean": "9470cbf18ceb0af9fc232895cf1ff08bdcd1b599241ad2165b367ffa04155746",
+      "计数/lean/CountFaithful.lean": "4f987b9e2bf01dd054f3ed44729b0df321a7b1a17e8a941ecddc7bf9f0366ab9",
+      "计数/lean/CountMinimal.lean": "43ac98df21b0758fdf34689db3f03580f9cdaaaa2a9d7ead31ab3b8bc17b4ff9",
+      "计数/lean/CountNormal.lean": "5486d3ee96772921857ad571539288de8f9143842f5e5113f7e0192963510c31",
+      "计数/lean/CountPair.lean": "9c568e874bf2117d4218eaa44628b323f84323c969556b68eee43f386b9877d5",
+      "计数/lean/CountPolynomial.lean": "03eb00c3eba0a3a9aeaea4f5636eeae7b30972e92489db427332d7bc2bab095d",
+      "计数/lean/CountSeries.lean": "d6429bdeac397dc9fe8862f9dab41ddadaa0f9dd49b9eea54b6aca34d280f64a",
+      "计数/lean/CountSteps.lean": "cc1c686a80539a10a2c4735c0750c5d5b5a653b077724d960025991fa628211a",
+      "计数/lean/CountTheorem.lean": "dda5aa24e84e08f59f76abc98c039e26c16ed9e0d3ec976594d91f78f5a7817e"
+    }
+  },
+  "computation": {
+    "files": {
+      "audit_gelfond.py": "f1413ee8972603dab0a3770f73975d1f74156255c14890b1e7bd23aaf130f49e",
+      "galois_test.py": "9cd21a5ac955dd9fec1a5e68d7697941c16626276c1b722f04051309e6564eec",
+      "核验/module_build.py": "56760a7a97ae6f11fba164f581ff7e7e494777089c2aa138dab3d3bbe9b706d8",
+      "计数/check_counts.py": "d6808028a606d41a381be858bbbedeafe0fa2e362bf4c2b23b92efae80eb6488",
+      "计数/construct.py": "ded8e1f573558bedc6361ee3fa53d2a0b7e879d2360576cdbb5e6bc2b950f193",
+      "计数/verify_construct.py": "4cdbcd89dd81421468aac6ac608c7c633dbec6e1ea69d998c7b24191c91b535b"
+    },
+    "packed": {}
+  },
+  "guide": "3840c514a464894c947fccb15cbb00b915fd4265cc1fab5d34bdba9aadae7f63"
+}

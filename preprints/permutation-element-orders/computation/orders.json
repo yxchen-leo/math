@@ -1,0 +1,35 @@
+{
+ "limit": 25000,
+ "positive_inputs_checked": 25000,
+ "scale": 10000000000000,
+ "terms": 10,
+ "unique_maximum": 66,
+ "next_largest": 60,
+ "comparison_denominator": 100000,
+ "thresholds": [
+  98648,
+  98653,
+  98654
+ ],
+ "samples": {
+  "0": 1,
+  "1": 1,
+  "9": 14,
+  "60": 2083,
+  "61": 2218,
+  "66": 3025,
+  "67": 3211,
+  "100": 18663,
+  "1000": 3018714402027,
+  "25000": 335209314542904945277489323743540351032958473885870788
+ },
+ "coeff_sha256": "c4f3b030d15a3c97de16fd7c736a6c9d4ec28180cf2fa02c6dcbd88be41cc356",
+ "wheel": {
+  "period": 210,
+  "total": 48,
+  "max_discrepancy_times_35": 53,
+  "attaining": [
+   199
+  ]
+ }
+}

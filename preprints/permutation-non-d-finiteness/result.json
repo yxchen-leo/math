@@ -1,0 +1,96 @@
+{
+  "slug": "permutation-non-d-finiteness",
+  "title": "Non-D-finiteness for permutations avoiding 1234 and 1324",
+  "short_title": "Permutations avoiding 1234 and 1324",
+  "area": "Combinatorics",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Non-D-finiteness",
+  "scope": "full",
+  "summary": "For permutations avoiding both 1234 and 1324, the ordinary generating function is not D-finite over any characteristic-zero field, even allowing polynomial forcing terms. The counts satisfy no nontrivial eventual linear recurrence with polynomial coefficients.",
+  "references": {
+    "problem": "OEIS A053617",
+    "pull_requests": [
+      294216
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/oeis-a053617/",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "73cbf6d80fb74e289da0fbe071517e1b92249352",
+        "branch": "codex/oeis-a053617-original-20261214"
+      }
+    ]
+  },
+  "source": {
+    "repository": "yxchen-leo/permutation-non-d-finiteness",
+    "revision": "733c12b7baf4beefb4a7d0f27620164c16a85041",
+    "release": "v1.1.1",
+    "release_revision": "5c4ce503174684a1e0e746f480b6292f18fe021a",
+    "paper": "output/pdf/PermutationAvoidance.pdf",
+    "paper_sha256": "6982fefae895f7602a6a41469b31ed713d1ae268b83dd8475c4d2f634f60a890",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "PermutationAvoidanceClaim.no_recurrence",
+      "PermutationAvoidanceClaim.no_polynomial_rhs",
+      "PermutationAvoidanceClaim.not_d_finite",
+      "PermutationAvoidanceClaim.no_field_recurrence",
+      "PermutationAvoidanceClaim.original",
+      "PermutationAvoidanceClaim.dfinite_iff",
+      "PermutationAvoidanceClaim.eventual_iff",
+      "PermutationAvoidanceClaim.polynomial_rhs",
+      "PermutationAvoidanceClaim.complement",
+      "PermutationAvoidanceClaim.quadratic_mod_two",
+      "PermutationAvoidanceClaim.quadratic",
+      "PermutationAvoidanceClaim.hankel"
+    ],
+    "registration": {
+      "id": "PALOMAR-2026-12-19-000035",
+      "version": 2,
+      "commit": "e8e372eb60a490233c03702c9bd2da036f7bd1ee",
+      "targets": [
+        "PermutationAvoidanceClaim.no_recurrence",
+        "PermutationAvoidanceClaim.no_polynomial_rhs",
+        "PermutationAvoidanceClaim.not_d_finite",
+        "PermutationAvoidanceClaim.no_field_recurrence",
+        "PermutationAvoidanceClaim.original",
+        "PermutationAvoidanceClaim.dfinite_iff",
+        "PermutationAvoidanceClaim.eventual_iff",
+        "PermutationAvoidanceClaim.polynomial_rhs",
+        "PermutationAvoidanceClaim.complement",
+        "PermutationAvoidanceClaim.quadratic_mod_two",
+        "PermutationAvoidanceClaim.quadratic",
+        "PermutationAvoidanceClaim.hankel"
+      ]
+    },
+    "paper_url": "https://github.com/yxchen-leo/permutation-non-d-finiteness/blob/733c12b7baf4beefb4a7d0f27620164c16a85041/output/pdf/PermutationAvoidance.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "92256ad307fe1c9f829ab3ca730c25cdf5d92b5610fb02a70c90c313806c018a",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "comparison_revision": "55a7aa9630a631befa192bdf7ffcb1ddd04c0d91",
+    "local_paper": "preprints/permutation-non-d-finiteness/paper.pdf",
+    "local_source": "preprints/permutation-non-d-finiteness/tex/main.tex",
+    "pages": 18,
+    "materials": "preprints/permutation-non-d-finiteness/materials.json",
+    "rights": "preprints/permutation-non-d-finiteness/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE.txt": "52ba24cbb045ab46a03b08d0e08d737b14d8e740c15e2fb9abb62bfadb4a5922"
+    }
+  },
+  "lean": {
+    "config": "lean/ComparatorChallenges/PermutationAvoidance.json",
+    "metadata": "lean/Palomar/PermutationAvoidance/formalization.yaml",
+    "project": "lean"
+  },
+  "summary_zh": "对同时避开 1234 和 1324 的排列，在任意特征零域上排除带多项式右端的线性微分方程，也排除仅从某项起成立的非平凡多项式系数线性递推。",
+  "coverage": "Lean 证明原排列数列的结论，也给出从零开始的有理递推、最终递推和生成函数 D 有限性的等价关系。更强的非线性微分代数问题仍未解决。"
+}

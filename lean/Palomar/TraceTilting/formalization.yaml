@@ -1,0 +1,756 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: A trace inequality for positive matrices and a commutator remainder
+  description: For positive semidefinite matrices A, B and C with A+B=I, put X=CAC and Y=CBC. The sharp
+    trace inequality of Cheng and Liu admits a commutator remainder. We characterize equality for all ranks
+    and prove the coefficient-one inequality by a direct resolvent argument.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: A trace inequality for positive matrices and a commutator remainder
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/trace-tilting-inequality/blob/5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603/output/pdf/TraceTilting.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorems 1.1 and 1.2, Proposition 2.1, Lemmas 3.1 and 4.1, equations (1.1), (2.1)–(2.2), (3.1)–(3.5),
+    (4.1)–(4.7), the rank-one example and both finite grids in Section 5.
+  note: Manuscript version 1.2.0. Copyright in the article remains separate from the software license. The
+    hierarchy of commutator corrections extends the manuscript.
+- title: A matrix inequality
+  authors:
+  - gondolf
+  id: https://mathoverflow.net/questions/431996/a-matrix-inequality
+  type: web discussion
+  relationship: adapts
+  note: The original coefficient-one inequality follows from the sharper bound of Cheng and Liu. The present
+    work supplies a direct resolvent proof, a formalization and a quantitative remainder. No priority claim
+    is made for either coefficient.
+- title: Sharp Tilting Inequalities
+  authors:
+  - Hao-Chung Cheng
+  - Po-Chieh Liu
+  type: paper
+  id: https://arxiv.org/abs/2610.39598v1
+  location: Lemmas 2 and 3, Theorem 4, Proposition 5 (13) to (15), Appendix B
+  relationship: adapts
+  note: Cheng and Liu established the sharp coefficient, the comparison without a remainder, and equality
+    for positive definite inputs. The present estimate includes a quantitative remainder.
+- title: Error Exponents for Quantum Packing Problems via An Operator Layer Cake Theorem
+  authors:
+  - Hao-Chung Cheng
+  - Po-Chieh Liu
+  type: paper
+  id: https://arxiv.org/abs/2507.06232
+  location: Propositions 2.1 and 2.3
+  relationship: background
+  note: Earlier logarithmic comparison and tilting estimate.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/issues/292241
+  relationship: builds-on
+  note: Problem statement correction and earlier formal proof.
+- id: https://github.com/yxchen-leo/open-math-agents/tree/2d587124cbbe45ac7a3f588fcdef7306888d702f/research/mo-431996
+  relationship: builds-on
+  note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof, updates
+    the toolchain and adds comparisons with the paper. See docs/contributions.md.
+- id: https://github.com/yxchen-leo/trace-tilting-inequality/tree/f612a79e59f215e295ce0cbb3816320b5097c249
+  relationship: builds-on
+  note: The five modules in TraceTilting/Strong and their three main results were developed separately in
+    the same repository. This edition integrates the original and strengthened comparisons.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/82481
+  relationship: builds-on
+  note: Genbox supplied the diagonal formulation on Left to Solve. The finite complex matrix result covers
+    the full MathOverflow question.
+- id: https://github.com/yxchen-leo/trace-tilting-inequality/tree/5c1f2587146a71fe2c2ab74c0e80ff73b3a7a603
+  relationship: builds-on
+  note: The standalone development supplies the proofs for the comparison. The local collection reorganizes
+    imports and includes supplementary proofs. See notices/sources.json and docs/Supplements.md.
+classification:
+  arxiv:
+  - math.FA
+  - math.RA
+  msc2020:
+  - 15A45
+  - 47A63
+  - 03B35
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains separate
+      credit.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation,
+    verification and writing. See docs/contributions.md for attribution. OpenAI Codex (gpt-6.3-astra) assisted
+    with the additional proofs, comparison of formulations, revision and tests.
+status:
+  scope: The proof treats finite complex matrices, including singular inputs. The 28 selected declarations
+    cover both trace inequalities, the equality conditions, optimality of the leading coefficient, every
+    numbered equation, the real rank-one example, two rational grids and the diagonal catalogue statement.
+    The stability estimate with iterated commutators extends the paper. The supporting declarations include
+    the finite counts. The independent statement file is outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TraceTiltingClaim.log_gap
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.inequality
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.equality
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.commutator_bound
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.stability
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.optimal_coefficient
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.resolvent
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.weighted_integral
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.matrix_example
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.matrix_reduction
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.rank_one
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.diagonal
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.diagonal_trace
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.spectral_resolvents
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.cutoff_derivative
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.cutoff_sign
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.cutoff_order
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.resolvent_derivative
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.cutoff_row
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.trace_kernel
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.reciprocal_means
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.logarithmic_step
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.exchange_identity
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.spectral_commutator
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.strict_remainder
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.mixture_bounds
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.rational_resolvent
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: TraceTiltingClaim.rank_rational
+    file: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: The Left to Solve statement assumes a common diagonal basis. Theorem 1.1 treats the full
+    matrix question. In Section 3 Lean proves the derivative between consecutive eigenvalues and the integrated
+    column estimate separately. The proof of the weighted estimate uses finite increments. In Section 4
+    the proof passes from the reciprocal parameter to the printed integrals and recovers strictness from
+    the next commutator term. The finite calculations are independent of the universal comparisons. Expository
+    transitions and historical attributions are outside the comparison.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/TraceTilting.lean
+  solution: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+  comparator: lean/ComparatorChallenges/TraceTilting.json
+  statements:
+  - source: Lemma 4.1, strict logarithmic gap
+    lean: TraceTiltingClaim.log_gap
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Theorem 1.1, comparison with coefficient one
+    lean: TraceTiltingClaim.inequality
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Theorem 1.1, equality exactly for a zero product
+    lean: TraceTiltingClaim.equality
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Theorem 1.2, sharp comparison with a commutator term and both equality tests
+    lean: TraceTiltingClaim.commutator_bound
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Extension beyond the manuscript, iterated commutators and the integral remainder
+    lean: TraceTiltingClaim.stability
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Theorem 1.2, failure of every smaller leading coefficient at each positive cap
+    lean: TraceTiltingClaim.optimal_coefficient
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Proposition 2.1, comparison in the order of (2.1) and equality at one parameter
+    lean: TraceTiltingClaim.resolvent
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Lemma 3.1, weighted inequality (3.2) with normalization and integrability
+    lean: TraceTiltingClaim.weighted_integral
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Section 5, rank-one matrices, norm, traces, powers, strictness and endpoints
+    lean: TraceTiltingClaim.matrix_example
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Section 5, multiplication by the square root of r on both sides of (1.1)
+    lean: TraceTiltingClaim.matrix_reduction
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Section 5, scalar inequality and equality for all real parameters in range
+    lean: TraceTiltingClaim.rank_one
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Left to Solve mo-431996, the scalar sum for simultaneously diagonal matrices
+    lean: TraceTiltingClaim.diagonal
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.diagonal_trace
+    source: Equation (2.2). The trace comparison before cyclic rearrangement, with the necessary condition
+      for equality.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.spectral_resolvents
+    source: Equation (3.1). Two matrix-valued resolvent integrals for a positive definite matrix, including
+      convergence and normalization.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.cutoff_derivative
+    source: Equation (3.3). Derivative of the integral between spectral cutoffs, in an eigenbasis of X.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.cutoff_sign
+    source: Equation (3.3). Each summand is nonnegative, including at the lower endpoint.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.cutoff_order
+    source: Equation (3.4). Both Loewner inequalities, valid for any positive semidefinite E.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.resolvent_derivative
+    source: Section 3, Step 3. Derivative of one diagonal entry after subtraction and division by u.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.cutoff_row
+    source: Equation (3.5). The integrated lower bound for one column and any common upper endpoint.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.trace_kernel
+    source: Equation (4.2). Convergence and eigenbasis expansion for every nonnegative mixture parameter.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.reciprocal_means
+    source: Equation (4.3). Equality of the two scalar integrals, including the diagonal value and strictness
+      off the diagonal.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.logarithmic_step
+    source: Equations (4.4) and (4.5). The two trace comparisons and the commutator lower bound.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.exchange_identity
+    source: Section 4, Step 1. The exact sum of squares for the second trace comparison.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.spectral_commutator
+    source: Equation (4.5). The spectral sum equals the squared Hilbert–Schmidt norm and the two commutators
+      agree.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.strict_remainder
+    source: Equation (4.5). The remainder is strictly larger than the quadratic correction when the commutator
+      is nonzero.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.mixture_bounds
+    source: Equations (4.6) and (4.7). Both mixture bounds and the terminal integral, with the original
+      weight and normalization.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.rational_resolvent
+    source: Section 5. Resolvent inequality and equality test on all admissible rational inputs, expressed
+      as matrix traces.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - lean: TraceTiltingClaim.rank_rational
+    source: Section 5. The exact rational rank-one inequality and the two equality cases on the finite grid.
+    module: lean/Math/LinearAlgebra/TraceTilting/Main.lean
+    status: proved
+  - source: Lemma 4.1, cubic lower bound for the hyperbolic sine
+    lean: TraceGap.lower_sinh
+    module: lean/Math/LinearAlgebra/TraceTilting/LogGap.lean
+    status: proved
+  - source: Lemma 4.1, hyperbolic sine of the half log ratio
+    lean: TraceGap.sinh_half_log
+    module: lean/Math/LinearAlgebra/TraceTilting/LogGap.lean
+    status: proved
+  - source: Lemma 4.1, scalar gap
+    lean: TraceGap.log_gap
+    module: lean/Math/LinearAlgebra/TraceTilting/LogGap.lean
+    status: proved
+  - source: Section 2, quadratic form Cauchy–Schwarz
+    lean: MO431996.q_cs
+    module: lean/Math/LinearAlgebra/TraceTilting/QuadraticForms.lean
+    status: proved
+  - source: Section 2, inverse form comparison
+    lean: MO431996.q_inverse_cs
+    module: lean/Math/LinearAlgebra/TraceTilting/QuadraticForms.lean
+    status: proved
+  - source: Section 2, scalar comparison including its rigidity
+    lean: MO431996.scalar_bound
+    module: lean/Math/LinearAlgebra/TraceTilting/QuadraticForms.lean
+    status: proved
+  - source: Section 2, a null quadratic form gives a null vector
+    lean: MO431996.q_zero_vec
+    module: lean/Math/LinearAlgebra/TraceTilting/QuadraticForms.lean
+    status: proved
+  - source: Proposition 2.1, diagonal comparison
+    lean: MO431996.diag_comparison
+    module: lean/Math/LinearAlgebra/TraceTilting/Resolvent.lean
+    status: proved
+  - source: Proposition 2.1, summation over an orthonormal basis
+    lean: MO431996.sum_trace
+    module: lean/Math/LinearAlgebra/TraceTilting/Resolvent.lean
+    status: proved
+  - source: Proposition 2.1, trace comparison for resolvents
+    lean: MO431996.resolvent_trace
+    module: lean/Math/LinearAlgebra/TraceTilting/Resolvent.lean
+    status: proved
+  - source: Section 2, fractional power representation
+    lean: MO431996.kernel_repr
+    module: lean/Math/LinearAlgebra/TraceTilting/FractionalPowers.lean
+    status: proved
+  - source: Section 2, integration of the trace
+    lean: MO431996.integrate_eq
+    module: lean/Math/LinearAlgebra/TraceTilting/FractionalPowers.lean
+    status: proved
+  - source: Section 2, comparison of the integral kernels
+    lean: MO431996.kernel_le
+    module: lean/Math/LinearAlgebra/TraceTilting/FractionalPowers.lean
+    status: proved
+  - source: Section 2, vanishing contribution for a zero product
+    lean: MO431996.right_zero
+    module: lean/Math/LinearAlgebra/TraceTilting/FractionalPowers.lean
+    status: proved
+  - source: Theorem 1.1, combined comparison and equality test
+    lean: MO431996.comparison_iff
+    module: lean/Math/LinearAlgebra/TraceTilting/Equality.lean
+    status: proved
+  - source: Theorem 1.1, trace inequality
+    lean: MO431996.mo431996
+    module: lean/Math/LinearAlgebra/TraceTilting/Equality.lean
+    status: proved
+  - source: Theorem 1.1, characterization of equality
+    lean: MO431996.mo431996_equality
+    module: lean/Math/LinearAlgebra/TraceTilting/Equality.lean
+    status: proved
+  - source: Proof of Lemma 3.1 in congruent coordinates using the inverse of P + u X
+    lean: TraceStrong.weighted
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Cutoff.lean
+    status: proved
+  - source: Proof of Section 4, finite corrections in the comparison of scalar means
+    lean: TraceStrong.log_gap_ordered
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Hierarchy.lean
+    status: proved
+  - source: Proof of Section 4, comparison with a finite sum of commutator terms
+    lean: TraceStrong.matrix_gap
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Hierarchy.lean
+    status: proved
+  - source: Proof of Extension of Lemma 3.1 with an additional nonnegative term
+    lean: TraceStrong.weighted_stability
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Energy.lean
+    status: proved
+  - source: Proof of Extended matrix estimate for singular inputs
+    lean: TraceStrong.tilt_stable
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Energy.lean
+    status: proved
+  - source: Proof of Equality with a finite sum of commutator terms
+    lean: TraceStrong.hierarchy_equality
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Equality.lean
+    status: proved
+  - source: Proof of Equality with the additional integral
+    lean: TraceStrong.stable_equality
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Equality.lean
+    status: proved
+  - source: Proof of Theorem 1.2, matrix estimate and both equality criteria
+    lean: TraceStrong.theorem12
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Equality.lean
+    status: proved
+  - source: Proof of Theorem 1.2, construction showing sharpness of the leading constant
+    lean: TraceStrong.optimal
+    module: lean/Math/LinearAlgebra/TraceTilting/Strong/Equality.lean
+    status: proved
+  - source: Proof of Proposition 2.1, comparison in the order of (2.1) and equality at one parameter
+    lean: TraceBridge.resolvent
+    module: lean/Math/LinearAlgebra/TraceTilting/Bridge.lean
+    status: proved
+  - source: Proof of Lemma 3.1, weighted inequality (3.2) with normalization and integrability
+    lean: TraceBridge.weighted_integral
+    module: lean/Math/LinearAlgebra/TraceTilting/Weighted.lean
+    status: proved
+  - source: Proof of Section 5, rank-one matrices, norm, traces, powers, strictness and endpoints
+    lean: TraceExamples.matrix_example
+    module: lean/Math/LinearAlgebra/TraceTilting/Rank.lean
+    status: proved
+  - source: Proof of Section 5, multiplication by the square root of r on both sides of (1.1)
+    lean: TraceExamples.matrix_reduction
+    module: lean/Math/LinearAlgebra/TraceTilting/Rank.lean
+    status: proved
+  - source: Proof of Section 5, scalar inequality and equality for all real parameters in range
+    lean: TraceExamples.rank_one
+    module: lean/Math/LinearAlgebra/TraceTilting/Examples.lean
+    status: proved
+  - source: Proof of Left to Solve mo-431996, the scalar sum for simultaneously diagonal matrices
+    lean: TraceExamples.diagonal
+    module: lean/Math/LinearAlgebra/TraceTilting/Examples.lean
+    status: proved
+  - source: Proof of Section 1, derivation of the inequality of Theorem 1.1 from Theorem 1.2
+    lean: TraceBridge.from_sharp
+    module: lean/Math/LinearAlgebra/TraceTilting/Bridge.lean
+    status: proved
+  - source: Section 5, matrix product in entry form
+    lean: TraceTable.M.mul_mat
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the two-by-two determinant
+    lean: TraceTable.M.det_mat
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, adjugate in entry form
+    lean: TraceTable.M.adj_mat
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, trace in entry form
+    lean: TraceTable.M.tr_mat
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, recognizing a zero matrix
+    lean: TraceTable.M.mat_zero
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, integer denominator matrix for a rational shift
+    lean: TraceTable.M.den_mat
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, inverse via adjugate and determinant
+    lean: TraceTable.M.inv_formula
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the scaled congruence C A C
+    lean: TraceTable.M.congr
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the scaled complement I − A
+    lean: TraceTable.M.comp
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the zero product after removing scale factors
+    lean: TraceTable.M.prod_zero
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the first trace with a positive denominator
+    lean: TraceTable.left_trace
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the second trace with a positive denominator
+    lean: TraceTable.right_trace
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the Boolean comparison of matrix entries
+    lean: TraceTable.M.eqb
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, zero total failures imply no failure at any member
+    lean: TraceTable.sum_ok
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the grid result applies to every allowed triple
+    lean: TraceTable.every_check
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, recovering positivity, comparison and equality from the integer test
+    lean: TraceTable.valid
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, cancelling the common positive factors
+    lean: TraceTable.fraction_test
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, translating the test to a pair of traces over the rationals
+    lean: TraceTable.checked_traces
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, both inequalities and the exact equality test for every rational input on the grid
+    lean: TraceTable.finite_resolvent
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, integer coordinate ranges in the symmetric grid
+    lean: TraceTable.symmetric_mem
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, all bounds on A and the two determinant tests for A and I − A
+    lean: TraceTable.admissible_a
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, all bounds on C and the determinant test
+    lean: TraceTable.admissible_c
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, nonnegative binary quadratic forms including a zero diagonal
+    lean: TraceTable.form_iff
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, zero failures for every allowed integer pair
+    lean: TraceTable.rank_each
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the cleared scalar comparison and its equality criterion for all 3,320 inputs
+    lean: TraceTable.rank_scalar
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, no repetitions in the two matrix lists or in the three shifts
+    lean: TraceTable.distinct_inputs
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, the displayed scalar inequality and equality cases after restoring denominators
+    lean: TraceTable.rank_rational
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteChecks.lean
+    status: proved
+  - source: Section 5, exactly 45 choices for A and 44 for C
+    lean: TraceTable.populations
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteTables.lean
+    status: proved
+  - source: Section 5, 5,940 resolvent tests with zero failures, 717 equalities and 2,736 noncommuting cases
+    lean: TraceTable.resolvent_count
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteTables.lean
+    status: proved
+  - source: Section 5, 3,320 rank-one tests with zero failures, 160 equalities and 3,160 noncommuting cases
+    lean: TraceTable.rank_count
+    module: lean/Math/LinearAlgebra/TraceTilting/FiniteTables.lean
+    status: proved
+  - lean: TraceBridge.spectral_resolvents
+    source: Equation (3.1). Two matrix-valued resolvent integrals for a positive definite matrix, including
+      convergence and normalization.
+    module: lean/Math/LinearAlgebra/TraceTilting/Spectral.lean
+    status: proved
+  - lean: TraceBridge.cutoff_order
+    source: Equation (3.4). Both Loewner inequalities, valid for any positive semidefinite E.
+    module: lean/Math/LinearAlgebra/TraceTilting/Spectral.lean
+    status: proved
+  - lean: TraceBridge.reciprocal_means
+    source: Equation (4.3). Equality of the two scalar integrals, including the diagonal value and strictness
+      off the diagonal.
+    module: lean/Math/LinearAlgebra/TraceTilting/Spectral.lean
+    status: proved
+  - lean: TraceBridge.trace_kernel
+    source: Equation (4.2). Convergence and eigenbasis expansion for every nonnegative mixture parameter.
+    module: lean/Math/LinearAlgebra/TraceTilting/Spectral.lean
+    status: proved
+  - lean: TraceBridge.logarithmic_step
+    source: Equations (4.4) and (4.5). The two trace comparisons and the commutator lower bound.
+    module: lean/Math/LinearAlgebra/TraceTilting/Spectral.lean
+    status: proved
+  - lean: TraceBridge.strict_remainder
+    source: Equation (4.5). The remainder is strictly larger than the quadratic correction when the commutator
+      is nonzero.
+    module: lean/Math/LinearAlgebra/TraceTilting/Spectral.lean
+    status: proved
+  - lean: TraceBridge.resolvent_derivative
+    source: Section 3, Step 3. Derivative of one diagonal entry after subtraction and division by u.
+    module: lean/Math/LinearAlgebra/TraceTilting/Differentiation.lean
+    status: proved
+  - lean: TraceBridge.cutoff_derivative
+    source: Equation (3.3). Derivative of the integral between spectral cutoffs, in an eigenbasis of X.
+    module: lean/Math/LinearAlgebra/TraceTilting/Differentiation.lean
+    status: proved
+  - lean: TraceBridge.cutoff_sign
+    source: Equation (3.3). Each summand is nonnegative, including at the lower endpoint.
+    module: lean/Math/LinearAlgebra/TraceTilting/Differentiation.lean
+    status: proved
+  - lean: TraceBridge.cutoff_row
+    source: Equation (3.5). The integrated lower bound for one column and any common upper endpoint.
+    module: lean/Math/LinearAlgebra/TraceTilting/IntegratedRow.lean
+    status: proved
+  - lean: TraceBridge.mixture_bounds
+    source: Equations (4.6) and (4.7). Both mixture bounds and the terminal integral, with the original
+      weight and normalization.
+    module: lean/Math/LinearAlgebra/TraceTilting/Mixture.lean
+    status: proved
+  - lean: TraceBridge.diagonal_trace
+    source: Equation (2.2). The trace comparison before cyclic rearrangement, with the necessary condition
+      for equality.
+    module: lean/Math/LinearAlgebra/TraceTilting/Diagonal.lean
+    status: proved
+  - lean: TraceBridge.spectral_commutator
+    source: Equation (4.5). The spectral sum equals the squared Hilbert–Schmidt norm and the two commutators
+      agree.
+    module: lean/Math/LinearAlgebra/TraceTilting/Diagonal.lean
+    status: proved
+  - lean: TraceBridge.exchange_identity
+    source: Section 4, Step 1. The exact sum of squares for the second trace comparison.
+    module: lean/Math/LinearAlgebra/TraceTilting/Diagonal.lean
+    status: proved
+  - lean: TraceBridge.rational_resolvent
+    source: Section 5. Resolvent inequality and equality test on all admissible rational inputs, expressed
+      as matrix traces.
+    module: lean/Math/LinearAlgebra/TraceTilting/Rational.lean
+    status: proved
+acknowledgements: gondolf posed the question. Joseph Van Name proposed the sharper factor. Hao-Chung Cheng
+  and Po-Chieh Liu proved that factor in Proposition 5 of Sharp Tilting Inequalities.

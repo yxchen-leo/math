@@ -1,0 +1,277 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "树上的谱与高度",
+      "bytes": 25605,
+      "sha256": "4eabee98bcb9d68fac1e0e387c58789568351c0480d7fd1125a305f19b793828"
+    },
+    {
+      "file": "02.md",
+      "title": "一般配对的最大谱与给定张量的区间",
+      "bytes": 11102,
+      "sha256": "e5297040a4c16964967859605ebc940ecf527cbef95917724a8a516bb675d043"
+    },
+    {
+      "file": "03.md",
+      "title": "三价树的四次判别式",
+      "bytes": 15058,
+      "sha256": "2a61f5db78f2206cddd29459b17ae357a8a40e5394bcd39864264b020c331c75"
+    },
+    {
+      "file": "04.md",
+      "title": "切割何时相容？交叉反例、取等族和小规模检验",
+      "bytes": 11360,
+      "sha256": "810dfdaa3aebe3d0d68995783bde0abf91ea49570e86f0ca57fd3a521c070240"
+    },
+    {
+      "file": "05.md",
+      "title": "任意联合分拆的高度不等式",
+      "bytes": 16102,
+      "sha256": "613a17b0e96de9acb0635c597c0d2f46b641ff6e0f81dfb6759044a9f0f2b8e2"
+    },
+    {
+      "file": "06.md",
+      "title": "任意正边长三价树的最坏配对可以用四份张量确定",
+      "bytes": 25367,
+      "sha256": "46e71700b480fdd5d803f23d8c78bf34ada752610c1868b1ab2c97a0eb325e6e"
+    },
+    {
+      "file": "07.md",
+      "title": "任意大小三价树的谱损失锐界与取等条件",
+      "bytes": 10872,
+      "sha256": "536ccbe2b5f817d64f5f0bf466689da35367a52e7c6ac908340977ef7ee1f89c"
+    },
+    {
+      "file": "08.md",
+      "title": "任意混合树的四份公式",
+      "bytes": 23496,
+      "sha256": "f492af8c498616655984a0f02f218ae0266d4a3e792e5fcbadde43ca89962b2e"
+    },
+    {
+      "file": "09.md",
+      "title": "全 W 树的两份公式与重数",
+      "bytes": 20886,
+      "sha256": "af96d48262bd3c674fb90432398f2344182fa483bb7c4b152c82d3fdd07cc873"
+    },
+    {
+      "file": "10.md",
+      "title": "全部素数的精确高度与显式分配",
+      "bytes": 11492,
+      "sha256": "ffd1e35ee0d098d8dffff5f1c63ebb9fba9f0351226cf22892f9b1f285442adf"
+    },
+    {
+      "file": "11.md",
+      "title": "当一棵三价树上恰有一个 W 型顶点",
+      "bytes": 11090,
+      "sha256": "d2dec1db30e0984d0036add5845cc5a30702317490d3df25d90443e619d20bff"
+    },
+    {
+      "file": "12.md",
+      "title": "四叶树的秩二情形与任意大小的 W 张量",
+      "bytes": 7309,
+      "sha256": "5f0d6a9cc738c55cd73fc820a120d404759ec9027ac83fa98061ee1afdd2b1c6"
+    },
+    {
+      "file": "13.md",
+      "title": "固定叶子数后，哪种等长树的总谱损失最大？",
+      "bytes": 9757,
+      "sha256": "1348a9a929f3a6bc4da47d532f34375ad1cb361e77ee444e444cab5ec8389e41"
+    },
+    {
+      "file": "14.md",
+      "title": "复制分叉与多处异常的精确谱",
+      "bytes": 22460,
+      "sha256": "7cee8178c4aa20cc6703a22bd3524d984f9d5bab2975edb8abf47fe5ff4d1244"
+    },
+    {
+      "file": "15.md",
+      "title": "多项式张量的共同因子、几何重数与支撑空间的变化",
+      "bytes": 9777,
+      "sha256": "083bd594893246a54bd8317842e205f898e314552d88a8b04c8061d414eb09aa"
+    },
+    {
+      "file": "16.md",
+      "title": "树张量的取等判据与逐素数高度下界",
+      "bytes": 13310,
+      "sha256": "768c096fe513e914aa6155fc3e2bddf646e994c08e7a0101d75536bcd9f3c8b6"
+    },
+    {
+      "file": "17.md",
+      "title": "异常点的总谱损失有多大？",
+      "bytes": 11696,
+      "sha256": "835fcd89e9f2301d5c22b7e12a2df0e0f50f1ce589231e33d151c38d065a9cac"
+    },
+    {
+      "file": "18.md",
+      "title": "一个素数可以贡献几次？按退化边的连通分支计算高度",
+      "bytes": 13369,
+      "sha256": "a4c2aee13c7dc0022a07843cf4dbd638a410c05663182bd93c03226f0cbc42ca"
+    },
+    {
+      "file": "19.md",
+      "title": "从同一个张量族同时读出信息损失、几何重数、整除与高度",
+      "bytes": 7960,
+      "sha256": "9a7d5447de5af3aef98c9f17bb9e11b5b2f466785e6e0b440c95232327389797"
+    },
+    {
+      "file": "20.md",
+      "title": "曲线、向量丛与数域上的同一个判别式",
+      "bytes": 14528,
+      "sha256": "4a4139a2fb649abccd75a653e7bfd35e1018cbb3fd0ee4db75c6fb85c5fcc8cd"
+    },
+    {
+      "file": "21.md",
+      "title": "有限多个位的联合逼近与二元型的固定素数部分",
+      "bytes": 17234,
+      "sha256": "21f5ff5d2826c15fbb6a1dfcf170874d784db0bcf483d0c0bada03f46fc14e73"
+    },
+    {
+      "file": "22.md",
+      "title": "树上的谱、有限群码，以及同一套距离的两种几何",
+      "bytes": 19617,
+      "sha256": "39d4157a5e300ecd9d265d61bf4c17ae3e2a1e6b6f4dc101317b29b9e212051a"
+    },
+    {
+      "file": "23.md",
+      "title": "消去正常分叉与一般树的总谱损失",
+      "bytes": 17543,
+      "sha256": "cfe1e50bf967bc28b8cd897eb361096d2234a0cb5791baa2d6f03ebd65ea3f07"
+    },
+    {
+      "file": "24.md",
+      "title": "用整数检测树谱是否达不到秩上界",
+      "bytes": 12567,
+      "sha256": "3ed899f22c763818508bb047452ea4bf06892421cf06646204cbf229794c4c91"
+    },
+    {
+      "file": "25.md",
+      "title": "由秩二张量生成的半环",
+      "bytes": 6341,
+      "sha256": "7f9b46fa5bdd467d58532209ac9339c540ae44bc4b0c7ff86045e023e5c2e0ed"
+    },
+    {
+      "file": "26.md",
+      "title": "谱值的代数性与九叶精确方程",
+      "bytes": 9279,
+      "sha256": "79fdff3bcbd999fc3715e5752f17edc9d6db440fad734d17e39251611b1dc097"
+    },
+    {
+      "file": "27.md",
+      "title": "谱损失的二倍次数锐界",
+      "bytes": 12521,
+      "sha256": "312790f85c4d5d2f3e54024209d8a69c5aa3423177f6c46dbe118eba5dab375d"
+    },
+    {
+      "file": "28.md",
+      "title": "链状树上最坏的退化位置恰好组成中央区间",
+      "bytes": 7733,
+      "sha256": "b30b013d29913c9c63fd7ef440820574b166b923c5a0d96b73793ab08c479915"
+    },
+    {
+      "file": "29.md",
+      "title": "链状树的总谱损失趋近多少？一个含有 π² 的渐近式",
+      "bytes": 13119,
+      "sha256": "6f427b0b3797ee918fb2afcfbb87ed928069dcdf4ca1ae35af586f76fba28567"
+    }
+  ],
+  "index": "01190f8834c0417002dfd2cb337230ca7791fddfc334b8ec6012d42c78055c2c",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "d4194dbd27e122ae254aa0c05f96af4747f7dd31d0dbfa0262f63dcd35600f8e",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 8059,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "5a33c15c6bbbfde4e354dcc9c53780ccdae9be47eae4216bcd4c76159c2dc841",
+      "TreeChecks.lean": "801938aa71449a13fd15045abb903f8b64c71c854e9e1a8de57bbb7c3c71d8d3"
+    }
+  },
+  "computation": {
+    "files": {
+      "binary_s_part.py": "2d93e535c23d06ea61c791061a246d97d32b82f620ae594f9e8a70c427f01ff5",
+      "binary_tree.py": "265954ca127528684216a542b00b0a7d96864fddcab0fe18487dac8b08154d09",
+      "chain_loss.py": "4e26ddc27f02d677da5f6933814850fb60d3e029183efc849c32d2e749477447",
+      "chain_loss.txt": "c75190ca3f29c8667b6158ee841cd7869643d253de3088a21817f1468421e52a",
+      "check_binary.py": "e0a1d43025ea14e2d3b7bc0cba9374e87a8423512fdba8a1b60eefb14c81cb15",
+      "check_binary.txt": "7bb91e778d6a0e238ab3c2585fd26375246171ce67556c314c66e5f6e34e27a2",
+      "check_center.py": "e90b46e4c5ac38f6bcd41b601a73956ba223d633170f2a58788c2b0f4ea34619",
+      "check_center.txt": "12a8b0906d7ad5672d9c4f606393b490733728541be3be454a2c8169570b71b7",
+      "check_contacts.py": "9b9a06174534c88788aabc070aa6008b88153133cc69ba638061eea8f2439a90",
+      "check_contacts.txt": "b74973b84b13ca202190c48b2b4bd4756bc1e025dd9254cf01444f11fe3b3152",
+      "check_copies.py": "6644884cbf50fea0762bf311f520d3daafbb94daf080212edd7ee2c3cadabf1b",
+      "check_copies.txt": "49919bf0b753b72cfc4552cea2821b86fe8843eaafcb04617b25c919b92a7a16",
+      "check_extreme.py": "2b5bcf7031b694c658b193b59ee7459ca30ac950958cd317e2bfc1e9a260a6fe",
+      "check_extreme.txt": "b5f0fabfb5e5b70c9106086be32abefc2a9574d7e00788c251d2bfb59bd5fd11",
+      "check_flags.py": "e0ecd31b0907b0a593aa81c2d1e7d4ae817ab4174e26534d4be7dcf7fbd1c166",
+      "check_flags.txt": "4552e519b144ee56399b3b21e983c3886dbfa01a96dd91f60462d9c773e391cd",
+      "check_forest.py": "ddf5345d90872f32a4bf402233ca3f2ce8194f311cec9c6e133c6c534d05609f",
+      "check_forest.txt": "50c74dafbe4b64ba7703169b806974e88d133afae2b71d33bfe724ade827de18",
+      "check_geometry.py": "03100d6b78e97d26a7a00ac922aa390c6f12accfd36e6e6eb003e3c373328437",
+      "check_geometry.txt": "afebb94dfce69244a12e5a3fad51b4dd27087c1951672be58ebfcdf65e2bef04",
+      "check_loss.py": "e5d5df80ac9e7d7dded9b5f340043818ab0f12db977bb087c7c2b87006c31b76",
+      "check_loss.txt": "17106bc314c4666edd07f1403d7b4bb8935937ebb20891a7ee875850d8e61f0f",
+      "check_nine.py": "06932601963d535c47b5f8d807e5ba0b680d1af5d6dc07ba6c830a2761f115f6",
+      "check_nine.txt": "f6cb636e3fc9f2eda64a4bfc7a60c0671256c44c3bf3b4a6155da5e5b1243133",
+      "check_polynomial.py": "190930da998a93194a673b047bb8ef1c301865e14c8e4796e4a81da1a66f70f2",
+      "check_polynomial.txt": "12b4aaa274175ca3b02f0b0d786bac02f805f0aaf4e6ede01802f77c88816613",
+      "check_price.py": "f0538dc2d6026ba881cdd623061ad11a05edc55f22c3073f6a48148cb5651e72",
+      "check_price.txt": "5c3fa71c46d191f3177fdbbd4e2824f4c54e1a7311b78a71f402b7cdb1fa06e4",
+      "check_rectangular.py": "a26f5fe49b6d15e3ec0fa3e27fbcdad3d28b98ccacd95ae49f694f6cb15daa70",
+      "check_rectangular.txt": "4f937ab98a3cc97dce26a4436ec614464a255bf6965d91d09c8aaaba9ae67631",
+      "check_reduction.py": "54a71962684f6fe3408ac8d5d1d6db706dc2326c3020d0e5d068b9eed03f6c0f",
+      "check_reduction.txt": "14d1dd3bcef7372b77d97f41198c9d5ad6632117dd253e804a7ea89f522f72a6",
+      "check_s_part.py": "a4606d18e5c9640a6420ff05c27a89e315cba66a38b29596925a7cc4fa267cb3",
+      "check_s_part.txt": "b105bf2e6ad561db2f2294838d4d24b6f25c74123130bf2934c02aa9f062e7bd",
+      "check_seed.py": "2cfe58fc535f2211e7b2d3190407db2b3bde47a7a4e60394a109ef20452e31aa",
+      "check_seed.txt": "13e57f402b0398690c6715278d38dfd8040d26847f798076ac26a352d77eb965",
+      "check_shapes.py": "57449c3017d2c079aaad0a5ad367e54fcf52dbc9b5aaf9b8f7f81573925fa269",
+      "check_shapes.txt": "e155b968a48bbff9b4ce44036d04bb744b71320d2b02e180570894528d26b891",
+      "check_sharp.py": "d085f2f91c28754bdf9ff13620a78b00425dde81c3ba85a1a312a356e9293863",
+      "check_sharp.txt": "cd821a262ed080c7c3fa582751ba2a463d6f961343781ae51e55e4d312de057c",
+      "check_signed.py": "fae686c2c8b46f36d918d43909647c3c5decc2ceb06fb996d53189e540d96b8e",
+      "check_signed.txt": "9f99eca6aa11df6e3a692bf885e1c0f1b2cd8f52cd8c8fd1bb40d3a8a4ae3611",
+      "check_twice.py": "7631e67db5be828c75893d80b3b05acde1ddbaf91078c909a0c67e26962f1d71",
+      "check_twice.txt": "b0fb325c4f45018b0086d791500006b725f88c80177a7ff0dc9f5eb3d2191ae1",
+      "check_two_copy.py": "07f809f43078c3f153c8cfc7991fa4156f5a14d3168c9979a605811e01949893",
+      "check_two_copy.txt": "705135dff0d107db488742f884b6f196bfae73356e38541b4398e03a92ff8d18",
+      "examples/aligned.json": "893b27eaf2142b403ceb27f434e18dd044e4e829fe3d9b94504b1ecaf7a42bcc",
+      "examples/crossing.json": "6a1985a1397207af7d573ee544a8e131ad13d66efed2ea077733d7f11b8c1eed",
+      "examples/eight.json": "571c2ef6ac8377f3008704cada646428b913b02b903f32d6d153984c34fb4a28",
+      "examples/five.json": "7d66f9b21a99c5479a1685f6d774fd1d31a4c8e4060b493f94ea110a381ec8e8",
+      "examples/irrational.json": "9be3092ee89fbba85764c788a3a03427ebf7a673fe69608b8b1cd363aafd84bb",
+      "examples/left_loss.json": "532425a0232754cc935e6c9b4ceccdeb7959047f7be3bf1712422bb7d1c605f6",
+      "examples/local_w.json": "7b4e484bb0b7e826656ef76f0222629c567195e7ae6faaf72ff8207e7d7ecb9e",
+      "examples/nine_mixed.json": "bb4b680755932321f12f1aec31bb244216c186271f4985b88f8c2dea921a5250",
+      "examples/open.json": "62eeae295628ea2af900c6df2b0035bb4142575db31ccc2a0541859cb8766a1f",
+      "examples/paired_loss.json": "20bd76e8ec5c45911c674cb0989b06ae0b90247cb9a2774eee4280994a46b498",
+      "examples/plain_w.json": "3834a1c207c3ac93ae68e4653012a46429b28fae28823595e002ba0aad7584cd",
+      "examples/separated.json": "e905ed7863463e52c239d7be1d042fbef6a6c86fa4b0906d949de66d3e2d4cb2",
+      "examples/separated_curve.json": "0c060590ecea32b5b8bfd2e0baa4f42759946f7b0b5237211a8f20a8644ab1de",
+      "examples/sharp.json": "b68b3490f2555b05f7fc1c64946de57b18c34de90a06bc5d6e46bccb7e96463b",
+      "examples/six_branch.json": "5c6c576b2adb1dc68351bebf56cbec7be8264fb67f6a380bac1476a1c4bdf1ac",
+      "examples/six_path.json": "18a8ea046e6d52d86b2a15edb6f664dc7fa28d889872a95211f5e878748364a1",
+      "examples/tall_w.json": "bce9e92d4fb47f558d4cc4cf67eae11f22bf982493a329ef67040e5c8c60e881",
+      "examples/w.json": "af57cb5acf32c5bba99fba0d7826d128cce61c8530ffb61747ed35052d48b4b3",
+      "examples/w_higher.json": "82f313fde56f0dd3e9718979c9b749ce83cbd9552854ffd6c41e2a3a0b68d38d",
+      "examples/ww_nonzero.json": "68a8b7b66cce2e1e1e33b7666302649129b27ce738663b77c4f99f42af16022d",
+      "examples/ww_zero.json": "4d4e33d62d70f64b12b662db3b3302df3e302effa43632a4bdf8508a3acd4a77",
+      "flag_scores.py": "22efd45906aace7c2efab4b7c796dfec863b47f7c67ed36ec2e08d37a5c2ad30",
+      "four_price.py": "9efbd28062bf850afbb291d08d3edfc164e36d92f1603777b5975556cf87fe8e",
+      "rectangular_dp.py": "ae999e9ec4610fcca83a131f2ef6fcab8205006645a58a872117d01698549169",
+      "seed_bound.py": "987cb31b215084eed726f8e74397a5462517a7256375829270685af17fa9e991",
+      "signed_tree.py": "7d89ab918387470219df7128af249d77daf14dc00b5676c8c9e295b6331bcbb3",
+      "tree_bound.py": "4b009e4f2acaf42b31596d7f69a0aefb7fd034afda3b12bab94adca1b2738bca",
+      "tree_loss.py": "d9b6e5df4c0d8bfe500b0c536abeb5d5fd01b8a845c3c2e8226c2b6fb13f6404",
+      "two_copy.py": "61e7b32800660e04ac12d3fa8e30916bc88523915cea39563b9354c14887257e",
+      "check_signed_points.py": "509935d71bcbbbd1c4a8a177265bea12793742e7001ea4545df8c9a2389e602c"
+    },
+    "packed": {}
+  },
+  "guide": "d4fa1f6702176bc3ffa4b2bac4e71617b45cc73321a1a0a033e3ee897c116a97"
+}

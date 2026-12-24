@@ -1,0 +1,23 @@
+{
+  "limit": 10000000000,
+  "calibration": false,
+  "pari_version": [
+    2,
+    17,
+    4
+  ],
+  "thueinit_flag": 1,
+  "counts": {
+    "twists": 73717,
+    "initial_pass": 14560,
+    "forms": 52727,
+    "submitted": 12817,
+    "retries": 0,
+    "solved_forms": 12817,
+    "thue_roots": 4961
+  },
+  "solutions": 150,
+  "hits": [],
+  "digest": "0ecfe860fe7b02af1ff09bd94c3a894fc001efc747d3f3933ec7281686c3d278",
+  "support_limit_above_D_cutoff": 10000
+}

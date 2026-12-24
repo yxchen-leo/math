@@ -1,0 +1,24 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A Gaussian limit for the Markovian set via equal-area rectangles",
+      "bytes": 15286,
+      "sha256": "45bd1d4c116f93a7d54e7f043645325f4560f8aae7543ecd8a9af8c1f10f775f"
+    }
+  ],
+  "index": "6059b634e5b44e3ad53e8778261cf8fa7d3eba0a67944206f45e5d5fd920f714",
+  "computation": {
+    "files": {
+      "checks/finite.py": "240108f34f234a3f735414b195db14e72b6f368aecfe33ccf64acc1615534096",
+      "checks/gaps.py": "cf624cf11502e3125b84a72ce4ed0ef96e37d2e8467027cbe79df02a8ee8e787",
+      "checks/sampling.py": "5dae0145f8b555bd01b14592de70420f814648230f5896a7f48c7e7e494c9629",
+      "checks/centering.csv": "d1861f397b8e64cbc8c743c512d166234f762c13b67b231ba9ab13abe7523af1",
+      "checks/exact.csv": "63353cf509dc846b4160bf20773d549b214a9df1250100cdcf93c7ea99c67ca6",
+      "checks/joint.csv": "1b46b5f963778102d5320c81c8b42fb59579225084034dc4c56d9ff34696cbb7",
+      "checks/sampling.csv": "0e379bf1b3b93c6068920b1dc6a61203c5f36ba4227e2c641a06319aec280031"
+    },
+    "packed": {}
+  },
+  "guide": "4d8008461bcdd7aa99a86e2e83614ab43ebcea23bd73f2c9c296477d861a0885"
+}

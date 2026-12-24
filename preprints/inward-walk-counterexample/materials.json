@@ -1,0 +1,19 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "自调节随机游走的一条单侧加强式不成立",
+      "bytes": 4354,
+      "sha256": "98e0eea1a8b48c9b788e27a3c4cefe920d7f9d1bb450facfc32d9d9b76cb489b"
+    }
+  ],
+  "index": "e11370121f35d8ff92b8f619b0790bf66976a3fc92718b42fb5183a21c255b13",
+  "computation": {
+    "files": {
+      "one_sided.py": "dd1235a42f3ac6d00daee40a61262f31ba00aa4d347289adcd23df8d233c6ab0",
+      "uniform_residual.py": "318863333c148313529b59c621e3f4041444f09edb6565ef5dc1356f884be5f1"
+    },
+    "packed": {}
+  },
+  "guide": "61cd79246db8741b1fe98b0e87f73104d5e25e437f63d9f927c76b010aaa62af"
+}

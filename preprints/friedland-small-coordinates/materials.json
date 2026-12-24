@@ -1,0 +1,39 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "三阶张量的一族小整数切空间生成元",
+      "bytes": 5410,
+      "sha256": "95c260c311df76d82856fad666711c3fce2374070332600d2534798e3f18c349"
+    }
+  ],
+  "index": "c0de1881be19b0b89325f26891faa7367231c8bee6b7184d9338072139af2fc3",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "30f8bf77954a733f71ef18358ab08ca6f8ac85ece17ea1d0fa2268ce11d6fbf5",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 7558,
+    "imports": [
+      "OMAReductions.R_Arxiv_0805_3777_isGenericRank_of_le_critical_R1_H2_R2_H2_R1_H2_R1"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "ecc829b111bcdf2e66ab702b38a80604e5c2bda8556df8fcde5fc7288ad62370",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R1.H1.lean": "ef6414d631b8f764d1f93c515f57e1e30b0a6adbc9676d792e86ddb140397f78",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "computation": {
+    "files": {
+      "friedmat.py": "a0a2739ca4a210d53e7066125943bee124ab1c246b0491d0ef0eb1591e78f38b",
+      "fri-matrix.json": "9b38593690347123cda5110e9d3798c6b4e6d04289765b4fa0cce8e57f143f23"
+    },
+    "packed": {}
+  },
+  "guide": "09bcc44dacfec59512cdf84f18243d8efc4e666f2123322c4064c44f02079770"
+}

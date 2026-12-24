@@ -1,0 +1,18 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO500675　四维浸入与循环群环上的交叉型",
+      "bytes": 4255,
+      "sha256": "660b8f5f1a8cf48de5d96e913b1e8e1e701e5b61a1e34800975e293fee3c2d78"
+    }
+  ],
+  "index": "4624641b50bbf626b5a98404e09990b4657787abe88ec113933e5470cd56c427",
+  "computation": {
+    "files": {
+      "checks/identities.py": "4445a01527b0b529089bd62f9be30a43e962daa6b2796a451cce897c1f9f8fb5"
+    },
+    "packed": {}
+  },
+  "guide": "451d6f1b83858732b86ed9f278e8656b4567c8d52cbe9b70bea46cadeb78dc05"
+}

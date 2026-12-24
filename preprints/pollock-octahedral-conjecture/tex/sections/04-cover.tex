@@ -1,0 +1,44 @@
+\section{The finite covering lemma}\label{sec:cover}
+
+We now state the computation for the large range entirely in integers.
+There are two grid coordinates and three modular parameters. The fixed
+constants are
+\begin{equation}\label{eq:constants}
+\begin{aligned}
+ R&=2^{25}=33554432,& C&=R\,3^{13}=53496602689536,\\
+ B&=311040,& D_0&=12BC=199674999606639329280.
+\end{aligned}
+\end{equation}
+
+\begin{lem}[Finite cover]\label{lem:cover}
+Let $y,z,s,x,e$ be nonnegative integers satisfying
+\begin{equation}\label{eq:inputs}
+ \frac{29R}{16}\le y<\frac{117R}{32},\quad z<8R,\quad
+ s,x,e<D_0,\quad 2\mid s,\quad \gcd(s,15)=1.
+\end{equation}
+There exist a positive divisor $w$ of $C$, nonnegative integers
+$J,c$, a triple $f$ of positive integers with entries at most $240$,
+and a residue $0\le r<B$ admissible for $f$, such that
+\begin{align}
+ z+1&\le J,\qquad J+c=y+z,\qquad f_i w\le 117R/32,\label{eq:limits}\\
+ (c+1)^3+2Dw^3+2^{29}&\le y^3,\label{eq:lower}\\
+ (y+1)^3&\le(c+1)^3+(2D+6a^3)w^3,\label{eq:upper}
+\end{align}
+and
+\begin{equation}\label{eq:congruence}
+\begin{aligned}
+ J(6x^2+1)+2J^3s^2
+ &\equiv 24Re+6xJ^2s+4Dw^3s^2+2Uw+12wr\\
+ &\hspace{30mm}\pmod {12wB}.
+\end{aligned}
+\end{equation}
+As in Section~1, $D=\sum_i f_i^3$, $U=\sum_i f_i$ and
+$a=\min_i f_i$.
+\end{lem}
+
+Since $12wB\mid D_0$, the conclusion immediately extends to all
+$s,x,e\ge0$ satisfying the same divisibility conditions. Reducing
+these parameters modulo $D_0$ preserves the conditions because
+$30\mid D_0$. We first show how this finite statement implies the
+theorem. We then prove it using the real and local parameters that
+make the calculation feasible.

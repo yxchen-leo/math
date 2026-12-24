@@ -1,0 +1,17 @@
+{
+  "bits": 217,
+  "left": {
+    "denominator": 100002,
+    "sign": -1,
+    "lower_power_of_two": 73781,
+    "upper_power_of_two": 73782,
+    "relative_error_bits": 131
+  },
+  "right": {
+    "denominator": 100000,
+    "sign": 1,
+    "lower_power_of_two": 73783,
+    "upper_power_of_two": 73784,
+    "relative_error_bits": 134
+  }
+}

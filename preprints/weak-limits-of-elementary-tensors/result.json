@@ -1,0 +1,31 @@
+{
+  "slug": "weak-limits-of-elementary-tensors",
+  "title": "Nonzero weak limits of elementary tensors",
+  "short_title": "Nonzero weak limits of simple tensors",
+  "area": "Analysis",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "In a reflexive complex Banach space E there are weakly null unit vectors in E and its dual, paired to one at each index, whose elementary tensors converge weakly in the projective tensor product to a tensor of norm one.",
+  "summary_zh": "构造自反复 Banach 空间 E 及 E 与其对偶中的两列弱零单位向量，每对的配对值为一，而初等张量在投射张量积中弱收敛到范数一的张量。",
+  "coverage": "反例使用 Wang 与 Zhu 的实算子定理。正文另讨论有限秩上界下的弱闭包。",
+  "references": {
+    "problem": "MO 463904",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "c22ee9ff8b1c3d13fd276f2830fbafee87efff9b",
+        "branch": "codex/research-mo-463904"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/weak-limits-of-elementary-tensors/paper.pdf",
+    "local_source": "preprints/weak-limits-of-elementary-tensors/tex/main.tex",
+    "pages": 11,
+    "paper_sha256": "6cbdaffd9e03f63f5c13bd9e6015b870605b2ec9b77a213004e0d9588c27533e",
+    "materials": "preprints/weak-limits-of-elementary-tensors/materials.json"
+  }
+}

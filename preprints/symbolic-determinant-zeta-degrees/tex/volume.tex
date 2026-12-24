@@ -1,0 +1,156 @@
+\section{Volume of the matching polytope}\label{sec:volume}
+
+We derive the expansion in Theorem~\ref{thm:support}. The use of
+exponential variables to compute a volume follows the maximum entropy
+approach of Barvinok and Hartigan \cite[Theorem 3.6]{bh}. For context,
+Canfield and McKay \cite{cm} treat the ordinary transportation polytope.
+Here each cell has many separately labelled variables. We keep the
+lattice measure fixed throughout and give the estimates for this regime.
+
+\subsection{Reduction to a central density}
+Write $n=mh$, $d=2m-1$, $s=n-d$. Use the matrix $A$ from
+Section~\ref{sec:slice} and put $H=AA^\tr$. If $\xi$ has independent
+exponential coordinates of mean one, define
+\[
+ Z=H^{-1/2}A(\xi-\mathbf 1),\qquad g=\text{density of }Z.
+\]
+We only need the density at zero for sufficiently large $m$. Then
+\begin{equation}\label{eq:volume}
+ V_m=e^n h^{-s}(\det H)^{-1/2} g(0),\qquad
+ \det H=\frac{h(h^2-4)^{m-1}}{m}.
+\end{equation}
+Indeed the density of $\xi/h$ on the fiber $Az=\mathbf 1$ is
+$h^n e^{-n}$ since $\sum_e z_e=m$. The change from $z$ to
+$(Az,z_{\mathcal T^c})$ has determinant of absolute value one by
+leaf elimination. Thus the density of $A\xi/h$ at $\mathbf 1$ is
+$h^n e^{-n}V_m$. This fiber integral is continuous at the indicated
+point by dominated convergence. Nearby nonnegative fibers are uniformly
+bounded by the row sums, and boundaries where a tree entry becomes
+zero have measure zero in the free coordinates since no such entry is
+identically zero on the given fiber. Rescaling the density gives the
+first formula in~\eqref{eq:volume}.
+
+Changing the signs on right vertices turns the full incidence Gram
+matrix into the Laplacian with diagonal blocks $hI$ and off-diagonal
+blocks $-((m^2-2)\mathbf1\mathbf1^\tr+2I)$. The nonzero eigenvalues
+are $2h$ once and $h-2,h+2$ each $m-1$ times. Each principal cofactor
+is their product divided by $2m$, since the kernel is spanned by
+$\mathbf1$. This proves the determinant formula.
+
+\subsection{A uniform Fourier estimate}
+Write $W=H^{-1/2}A$, let $w_e$ be its columns and set
+\[
+ P=W^\tr W,\qquad a_e=P_{ee},\qquad
+ L=\max_e a_e .
+\]
+Thus $WW^\tr=I_d$, $P$ is an orthogonal projection and
+$\sum_e a_e=d$. We will use $L=O(m^{-3})$. To see this, let $H_0$
+be the corresponding matrix with exactly $m^2$ edges in every cell.
+By comparing sums of positive rank-one matrices,
+\begin{equation}\label{eq:compare}
+ (1-2/m^2) H_0\preceq H\preceq H_0.
+\end{equation}
+For two cells $(i,j)$ and $(k,l)$ the bilinear form on their incidence
+columns given by $H_0^{-1}$ is
+\begin{equation}\label{eq:flat}
+ P^0_{ij,kl}=\frac{\mathbf1_{i=k}+\mathbf1_{j=l}}{m^3}
+                 -\frac1{m^4}.
+\end{equation}
+Indeed the orthogonal projection onto functions of the form
+$u_i+v_j$ on the uniform edge set is the sum of row and column
+averages minus the grand average. Deleting one redundant vertex row
+leaves this subspace unchanged. Inverting~\eqref{eq:compare} gives
+the claimed bound on $L$ and also, by Cauchy--Schwarz for the positive
+difference of the inverses,
+\begin{equation}\label{eq:close}
+ P_{ef}=P^0_{ij,kl}+O(m^{-5})
+\end{equation}
+uniformly for edges in the two indicated cells.
+
+\begin{lemma}\label{lem:edge}
+With $a=(a_e)_e$ one has
+\begin{equation}\label{eq:density}
+ (2\pi)^{d/2}g(0)=1+\frac34\sum_e a_e^2
+           -\frac12 a^\tr P a-\frac13\sum_{e,f}P_{ef}^3+O(m^{-4}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $t\in\RR^d$ put $x_e=\langle t,w_e\rangle$. Then $\sum_e x_e^2=
+\norm t^2$ and $x_e^2\le L\norm t^2$. The characteristic function
+$\phi$ satisfies
+\[
+ \phi(t)=\prod_e\frac{\exp(-\mathrm i x_e)}{1-\mathrm i x_e},
+ \qquad
+ |\phi(t)|\le(1+L\norm t^2)^{-1/(2L)} .
+\]
+The inequality follows by bounding $\log(1+z)$ below by its chord
+on $[0,L\norm t^2]$ and summing. In particular Fourier inversion
+applies for large $m$.
+
+Outside $\norm t\le2\sqrt d$, use half the exponent to bound the
+integrand by a constant times the other half. With $b=1/(4L)$ the
+tail integral divided by $(2\pi)^{d/2}$ is at most
+\[
+ (1+4Ld)^{-b}(2L)^{-d/2}\frac{\Gamma(b-d/2)}{\Gamma(b)}.
+\]
+The integral follows by polar coordinates and the beta integral.
+Stirling's formula gives logarithm
+$-d+(d/2)\log 2+O(Ld^2)$ for this bound, since $b\gg d$ and
+$\log\Gamma(b-d/2)-\log\Gamma(b)=-(d/2)\log b+O(d^2/b)$.
+The tail is exponentially small in $d$.
+
+In the ball write
+\[
+ \Re\phi(t)=e^{-\norm t^2/2}\exp(U)\cos V,\qquad
+ U=\tfrac12\sum_e(x_e^2-\log(1+x_e^2)),\qquad
+ V=\sum_e(\arctan x_e-x_e).
+\]
+Put $U_4=\tfrac14\sum_e x_e^4$ and $V_3=-\tfrac13\sum_e x_e^3$.
+Taylor bounds and $\max_e x_e^2\le4Ld$ give
+\[
+ 0\le U\le U_4\le L\norm t^4/4,\quad
+ |U-U_4|\le C\sum_e |x_e|^6,\quad
+ |V-V_3|\le C\sum_e |x_e|^5.
+\]
+Here $U_4$ is uniformly bounded in the ball, since $Ld^2=O(m^{-1})$.
+
+Now let $t$ be standard Gaussian, so that the covariance of the
+$x_e$ is $P$. For any fixed $p\ge1$ and integer $r\ge2$,
+\begin{equation}\label{eq:moment}
+ \left\|\sum_e |x_e|^r\right\|_{L^p}
+ \le C_{r,p}\sum_e a_e^{r/2}\le C_{r,p}d L^{r/2-1}.
+\end{equation}
+In particular $\norm{U_4}_{L^2}=O(m^{-2})$.
+We also need $\norm{V_3}_{L^4}=O(m^{-1})$. For a centered polynomial
+$F(t)$ one has $\norm{F}_{L^4}\le C\|\norm{\nabla F}\|_{L^4}$.
+To verify it take an independent Gaussian $t'$ and use conditional
+Jensen to bound $\norm{F(t)}_{L^4}$ by $\norm{F(t)-F(t')}_{L^4}$.
+Integrate the derivative along $t\cos\theta+t'\sin\theta$ for
+$0\le\theta\le\pi/2$. At every $\theta$ the velocity is an independent
+standard Gaussian, so the derivative has fourth moment
+$3\E\norm{\nabla F(t)}^4$. This proves the inequality by integration.
+For $F=V_3$ the gradient is $-W(x_e^2)_e$, of squared norm at most
+$\sum_e x_e^4$, giving the claimed estimate.
+
+It follows that the expectation of $\exp(U)\cos V$ restricted to
+the ball agrees with that of $1+U_4-V_3^2/2$ there up to $O(m^{-4})$.
+Indeed, the errors for the exponential are controlled by
+$\E U_4^2+\E\sum_e|x_e|^6$. For the cosine use the fourth moment of
+$V_3$ and the bound
+\[
+ |\cos V-\cos V_3|\le |V-V_3|(|V_3|+|V-V_3|).
+\]
+By~\eqref{eq:moment} the $L^2$ norm of the phase error on the ball
+is $O(dL^{3/2})$. The product error uses Cauchy--Schwarz with $U_4$
+and $V_3^2$. The polynomial expectation extends over all space with
+exponentially small error by the Gaussian tail and these moment bounds.
+
+Fourier inversion therefore gives
+$(2\pi)^{d/2}g(0)=1+\E U_4-\E V_3^2/2+O(m^{-4})$.
+The Gaussian pairings give $\E x_e^4=3a_e^2$ and
+$\E x_e^3 x_f^3=9a_e a_f P_{ef}+6P_{ef}^3$.
+This proves~\eqref{eq:density}.
+\end{proof}
+
+\input{constants}

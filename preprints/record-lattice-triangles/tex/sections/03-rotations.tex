@@ -1,0 +1,141 @@
+\section{Identifying integral embeddings}\label{sec:rotations}
+
+To evaluate $H(D)$ and $M(n)$ in \eqref{eq:exact}, we need to
+recognize all integral embeddings of one lattice.
+We identify $\Z^2$ with $\Z[i]$ and write $\Nm(z)=z\bar z$.
+The group of Gaussian units is $\cU=\{1,-1,i,-i\}$. Gaussian divisors
+and elements of a prescribed norm will always be taken modulo $\cU$.
+For a split prime $p$, fix $p=\pi_p\bar\pi_p$ with nonassociate factors.
+
+\subsection{Removing common split factors}\label{subsec:remove}
+
+We first count the lattices with the weights in $H(D)$. For an
+embedded lattice $L$ define $\delta(L)$ to be the split part
+of the Gaussian gcd of a basis. More explicitly, for each Gaussian prime
+$\pi$ above a split prime, its exponent in $\delta(L)$ is the minimum
+of its valuations on the two basis vectors. This minimum is intrinsic,
+since it is the minimum over the nonzero vectors in $L$.
+Put $f=\Nm(\delta(L))$. Then $f\mid S(D)$, because multiplication
+by $\delta(L)$ scales covolume by $f$. Write $L=\delta(L)K$.
+Call $K$ reduced here if $\delta(K)=1$ up to units.
+
+Suppose $L'=\rho L$ with $|\rho|=1$ is also integral. Then
+$\rho\in\Q(i)$. Since $\rho\bar\rho=1$, the valuations of $\rho$
+at conjugate primes are opposite. At primes associated to their
+conjugates they are zero. Thus $f$ is the same for both embeddings
+and $\rho\delta(L)/\delta(L')$ is a unit. Conversely, for a fixed
+reduced $K$ every multiplier of norm $f$ gives an embedding of
+the same rotation class. Consequently the classes at index $D$
+are parametrized by $f\mid S(D)$ and the unit orbits of reduced
+lattices $K$ of index $D/f$. Each such orbit contains $2/a(L)$
+distinct embedded lattices $K$.
+
+Let $\mug$ denote the Gaussian M\"obius function. The total number of
+embedded sublattices of index $d$ is $\sigma_1(d)$, by the unique
+basis $(a,0),(b,c)$ with $ac=d$, $a,c>0$, $0\le b<a$.
+For a given $f$ we exclude common Gaussian prime factors of the
+basis vectors of $K$ only at primes above split rational primes.
+Indeed, if $\gamma$ divides both vectors, then $K/\gamma$ has index
+$D/(f\Nm(\gamma))$. By inclusion-exclusion and summation over $f$,
+\[
+ H(D)=\sum_{f\mid S(D)}
+ \sum_{\Nm(\gamma)\mid S(D)/f}
+   \mug(\gamma)\,\sigma_1\!\left(\frac{D}{f\Nm(\gamma)}\right).
+\]
+For a split prime $p$ the three local series for $f$, $\gamma$
+and the remaining index have product
+\[
+ \frac{1}{1-X}(1-X)^2
+ \frac{1}{(1-X)(1-pX)}=\frac{1}{1-pX}.
+\]
+The nonsplit factors retain $\sigma_1$. We have proved
+\begin{equation}\label{eq:H}
+ H(D)=S(D)\sigma_1(D_0)=D\sig(D_0).
+\end{equation}
+In particular $2n\le H(2n)\le2n(1+\log(2n))$.
+
+\subsection{Marking a vector}\label{subsec:mark}
+
+For $M(n)$ we must count pairs consisting of a lattice and a
+primitive vector. Each vector has to fit in a square in at least
+one integral embedding. We first allow an arbitrary union of squares.
+
+\begin{defn}\label{def:pairs}
+For a nonempty finite union $\Omega$ of rotations of $[-1,1]^2$ about the
+origin and $R>0$, let $P_\Omega(R)$ be one quarter of the number of nonzero
+vectors of $\Z^2\cap R\Omega$ with coprime coordinates. The factor
+$1/4$ identifies the four unit multiples. For a positive integer $d$
+put
+\[
+  B(d,R,\Omega)=\sum_{g\mid d}gP_\Omega(R/g).
+\]
+\end{defn}
+
+The number $B(d,R,\Omega)$ counts, modulo simultaneous multiplication
+by a unit, pairs $(L,v)$ with $L$ an embedded lattice of index $d$
+and $v\in R\Omega$ primitive in $L$. Indeed, write $v=gz$ with
+$g>0$ and $z$ primitive in $\Z^2$. We choose a partner $w$ with
+$\det(v,w)=d$ by changing its sign if necessary. Thus
+$\det(z,w)=d/g$, so $g\mid d$. Conversely, for $g\mid d$ there is
+a solution by B\'ezout's identity, and the solutions differ by
+multiples of $z$. Two solutions give the same lattice with $v$
+exactly when they differ by a multiple of $v$. Hence there are $g$
+choices of lattice for this $v$.
+The unit action on the marked pairs is free.
+
+We next specify the region for the reduced lattice $K$.
+
+\begin{defn}\label{def:squares}
+For a positive integer $f$ supported on split primes let
+\[
+ \Omega_f=\bigcup_{\Nm(\delta)=f}
+     \frac{\sqrt{f}}{\delta}[-1,1]^2,\qquad
+ A(f)=\frac{\area(\Omega_f)}4 .
+\]
+\end{defn}
+
+For $L=\delta K$ with $\Nm(\delta)=f$ and $K$ reduced, a primitive
+vector $v\in K$ gives a member $[\delta v]$ of $V(L)$ precisely when
+$v\in(n/\sqrt f)\Omega_f$. Indeed, the condition is
+$\boxn{\delta' v}\le n$ for some $\delta'$ of norm $f$, by
+Section~\ref{subsec:remove}. The normalized area lies between $1$
+and $\pi/2$, by comparison with a single square and its circumdisk.
+If $f\mid f'$ then $\Omega_{f'}$ contains a rotation of $\Omega_f$,
+by multiplying through by one element of norm $f'/f$. Thus $A(f)$
+is nondecreasing under divisibility.
+
+To calculate $M(n)$ we combine the count in Definition~\ref{def:pairs}
+with the exclusion of common split factors in Section~\ref{subsec:remove}.
+
+\begin{prop}\label{prop:marked}
+Writing $S=S(D)$, $k=\Nm(\gamma)$ and
+$\Omega_{f,\gamma}=(\sqrt k/\gamma)\Omega_f$, we have
+\begin{equation}\label{eq:M}
+ M(n)=\sum_{f\mid S}
+       \sum_{\Nm(\gamma)\mid S/f}
+       \mug(\gamma)\,
+       B\!\left(\frac{D}{fk},\frac{n}{\sqrt{fk}},\Omega_{f,\gamma}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+For a fixed rotation class of $L$ we count primitive $v\in K$ in
+$(n/\sqrt f)\Omega_f$. The $2/a(L)$ embedded copies of $K$ in a
+unit orbit contribute $2b(L)$ vectors each. Division by four gives
+$b(L)/a(L)$. In the inclusion-exclusion sum for reduced lattices,
+a term with divisor $\gamma$ restricts us to $K=\gamma K'$.
+The vector $v=\gamma v'$ is primitive in $K$ if and only if $v'$
+is primitive in $K'$. Moreover,
+\[
+ v\in\frac n{\sqrt f}\Omega_f
+ \quad\Longleftrightarrow\quad
+ v'\in\frac n{\sqrt{fk}}\Omega_{f,\gamma}.
+\]
+Since $K'$ has index $D/(fk)$, Definition~\ref{def:pairs} gives
+the summand in \eqref{eq:M}.
+\end{proof}
+
+The last rotation in $\Omega_{f,\gamma}$ is needed for an exact count.
+For instance, modulo units, four coprime vectors satisfy
+$\boxn{z}\le\sqrt5$ while five satisfy $\boxn{(2+i)z}\le5$.
+The extra class is represented by $3+i$. Both regions have the
+same area, which is all that enters the main term below.

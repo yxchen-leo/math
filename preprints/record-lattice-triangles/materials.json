@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "固定行列式格点三角形的最大坐标归约与精确计数",
+      "bytes": 3463,
+      "sha256": "ea1ad4c9ac9fe192c49fbde93294917dce773c94e87ff86196c77c7457e5ce87"
+    }
+  ],
+  "index": "375e28bd67da21beac276731608e66ff9a3b018b5185007a2fe2c0f836582f45",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "f3f7a7587a986b2f4a8c85a6be49109de5be8b0a408904e98732183c0ce5572a",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 28609,
+    "imports": [
+      "OMAReductions.R_oeis_a372916_R1",
+      "OMAReductions.R_oeis_a372916_R1_H2_R1"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "a6734724fc3eecb7572f39cebb1b4aea9fc547deedc49746059d0dee97423a4a",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "oeis-a372916.R1.H1.lean": "f162bcb11a2bed84ed44874361d89eb0d0204f82da894b8985e141177a3f5209",
+      "oeis-a372916.R1.H2.R1.H4.lean": "4fc40bb89d2cea393d5c0f86388b5f9ee47f594ceb741938d9b1f0dc279ee712",
+      "oeis-a372916.R1.H2.R1.lean": "33b472d12c15d84e741f97d7d048cb0f48f975f10906c9b6f0f0418e5b7bcb5b"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_counts.py": "44768a9238188e835fd9fc3c8d0359f622c8110bc4abc4fd6e29212aa03aa4ba",
+      "counts.csv": "6cfb99191f7842c8d50176602f40757ca6351065e1c82d634f4d68e5c3c9abbe"
+    },
+    "packed": {}
+  },
+  "guide": "a50bd4eb033533b8f455aa5fcfe80a92c82284c4e66bbc0b872600f4d401a01a"
+}

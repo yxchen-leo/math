@@ -1,0 +1,21 @@
+{
+  "slug": "erdos-366-adjacent-powerful",
+  "title": "Two adjacent integers with restricted exponents",
+  "short_title": "Two adjacent integers with restricted exponents",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The ordered pair problem asks for n squareful and n+1 cubeful. The notes develop a detection matrix and cubic descent and disprove an earlier auxiliary bound.",
+  "summary_zh": "研究 n 的每个素因子指数至少为二、n + 1 的每个素因子指数至少为三的有序相邻对。给出探测矩阵、三次下降和一个否定早期辅助不等式的反例。",
+  "coverage": "辅助不等式的反例本身不满足原题满数条件。目标相邻对的存在性仍未判定。",
+  "references": {
+    "problem": "Erdős 366"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/erdos-366-adjacent-powerful/notes/01.md",
+    "materials": "preprints/erdos-366-adjacent-powerful/materials.json"
+  }
+}

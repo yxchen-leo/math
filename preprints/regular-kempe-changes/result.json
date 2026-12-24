@@ -1,0 +1,27 @@
+{
+  "slug": "regular-kempe-changes",
+  "title": "Kempe changes on regular graphs",
+  "short_title": "Kempe changes on regular graphs",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For a finite connected simple k-regular graph with k ≥ 4 and clique number at most k−2, any two proper k-colourings are connected by finitely many Kempe changes.",
+  "summary_zh": "对有限连通 k 正则简单图，若 k ≥ 4 且团数加二不超过 k，则任意两个正常 k 着色可经有限次 Kempe 换色互达。",
+  "coverage": "这是指定归约的 H1。H2 和另一条无三角形分支不在这里。",
+  "references": {
+    "problem": "arXiv 2502.10147",
+    "pull_requests": [
+      344292
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Combinatorics.LocalListColoring"
+  ],
+  "source": {
+    "local_paper": "preprints/regular-kempe-changes/notes/01.md",
+    "materials": "preprints/regular-kempe-changes/materials.json"
+  }
+}

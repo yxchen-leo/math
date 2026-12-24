@@ -1,0 +1,24 @@
+{
+  "slug": "gassmann-mixed-tensor-products",
+  "title": "Gassmann pairs under nonabelian tensor products",
+  "short_title": "Gassmann pairs and mixed products",
+  "area": "Algebra",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Mixed Brown–Loday products for groups acting by conjugation in a common overgroup can produce Gassmann pairs. The manuscript gives both constructions and obstructions to preservation under tensor operations.",
+  "summary_zh": "在共同环境群的共轭作用下，用两个不同群的 Brown–Loday 混合张量积构造等交子群，并给出张量运算不保持等交性的反例。",
+  "coverage": "混合积与提升障碍有独立 Lean 论证。具体有限群实例另用纸面证明与程序核算。",
+  "references": {
+    "problem": "MO 275369"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/gassmann-mixed-tensor-products/paper.pdf",
+    "local_source": "preprints/gassmann-mixed-tensor-products/tex/MixedProducts.tex",
+    "pages": 19,
+    "paper_sha256": "3760f505e8e631f0c3dfbfa52d59d3820287633dc3c71d2978729b579a5b1fc2",
+    "materials": "preprints/gassmann-mixed-tensor-products/materials.json"
+  }
+}

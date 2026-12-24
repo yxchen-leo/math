@@ -1,0 +1,200 @@
+\section{The loss for a bounded alphabet}\label{sec:finite}
+
+Theorem~\ref{th:sharp} excludes equality on every finite alphabet.
+We now quantify the resulting deficit for $B>1$. With $B,\rho,\eps$
+fixed and $N\ge1$, let $C_N$ denote the maximum of $\mathcal R(p)$ over decreasing
+probability vectors on at most $N$ letters. The cap applies
+\emph{before} truncation. At positive error these same $N$
+positions must hold the discarded mass as well as the retained mass.
+The maximum exists by continuity of \eqref{eq:retain} on the closed
+ordered simplex and positivity of $F_\eps(p)$.
+
+A full constant block satisfies $r_j=kL_j$. If the last block
+has only $l$ entries equal to $x>0$ and all other entries zero,
+then $r_j-kL_j=(l^{1/d}-kl)x$. We will need the largest possible
+contribution per unit of $x$ and the correction left in the first block.
+Define
+\begin{equation}\label{eq:gamma}
+ \gamma=\max_{0\le l\le B,\ l\in\Z}(l^{1/d}-kl),\qquad
+ c_0=k(B-1)-\gamma .
+\end{equation}
+Here $\gamma>0$ by taking $l=1$. For $1\le l<B$ we have
+$l^{1/d}-kl<B^{1/d}-k=k(B-1)$ and the endpoints give zero.
+Thus $c_0>0$.
+
+\begin{thm}[Finite-alphabet asymptotic]\label{th:finite}
+For $B>1$, put $\lambda=(1-k)^{1/(d-1)}$,
+$A_*=k/(1-\lambda^d)$ and $a_*=\lambda A_*$. Set
+\[
+ v_N=\begin{cases}
+       (1-a_*)/N,&\eps=0,\\[2pt]
+       a_*\big(\eps/(sN)\big)^{1/d},&0<\eps<1 .
+     \end{cases}
+\]
+For each fixed error level,
+\begin{equation}\label{eq:asymp}
+ C_{B,\rho}-C_N
+ =dA_*^{d-1}c_0v_N+(1-a_*)v_N^{d-1}
+       +o\big(v_N+v_N^{d-1}\big).
+\end{equation}
+At zero error the leading deficit has order $N^{-\min(1,\rho)}$.
+At each fixed positive error its order is $N^{-\min(1,\rho)/(1+\rho)}$.
+When $\rho=1$ both terms in \eqref{eq:asymp} contribute to the
+leading constant.
+\end{thm}
+
+The error in \eqref{eq:asymp} is small compared with
+$v_N+v_N^{d-1}$. When $\rho\ne1$, it need not be small compared
+with the smaller summand.
+
+\begin{proof}
+We first bound the contribution of the tail, then estimate the deficit
+from below and construct sources with the same leading deficit.
+For a decreasing nonnegative vector $w$ starting at a block boundary, put
+\[
+ E(w)=\sum_j\|w_{I_j}\|_d-k\|w\|_1,\qquad
+ w=\sum_{i\ge1}(w_i-w_{i+1})\mathbf1_{\{1,\ldots,i\}} .
+\]
+Here $\mathbf1_{\{1,\ldots,i\}}$ is the vector of $i$ initial ones
+followed by zeros. Its value under $E$ is $l^{1/d}-kl$, where $l$
+is the remainder of $i$ modulo $B$. All full blocks contribute zero.
+By the triangle inequality and additivity of mass for nonnegative
+vectors, $E$ is subadditive and positively homogeneous. Hence
+$E(w)\le\gamma\sum_i(w_i-w_{i+1})=\gamma w_1$.
+With $w=(u_{B+1},u_{B+2},\dots)$ and $m=u_B$ we have
+$R=a+k(1-L_1)+E(w)$ and $w_1\le m$, so
+\begin{equation}\label{eq:tailbound}
+ A(a)-R\ge k(L_1-a)-\gamma m .
+\end{equation}
+
+\head{Lower bound on the loss}
+Take maximizers for $C_N$. The maxima increase to $C_{B,\rho}$ by Theorem~\ref{th:sharp},
+so Proposition~\ref{prop:stable} gives $u_1\to a_*>0$ and $u_2\to0$.
+The estimate
+\[
+ 0\le a-u_1\le\frac{\sum_{i=2}^B u_i^d}{u_1^{d-1}}
+   \le (u_2/u_1)^{d-1}\sum_{i=2}^B u_i
+\]
+gives $L_1-a\ge(1-o(1))(B-1)m$. By \eqref{eq:tailbound}
+and \eqref{eq:gamma}, $A(a)-R\ge(c_0-o(1))m$. Both $A(a)$ and
+$R$ tend to $A_*$.
+
+Write $T=1-L_1$ for the tail mass and $Q=\sum_{i>B}u_i^d$
+for its power sum. We have $T\to 1-a_*>0$. The scale of $m$ and
+the cost of the tail depend on whether any probability is discarded.
+
+At zero error, the tail has at most $N$ entries, each at most $m$.
+By convexity,
+\[
+ m\ge T/N=(1+o(1))v_N,\qquad
+ Q\ge T(T/N)^{d-1}=(1-a_*+o(1))v_N^{d-1}.
+\]
+For $\eps>0$, let $j$ be the last positive retained index.
+Eventually $j>B$ since $T$ has a positive limit.
+For every $i<j$, we have $q_i=p_i\ge\eps/N$. Indeed, the discarded
+mass consists of at most $N$ portions, each bounded by $p_i$.
+Since $q_i=su_i^d/\sum_\ell u_\ell^d$, it follows that
+\[
+ u_i\ge t_N:=u_1\left(\frac{\eps}{sN}\right)^{1/d}
+       =(1+o(1))v_N \qquad(i<j).
+\]
+In particular $m\ge t_N$. The entry at $j$ may be truncated, but
+$u_j\le u_2\to0$. Hence
+\[
+ Q\ge\sum_{B<i<j} u_i u_i^{d-1}
+    \ge(T-u_2)t_N^{d-1}
+    =(1-a_*+o(1))v_N^{d-1}.
+\]
+In both cases convexity gives
+$A(a)^d-R^d\ge dR^{d-1}(A(a)-R)$. Keeping this term and $Q$ in
+\eqref{eq:loss} gives the required lower estimate.
+
+\head{A matching alphabet}
+Fix $c>1$. We construct an admissible source whose small entries
+in the normalized vector have size asymptotic to $cv_N$. The slack
+in $c$ makes room for the discarded probability. We let $c$ decrease
+to one only after taking the limit in $N$.
+
+Choose a maximizer $l$ in \eqref{eq:gamma}, so $1\le l<B$.
+Write $b=1-a_*$ and set
+\[
+ n=B\left\lfloor\frac{b}{Bc v_N}\right\rfloor+l,\qquad
+ u_1=a_*,\qquad u_2=\cdots=u_n=x=\frac{b}{n-1}.
+\]
+Then $n v_N\to b/c$ and $x/v_N\to c$. In particular, $x<a_*$
+eventually. The retained probabilities are
+$q_i=su_i^d/(a_*^d+b x^{d-1})$. If $\eps=0$, then $n/N\to1/c<1$,
+so we may pad with zeros. If $\eps>0$, then $n=O(N^{1/d})=o(N)$.
+We can append $N-n$ equal probabilities of total mass $\eps$ provided
+\begin{equation}\label{eq:append}
+ \frac{s x^d}{a_*^d+b x^{d-1}}\ge\frac{\eps}{N-n}.
+\end{equation}
+Equivalently,
+\[
+ (x/v_N)^d\ge\frac{1+b x^{d-1}/a_*^d}{1-n/N}.
+\]
+The left side tends to $c^d>1$ and the right side to one.
+Thus the proposed source is ordered and truncation recovers $q$.
+
+The first block has norm at least $a_*$. The last block contributes
+$\gamma x$ in excess of $k$ times its mass, and every intervening
+block has zero excess. Consequently
+\[
+ R\ge a_*+k\big(1-a_*-(B-1)x\big)+\gamma x=A_*-c_0x .
+\]
+Since $\sum_i u_i^d=a_*^d+b x^{d-1}$, the tangent bound at $A_*$
+and \eqref{eq:ratio} give
+\[
+ C_{B,\rho}-C_N\le A_*^d-R^d+b x^{d-1}
+       \le dA_*^{d-1}c_0x+b x^{d-1}.
+\]
+Subtract the two explicit terms on the right of \eqref{eq:asymp}
+and divide by $v_N+v_N^{d-1}$. The lower estimate gives a nonnegative
+lower limit. The upper limit is at most
+$\max\{dA_*^{d-1}c_0(c-1),b(c^{d-1}-1)\}$ for every $c>1$.
+Letting $c\downarrow1$ proves \eqref{eq:asymp}.
+\end{proof}
+
+When $\rho=1$, the two contributions to \eqref{eq:asymp}
+have the same order. We illustrate their sum on the explicit
+family with equal tail entries, choosing the longest admissible tail.
+
+\begin{exmp}[The scale change at $B=4$, $\rho=1$]\label{ex:finite}
+Here $k=1/2$, $a_*=1/3$, $A_*=2/3$, $\gamma=1/2$ and $c_0=1$.
+Thus $C_{4,1}=1/3$, and \eqref{eq:asymp} gives
+$1/3-C_N\sim 2v_N$.
+Use $m$ equal tail entries $x=2/(3m)$ after the leading $1/3$ in
+the normalized vector, with $m$ a multiple of four. The last block
+then has one positive entry. At zero error take $m$ as large as
+possible with $m+1\le N$. At error $1/4$ the last retained probability
+is $3/(m(m+4))$. With $n=m+1<N$, condition \eqref{eq:append}
+becomes
+\[
+ \frac{1}{4(N-m-1)}\le\frac{3}{m(m+4)}
+ \quad\Longleftrightarrow\quad (m+8)^2\le12N+52.
+\]
+We choose the largest admissible multiple of four. In each case
+$x/v_N\to1$.
+The following values of $(1/3-\mathcal R(p))/(2v_N)$ are for these
+explicit inputs, rounded to six places.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\eps$ & $N=10^2$ & $N=10^4$ & $N=10^6$ & $N=10^8$\\
+\midrule
+$0$   & 1.016578 & 1.000167 & 1.000002 & 1.000000\\
+$1/4$ & 1.308343 & 1.023841 & 1.001668 & 1.000193\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, at $N=10^4$ the positive-error construction retains
+$337$ letters. The table reports values for these sources without
+assuming that they maximize the ratio for a fixed $N$.
+\end{exmp}
+
+For $B=1$, Proposition~\ref{prop:stable} gives $u_1\to a_*=0$ along
+extremizing sequences. In Theorem~\ref{th:finite} we used $a_*>0$
+to estimate $a-u_1$. At $B=1$ and $\eps=0$ we can compute the
+deficit directly. By convexity, $1-\mathcal R(p)=\sum_i u_i^d
+\ge N^{1-d}$, with equality for the uniform law. Thus
+$1-C_N=N^{1-d}$.

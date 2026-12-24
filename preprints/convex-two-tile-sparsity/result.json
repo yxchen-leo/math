@@ -1,0 +1,21 @@
+{
+  "slug": "convex-two-tile-sparsity",
+  "title": "Sparse high-sided polygons in two-tile tilings",
+  "short_title": "Sparse high-sided polygons in two-tile tilings",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "The notes give finite upper bounds under the fourth tiling condition and prove the proposed edge bound under the third condition for a family allowing specified T-junctions.",
+  "summary_zh": "整理第四种铺砌条件下的有限上界，并在允许特定 T 形接缝的铺砌族中证明第三种条件的边数界。",
+  "coverage": "第四种条件下的精确最大值及第三种条件的一般情形仍缺证明。",
+  "references": {
+    "problem": "MO 382345"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/convex-two-tile-sparsity/notes/01.md",
+    "materials": "preprints/convex-two-tile-sparsity/materials.json"
+  }
+}

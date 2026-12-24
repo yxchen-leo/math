@@ -1,0 +1,48 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "The spectral edge of the finite skew Hilbert matrix",
+      "bytes": 16347,
+      "sha256": "9e826adf40bd1c4e99aa92844c086d6aa502bdb82a13e39d53a4238f95f3c002"
+    },
+    {
+      "file": "02.md",
+      "title": "A076823　有限斜对称 Hilbert 矩阵的谱边缘",
+      "bytes": 5490,
+      "sha256": "e2a044a8d84048e0e8056881f1728058e00b527833e60664b8e598538d0f67f1"
+    }
+  ],
+  "index": "0c2b7ac466141026464214b428f0c5e5bbda5fe4d32f4f1786d6ccd77f9776d5",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "048ba74cb7e168467830dd7df15aff0e63a3859f7b39c52880175435e263bff3",
+    "lean": 3,
+    "module_headers": 0,
+    "bytes": 51506,
+    "imports": [
+      "OMAStatements.S_oeis_a076823"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "A076823.lean": "0e4998486a082aacb1cbfa5f8afddebadc0ab2cae6f68c1b4e8f6bdb2b227726",
+      "INDEX.txt": "60db592b7a86baf27ef314ff2b4bc65e9f77eff2c91fb2c583bb7db9454acc2b",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "LeadingConstant.lean": "8c2e2c07a618ccf3dd73dfeff7ed5407ee77f222693eb98853efe63de0da8a31",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "oeis-a076823.lean": "2862e47b46177945af914ef2210240693efdeda621873e1b5dcf98e75a883235"
+    }
+  },
+  "computation": {
+    "files": {
+      "check.py": "f5d1443fb6715c961006416d4737387ac8d191fc2a30cf9fa2e9ea49c0d57f57"
+    },
+    "packed": {}
+  },
+  "guide": "e080a28def61c7701776e802e0b76b2994a973ce34c2a2326b857a69c6d5b47c"
+}

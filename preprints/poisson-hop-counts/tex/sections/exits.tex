@@ -1,0 +1,36 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=1cm,font=\small,line join=round]
+ \fill[branch!5] (0,-1.2) rectangle (5,1.2);
+ \fill[linkpath!6] (5,-2.4) rectangle (10,2.4);
+ \draw[backgrid] (0,-1.2) rectangle (5,1.2)
+     (5,-2.4) rectangle (10,2.4) (5,0)--(10,0);
+ \draw[backgrid,dashed] (0,0) -- (5,0)
+     (5,1.2)--(10,1.2) (5,-1.2)--(10,-1.2);
+ \foreach \s in {-1,1} {
+  \begin{scope}[yscale=\s]
+   \fill[branch!35] (4.72,0.92) rectangle (5,1.2);
+   \draw[branch,very thick] (-0.12,0)--(0.16,.03)--(0.53,.07)
+    --(.89,.19)--(1.2,.14)--(1.62,.23)--(1.94,.39)--(2.37,.36)
+    --(2.65,.53)--(3.14,.60)--(3.36,.77)--(3.83,.72)--(4.3,.84)
+    --(4.52,.95)--(4.87,1.08);
+   \draw[linkpath,thick] (4.87,1.08)--(5.23,1.22)--(5.8,1.17)
+       --(6.24,1.32)--(6.7,1.55)--(7.31,1.6)--(7.82,1.79)
+       --(8.4,1.75)--(8.85,1.95)--(9.37,2.06)--(9.89,2.29);
+   \draw[linkpath,thick] (4.87,1.08)--(5.23,1.04)--(5.87,1.08)
+       --(6.29,.9)--(6.77,.98)--(7.16,.73)--(7.7,.74)
+       --(8.12,.57)--(8.75,.47)--(9.24,.26)--(9.86,.12);
+   \fill[branch] (4.87,1.08) circle (2pt);
+   \fill[linkpath] (9.89,2.29) circle (1.6pt) (9.86,.12) circle (1.6pt);
+  \end{scope}
+ }
+ \fill[branch] (-.12,0) circle (2pt);
+ \node[left] at (-.12,0) {seed};
+ \node at (2.32,1.56) {$\mathcal R$};
+ \node[above left] at (4.88,1.2) {$E_+$};
+ \node[below left] at (4.88,-1.2) {$E_-$};
+ \node at (7.5,2.78) {$\mathcal R+(L,S)$};
+ \node at (7.5,-2.78) {$\mathcal R+(L,-S)$};
+\end{tikzpicture}
+\caption{Each exit supplies a seed to a fresh rectangle.}\label{fig:rect}
+\end{figure}

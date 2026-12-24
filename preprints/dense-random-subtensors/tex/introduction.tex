@@ -1,0 +1,97 @@
+\section{Introduction}
+Bhamidi, Dey and Nobel \cite[\S2.7.1]{BDN} asked about the largest average of a $k\times k$ submatrix of an $n\times n$ standard Gaussian matrix when $k/n$ tends to a number in $(0,1)$.
+The possible submatrices have substantial overlaps in this regime.
+For example, two independently sampled submatrices have about $(k/n)^4n^2$ entries in common.
+Hegade K.~R. and K{\i}z{\i}lda\u{g} \cite[\S\S2,6]{HK} considered the corresponding problem for tensors and obtained estimates for large tensor order.
+We prove a deterministic first-order limit at each fixed order, including matrices.
+
+\subsection{The maximum average}
+For an integer $d\ge2$ let $X=(X_{\boldsymbol i})_{\boldsymbol i\in[n]^d}$ have independent entries with a common distribution of mean zero and variance one.
+Here $[n]=\{1,\dots,n\}$. For $1\le k_j\le n$ we choose a tuple $I$ from
+\[
+ \A_n(\kvec)=\{(I_1,\dots,I_d): I_j\subseteq[n],\ |I_j|=k_j\}.
+\]
+The sets may differ even when all sizes are equal. Write $S_I=I_1\times\cdots\times I_d$ and put
+\begin{equation}\label{eq:definition}
+ M_n=\max_{I\in\A_n(\kvec)}\sum_{\boldsymbol i\in S_I}X_{\boldsymbol i},
+ \qquad
+ H_I=n^{-(d-1)/2}\sum_{\boldsymbol i\in S_I}X_{\boldsymbol i},
+ \qquad
+ a_j=k_j/n.
+\end{equation}
+Let $v(\avec)=\prod_{j=1}^d a_j$. Thus $\Var H_I=nv(\avec)$.
+
+\begin{theorem}\label{thm:dense}
+For every fixed $d\ge2$ there is a positive function $g_d$ on $(0,1)^d$ with the following property.
+If $\avec\to\al\in(0,1)^d$, then, for every fixed entry law as in \eqref{eq:definition},
+\[
+ \frac{M_n}{n^{(d+1)/2}}\ \xrightarrow{L^2}\ g_d(\al),\qquad
+ n^{(d-1)/2}\frac{M_n}{\prod_j k_j}\ \xrightarrow{L^2}\
+ \frac{g_d(\al)}{v(\al)}.
+\]
+\end{theorem}
+
+In particular, if $d=2$ and $k_1=k_2=\lfloor\alpha n\rfloor$ for $0<\alpha<1$, the largest average multiplied by $\sqrt n$ converges in probability to $g_2(\alpha,\alpha)/\alpha^2$.
+The question of fluctuations about the leading term remains open here.
+We give a formula for $g_d$ in terms of a prescribed empirical distribution in Section~\ref{sec:types}.
+
+\subsection{Dependence between the chosen sets}
+There is a distinction between one maximizer and the whole collection of nearly optimal choices.
+For Gaussian entries the maximizer is almost surely unique, since the difference of any two distinct sums has positive variance.
+Its law is uniform on $\A_n(\kvec)$ by independent permutations of the axes.
+This observation gives no direct bound for other choices within a small error of the optimum.
+
+For $I\in\A_n(\kvec)$ write $b_j(i)=\ind_{\{i\in I_j\}}$.
+We compare the joint empirical distribution of these bits to the product of their marginals,
+\[
+ \nu_I=\frac1n\sum_{i=1}^n\delta_{(b_1(i),\ldots,b_d(i))},
+ \qquad \rho_{\avec}=\bigotimes_{j=1}^d\Ber(a_j).
+\]
+Total variation is $\|\nu-\rho\|_{\tv}=\max_{C\subseteq\{0,1\}^d}(\nu(C)-\rho(C))$.
+Our second result concerns all choices simultaneously.
+
+\begin{theorem}\label{thm:alignment}
+Under the hypotheses of Theorem~\ref{thm:dense} there is $c>0$, depending only on $d,\al$, such that for each fixed $\delta>0$ the following holds with probability tending to one.
+Every $I\in\A_n(\kvec)$ with $\|\nu_I-\rho_{\avec}\|_{\tv}\ge\delta$ satisfies
+\[
+ H_I\le\max_{J\in\A_n(\kvec)} H_J-cn\delta^2 .
+\]
+\end{theorem}
+
+For instance, in a square Gaussian matrix, every choice with sum within $o(n^{3/2})$ of the maximum has $|I_1\cap I_2|/n=\alpha^2+o(1)$ in probability when both proportions tend to $\alpha$.
+The same conclusion holds if we first identify row labels with column labels by any prescribed bijection.
+The statistics in Theorem~\ref{thm:alignment} concern different axes of one choice. Overlaps between two choices, as studied in \cite{HK,EK}, are different statistics.
+
+\subsection{Methods and related work}
+The Hamiltonian in \eqref{eq:definition} has a covariance proportional to a product of overlaps.
+This product need not be convex.
+For Gaussian entries we use the convergence theorem for vector spin glasses proved by Ho \cite[Theorem~1.1]{Ho}.
+The fixed sizes couple the sites, whereas Ho uses a product measure.
+We impose quotas on blocks of length $L$ and regard a block as one spin.
+Independent random permutations permit a comparison with the original problem at a cost $O(L^{-1/2})$ in the limiting energy per site.
+
+A second approach is available from the prescribed empirical measure theorem of Chen, Ho and Issa \cite[Theorem~5.7]{CHI}.
+For matrices the reduction in \cite{dz} suggests this input for pairs of membership bits and separates the entropy estimate and positivity.
+We show that one can evaluate the limiting functional at the product distribution alone, both at positive temperature and for the maximum.
+The strict cost of deviating from this distribution at zero temperature follows from a separate finite comparison.
+We randomly match the indices in one axis, interchange the entries of each pair with independent signs and compare the resulting process to a Gaussian perturbation of $H$.
+
+For discussion of the phase diagram of the Gaussian optimization problem see Erba, Kupferschmid, Ortiz and Zdeborov\'a \cite{EK}.
+Stojnic \cite{Sto} studies upper bounds in the matrix case.
+At the two ends of the density range we give direct asymptotics by comparison with sums of independent one-dimensional order statistics.
+Near full density we separate the contribution of the entire array from the gain due to deleting indices.
+
+\paragraph{\textbf{Organization.}}
+Section~\ref{sec:blocks} proves the Gaussian limit. Section~\ref{sec:replacement} extends it to finite variance and treats very small selected fractions under a moment condition.
+In Section~\ref{sec:alignment} we prove Theorem~\ref{thm:alignment}.
+Section~\ref{sec:types} gives the formula at a fixed empirical distribution.
+Section~\ref{sec:endpoints} treats the sparse and nearly full arrays.
+
+\paragraph{\textbf{Conventions and notation.}}
+All logarithms are natural. We abbreviate $\A_n(\kvec)$ to $\A$ and write $v=v(\avec)$, $s=\sum_j a_j$.
+For $\varnothing\ne\B\subseteq\A$, put
+\[
+ m_X(\B)=\frac1n\E\max_{I\in\B}H_I .
+\]
+A subscript $G$ denotes independent standard Gaussian entries.
+We omit it when the entry law is fixed. Limits keep $d$ fixed unless specified otherwise.

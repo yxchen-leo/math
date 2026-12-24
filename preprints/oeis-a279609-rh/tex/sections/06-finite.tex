@@ -1,0 +1,108 @@
+\section{Exhausting the initial segment}\label{finite}
+It remains to connect the first term to the range of
+Proposition~\ref{tail}.
+\begin{lemma}[Finite verification]\label{prefix}
+There is a \(v\in\CA\) with
+\begin{equation}\label{last}
+ 65587.8090<\log v<65587.8091,\qquad \log(2v)>65588 .
+\end{equation}
+There are \(6\,664\) members of \(\CA\) in \([2,v]\), and every member
+above \(v\) is divisible by \(v\). On these first \(6\,664\) terms,
+\(D\) increases strictly at each step except \(6\) to \(12\), where
+\(F(6)=F(12)=0\).
+\end{lemma}
+
+\block{The cutoff}
+Take \(T=65536\) and \(\tau=\log(1+1/T)/\log T\).
+For \(p>T\), we have \(r_{p,a}\le r_{p,1}<\tau\), uniformly in \(p,a\)
+by comparison with \(T+1\). For each prime \(p\le T\) we need only
+the largest unselected rate. If \(u\) is the current integer, set
+\(b_p=\sigma(p^{\nu_p(u)})\). The next rate for \(p\) is
+\begin{equation}\label{rate}
+ R_p=r_{p,\nu_p(u)+1}=\frac{\log(1+1/(p b_p))}{\log p}.
+\end{equation}
+Initially \(u=S=1\), where \(S=\sigma(u)\), and every \(b_p=1\).
+
+\block{Ordering the rates}
+Enclose each next rate \(R_p\) in \([L_p,U_p]\) and the cutoff in
+\([\underline\tau,\overline\tau]\) by the rules of
+Section~\ref{intervals}. Keep one entry per prime in a heap ordered by
+decreasing \(U_p\). Stop if \(\max_p U_p<\underline\tau\).
+Otherwise remove a prime \(p\) with largest \(U_p\) and require
+\begin{equation}\label{separation}
+ L_p>\max\bigl\{\overline\tau,\ \max_{q\ne p}U_q\bigr\}.
+\end{equation}
+The second maximum is the upper endpoint at the new head of the
+heap, taken over primes \(q\le T\) other than \(p\). If the test fails,
+the calculation aborts. With \(b=b_p\), update
+\[
+ u\gets pu,\qquad S\gets(S/b)(pb+1),\qquad b_p\gets pb+1
+\]
+and reinsert \(p\) with its new rate. Multiplicativity gives \(b\mid S\)
+and shows that the new \(S\) is \(\sigma\) of the new \(u\).
+
+\block{Exhaustiveness}
+Write \(\lambda_1,\ldots,\lambda_M\) for the successive selected rates
+and \(u_i\) for the product after \(i\) selections, with \(u_0=1\) and
+\(u_M=v\). For each prime the rates decrease strictly to zero, so only
+finitely many exceed \(\tau\). By \eqref{separation} and the stopping test,
+\[
+ \lambda_1>\cdots>\lambda_M>\tau>
+ \sup\{r_{p,a}:(p,a)\text{ was not selected}\}.
+\]
+For \(\lambda_{i+1}<\eps<\lambda_i\), with \(\lambda_{M+1}=\tau\),
+formula \eqref{layers} gives the unique maximizer \(u_i\).
+At \(\eps=\lambda_i\) with \(2\le i\le M\), only the \(i\)-th term
+is optional, giving precisely \(u_{i-1}\) and \(u_i\).
+At or above \(\lambda_1\) only \(2\) qualifies, since \(1\) is excluded.
+At \(\tau\) only \(v\) qualifies, and for
+\(0<\eps<\tau\) every selected term is compulsory. This proves that
+the enumeration misses no element up to \(v\) and that \(v\) divides
+each subsequent element. No assumption about ties beyond \(v\) is needed.
+
+\begin{proposition}[Correctness of the priority queue]\label{queue}
+Every accepted step selects the unique largest next rate over all
+primes, and this rate exceeds \(\tau\). At a normal halt every next
+rate is below \(\tau\). With the integer enclosures of
+Section~\ref{intervals}, the queue makes exactly \(6\,664\) selections
+without rejection. After each selection \(i\) we have \(u_i=c_i\)
+and \(S_i=\sigma(c_i)\).
+\end{proposition}
+\begin{proof}
+The invariant is one entry for each prime \(p\le T\), with the
+value \(b_p\) in \eqref{rate} and its two rate bounds. It holds at
+\(u=1\). Removing the largest upper endpoint exposes the largest
+remaining one, so \eqref{separation} gives the strict comparison
+against all stored competitors. The bound for \(p>T\) proves the
+claim for the other primes, both at a selection and at a halt.
+The update preserves the invariant since multiplying by \(p\)
+leaves all other valuations unchanged.
+
+It remains to prove that the tests succeed for the stated number
+of steps. Use integer numerators throughout. Write \(t_-,t_+\)
+for the bounds on \(\tau\), and \(\ell_q(u),h_q(u)\) for the bounds
+on \(R_q\) at \(u\). Take the candidate list \(p_1,\ldots,p_M\)
+described in Section~\ref{rep}, where \(M=6\,664\). Form its prefix
+products starting at \(u_0=1\), and write
+\(\ell_i^*=\ell_{p_i}(u_{i-1})\), \(h_i^*=h_{p_i}(u_{i-1})\).
+For \(s=987584540354195445\) the integer checks give
+\[
+ t_++s\le\ell_i^*\le h_i^*\quad(1\le i\le M),\qquad
+ h_{i+1}^*+s\le\ell_i^*\quad(i<M).
+\]
+Also \(\ell_M^*=t_++s\) and \(h_q(u_M)<t_-\) for every stored
+prime \(q\). Section~\ref{rep} gives the checks of these inequalities.
+
+By backward induction, \(h_q(u_i)+s\le\ell_i^*\) for every stored
+\(q\) and \(1\le i\le M\). The terminal inequalities give the base
+case. At \(u_i\) this follows for \(q=p_{i+1}\) by the adjacent
+comparison. For any other \(q\) its entry is unchanged at \(u_{i+1}\),
+so the induction hypothesis bounds \(h_q(u_i)+s\) by
+\(\ell_{i+1}^*\le h_{i+1}^*\le\ell_i^*\).
+Consequently, just before selection \(i\), every rival of \(p_i\)
+has upper numerator at most \(\ell_i^*-s\). The queue must therefore
+select \(p_i\), and the test succeeds. The terminal inequalities
+then force a halt. The exhaustiveness argument above identifies
+the products with \(c_i\), and the exact divisor-sum update gives
+the assertion about \(S_i\).
+\end{proof}

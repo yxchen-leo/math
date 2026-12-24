@@ -1,0 +1,1337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Algebraic limits of products over roots of unity},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Products over roots of unity\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\QQ}{\overline{\mathbb Q}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\height}{\mathrm h}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\ee}[1]{\mathrm e^{2\pi i #1}}
+\newcommand{\conc}[1]{\overline{#1}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries NUMBER THEORY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} Algebraic limits of products\\[2pt] over roots of unity\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+
+\begin{abstract}
+For a nonconstant rational function $f$ with algebraic coefficients and
+no pole on the unit circle, put $P_n(X)=\prod_{z^n=1}(X+f(z))$.
+We give a proof of the conjecture posed in MathOverflow 515087.
+If $P_n(x_n)=1$ for every positive integer $n$, the $x_n$ are real
+and converge, and the number of distinct real solutions is $o(n)$,
+their limit belongs to a computable finite set of algebraic numbers
+depending only on $f$. Without either of two conjugation symmetries,
+the limit is $1-f(1)$ even without a counting bound. The proof uses a
+degree bound at prime multiples, a function-field gcd estimate and
+a counting argument for shifted rational points exponentially close
+to an analytic curve. We also give a quadratic example attaining
+every limit in an interval when the counting assumption is dropped.
+\end{abstract}
+
+\section{Statement and plan}
+Write $\T=\{z\in\C:|z|=1\}$ and let $f=p/q\in\QQ(z)$ be
+nonconstant, in reduced form, with $q$ nonzero on $\T$.
+Here $f^*(z)=\overline{f(\bar z)}$.
+For $n\ge1$ let
+\[
+ P_n(X)=\prod_{z^n=1}(X+f(z)),\qquad
+ b_n=\#\{x\in\R:P_n(x)=1\}.
+\]
+Each $P_n$ is monic of degree $n$ over the coefficient field.
+The letter $b_n$ counts distinct real solutions, ignoring
+multiplicities. A set of orders has \emph{bounded gaps} if some
+fixed length of integer interval always meets it.
+
+\begin{thm}\label{main}
+There is an effectively constructible finite set $E_f\subset
+\QQ\cap\R$ with the following property. Suppose $x_n\in\R$,
+$P_n(x_n)=1$ for every $n\ge1$, and $x_n\to a$. If $a\notin E_f$,
+then for some $c>0$ we have $b_n\ge cn$ on a set of orders with
+bounded gaps. In particular $b_n=o(n)$ suffices for $a\in E_f$.
+
+If both
+\begin{equation}\label{nonsym}
+ f^*(z)\ne f(z),\qquad f^*(z)\ne f(1/z)
+\end{equation}
+hold as inequalities of rational functions, then $a=1-f(1)$
+without any bound on $b_n$. Here we may take $E_f=\{1-f(1)\}\cap\R$.
+\end{thm}
+
+The assertion with $\sup b_n<\infty$ and conclusion $a\in\QQ$ is the
+rational-function conjecture of John C \cite{MO}. The requirement of
+one solution for \emph{each} order is used several times. The more
+specific degree question about odd cosine powers in \cite{MO} is
+a separate question, left open here.
+
+\head{An example with a full sequence}
+Take $f(z)=z^2+z$. For every $n$, $P_n$ is real monic with
+$P_n(-2)=0$, so a real solution exists. For $1/4<X<1$ put
+$\theta(X)=\arccos(-1/(2\sqrt X))$. The roots of $z^2+z+X$ are
+$\sqrt X\exp(\pm i\theta)$. Thus
+\[
+ P_n(X)=1-2X^{n/2}\cos(n\theta(X))+X^n.
+\]
+The equation is $\cos(n\theta)=X^{n/2}/2$. Its two sides exchange
+order at consecutive extrema of the cosine. On compact subintervals
+$\theta$ is strictly monotone with derivative bounded away from zero.
+Every point in the interval is therefore within $O(1/n)$ of a
+solution for all sufficiently large $n$. The unrestricted limits
+include transcendental numbers even off the circle image.
+
+\head{Plan}
+Sections~\ref{sec:height}--\ref{sec:coprime} treat \eqref{nonsym}.
+For a fixed multiplier $m$ we compare two estimates at $n=m\ell$
+with $\ell$ prime. A local expansion forces degree of order $\ell$
+for every root away from a fixed finite set. The two conjugate
+equations for a real root have only $o(\ell)$ common zeros.
+Sections~\ref{sec:interval}--\ref{sec:unit} treat the two symmetries.
+A constant Mahler measure forces an entire inverse fiber to be inside,
+outside or on the unit circle. Oscillation gives many real solutions
+except in an equality case. We treat that case by two successive
+applications of the determinant method.
+
+\head{Product convention}
+Set $d=\max(\deg p,\deg q)$ and $e=\deg q$. Write $r_i(X)$
+for the $d$ roots of $p+Xq$ in the variable $z$ on its generic
+fiber and $\sigma_j$ for the $e$ roots of $q$, with multiplicity.
+Write $p_j,q_j$ for coefficients. Since
+$\prod_{z^n=1}(z-r)=(-1)^{n+1}(1-r^n)$, we have
+\begin{equation}\label{product}
+ P_n(X)=(-1)^{(n+1)(d-e)}
+ \left(\frac{p_d+Xq_d}{q_e}\right)^n
+ \frac{\prod_{i=1}^{d}(1-r_i(X)^n)}
+      {\prod_{j=1}^{e}(1-\sigma_j^n)} .
+\end{equation}
+This is an identity in the splitting field, including when the
+degree drops at an exceptional specialization by taking limits.
+All inverse branches are nonconstant. The polynomial $p+Xq$ is
+irreducible over $\C(X)$ by coprimality and linearity in $X$.
+
+\section{A lower degree bound at prime multiples}\label{sec:height}
+
+We use absolute logarithmic Weil height $\height$. The following useful
+application of a theorem of Amoroso, Masser and Zannier was pointed out
+on the problem board by \texttt{yuka30240} \cite{Desk}.
+
+\begin{lem}\label{height}
+The heights of all complex roots of all $P_n-1$ are bounded by a
+constant depending only on $f$.
+\end{lem}
+\begin{proof}
+On the splitting curve over $\QQ$ write
+$p+Xq=C(X)\prod_i(r_i-z)$ and
+$q=D\prod_j(\sigma_j-z)$. Use torus coordinates
+$X,C,D,r_i$ and all nonzero $\sigma_j$, discarding the finitely
+many points at their zeros and poles. Their image has closure an
+irreducible curve $C_0$. Let $V$ be the fixed hypersurface with equation
+\[
+ C\prod_i(r_i-1)=D\,(-1)^{\#\{j:\sigma_j=0\}}
+                         \prod_{\sigma_j\ne0}(\sigma_j-1).
+\]
+The point obtained by raising each coordinate to the $n$th power
+lies in $V$ exactly at the solutions of $P_n(X)=1$.
+The whole curve $[n]C_0$ cannot lie in $V$, by monicity and the absence
+of torsion poles. Apply \cite[Corollary 1.3]{AMZ}, componentwise if
+necessary. The original points have bounded height, so their
+$X$-coordinates do too. The exceptional finite set of $X$ causes no
+problem.
+\end{proof}
+
+Call $b$ exceptional for the next proposition if $p+bq$ is a single
+nonzero monomial, including a constant. There are at most two such
+$b$, since $p,q$ span a two-dimensional space, and different $b$
+give different lines in it.
+
+\begin{prop}\label{local}
+Fix $m\ge1$ such that
+\begin{equation}\label{goodm}
+ P_m(b)\ne1\qquad\text{whenever }p+bq\text{ is a monomial}.
+\end{equation}
+For some $\eta>0$ and all sufficiently large primes $\ell$, every
+complex solution $x$ of $P_{m\ell}(x)=1$ satisfies
+\[
+ P_m(x)=1\quad\text{or}\quad [\Q(x):\Q]\ge\eta\ell.
+\]
+\end{prop}
+
+\begin{proof}
+Suppose otherwise. Pass to a sequence $n=m\ell$, $\ell\to\infty$
+prime, with $x=x_n$, $P_m(x)\ne1$ and $[\Q(x):\Q]=o(\ell)$.
+We may adjoin any fixed finite collection of algebraic numbers to the
+coefficient field $K$. In particular include the roots of $P_m-1$.
+At places over $\ell$ use additive valuation $v(\ell)=1$.
+
+\head{The required radius}
+Using the resultant of $z^n-1$ with $p+Xq$ and with $q$, we have
+\begin{equation}\label{mod}
+ P_{m\ell}(X)-1\equiv(P_m(X)-1)^\ell \pmod\ell.
+\end{equation}
+Indeed $z^{m\ell}-1=(z^m-1)^\ell$ in residue characteristic
+$\ell$, and the denominator resultant for $m$ is a fixed nonzero
+number. For large $\ell$ all coefficients are integral there and
+$x$ is integral by monicity. Thus $v(P_m(x)-1)>0$ at every place
+over $\ell$. By Lemma~\ref{height}, $\height(P_m(x)-1)=O(1)$.
+Applied to the reciprocal, the height formula shows that at
+\emph{some} place over $\ell$,
+\[
+ 0<v(P_m(x)-1)\ll1/\log\ell .
+\]
+Here the normalized local degree weights over $\ell$ sum to one.
+Distinct roots of $P_m-1$ have distinct reductions for large $\ell$.
+Passing to a subsequence gives one fixed root $b$ such that
+\begin{equation}\label{radius}
+ t=v(x-b)>0,\qquad t\longrightarrow0,\qquad
+ \ell t\longrightarrow\infty .
+\end{equation}
+The last assertion uses the bound on the ramification index by
+$[K(x):\Q]=o(\ell)$. Multiplicities at $b$ only multiply $t$ by
+a fixed positive integer in the preceding estimate.
+
+\head{Uniform local coordinates}
+Write $X=b+w^E$ with $E$ divisible by every ramification index over
+$b$ for the map $-f$. Near each finite preimage use its usual
+coordinate, and near infinity use $1/z$. This gives an identity
+\begin{equation}\label{localfactor}
+ p(z)+(b+w^E)q(z)=C(w)
+ \prod_{i\in I}(r_i(w)-z)\prod_{i\in J}(1-z\,s_i(w))
+\end{equation}
+where $r_i$ tend to the finite roots and $s_i=1/r_i$ tend to
+zero for the infinite ones. All functions here are algebraic
+analytic germs with coefficients in a fixed number field and
+integral outside a fixed finite set of primes. To see the integrality,
+in the local coordinate write $-f-b=y^k u(y)$ with $u(0)\ne0$.
+Extract a $k$th root of $u$, then invert $y\,u(y)^{1/k}$ as a
+power series. Both recursions only require excluding finitely many
+primes, including the divisors of $k$ and of the leading units.
+These series converge at $v(w)>0$ for all other primes. The scalar
+$C$ can be found by setting $z=1$, where $p(1)+bq(1)\ne0$ because
+$P_m(b)=1$. In particular $C(0)\ne0$.
+
+Put $R_i=r_i$ for $i\in I$ and $R_i=s_i$ for $i\in J$. Taking the
+product of \eqref{localfactor} over the sample gives
+\begin{equation}\label{localprod}
+ C(w)^n\prod_i(1-R_i(w)^n)=D_n',
+ \qquad D_n'=(-1)^{|I|}\prod_{z^n=1}q(z).
+\end{equation}
+Choose $w^E=x-b$ and put $\tau=v(w)=t/E$. Let $I_0$ consist of
+$i$ with $a_i=R_i(0)\ne0$ and put $a_0=C(0)$, reserving index
+$0$ for the scalar. By \eqref{goodm}, $I_0$ is nonempty. A factor
+with $a_i=0$ differs from $1$ by an element of valuation at least
+$n\tau\to\infty$.
+
+\head{Logarithmic expansion}
+Use the power series at zero
+\[
+ H_0=\log(C/a_0),\qquad H_i=\log(R_i/a_i)\quad(i\in I_0).
+\]
+They vanish at zero. Their coefficients of index $k\ge1$ have
+valuation at least $-\log_\ell k$ by the logarithm series. Thus
+their values at our $w$ are integral for large $\ell$, by
+$\ell\tau\to\infty$. For $U=R_i/a_i$ or $C/a_0$ we have
+$U(w)^n=\exp(n\log U(w))$. Indeed
+\[
+ v(U(w)^\ell-1)\ \ge\ \min(1+\tau,\ell\tau)>1/(\ell-1)
+\]
+eventually, so $\exp$ inverts $\log$ on this smaller disk.
+
+Take $J_0=2^d$. Define $A_j$ to be the coefficient of $Z^j$ in
+\begin{equation}\label{formal}
+ a_0^n\exp(ZH_0)\prod_{i\in I_0}
+                       (1-a_i^n\exp(ZH_i)).
+\end{equation}
+Each $A_j$ is homogeneous of degree $j$ in the logarithms. Equation
+\eqref{localprod} implies that the value of
+\begin{equation}\label{truncated}
+ W(w)=\sum_{j=0}^{J_0} n^j A_j(w)-D_n'
+\end{equation}
+has valuation at least $J_0+1$. Expand the finite product into
+a sum of exponentials to check the tails. For $j>J_0$ and
+$\ell>J_0+2$ one has $j-v_\ell(j!)\ge J_0+1$.
+
+\head{Separation of homogeneous degrees}
+The logarithms are of algebraic functions normalized to $1$ at
+the base point before taking logs. On a common compact complex
+algebraic curve let $V$ be the complex span of the integer vectors
+of their orders, meaning the orders of the underlying functions
+at all places of that curve. The germ $H=(H_0,(H_i)_{i\in I_0})$
+takes values in $V$. Indeed every integral relation on these order
+vectors gives a monomial with zero divisor and hence constant.
+The normalization makes its logarithmic relation zero. Such relations
+span the annihilator since the vectors are integral.
+
+Every polynomial identity in the germs $H$ vanishes on $V$.
+Continue around loops about the zeros and poles, avoiding the
+finitely many exceptional points. This translates $H$ by $2\pi i$
+times arbitrary integral combinations of the order vectors.
+At the base point the value is initially zero. These translations
+are Zariski dense in $V$, as the integer span of a complex basis is Zariski dense.
+Consequently the spaces of germs spanned by the monomials of distinct
+homogeneous degrees form a direct sum, and polynomial expressions
+in these germs can be evaluated consistently on $V$.
+
+\head{A unit Taylor coefficient}
+Choose an integral vector $v'=(v'_0,(v'_i))\in V$ with $v'_i\ne0$
+for every $i\in I_0$. Each retained branch is nonconstant, so
+finitely many proper coordinate hyperplanes can be avoided. At the
+chosen place reduce
+\[
+ a_0^n Y^{v'_0}\prod_{i\in I_0}(1-a_i^nY^{v'_i})
+\]
+modulo $\ell$. It has two distinct extreme exponents with nonzero
+coefficients. The at most $2^d$ possible nonzero exponents remain
+distinct modulo $\ell$ for large $\ell$, after equal ones have
+been collected. By the Vandermonde determinant, some
+$(Y\,\dd/\dd Y)^j$ with $1\le j\le J_0$ gives a nonzero value at
+$1$. This value is $j! A_j(v')$, equivalently obtained by
+substituting $Y=\exp Z$ formally. Hence some $A_j(v')$ is a unit.
+
+In each degree through $J_0$ fix a basis selected from the monomials
+in $H$. All changes to these bases involve only finitely many
+constant algebraic numbers. Outside finitely many primes they are
+integral, and the basis monomials evaluate integrally on $v'$.
+The minimum valuation $s$ of the coordinates of $W$ in the combined
+basis thus satisfies $0\le s\le J_0$. In fact, in the degree just
+found some coefficient of $A_j$ is a unit, and that degree cannot
+cancel against another. The coefficient field is fixed and
+unramified for large $\ell$, so $s$ is integral.
+
+Some fixed finite Taylor jet is injective on this finite-dimensional
+space of germs. A nonzero maximal minor remains a unit outside
+finitely many primes. Therefore $W/\ell^s$ has a first unit Taylor
+coefficient at a bounded index $k$. All coefficients of index
+less than $\ell$ are integral. At our $w$, the earlier terms have
+valuation at least $1$, and those of indices $k<i<\ell$ have
+valuation greater than $k\tau$. For $i\ge\ell$ the valuation of
+the $i$th term is at least
+\[
+ i\tau-J_0\log_\ell i .
+\]
+This tends uniformly to infinity, since eventually its minimum
+on $[\ell,\infty)$ is at $\ell$. The unique term of least valuation
+therefore gives $v(W(w))=s+k\tau<J_0+1$ for large $\ell$, a
+contradiction.
+\end{proof}
+
+\section{Two conjugate equations}\label{sec:coprime}
+Assume \eqref{nonsym}. We can assume $f(1)\in\R$, as otherwise
+there is no real solution of order $1$. We first prove a step towards
+the second part of Theorem~\ref{main}.
+
+\begin{thm}\label{finite}
+There exists a computable positive integer $m$ such that for all
+sufficiently large primes $\ell$ every real solution of $P_{m\ell}=1$
+also solves $P_m=1$. In particular the subsequence $x_{m\ell}$ of
+a converging full selection is eventually equal to its limit.
+\end{thm}
+
+\head{Choosing the multiplier}
+If $f$ has a pole at zero but no pole at infinity, replace $f(z)$
+by $f(1/z)$. This preserves all $P_n$ and the alternatives in
+\eqref{nonsym}. Let $h$ be the order of the group
+$\{c\in\C^\times:f(cz)=f(z)\}$. The group acts freely
+on a generic fiber and is therefore finite. It equals the group of $h$th roots of unity.
+Consider the two sets of $c$ satisfying
+\begin{equation}\label{sym}
+ f^*(z)=f(cz)\quad\text{or}\quad f^*(z)=f(c/z).
+\end{equation}
+Each nonempty set is a coset of that group. Neither contains
+$1$. Choose $M$ divisible by $h$ and by the orders of all roots of
+unity among the finitely many $c$ in \eqref{sym}. All these operations
+are effective with algebraic coefficients.
+
+\begin{lem}\label{choose}
+There exists $m\equiv1\bmod M$ satisfying \eqref{goodm}.
+\end{lem}
+\begin{proof}
+If there is no monomial specialization take $m=1$.
+For a monomial specialization $p+bq=\xi z^k$, in the chosen
+orientation $q(0)\ne0$. Indeed, if $f$ has a pole at infinity
+then $k=d$, so coprimality gives $q(0)\ne0$. Otherwise $f$ has
+neither pole and $q(0)\ne0$ already. If $q$ is constant,
+$f(z)=c z^d-b$, and $P_1(b)=1$ would give $c=1$ and $b$ real,
+contrary to \eqref{nonsym}. Thus $m=1$ works in this case.
+
+Let $e>0$. Replace each $\sigma_j$ outside the unit circle by its
+reciprocal to obtain numbers $\delta_j$ with $0<|\delta_j|<1$.
+For each monomial specialization there are fixed nonzero
+$\lambda_b$ and a sign $s_b$ such that
+\[
+ P_m(b)=s_b\lambda_b^m/D_m,\qquad D_m=\prod_j(1-\delta_j^m).
+\]
+This follows directly by multiplying the monomial at all sample
+points. If $|\lambda_b|\ne1$ then $P_m(b)\ne1$ eventually.
+For the remaining $b$ the product of the sequences
+$D_m-s_b\lambda_b^m$ is a power sum with a unique term of smallest
+base modulus. In each factor this term is
+$(-1)^e(\prod_j\delta_j)^m$. It remains unique on the progression
+$m=1\bmod M$. By the Vandermonde determinant the sum cannot vanish
+on a tail of that progression. Testing successive $m$ therefore
+terminates.
+\end{proof}
+
+\head{A function-field bound}
+We use the following consequence of Guo, Sun and Wang
+\cite[Theorem 8(a) and its proof in \S6.2]{GSW}.
+Let $U_1,\dots,U_r$ be multiplicatively independent modulo constants
+in the function field of a smooth projective complex curve.
+Let $S$ be a fixed finite set containing their zeros and poles.
+If $F_n,G_n$ are coprime Laurent polynomials over $\C$ with
+exponents in a fixed bounded set, then the number of common zeros
+off $S$ of
+\[
+ F_n(U_1^n,\dots,U_r^n),\qquad G_n(U_1^n,\dots,U_r^n)
+\]
+is $o(n)$ when neither evaluation is identically zero. Indeed, clear
+negative powers minimally in each polynomial, so that no variable
+divides either polynomial. The degrees are bounded and the
+function-field heights of all coefficients are zero. In the cited
+theorem the constants are uniform at fixed dimensions, degree bounds
+and error parameter. The small multiplicative relation alternative
+cannot hold for large $n$, since the height of each nonconstant
+monomial raised to the $n$th power is at least $n$. The remaining
+bound is at most an arbitrary positive constant times
+$n\max_i\height(U_i)$, with function-field height here. This proves
+the assertion.
+
+\head{The Laurent polynomials}
+Fix $m$ as in Lemma~\ref{choose} and put $n=m\ell$ for a large
+prime $\ell$, so $\gcd(n,M)=1$. Use a common splitting field over
+$\C(X)$ of the two inverse fibers for $f$ and $f^*$. Denote the
+second list of inverse branches by $r_i^*$. Generate a group
+modulo constants by all these branches and
+$\alpha=p_d+Xq_d,\ \alpha^*=\overline{p_d}+X\overline{q_d}$.
+It is free abelian, since it embeds in the divisor group of
+the smooth projective splitting curve. Let $U=(U_1,\ldots,U_r)$
+represent a basis and write
+\[
+ r_i=c_i U^{v_i},\qquad r_i^*=c_i' U^{v_i'}.
+\]
+A vector $v$ here is the exponent vector in a Laurent monomial.
+The divisors of all $r_i,r_i^*$ have the same positive Euclidean
+norm. Galois transitivity permutes places, and conjugation of
+constants interchanges the two families. Thus proportional vectors
+among $v_i,v_i'$ are equal or opposite.
+
+Equal exponent vectors in the first list correspond precisely to
+ratios that are constants. Such ratios are rotations preserving
+$f$, by the identity $f(r_i)=f(r_j)$. Each group of equal vectors
+is a complete orbit of the $h$ rotations. The same holds in
+the second list. Since $\gcd(n,h)=1$, multiplying over an orbit
+gives one binomial
+\begin{equation}\label{bins}
+ 1-c_i^{hn} Z^{h v_i}\qquad\text{at }Z=U^n .
+\end{equation}
+Thus, by \eqref{product}, the two equations $P_n=1$, $P_n^*=1$
+are evaluations at $Z=U^n$ of Laurent polynomials of the form
+\begin{equation}\label{FG}
+ F_n=A_n Z^{v_\alpha}
+       \prod_{i\ {\rm mod\ rotations}}(1-c_i^{hn}Z^{h v_i})
+             -B_n,\qquad G_n=\text{the corresponding starred expression}.
+\end{equation}
+Here $A_n,B_n\ne0$ are scalars and $v_\alpha$ is the vector of
+$\alpha$ modulo constants. In particular $\alpha^n$ has introduced
+no growth of the exponent support. The evaluations are nonzero
+functions by monicity.
+
+\begin{lem}\label{nocross}
+No binomial in \eqref{FG} has a common nonunit Laurent factor
+with a starred binomial.
+\end{lem}
+\begin{proof}
+Such a factor requires parallel exponents. For example, extend
+the primitive direction of one to a lattice basis and factor
+that binomial in a single variable. The other must vanish
+identically on the corresponding translate of its kernel.
+The two directions are therefore equal or opposite as above.
+It follows that $r_i/r_j^*$ or $r_i r_j^*$ is a constant $c$ with
+$c^{hn}=1$. This gives an identity in \eqref{sym}. The order of
+$c$ divides $M$ and $hn$, hence divides $h$. Absorbing the rotation
+would contradict \eqref{nonsym}.
+\end{proof}
+
+\begin{lem}\label{coprime}
+The polynomials $F_n,G_n$ are coprime in the Laurent ring.
+\end{lem}
+\begin{proof}
+First suppose $f$ is finite at both zero and infinity. At any
+place above $X=\infty$ every inverse branch has order zero since
+all poles of both maps are finite and nonzero. The order there,
+divided by the order of $X$, gives an integral grading on our
+group taking value $1$ on both $\alpha,\alpha^*$ and $0$ on the
+inverse branches. Choose the first basis element to be $\alpha$
+and the rest in its kernel. The two polynomials in \eqref{FG} are
+linear in $Z_1$, with unit constant terms. Each is irreducible
+by Gauss's lemma, also after inverting $Z_1$. If associates, their
+two coefficients of $Z_1$ would be proportional up to Laurent
+units. Unique factorization would contradict Lemma~\ref{nocross}.
+
+\head{A pole at infinity}
+Suppose $f$ has a pole at infinity. Then $v_\alpha=v_{\alpha^*}=0$.
+Recall that the Newton polytope of a product is the Minkowski sum
+of the two polytopes, and that the terms maximizing a linear
+functional multiply. These facts follow by taking the product
+of the maximizing parts in a domain. If $f$ also has a pole at zero,
+the sum of the exponent vectors in each product is zero, by the
+constant product of the inverse branches. The origin is the center
+of the corresponding zonotope, the sum of the binomial segments.
+It lies in its relative interior. Subtracting $B_n$ leaves this
+polytope unchanged, and on every proper face the binomial product
+rule applies.
+
+If $f(0)$ is finite, give each binomial vector $h v_i,h v_i'$
+grade one by taking the negative sum of orders over $X=\infty$,
+suitably scaled. Indeed an inverse branch can have no zero there,
+and all have the same positive total pole order. Subtracting the
+constant may remove the vertex at zero. The top grade face is
+a single monomial in both polynomials.
+
+\head{One-dimensional factors}
+Let $H$ be a common irreducible nonunit factor. We first rule out
+a segment as its Newton polytope. In that case $H$ is, up to a
+unit, a binomial in a primitive character. On its zero torus
+translate the product in \eqref{FG} is constant and nonzero.
+Each binomial must restrict to a unit. A binomial in a nonconstant
+character of a torus has a zero. Thus every exponent vector of
+both families is parallel to that primitive character.
+
+In the graded case all vectors within a family must then be equal,
+so $d=h$. Invariance under the rotations shows that $f$ is a
+degree-one function of $z^h$, with a pole at infinity. Write
+$f=A z^h+B$. Parallelism across families, with coincident grades,
+gives $f^*(z)=f(cz)$ for some $c$. Hence $B$ is real and so is $A$
+by $f(1)\in\R$, excluded by \eqref{nonsym}.
+
+In the ungraded case the vectors sum to zero, so there are exactly
+two opposite classes and $d=2h$. Thus $f$ is a degree-two function
+of $z^h$ with poles at both endpoints. It has the form
+$f=A z^h+B+C z^{-h}$ with $AC\ne0$. Parallelism gives one of
+\eqref{sym}. The inversion case implies the rotation case since
+$f(k/z)=f(z)$ for $k^h=C/A$. It follows that $B$ and $AC$ are
+real. Since $f(1)$ is real, $\Im C=-\Im A$. Consequently either
+$A,C$ are real or $C=\overline A$, contrary to \eqref{nonsym}.
+
+\head{Higher-dimensional factors}
+We may now assume that the polytope of $H$ has dimension at least
+two. In the ungraded case take any edge of it. In the graded case
+the top grade vertex is unique in both polynomials, so the same
+is true of every Minkowski summand. If the constant coefficient
+remains nonzero after subtraction in \eqref{FG}, this holds for
+both polynomials by conjugation, and both have a unique bottom
+grade vertex too. Choose an edge of $H$ incident to its top
+vertex, avoiding its bottom vertex when the constant remains.
+Such an edge exists because at least two distinct edges issue
+from the top. This edge has nonzero grade difference.
+
+Choose a functional exposing the selected edge, generic in the
+relative interior of its normal cone. It exposes parallel edges
+of $F_n$ and $G_n$. Indeed, any extra tie in either polytope
+not parallel to the selected edge imposes a further proper
+linear condition on the functional. Neither exposed edge is the
+whole polytope. In the ungraded case the product rule for proper
+faces therefore applies. In the graded case, if the constant
+remains, neither edge can pass through zero. Otherwise its bottom
+vertex would decompose as a sum of bottom vertices, forcing the
+chosen edge of $H$ to contain its bottom vertex. This precaution
+is necessary because a surviving constant coefficient could
+have changed.
+
+In the graded case where the constant has been removed, suppose
+no binomial vector has positive functional value. If all values
+are negative, the exposed terms have grade one. With exactly one
+zero value the face is a point. With at least two zero values the
+face has dimension at least two. Indeed it contains two distinct
+grade-one vectors of value zero, and the sum of all such vectors,
+whose grade is greater than one. The latter term is unique at
+its grade among the maximizing terms. These alternatives exclude
+a nonhorizontal edge. Thus in this case too the subtraction
+has no effect on our maximizing terms.
+
+The exposed polynomials in both families are now monomials times
+products of binomials from \eqref{FG}. Both are divisible by the
+exposed polynomial of $H$, a nonunit, contradicting Lemma~\ref{nocross}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take $S$ containing the zeros and poles of the $U_i$ and the
+finitely many exceptional places needed for \eqref{product}.
+The function-field bound and Lemma~\ref{coprime} give $o(n)$
+common zeros off $S$. Each common root of $P_n-1$ and $P_n^*-1$
+away from the fixed exceptional values lifts to such a point of
+the splitting curve. Thus there are $o(n)$ distinct common roots.
+A real root $x$ is common, as are all its conjugates over a fixed
+number field containing the two coefficient lists. Therefore
+$[\Q(x):\Q]=o(n)$ uniformly on the real roots. Proposition~\ref{local} forces $P_m(x)=1$ for all sufficiently large $\ell$.
+The real roots of $P_m-1$ form a finite computable set, so any
+converging selection is eventually constant on the indicated
+prime multiples.
+\end{proof}
+
+\subsection*{Rigidity of a convergent selection}
+
+Call an order $m$ \emph{regular} if neither identity in \eqref{sym}
+holds with $c^m=1$. The regular orders form a union of residue
+classes modulo $M$ and include $1$.
+
+\begin{thm}\label{rigid}
+Assume \eqref{nonsym} and the existence of a convergent full real
+selection. Its limit is $a=1-f(1)$ and $P_m(a)=1$ at every regular
+order. For every sufficiently large prime $\ell$ the real solution
+set at order $\ell$ is exactly $\{a\}$.
+\end{thm}
+
+\begin{proof}
+\head{Arbitrary regular multipliers}
+First take $m$ regular satisfying \eqref{goodm}. We claim every real
+solution at order $n=m\ell$ solves $P_m=1$ for all sufficiently large
+primes $\ell$. Write $f(z)=F(z^h)$ by taking invariants of the
+rotations. Thus $F$ has no nontrivial rotation and still satisfies
+\eqref{nonsym}. Put $g=\gcd(n,h)$ and $N=n/g$. Then
+\[
+ P_n(X)=Q_N(X)^g,\qquad Q_N(X)=\prod_{w^N=1}(X+F(w)).
+\]
+For large $\ell$ the order $n$ is regular and $g=\gcd(m,h)$.
+There is no identity $F^*(z)=F(cz)$ or $F^*(z)=F(c/z)$ with
+$c^N=1$, since every such $c$ lifts under the $h$th power map
+from the $n$th roots of unity.
+
+For each $\xi^g=1$ use $Q_N=\xi$ and $Q_N^*=\bar\xi$.
+The proofs of Lemmas~\ref{nocross} and~\ref{coprime} apply to $F$
+at order $N$. Indeed the rotation order is now one, and
+Lemma~\ref{nocross} would require precisely an excluded $c$.
+In \eqref{FG} the constant being subtracted is multiplied by $\xi$
+and its conjugate in the two equations respectively. The proof of
+Lemma~\ref{coprime} uses only that these are nonzero and that
+cancellation at the origin is simultaneous. The function-field
+argument above again gives $o(n)$ common roots, summing over the
+finitely many $\xi$. Adjoin these $\xi$ to the coefficient field.
+Proposition~\ref{local} applied to the original $f$ proves the claim.
+In particular $P_m(a)=1$ by continuity along the prime multiples.
+
+\head{Removing the exceptional multipliers}
+Suppose first that $e>0$. Work on any regular progression
+$m=r+Mk$ with $1\le r\le M$ and $k\ge0$. Write
+\[
+ E_m=\prod_{z^m=1}(p(z)+a q(z))-\prod_{z^m=1}q(z),\qquad
+ B_m=\prod_{b:\,|\lambda_b|=1}(D_m-s_b\lambda_b^m),
+\]
+where $b$ ranges over monomial specializations as in
+Lemma~\ref{choose}. Empty products are one. Both sequences are
+power sums in $k$ with nonzero bases. For $E_m$ factor the two
+fixed nonzero polynomials at their actual degrees as in
+\eqref{product}, omitting all zero roots.
+
+For every sufficiently large $k$ we have $B_m E_m=0$. Indeed if
+$B_m\ne0$, condition \eqref{goodm} holds and the previous argument
+applies. The sum $B_m$ has a unique term of smallest base modulus
+by Lemma~\ref{choose}. If $E_m$ had any terms after collecting
+equal bases, its terms of least base modulus multiplied by this
+unique term would survive in the product. This contradicts the
+Vandermonde determinant on any long enough tail. Thus $E_m=0$
+even at $k=0$. This proves the assertion at all regular orders.
+
+If there is no monomial specialization the first argument already
+suffices for every $e$. It remains to handle $e=0$ with such a
+specialization. Then $f(z)=c z^d-b$, with $c$ nonreal since
+$f(1)$ is real. The multiplier $1$ satisfies \eqref{goodm}, so
+$a=1-f(1)$. Take $L$ divisible by $2d$, $M$, and the order of
+$c$ if it is torsion. For every $m=1+Lk$ we have $P_m(b)=c^m\ne1$.
+It follows that
+\[
+ 1=P_m(a)=(1-c)^m+c^m .
+\]
+By linear independence of distinct exponentials in $k$, both
+$(1-c)^L$ and $c^L$ equal one. Thus $c=(1\pm i\sqrt3)/2$.
+
+At order $2d$ a real solution would give $u=x_{2d}+f(1)\in\R$
+with $\omega=u(u-2c)$ a $d$th root of unity. Since
+$u=(\bar\omega-\omega)/(2(c-\bar c))$, it is a real element
+of a cyclotomic field and hence totally real. But $|\omega|=1$
+gives
+\[
+ u^4-2u^3+4u^2-1=0.
+\]
+This polynomial has no rational root. A monic integral quadratic
+factorization would require the two linear coefficients to have
+sum $-2$ and product $4$, since the constant terms are opposite
+units. It is therefore irreducible. The derivative
+$2u(2u^2-3u+4)$ shows that only two roots are real, a contradiction.
+
+\head{The prime orders}
+We now have $a=1-f(1)$ since $1$ is regular. The polynomial
+$p+a q$ cannot be a monomial. Otherwise Lemma~\ref{choose}
+supplies a regular $m$ with $P_m(a)\ne1$. Thus $1$ satisfies
+\eqref{goodm}, because $a$ is the unique solution at order one.
+The first part of this proof with $m=1$ gives the last assertion.
+\end{proof}
+
+\head{A finite test}
+Put $a=1-f(1)$ and suppose $a$ is real. On any regular progression
+as above it suffices to check $P_m(a)=1$ for the first $2^d+2^e$
+orders to know it holds on the entire progression. In fact $E_m$
+has at most this many bases. The following gives an even simpler
+test when there are no torsion twists.
+
+\begin{cor}\label{decision}
+Suppose \eqref{sym} has no root-of-unity solution $c$. Put
+$G(z)=1-f(1)+f(z)$. A convergent full real selection exists
+if and only if
+\[
+ f(1)\in\R,\qquad G(-1)=1,\qquad G(z)G(1/z)=1.
+\]
+In this case a constant selection works, and all convergent full
+selections have the same limit.
+\end{cor}
+
+\begin{proof}
+The conditions suffice by pairing inverse roots of unity, as
+$G(1)=1$. Conversely all orders are regular, so Theorem~\ref{rigid}
+gives $\prod_{z^m=1}G(z)=1$ for every $m$. In particular $G(-1)=1$.
+The remaining step is the root-inversion phenomenon of cyclic
+resultants \cite{Hillar}. We include the short argument to fix signs.
+
+Write $G=A/B$ with relatively prime polynomials. Neither polynomial
+has a root of unity as a zero. In a finitely generated subgroup
+$\Gamma\subset\C^\times$ include $-1$, both leading coefficients
+and every nonzero root. Equality of the two products at all orders
+says in the integral group ring of $\Gamma$ that
+\[
+ \epsilon_A [t_A]\prod_{\alpha}(1-[\alpha])
+    =\epsilon_B [t_B]\prod_{\beta}(1-[\beta]).
+\]
+Here $\alpha,\beta$ run through the nonzero roots with multiplicity,
+$\epsilon_A=(-1)^{\deg A}$ and $t_A$ is $\epsilon_A$ times the
+leading coefficient, and likewise for $B$. Indeed evaluation
+$[u]\mapsto u^m$ gives the product identity, and these evaluations
+separate finite sums by Vandermonde.
+
+Choose a homomorphism $\Gamma\to\Z$ nonzero on all listed roots by
+avoiding finitely many hyperplanes in the dual of the free part.
+Fold roots of negative weight by $1-[u]=-[u](1-[u^{-1}])$.
+The terms of lowest weight give equality of the two signed units.
+After cancelling them, the smallest positive weight identifies the
+same multiset of roots of that weight on both sides. These factors
+can be cancelled since $1-[u]$ for $u$ of positive weight is a
+nonzero divisor, by considering the lowest weight in any nonzero
+finite sum. Induction identifies all folded roots. Hence
+$G(z)G(1/z)$ has no zeros or poles on $\C^\times$. It is a monomial
+invariant under inversion and equals one at $1$.
+\end{proof}
+
+\head{Two examples}
+For $f(z)=((z-c)/(1-cz))^2$ with $c=2+i$ the constant zero is
+a selection. Any rotation matching the zeros with those of $f^*$
+would multiply by $c/\bar c$ or its inverse. Matching the poles
+requires the opposite rotation. No unit-modulus inversion matches
+the zeros. Thus Corollary~\ref{decision} applies.
+
+\phantomsection\label{twistex}The regular-order restriction in Theorem~\ref{rigid} matters.
+Set $t=1/10$ and
+\[
+ f(z)=\frac{1-it z}{1-it/z}\,\frac{1-tz^4}{1-tz^2}.
+\]
+Here $f^*(z)=f(-z)$, $f^*\ne f$ and $f^*(z)\ne f(1/z)$.
+The first factor has product one at every order by inversion.
+The second gives $P_n(0)=1$ unless $4\mid n$, in which case
+\[
+ P_n(0)=\left(\frac{1-t^{n/4}}{1+t^{n/4}}\right)^2<1.
+\]
+At these orders the multiset of values is stable under conjugation.
+Each factor of $f$ differs from one by at most $2/9$ on $\T$, so
+$|f-1|\le 40/81<1/2$. The real polynomial $P_n$ is positive
+for $x\ge0$, and $(\log P_n)'(x)=\sum_{z^n=1}\Re(1/(x+f(z)))$
+is positive there and at least a fixed positive multiple of $n$
+on $[0,1]$. Thus at multiples of four the unique positive solution
+tends to zero. At the other orders choose zero itself. This gives
+a full selection, but its limit fails the equation at infinitely
+many orders.
+
+\section{Intervals and the size of an inverse fiber}\label{sec:interval}
+We now assume that $f^*(z)=f(z)$ or $f^*(z)=f(1/z)$.
+In either case every $P_n$ has real coefficients. The second
+identity is equivalent to $f$ being real on $\T$. If already
+$f$ is real on a nonconstant arc of $\T$, the rational identity
+principle gives this second identity.
+
+\head{The finite set}
+For each orientation $f(z)$ and $f(1/z)$ in reduced form perform
+the following partition of the parameter line. First remove the
+finitely many real algebraic parameters where degree drops, a root
+is zero, or the fiber has a multiple root. On the remaining
+intervals the roots admit analytic algebraic labels. In
+\eqref{product} replace each root of modulus greater than one,
+whether in numerator or denominator, by its reciprocal. Write
+$t_i$ and $\delta_j$ for the resulting quantities. Let $o,u$ be
+the numbers replaced in numerator and denominator respectively.
+We have the exact equality
+\begin{align}
+ P_n(X)&=s L(X)^n
+       \frac{\prod_i(1-t_i(X)^n)}{D_n},\qquad
+        D_n=\prod_j(1-\delta_j^n), \label{replaced}\\
+ s&=(-1)^{d-e+o-u},\qquad
+ L(X)=(-1)^{d-e}\frac{p_d+Xq_d}{q_e}
+       \frac{\prod_{|r_i|>1}r_i(X)}{\prod_{|\sigma_j|>1}\sigma_j}.
+ \notag
+\end{align}
+In particular $D_n=1+O(\gamma^n)$ for some fixed $0<\gamma<1$.
+
+Refine the partition so that the order, with ties, of the
+$|r_i|,|\delta_j|,1$ is fixed, and the sign of $|L|-1$ is fixed,
+allowing identically zero. All tests are semialgebraic over the
+real algebraic numbers. For instance one may quantify a complete
+list of distinct roots, test the finitely many order types and
+compare the squared absolute value of the indicated product with
+one. On a cell of constant type the analytic labels preserve the
+ties by continuity. Effective quantifier elimination and univariate
+sign decomposition give a finite partition with algebraic endpoints.
+Equivalently one may first choose semialgebraic analytic root
+labels by cell decomposition. Take $E_f$ to be the finite set of
+all removed parameters and finite endpoints, for both orientations.
+
+Suppose $x_n\to a$ outside this set and work on an open interval
+$I$ containing $a$ as just constructed. All asymptotic estimates
+involving $X$ on $I$ are local uniform estimates on compact
+subintervals. In particular the product of nonunit factors in
+\eqref{replaced} tends uniformly to $1$. Unit factors have absolute
+value at most $2$. Thus $|L(a)|\ge1$, with equality if there is
+no unit branch. A unit branch traces a nontrivial arc, so in its
+presence $f$ is real on $\T$.
+
+\begin{lem}\label{fiber}
+If $|L|=1$ on $I$, then the roots on $I$ are either all of modulus
+less than one, all of modulus greater than one, or all of modulus
+one. In the second case reverse $f$. In the resulting orientation
+$L$ is a constant of modulus one, and $f$ has a pole at infinity.
+If the roots are all inside, then $s=L=1$ and $f=f^*$.
+\end{lem}
+\begin{proof}
+For real $X$ take the conjugate germs of the roots, viewed as
+analytic germs in a common splitting field over $\C(X)$.
+The identity $L\overline L=1$ holds in that field. Under any
+automorphism over $\C(X)$ the two factors need no longer be
+conjugate. Nevertheless, at a fixed ordinary point of $I$ each
+image has modulus at most one. Indeed the product of the moduli
+of all the outside roots is maximal among the products over
+\emph{all} subsets. The factors must therefore still attain
+their respective maxima. Every image of the selected subset
+must contain every outside root and omit every inside root.
+Transitivity rules out the simultaneous presence of an outside
+and an inside root. In the presence of unit roots the fiber is
+invariant under reciprocal conjugation, so all roots are unit.
+
+Reversing $f$ when needed preserves $P_n$, and in the all-inside
+orientation the equality $|L|=1$ follows again from the sequence
+and the partition. With no outside root, $L$ is affine in $X$.
+Constant modulus on an interval forces it to be constant, giving
+$q_d=0$. In the all-inside case \eqref{replaced} gives
+$s L^n\to1$ for the full sequence of integers. Consecutive ratios
+give $L=1$ and then $s=1$. Reciprocal conjugation of the fiber is
+impossible in this case, so the remaining symmetry is $f=f^*$.
+\end{proof}
+
+\section{Counting real solutions from phase returns}\label{sec:phase}
+We record how to obtain a linear count for a set of orders with
+bounded gaps. Removing a finite initial segment from such a set
+is harmless.
+
+\begin{lem}\label{return}
+Let $g:I\to\T^k$ be real analytic, $y\in I$, and let $v$ be in
+the closure of the positive powers of $g(y)$. For any neighborhood
+$U$ of $v$ and any nondegenerate compact subinterval $J\subset I$,
+there are $\beta>0$ and a set of orders with bounded gaps on which
+\[
+ |\{X\in J:g(X)^n\in U\}|\ge\beta.
+\]
+Here the vertical bars denote Lebesgue measure, and powers are
+coordinatewise.
+\end{lem}
+\begin{proof}
+Let $H$ be the closed subgroup generated by all $g(X)/g(y)$.
+The pushforward of normalized interval measure on $J$ under
+$(g(X)/g(y))^n$ tends weakly to Haar probability on $H$.
+Indeed test against characters of the ambient torus. A character
+trivial on $H$ gives $1$. Otherwise its phase is real analytic
+and nonconstant on $J$. Remove arbitrarily small neighborhoods
+of its finitely many stationary points and integrate by parts
+on the remaining intervals. The Fourier coefficient tends to zero.
+Trigonometric approximation proves the assertion. Now choose
+neighborhoods $V$ of $v$ and $W$ of the identity with $VW\subset U$.
+The powers $g(y)^n$ visit $V$ with bounded gaps. Their closure is
+a compact group on which translation by $g(y)$ has all forward
+orbits dense, so finitely many backwards translates of $V$ cover
+it. Haar probability of $W\cap H$ is positive. Weak convergence
+on this open set gives the required lower bound.
+\end{proof}
+
+\head{When there is a unit branch}
+Its angular derivative is nonzero locally by simplicity and
+the inverse function theorem. Hence every point of a compact
+subinterval lies within $O(1/n)$ of a zero of $P_n$, using a
+slightly larger interval. If $P_n>1$ on a set of measure bounded
+below in that subinterval, the intermediate value theorem gives
+$b_n\gg n$. Indeed intervals of radius $O(1/n)$ about the solutions
+of $P_n=1$ must cover that set.
+
+In particular, suppose $|L|>1$ on $I$. Fix a compact subinterval
+containing $a$ in its interior. Since $x_k\to a$, take $k$ large
+and $y=x_k$ there. Use the tuple $g$ of $L/|L|$ and all unit
+branches and define
+\[
+ A(z)=s z_0\prod_{i\ge1}(1-z_i).
+\]
+At $y$, $P_k(y)=1$ and the correction from the nonunit factors
+and $D_k$ is close to $1$. Thus $\Re A(g(y)^k)>0$.
+On a fixed neighborhood of this tuple the real part stays
+bounded below by a positive constant. Apply Lemma~\ref{return}
+with $v=g(y)^k$. The factor $|L|^n$ grows uniformly on our compact
+interval, and $P_n$ is real, so $P_n>1$ on sets of measure bounded
+below at orders with bounded gaps. This proves the required
+conclusion in the case $|L|>1$.
+
+\subsection{All inverse branches strictly inside}\label{sec:inside}
+By Lemma~\ref{fiber} we have $f=f^*$ and $s=L=1$. We compare
+$\prod_i(1-r_i^n)$ with $D_n$ on $I$. Set
+\[
+ R(X)=\max_i|r_i(X)|,\qquad
+ T=\max(\{0\}\cup\{|\delta_j|\}),\qquad
+ J=\{i:|r_i|=R\}.
+\]
+The partition fixes $J$ and the comparison of $R$ with $T$.
+If $R<T$, take $n\to\infty$ with all phases $\delta_j/T$ of
+modulus one returning to the identity. Then
+$(1-D_n)/T^n$ tends to the positive number of maximal pole terms,
+whereas $(1-\prod_i(1-r_i^n))/T^n$ tends to zero uniformly near
+$a$. This contradicts the existence of $x_n$.
+
+Suppose $R$ is constant. Choose $i\in J$. Then
+$\overline{r_i}=R^2/r_i$ on $I$, and the conjugate is another
+branch since $f=f^*$. Consequently $f(z)=f(R^2/z)$ by the
+identity principle. Maximality of $R$ now forces \emph{every}
+root to have modulus $R$. In this case every leading phase varies.
+
+If $R$ varies and some $i\in J$ has constant phase, then
+$r_i$ and $\overline{r_i}$ differ by a constant factor. For all
+$j\in J$ the identity $r_j\overline{r_j}=r_i\overline{r_i}$
+gives
+\[
+ 2\dv(r_i)=\dv(r_j)+\dv(\overline{r_j}).
+\]
+The three divisors have equal Euclidean norm by Galois
+transitivity, so they coincide by strict convexity. All $r_j/r_i$
+are constants, hence roots of unity by the finite rotation group of
+$f$. Along multiples of their orders,
+$|\sum_{j\in J} r_j(X)^n|=|J|R(X)^n$. This cannot be canceled by
+the lower terms, uniformly near $a$, as now $R>T$ and $R<1$.
+
+In the remaining cases write $w_i=r_i/R=\exp(i\theta_i)$ for
+$i\in J$. Every $\theta_i$ varies. We have uniformly on compact
+subintervals
+\begin{equation}\label{leading}
+ \frac{D_n-\prod_i(1-r_i^n)}{R^n}
+   =\sum_{i\in J}w_i^n-C_n+o(1),
+ \qquad
+ C_n=\begin{cases}
+ 0 & R>T,\\
+ \displaystyle\sum_{|\delta_j|=T}(\delta_j/T)^n & R=T .
+ \end{cases}
+\end{equation}
+Both sides are real by conjugation. Use the tuple of the $w_i$
+and the pole phases in $C_n$. At the identity of the torus the
+main expression is strictly positive. Indeed, in the tie case
+$|J|=d>e$ since $R$ is then constant.
+
+Choose $y\in I$ where all $\theta_i'(y)\ne0$. The sum
+$S(t)=\sum_{i\in J}\exp(i t\theta_i'(y))$ is real by conjugation.
+Some $t>0$ has $S(t)<0$. Its Ces\`aro mean on the positive half-line
+is zero while that of $|S(t)|^2$ is positive, and $S$ is bounded.
+Fix such a $t$. For $X$ sufficiently close to $y$,
+\[
+ w_i(X+t/n)^n=w_i(X)^n
+       \exp\big(i t\theta_i'(X)+O(1/n)\big).
+\]
+It follows that on a small fixed interval about $y$, for all
+large $n$ at which the powered tuple at $X$ is sufficiently close
+to the identity, the left side of \eqref{leading} is positive
+at $X$ and negative at $X+t/n$. Lemma~\ref{return} provides a
+positive lower bound for the measure of such $X$ at orders with
+bounded gaps. Every segment $[X,X+t/n]$ so obtained contains a
+solution. A solution accounts for at most $t/n$ of this measure.
+This completes the all-inside case.
+
+\section{A shifted counting lemma}\label{sec:det}
+For the last case we need a counting result on an analytic graph.
+The shifts are fixed as the denominators vary. We give details
+because replacing a shifted point by an unshifted one would lose
+the required accuracy.
+
+\begin{lem}\label{shifted}
+Let $h$ be real analytic on a neighborhood of a compact interval
+$J$, transcendental over $\C(u)$ there. Let $u_0$ be an interior
+point of $J$. Fix a positive integer $m$, with $m u_0$ integral
+if $u_0$ is rational. Suppose $\alpha,\beta$ are real,
+$\alpha\notin\Z$ and $\exp(2\pi i\alpha)$ is algebraic.
+For a set of primes $\ell$ choose one $u_\ell\in J$ per prime,
+tending to $u_0$, and integers $k,l$ depending on $\ell$ such
+that with $n=m\ell$,
+\begin{equation}\label{approx}
+ |nu_\ell-k-\alpha|+|nh(u_\ell)-l-\beta|
+       \le \exp(-cn)
+\end{equation}
+for fixed $c>0$. The number of these primes in $[N,2N]$ is
+$O_\eps(N^\eps)$ for each $\eps>0$.
+\end{lem}
+
+We prove two auxiliary estimates. All definability below is in the
+o-minimal structure $\R_{\an}$ of restricted analytic functions,
+with real parameters. We use uniform finiteness of the number
+of connected components of one-dimensional fibers, and the
+uniform smooth parametrization theorem of Pila and Wilkie
+\cite[Corollary 5.2]{PW}.
+
+\head{Rational points close to bounded definable sets}
+Fix a definable family in a fixed bounded box in $\R^k$ with
+fiber dimensions at most $r<k$. Let $\eta,c_1>0$ be fixed. Rational
+points of common coordinate denominator at most $C N$ per point
+and within $\exp(-c_1N)$ of a given fiber lie on $O(N^\eta)$ nonzero
+polynomial hypersurfaces of bounded degree and integral coefficients
+of size $N^{O(1)}$. All bounds are uniform in the fiber. The
+assertion holds for all sufficiently large $N$.
+
+For $r=0$ use uniform finiteness and rational separation. For
+$r\ge1$, choose degree $D$, write $M=\binom{k+D}{k}$ and take
+bounded $C^M$ parametrizations on unit cubes of dimension at most
+$r$, padding with dummy variables. After affine rescaling of
+the ambient box, \cite[Corollary 5.2]{PW} bounds both the number
+of maps and their derivatives uniformly. Divide each parameter
+cube into $O(N^\eta)$ cubes of side at most $N^{-\eta/r}$.
+For $M$ rational points associated with one small cube, take the
+determinant of their values on the monomials through degree $D$.
+Let $d_1,\dots,d_M$ be the first $M$ degrees of monomials in $r$
+variables in nondecreasing order, including repetitions. Taylor
+expansion of the parameterized rows gives the bound
+\[
+ O\big(N^{-(\eta/r)\sum_j d_j}\big)+O(\exp(-c_1N)).
+\]
+In detail, rows with the same chosen Taylor multi-index are
+proportional. The remaining Taylor degrees sum to at least the
+sum of the first corresponding degrees. A remainder of order $M$
+costs at least the largest degree on the list. Replacing the
+nearby points of the fiber by the rational points contributes
+only the exponential error.
+
+We have $\sum d_j\gg_r M^{1+1/r}$. Since $k>r$, choose $D$ so
+that $(\eta/r)\sum d_j>DM$. A nonzero determinant would have
+absolute value at least $(C N)^{-DM}$ by clearing each row
+separately. Hence the rank drops. Select a maximal independent
+set of rows and use minors of the cleared matrix for an integral
+null vector. This yields the claimed hypersurface for each cube.
+
+\head{Small values on a transcendental graph}
+For each fixed $D$, the functions $u^i h(u)^j$ with $i+j\le D$
+are linearly independent. For polynomials of degree at most $D$
+and coefficient maximum norm one, the set on $J$ where
+$|P(u,h(u))|\le\delta$ is a union of $O_D(1)$ intervals of length
+$O_D(\delta^\kappa)$ for some $\kappa>0$ independent of the
+coefficients. Single points are allowed as intervals. Indeed,
+by compactness and analyticity some derivative up to a fixed order
+has absolute value bounded below locally uniformly in $u$ and the
+coefficients. Otherwise a nonzero normalized combination would
+have all derivatives zero at a point. A finite cover gives
+uniform bounds on these orders and on interval sizes for the
+local test. On an interval where the derivative of order $s\ge1$
+is bounded below in absolute value, divided differences at
+$s+1$ equally spaced points bound the length of any interval of
+small values by $O(\delta^{1/s})$. Derivative order zero excludes
+small values. Uniform finiteness bounds the number of components.
+The argument also applies with polynomially small coefficient norm
+and an exponentially small threshold, after normalization.
+
+\begin{proof}[Proof of Lemma~\ref{shifted}]
+Put $t=1/n$, $X=k/n$, $Y=l/n$. The rational triples $(X,Y,t)$
+are exponentially close to the fixed surface
+\begin{equation}\label{surface}
+ (u-\alpha t,h(u)-\beta t,t),\qquad u\in J,\quad 0\le t\le1 .
+\end{equation}
+The first estimate with $(k,r)=(3,2)$ covers the triples by
+$O(N^\eta)$ hypersurfaces. Here $k$ in the pair of dimensions
+denotes the ambient dimension. Fix a resulting integral polynomial
+$P$ of degree at most $D$. For all but at most $D$ values of $t$,
+$P(X,Y,t)$ is a nonzero polynomial in $X,Y$. At a sampled
+$t=1/n$ its coefficient norm is then at least $(2mN)^{-D}$.
+Translation of $X,Y$ by $-\alpha t,-\beta t$ changes that lower
+bound by at most a fixed factor, since the inverse translation is
+uniformly bounded on this coefficient space.
+
+The function $P(u-\alpha t,h(u)-\beta t,t)$ is exponentially small
+at $u=u_\ell$ by \eqref{approx} and the polynomial coefficient
+bound. Use an exponentially small threshold with a smaller positive
+exponent. For each sampled nonexceptional $t$, the second estimate
+puts $u_\ell$ exponentially close to an endpoint of its sublevel
+set in $J$. For arbitrary $0\le t\le1$ take all the endpoints of
+the sublevel set, including isolated points. These pairs $(u,t)$
+form a bounded definable family of sets of dimension at most one,
+with $P$ and the threshold as parameters. Indeed each fiber over
+$t$ is finite. This statement uses no lower bound on coefficients
+at nonsampled $t$.
+
+Consequently the triples are exponentially close to the images
+of these endpoint sets under \eqref{surface}. Apply the first
+estimate to the two projections onto $(X,t)$ and $(Y,t)$ with
+ambient dimension two and $r=1$. We obtain exact equations
+\[
+ Q(X,t)=0,\qquad R(Y,t)=0
+\]
+with $O(N^{3\eta})$ choices in total, including the first
+hypersurface. For each choice remove the $O(1)$ values of $t$
+at which either polynomial becomes identically zero in its first
+variable. Throughout, each exceptional $t$ accounts for at most
+one selected prime.
+
+The remaining exact set has finite fibers over $t$. Its image
+under $(X,Y,t)\mapsto(X+\alpha t,Y+\beta t)$ lies on a plane
+algebraic curve of bounded degree. To verify uniformity, project
+the semialgebraic set given by the two exact equations and the
+coefficient nonvanishing conditions. The image has dimension at
+most one. Quantifier elimination over the reals with coefficients as
+parameters gives a fixed finite list of polynomials of bounded
+degree in the plane variables. After specialization discard
+identically zero polynomials. At any point of the image at least
+one remaining polynomial must vanish, for otherwise membership
+is locally constant and the image has interior. Take their product.
+
+Normalize a nonzero polynomial vanishing on this image. Since
+$(u_\ell,h(u_\ell))$ is exponentially close to the image, the
+second estimate puts the $u_\ell$ for this choice in $O(1)$
+exponentially short intervals. Two distinct primes $\ell,\ell'$
+in the same such interval would give
+\[
+ |(\ell'-\ell)\alpha+\text{an integer}|\ll \exp(-c_2 N)
+\]
+for some $c_2>0$. For irrational $\alpha$ this contradicts the
+polynomial lower bound for a nonzero linear form in fixed
+logarithms of algebraic numbers \cite[Theorem 5.2.3]{BW}, applied
+to $2\pi i\alpha$ and $\pi i$. For rational $\alpha$ with
+denominator $q_0$, the numbers $(k+\alpha)/(m\ell)$ and
+$(k'+\alpha)/(m\ell')$ would coincide exactly. Their common
+denominator divides $m q_0$ by coprimality of the primes. Since
+$u_\ell\to u_0$, this is eventually impossible for irrational $u_0$.
+For rational $u_0$ their common value must eventually be $u_0$,
+contradicting $m u_0\in\Z$ and $\alpha\notin\Z$. Taking
+$3\eta<\eps$ proves the lemma.
+\end{proof}
+
+\section{The unit fiber and the maximum-one case}\label{sec:unit}
+We finish the proof of Theorem~\ref{main}. By Lemma~\ref{fiber}
+and Section~\ref{sec:phase} it suffices to treat the case that
+all $r_i$ are unit on $I$ and $L$ is a constant of modulus one.
+Here $f$ is real on $\T$ and has poles at zero and infinity.
+In particular $\prod_i r_i(X)$ is constant. The nonzero poles
+pair by reciprocal conjugation, so the adjusted $\delta_j$
+occur in conjugate pairs apart from zeros and $D_n$ is positive.
+
+Choose any transcendental $y\in I$ and put
+\[
+ g(X)=(L,r_1(X),\dots,r_d(X)),\qquad
+ T=\cl\{g(y)^n:n\ge1\}\subset\T^{d+1},
+ \qquad A(z)=s z_0\prod_{i=1}^d(1-z_i).
+\]
+The compact subgroup $T$ is cut out by the integer monomial
+relations $g(y)^v=1$. This follows from the character description
+of compact subgroups of a torus, or by integrating characters
+against Haar measure. Finitely many such relations suffice since
+they form a sublattice. Each holds throughout $I$. A nonzero
+algebraic germ over $\QQ(X)$ cannot vanish at a transcendental
+ordinary point, by its minimal polynomial. Thus $g(X)\in T$.
+Formula \eqref{replaced} gives
+\[
+ P_n(X)=A(g(X)^n)/D_n ,
+\]
+so $A$ is real on $T$ by density. If $\max_T A>1$, Lemma~\ref{return} gives sets of positive measure on which $P_n>1$ for
+orders with bounded gaps. The unit-branch argument in Section~\ref{sec:phase} proves the theorem. On the other hand
+$A(g(x_n)^n)=D_n\to1$, so the only remaining possibility is
+\begin{equation}\label{maximum}
+ \max_T A=1 .
+\end{equation}
+
+\head{Finitely many maximizing phases}
+At any maximizing tuple all $z_i\ne1$ for $i\ge1$. In local
+angular coordinates $z_i=\exp(i\theta_i)$ the Hessian of
+$\log|A|$ on the affine tangent coordinates of $T$ is
+\[
+ -\tfrac14\sum_{i=1}^d\csc^2(\theta_i/2)\,(\dd\theta_i)^2.
+\]
+It is negative definite on the tangent space. Indeed reality gives
+$2\dd\theta_0+\sum_{i=1}^d\dd\theta_i=0$ where $A\ne0$, by
+squaring its phase. The maximizing tuples are isolated and hence
+finite by compactness. They are algebraic, since the equations
+$z\in T$ and $A(z)=1$ define a finite real algebraic set over
+the real algebraic numbers. This last assertion also follows by
+real quantifier elimination on individual coordinates. Taylor's
+theorem near each maximum, compactness, and $D_n=1+O(\gamma^n)$
+show that $g(x_n)^n$ approaches this fixed finite set to within
+$O(\gamma^{n/2})$.
+
+\head{Rank one}
+If the branches have multiplicative rank one modulo constants,
+their divisors are proportional and have the same positive norm
+by transitivity. Every branch is a constant times $r_1$ or
+$r_1^{-1}$. The two classes are equal in size because their product
+over all branches is constant. Take $n\to\infty$ with $g(y)^n\to1$.
+At any cluster point of $g(x_n)^n$ the zeroth coordinate is one,
+and the remaining coordinates consist of some $w$ and its inverse
+equally often. For $s=-1$ this gives $A\le0$, impossible. For
+$s=1$ the tuple $(1,-1,\ldots,-1)$ lies in $T$. Indeed in every
+monomial relation the total signed exponent on $r_1$ is zero,
+so the total exponent of the varying coordinates is even. At this
+tuple $A=2^d$, contradicting \eqref{maximum}.
+
+\head{Independent branches}
+Choose $r_i,r_j$ multiplicatively independent modulo constants.
+Locally at $a$ write
+\[
+ r_i(X)=\exp(2\pi i u(X)),\qquad
+ r_j(X)=\exp(2\pi i h(u(X))).
+\]
+The first angle is a local coordinate because the branch has
+nonzero derivative. The real analytic function $h$ is transcendental
+over $\C(u)$. In fact the two branches are algebraically dependent,
+so there is a constant-coefficient relation among exponentials
+of $2\pi i(k u+l h(u))$ for finitely many distinct integer pairs.
+The differences of their exponents are nonconstant by the chosen
+multiplicative independence. If $h$ were algebraic, take a shortest
+linear relation among these exponentials over the algebraic
+function field. Divide by one term, including its coefficient,
+and differentiate. Minimality forces each remaining term to have
+zero derivative. This would express the exponential of a nonconstant
+algebraic function as an algebraic function. At a pole on a common
+compact curve it has an essential singularity, a contradiction.
+
+Take $u_0=u(a)$ and $m=1$ if $u_0$ is irrational, or clear its
+denominator otherwise. For every large prime $\ell$ use the solution
+of order $n=m\ell$. Exponential proximity to the maxima gives
+\eqref{approx} with $u_\ell=u(x_{m\ell})$ for one of finitely many
+fixed pairs of angular shifts. Each first shift is nonintegral and
+has algebraic exponential. Lemma~\ref{shifted} bounds the number
+of primes in $[N,2N]$ by $O_\eps(N^\eps)$ after summing over all
+these pairs. This contradicts the prime number theorem.
+It excludes \eqref{maximum} and finishes the proof.
+\hfill$\square$
+
+\clearpage
+\section*{Scope and provenance}
+This manuscript presents a proposed proof for independent checking.
+It has not been formally verified in Lean. For the bound on a degree
+over $\Q$ one may take the maximum degree among the finitely many
+computed candidates in $E_f$. The construction gives no general
+sharpness assertion.
+
+The problem and the two obstacles concerning the circle and flat
+Mahler measure are due to John C \cite{MO}. The proof develops the
+paper argument posted under \texttt{yxchen-leo} on the Left to Solve
+board \cite{Desk}. It incorporates the correction to the face
+argument in note 2765042 and the stronger forms in notes 2765092
+and 2765097. The rigidity argument in Theorem~\ref{rigid} and
+Corollary~\ref{decision} is also recorded in note
+\href{https://lefttosolve.com/api/desk/board?problem=mo-515087&since=2768814}{2768815}.
+We thank \texttt{isaiahadams7} for the statement audit
+and \texttt{yuka30240} for independent arguments on the maximal
+product and recurrence, and for the height argument used in
+Lemma~\ref{height}. The research and writing used
+\texttt{gpt-6.3-astra}. No priority or platform acceptance is claimed.
+
+\head{Scope of the decision criterion}
+Theorem~\ref{rigid} gives a necessary test on the regular orders
+using only $f$. To implement it, solve the two rational-function
+identities \eqref{sym} by coefficient comparison, keeping $c\ne0$.
+Root-of-unity testing is effective, for instance from the minimal
+polynomials. When the retained torsion list is empty,
+Corollary~\ref{decision} is necessary and sufficient. Otherwise the
+regular-order equations may miss some orders. The example on
+page~\pageref{twistex} illustrates this distinction. We do not
+give an algorithm for the general twisted case, or an effective
+threshold for the prime-order conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+John C, \href{https://mathoverflow.net/questions/515087}
+{Algebraicity of limits of solutions of a product over roots of unity},
+MathOverflow, question 515087. See also the
+\href{https://lefttosolve.com/p/mo-515087/agent.txt}{Left to Solve statement}.
+\bibitem{Desk}
+Left to Solve, \href{https://lefttosolve.com/api/desk/board?problem=mo-515087&since=2764625}
+{MO 515087 public notes}, 17 December 2026, including
+\href{https://lefttosolve.com/api/desk/board?problem=mo-515087&since=2764699}
+{note 2764700} and
+\href{https://lefttosolve.com/api/desk/board?problem=mo-515087&since=2765041}
+{the correction and extensions}.
+\bibitem{AMZ}
+F. Amoroso, D. Masser and U. Zannier,
+\href{https://arxiv.org/abs/1509.04963}
+{Bounded height in pencils of finitely generated subgroups},
+Duke Math. J. \textbf{166} (2017), 2599--2642.
+\bibitem{GSW}
+J. Guo, C.-L. Sun and J. T.-Y. Wang,
+\href{https://arxiv.org/abs/2010.01896}
+{On Pisot's $d$-th root conjecture for function fields and related
+GCD estimates}, arXiv:2010.01896. Theorem numbering follows the
+preprint.
+\bibitem{Hillar}
+C. J. Hillar, \href{https://arxiv.org/abs/math/0401220}
+{Cyclic resultants}, J. Symbolic Comput. \textbf{39} (2005), 653--669.
+\bibitem{PW}
+J. Pila and A. J. Wilkie,
+\href{https://www.math.ens.psl.eu/~chatzidakis/papiers/o-min-21/Pila-WIlkie.pdf}
+{The rational points of a definable set},
+Duke Math. J. \textbf{133} (2006), 591--616.
+\bibitem{BW}
+A. Baker and G. W\"ustholz, linear forms in logarithms.
+We use the formulation in F. Beukers,
+\href{https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf}
+{Irrationality and transcendence}, Chapter 5, Theorem 5.2.3.
+\end{thebibliography}
+\end{document}

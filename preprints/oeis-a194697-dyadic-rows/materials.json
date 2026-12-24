@@ -1,0 +1,102 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A194697 and the exact length of a dyadic row",
+      "bytes": 4936,
+      "sha256": "e041052897081c9eeeeba273de018830457f3f10fb7c9b4daa32874c8f670096"
+    },
+    {
+      "file": "02.md",
+      "title": "The two hypotheses proposed for A194697",
+      "bytes": 3128,
+      "sha256": "181fa958841921c0fb622fe48f61485c26cea6443d98ef7ad0acf70688e54c44"
+    }
+  ],
+  "index": "7eb9724325ec4552d88a64a0a31fb9efd7012ac6d80baeb91a4eec2550c67536",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "e443b08af824a75eca6e187e60b96e6a1c2a75d1d0abb4400afe01174e898b40",
+    "lean": 38,
+    "module_headers": 0,
+    "bytes": 1066689,
+    "imports": [
+      "OMAReductions.R_oeis_a194443_R2",
+      "OMAReductions.R_oeis_a194443_R2_H2_R1",
+      "OMAReductions.R_oeis_a194443_R2_H2_R1_H1_R1",
+      "OMAReductions.R_oeis_a194443_R2_H2_R1_H1_R1_H1_R1",
+      "OMAReductions.R_oeis_a194443_R2_H2_R1_H1_R1_H1_R1_H1_R1",
+      "OMAReductions.R_oeis_a194443_R2_H2_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+      "OMAReductions.R_oeis_a194697_R1",
+      "OMAStatements.S_oeis_a194697"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "DoyeonKim3604",
+      "yxchen-leo"
+    ],
+    "files": {
+      "ATTRIBUTION.txt": "966a9bad963a7819a9e3e7c9f259f8b6b2f2c2835f830fed24eb721860e3c389",
+      "INDEX.txt": "5de0a82ca8705fad024e7719990af6ef27befbcad154e9d04b69638eb96bdbfb",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "formal-H2/proofs/oeis-a194697.R1.H2.lean": "013e9a2b8113bd4762deb9e2f60513fc8887dd0b7bad1580b56cd737ab532d56",
+      "inputs/DyadicImport.lean": "0954e6c83f1fd539bbaa18999ef188513a8527b657f5caa6927fa94081b67fdb",
+      "inputs/DyadicProof1.lean": "b6893cfb04a456bdb21446d6792c54265f2dbd1c5419518afe6131958b58f9d5",
+      "inputs/DyadicProof10.lean": "b570579db2f9a7d36d7b77ed3db237f7491b2880b33afe025f3e63542d288434",
+      "inputs/DyadicProof11.lean": "ce3beb1c66054aaabc095c6f8e4398aa920f994e12ed089be9a24f236c0de12e",
+      "inputs/DyadicProof12.lean": "7549c5f0180723d994f88c24e20ecc7c57cb9da56b681588ac9e3bc1346fc129",
+      "inputs/DyadicProof2.lean": "f8204ffc9f95ad8137cce9c50b267407c1321e3e5d33ca0f3483614261c7489e",
+      "inputs/DyadicProof3.lean": "acb19151e33e516bc8e3f0e9f53a0833ccb000443a38ab556a9cdf818e9cd46b",
+      "inputs/DyadicProof4.lean": "95fb5fcb10586156e164e132b11b31b395248a53437879ca74d5007a60b3b071",
+      "inputs/DyadicProof5.lean": "830f0462b967748738de693918579a4e3bd6f981cf50e0387d0d22cfd11ba245",
+      "inputs/DyadicProof6.lean": "fab670830ae41e1415aa292be1486c60f33b684813d8548ca6a456ed1200b179",
+      "inputs/DyadicProof7.lean": "accca505ca8472a65c482a6b43e3a93e7947596925158236fb61b06e22bb79c4",
+      "inputs/DyadicProof8.lean": "71b2f5a25d6e151a4837963feecbad1b5fb01bbd01dac529911998b963ac1ad4",
+      "inputs/DyadicProof9.lean": "2b76f6e0fcd7cad816d06c7861f27db98a0c28d7623a090daa27823c77460129",
+      "lean/CornerCharts.lean": "af0dc2c627ee91beb6fccbc351251a213a5f2073b97a5efeca24c19fbd0a537b",
+      "lean/CornerCrest.lean": "3df1017ec0cfe49fbb40e8ecc961ce7aa45f3f0084aefbb006a8cf03106c9321",
+      "lean/CornerGeometry.lean": "81f0670017875eca6ad2826749c06dc1b09b4ce122e27642064b03fbf7affead",
+      "lean/CornerIndependence.lean": "455dbddd52e6878c084fe84baab2906af5f3c8f2c5076d6d3a42dcd7aa8adbb9",
+      "lean/CornerLoss.lean": "b185d07480ecc805cf5ae6a80326cf9b2e257b25bf3825615a6795a25848ccf6",
+      "lean/CornerOverlap.lean": "f563fff6848009d1951c247a1cf422a7ce94e678570ce8386c7a76fc0aa495da",
+      "lean/CornerParity.lean": "2e5b42dc222de2ca824ff335f52d4feff7ba7fd5f46f7e45976761ec19769be9",
+      "lean/CornerShell.lean": "6616bcd016b972eaf5f901db6f4341ec681c3a95e8ba4b5119ccc749c885991b",
+      "lean/CornerSpeed.lean": "7640dfc09082b297ecaec9304e705b3e2fd3309f0e237c69fdeca212025b4de1",
+      "lean/CornerTransfer.lean": "7d8eb22064712872b79c39916611ae2401aab3abe1cd0fbd970b7d292f18438d",
+      "lean/CornerWall.lean": "eeb66287099141db93734c8b498860a250db00451c45dc7566c01c450efd7084",
+      "lean/DyadicBridge.lean": "cb716e4e94637b92b59d31e90dc3e89130235273e22db9256e48b963f73349ce",
+      "lean/DyadicMaximum.lean": "2dbeeb8ec16f7b09a1ea0bc1cfce54be798a29c87f6b6dd70aee0c74d4e1e4ed",
+      "lean/DyadicWindow.lean": "b3ae6231e024020d7711840c7024236df2d6bcb72dd36886078beb2617769b21",
+      "lean/NarrowFace.lean": "e0f112ca74c977ae07deefe72bf1138c49f97e8fbefcc1f772edab5cdecf4f59",
+      "lean/NarrowLimit.lean": "ee4442f83ab2880b861e83731c60ded72ed7fdffacbb73eed980c8ac9f9cb072",
+      "lean/NarrowPascal.lean": "034f03f0140f3ba0d2bd925fd53e0fb77adc2788247e3fd568ac9a9192bc24d7",
+      "lean/NarrowTop.lean": "cb0210e319c4975d384efe48d33a8e56a07da154e8bca1635ba48bccfb657ddf",
+      "lean/Resolution.lean": "cf6d97521d9d6ab7bc0f8f4a1f3c513a5cdd8569d523ef0ad88f294339617375",
+      "lean/SmallRows.lean": "1b72f911ef6c8a8eb81a62754e9668673f29fe4f6dc32787c5a6eb9f6ca74a9c",
+      "lean/StairWitness.lean": "2bde86bea66963124b57bab67bc5fe4f3335aa7e506e00e74e1599b263be6a2c",
+      "proposal-327004/DyadicTopTwo.lean": "1e4641f5f7ce89ff7b061db70877ef04a9509908ebb3786513f723470b59fe49",
+      "proposal-327004/DyadicTraps.lean": "f3eada6239829efb7def4c6bd52a2f575d044d6d6d3131e8f743c6ec2f4b918d",
+      "proposal-327004/ProposalCheck.lean": "d4bac9dab7dae7b031a1753090ef08662993c5197f3328ef7b806892c065150c"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/breach.py": "4355e84bc229157dc349e07644168732dd6dce3a69fdcae9399274e417cd1ec2",
+      "checks/chambers.py": "07a6dd09047a4d070f5da92070d4090f9fe58b8e8f5d71d7b796d7fd4e6a187a",
+      "checks/contact.py": "65ae5b81853bfe3d494f785618952795677dcc048590a72508681abb2ed1856f",
+      "checks/evolution.py": "fc811a60a174f59b7c63334367e08ebff2172608871d007534a27b8b0e0aa269",
+      "checks/tensor.py": "5a019f402e2b0490f93047f00fa7c93b83d7057988ac70ae57c9617ff427fee8",
+      "checks/verify_counts.py": "66a36ee6bbef0e780507f73996bc22555be6f73630c3f27463e375d89cf9cb18",
+      "proposal-327004/verify.py": "c4547d406f684039d72a55db2bccb847b4273de29272e1b22f1f6d7f6f362f2d",
+      "checks/breach.json": "cebcd33590febab2d9c9e53f44f146e25fabde62d09aac1eee003ab9a49af3c1",
+      "checks/counts.json": "79e9dfa19f4725f3189e88478aef045e9159c619bc91b1cab7da9483d10bb9ec",
+      "checks/prefixes.json": "77d366ed0e6b6344a1e746f238631fd422f689d2a0ff3efb32fde845e0431cdd",
+      "checks/tensor.json": "b976fbf27513a3e0747e36410570d38026bac383c10be25082b9b6a0849f7154"
+    },
+    "packed": {}
+  },
+  "guide": "1b0ed08456fbee5a975640ac5dc0460e8aff9450e0dfe68595019b7456925232"
+}

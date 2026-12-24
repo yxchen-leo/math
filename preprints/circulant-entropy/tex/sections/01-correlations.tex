@@ -1,0 +1,123 @@
+\section{Consecutive correlations}\label{s:intro}
+
+How much information does a short list of consecutive inner products retain when the rows of the measurement matrix are all translates of one row?
+The bits within the first row are independent, but every subsequent
+row is determined by that first row. Knowing the binomial distribution
+of each inner product gives little information about their joint entropy.
+The question was posed on MathOverflow in 2014 \cite{MO}.
+A problem in online computation asks for a single binary Toeplitz
+matrix with high output entropy \cite{CJS}. We answer both questions by
+bounding the entropy conditional on one of the two inputs.
+
+Let $n\ge2$ be an integer. Let $X=(X_j)_{j\in\Z/n\Z}$ and
+$V=(V_j)_{j\in\Z/n\Z}$ be independent and uniform on $\{0,1\}^n$.
+For an integer $s\ge1$ write
+\begin{equation}\label{e:out}
+ Y_s=Y_s(X,V)=\left(\sum_{j=0}^{n-1}X_j V_{j+i}\right)_{0\le i<s}.
+\end{equation}
+Each entry is an integer. Equivalently $Y_s=M_s(X)V$ with $M_s(X)_{ij}=X_{j-i}$, using ordinary real matrix multiplication. Subscripts on the strings are read modulo $n$. In particular the definition permits repeated rows when $s>n$.
+
+We write $\log$ for the natural logarithm and $H$ for Shannon entropy in bits.
+Thus $H(Z)=-\sum_z p_z\lgx p_z$ for $p_z=\pr(Z=z)$, with $0\lgx 0=0$.
+We use $H(Z\mid V)$ for the average over $v$ of the entropy of $Z$ given $V=v$.
+The two row thresholds we use are
+\[
+ s_0(n)=\left\lfloor\frac{10n}{\log n}\right\rfloor,\qquad
+ s_1(n)=\left\lfloor\frac{15n}{2\log n}\right\rfloor.
+\]
+
+Our first result gives the same lower bound under either conditioning.
+
+\begin{theorem}\label{t:main}
+For $n\ge2$ and $s\ge s_0(n)$,
+\begin{equation}\label{e:main}
+ H(Y_s)\ \ge\ H(Y_s\mid V)=H(Y_s\mid X)\ \ge\ n/10 .
+\end{equation}
+For $\log n>250$, the same assertions hold for every $s\ge s_1(n)$.
+\end{theorem}
+
+In \cite{MO} the matrix consists of the first $s=s_0(n)$ rows of
+the circulant with first row $X$, and $s<n$ is required. The
+conjecture asks for $H(Y_s)\ge n/10$ for all sufficiently large $n$.
+Since $s_0(n)<n$ if and only if $\log n>10$, the first part of
+Theorem~\ref{t:main} applies throughout the original range
+$n\ge22027$. For smaller $n$ the prescribed prefix can contain a full period or more.
+The order of the row count is necessary for a linear bound, since
+each coordinate takes at most $n+1$ values and
+$H(Y_s)\le s\lgx(n+1)$. In particular,
+$H(Y_s)\ge n/10$ forces $s\ge n/(10\lgx(n+1))$.
+This argument uses no independence between rows.
+
+The order $n/\log n$ is also familiar from the classical problem of detecting an unknown subset by counting its intersections with prescribed sets. In matrix language, for unrestricted binary rows one can even make the map on the binary cube injective with $(2+o(1))n/\lgx n$ rows \cite[Theorem~3, p.~47]{CM}. That construction allows the sets to be chosen separately. Here all the sets are consecutive translates of a single random set, and the conclusion concerns average conditional entropy.
+
+A matrix is Toeplitz if its entries agree along each diagonal of
+fixed column index minus row index. Clifford, Jalsenius and Sach
+\cite[Conjecture~1, p.~16]{CJS} ask whether there are constants
+$0<\alpha,\gamma\le1$ such that for every integer height $h\ge1$ there is a
+binary Toeplitz matrix of width $\alpha h\lgx h$ with output entropy
+at least $\gamma h\lgx h$ on a uniform binary input.
+We round the width down, in accordance with the integer convention
+in \cite[p.~6]{CJS}.
+\begin{theorem}\label{t:toe}
+For every integer $h\ge2$, set $n=\lfloor h\lgx h\rfloor$.
+There exists a binary Toeplitz matrix $M$ of size $h$ by $n$ such that, for $V$ uniform on $\{0,1\}^n$,
+\[
+ H(MV)\ge n/150\ge h\lgx h/300.
+\]
+In fact the first inequality holds on average over $M=M_h(X)$.
+\end{theorem}
+
+Thus we may take $\alpha=1$ and $\gamma=1/300$. The lower bound
+on $H(Y_s\mid X)$ in Theorem~\ref{t:main} lets us fix a first row.
+A large value of $H(Y_s)$ alone would allow the variation of that
+row to account for the entropy.
+
+\subsection{From collisions to conditional entropy}
+Let $X'$ be an independent copy of $X$, also independent of $V$, and put
+\[
+ \cc_s=\pr\{Y_s(X,V)=Y_s(X',V)\}.
+\]
+The use of the same $V$ in the two products is essential. If $p_v(y)=\pr(Y_s=y\mid V=v)$ then $\cc_s=\E p_V(Y_s)$, and Jensen's inequality gives
+\begin{equation}\label{e:jensen}
+ H(Y_s\mid V)=\E[-\lgx p_V(Y_s)]\ge-\lgx\cc_s .
+\end{equation}
+Writing $\check x_j=x_{-j}$, we have
+$Y_s(x,v)=Y_s(\check v,\check x)$. This proves the equality in \eqref{e:main}. Conditioning cannot increase entropy, and appending coordinates cannot decrease it, also conditionally.
+
+For the large range we prove
+\begin{equation}\label{e:target}
+ \cc_s\le 2^{-n/10}\exp(-n/20000)
+ \qquad(\log n>250,\ s\ge s_1(n)).
+\end{equation}
+Our projection replaces the first $22m$ correlations by $m$
+integer linear combinations, with $m$ a power of two of order
+$n/\log n$. Fourier inversion then gives an integral over the
+$m$-dimensional torus. We select $\fl{n/(24m)}$ disjoint groups
+of input bits. At each frequency $y$, averaging over each group
+gives exponential decay in $m$ unless a lattice depending on $y$
+has large Gaussian mass. The same exceptional set works for every group.
+
+This lattice is invariant under a simultaneous signed cyclic shift.
+At each exceptional frequency we find a nonzero invariant subspace on which the lattice has
+covolume less than one. After a change of coordinates the corresponding
+rational span is a nonzero proper subspace of a two-dimensional
+space over a cyclotomic field, hence a line over that field.
+Grouping the slopes by denominator ideal gives the bound
+$(\ee^{18}/\sqrt m)^m$ on the exceptional volume.
+
+\noindent\textbf{Organization.}
+Section~\ref{s:finite} treats the two finite ranges.
+Section~\ref{s:projection} reduces the remaining collision estimate
+to a volume bound. In Sections~\ref{s:reverse} and~\ref{s:exception}
+we use the shift symmetry to obtain this bound.
+Section~\ref{s:finish} completes the proof of Theorem~\ref{t:main}.
+In Section~\ref{s:application} we deduce Theorem~\ref{t:toe} and
+apply it to online convolution. Section~\ref{s:code} describes exact
+examples and the scope of the Lean proofs.
+
+\noindent\textbf{Conventions and notation.}
+Row and column indices start at zero. A string subscript is taken
+modulo the length of the string. Probabilities on finite input cubes
+are uniform unless otherwise indicated. We use $\log$ and $\lgx$
+for natural and binary logarithms, respectively. On a real coefficient
+space we use the Euclidean norm and Lebesgue measure.

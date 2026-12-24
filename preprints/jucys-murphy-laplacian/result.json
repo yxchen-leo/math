@@ -1,0 +1,21 @@
+{
+  "slug": "jucys-murphy-laplacian",
+  "title": "Smith form versus a Laplacian eigenfunction",
+  "short_title": "Smith form versus a Laplacian eigenfunction",
+  "area": "Algebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Literature comparison",
+  "scope": "partial",
+  "summary": "Checking the transposition neighbours and the Laplacian eigenvalue 2n of the sign function explains why the stated problem does not determine the Smith normal form.",
+  "summary_zh": "核对换位邻点和符号函数的拉普拉斯特征值 2n，说明为何这一题面没有确定 Smith 标准形。",
+  "coverage": "区分原帖、已有回答及较弱的形式题面。没有逐项重算已有反例族。",
+  "references": {
+    "problem": "MO 484782"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/jucys-murphy-laplacian/notes/01.md",
+    "materials": "preprints/jucys-murphy-laplacian/materials.json"
+  }
+}

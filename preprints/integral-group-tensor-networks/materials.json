@@ -1,0 +1,139 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "群码、环与张量网络",
+      "bytes": 3715,
+      "sha256": "0119fb3376c493179c3a675a718ef1cbab0e4806ab73aab4842a422810a3605c"
+    },
+    {
+      "file": "02.md",
+      "title": "二元校验张量的切片上界",
+      "bytes": 1970,
+      "sha256": "2d8e3b00dda7ee4560dbfdc6d68a5cdd9cfd2b87fdbc468b8f4926533c30f82a"
+    },
+    {
+      "file": "03.md",
+      "title": "交换环上的矩阵提取",
+      "bytes": 1525,
+      "sha256": "2b28c89cc1ffc6233c273f679af9959fee492ab504128fdd22fafc11c3800705"
+    },
+    {
+      "file": "04.md",
+      "title": "提升定理的有限长度部分",
+      "bytes": 2020,
+      "sha256": "75aeaf896a3382a56430797965f0fe9defc04cfb5340a7bbe7981f6c988af7c8"
+    },
+    {
+      "file": "05.md",
+      "title": "模整数张量网络中的有限群码对偶",
+      "bytes": 7959,
+      "sha256": "577806a20477cf90a364fe404acf153ab4896d2bcd7664aa68df48dd107b8f87"
+    },
+    {
+      "file": "06.md",
+      "title": "四点上的公共群位移与算术谱下界",
+      "bytes": 5933,
+      "sha256": "dc49a060f62faba8dfa3c9489c5bf1e32e715e9507885ddee7f448b29066e8d1"
+    },
+    {
+      "file": "07.md",
+      "title": "有限关系的树网络实现与实系数高度",
+      "bytes": 9773,
+      "sha256": "667190662d55213eb236fed41e0bc2abfa151aec3cbf30f1b3dc587646be9863"
+    },
+    {
+      "file": "08.md",
+      "title": "复合模数下有限阿贝尔群校验张量能提取多大的共享标签",
+      "bytes": 8840,
+      "sha256": "5cde590aa26bb4c53e2dba2bd9924f4966e7a393ea07a0a5918db476a234db4d"
+    },
+    {
+      "file": "09.md",
+      "title": "从剩余域到有限交换环的渐近张量次秩",
+      "bytes": 8917,
+      "sha256": "f8c1cf78d0e9eb48398cc8c9c9e9edfe7de4d7b783466b58e7108ec0b3de47ee"
+    },
+    {
+      "file": "10.md",
+      "title": "非交换群的有序乘法张量",
+      "bytes": 19631,
+      "sha256": "4a9266ca560704cca261f19d89a1b8cb4d2159017412fc1f4dbf8a557f76ae1c"
+    },
+    {
+      "file": "11.md",
+      "title": "四个站点上非正规子群的共同右位移",
+      "bytes": 5015,
+      "sha256": "2e4f3d87d16ca4516b81e86bba2272184fd49381282fee03872adf18d944e379"
+    },
+    {
+      "file": "12.md",
+      "title": "交换环上张量次秩的局部与整体",
+      "bytes": 14952,
+      "sha256": "68e6a5cef5de7748d3645c48397cd3e991eb954cea2a21be766dddbbdaa2e9fd"
+    },
+    {
+      "file": "13.md",
+      "title": "整数群张量与剩余特征",
+      "bytes": 18318,
+      "sha256": "3672d81fd6a8b607d5459f741d4a0b117987f82566b323dc8aeb920ee0a4f9b1"
+    },
+    {
+      "file": "14.md",
+      "title": "一般张量变换的局部化与幂零提升",
+      "bytes": 8799,
+      "sha256": "6e2d0782e60ad9482462b7d267850856ba6a63e516f506dc3a1ace498706e488"
+    },
+    {
+      "file": "15.md",
+      "title": "整数矩阵的精确渐近变换率",
+      "bytes": 13684,
+      "sha256": "e9ed7d84e25e983fae3676b0a1a05453f233a990e380d98ade7e85b7cc6eea18"
+    }
+  ],
+  "index": "4fc08b59bcbd4eedfe85c8f3b2d680beb72338992f75a6591c5d146511dcf1e4",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "311002678f5e80109ba31178eb406d657e7ebe5b4273750a266d50a1a3bea5bb",
+    "lean": 13,
+    "module_headers": 0,
+    "bytes": 24082,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "AuditTransfer.lean": "08fa71b2a189103f2efcc21b8dab65324872ae83ddd6943874d164ea6220a52d",
+      "INDEX.txt": "01d599584dcf217b74fa48787bc2c2711564fa3f9ae6ee321a2babd984af1666",
+      "IntegralTransfer.lean": "e823cb0aedeab28c160c599534422dabab207bc3522b881d70d3647ba85d8e29",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "切片上界/AuditSlice.lean": "860bbb1340c5e850bae82ff4b4fd02905b0f49abde848a641a27f44f3f805f74",
+      "切片上界/BinarySlice.lean": "db46aa16bfddda5414bd3b0c0e23ce32683f20151420aeb464868f5f06ab0f18",
+      "切片上界/IntegralSlice.lean": "3a8e62fe2a582d1d01b96bf56df675e58a91a3ab0a830faac1ccf15ef0f9d2bf",
+      "切片上界/SliceWitness.lean": "676452d8f881262251e906a74ff99422507c51a1d5ad3b126c0af14a23054f21",
+      "切片上界/TensorExpansion.lean": "7ba4a1cf114fa549cce20aefd6d0cc607321276b84d024bb4e8655434db5781e",
+      "切片上界/WeightedSlice.lean": "ca9d52cce0fcbf02fb99aeaa0181e2184132aadb9c834be08abb2365817208a9",
+      "子式与矩阵提取/AuditMinor.lean": "eee26a5ed942687962fcea0e63fdc11a467d10614bff0c270ddf63bdf968e5bd",
+      "子式与矩阵提取/MinorAddress.lean": "f224435582659adc995a122f9f14243527f3b47f7b8fa136896771473fc1e8ef",
+      "模数提升/AuditLift.lean": "e76dc8bd8a44ef10321d55cc0a24e0247836dc0a768aab79ae701f2374a4da9e",
+      "模数提升/DistanceLift.lean": "27139da78475ad2155d1b01d36e58dcee157091c35e423255a8704f16f10f51b",
+      "模数提升/NilLift.lean": "edb069b1f292341e730c47e63a01ce58973e9afbc2406897c581d2cb043ee034"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_composite.py": "6fe4faba692a59220c4b3e186e72fe4cbb92896c321d90aa97182e142d5709dc",
+      "check_cosets.py": "0d5477170b36948f04fe3109b80cba258a323442df5575bdab70e2395189cf95",
+      "check_integral_groups.py": "9005b83ecb7361ac408f030c5e1f8aeaee4903d6b938e4b952c562cf9a27d5d3",
+      "check_minor.py": "7d7809c9c52ffeae1af88d0cd9ae86e58c8c9a2d1da654cbc245b6da781c216f",
+      "check_networks.py": "af467b59cb7bb48e3b4169e482cad2a107c2f45f67ee32eb8ccdc4afd0cfcea9",
+      "check_nonabelian.py": "0bfda30d3ba43a96e0ef358c5d032ca073cb031f8ef98d8c1b52b0d256053d1c",
+      "check_smith.py": "ebed5b475ee6eb3742abd1223d2ef5a87ec28ec0658b9a9a0c0566715a65b3c3",
+      "tests.json": "2a07b7a5c0b3f50e8a9fa1a3b504b948a8801ef8852ff87763b92ef947a8c113"
+    },
+    "packed": {}
+  },
+  "guide": "fcb0079c630ec58aa164ce857bfdbe9f44c2fe90bc6693795a90a0b423ff11bb"
+}

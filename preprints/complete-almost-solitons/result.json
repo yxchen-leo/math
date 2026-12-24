@@ -1,0 +1,28 @@
+{
+  "slug": "complete-almost-solitons",
+  "title": "Complete gradient almost Ricci solitons",
+  "short_title": "Complete gradient almost Ricci solitons",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Two families of complete gradient almost Ricci solitons have nonconstant potential and right-hand coefficient. The notes address two pointwise local existence questions.",
+  "summary_zh": "给出两类完备梯度几乎 Ricci 孤立子反例，势函数和右端系数均非常数，并处理按每一点局部量化的两个存在性问题。",
+  "coverage": "针对原帖的局部维数断言。与另一份采用不同形式题面的四维例子分开。",
+  "references": {
+    "problem": "MO 492460",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "5468ca4d12bbfdebfa8e39432d5904e58470b4a1",
+        "branch": "codex/research-mo-492460"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/complete-almost-solitons/notes/01.md",
+    "materials": "preprints/complete-almost-solitons/materials.json"
+  }
+}

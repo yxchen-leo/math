@@ -1,0 +1,24 @@
+{
+  "slug": "friedland-small-coordinates",
+  "title": "Small integral tangent generators for three-way tensors",
+  "short_title": "Small integral tangent generators for three-way tensors",
+  "area": "LinearAlgebra",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For every k ≥ 2, an explicit family of 3k+2 rank-one parameter points with coordinates from 0 to k has tangent spaces spanning the specified 3 by (2k+1) by (2k+2) tensor space.",
+  "summary_zh": "对所有 k ≥ 2，为 3 × (2k+1) × (2k+2) 构造 3k+2 个秩一参数点，坐标介于 0 与 k 之间，切空间张成全空间。",
+  "coverage": "针对已知维数族的构造。复数域及较大剩余特征的论证范围以原文和独立 Lean 模块为准。",
+  "references": {
+    "problem": "Friedland 5.1",
+    "pull_requests": [
+      303333
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/friedland-small-coordinates/notes/01.md",
+    "materials": "preprints/friedland-small-coordinates/materials.json"
+  }
+}

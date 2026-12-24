@@ -1,0 +1,59 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A tensor-square construction for mo-275369",
+      "bytes": 6475,
+      "sha256": "285a425a28b543efef89779d15822f8751df072536abd374fbb5ad99025c052a"
+    },
+    {
+      "file": "02.md",
+      "title": "MO275369　非阿贝尔张量积能否构造等交子群",
+      "bytes": 12047,
+      "sha256": "665256a20780522c9123b985306a33c300defd51363ae72771fb8a130bb87077"
+    },
+    {
+      "file": "03.md",
+      "title": "MixedAddendum",
+      "bytes": 5853,
+      "sha256": "fc3376ba72d680d310c04f21c9901406e1026ec6047e5365e27405fb6cc937bc"
+    }
+  ],
+  "index": "56c2981227550f336c529c444b82e0b9e546e8f28e75a1bc14c8a92f95458589",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "e98a67fd3917a0796a76cf19ddb62540576367286a3be2806956889faa126595",
+    "lean": 5,
+    "module_headers": 0,
+    "bytes": 19138,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "27211123f56a1ae4d21c75eed374f95921a9a2da388d671edd5bcfc61a33de70",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/ClassLifting.lean": "809d8893dcc39e915f0c35c8c81e8cb053f8cacb8bc2f40151da57baf0f9cc31",
+      "lean/MixedCover.lean": "8301322eaf980fa371bcd2aad9810293b3d54cee203ec56712a98589b5f15940",
+      "lean/MixedTensor.lean": "72527837392d4b7f8981d30529c65319f9a1262814c992c9a9a7f379a80a461c",
+      "lean/SunadaTensor.lean": "f5872fe80b2a4dad1426a838c5c66ecebc1997f07d5b29dd83623de4db134e37",
+      "lean/TensorSquare.lean": "4e89edb5a45fee035be52645bd98594a087739c72f22a54a7d3660438d2a039b"
+    }
+  },
+  "computation": {
+    "files": {
+      "computations/equal_orders.py": "33b670790032e3b4ad84ca342bd6658be7201288b7c5d8ccad7b33c7b0c24ed0",
+      "computations/failure.py": "306f9b7fb067021050d973dd7c7cfa925822634a3bf5a12db1e49792958ecb39",
+      "computations/flags.py": "c27d404ea421052a4213abf3136b76cb0851fe9cf48c07f80ea3c83d81e413a5",
+      "sunada.c": "a1829aa4cc4239b5ff30a890b7a434dec52b2e409688db2fb011740bf7c33374",
+      "characters.json": "c0fbfb0faa6ce4b1b8b7e868e5ff52c8189404a4c81ef15b4773419389c672f3",
+      "computations/equal_orders.json": "33f0b730036dcc193a9ad921a3ecac820b987fbb7666fc82a76c409bbb1e2030",
+      "computations/failure.json": "5709f68e44e40fac97780e710bf332f00654d031f5a9b7fb4faf84764c709b8d",
+      "computations/flags.json": "61955b7d1e6f2827d74490e132c2e8d61bcbe1fda8ef7ca34fa7fd5d0356279f"
+    },
+    "packed": {}
+  },
+  "guide": "2850115acaeb85a73a32625d5010ef11cdf6754893715c1a132c1e62c9656a78"
+}

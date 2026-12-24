@@ -1,0 +1,21 @@
+{
+  "slug": "punctured-johnson-colouring",
+  "title": "Polynomials and punctured Johnson colorings",
+  "short_title": "Polynomials and punctured Johnson colorings",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "Polynomial coefficients on blocks give a degree obstruction for deletion colourings and show that a specified precolouring for ternary sums cannot extend.",
+  "summary_zh": "用区组上的多项式系数展开，证明删点着色的次数障碍和三元求和预着色的不可延拓性。",
+  "coverage": "排除指定的低次数和预着色方案，未排除任意着色。",
+  "references": {
+    "problem": "Erdős 835"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/punctured-johnson-colouring/notes/01.md",
+    "materials": "preprints/punctured-johnson-colouring/materials.json"
+  }
+}

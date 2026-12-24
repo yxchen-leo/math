@@ -1,0 +1,28 @@
+{
+  "challenge_module": "ComparatorChallenges.GroupRingTorsion",
+  "solution_module": "Math.Algebra.GroupRingTorsion.Main",
+  "theorem_names": [
+    "GroupRingTorsionClaim.counterexample",
+    "GroupRingTorsionClaim.balance_span",
+    "GroupRingTorsionClaim.torsion_criterion",
+    "GroupRingTorsionClaim.comparison",
+    "GroupRingTorsionClaim.binary_family",
+    "GroupRingTorsionClaim.direct_sum",
+    "GroupRingTorsionClaim.catalogue_iff_original",
+    "GroupRingTorsionClaim.original_false",
+    "GroupRingTorsionClaim.actual_torsion",
+    "TensorBalance.ring_presentation",
+    "TensorBalance.relation_space",
+    "TensorBalance.prime_test",
+    "IntegralGrid.binomial_remainder",
+    "IntegralGrid.entry_identities",
+    "IntegralGrid.annihilation",
+    "IntegralGrid.direct_sum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

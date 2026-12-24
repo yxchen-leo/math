@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a276770-stationary-orbits",
+  "title": "Stationary prime processes from long orbits",
+  "short_title": "Stationary prime processes from long orbits",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A positive normalized upper limit for the iteration n ↦ n/p + p leads to an entropy-rate constraint on a stationary least-prime-factor process. The notes derive unconditional and conditional lower tail bounds.",
+  "summary_zh": "把迭代 n ↦ n/p + p 的正归一化上极限转化为平稳最小素因子过程的熵率约束，并推出无条件及条件尾概率下界。",
+  "coverage": "p 为当前合数的最小素因子。这些必要条件没有证明或否定总步数渐近式。",
+  "references": {
+    "problem": "OEIS A276770"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a276770-stationary-orbits/notes/01.md",
+    "materials": "preprints/oeis-a276770-stationary-orbits/materials.json"
+  }
+}

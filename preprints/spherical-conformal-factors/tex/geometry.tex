@@ -1,0 +1,70 @@
+\section{The question and the local classification}
+
+Let $\sigma_0$ be the round metric on the unit sphere.
+Suppose a simply connected locally conformally flat $n$-manifold
+has a metric $\rho^{-2}\Phi^*\sigma_0$ of scalar curvature $n(n-1)$,
+where $\Phi$ is a developing map and $\rho$ is positive.
+Roitman \cite{MO} asks whether there is a map $\Psi$ to the same
+sphere making $\rho^2\Psi^*\sigma_0$ a metric of the same scalar
+curvature. The freedom to choose $\Psi$ is essential. In particular,
+one cannot require that it be conformal for the given metric.
+
+We use dimension three. Let $x$ be inverse stereographic coordinates,
+scaled so that
+\[
+ \sigma=\Omega^2\sum_{i=1}^3 dx_i^2,\qquad
+ \Omega=(1+r^2/4)^{-1},\qquad r^2=\sum_{i=1}^3 x_i^2
+\]
+is the expression for the round metric. Put
+$\Delta=\sum_i\partial_i^2$, $\nabla=(\partial_1,\partial_2,\partial_3)$
+and $D=x\cdot\nabla$. With this choice of sign for the Laplacian the
+scalar curvature of $u^4\sigma$ is
+$u^{-5}(-8\Delta_\sigma u+6u)$ for $u>0$
+\cite[(1.1)]{LP}. Since $\Delta_\sigma=\Omega^{-2}(\Delta-\Omega D/2)$,
+the prescribed curvature condition is
+\begin{equation}\label{eq:yam}
+ \EE(u):=(\Delta-\tfrac12\Omega D)u-\tfrac34\Omega^2(u-u^5)=0.
+\end{equation}
+A germ here is defined on some neighborhood of the indicated point,
+which we allow ourselves to shrink.
+
+\begin{theorem}\label{thm:class}
+There is a positive analytic solution $u$ of \eqref{eq:yam} near zero
+in $\R^3$, with $u(0)=1$, having the following property. Given any
+smooth positive scalar germ $f$ at $1$, a smooth local diffeomorphism
+$\phi$ fixing zero with
+\[
+                   \EE(f\circ u\circ\phi)=0
+\]
+exists if and only if one of the following holds.
+\begin{enumerate}
+\item The germ $f$ is constant equal to $1$.
+\item $f(1)=1,\ f'(1)=1,\ f''(1)=0$.
+\end{enumerate}
+In the second case we can arrange $f\circ u\circ\phi=u$ exactly
+and take $\phi$ tangent to the identity. If $f$ is analytic, $\phi$
+can be taken analytic as well.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Roitman's question has a negative answer even on an open ball
+with analytic input data and even for local existence near its center.
+\end{corollary}
+\begin{proof}
+Take $\Phi$ to be the coordinate map to the sphere and $\rho=u^{-2}$.
+Then $\rho^{-2}\Phi^*\sigma_0=u^4\sigma$. Any suitable $\Psi$ has full
+rank at zero, since its pullback gives a Riemannian metric. Use the
+same scaled round coordinates centered at $\Psi(0)$, and write $\phi$
+for the local inverse of the coordinate expression of $\Psi$.
+The second metric in these coordinates is $(1/(u\circ\phi))^4\sigma$.
+The reciprocal $f(t)=1/t$ has $f'(1)=-1$, contrary to
+Theorem~\ref{thm:class}.
+\end{proof}
+
+The first nonzero homogeneous term of $u-1$ has degree $k=20$.
+At degree $2k$ in the equation, two independent obstructions detect
+$f'(1)-1$ and $f''(1)$ when $f'(1)\ne0$. Up to degree $2k-1$ in
+the equation there is no obstruction for such $f$ with $f(1)=1$.
+The construction works for a nonempty Zariski open set of pairs
+of leading harmonic tensors. The degree is a sufficient choice for
+the construction. We make no minimality claim.

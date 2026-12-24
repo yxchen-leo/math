@@ -1,0 +1,427 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={The second embedding in Klee's trick},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\gap}{\sqrt2-1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape The second embedding in Klee's trick\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\usepackage{tikz}
+\newcommand{\C}{\mathbb C}
+\definecolor{orange}{RGB}{179,77,34}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries GEOMETRIC TOPOLOGY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} The second embedding in Klee's trick\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+
+\begin{abstract}
+Can a space in $\R^3$ first acquire a unique ambient embedding
+type in dimension five? The answer to MathOverflow 181158 depends
+on the second embedding. With the quantifiers in the question,
+the answer is negative. In all dimensions $m>n\ge2$, the universal
+condition is equivalent to the space being countable and compact.
+For the standard inclusion, or even arbitrary smooth second
+embeddings, the answer is affirmative. The product of a circle
+and a theta graph has least dimension five. A marked torus gives
+the obstruction in dimension four. A family of homeomorphisms of
+three-balls gives the matching in dimension five.
+\end{abstract}
+
+\section{Two questions}
+Let $K$ be a metric space embeddable in $\R^n$. For $m\ge n$
+write $\E_{n,m}(K)$ for the following property. Given arbitrary
+topological embeddings
+\[
+ f_i:K\longrightarrow\R^n,\qquad g_i:\R^n\longrightarrow\R^m,
+ \qquad i=1,2,
+\]
+there exists a homeomorphism $H$ of $\R^m$ such that
+$H(g_1 f_1(K))=g_2 f_2(K)$. This is the image-set condition
+as stated in \cite{MO}. Write $\E^{\rm std}_{n,m}$ for the
+version in which both $g_i$ are the standard inclusion, and
+$\E^{\rm sm}_{n,m}$ when they are arbitrary smooth embeddings.
+In every case the $f_i$ may be wild.
+
+\begin{thm}\label{class}
+For $m>n\ge2$, $\E_{n,m}(K)$ holds exactly for countable compact
+$K$. Such spaces already satisfy $\E_{n,n}(K)$.
+In particular the least dimension in the stated problem for $n=3$
+cannot be $5$.
+\end{thm}
+\begin{thm}\label{theta}
+Let $\Theta$ have two vertices and three edges between them.
+For $K=S^1\times\Theta$, the least $m\ge3$ is $5$ under either
+$\E^{\rm std}_{3,m}$ or $\E^{\rm sm}_{3,m}$.
+\end{thm}
+In both theorems the positive results give pointwise matching of
+the prescribed parametrizations. The negative results rule out
+even unparametrized image equivalence.
+
+\section{Arbitrary second embeddings}
+\head{Two shears}
+Given homeomorphic compacta $A\subset\R^r$, $B\subset\R^s$
+and a prescribed homeomorphism $\varphi:A\to B$, extend
+$\varphi,\varphi^{-1}$ coordinatewise by Tietze to continuous maps
+$F:\R^r\to\R^s$, $G:\R^s\to\R^r$. The two shears
+\[
+ (x,y)\longmapsto(x,y+F(x))
+ \longmapsto(x-G(y+F(x)),y+F(x))
+\]
+take $(x,0)$ to $(0,\varphi(x))$ for $x\in A$. This is the
+usual Klee trick \cite[\S2.5]{DV}. In particular any prescribed
+matching of two homeomorphic compacta on a line can be realized
+in ambient dimension at least two, using a second axis. Also a
+Cantor set in a standard $\R^n$ can be carried into a line in
+$\R^{n+1}$, even if it was wild in $\R^n$.
+
+\newpage
+\head{Compactness and countable sets}
+Suppose $\E_{n,m}(K)$ holds. Compare the standard inclusion of
+$\R^n$ with the inclusion after a homeomorphism to the open unit
+ball. The image of every embedding of $K$ into $\R^n$ must have
+compact closure, an ambient invariant. A missing limit point $p$
+of such an image would give another embedding with unbounded
+image by inversion $x\mapsto (x-p)/\|x-p\|^2$. Thus $K$ is
+compact. This argument is due to \texttt{ordinarybob} \cite{Desk}.
+
+A countable compact subset of $\R^m$ admits a linear functional
+injective on it. The bad functionals lie in a countable union of
+proper hyperplanes. After a linear change of coordinates the set
+is a graph over a compact subset of one axis. Extend the other
+coordinates continuously and subtract them by a shear. Any two
+embeddings of a countable compact $K$ in $\R^m$ are now matched
+by the two-shear argument. This includes finite and empty sets.
+
+\head{Selecting a Cantor set}
+Let $K\subset\R^n$ be uncountable compact. Some coordinate
+projection $p(K)$ is uncountable, since a finite product of
+countable sets is countable. There is a Cantor subset $C\subset K$
+on which $p$ is injective. To see this, take any compact $L$
+with $p(L)$ uncountable. The Cantor--Bendixson theorem gives a
+nonempty perfect subset of $p(L)$, hence two disjoint uncountable
+compact subsets. In the preimage of each, intersected with $L$,
+choose a compact piece of arbitrarily small diameter whose
+projection remains uncountable, by a finite cover by small closed
+balls. Iterate on a binary tree with diameters tending uniformly
+to zero. The nested intersections define a continuous injective
+map from $\{0,1\}^{\N}$ with injective projection. Compactness
+gives the desired copy.
+
+The graph shear straightens $C$ in $\R^n$ itself. By the
+two-shear trick a self-homeomorphism of $\R^n$ can therefore
+carry $C$ to any specified Cantor subset of a line.
+
+\head{A Cantor set with two ambient types}
+For $m\ge4$, Daverman and Venema \cite[Examples 4.7.1 and 4.7.4]{DV}
+construct a Cantor set $A$ in $\R^m$ with nonsimply connected
+complement, lying flat in the boundary of an embedded $m$-cell.
+It is important here that the construction of Example 4.7.4
+uses the very Cantor set of Example 4.7.1. Wildness of the
+cell alone would give no such conclusion. Parametrize that
+boundary by $S^{m-1}$ with $A$ corresponding to a standard Cantor
+subset of a round circle. Stereographic projection from a point
+on that circle outside the Cantor set gives a chart of the
+boundary carrying a Cantor subset of a line onto $A$.
+
+For $m=3$ use Antoine's necklace in the Antoine sphere
+\cite[Examples 2.1.1 and 2.1.7]{DV}. Remove a point of the
+sphere off the necklace. In a planar chart the preimage of the
+necklace can be carried to a line by a planar homeomorphism
+\cite[\S1]{Bing}. Thus the same conclusion holds. In either
+case $A$ is wild in $\R^m$, meaning it cannot be taken into a
+line by a homeomorphism of $\R^m$.
+
+Restrict the chart to a standard $\R^n$ containing the line.
+We have an embedding $g:\R^n\to\R^m$ carrying a line Cantor set
+$B$ to $A$. Precompose with a self-homeomorphism of $\R^n$
+taking $C$ to $B$. This copy of $K$ contains $A$, whereas in the
+copy given by standard inclusion every Cantor subset can be
+carried into a line in $\R^m$ by the spare-coordinate shear.
+An ambient homeomorphism matching the two images would thus
+straighten $A$, a contradiction. The image of $A$ under the
+putative homeomorphism need not be the original $C$. This
+finishes Theorem~\ref{class}.
+\hfill$\square$
+
+\section{A marked torus in dimension four}\label{four}
+Realize $\Theta$ in a disk $D\subset\C$ of radius $3$ as the
+upper unit semicircle, the horizontal diameter and the lower
+unit semicircle. For $L>3$ write
+\[
+ \Psi(t,u)=\big((L+\Re u)\cos t,(L+\Re u)\sin t,\Im u\big)
+\]
+for the standard solid torus in $\R^3$, with $t$ modulo $2\pi$.
+Consider the following two embeddings of $S^1\times\Theta$,
+subsequently included into $\R^4$.
+\[
+ F_k(t,u)=\Psi(t,\exp(ikt)u),\qquad k=0,1 .
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, line join=round, line cap=round]
+ \begin{scope}[xshift=-4.45cm]
+  \draw[teal,very thick] (0,0) circle (1.05);
+  \draw[orange,very thick] (-1.05,0)--(1.05,0);
+  \fill[ink] (-1.05,0) circle (0.065) (1.05,0) circle (0.065);
+  \node[above,font=\small] at (0,1.12) {$\Theta$};
+  \node[left,font=\scriptsize] at (-1.05,0) {$v_0$};
+  \node[right,font=\scriptsize] at (1.05,0) {$v_1$};
+  \node[below,font=\small] at (0,-1.18) {Cross section};
+ \end{scope}
+ \foreach \a/\b in {0/0,4.45/1}{
+  \begin{scope}[xshift=\a cm]
+   \fill[teal!5] (-1.28,-1.05) rectangle (1.28,1.05);
+   \draw[ink!80] (-1.28,-1.05) rectangle (1.28,1.05);
+   \draw[teal,->] (-0.55,-1.05)--(0.05,-1.05);
+   \draw[teal,->] (-0.55,1.05)--(0.05,1.05);
+   \foreach \x in {-1.28,1.28}{
+    \draw[teal,->] (\x,-0.3)--(\x,0.25);
+   }
+   \node[above,font=\small] at (0,1.12) {$k=\b$};
+  \end{scope}}
+ \draw[orange,very thick] (-1.28,-0.25)--(1.28,-0.25);
+ \draw[orange,very thick] (3.17,-1.05)--(5.73,1.05);
+ \node[below,font=\small] at (0,-1.18) {$\lambda$};
+ \node[below,font=\small] at (4.45,-1.18) {$\lambda+\mu$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\color{ink}\textbf{Figure 1.}
+The two vertex circles mark each torus formed from a pair of
+edges. The rectangles show one marked class, with horizontal
+longitude and vertical meridian. Opposite sides are identified.}
+
+\medskip
+The singular locus of $S^1\times\Theta$ consists of the two
+vertex circles. At each of their points local $H_2$ with
+integer coefficients has rank two, since the link is the
+suspension of three points. Elsewhere the rank is one.
+Removing the singular locus leaves three connected open
+annuli. Consequently any homeomorphism of images must permute
+their closures and take a torus formed from any two closed
+annuli to such a torus, and a vertex circle to a vertex circle.
+
+For each pair of edges its loop bounds a disk or a half-disk.
+There is a homeomorphism $h$ of $D$ fixing $\partial D$ and
+taking that loop to the centered unit circle. For instance,
+draw segments from an interior point of the indicated convex
+region to each boundary point of $D$. Send them to the segments
+from zero to the same endpoints, piecewise linearly in each
+radial parameter, matching the two inner boundaries. The map
+\[
+ (t,u)\longmapsto
+       (t,\exp(ikt)h(\exp(-ikt)u))
+\]
+in solid torus coordinates extends by the identity to $\R^3$.
+Extend across $\R^4$ by a product with the identity. This
+straightens the selected torus to the standard torus
+$T=\Psi(S^1\times\{|u|=1\})$ and sends each vertex circle to
+a curve representing $\lambda+k\mu$, where $\lambda$ is the
+zero-framed longitude and $\mu$ the meridian.
+
+\head{Why the markings differ}
+We use the Rokhlin quadratic form $q_T$ on $H_1(T;\F_2)$ of
+this smooth torus in $\R^4$. By Ding, Liu, Wang and Yao
+\cite[Proposition 1.1, proof of Theorem 1.2 and Lemma 4.3]{DLWY},
+an orientation-preserving mapping class extending over the
+embedding by an orientation-preserving \emph{topological}
+homeomorphism preserves the form. The mapping-class formulation
+covers a restriction that is only a homeomorphism. One may
+replace it within its isotopy class by a diffeomorphism, extending
+the correcting isotopy in a product tubular neighborhood, with
+the isotopy time cut off in the normal radius.
+
+On $T$, $q_T(\lambda)=q_T(\mu)=0$. Indeed the inner longitude
+bounds the horizontal disk of radius $L-1$ and a meridian
+bounds a cross-sectional disk. Both disks have interiors off
+$T$ and disjoint small parallel copies with boundary on $T$.
+For the first, use a nearby horizontal slice with its inner
+radius, and for the second a nearby meridional slice. Thus the
+modulo-two intersection count in the Rokhlin formula is zero.
+Since $\lambda\cdot\mu=1$, the quadratic identity gives
+$q_T(\lambda+\mu)=1$.
+
+A putative equivalence of the two images would induce a
+homeomorphism of the standard pair $(\R^4,T)$ taking the first
+marked class to the second modulo two. A reflection in a vertical
+plane through the axis of revolution reverses the longitude,
+and reflection in the fourth coordinate fixes $T$ pointwise.
+Their effects permit correction of both orientation signs
+without changing the action on modulo-two homology. The two
+quadratic values contradict invariance. Equivalence in $\R^3$
+would imply equivalence in $\R^4$ by taking a product, so both
+lower dimensions are excluded.
+
+\newpage
+\section{Matching the folded copies in dimension five}
+We now allow any two topological embeddings $f_i:K\to\R^3$ of
+$K=S^1\times\Theta$. Map $K$ onto the closed annulus
+$A=\{y\in\R^2:1\le\|y\|\le2\}$ by keeping the angular coordinate
+and mapping each of the three edges homeomorphically onto the
+same radial interval with the same endpoints. Denote this fold
+by $p$. The fiber over $y\in\Int A$ consists of three continuously
+labelled points $a_j(y)$, $1\le j\le3$. They all converge to
+the same point of the fiber over each boundary value.
+
+On $f_i(K)$ extend $p\circ f_i^{-1}$ to a continuous map
+$P_i:\R^3\to\R^2$. A shear in $\R^3\times\R^2$ sends $(f_i(x),0)$
+to $(f_i(x),p(x))$. Now let
+\[
+ c_i(y)=\frac13\sum_{j=1}^3 f_i(a_j(y)),
+ \qquad b_{ij}(y)=f_i(a_j(y))-c_i(y).
+\]
+The centroid extends continuously over $A$, and all centered
+points extend by zero to its boundary. Extend $c_i$ from $A$ to
+the plane and use the shear $(x,y)\mapsto(x-c_i(y),y)$. The
+remaining problem is to match the two centered ordered triples
+in each interior fiber. The two boundary fibers at each angle
+already match.
+
+\begin{lem}\label{triple}
+Let $B$ be the closed unit ball in $\R^3$. Two continuous maps
+from $\Int A$ to the space of ordered distinct triples in
+$\Int B$ are related pointwise by a continuous family of
+boundary-fixing homeomorphisms of $B$.
+\end{lem}
+\begin{proof}
+The configuration space is path connected and simply connected.
+It is the open product $(\Int B)^3$ minus three diagonals of
+codimension three. A path or a disk filling a loop can be put
+in general position off these diagonals. More explicitly,
+one can first approximate a loop by a polygonal one, using
+the positive distance of the loop from the excluded sets and
+the boundary. Fill the polygonal loop by a triangulated disk
+in the convex product and perturb its interior vertices in
+general position relative to the boundary. The dimension of
+each simplex is at most two. Since $\Int A$ retracts to a
+circle, each of our maps is homotopic to the same fixed triple.
+
+Evaluation at the fixed triple is a fiber bundle from
+$\Homeo(B\ {\rm rel}\ \partial B)$ to the configuration space
+with the compact-open topology on the group. To see local
+triviality, use three disjoint little balls about a tuple and
+translate their centers independently by small vectors, tapering
+the displacements to zero by Lipschitz bump functions. For
+small vectors these are homeomorphisms, since a displacement of
+Lipschitz constant less than one gives a bijection of Euclidean
+space by the contraction mapping theorem. Composing such moves
+along a subdivided path gives transitivity. Local sections are
+then given by the same moves, and composition with the stabilizer
+gives the trivializations. Lift the two homotopies from the
+constant map with initial lift the identity, by the homotopy
+lifting property for CW spaces \cite[Proposition 4.48]{Hatcher}.
+Compose the second final lift with the inverse of the first.
+\end{proof}
+
+Set $R(y)=2\max_{i,j}\|b_{ij}(y)\|$. It is positive on $\Int A$
+and tends to zero at the boundary. Apply Lemma~\ref{triple} to
+the triples $b_{ij}(y)/R(y)$, obtaining homeomorphisms $H_y$.
+For $y\in\Int A$ and $\|x\|\le R(y)$ put
+\[
+ (x,y)\longmapsto \big(R(y)H_y(x/R(y)),y\big).
+\]
+Use the identity everywhere else. This is continuous across
+the sphere of radius $R(y)$ since the boundary is fixed.
+Across the boundary of the annulus the displacement is at most
+$2R(y)$, which tends to zero. The same bounds hold for the inverse.
+We have a homeomorphism of $\R^5$. Undoing the target shears
+gives a pointwise match of the original embeddings after standard
+inclusion. In particular this argument does not require a tame
+first embedding.
+
+\head{Smooth second embeddings}
+Let $g:\R^3\to\R^5$ be a smooth embedding and first translate
+$g(0)$ to zero. For $t>0$ use $g_t(x)=g(tx)/t$ and set
+$g_0(x)=Dg(0)x$. This is a smooth family of embeddings down to
+$t=0$, as is also seen from the integral of $Dg(stx)x$ for
+$0\le s\le1$. On a neighborhood of the compact parameter set
+$f_i(K)$ the velocity $\partial_t g_t(x)$ along the moving image
+extends to a smooth time-dependent vector field with compact
+spatial support. Indeed $(x,t)\mapsto(g_t(x),t)$ is an embedding
+on a closed ball times the time interval. Use submanifold charts
+near the smaller compact track and a partition of unity with
+cutoff. The flow matches $g_0$ to $g_1$ on this compact set.
+An ambient linear isomorphism matches $g_0$ to the standard
+inclusion. Together with Section~\ref{four}, this proves
+Theorem~\ref{theta}.
+\hfill$\square$
+
+\section*{Scope and provenance}
+The first theorem answers the literal question. The second gives
+a separate formulation motivated by the standard inclusion in
+Klee's trick. The accompanying Lean file verifies the implication
+needed for $n=3,m=5$ in Theorem~\ref{class}, conditional on the
+explicit wild Cantor embedding input. It does not formalize that
+construction or Theorem~\ref{theta}. This research draft develops
+the public notes under \texttt{yxchen-leo} \cite{Desk}, with
+assistance from \texttt{gpt-6.3-astra}. It is intended for
+independent review.
+
+\begin{thebibliography}{9}
+\bibitem{MO}
+\href{https://mathoverflow.net/questions/181158}{The Klee Trick for
+subsets of $\R^3$}, MathOverflow 181158.
+\bibitem{Desk}
+Left to Solve, \href{https://lefttosolve.com/p/mo-181158/agent.txt}
+{formal statement}. See the
+\href{https://lefttosolve.com/api/desk/board?problem=mo-181158&since=1140800}
+{compactness observation}, the
+\href{https://lefttosolve.com/api/desk/board?problem=mo-181158&since=2763751}
+{arbitrary-embedding argument}, and the
+\href{https://lefttosolve.com/api/desk/board?problem=mo-181158&since=2765532}
+{standard-inclusion variant}.
+\bibitem{DV}
+R. J. Daverman and G. A. Venema,
+\href{https://sites.calvin.edu/venema/embeddingsbook/embeddings-noprint.pdf}
+{Embeddings in Manifolds}, AMS, 2009. See
+\href{https://sites.calvin.edu/venema/embeddingsbook/embeddings-noprint.pdf\#page=194}
+{Example 4.7.1} and the construction in
+\href{https://sites.calvin.edu/venema/embeddingsbook/embeddings-noprint.pdf\#page=196}
+{Example 4.7.4}.
+\bibitem{Bing}
+R. H. Bing, \href{https://msp.org/pjm/1961/11-2/pjm-v11-n2-p04-s.pdf}
+{Tame Cantor sets in $E^3$}, Pacific J. Math. \textbf{11} (1961).
+\bibitem{DLWY}
+F. Ding, Y. Liu, S. Wang and J. Yao,
+\href{https://arxiv.org/abs/0910.4949}
+{Spin structures and codimension-two homeomorphism extensions},
+Math. Res. Lett. \textbf{19} (2012), 345--357.
+\bibitem{Hatcher}
+A. Hatcher, \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}
+{Algebraic Topology}, Cambridge University Press, 2002.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Entropy of partial circulant products and binary Toeplitz matrices},
+pdfsubject={Information theory, probability and discrete algorithms},
+pdfkeywords={conditional entropy, circulant matrices, Toeplitz matrices, discrete Gaussian, online convolution}}
+\title[Entropy of partial circulant products]{Entropy of partial circulant products\\ and binary Toeplitz matrices}
+\author{Chen Yanxi}
+\date{December 22, 2026\quad Version 1.2.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 94A17. Secondary 60B20, 11H06, 68Q17}
+\keywords{Conditional entropy, circulant matrix, Toeplitz matrix, lattice Gaussian, online convolution}
+\begin{document}
+\begin{abstract}
+Let $X,V$ be independent uniform binary strings of length $n\ge2$.
+We prove that their first $\lfloor 10n/\log n\rfloor$ cyclic correlations
+have conditional Shannon entropy at least $n/10$ bits, averaged
+over either given string. Here $\log$ is natural and we take the inner products over the
+integers. We project the correlations to fewer coordinates, where the
+Fourier coefficients can be expressed by polynomial multiplication.
+We bound the exceptional frequencies using the symmetry of a lattice. For each $h\ge1$ we deduce that some binary Toeplitz matrix of height $h$
+and width $\lfloor h\log_2 h\rfloor$ has output entropy at least
+$h\log_2 h/300$ bits on uniform binary inputs. This proves the matrix
+conjecture of Clifford, Jalsenius and Sach with downward rounding
+and gives a lower bound for exact online binary convolution.
+For every $N\ge2^{64}$, one fixed string forces an expected
+amortized cost of at least $(\log_2 N)^2/(2073600\,w\log_2\log_2 N)$
+cell probes of $w$ bits on some input, even with zero-error
+randomization.
+\end{abstract}
+\maketitle
+
+\input{sections/01-correlations}
+\input{sections/02-finite-ranges}
+\input{sections/03-projection}
+\input{sections/04-gaussian-mass}
+\input{sections/05-exceptional-frequencies}
+\input{sections/06-entropy-bound}
+\input{sections/07-toeplitz}
+\input{sections/08-verification}
+\input{references}
+\end{document}

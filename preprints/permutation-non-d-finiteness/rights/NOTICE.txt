@@ -1,0 +1,36 @@
+Non-D-finiteness for permutations avoiding 1234 and 1324
+Software version 1.1.1, manuscript version 1.1.0
+
+Copyright 2026 Chen Yanxi for the new material.
+The Lean development, computation programs, verification and build scripts,
+and workflow are licensed under the Apache License, Version 2.0 (LICENSE).
+Pre-existing notices and contributor credits are retained. The manuscript,
+its TeX sources and its PDF are excluded from the software license.
+Copyright 2026 Chen Yanxi. All rights reserved for the manuscript.
+
+This software includes modified material from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+The original upstream notice is reproduced in lean/UPSTREAM-NOTICE.txt.
+The licensing description in that file refers to its upstream repository.
+The notices in the Lean sources identify individual contributors.
+
+A053617. Jay Pantone recorded the conjecture in OEIS A053617. Sudharsan
+Rajendiran supplied the benchmark statement. Contributors 12fn and
+HamsaOmar-dev discussed complements and avoidance classes. Albert,
+Homberger, Pantone, Shar and Vatter developed the related container
+approach.
+
+The public precursor is at
+https://github.com/yxchen-leo/open-math-agents/tree/73cbf6d80fb74e289da0fbe071517e1b92249352/research/oeis-a053617
+
+Changes in the original edition include splitting the proof into modules, porting to
+Lean 4.35.0, adding independent paper statements and providing verification
+tools. The original contributors retain credit for their respective work.
+OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
+
+Version 1.1.0 adds the standalone Recurrence module and specializes it in
+Generating. It extends the comparison targets and updates verification,
+references and exposition. OpenAI Codex (gpt-6.3-astra) assisted in this
+revision. Credits above refer to the original development.
+
+Version 1.1.1 confines the optional source archive to the listed modules.

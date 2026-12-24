@@ -1,0 +1,143 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor,pict2e}
+\definecolor{links}{RGB}{21,68,113}
+\definecolor{faint}{RGB}{180,189,197}
+\definecolor{west}{RGB}{180,83,24}
+\definecolor{east}{RGB}{0,98,103}
+\definecolor{contact}{RGB}{162,17,82}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={The first contact of two growing corners},
+ pdfsubject={Endpoint model for OEIS A194697 and integral ranks of absorbing Pascal walks}}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\begin{document}
+\raggedbottom
+\title[The first contact of two growing corners]{The first contact of two growing corners\\
+and integral ranks of absorbing Pascal walks}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+For the lattice model of OEIS A194697 used by Left to Solve, the
+increments following stage $2^k$ are twice those of a single corner
+through precisely the first $\lfloor(2^k+4)/3\rfloor$ offsets for $k\ge2$.
+The global input is the dyadic count theorem of the A194443 proof
+project. We prove a transfer result for arbitrary old graphs with specified
+boundary data and compute the first loss. An $m$-stair truncation suffices
+through $3n\le4m+10$, with best possible constant. We characterize every
+first error through $3n\le4m+14$. For the absorbing Pascal walks that
+describe the contact, we compute the ranks and nonzero Smith factors
+of every binary prefix cut and the exact dimension of a homogeneous
+linear representation, for every initial height.
+\end{abstract}
+\maketitle
+
+\section{Statement and conventions}
+
+The narrow triangle~\cite{oeis} has increment A194443 and total
+A194442. The corner has increment A194695 and total A194694.
+A194697 predicts stabilization at twice the corner increment.
+We use the seed, active side and staircase
+in the statement of Alienchisel~\cite{target}, based on the narrow
+wedge of sturdy4days. The short OEIS descriptions alone leave room
+for different choices of boundary data. All conclusions below concern
+the specified endpoint model.
+
+A graph consists of undirected unit grid edges and diagonals of unit
+squares in $\Z^2$. A vertex is exposed if it has exactly one neighbor.
+At an active exposed vertex continue its incoming direction by a turn
+of either $45^\circ$ or $-45^\circ$, always taking the adjacent grid
+point. For instance, east turns to northeast and southeast, while
+northwest turns to north and west. A proposal is \emph{free} if its
+edge is absent and its interior meets no old diagonal transversely.
+Take the set of free edges, identifying duplicates. Discard both members
+of every pair of opposite diagonals, then add the rest simultaneously.
+Activity is tested at the source. The target can be inactive.
+
+The narrow graph starts at stage 1 with the segment from $(0,0)$ to
+$(1,1)$. The active points are
+\[
+ (x,y)\ne(0,0),\qquad x\le2y,\qquad y\le2x.
+\]
+Write $\A(t)$ for the layer of edges born at stage $t$, and $A(t)$ for
+its size. In the corner with $m\ge1$ stairs, stage zero consists of the
+path
+\[
+ P_0,Q_0,P_1,Q_1,\ldots,Q_{m-1},P_m,\quad
+ P_i=(-i,i),\quad Q_i=(-i-1,i).
+\]
+Activity requires $x\le2y$ and $(x,y)\ne P_m$. Write $\C_m(n)$ for
+its $n$th layer, $C_m(n)$ for its size and
+$\C(n)=\C_{n+1}(n)$, $C(n)=|\C(n)|$. All increments at zero are zero.
+
+\begin{theorem}\label{thm:window}
+Put $N=2^k$, $H=N/2=2^i$, $k\ge2$, and
+\[
+ r=\left\lfloor\frac{N+4}{3}\right\rfloor
+   =2\left\lceil\frac{H}{3}\right\rceil.
+\]
+Then $A(N+n)=2C(n)$ for $1\le n\le r$. The first deficit is
+\begin{equation}\label{eq:delta}
+ 2C(r+1)-A(N+r+1)=
+ \begin{cases}
+ 2^{(i-1)/2},&i\text{ odd},\\
+ 8,&i=2,\\
+ 12\cdot 2^{i/2-2},&i\text{ even},\ i\ge4 .
+ \end{cases}
+\end{equation}
+In particular $r$ is the exact maximal initial length, and for each
+fixed $n\ge1$ equality holds for every sufficiently large $k$.
+\end{theorem}
+
+The prediction for the window and the formula for its first deficit
+are due to ckpxgfnksd-max~\cite{prior}, conditional there on a dyadic
+reset. Jaykobdetar~\cite{oldproof} reported a local Lean verification of
+stabilization with the sufficient bound $H\ge4n+1$. Here we use
+DoyeonKim3604's A194443 proof project~\cite{input} to supply the global
+input. We detail a transfer by a direction-dependent weight and a
+separate, single-path argument for strict loss. The second theorem and
+the rank computations describe what happens when the length or the
+starting point of the local process varies.
+
+\begin{theorem}\label{thm:stairs}
+For $m\ge1$, $\C_m(n)=\C(n)$ whenever $3n\le4m+10$. Even for
+cardinalities the constant 10 cannot be increased. More precisely put
+\[
+ B=\{2^j-1:j\ge1\}\cup\{2^j-2:j\ge2\}.
+\]
+If there is a first error at an index satisfying $3n-4m\le14$, it
+occurs exactly as follows.
+\[
+\begin{array}{cl}
+3n-4m & \text{all possible lengths }m\\\midrule
+11 &3a+1,\quad a\in B\\
+12 &3a,\quad a\in B\\
+14 &1\ \text{or}\ 3(2^j-3)+1,\quad j\ge3
+\end{array}
+\]
+Each listed length has that first error. Its layer contains exactly
+two extra edges and loses none.
+\end{theorem}
+
+\input{geometry}\par
+\input{front}
+\input{stairs}
+\input{tensors}
+\input{verification}
+\end{document}

@@ -1,0 +1,544 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+% Allow room for all headings, footers and folios inside the type area.
+\usepackage[letterpaper,textwidth=6.12in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{booktabs,xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\emergencystretch=1.6em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\bibliofont}{\small\raggedright}
+
+\hypersetup{pdftitle={A counterexample to Schützenberger's commutative equivalence conjecture},
+  pdfauthor={Chen Yanxi},pdfsubject={Finite maximal binary codes}}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\ab}[1]{\overline{#1}}
+\newcommand{\words}{\{a,b\}^{*}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title[Commutative equivalence of maximal codes]{A counterexample to Schützenberger's\\
+  commutative equivalence conjecture}
+\author{Chen Yanxi}
+\date{December 2026}
+\keywords{Finite maximal code, prefix code, commutative equivalence}
+\begin{document}
+
+\begin{abstract}
+We construct a maximal uniquely decipherable binary code with 324 words
+of length at most 28. No permutation of the letters within the individual
+words can turn it into a prefix code of the same size. Indeed, the
+rearranged words would require 1002 distinct extensions with ten
+occurrences of one letter and four of the other, whereas only 1001 such
+words exist. This disproves Schützenberger's commutative equivalence
+conjecture. We identify the unique inclusion-minimal subcode responsible
+for the obstruction. It has 88 words. An iteration gives finite maximal
+binary codes in which the smallest such obstruction contains all but 254
+words. Its size tends to infinity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A binary code is a set of words over \(\{a,b\}\) for which concatenation
+is injective on finite sequences of codewords, including the empty sequence.
+It is \emph{maximal} if adjoining any new word destroys this property.
+A \emph{prefix code} is a set of words in which no word is a proper prefix
+of another. Two codes are \emph{commutatively equivalent} if there is a
+bijection between them preserving the number of occurrences of each
+letter in each word.
+
+The Kraft--McMillan inequality \cite{McM} implies that the lengths of
+the words in any finite code can be realized by a prefix code.
+Shor's example \cite{Shor,Kra} shows that one cannot in general prescribe
+the two letter counts as well. Schützenberger conjectured that one can
+do so for all finite maximal codes \cite[Conjecture~1.5]{Kra}.
+We give a counterexample over the binary alphabet.
+
+\begin{theorem}\label{thm:main}
+There is a finite maximal binary code \(C\) with 324 words and maximum
+word length 28 that is not commutatively equivalent to any prefix code.
+\end{theorem}
+
+The obstruction can be seen at length 14. If a word has \(i\leq 10\)
+copies of \(a\) and \(j\leq 4\) copies of \(b\), then it has
+\(\binom{14-i-j}{10-i}\) extensions of composition \((10,4)\), counting
+the word itself when its composition is already \((10,4)\).
+For a prefix code the sets of extensions are disjoint. For our code the
+sum of these binomial coefficients is \(1002\), one more than
+\(\binom{14}{10}\). We will also show that deleting any one of the 88
+words contributing to this sum suffices to restore commutative
+equivalence to a prefix code.
+
+Is there a bound on the size of a subcode needed to witness failure?
+Theorem~\ref{thm:iterate} gives a negative answer. For every integer
+\(n\geq2\), we construct a finite maximal binary code of size
+\(323n+1\) whose smallest obstruction has size \(323n-253\).
+Corollary~\ref{cor:many} extends the absence of a uniform bound to
+every finite alphabet with at least two letters.
+
+We found \(C\) by searching for two polynomials \(P,Q\) in
+noncommuting letters for which \(1-P(1-a-b)Q\) has nonnegative
+coefficients, while the product \(PQ\) has a negative coefficient after
+the letters are made to commute. We were led to signed factors by
+Li's 111-word counterexample to the factorization conjecture
+\cite[Sections~1 and~2]{Li}. That conjecture asks for a factorization
+with both factors nonnegative. Commutative equivalence only requires a
+condition on the commutative image of their product. The distinction
+matters because negative coefficients in a factor may cancel in this
+image.
+
+\medskip
+\noindent\textbf{Organization.}
+In Section~\ref{sec:tests} we give conditions on \(P,Q\) that certify
+maximality and test commutative equivalence. In Section~\ref{sec:construction}
+we construct the factors and prove the coefficient inequalities in the
+free algebra. In Section~\ref{sec:counts} we pass to commuting variables
+and determine exactly which subcodes admit a prefix realization.
+Section~\ref{sec:iteration} enlarges the obstruction by iterating a
+single substitution.
+
+\smallskip
+\noindent\textbf{Conventions and notation.}
+The empty word is \(1\). We write \(|w|\) for the length of \(w\) and
+\(|w|_a,|w|_b\) for its letter counts. We identify a finite set of words
+with its sum in \(\mathbb Z\langle a,b\rangle\). Products are in the
+indicated order. For a polynomial \(U\), its commutative image
+\(\ab U\) is obtained by sending \(a\) to \(X\) and \(b\) to \(Y\).
+We compare polynomials and formal series coefficientwise.
+
+\section{Two tests for a signed factorization}\label{sec:tests}
+
+We first explain why it suffices to check nonnegativity in the free
+algebra. The covering argument in \cite[Section~3]{Li} applies to signed
+factors. We give a proof using submultiplicativity of the weights of the
+sets of distinct concatenations.
+
+\begin{lemma}\label{lem:code}
+Let \(P,Q\in\mathbb Z\langle a,b\rangle\) have constant coefficient one.
+If \(C=1-P(1-a-b)Q\geq0\), then every nonzero coefficient of \(C\) is one,
+and its support is a finite maximal code.
+\end{lemma}
+
+\begin{proof}
+The constant coefficient of \(C\) is zero. For each word of coefficient
+\(m>0\) introduce \(m\) distinct labels spelling that word. Give a word
+\(w\) weight \(2^{-|w|}\), and each label the weight of its spelling.
+The sum of the label weights is \(\ab C(1/2,1/2)=1\).
+
+Let \(B_n\) be the set of distinct words spelled by \(n\) labels and
+let \(s_n\) be its total weight. Since weights multiply under
+concatenation, \(s_n\leq1\) and \(s_{m+n}\leq s_m s_n\).
+Suppose two different label sequences \(u,v\) have the same spelling.
+Then \(uv\) and \(vu\) have the same spelling and the same number \(d\)
+of labels. They are different, since otherwise the shorter of \(u,v\)
+would be a prefix of the longer and equality of spelling lengths would
+give \(u=v\). Thus \(s_d<1\), and
+\[
+ \sum_{n\geq0}s_n
+   \leq \sum_{k\geq0}\sum_{r=0}^{d-1}s_d^k s_r
+   \leq \frac{d}{1-s_d}<\infty .
+\]
+In the ring of noncommutative formal power series, inversion gives
+\[
+ \sum_{w\in\words} w
+    =(1-a-b)^{-1}=Q(1-C)^{-1}P=Q\left(\sum_{n\geq0}C^n\right)P .
+\]
+Consequently every word belongs to
+\((\supp Q) B_n (\supp P)\) for some \(n\), even though terms on the
+right may cancel. The total weight of all words would therefore be at
+most the product of the weights of the two finite supports times
+\(\sum_n s_n\). This is impossible since words of each length have
+total weight one. Thus distinct label sequences have different
+spellings. In particular there are no repeated words among the labels.
+
+Finally, adjoining any new word would give a finite set of total weight
+\(K>1\). If this set were a code of maximum word length \(m\), its
+concatenations of \(n\) elements would have total weight \(K^n\) and
+length at most \(mn\), so \(K^n\leq mn+1\) for all \(n\).
+This is impossible.
+\end{proof}
+
+In the commutative image we can keep track of all possible extensions
+at once. For a finite set \(U\subseteq\words\) of nonempty words define
+\begin{equation}\label{eq:avail}
+ T_U=\frac{1-\ab U}{1-X-Y}\in\mathbb Z[[X,Y]] .
+\end{equation}
+Writing \(t_{ij}=[X^iY^j]T_U\), we have
+\begin{equation}\label{eq:extension}
+ t_{ij}=\binom{i+j}{i}-
+ \sum_{\substack{w\in U\\ |w|_a\le i,\ |w|_b\le j}}
+     \binom{i+j-|w|}{i-|w|_a}.
+\end{equation}
+
+\begin{lemma}\label{lem:tree}
+A finite code \(U\) is commutatively equivalent to a prefix code if
+and only if \(T_U\geq0\).
+\end{lemma}
+\begin{proof}
+For a prefix code the extensions counted in \eqref{eq:extension}
+are disjoint at each composition. The coefficients depend only on the
+multiset of compositions, which proves necessity.
+
+Conversely, suppose \(T_U\geq0\). We choose the words of a prefix code
+in order of increasing length. At each composition \((i,j)\) there are
+\(\binom{i+j}{i}\) candidates. Those excluded by the shorter words
+already chosen are counted without overlap by the corresponding terms of
+\eqref{eq:extension}. The remaining terms of the sum count one candidate
+for each required word of composition \((i,j)\). Since \(t_{ij}\geq0\),
+we can choose that many distinct candidates. Different compositions at
+the same length have disjoint sets of candidates. This constructs the
+desired prefix code and a bijection by matching words of equal composition.
+\end{proof}
+
+If \(C\) satisfies Lemma~\ref{lem:code}, then by \eqref{eq:avail}
+we have \(T_C=\ab P\,\ab Q\). We now construct the factors so that one
+coefficient of this product is negative.
+
+\section{A polynomial with nonnegative word coefficients}\label{sec:construction}
+
+The signed factor \(Q\) has just one negative term, the word \(babb\).
+The two summands of \(P\) below allow us to cancel all negative terms
+in \(1-P(1-a-b)Q\) while retaining one negative coefficient in
+\(\ab P\,\ab Q\). To keep track of the order of multiplication put
+\[
+ x=a^2,\qquad y=ab,\qquad z=b^2,\qquad v=baz,\qquad D=(y+z)a .
+\]
+Define
+\begin{equation}\label{eq:small}
+ \begin{gathered}
+ F=1+yv,\qquad G=(1+x^2)F+xv,\\
+ R=1+x,\qquad L=1+y+yx^4,\\
+ E=LRD-y^2a-yx^4za+yaza.
+ \end{gathered}
+\end{equation}
+Our factors and the polynomial of the code are
+\begin{equation}\label{eq:code}
+ P=LR+E,\qquad Q=(1+b)(1+a)G-v,\qquad C=1-P(1-a-b)Q .
+\end{equation}
+The two subtracted words in \(E\) occur in \(LRD\). Moreover \(ya\)
+occurs in \(E\), and the added word \(yaza=(ya)(za)\) therefore
+occurs in \(ED\). In particular,
+\begin{equation}\label{eq:Ed}
+ 0\leq ya\leq E\leq PD .
+\end{equation}
+
+\begin{proposition}\label{prop:positive}
+The polynomial \(C\) of \eqref{eq:code} is nonnegative in
+\(\mathbb Z\langle a,b\rangle\).
+\end{proposition}
+
+\begin{proof}
+We first separate the terms coming from \(D\) in \((1-a-b)Q\).
+Put
+\[
+ S=1+x^2 F,\qquad M=G+(a+b)v,\qquad V=xG+v .
+\]
+Since \((1-a-b)(1+b)(1+a)=1-x-y-z-D\), we have
+\begin{align}
+ (1-a-b)Q
+  &=(1-D)G-xG-(y+z)G-v+(a+b)v\notag\\
+  &=(1-D)M - V -(y+z)S. \label{eq:HQ}
+\end{align}
+Here \(G-S=(x+y)v\) and \(D(a+b)=(y+z)(x+y)\).
+
+Next we compare \(RM\) and \(RV\). Since \((a+b)v=Dz\), their
+difference is \(R(G-V)+RDz\). By \eqref{eq:small},
+\[
+ R(G-V)=(1-x^2)G-(1+x)v=F-x^4F-x^3v-v .
+\]
+Thus with \(W=x^4F+x^3v+v\) we obtain
+\begin{equation}\label{eq:RM}
+ RM+W=RV+RDz+F .
+\end{equation}
+Substituting \eqref{eq:HQ} into \eqref{eq:code} and then using
+\eqref{eq:RM}, we get
+\begin{align}
+ C&=1+(PD-E)M-LRM+PV+P(y+z)S\notag\\
+  &=1+(PD-E)M+EV+P(y+z)S+LW-LRDz-LF .\label{eq:cancel}
+\end{align}
+
+It remains to account for \(LRDz+LF\). Multiplying the formula for
+\(E\) on the right by \(z\) gives
+\[
+ LRDz=Ez+yav+yx^4bv-y^2v,
+\]
+where \(yaz=av\), \(zaz=bv\) and \(azaz=yv\).
+Now \(LF=(1+y)(1+yv)+yx^4F\). Consequently
+\begin{equation}\label{eq:residue}
+ LRDz+LF=1+Ez+y+yav+yx^4bv+yv+yx^4F .
+\end{equation}
+We have the coefficientwise inequalities
+\[
+ \begin{aligned}
+ Ez+y &\leq P(y+z)S,\\
+ yav+yx^4bv &\leq EV,\\
+ yv+yx^4F &\leq LW .
+ \end{aligned}
+\]
+Indeed \(S\) has constant term one, \(E\leq P\), and \(P\) has constant
+term one. For the middle inequality use \(ya\leq E\) and
+\(v+x^3yv\leq V\), observing that \(ya x^3yv=yx^4bv\).
+For the last inequality use \(y\leq L\) and \(v+x^4F\leq W\).
+By \eqref{eq:Ed}, \((PD-E)M\geq0\), so \eqref{eq:cancel} and
+\eqref{eq:residue} give \(C\geq0\).
+\end{proof}
+
+Both \(P\) and \(Q\) have constant coefficient one. By
+Proposition~\ref{prop:positive} and Lemma~\ref{lem:code}, \(C\) is the
+characteristic polynomial of a finite maximal code. We have
+\[
+ \ab P(1,1)=6+(12-2+1)=17,\qquad
+ \ab Q(1,1)=4\cdot5-1=19.
+\]
+It follows from \eqref{eq:code} that \(|C|=1+17\cdot19=324\).
+The longest words in \(P\) and \(Q\) have lengths 15 and 12,
+respectively, and their coefficients are positive. The terms of
+length 28 in \(P(a+b)Q\) cannot cancel with a term of \(PQ\), so the
+maximum word length in \(C\) is 28.
+
+\section{An excess of one extension}\label{sec:counts}
+
+We determine the sign of every coefficient of \(T_C=\ab P\,\ab Q\).
+Write \(P_j\) for the multiset of exponents of \(X\) in
+\([Y^j]\ab P\), with repetitions according to the coefficients.
+Define \(Q^+_j\) similarly for \(\ab Q+XY^3\), so that the negative
+term \(-v\) of \(Q\) is omitted. The lists follow from
+\eqref{eq:small} and \eqref{eq:code}.
+\begin{equation}\label{eq:lists}
+\begin{array}{c@{\qquad}l@{\qquad}l}
+\toprule
+ j & P_j & Q_j^+\\
+\midrule
+ 0 & 0,2          & 0,1,4,5\\
+ 1 & 1,2,3,4,9,11 & 0,1,4,5\\
+ 2 & 1,3,5,11,13  & \varnothing\\
+ 3 & 2,3,4,12     & 3,4\\
+ 4 & \varnothing & 2,3,3,4,6,7\\
+ 5 & \varnothing & 2,3,6,7\\
+\bottomrule
+\end{array}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to exclude commutative equivalence. In row \(j+3\) of
+\(\ab P\,\ab Q\) the negative contributions have magnitude one and
+occur at the exponents \(P_j+1\). They are distinct.
+For the purposes of sign, we can ignore repetitions in the positive
+contributions. Writing \(I+J=\{i+k:i\in I,\ k\in J\}\) for sets of
+exponents, we find from \eqref{eq:lists} that
+\[
+\begin{aligned}
+ P_0+1&=\{1,3\}\subseteq(P_2+Q^+_1)\cup(P_0+Q^+_3),\\
+ (P_1+1)\setminus\{10\}&=\{2,3,4,5,12\}
+          \subseteq(P_0+Q^+_4)\cup(P_1+Q^+_3),\\
+ P_2+1&=\{2,4,6,12,14\}\subseteq(P_0+Q^+_5)\cup(P_1+Q^+_4),\\
+ P_3+1&=\{3,4,5,13\}\subseteq P_1+Q^+_5.
+\end{aligned}
+\]
+In row 4 the only nonempty sums contributing positively are
+\(P_0+Q^+_4\), \(P_1+Q^+_3\), and \(P_3+Q^+_1\). None contains 10.
+Hence
+\begin{equation}\label{eq:negative}
+ [X^{10}Y^4]T_C=-1,\qquad
+ [X^iY^j]T_C\geq0 \quad\text{for }(i,j)\ne(10,4).
+\end{equation}
+By \eqref{eq:extension} the required number of extensions at
+\((10,4)\) is \(\binom{14}{10}+1=1002\). Lemma~\ref{lem:tree}
+now proves the theorem.
+\end{proof}
+
+The absence of any other negative coefficient has a consequence for
+all subcodes. Let
+\[
+ B=\{w\in C: |w|_a\leq10,\ |w|_b\leq4\}.
+\]
+
+\begin{corollary}\label{cor:subcode}
+For every \(U\subseteq C\), the code \(U\) is commutatively equivalent
+to a prefix code if and only if \(B\not\subseteq U\).
+Moreover \(|B|=88\).
+\end{corollary}
+
+\begin{proof}
+Since \(U\subseteq C\), the series
+\[
+ T_U-T_C=\frac{\ab C-\ab U}{1-X-Y}
+\]
+is nonnegative. Its coefficient at \(X^{10}Y^4\) is positive precisely
+when \(C\setminus U\) contains a word of \(B\), by
+\eqref{eq:extension}. As the coefficient is an integer, the assertion
+follows from \eqref{eq:negative} and Lemma~\ref{lem:tree}.
+
+To count \(B\), put \(t_{ij}=[X^iY^j]T_C\). Summing the coefficients of
+\(1+(X+Y-1)T_C=\ab C\) over \(0\leq i\leq10\), \(0\leq j\leq4\) gives
+\[
+ |B|=1-t_{10,4}+\sum_{j=0}^3\sum_{i=0}^9 t_{ij}.
+\]
+By \eqref{eq:lists} the four inner sums in order are \(8,25,28,25\).
+Thus \(|B|=2+8+25+28+25=88\).
+\end{proof}
+
+\section{Arbitrarily large minimal obstructions}\label{sec:iteration}
+
+An obstruction to commutative equivalence need not be visible in a
+small subcode. In fact, its size can be within a fixed additive
+constant of the size of the whole maximal code.
+
+\begin{theorem}\label{thm:iterate}
+For every integer \(n\geq2\) there is a finite maximal binary code
+\(C_n\) with \(323n+1\) words and a subset \(B_n\) of \(323n-253\) words
+such that, for every \(U\subseteq C_n\),
+\[
+ U\text{ is commutatively equivalent to a prefix code}
+ \quad\Longleftrightarrow\quad B_n\not\subseteq U .
+\]
+The sole negative coefficient of \(T_{C_n}\) is \(-1\), at
+\(X^{10n}Y^{4n}\).
+\end{theorem}
+
+\begin{proof}
+Put \(Z=X^{10}Y^4\). There is a word \(w\in C\) of composition
+\((10,4)\). Indeed, the coefficient of \(Z\) in
+\(1+(X+Y-1)T_C\) is positive by \eqref{eq:negative}.
+Fix one such \(w\) and put
+\[
+ C_n=\{w^n\}\ \cup\!
+       \bigcup_{k=0}^{n-1} w^k\bigl(C\setminus\{w\}\bigr).
+\]
+Regarding the elements of \(C\) as letters, this is a prefix code.
+Decoding a concatenation first into letters of \(C\) and then into
+these blocks proves unique decipherability over \(\{a,b\}\).
+The union is disjoint for the same reason, giving \(323n+1\) words.
+In the commutative image,
+\[
+ 1-\overline{C_n}=(1-\ab C)(1+Z+\dots+Z^{n-1}).
+\]
+At \(X=Y=1/2\) this gives Kraft sum one, which proves maximality by
+the final argument of Lemma~\ref{lem:code}.
+
+Write \(T_C=1-Z+H\). By \eqref{eq:negative}, \(H\geq0\) and neither
+\(1\) nor \(Z\) occurs in \(H\). Its degree is at most 27, so no
+higher power of \(Z\) occurs either. Therefore
+\[
+ T_{C_n}=1-Z^n+(1+Z+\dots+Z^{n-1})H .
+\]
+The last summand has no term at \(Z^n\). This proves the sign claim.
+Taking
+\[
+ B_n=\{u\in C_n: |u|_a\leq10n,\ |u|_b\leq4n\},
+\]
+the proof of Corollary~\ref{cor:subcode} gives the required equivalence.
+
+It remains to count the words outside \(B_n\). By \eqref{eq:lists},
+the separate degrees of \(T_C\) in \(X,Y\) are at most 20 and 8.
+Thus every word of \(C\) has at most 21 copies of \(a\) and at most
+9 copies of \(b\). All blocks with \(k\leq n-3\) lie in \(B_n\), as
+does \(w^n\). At \(k=n-1\), the excluded words correspond to the
+\(324-88=236\) words of \(C\setminus B\). At \(k=n-2\), exclusion
+requires 21 letters \(a\) or 9 letters \(b\). From
+\(\ab C=1+(X+Y-1)T_C\) the respective numbers are the sums of the
+coefficients on the lines \(i=20\) and \(j=8\) of \(T_C\).
+By \eqref{eq:lists} these are \(1\cdot2=2\) and \(4\cdot4=16\).
+The two classes are disjoint since words have length at most 28.
+Hence \(|C_n\setminus B_n|=236+2+16=254\), as claimed.
+\end{proof}
+
+We can remove the restriction to a binary alphabet by lifting each word
+to all its preimages under a letter map.
+
+\begin{corollary}\label{cor:many}
+Let \(\mathcal A\) be any finite alphabet with \(q\geq2\) letters and
+let \(m\geq1\). There is a finite maximal code over \(\mathcal A\)
+that is not commutatively equivalent to a prefix code, although every
+subcode with at most \(m\) words is.
+\end{corollary}
+
+\begin{proof}
+Choose \(n\) with \(|B_n|>m\). Fix a surjection
+\(\pi:\mathcal A\to\{a,b\}\) and apply it letter by letter.
+Set \(D=\pi^{-1}(C_n)\). Projecting a concatenation determines
+its cuts uniquely since \(C_n\) is a code and \(\pi\) preserves lengths.
+Thus \(D\) is a code. If \(p=|\pi^{-1}(a)|/q\), counting the lifts of
+each word gives
+\[
+ \sum_{v\in D}q^{-|v|}=\overline{C_n}(p,1-p)=1
+\]
+by the factorization of \(1-\overline{C_n}\) and \eqref{eq:code}.
+The weight argument of Lemma~\ref{lem:code} with base \(q\) gives
+maximality. Restricting to one letter above \(a\) and one above \(b\)
+gives a copy of \(C_n\). A prefix realization of \(D\) would restrict
+to one of this copy, since a rearrangement introduces no new letters.
+
+Now take \(U\subseteq D\) with \(|U|\leq m\). The set \(\pi(U)\)
+has size less than \(|B_n|\), so it admits a prefix realization by
+Theorem~\ref{thm:iterate}. For each \(x\in\pi(U)\), choose a permutation
+of its positions realizing the assigned binary word and apply this
+same permutation to every lift of \(x\) in \(U\).
+Within each fiber this gives distinct words of equal length. Words
+from distinct fibers have prefix-incomparable projections. This is
+the required prefix realization of \(U\).
+\end{proof}
+
+\subsection*{Formal verification}
+The Lean proof \cite{Lean} of the binary counterexample uses a
+Sardinas--Patterson invariant \cite{SP} for unique decipherability,
+the Kraft sum for maximality, and the counts \(1002>1001\) for the
+obstruction. It is independent of the signed factor argument.
+
+\subsection*{Acknowledgments}
+We thank \texttt{592pmp4wyd-dot} for the Lean statement \cite{LTS}.
+The search, mathematical arguments, Lean proofs and writing used
+OpenAI Codex.
+
+\begin{thebibliography}{9}
+
+\bibitem{Kra}
+D.~Kraizberg, \emph{A weak structural form of commutative equivalence
+in finite codes}, 2026,
+\href{https://arxiv.org/abs/2603.27656}{arXiv:2603.27656}.
+
+\bibitem{Li}
+S.~Li, \emph{A 111-word counterexample to Schützenberger's factorization
+conjecture}, 2026,
+\href{https://hexagonmath.org/pdf/2612.04440v1}{Hexagon 2612.04440v1}.
+
+\bibitem{McM}
+B.~McMillan, \emph{Two inequalities implied by unique decipherability},
+IRE Trans. Inform. Theory \textbf{2} (1956), no.~4, 115--116,
+\href{https://doi.org/10.1109/TIT.1956.1056818}{doi:10.1109/TIT.1956.1056818}.
+
+\bibitem{SP}
+A.~A.~Sardinas and G.~W.~Patterson,
+\emph{A necessary and sufficient condition for the unique decomposition of
+coded messages}, IRE National Convention Record, Part~8 (1953), 104--108.
+
+\bibitem{Shor}
+P.~W.~Shor, \emph{A counterexample to the triangle conjecture},
+J. Combin. Theory Ser.~A \textbf{38} (1985), no.~1, 110--112,
+\href{https://doi.org/10.1016/0097-3165(85)90032-9}{doi:10.1016/0097-3165(85)90032-9}.
+
+\bibitem{LTS}
+Left to Solve, \emph{Is every finite maximal code a shuffled prefix code?},
+\href{https://lefttosolve.com/p/commutative-equivalence-maximal-codes}
+{problem statement and Lean definitions}, 2026.
+
+\bibitem{Lean}
+\texttt{yxchen-leo}, \emph{Formal disproof of commutative equivalence},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/349673}{Left to Solve
+contribution 349673}, 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/59592aee6d111de6db847554ce2061eb76d3d0f0/proofs/commutative-equivalence-maximal-codes.lean}
+{Lean source at revision \texttt{59592aee6d11}}.
+
+\end{thebibliography}
+\end{document}

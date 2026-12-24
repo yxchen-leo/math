@@ -1,0 +1,27 @@
+{
+  "slug": "hermite-moment-continuation",
+  "title": "Strict positivity of the continuation of a Hermite moment series",
+  "short_title": "Positivity of the Hermite moment series",
+  "area": "Analysis",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "For every integer k ≥ 3, the signed exponential series built from moments of the normalized Hermite polynomial of order 2k at a standard Gaussian continues real-analytically along the nonnegative axis and remains strictly positive.",
+  "summary_zh": "对每个整数 k ≥ 3，以标准高斯变量上的 2k 阶归一化 Hermite 多项式各阶矩构造的带符号指数级数，沿非负实轴具有严格为正的实解析延拓。",
+  "coverage": "整题为书面论证。关联的合并 PR 给出导数恒等式这一子步骤。",
+  "references": {
+    "problem": "MO 507347",
+    "pull_requests": [
+      347573
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/hermite-moment-continuation/paper.pdf",
+    "local_source": "preprints/hermite-moment-continuation/tex/main.tex",
+    "pages": 13,
+    "paper_sha256": "40cd56aa17da4c408c692e841c62a982af8b14fa07c2bb4edcb0be26d6c45454",
+    "materials": "preprints/hermite-moment-continuation/materials.json"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a000330-signed-indices",
+  "title": "Signed square-pyramidal indices",
+  "short_title": "Signed square-pyramidal indices",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A cubic reformulation with odd variables gives a finite search for three signed indices. The notes check the witnesses of retiredrats for 5557, 5883, 6312 and 7872. The search gives no global obstruction.",
+  "summary_zh": "把三个有符号下标的问题化为奇整数的三次式，给出有限搜索方法，并复核 5557、5883、6312、7872 的已知见证。",
+  "coverage": "四个见证来自 retiredrats。搜索区间之外没有排除结论，不能从有限搜索推出 5323 或 8782 不可表示。",
+  "references": {
+    "problem": "OEIS A000330"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a000330-signed-indices/notes/01.md",
+    "materials": "preprints/oeis-a000330-signed-indices/materials.json"
+  }
+}

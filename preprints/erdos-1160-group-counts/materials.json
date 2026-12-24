@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Erdős 1160 的求和变体",
+      "bytes": 5593,
+      "sha256": "89c25d81321eb047f975c1004d8b414258668cbf445a55d03441146449c6ede0"
+    }
+  ],
+  "index": "25968b1aef1d501bcbe9c46296663fe64a578e2cb15ddfcb8e4193357be503df",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "c4bab5015c6fcb6297f6baf1989f0009d143353d7660f58ea576691b7cc44e70",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 7801,
+    "imports": [
+      "FormalConjectures.ErdosProblems.«1160»"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "ff907d9a981b8c78a92af48bf8b82d4b2fe66ae66bc6a88f0e236e1cc63289eb",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "SumCheck.lean": "b1c75b23d9d7ebcc0a9e033d78437a178d650024987eb738500d56d46218ea0a",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "610f06efecb2cda5fcf0bbd327d9691fcd822176c5ce68d7889bd6934366572b"
+}

@@ -1,0 +1,249 @@
+[
+ {
+  "branch_nodes": 4,
+  "by_clique_size": {
+   "3": 2,
+   "4": 1
+  },
+  "characteristic": 2,
+  "factors": [
+   2,
+   2
+  ],
+  "field_size": 4,
+  "modulus_low_coeffs": [
+   1,
+   1
+  ],
+  "normalized_candidates": 2,
+  "threshold": 3
+ },
+ {
+  "branch_nodes": 1,
+  "by_clique_size": {},
+  "characteristic": 2,
+  "factors": [
+   2,
+   2
+  ],
+  "field_size": 8,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0
+  ],
+  "normalized_candidates": 0,
+  "threshold": 3
+ },
+ {
+  "branch_nodes": 43,
+  "by_clique_size": {
+   "7": 12,
+   "8": 2
+  },
+  "characteristic": 2,
+  "factors": [
+   2,
+   2,
+   2
+  ],
+  "field_size": 8,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0
+  ],
+  "normalized_candidates": 12,
+  "threshold": 7
+ },
+ {
+  "branch_nodes": 22,
+  "by_clique_size": {
+   "7": 6,
+   "8": 1
+  },
+  "characteristic": 2,
+  "factors": [
+   2,
+   4
+  ],
+  "field_size": 8,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0
+  ],
+  "normalized_candidates": 6,
+  "threshold": 7
+ },
+ {
+  "branch_nodes": 631,
+  "by_clique_size": {
+   "15": 84,
+   "16": 6
+  },
+  "characteristic": 2,
+  "factors": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "field_size": 16,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "normalized_candidates": 222,
+  "threshold": 15
+ },
+ {
+  "branch_nodes": 1471,
+  "by_clique_size": {
+   "13": 364,
+   "14": 91,
+   "15": 14,
+   "16": 1
+  },
+  "characteristic": 2,
+  "factors": [
+   4,
+   4
+  ],
+  "field_size": 16,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "normalized_candidates": 16,
+  "threshold": 13
+ },
+ {
+  "branch_nodes": 211,
+  "by_clique_size": {
+   "15": 28,
+   "16": 2
+  },
+  "characteristic": 2,
+  "factors": [
+   2,
+   2,
+   4
+  ],
+  "field_size": 16,
+  "modulus_low_coeffs": [
+   1,
+   1,
+   0,
+   0
+  ],
+  "normalized_candidates": 28,
+  "threshold": 15
+ },
+ {
+  "branch_nodes": 64,
+  "by_clique_size": {
+   "7": 21,
+   "8": 7,
+   "9": 1
+  },
+  "characteristic": 3,
+  "factors": [
+   3,
+   3
+  ],
+  "field_size": 9,
+  "modulus_low_coeffs": [
+   1,
+   0
+  ],
+  "normalized_candidates": 7,
+  "threshold": 7
+ },
+ {
+  "branch_nodes": 1,
+  "by_clique_size": {},
+  "characteristic": 3,
+  "factors": [
+   3,
+   3
+  ],
+  "field_size": 27,
+  "modulus_low_coeffs": [
+   1,
+   2,
+   0
+  ],
+  "normalized_candidates": 1,
+  "threshold": 7
+ },
+ {
+  "branch_nodes": 5251,
+  "by_clique_size": {
+   "25": 600,
+   "26": 50,
+   "27": 2
+  },
+  "characteristic": 3,
+  "factors": [
+   3,
+   3,
+   3
+  ],
+  "field_size": 27,
+  "modulus_low_coeffs": [
+   1,
+   2,
+   0
+  ],
+  "normalized_candidates": 85,
+  "threshold": 25
+ },
+ {
+  "branch_nodes": 2626,
+  "by_clique_size": {
+   "25": 300,
+   "26": 25,
+   "27": 1
+  },
+  "characteristic": 3,
+  "factors": [
+   3,
+   9
+  ],
+  "field_size": 27,
+  "modulus_low_coeffs": [
+   1,
+   2,
+   0
+  ],
+  "normalized_candidates": 25,
+  "threshold": 25
+ },
+ {
+  "branch_nodes": 44552,
+  "by_clique_size": {
+   "21": 8855,
+   "22": 1771,
+   "23": 253,
+   "24": 23,
+   "25": 1
+  },
+  "characteristic": 5,
+  "factors": [
+   5,
+   5
+  ],
+  "field_size": 25,
+  "modulus_low_coeffs": [
+   2,
+   0
+  ],
+  "normalized_candidates": 29,
+  "threshold": 21
+ }
+]

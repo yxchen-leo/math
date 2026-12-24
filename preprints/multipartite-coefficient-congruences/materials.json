@@ -1,0 +1,33 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A prime-square congruence for the balanced multipartite coefficient",
+      "bytes": 10466,
+      "sha256": "ed7612a8ec67ff6ccee4354cd00755df7b09dc99029cd5c70f622ba2dd155231"
+    },
+    {
+      "file": "02.md",
+      "title": "MO 468040　完全等部多部图的平衡系数",
+      "bytes": 4396,
+      "sha256": "efe3f2b0c0f9a697d26d2024ee48263528aa272c9e465d68a8157253c1af0870"
+    },
+    {
+      "file": "03.md",
+      "title": "Adjacent scales",
+      "bytes": 15576,
+      "sha256": "98511350d2212f548738d90eeaed0b03be5fdfbfb8dd254006bdc64ee8513449"
+    }
+  ],
+  "index": "2c4d13fe67a816edc7175d792efd3c9e90331d8e1c494736a6080333f425618d",
+  "computation": {
+    "files": {
+      "computations/at4.py": "5895cfc6739cebcfdc89f3a545eb269420463b6b17bfa10943a0c71bb3b7b6fc",
+      "computations/atchecks.py": "a284f0032350747773ff0b5944a8609bd24fc4ee518988423da27822420f96bb",
+      "computations/atlemma.py": "4eeeaf7cdc70db1f4e43bee584072c58325e9759dc2da3b4956d9941f334c26f",
+      "computations/atinterp.c": "ce5cad67cf5d1c46c09ce7b13305c519cdf609d27e2a6c338a7a1e2012bb6384"
+    },
+    "packed": {}
+  },
+  "guide": "d98fdb09f5e5ce0e38de9aab291037b73611c3f5916a18bcc19afd8536fef4c0"
+}

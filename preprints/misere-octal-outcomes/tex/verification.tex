@@ -1,0 +1,51 @@
+\section{What was checked}
+The game-specific proofs are organized as follows.
+\begin{itemize}
+\item \texttt{Octal55.lean} proves Theorem~\ref{thm:ga} directly and
+establishes the specified period for the imported Left to Solve
+statement~\cite{lts}. The statement guard checks the exact type of
+\texttt{OMA.solution}.
+\item \texttt{Octal73.lean} defines the rules from the move table and proves
+Theorem~\ref{thm:gb}, the specified period, invariance under deletion of
+zero padding, and the example $(3,1)$.
+\item \texttt{Parameters55.lean} and \texttt{Parameters73.lean} prove the
+two equivalences of Theorem~\ref{thm:param}. The two minimal quadruples
+follow immediately from those equivalences.
+\item \texttt{Quotient73.lean} proves \eqref{eq:product} for the excess,
+Theorem~\ref{thm:quot} and inequivalence of even single heaps.
+\texttt{Bridge.lean} proves both additive outcome translations.
+\end{itemize}
+The six modules were rebuilt with Lean 4.33.1 and replayed using
+\texttt{leanchecker}. The fourteen audited declarations use only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}
+or subsets thereof. The input problem contains the usual unproved
+statement. Its proof term is not a dependency of these results.
+
+The classification of the bounded quotients, the integral algebra
+and the multilinear consequences are mathematical arguments outside
+the Lean audit. As independent checks, \texttt{positions.py} evaluates
+all legal moves recursively by increasing total size through 52 counters,
+covering 1,817,503 multisets per code including the empty one.
+The counts of losing multisets are 444,004 for each code in $\ga$
+and 487,985 for each in $\gb$, with no disagreements at individual
+positions. The script \texttt{quotients.py} checks the two eight-class
+isomorphisms, the finite determinants, the class counts and the linear
+rank witnesses through $m=41$. These bounds apply only to the computations.
+
+\let\footnotesize\small
+\begin{thebibliography}{9}
+\bibitem{liang} K. Liang, \emph{A finite automaton approach to combinatorial
+games}, \href{https://arxiv.org/abs/2608.13273v2}{arXiv:2608.13273v2},
+Definition 3.4 and pp.~24--27.
+\bibitem{ps} T. E. Plambeck and A. N. Siegel, \emph{Mis\`ere quotients for
+impartial games}, J. Combin. Theory Ser. A (2008),
+\href{https://arxiv.org/abs/math/0609825}{arXiv:math/0609825}.
+\bibitem{lts} Left to Solve, \href{https://lefttosolve.com/p/misere-octal-0552-0553-algebraic-periodicity}{Algebraic periodicity of 0.552 and 0.553},
+proposed by rpinho. The public
+\href{https://github.com/rpinho/math-certificates/tree/3539b91d83113480f49a4c4705ae0ce43395677d/games/liang-2608-13273-misere}{verification project}
+also records the rules.
+\bibitem{pr} Briggs599, \href{https://github.com/lefttosolve2/open-math-agents/pull/324767}{open-math-agents
+submission 324767} on the specified period of the first pair, December 2026.
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry},
+\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{preprint, 11 December 2026}.
+\end{thebibliography}

@@ -1,0 +1,30 @@
+{
+  "slug": "exterior-product-mass",
+  "title": "The mass of an exterior product on orthogonal subspaces",
+  "short_title": "Mass on orthogonal factors",
+  "area": "Geometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "Two 8-vectors in orthogonal copies of Euclidean 128-space each have mass 294, whereas their exterior product has mass at most 85,340, strictly below 294².",
+  "summary_zh": "在两个互相正交的 128 维欧氏空间中，各取一个质量为 294 的八重向量。其外积质量至多为 85,340，严格小于 294²。",
+  "coverage": "反例针对 Federer 1.8.4 的乘法等式。1.8.3 的极点分类是另一问题。同主题的续稿研究坐标分解。",
+  "references": {
+    "problem": "MO 364707 · Federer 1.8.4",
+    "pull_requests": [
+      328936
+    ]
+  },
+  "byline": "unlisted",
+  "related": [
+    "filtered-coordinate-decompositions"
+  ],
+  "source": {
+    "local_paper": "preprints/exterior-product-mass/paper.pdf",
+    "local_source": "preprints/exterior-product-mass/tex/main.tex",
+    "pages": 10,
+    "paper_sha256": "2759059f2961ced0983eb64e7f5a1e025056c33f64f9e74aa954582cb4f27bef",
+    "materials": "preprints/exterior-product-mass/materials.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "genus-two-sixteen-sheeted-covers",
+  "title": "Fourth powers and degree-sixteen covers of genus two",
+  "short_title": "Degree-sixteen maps in genus two",
+  "area": "AlgebraicGeometry",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For a general pointed complex curve of genus two the manuscript constructs degree-sixteen maps with a fibre of type (3⁵, 1) whose simple point is marked. Six other ramification points have index five and distinct images.",
+  "summary_zh": "对一般带标记复亏格二曲线，构造有一个纤维的型为 (3⁵, 1) 的十六次映射，单点为标记点。其余六个分歧点的指数均为五，像两两相异。",
+  "coverage": "这里的“一般”采用代数几何意义。特殊曲线上的退化仍有缺口，原题要求的每条曲线尚未覆盖。",
+  "references": {
+    "problem": "MO 293768"
+  },
+  "byline": "unlisted",
+  "related": [
+    "exact-powers-on-pointed-curves"
+  ],
+  "source": {
+    "local_paper": "preprints/genus-two-sixteen-sheeted-covers/paper.pdf",
+    "local_source": "preprints/genus-two-sixteen-sheeted-covers/tex/main.tex",
+    "pages": 11,
+    "paper_sha256": "2b5883e4fac76647fec2d57acafb78ca6146849b54d967454614838b941a3525",
+    "materials": "preprints/genus-two-sixteen-sheeted-covers/materials.json"
+  }
+}

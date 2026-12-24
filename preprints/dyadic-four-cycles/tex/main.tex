@@ -1,0 +1,48 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Four-cycle obstructions, edge widths and the size of local coefficients},
+  pdfsubject={Tensor networks and algebraic complexity},pdfkeywords={arithmetic tensor geometry, tensor networks, modular approximation, Gaussian width}}
+\title[Four-cycle obstructions and coefficient size]{Four-cycle obstructions, edge widths\\ and the size of local coefficients}
+\author{Chen Yanxi}
+\date{December 24, 2026\quad Version 1.3.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 15A69. Secondary 68Q17, 52A40}
+\keywords{arithmetic tensor geometry, tensor networks, modular approximation, Gaussian width}
+\begin{document}
+\begin{abstract}
+Four sites on a square receive $N$-bit strings. We study sums of
+contractions along the sides that test equality across both diagonals.
+We prove that two formal versions of a lower bound for this problem
+are equivalent. Write $Y$ for the indicator of both equalities.
+With fixed opposite edge widths $u,v$ and external alphabet size
+$2^{u+v}$, exact representation of $Y/2$ modulo one requires and
+admits $2^{2\max(u,v)}$ terms. For an external alphabet of size $2^N$
+with $N\ge2\min(u,v)$, the exact minimum is $2^{2(N-\min(u,v))}$.
+In both cases one term suffices at any positive error if the local
+entries can be large enough. With entries bounded by one and splits
+$u+v=N$ varying by term, error $2^{-2N}$ requires
+$2^{(\sqrt2-1)N-O(\log N)}$ terms. For a cycle of $2m$ sites with
+steps up to $r$, we compute the Gaussian width of the regular polygon
+and optimize the corresponding bound on a line. The best line first
+gives a larger leading coefficient at $m=M_r$, where $8r<M_r\le9r$,
+and remains better thereafter.
+\end{abstract}
+\maketitle
+
+\input{sections/01-conversion}
+\input{sections/02-modular-estimate}
+\input{sections/03-cycles}
+\input{sections/04-placements}
+\input{sections/05-heights}
+\input{sections/06-formalization}
+
+\filbreak
+\subsection*{Materials and acknowledgments}
+The \href{https://github.com/yxchen-leo/dyadic-four-cycles/tree/main}{companion repository} contains the manuscript sources,
+Lean development, reproducible checks and a statement of their scope.
+We thank the authors of the two public formal developments for making
+their definitions and proofs available. OpenAI Codex assisted with
+the conversions, estimates, constructions, formalization, checks and
+writing. The repository records these contributions and their sources.
+
+\input{references}
+\end{document}

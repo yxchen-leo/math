@@ -1,0 +1,78 @@
+\section{The coefficient-one inequality}\label{s:direct}
+
+For a scalar $x\ge0$ the power $x^s$ is a positive weighted integral of $x/(t+x)$. We compare the two traces at each value of the integration variable. This also identifies the equality case before integration.
+
+\begin{proposition}\label{p:res}
+For $t>0$,
+\begin{equation}\label{eq:res}
+ \tr\bigl(X^2(tI+X)^{-1}B\bigr)\le \tr\bigl(XY(tI+Y)^{-1}\bigr).
+\end{equation}
+Equality at any single $t>0$ implies $XY=0$.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ \begin{aligned}
+ R&=A^{1/2}C, & D_0&=A^{1/2}CA^{1/2}, & V&=tI+X,\\
+ G&=RV^{-1}R^*, & T&=RW^{-1}R^*, & W&=tI+Y .
+ \end{aligned}
+\]
+Then $R^*R=X$ and $D_0^2=RAR^*$. We first show that
+\begin{equation}\label{eq:diag}
+ t\tr T \le t\tr G+\tr(D_0GD_0).
+\end{equation}
+For each unit eigenvector $e$ of $T$ with eigenvalue $\lambda$, we will prove
+\[
+ e^*(tG+D_0GD_0)e\ge t\lambda.
+\]
+Since $G\succeq0$, this holds when $\lambda=0$. Suppose $\lambda>0$ and put
+\[
+ v=\lambda^{-1}W^{-1}R^*e,\qquad
+ a=t v^*v,\quad b=v^*Yv,\quad z=e^*D_0e.
+\]
+Thus $Rv=e$, $v^*Xv=1$, $a+b=v^*Wv=\lambda^{-1}$ and $v^*Vv=1+a$. For every vector $u$, Cauchy--Schwarz gives
+\[
+ |e^*u|^2=|v^*R^*u|^2\le(v^*Vv)(u^*Gu)=(1+a)u^*Gu .
+\]
+Taking $u=e$ and $u=D_0e$ yields
+\[
+ (1+a)e^*(tG+D_0GD_0)e\ge t+z^2 .
+\]
+We still need a lower bound on $z$. Cauchy--Schwarz for the form given by $C$, followed by ordinary Cauchy--Schwarz, gives
+\[
+ 1=|e^*A^{1/2}Cv|^2\le z(v^*Cv),\qquad
+ (v^*Cv)^2\le (v^*v)(v^*C^2v)=\tfrac at(1+b).
+\]
+In particular $z^2a(1+b)\ge t$. Since $a>0$ and $b\ge0$,
+\[
+ \begin{aligned}
+ (a+b)(t+z^2)-t(1+a)
+ &=z^2(a+b)+t(b-1)\\
+ &\ge t/(1+b)+t(b-1)=tb^2/(1+b).
+ \end{aligned}
+\]
+It follows that $e^*(tG+D_0GD_0)e\ge t\lambda$, strictly if $b>0$. Summing over an orthonormal eigenbasis of $T$ proves \eqref{eq:diag}.
+
+Cyclicity gives
+\[
+ \tr T=\tr(XW^{-1}),\quad \tr G=\tr(XV^{-1}),\quad
+ \tr(D_0GD_0)=\tr(X^2V^{-1}A).
+\]
+Since $I-A=B$, $I-tV^{-1}=XV^{-1}$ and $I-tW^{-1}=YW^{-1}$, we have
+\[
+ \begin{aligned}
+ \tr X-t\tr G-\tr(D_0GD_0)&=\tr(X^2V^{-1}B),\\
+ \tr X-t\tr T&=\tr(XYW^{-1}).
+ \end{aligned}
+\]
+Thus \eqref{eq:diag} is equivalent to \eqref{eq:res}.
+
+If equality holds, every positive-eigenvalue vector in the basis has $b=0$, hence $Yv=0$. Now $R^*e=\lambda Wv=\lambda t v$, so $YR^*e=0$. If $\lambda=0$, positive definiteness of $W^{-1}$ gives $R^*e=0$. Thus $YR^*=0$ and $YX=0$. Taking adjoints finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:unit}]
+Since $0<s<1$, the integral defining $c_s^{-1}$ is positive and finite.
+The substitution $t=xu$ gives
+$x^s=c_s\int_0^\infty t^{s-1}x/(t+x)\dd t$ for $x>0$, and both sides vanish at zero. Applying this identity on each eigenspace, we integrate \eqref{eq:res} against $c_s t^{s-1}\dd t$. The inequality is strict if $XY\ne0$, by Proposition~\ref{p:res} and continuity in $t$. Conversely, if $XY=0$, the right trace vanishes and the left trace is nonnegative.
+\end{proof}

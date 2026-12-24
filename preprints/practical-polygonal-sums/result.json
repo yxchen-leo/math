@@ -1,0 +1,25 @@
+{
+  "slug": "practical-polygonal-sums",
+  "title": "Sparse exceptions for sums of a practical number and a polygonal number",
+  "short_title": "Practical and polygonal sums",
+  "area": "NumberTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "preprint",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For each fixed admissible order s from 5 through 18, the count up to X of exceptions to representation by a practical number plus one ordinary polygonal number is O_s(log log(3X)). Index zero is allowed.",
+  "summary_zh": "对猜想中符合条件的固定阶数 5 ≤ s ≤ 18，不能表示为一个实用数与一个普通 s 边形数之和的正整数在 X 以内至多有 O_s(log log(3X)) 个。允许多边形数下标为零。",
+  "coverage": "猜想排除 s 模 12 等于 0 或 4 的情形。稀疏例外上界不排除无穷多个例外，证明中的 Siegel 定理也未给出可用的枚举截点。",
+  "references": {
+    "problem": "Somu–Tran · Conjecture 13"
+  },
+  "source": {
+    "local_paper": "preprints/practical-polygonal-sums/paper.pdf",
+    "local_source": "preprints/practical-polygonal-sums/tex/main.tex",
+    "pages": 12,
+    "paper_sha256": "32cda42fc02cf4bcfe0e115fefa097c460fb254f44c2d150a802de0529563a8c",
+    "materials": "preprints/practical-polygonal-sums/materials.json"
+  }
+}

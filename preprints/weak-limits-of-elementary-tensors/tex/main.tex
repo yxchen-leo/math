@@ -1,0 +1,68 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,hmargin=1.10in,vmargin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Nonzero weak limits of elementary tensors},
+ pdfsubject={Research draft for MathOverflow 463904}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\W}{\mathfrak X}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pt}{\widehat\otimes_\pi}
+\newcommand{\wto}{\rightharpoonup}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\scl}{\operatorname{scl}_{w}}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\title[Nonzero weak limits of elementary tensors]{Nonzero weak limits of elementary tensors}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+We give a negative answer to Question 3.9 of Rodr\'iguez and Rueda Zoca.
+For a reflexive complex Banach space $E$ there are weakly null unit
+vectors $f_k\in E^*$ and $x_k\in E$ with $f_k(x_k)=1$ whose elementary
+tensors converge weakly in $E^*\pt E$ to a tensor of norm one. We use
+the hereditary real operator theorem of Wang and Zhu and construct
+a subspace on which the scalar part of an operator is represented by
+a projective tensor. We also determine the weak closure of tensors of
+fixed bounded rank for arbitrary Banach spaces. For subspaces of
+$\ell_p$, $1<p<\infty$, sequential closure in the dual-space pairing
+behaves differently. For $p\ne2$ we construct a unit tensor approximable
+by a net of unit elementary tensors with weakly null factors but by
+no weakly convergent sequence of uniformly bounded rank.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{operators}
+\input{cubes}
+\input{averages}
+\input{words}
+\input{closure}
+\input{lp}
+\input{references}
+\end{document}

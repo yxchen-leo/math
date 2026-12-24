@@ -1,0 +1,111 @@
+\section{A completely continuous quotient}\label{sec:main}
+
+A series $\sum_n z_n$ in a Banach space $E$ is weakly unconditionally
+Cauchy if $\sum_n|z^*(z_n)|<\infty$ for every $z^*\in E^*$.
+A bounded operator $T$ on $E$ with values in a Banach space $Z$ is
+\emph{unconditionally converging} if it takes every such series to
+an unconditionally convergent series. Pe{\l}czy\'nski's property
+$\VP$ asks that every such operator be weakly compact, for all $Z$.
+R\"abiger's property $\VO$ asks the same question with the single
+target $c_0$. Oktay \cite{MO} asked whether the latter property
+can hold without the former. We give a positive answer.
+
+\begin{theorem}\label{thm:main}
+For any Banach space $X$ over $\K=\R$ or $\C$ there are a Banach space
+$E_X$, a compact Hausdorff space $K$ and an exact sequence
+\begin{equation}\label{eq:exact}
+ 0\longrightarrow C(K)\xrightarrow{\,J\,} E_X
+ \xrightarrow{\,q\,} X\longrightarrow 0
+\end{equation}
+in which $J$ is an isometry and $q$ maps the closed unit ball onto
+the closed unit ball. The map $q$ is completely continuous, meaning
+that it takes weakly null sequences to norm-null sequences.
+Moreover,
+\begin{align*}
+ E_X\text{ has }\VO &\iff X\text{ is Grothendieck},\\
+ E_X\text{ has }\VP &\iff X\text{ is reflexive}.
+\end{align*}
+In particular $E_{\ell^\infty}$ separates these two properties.
+\end{theorem}
+
+The use of a $C(K)$ kernel is motivated by the universal twisted
+sums of Cabello S\'anchez, Castillo, Kalton and Yost \cite[\S2]{CCKY}
+and by the examples of Castillo and Simoes \cite[\S3]{CS} concerning
+the failure of the three-space property for $\VP$. In those examples
+a quotient map onto a separable space does not fix a copy of $c_0$.
+An unconditionally converging quotient onto $c_0$ would immediately
+violate $\VO$ as well. We need a nonreflexive target on which
+every operator into $c_0$ is weakly compact. The classical example
+$\ell^\infty$ is nonseparable. The construction below works without
+a separability assumption on $X$.
+
+\subsection{Coordinates and increments}
+Write $B_X$ for the closed unit ball and take the compact cube
+\[
+    L=\{u\colon B_X\to\K:\ |u(s)|\le 1\ \text{for every }s\in B_X\}
+\]
+with the product topology. For $h\in X^*$ write $\widehat h$ for its
+restriction to $B_X$. Define $E_X$ as the space of $f\in C(L)$ for
+which there exists $x\in X$ with
+\begin{equation}\label{eq:inc}
+ f(v)-f(u)=h(x)\qquad
+ (u,v\in L,\ h\in X^*,\ v-u=\widehat h).
+\end{equation}
+Given $\norm h\le 1$, apply \eqref{eq:inc} at
+$u=-\widehat h,\ v=\widehat h$ with the functional $2h$.
+This gives $|h(x)|\le\norm f_\infty$.
+Thus $x$ is unique, $qf=x$ is linear and $\norm q\le1$.
+If a sequence of functions in $E_X$ converges uniformly, its vectors
+in $X$ are Cauchy. Passing to the limit in \eqref{eq:inc} gives a
+member of $E_X$. This proves completeness in the supremum norm.
+The coordinate $u\mapsto u(s)$ is a lift of $s\in B_X$ of norm
+at most one.
+
+Declare $u\sim v$ when $v-u$ is a dual direction $\widehat h$.
+The possible differences of related points are in the compact set
+$\{\widehat h:\norm h\le2\}$ by Banach--Alaoglu. Conversely a
+difference in that set makes the points related. The relation is
+therefore closed, and $K=L/{\sim}$ is compact Hausdorff. With
+$p:L\to K$ the quotient map, the functions $Jg=g\circ p$ are exactly
+the elements of the kernel. In particular $J$ is isometric.
+
+\begin{lemma}\label{lem:escape}
+Let $x_n\wto0$ in $X$ with $\norm{x_n}\ge d>0$. For every
+finite-dimensional $F\subset X$, eventually $\dist(x_n,F)>d/3$.
+\end{lemma}
+\begin{proof}
+Otherwise, on a subsequence take nearest points $y_n\in F$ with
+$\norm{x_n-y_n}\le d/3$. These points form a bounded sequence,
+so after passing to a further subsequence they converge to a
+vector $y\in F$. Weak lower semicontinuity of the norm gives
+$\norm y\le d/3$, since $x_n-y_n\wto-y$. The inequality
+$\limsup_n\norm{x_n}\le 2d/3$ is impossible.
+\end{proof}
+
+\begin{proposition}\label{prop:escape}
+The quotient map in \eqref{eq:exact} is completely continuous.
+\end{proposition}
+\begin{proof}
+Suppose $f_n\wto0$ in $E_X$ but, after passage to a subsequence,
+$x_n=qf_n$ satisfies $\norm{x_n}\ge d>0$ for all $n$. Fix a nonempty
+basic open cylinder $O\subset L$, restricting the coordinates in
+a finite set $D\subset B_X$. By Lemma~\ref{lem:escape} applied to
+$F=\spanop D$, for every sufficiently large $n$ there exists
+$h\in B_{X^*}$ vanishing on $F$ with $|h(x_n)|>d/3$. Here we used
+Hahn--Banach on $X/F$. Choose $w\in O$ equal to zero off $D$.
+Then both $w+\widehat h$ and $w-\widehat h$ belong to $O$, while
+\[
+ |f_n(w+\widehat h)-f_n(w-\widehat h)|=2|h(x_n)|>2d/3.
+\]
+Thus for every $m$ the open set
+$\bigcup_{n\ge m}\{u\in L:|f_n(u)|>d/3\}$ meets every such cylinder.
+The Baire category theorem gives a common point for these countably
+many dense open sets. This contradicts $f_n(u)\to0$ at every point.
+\end{proof}
+
+In particular $q$ is unconditionally converging. For a weakly
+unconditionally Cauchy series its sums over any sequence of disjoint
+finite index sets tend weakly to zero. The corresponding image sums
+tend to zero in norm. If the image series failed the unconditional
+Cauchy criterion, one could recursively select such sets with image
+sums of norm bounded away from zero. Completeness now suffices.

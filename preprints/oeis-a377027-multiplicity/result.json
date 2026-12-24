@@ -1,0 +1,21 @@
+{
+  "slug": "oeis-a377027-multiplicity",
+  "title": "Arbitrarily large finite multiplicities",
+  "short_title": "Arbitrarily large finite multiplicities",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "For each fixed positive k, infinitely many distinct positive integers appear at least k times each, even after deleting any finite prefix.",
+  "summary_zh": "对每个预先给定的正整数 k，有无穷多个不同的正整数分别在数列中至少出现 k 次。删除任意有限初段后该性质仍成立。",
+  "coverage": "这里的 k 先固定。未证明某个固定值出现无穷多次，无穷重置问题仍开放。",
+  "references": {
+    "problem": "OEIS A377027"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/oeis-a377027-multiplicity/notes/01.md",
+    "materials": "preprints/oeis-a377027-multiplicity/materials.json"
+  }
+}

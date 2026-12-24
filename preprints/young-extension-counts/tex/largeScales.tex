@@ -1,0 +1,212 @@
+\section{Large square dilations of every fixed shape}\label{sec:allscales}
+
+The bounds in Section~\ref{sec:tests} apply in explicit ranges. A
+different argument removes the nonvanishing assumptions on the base
+shape at the cost of an unspecified threshold. Write $m\lambda$
+in this section for the diagram obtained by replacing \emph{each
+cell} by an $m$-by-$m$ square.
+
+\begin{theorem}\label{thm:allscales}
+For every fixed Young diagram $\lambda$ there exists $m_0(\lambda)$
+such that, for each integer $m\ge m_0(\lambda)$, any diagram with
+the same extension census as $m\lambda$ is $m\lambda$ or its
+transpose. There is no restriction on the shape of the competitor.
+\end{theorem}
+
+The proof uses primes proportional to the scale. They recover
+a limiting hook profile, forcing a rational limit for the corner
+coordinates. The first correction to these coordinates is then too
+small to move an integral corner. Finally, the subleading term
+of the reflection law rules out two distinct homothetic families.
+
+\subsection{The boundary and the first loss}
+Place a one at each occupied integer $\lambda_i-i$, $i\ge1$, and
+a zero elsewhere. The word begins with a left tail of ones and
+ends in a right tail of zeros. For a nonempty diagram it has $c$
+occurrences of $01$, one per removable corner. Let
+\[
+ x_0<x_1<\cdots<x_{2c}
+\]
+be the sites at which the bit differs from the preceding bit.
+Put $\epsilon_i=(-1)^i$. Thus $x_0$ is the first zero and the
+finite runs have lengths $x_i-x_{i-1}$ for $1\le i\le2c$.
+The outer coordinates are minus the number of rows and the row
+length at the top. The locations $x_i$ are multiplied by $m$
+under square dilation, by repetition of each bit $m$ times.
+For example the block contributed by the $i$th row starts at
+$m(\lambda_i-i)$ and ends at $m(\lambda_i-i)+m-1$.
+
+\begin{lemma}\label{l:runs}
+The census determines $c$, the shortest finite run length $b$
+and the number of runs of length $b$.
+\end{lemma}
+\begin{proof}
+Deletion swaps $01$ to $10$, so $c=d_1$. Compare with $c$
+independent copies of the word with zeros extending to the left
+and ones to the right of a single $01$. In each copy a sequence of
+swaps is a chain of additions from the empty diagram, by exchanging
+the two bits. At each step choose the copy to use. The number
+$u_j$ of such sequences of length $j$ is known from $c$ alone.
+
+Pair the finite runs as a zero run and the next one run, with an
+internal $01$ in each pair. Before any swap between pairs, the
+evolution within each pair is independent, with swaps restricted
+to its interior edges. To reach the outermost site of a run of
+length $a$ requires at least $a$ swaps starting at the central
+$01$, since the opposite bit travels at most one site per step.
+A swap at the $10$ between successive pairs requires both adjacent
+runs to have reached their outermost sites. Thus it cannot occur
+before step $2b+1$. Neither exterior tail permits an outward swap.
+
+It follows that $d_j=u_j$ for $j\le b$. At step $b+1$ a sequence
+in the independent model can first leave a pair. This requires a
+run of length $b$ and all $b+1$ swaps to proceed consecutively in
+its direction, including the last swap across the end. There is
+one such sequence per shortest run. All the other sequences still
+work in the finite pairs. Thus $u_{b+1}-d_{b+1}$ counts exactly
+these runs, as asserted.
+\end{proof}
+
+For a real list $x$ of this type put $Q_j(x)=\sum_i\epsilon_i x_i^j$,
+with $Q_0=1$. In the integral case the occupied-site representation
+gives
+\begin{equation}\label{e:boundary}
+ \sum_i\epsilon_i e^{x_i z}
+ =1+(e^{z/2}-e^{-z/2})\sum_{j\ge1}P_j\frac{z^j}{j!}.
+\end{equation}
+Indeed the vacancy indicator at $u$ equals
+$\sum_i\epsilon_i\ind_{\{u\ge x_i\}}$. Take its first difference
+and subtract that of the empty diagram. In particular $Q_1=0$
+and $Q_2=2n$. For a fixed base list, $P_j(m\lambda)$ is a
+polynomial in $m$ of degree at most $j+1$ with all exponents
+congruent to $j+1$ modulo two. If $P_r$ is the first nonzero
+even sum then $Q_{r+1}=(r+1)P_r$, so this $r$ is unchanged and
+$P_r(m\lambda)=m^{r+1}P_r(\lambda)$.
+
+\subsection{Hook profiles at prime scales}
+For real increasing lists put
+\begin{equation}\label{e:ramp}
+ W_x(t)=\sum_{0\le i<j\le 2c}\epsilon_i\epsilon_j
+                   (x_j-x_i-t)_+,\qquad t>0 ,
+\end{equation}
+where $u_+=\max(u,0)$. For integral $x$ and $h\ge1$ integral,
+$W_x(h)$ is the number of hooks of length $h$. Multiply the
+vacancy indicator at $u$ by the occupation indicator
+$\sum_j\epsilon_j\ind_{\{u+h<x_j\}}$ and sum over $u\in\Z$.
+This gives exactly \eqref{e:ramp}.
+
+\begin{lemma}\label{l:rational}
+Suppose $m$ tends to infinity through a sequence of integers and
+$y(m)$ is the boundary list of a diagram with the census of
+$m\lambda$. If $y(m)/m$ tends to a strictly increasing list $v$,
+then $W_v=W_x$, where $x$ is the base list, and every $v_i$ is
+rational.
+\end{lemma}
+
+\begin{proof}
+Fix any $t>0$. By the prime number theorem \cite{PNT}, there
+are primes $p_m$ with $p_m/m\to t$. Indeed for each fixed
+$\eta>0$ the difference between the prime counting functions at
+$(t+\eta)m$ and $tm$ tends to infinity, so one may take the least
+prime above $tm$. By Theorem~\ref{thm:newton} the numbers of
+hooks divisible by $p_m$ agree. Divide these counts by $m$ and
+use \eqref{e:ramp}. Only boundedly many terms can contribute
+because the normalized lists stay bounded and $t>0$. Thus
+\[
+ \sum_{a\ge1} W_x(at)=\sum_{a\ge1} W_v(at)\qquad(t>0).
+\]
+M\"obius inversion in $a$, a finite sum at each $t$, gives
+$W_x(t)=W_v(t)$.
+
+The slope jump of $W_v$ at any positive distance is the signed
+sum of the pairs with that distance. The equality implies that
+every noninteger distance has signed sum zero. Cancellation
+requires care here. Work in the rational vector space generated
+inside $\mathbb R$ by $1,v_0,\ldots,v_{2c}$. For any rational
+linear functional $L$ vanishing at $1$, suppose that the values
+$L(v_i)$ are not all the same. Among ordered pairs maximizing
+$L(v_j)-L(v_i)>0$, choose the one maximizing the real number
+$v_j-v_i$. It is unique, by taking the largest site in the top
+level and the smallest in the bottom level. Hence the signed
+sum at this oriented difference is $\pm1$. The positive distance
+$|v_j-v_i|$ has that same signed sum, since each unordered pair
+has exactly one orientation with the given difference. This
+distance cannot be an integer, contradicting the slope jumps.
+
+It follows that all $v_j-v_i$ lie in the rational span of $1$.
+Since $Q_1(v)=0$ by \eqref{e:boundary} and
+$\sum_i\epsilon_i=1$, the common translate is rational as well.
+\end{proof}
+
+\subsection{Parity of the inverse and integral rigidity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allscales}]
+The empty and self-conjugate cases follow already from
+Theorem~\ref{thm:two} and \eqref{e:boundary}. Otherwise orient
+$\lambda$ by $P_r(\lambda)>0$. Suppose a sequence of scales tending
+to infinity admits distinct oriented competitors $\mu_m$.
+Write $y(m)$ for their boundary lists. Their number of removable
+corners is the same fixed $c$ and every finite run has length
+at least $m$, by Lemma~\ref{l:runs}. In particular the top
+row length occurs at least $m$ times and every row has length
+at least $m$. Their area $m^2 n$, with $n=|\lambda|$, therefore
+bounds both the height and the width by $mn$. Pass to a subsequence
+on which $y(m)/m$ converges to $v$. Its consecutive gaps are at
+least one. Lemma~\ref{l:rational} applies.
+
+We claim that for each fixed $j$ the number $P_j(\mu_m)$ is the
+value of a rational function of $m$ of parity $j+1$. This means
+that the function at $-m$ is $(-1)^{j+1}$ times that at $m$.
+The common target quantities $Z_h$ are even polynomials in $m$
+by \eqref{e:boundary} for $\lambda$ and invariance under
+simultaneous sign reversal of the even-indexed power sums.
+The inverse procedure of Section~\ref{sec:inverse} first assigns
+zero to the earlier even sums and $m^{r+1}P_r(\lambda)$ to the
+first nonzero one. At the quadratic step the distinct competitor
+must take the other root given by \eqref{eq:ref}. This is an odd
+polynomial in $m$. Every remaining odd-indexed sum is obtained by
+subtracting an even trial value from an even target, by the
+triangularity and parity of $Z_j$. For each subsequent even
+index $s'>r+2$ the linear equation of the inverse procedure
+divides an even residual by a nonzero constant times
+$P_r(m\lambda)$, so gives an odd rational function. Its companion
+odd-indexed sum has even parity as well. This proves the claim
+by induction to every fixed finite order. The equations apply
+for all indices using the formal logarithm of the polynomial.
+
+It follows by \eqref{e:boundary} that $Q_j(y(m))/m^j$ is the
+value of an even rational function of $m$. Its limit on the
+subsequence is finite. Its expansion at infinity therefore gives
+\[
+ Q_j(y(m)/m)=Q_j(v)+O(m^{-2})
+       \qquad(1\le j\le 2c+1).
+\]
+The map from a list to these $2c+1$ signed power sums has Jacobian
+$[j\epsilon_i v_i^{j-1}]$ at $v$. Its determinant is nonzero
+by the Vandermonde formula. A local smooth inverse gives
+$y_i(m)=m v_i+O(m^{-1})$. Since all $v_i$ are rational and
+the $y_i(m)$ integral, the differences lie in a fixed discrete
+subgroup of the line. Hence $y(m)=mv$ for all sufficiently large
+members of the subsequence.
+
+It remains to use the lower term of the reflection. Write
+$s=r+2$ and $k=r+s+2$. By \eqref{e:boundary} one has
+\[
+ Q_{s+1}=(s+1)P_s+\tfrac14\binom{s+1}{3}P_r
+\]
+on both shapes, since the earlier even sums vanish.
+Consequently \eqref{eq:ref} gives
+\begin{equation}\label{e:scaleerror}
+ \frac{Q_{s+1}(mx)+Q_{s+1}(mv)}
+      {(s+1)m^{r+1}P_r(\lambda)}
+ =k n m^2+\frac{sr}{12}(-r^2+56r+141).
+\end{equation}
+The left side is a constant times $m^2$. The last constant on
+the right is nonzero, since $56^2+4\cdot141=3700$ is not a square.
+This is impossible at infinitely many distinct scales.
+\end{proof}
+
+The proof only uses equality of the prime hook counts, the initial
+loss of deletion sequences, and finitely many logarithmic
+coefficients for each fixed base diagram. The use of a convergent
+subsequence gives no explicit uniform bound for all base shapes.

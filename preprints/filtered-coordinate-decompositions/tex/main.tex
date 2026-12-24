@@ -1,0 +1,599 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,array,booktabs}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.10in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={Optimal coordinate decompositions for a mass counterexample},
+ pdfsubject={A local research supplement to the argument in Left to Solve note 2937119}}
+\setlength{\emergencystretch}{1em}
+\DeclareMathSizes{9}{10}{7}{6}
+\DeclareMathSizes{10}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Scope}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathbf M}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\summ}{\sum_{I\in\B}}
+\newcommand{\nc}{\mathcal N}
+\newcommand{\K}{\mathsf K}
+\newcommand{\T}{\mathsf T}
+\newcommand{\nn}{\mathrm{n}}
+\title[Coordinate decompositions for a mass counterexample]{Optimal coordinate decompositions\\ for a mass counterexample}
+\author{Research note for Chen Yanxi}
+\date{20 December 2026}
+\begin{document}
+\begin{abstract}
+A construction for Federer's question on mass uses the signed coordinate
+support of Z\"ust's $8$-form in dimension $16$. We determine the best
+universal factor attainable on the positive cone of this construction
+using elementary products and filtered coordinate graphs. All signed
+permutations of the axes, independent inclinations on the sixteen axes,
+and arbitrary finite real linear combinations are allowed. The sharp
+factor is $1-38/(22+5\sqrt2+4\sqrt6)^2$. The lower bound uses a binary
+restriction argument, a trigonometric estimate on two blocks of four
+pairs, and a family of linear functionals indexed by six real numbers.
+It bounds the cost of these particular decompositions.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+For a real Euclidean space, write $\M$ for the infimum of the sums of
+Euclidean norms in finite decompositions into simple vectors of the
+specified exterior degree. The mass question in Federer, \S1.8.4,
+is whether $\M(X\wedge Y)=\M(X)\M(Y)$ for factors supported in
+orthogonal subspaces \cite{Fed,MO}. The construction recorded in
+\cite{desk} gives a strict inequality by polarizing Z\"ust's form and
+filtering a diagonal graph. We study how efficiently that argument can
+be used.
+
+Here is the exact finite model. A set $\B$ of $294$ eight-element
+subsets of $[16]$ and signs $a_I$ are specified below.
+There are independent vectors $u_I$ in $\bigwedge^8 S$ and $v_I$
+in $\bigwedge^8 T$ for $I\in\B$, where $S,T$ are orthogonal spaces of
+dimension $128$ each. With the signs incorporated, each of the
+two maps below preserves the norm on the positive cone in $\ell^1(\B)$.
+\[
+ X(x)=\summ x_I u_I,\qquad Y(y)=\summ y_I v_I.
+\]
+We give a matrix $L=(L_{IJ})_{I,J\in\B}$ the cost $\nc(L)$ obtained
+from two types of atoms of unit cost, defined in Section~\ref{atoms}.
+These are matrix units and filtered coordinate graphs. Thus
+\[
+  \M\Big(\sum_{I,J\in\B}L_{IJ} u_I\wedge v_J\Big)\le \nc(L).
+\]
+In particular $L=xy^{\mathsf t}$ represents $X(x)\wedge Y(y)$.
+
+\begin{theorem}\label{main}
+Put $m=(2,32,36,96,64,64)$ and $S_0=\sum_{i=0}^5\sqrt{m_i}
+=22+5\sqrt2+4\sqrt6$. For nonnegative $x,y$ of $\ell^1$ norm one,
+\[
+  \min_{x,y}\nc(xy^{\mathsf t})=1-\frac{38}{S_0^2}<\frac{39}{40}.
+\]
+The minimum is attained with $x_I=y_I=1/(S_0\sqrt{m_i})$
+on the $i$-th class of Table~\ref{classes}.
+\end{theorem}
+
+\begin{remark}
+This gives an upper bound for the actual exterior mass at the displayed
+pair. The lower bound in the theorem is specific to the stated atoms.
+Other simple blades, including graphs with arbitrary changes of basis
+before taking independent inclinations, might give smaller costs.
+The counterexample and the six-class reweighting are background
+from \cite{desk,local}. The optimality argument is the subject of
+this supplement.
+\end{remark}
+
+\section{The six classes of coordinates}
+View $E=\R^{16}$ as two copies of $\C^4$, with real coordinates
+ordered in eight real--imaginary pairs. Call the two blocks $A,B$.
+Let $\omega$ be the standard K\"ahler form and
+$\Omega_A,\Omega_B$ the two standard holomorphic volume forms.
+By Z\"ust \cite[Theorem 1.1]{Zust}, the form
+\[
+ \Phi=\operatorname{Re}(\Omega_A\wedge\Omega_B)
+       +\frac{\omega^4}{24}
+       +\operatorname{Re}(\Omega_A+\Omega_B)\wedge\frac{\omega^2}{2}
+\]
+is self-dual and has comass one. We use this theorem as an external
+input. Write $e_I$ for the coordinate blade in increasing order, and
+$a_I=\Phi(e_I)$. In the binary space $\F_2^{16}$ of subsets under
+symmetric difference let $C$ be defined by the following conditions.
+The four pair parities in each block must agree, independently in
+the two blocks. The number of imaginary indices in the full subset
+must be even. These are seven independent checks, so $\dim C=9$.
+The all-ones word belongs to $C$.
+
+Write $\B=\{I\in C:\abs{I}=8\}$. In either block a word consists of
+whole pairs, denoted by $\K$, or a transversal of the four pairs,
+denoted by $\T$. Expansion of the displayed form gives $a_I=\pm1$
+precisely on $\B$. On four whole pairs the coefficient is $+1$.
+On two transversals it is the real part of $i^{\,h}$ for the
+total number $h$ of imaginary indices. In the mixed case the
+exponent counts imaginary indices of the transversal alone.
+Self-duality gives
+\begin{equation}\label{hodge}
+ a_I a_{I^c}=\epsilon(I,I^c),
+\end{equation}
+where $\epsilon$ is the sign of the concatenated increasing lists.
+
+\begin{table}[ht]
+\caption{Complement-stable classes. The columns $N_j$ count words
+$U\in C$ of weight four with $\abs{I\cap U}=j$.}\label{classes}
+\centering
+\begin{tabular}{clrrr}
+\toprule
+$i$& Description of $I$ &$m_i$&$N_4$&$N_1$\\
+\midrule
+0& Four whole pairs in one block &2&14&0\\
+1& One and three whole pairs &32&6&8\\
+2& Two whole pairs in each block &36&6&0\\
+3& One transversal and two whole pairs &96&2&8\\
+4& Two transversals, both even in imaginary count &64&2&0\\
+5& Two transversals, both odd in imaginary count &64&0&8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the last two columns one counts among the $28$ unions of two
+pairs and the $16$ even transversals supported on a single block.
+Thus every permutation preserving $C$ preserves the six classes
+separately. It preserves the pairing of the coordinates too, since
+the two members of a pair have identical incidences in class $2$,
+and different pairs have different incidences.
+
+There is a finite group $G$ of signed permutations preserving $\Phi$
+and acting transitively on each class. Use the block interchange and,
+independently on each block, complex monomial matrices of determinant
+one with nonzero entries in $\{1,-1,i,-i\}$. Every permutation of
+the four pairs is available after a sign correction. Two choices
+of real versus imaginary axes can be switched simultaneously by
+the phases $i,-i$. These operations give the asserted transitivity
+and preserve the binary support. Their action on the signed blades
+$a_I e_I$ is by ordinary permutation.
+
+\section{From a graph to a matrix}\label{atoms}
+Take $S,T$ to be two orthogonal copies of $E^8$, and put
+$j x=(x,\ldots,x)/\sqrt8$ in either one. Use $j$ also for the induced
+exterior maps. On each side let $P$ average the independent sign
+changes on the eight summands, weighting each change by the product of
+its eight signs. This signed average retains exactly the degrees
+odd in every summand. Let
+\[
+   u_I=a_I P(j_S e_I),\qquad v_I=a_I P(j_T e_I).
+\]
+They have mass at most one, by their finite decompositions into
+signed multiples of simple unit vectors. In each of the two families
+the distinct $I$ give nonzero vectors with disjoint coordinate supports,
+so the matrix description is injective. To see the exact positive-cone
+norm, consider the form on $E^8$ given by
+\[
+   \Psi(z_1,\ldots,z_8)=\frac{8^4}{8!}
+   \sum_{\rho\in S_8}
+   \Phi(z_1[\rho(1)],\ldots,z_8[\rho(8)]) .
+\]
+It is alternating by reindexing. For unit arguments the absolute value
+is bounded by $8^4/8!$ times the permanent of
+$(\|z_i[j]\|)_{i,j}$, since $\Phi$ has comass one. By the
+Carlen--Lieb--Loss inequality \cite[Theorem 1.1]{CLL}, applied to
+the rows of norm one, this bound is at most one.
+Now $j^*\Psi=\Phi$ and $\Psi P=\Psi$, since every term uses each
+summand exactly once. Extend the form by orthogonal projection to get
+$\M(X(x))=\sum x_I$ and $\M(Y(y))=\sum y_I$ for nonnegative coefficients.
+
+A signed coordinate graph is the unit blade
+\[
+  D=\bigwedge_{r=1}^{16}
+   \big(c_r j_S e_r + \eta_r s_r j_T e_{\pi(r)}\big),\qquad
+   c_r,s_r\ge0,\quad c_r^2+s_r^2=1,\quad \eta_r\in\{1,-1\},
+\]
+where $\pi$ is any permutation of $[16]$. Apply the two projections
+$P$, and on each side independently average the coordinate sign
+changes with masks in $C^\perp$, using the same mask in the eight
+summands on that side. All operations have mass norm at most one.
+The two parity projections force at least eight factors on each
+side, hence exactly eight. The other averages select precisely
+the words in $C$ by binary character orthogonality.
+
+For $I\in\B$ set $J=\pi(I^c)$ and $p_I=\prod_{r\in I}c_r
+\prod_{r\notin I}s_r$. The matrix of the filtered graph has at most
+one entry in each row. When $J\in\B$ that entry is
+\begin{equation}\label{entry}
+ L_{IJ}=p_I\,a_I a_J\,\epsilon(I,I^c)
+          \operatorname{sgn}(\pi|_{I^c})\prod_{r\notin I}\eta_r ,
+\end{equation}
+with the sign of the bijection measured in the increasing orders.
+All unlisted entries vanish. Define $\nc$ as the infimum of the
+sum of absolute coefficients in finite real combinations of these
+matrices and the individual matrix units. Every atom represents
+a vector of mass at most one. For matrix units this follows by
+wedging the signed decompositions of $u_I,v_J$ in orthogonal spaces.
+
+Let $\B_i$ denote the classes of Table~\ref{classes}. For
+$c_r=s_r=1/\sqrt2$, all signs positive and $\pi$ the identity,
+\eqref{hodge} gives the complementary matching divided by $256$.
+Independent actions of $G$ on the two sides preserve the set of
+atoms, by reordering and reorienting the sixteen factors, up to
+a global sign. Averaging these actions therefore gives
+\begin{equation}\label{match}
+ \nc\left(\sum_{i=0}^5\frac{1}{m_i}
+         \mathbf1_{\B_i}\mathbf1_{\B_i}^{\mathsf t}\right)\le256.
+\end{equation}
+Indeed, a given class initially contributes $m_i$ matching entries
+before division by $256$, spread uniformly over $m_i^2$ positions.
+
+Take $x_I=y_I=1/\sqrt{m_i}$ for $I\in\B_i$. Their sums are $S_0$.
+The diagonal blocks of $xy^{\mathsf t}$ are handled by \eqref{match}
+and all other entries individually, giving cost at most
+$256+S_0^2-294=S_0^2-38$. This proves the upper bound after dividing
+by $S_0^2$. The strict comparison to $39/40$ follows from
+$\sqrt2<1.415$, $\sqrt6<2.450$ and $S_0^2<1520$.
+
+\section{A restriction lemma for two binary codes}
+The following step handles permutations that need not preserve any
+of the six classes.
+\begin{lemma}\label{info}
+Let $D_0$ be a proper linear subspace of $C$ containing the all-ones
+word. There is a splitting of the sixteen coordinates into two sets of
+eight such that restriction of $D_0$ to either set is injective.
+In particular
+\[
+          \sum_{I\in D_0}\prod_{r\in I}c_r\prod_{r\notin I}s_r\le1.
+\]
+\end{lemma}
+\begin{proof}
+We seek two complementary halves neither of which supports a nonzero
+word of $D_0$. If a double transversal odd in each block is absent from
+$D_0$, take it and its complement. In either half the only nonzero
+word of $C$ it supports is the half itself.
+
+Otherwise all such double transversals belong to $D_0$. Their
+differences include every union of two pairs in a single block,
+by changing the choices in those two pairs. Hence if a union of
+one pair from each block is absent, all such unions are absent.
+Choose each half to have one full pair, one empty pair, and two
+singletons in each block. Its only possible nonzero word of $C$
+is the union of the two full pairs.
+
+In the remaining case $D_0$ contains every even union of pairs
+and all double transversals of even total imaginary count, since
+adding even unions to a fixed double transversal produces all the
+others. These words form an index two subgroup of $C$ (the two
+block parities agree). Thus $D_0$ contains no mixed word. Use one
+full, one empty and two singleton pairs in the first block and
+a transversal in the second. The same pattern holds in the complement.
+Either half can support only a mixed word besides zero.
+
+Finally, factor each summand over the two halves. The sum of the
+squares of the factors on either half is at most the product of
+$c_r^2+s_r^2$ on that half by injectivity. Apply Cauchy--Schwarz.
+\end{proof}
+
+\section{A bound uniform in the sixteen inclinations}
+For a coordinate pair $(r,r')$ write
+\[
+ u=c_rc_{r'},\quad v=s_rs_{r'},\quad
+ w=c_rs_{r'},\quad h=s_rc_{r'},\qquad
+ A_j=(u-v)^2,\quad B_j=(w-h)^2 .
+\]
+Here $j$ labels the pair. Then $(u+v)^2=1-B_j$,
+$(w+h)^2=1-A_j$ and $1-A_j-B_j=4uv\ge0$.
+Let $a,b$ be the means of $A_j,B_j$ over the first four pairs,
+$c,d$ their means over the last four. Put
+\[
+ x=1-a-b,\qquad X=1-c-d,\qquad z=a+b+c+d .
+\]
+The scalar letters $x,X$ in this section are local variables.
+
+\begin{lemma}\label{tilt}
+With $W=256\sum_{I\in\B}p_I$, one has
+\[
+ W-256\le
+ \begin{cases}
+ (1-z/2)^3(38-179z),&0\le z\le38/179,\\
+ 0,& z\ge38/179 .
+ \end{cases}
+\]
+If $z\le38/179$, then
+\[
+             256\sqrt{p_I p_{I^c}}\ \ge\ 1-3z.
+\]
+If $z\le1/50$, each $256p_I$ is at least $1/5$.
+\end{lemma}
+\begin{proof}
+On the first block let $K_i$ be the coefficient of $t^i$ in
+$\prod_j(v_j+u_j t)$, and $T_+,T_-$ the weights of even and odd
+transversals, obtained by summing products of the corresponding
+$w_j,h_j$. Use primes on the other block. Enumeration gives
+\begin{align*}
+ \sum_{I\in\B}p_I
+   &=\sum_{i=0}^4K_i K'_{4-i}
+      +K_2T'_+ +T_+K'_2+T_+T'_+ +T_-T'_- .
+\end{align*}
+Write $\mathbb E$ for normalized integration over $0\le\theta\le2\pi$
+and $q=\cos^2(\theta/2)$, $L=xq+a$, $L'=Xq+c$. The squared modulus of
+$v_j+u_j e^{i\theta}$ is $A_j+(1-A_j-B_j)q$.
+Applying arithmetic--geometric mean on the four pairs bounds
+the modulus of the product by $L^2$. Taking the second Fourier
+coefficient, and the fourth coefficient of the two-block product,
+gives
+\[
+ K_2\le\mathbb E L^2,\qquad K'_2\le\mathbb E (L')^2,\qquad
+ \sum_iK_iK'_{4-i}\le\mathbb E L^2(L')^2 .
+\]
+Also $T_++T_-=\prod(w_j+h_j)\le(1-a)^2$ and
+$\abs{T_+-T_-}=\prod\abs{w_j-h_j}\le b^2$, again by
+arithmetic--geometric mean. Consequently
+\begin{align}
+ W\le {}&256\mathbb E L^2(L')^2
+       +128\big((1-a)^2(1-c)^2+b^2d^2\big)\notag\\
+       &+128\big(((1-c)^2+d^2)\mathbb E L^2
+             +((1-a)^2+b^2)\mathbb E (L')^2\big).\label{bern}
+\end{align}
+For precision, let $r(x,a,b)=(x^2,2xa,2xb,a^2,2ab,b^2)$.
+Expanding with $\mathbb E q^k=\binom{2k}{k}/4^k$,
+the right side is $r(x,a,b) H r(X,c,d)^{\mathsf t}$ with
+\[
+ H=\begin{pmatrix}
+ 294&144&176&224&0&224\\
+ 144&96&64&128&0&128\\
+ 176&64&128&128&0&128\\
+ 224&128&128&256&0&256\\
+ 0&0&0&0&0&0\\
+ 224&128&128&256&0&256
+ \end{pmatrix}.
+\]
+The entries of either $r$ are nonnegative and sum to one. Only
+the upper left entry exceeds $256$. Keeping its excess and just
+the losses in positions $(1,2),(1,3)$ and their transposes yields
+\[
+ W-256\le 38x^2X^2-160x(1-x)X^2-160x^2X(1-X).
+\]
+If $xX=0$ this suffices. Otherwise
+$(1-x)/x+(1-X)/X\ge z/(1-z/2)$ by convexity of the reciprocal.
+When the resulting bracket is positive, use $xX\le(1-z/2)^2$.
+This gives the claimed bound.
+
+For the geometric mean,
+\[
+ 256\sqrt{p_Ip_{I^c}}
+   =\sqrt{\prod_{j=1}^8(1-A_j-B_j)}\ge\sqrt{1-4z}\ge1-3z
+\]
+in the indicated range, since $38/179<2/9$. If $z\le1/50$, write
+$h_j^*=A_j+B_j\le4z<1/4$. Each of
+$2u_j,2v_j,2w_j,2h_j$ is at least $1-\sqrt{h_j^*}$.
+For example,
+$\sqrt{1-B_j}-\sqrt{A_j}\ge1-B_j-\sqrt{A_j}\ge1-\sqrt{h_j^*}$,
+where $2\sqrt{A_j}+B_j\le1$ follows from $A_j+B_j\le1/4$
+by monotonicity of $2\sqrt{t}-t$ on $[0,1]$.
+Thus $256p_I\ge 1-\sum_j\sqrt{h_j^*}\ge1-\sqrt{32z}\ge1/5$.
+\end{proof}
+
+\section{Dual functionals and the sharp factor}
+Set $\kappa=(3,16,18,48,32,32)$. For any $0\le\gamma_i\le\kappa_i$
+with $\sum_i\gamma_i=38$ define the matrix
+\[
+ H^\gamma_{IJ}=
+ \begin{cases}
+ 1-\gamma_i/m_i,& I,J\in\B_i,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\]
+\begin{lemma}\label{polar}
+For each allowed $\gamma$ and every matrix $L$,
+$\abs{\sum_{I,J} H^\gamma_{IJ} L_{IJ}}\le\nc(L)$.
+\end{lemma}
+\begin{proof}
+Every entry of $H^\gamma$ has absolute value at most one, so this holds
+for matrix units. For a graph with $\pi C\ne C$ the only surviving
+rows are in $C\cap\pi^{-1}C$, since $C$ is complement-closed.
+Lemma~\ref{info} proves the assertion.
+
+Let $\pi C=C$. Then the row and column in \eqref{entry} lie in the
+same class. Choose a global sign so that the pairing is nonnegative
+and write $\sigma_I=\pm1$ for the resulting signs, with the same
+formula even when $p_I=0$. Put $w_i=1-\gamma_i/m_i$.
+The desired inequality is
+\[
+ W-256\le\Delta,\qquad
+ \Delta=256\sum_{i=0}^5\sum_{I\in\B_i}p_I(1-\sigma_I w_i).
+\]
+All summands of $\Delta$ are nonnegative. We may assume
+$z<38/179$ by Lemma~\ref{tilt}. Replacing $w_i$ by $\abs{w_i}$ and
+pairing complementary terms gives
+\begin{equation}\label{rough}
+ \Delta\ge (1-3z)\sum_i m_i(1-\abs{w_i})\ge36(1-3z).
+\end{equation}
+Only $w_0$ can be negative and its magnitude then is at most $1/2$,
+so the loss against $\sum_i\gamma_i=38$ is at most two.
+
+For $1/50\le z\le38/179$, the bound in Lemma~\ref{tilt} is at most
+$(1-z)(38-179z)$, since $(1-z/2)^3\le1-z$ there. The difference
+between this and $36(1-3z)$ is $2-109z+179z^2$, which is negative
+at both endpoints and convex. This proves the required inequality
+on that range.
+
+It remains to consider $z\le1/50$. We claim
+$\Delta\ge38(1-3z)$, which suffices since
+$38-179z\le38(1-3z)$. This is immediate by pairing if $w_0\ge0$,
+or if both words in class $0$ have $\sigma_I=1$. Otherwise consider
+the $70$ words consisting of four whole pairs. On them the signs
+have the form
+\[
+   \sigma_I=\tau\prod_{j\in J(I)}\delta_j,\qquad
+   \tau,\delta_j\in\{-1,1\},
+\]
+where $J(I)$ lists the four selected pairs. Indeed $\pi$ preserves
+pairs, the shuffle of two whole pairs has positive sign, and the
+orientation changes within the pairs and the coordinate signs in
+\eqref{entry} multiply separately. Both coefficients of $\Phi$
+on whole pairs are positive. Passing from the complementary selection
+to $J(I)$ only changes the constant sign.
+
+If the $\delta_j$ are equal, all $70$ signs are negative in the case
+under consideration. Otherwise choose two unequal $\delta_j$. For
+each choice of three of the remaining six, adjoining one or the other
+chosen index gives opposite signs. These are $20$ disjoint pairs of
+words. In either case at least $18$ negative signs lie outside
+class $0$ among the whole-pair words. There $w_i\ge1/2$. Relative
+to the absolute-value estimate in \eqref{rough}, each of these
+words contributes at least $256p_I\cdot2w_i\ge1/5$ extra.
+This more than compensates for the possible loss of two.
+The bound on the atoms extends by linearity and the triangle inequality.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+Write $b_i=\sum_{I\in\B_i}x_I$, $b'_i=\sum_{I\in\B_i}y_I$
+and $t_i=b_i b'_i/m_i$. The hypotheses give
+\[
+ \sum_i\sqrt{m_i t_i}\le1,\qquad
+ \nc(xy^{\mathsf t})\ge1-\min_{\gamma}\sum_i\gamma_i t_i .
+\]
+The minimum is obtained by filling the capacities $\kappa_i$ in
+order of increasing $t_i$ until a total of $38$ is reached. In
+particular, on putting $E_s=\{i:t_i\le s\}$, one has
+\[
+ \min_\gamma\sum_i\gamma_i t_i
+    =\int_0^\infty\left(38-\sum_{i\in E_s}\kappa_i\right)_+\,ds .
+\]
+This identity follows by integrating the unfilled demand after all
+indices in $E_s$ have been considered. Ties have no effect.
+
+For every $E\subset\{0,\dots,5\}$,
+\begin{equation}\label{finite}
+ \left(38-\sum_{i\in E}\kappa_i\right)_+
+    \le\frac{38}{S_0^2}\left(\sum_{i\notin E}\sqrt{m_i}\right)^2 .
+\end{equation}
+There is equality for the empty set. Up to interchanging indices
+$4,5$, the nonempty sets of capacity below $38$ are as follows.
+The last column rounds a lower bound down.
+\[
+\setlength{\arraycolsep}{3pt}\begin{array}{c|rrrrrrrrr}
+ E&0&1&2&01&02&12&012&4&04\\ \hline
+ 38-\sum_{i\in E}\kappa_i&35&22&20&19&17&4&1&6&3\\
+ \sum_{i\notin E}\sqrt{m_i}\ \ge&37.45&33.21&32.86&31.79&31.45&27.21&25.79&30.86&29.45
+\end{array}
+\]
+Here a string lists its indices. Use $\sqrt2>1.4142$, $\sqrt6>2.4494$
+for the table, and $S_0<38.88$ for \eqref{finite}.
+Integrating \eqref{finite} yields
+\begin{align*}
+ \min_\gamma\sum_i\gamma_i t_i
+ &\le \frac{38}{S_0^2}
+       \sum_{i,j}\sqrt{m_i m_j}\min(t_i,t_j)\\
+ &\le \frac{38}{S_0^2}\left(\sum_i\sqrt{m_i t_i}\right)^2
+ \le\frac{38}{S_0^2}.
+\end{align*}
+Together with \eqref{match} this proves the result.
+\end{proof}
+
+\begin{corollary}
+Every minimizing nonnegative pair of norm one has
+$b_i=b'_i=\sqrt{m_i}/S_0$ for all $i$.
+\end{corollary}
+\begin{proof}
+Equality in the last line requires equality in Cauchy--Schwarz,
+so the two normalized mass distributions agree. As the minimum
+cost is below one, some $t_i$ is positive. If only some are positive,
+\eqref{finite} is strict on the initial interval of positive length,
+including the case of zero demand there. If all are positive,
+$\min(t_i,t_j)=\sqrt{t_i t_j}$ for all $i,j$ forces them equal.
+This gives the stated values.
+\end{proof}
+
+\section{Stability and a comparison for signed weights}
+The estimate retains information even when the coordinate distribution
+is only approximately optimal. Set
+\[
+  \delta=\frac{38}{S_0^2},\quad
+  H=\sum_{i=0}^5\sqrt{b_i b'_i},\qquad t_*=\min_i t_i .
+\]
+For every normalized nonnegative pair as above one has
+\begin{equation}\label{stability}
+ \nc(xy^{\mathsf t})-(1-\delta)
+ \ \ge\ \delta(1-H^2)
+         +\frac{1}{6000}\sum_i m_i(t_i-t_*).
+\end{equation}
+Indeed the same table proves \eqref{finite} with $\delta-1/6000$
+in place of $\delta$ whenever $E$ is nonempty. For the closest
+comparison one uses
+\[
+  \frac{38}{38.88^2}-\frac{35}{37.45^2}>\frac{1}{6000}.
+\]
+For $s\ge t_*$, the square in \eqref{finite} is at least
+$\sum_{i:t_i>s}m_i$. Thus the integrated estimate improves by the
+second term of \eqref{stability}. The first term comes from retaining
+$H^2$ instead of bounding it by one. In particular, for excess cost
+at most $\varepsilon$, the two distributions satisfy
+\[
+  \sum_i(\sqrt{b_i}-\sqrt{b'_i})^2
+  =2(1-H)\le 2\varepsilon/\delta,\qquad
+  \max_i t_i-\min_i t_i\le 3000\varepsilon.
+\]
+
+There is also a lower bound when either vector has signs. Here both
+vectors are still normalized in $\ell^1$, and the denominator refers
+only to that normalization. Replace $\kappa_0$ by $2$ and leave all
+other capacities unchanged. Then $H^\gamma$ is entrywise nonnegative.
+Multiplying entry $IJ$ by $\operatorname{sgn}(x_I)
+\operatorname{sgn}(y_J)$ preserves the dual bound. In the proof of
+Lemma~\ref{polar} arbitrary changes of signs are now harmless because
+the absolute-value estimate gives $38(1-3z)$ without a loss.
+Apply the argument of Section~6 to the absolute values. The sole
+increase in the largest required constant in \eqref{finite} comes
+from $E=\{0\}$. This follows from the same finite comparisons, with
+the demands for sets containing $0$ increased by one. Thus
+\[
+  \nc(xy^{\mathsf t})\ge
+     1-\frac{36}{(S_0-\sqrt2)^2}>0.9743 .
+\]
+This last bound makes no claim of sharpness for signed vectors.
+
+\section*{Verification and provenance}
+The companion \texttt{checks/coordinate\_bound.py} enumerates the
+binary words, checks the six incidence signatures, verifies the
+two-injective-restrictions property on all relevant hyperplanes,
+recomputes the matrix in \eqref{bern} over the rationals, and checks
+the finite inequalities. The proof uses no numerical optimization.
+This supplement is a local mathematical argument and has no Lean
+verification or submission status of its own.
+
+\begin{thebibliography}{9}
+\bibitem{CLL}
+E.~A. Carlen, E.~H. Lieb and M. Loss,
+\emph{An inequality of Hadamard type for permanents},
+\href{https://arxiv.org/abs/math/0508096}{arXiv:math/0508096}.
+
+\bibitem{Fed}
+H. Federer, \emph{Geometric Measure Theory}, Springer, 1969, \S1.8.4.
+
+\bibitem{MO}
+\href{https://mathoverflow.net/questions/364707}{MathOverflow 364707},
+\emph{Federer's questions on the mass and comass norms}.
+
+\bibitem{Zust}
+R. Z\"ust, \emph{A calibration on} $\R^{16}$ \emph{and Federer's product question},
+\href{https://arxiv.org/pdf/2503.12402v2}{arXiv:2503.12402v2}.
+
+\bibitem{desk}
+yxchen-leo, \href{https://lefttosolve.com/api/desk/board?problem=mo-364707\&since=2937118}{Left to Solve note 2937119},
+20 December 2026. The polarized construction and the filtered
+complementary matching.
+
+\bibitem{local}
+Companion project on MO364707, \texttt{computations/expansion.py},
+function \texttt{orbits}, local copy consulted 20 December 2026.
+Six orbit sizes and the reweighted bound below $39/40$.
+\end{thebibliography}
+\end{document}

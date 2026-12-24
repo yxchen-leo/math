@@ -1,0 +1,157 @@
+\section{Primitive directions and the longest side}\label{sec:directions}
+
+We first reduce the condition on all three vertices to a test on
+a single edge. This will allow us to count triangles by directions.
+For now we identify triangles only by translations and rotations
+when speaking of oriented congruence. Reflections of the coordinate
+axes preserve the test for containment in a translate of a square.
+
+\begin{lem}[Box criterion]\label{lem:box}
+Let an integral triangle have area at most the positive integer $n$.
+In its given orientation it fits by translation in $[0,n]^2$ if and
+only if a longest edge $v$ satisfies $\boxn{v}\le n$.
+\end{lem}
+\begin{proof}
+Necessity holds for every edge. Reflecting coordinate axes if needed,
+place the ends of the chosen edge at $0$ and $(a,b)$, with
+$0\le a,b\le n$. Let the other point be $(x,y)$. It suffices to prove
+$a-n\le x$, since interchanging the endpoints by a half-turn gives
+$x\le n$, and exchanging the coordinates gives $b-n\le y\le n$.
+
+Suppose $x<a-n$ and put $h=-x\ge n-a+1$. If $a=0$, then
+$|a-x|\ge n+1>b$, impossible for a longest edge of length $b$.
+Thus $a\ge1$ and $ah\ge a(n-a+1)\ge n$. The inequality
+$(a-x)^2+(b-y)^2\le a^2+b^2$ implies $ax+by>0$. Hence
+\[
+ b(ay-bx)=a(ax+by)+h(a^2+b^2)>2abh\ge 2nb,
+\]
+contrary to $|ay-bx|\le 2n$. The resulting coordinate spans are
+at most $n$, and their minima are integers.
+\end{proof}
+
+The two edges at any vertex of an integral triangle of area $n>0$
+generate a sublattice $L\subset\Z^2$ of index $D=2n$. Changing the
+vertex preserves $L$. Conversely, each basis of $L$ gives a triangle
+of area $n$. We apply Lemma~\ref{lem:box} to the bases of $L$.
+
+\begin{defn}\label{def:direction}
+Let $L$ be a sublattice of index $2n$ in $\Z^2$. A vector is
+\emph{primitive in $L$} if it belongs to a basis of $L$.
+A direction $[v]$ is the pair $\{v,-v\}$ for such a vector.
+An integral embedding of $L$ will mean a rotation taking $L$ into
+$\Z^2$. Let $V(L)$ be the directions whose vectors have maximum
+norm at most $n$ in at least one integral embedding. Put $b(L)=\#V(L)$.
+\end{defn}
+
+The set $V(L)$ is finite since $|v|\le\sqrt2\,n$ for its members.
+We first count the triangles before identifying all the rotations
+preserving $L$.
+
+\begin{lem}\label{lem:minus2}
+Up to translation and half-turn, the triangles generating $L$
+that fit in some integral embedding are counted by
+$\max(b(L)-2,0)$.
+\end{lem}
+\begin{proof}
+A basis $v,w$ gives the unordered triple $[v],[w],[v-w]$.
+This triple determines the triangle up to translation and half-turn.
+Indeed, with one edge placed at $0,v$, the two possible assignments
+of the remaining edge directions give third vertices $w$ and $v-w$,
+interchanged by a half-turn. The signs for a fixed assignment are
+forced by linear independence.
+
+We order all primitive directions by length, breaking ties arbitrarily.
+Each triple that fits in an integral embedding consists of members of
+$V(L)$. We charge it to its last direction in this order.
+Fix $[v]\in V(L)$ and choose
+a basis partner $w$ so that, writing $s=|v|^2$, $t=|w|^2$ and
+$r=v\cdot w$, we have $0\le r\le s/2$. This is achieved by adding
+multiples of $v$ and changing sign. Every other partner is
+$\pm w+jv$. For a triple charged to $[v]$ the other vectors
+$u,v-u$ have squared lengths at most $s$. Thus
+\[
+ 0<|u|^2\le 2v\cdot u,\qquad
+ 0<|v-u|^2\le 2v\cdot(v-u).
+\]
+Hence $0<v\cdot u<s$. Since $v\cdot u=\pm r+js$, the only choices
+are $u=w$ and $u=v-w$ if $r>0$, and there are none if $r=0$.
+Both choices give the same triple $[v],[w],[v-w]$.
+
+If $t<2r$, then $t<s$ and $|v-w|^2=s+t-2r<s$.
+If $t\ge2r$, the only directions other than $[v]$ of length at most
+$|v|$ can be $[w]$ and $[v-w]$. To see this, write a vector as $av+bw$.
+For $|a|\ge2$ its squared length is at least
+\[
+  a^2(s-r^2/t)\ge 3s.
+\]
+For $a=0$ primitivity gives $[w]$. For $|a|=1$ choose the sign
+so that $a=1$. The inequality $b^2t+2br\le0$ leaves only
+$b=0$ or $b=-1$.
+
+Suppose $[v]\in V(L)$ has at least two earlier members of $V(L)$.
+If $t<2r$, then $[w]$ and $[v-w]$ precede $[v]$ by length. If
+$t\ge2r$, the two earlier directions must be $[w]$ and $[v-w]$,
+by the preceding calculation. In either case $v$ is a longest
+edge. In the embedding for which $\boxn{v}\le n$, the triangle
+fits by Lemma~\ref{lem:box}. Its triple is therefore charged to $[v]$.
+Conversely, a triple charged to $[v]$ has two earlier members in
+$V(L)$. Exactly the directions after the first two in $V(L)$
+receive one triple each.
+\end{proof}
+
+To pass from Lemma~\ref{lem:minus2} to oriented congruence classes,
+we group the lattices of index $D$ by rotation.
+Let $2a(L)$ be the order of the rotation group preserving $L$.
+Identifying the plane with $\C$, any such rotation belongs to
+$\Q(i)$, by comparing a nonzero vector with its image. The group is
+finite since a shortest vector has finitely many possible images.
+A root of unity in $\Q(i)$ is a Gaussian unit, so $a(L)=1$ or $2$.
+For the terms $b(L)$ and $2$ in Lemma~\ref{lem:minus2} we set
+\[
+ M(n)=\sum_{[L]}\frac{b(L)}{a(L)},\qquad
+ H(D)=\sum_{[L]}\frac{2}{a(L)} .
+\]
+
+We must correct the difference $M(n)-H(D)$ for the lattices with
+fewer than two fitting directions.
+
+\begin{lem}\label{lem:thin}
+For $n\ge3$, exactly one rotation class has $b(L)<2$. It is
+$\Z+2ni\Z$ and has $b(L)=a(L)=1$.
+\end{lem}
+\begin{proof}
+A shortest nonzero vector $v\in L$ is primitive. As in the proof
+of Lemma~\ref{lem:minus2}, choose a basis partner $w$ with
+$0\le r=v\cdot w\le s/2$, where $s=|v|^2$ and $t=|w|^2$.
+We have $s\le t$ and
+$4n^2=st-r^2\ge3st/4$. If $t\le n^2$ both vectors fit.
+Otherwise $s<16/3$, so $s\in\{1,2,4,5\}$.
+For $s=5$ we would have $t\le4n^2/5+5/4<n^2$.
+After an axis symmetry, for $s=2$ the vector is $(1,1)$ and a
+partner can be taken to be $(-n,n)$, up to sign. Indeed all integral
+solutions with this determinant differ by multiples of $(1,1)$.
+For $s=4$ the vector is $(2,0)$, with a partner $(x,n)$ where
+$|x|\le1$. These give two fitting directions in either case.
+For $s=1$ the lattice is a rotation of $\Z+2ni\Z$. Any integral
+embedding takes a unit vector to a unit vector, and no independent
+vector can fit. Its only rotational symmetries are the two signs.
+\end{proof}
+
+Let $I(n)$ count the isosceles classes. A quarter-turn cannot
+preserve a triple of directions, since it fixes no direction and
+induces an involution on directions. Thus the action on triples
+modulo half-turn is free. Lemmas~\ref{lem:minus2} and \ref{lem:thin}
+give $M(n)-H(D)+1$ oriented classes. Each scalene class contributes
+twice and each isosceles class once, so
+\begin{equation}\label{eq:exact}
+ 2T(n)=M(n)-H(D)+1+I(n)\qquad(n\ge3).
+\end{equation}
+If the equal sides from their common vertex have squared length $t$
+and dot product $r$, then $(t-r)(t+r)=4n^2$. The two factors are even.
+Writing them as $2i,2j$ gives $ij=n^2$ and the squared lengths
+$i+j,i+j,4i$. There are no integral equilateral triangles of positive
+area, so an isosceles class has a unique base and is determined by $i$.
+Pairing the divisors below $n$ with those above $n$, we obtain
+\begin{equation}\label{eq:iso}
+ 0\le I(n)\le\tau(n^2)\le2n-1.
+\end{equation}

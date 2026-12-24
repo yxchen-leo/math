@@ -1,0 +1,11 @@
+{
+  "notes": [],
+  "computation": {
+    "files": {
+      "checks/intersection.py": "f33cfdc16482924ab386ec0c7ffb006c9b3678bbed44f6c4b341a4f92c3bd1f8",
+      "checks/moving_pole.py": "e13a4ece5ea20b410bba7e28656b612737e53a64d657e9ebdcb0b46a69055534"
+    },
+    "packed": {}
+  },
+  "guide": "63cb5123a6e64ae93de54d50f30de6eabded14c6cafc47f2d2004e6757527033"
+}

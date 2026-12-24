@@ -1,0 +1,73 @@
+\section{A quadratic obstruction modulo two}\label{s:parity}
+The symmetry in Proposition~\ref{p:band} lets us study the diagonal
+of $V$ alone after reduction modulo two. We use \eqref{eq:recover}
+to translate a restriction on its first entry into a restriction on $H$.
+\begin{proposition}\label{p:noquad}
+The series $1,H,H^2$ are linearly independent over $\Q(w)$. Their reductions are linearly independent over $\F_2(w)$.
+\end{proposition}
+\begin{proof}
+Work in $\F_2[[w]]$. Write $\overline H$ for the reduction of $H$ and
+$u_i$ for that of $V_{ii}$. In row $(i,i)$ of \eqref{eq:band}, the
+terms $(k,l)$ and $(l,k)$ with $k\ne l$ cancel by symmetry.
+Only $k=l$ with $|k-i|\le1$ can contribute.
+At $k=i$ we have $p_0+q-q^3=0$ in this ring, so only the term
+$-q^3 e_{ii}e_{kk}$ remains. Multiplying by $(1-q)^2$ and
+collecting the terms in $u_0$ gives
+\begin{align}
+ u_0&=(1-w^4)(1+w^2)w^2+w^8u_1,\label{eq:origin2}\\
+ (1-w^8)u_{i+1}&=w^{4i+12}u_{i+2}+w^{4i+8}u_i
+ \qquad(i\ge0).\label{eq:tri}
+\end{align}
+
+Put $t_i=w^{4i+8}$ and $D_0=1-w^8$. For fixed $i$ we claim
+\[
+ w^m\mid t_i u_i\quad\Longrightarrow\quad w^m\mid u_j
+ \quad\text{for all }j>i.
+\]
+We induct on $m$, the case $m=0$ being immediate. For $m\ge1$,
+\eqref{eq:tri} gives
+$D_0u_j=t_{j-1}u_{j-1}+t_j u_{j+1}$.
+If $j=i+1$ the first summand is divisible by $w^m$ by hypothesis.
+If $j>i+1$ then $j-1>i$, so $w^{m-1}\mid u_{j-1}$ by induction.
+In both cases $w^{m-1}\mid u_{j+1}$. Since $w$ divides both multipliers
+and $D_0$ is a unit, the claim follows.
+
+If $u_i=0$, we get $u_j=0$ for all $j>i$.
+Descending in \eqref{eq:tri} then gives $u_j=0$ also for $j<i$,
+contrary to \eqref{eq:origin2}. Taking $m=4i+8+\ord_w u_i$ now gives
+\begin{equation}\label{eq:ratio}
+ r_i:=u_{i+1}/u_i\in t_i\F_2[[w]],\qquad
+ r_i(D_0-t_iw^4r_{i+1})=t_i .
+\end{equation}
+
+Suppose $A_0+B_0r_i+C_0 r_i^2=0$ with coefficients in $\F_2[w]$ of
+degrees less than $d,d,d+4$, respectively. Here $d>0$ and
+$\deg 0=-\infty$. Substituting
+$r_i=t_i/(D_0-t_iw^4r_{i+1})$ from \eqref{eq:ratio},
+clearing denominators and dividing by $t_i^2w^4$ gives
+\begin{equation}\label{eq:advance}
+\begin{aligned}
+ A_1-B_0r_{i+1}+w^4 A_0 r_{i+1}^2&=0,\\
+ t_i^2 w^4 A_1&=D_0^2A_0+t_iD_0 B_0+t_i^2 C_0 .
+\end{aligned}
+\end{equation}
+By the first equality of \eqref{eq:advance}, $A_1\in\F_2[[w]]$.
+By the second, $A_1\in\F_2[w,w^{-1}]$ and $\deg A_1<d$,
+since $\deg t_i\ge8$. Thus $A_1\in\F_2[w]$.
+The new triple $(A_1,-B_0,w^4A_0)$ satisfies the same degree bounds.
+If it is zero, the second equality gives $C_0=0$ as well.
+
+Starting at $i=0$, we can therefore advance any nonzero relation
+to an index $j\ge d$ without increasing the bounds.
+Write the resulting relation as $A+B r_j+C r_j^2=0$.
+By \eqref{eq:ratio}, $w^{4j+8}\mid A$ and $\deg A<d$, so $A=0$.
+Dividing by $r_j\ne0$ gives $B+C r_j=0$ and hence
+$w^{4j+8}\mid B$. The same degree bound gives $B=0$, and now $C=0$.
+This rules out a nonzero relation at index zero.
+
+By \eqref{eq:origin2} and \eqref{eq:recover},
+\[
+ (\overline H-1-w^2)(1-w^8r_0)=w^6(1-w^4).
+\]
+This expresses $\overline H$ as an invertible linear fractional transformation of $r_0$ over $\F_2(w)$. Clearing denominators would carry any nontrivial relation of degree at most two to another such relation, a contradiction. Finally a relation over $\Q(w)$ could be cleared to one over $\Z[w]$ with some odd coefficient by dividing out the common power of two. Its reduction is impossible.
+\end{proof}

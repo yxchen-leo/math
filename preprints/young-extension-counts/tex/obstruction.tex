@@ -1,0 +1,105 @@
+\section{The mixed obstruction}\label{sec:mixed}
+In a universal polynomial write $[\,\cdot\,]$ for extraction of a
+monomial, including its specified multiplicities and no other factors.
+For $e=0,1,2$ put
+\[
+ D_e=\sum_{h\ge1}\frac{1}{h}\,(Z_h)_{\wt=h-e}.
+\]
+Thus a monomial of weight $w$ in $D_e$ comes from $Z_{w+e}/(w+e)$.
+There are only finitely many contributions at each weight.
+
+\begin{lemma}\label{lem:coeff}
+The leading series is
+\begin{equation}\label{eq:top}
+ D_0=\sum_{j\ {\rm odd}}\frac{p_j}{j}
+                   +\sum_{j\ge1}\frac{p_j^2}{2j}.
+\end{equation}
+For even $2\le r<s$, put $k=r+s+2$ and $\delta=\ind_{\{s=r+2\}}$.
+Then
+\begin{align}
+ [p_rp_s]D_1&=-2,& [p_{k-1}]D_1&=-k/2,&
+ [p_1p_rp_s]D_1&=-\delta,\label{eq:d1}\\
+ [p_rp_s]D_2&=M(r,s),\nonumber
+\end{align}
+where
+\begin{equation}\label{eq:M}
+ M(r,s)=\tfrac12 r^2+s^2+3s+r+2+
+             \delta\,\frac{(r+1)(r^2+3r+1)}{24}.
+\end{equation}
+\end{lemma}
+
+We prove the lemma in Section~\ref{sec:operators}. First we show how
+the lower-order terms resolve the sign ambiguity left by~\eqref{eq:top}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Assume the two censuses agree and write $\Del F=F(\lambda)-F(\mu)$.
+If their even power sums agree, their odd ones agree by induction on
+odd $h$, since $Z_h=p_h+$ terms of smaller weight. This proves equality
+by~\eqref{eq:frob}. The same argument applies after transposition if
+the even sequences are negatives.
+
+In every other case put
+\[
+ X_i=\tfrac12(P_i(\lambda)+P_i(\mu)),\qquad
+ Y_i=\tfrac12(P_i(\lambda)-P_i(\mu))\qquad(i\text{ even}).
+\]
+Let $r,s$ be the first indices of nonzero $X_i,Y_i$ respectively.
+Transposing $\mu$ exchanges the sequences, so take $r\le s$. A product
+of an even number of even-indexed variables, compared at $X+Y$ and
+$X-Y$, has difference involving at least one factor of each kind.
+Thus a nonzero difference from these variables costs weight at least
+$r+s$. Inductively all odd $P_j$ agree for $j<r+s$. If $r=s$,
+the only possible difference in $Z_{2r}$ is the leading difference
+$4X_rY_r$, a contradiction. This also treats a self-conjugate member
+paired with a non-self-conjugate one.
+
+Now $r<s$. Both shapes have vanishing even sums below $r$, the same
+nonzero $P_r$, and agree at all even indices below $s$. Transpose
+both if necessary to achieve the prescribed orientation. Write
+$b=\Del P_s\ne0$. In $Z_{k-1}$ only $p_{k-1}$ and $p_rp_s$ can
+contribute to the difference, which gives
+\[
+ \Del P_{k-1}=2(k-1)P_r b.
+\]
+In $Z_k$ the leading square $p_{k/2}^2$ contributes only when
+$k/2=s$, equivalently $\delta=1$, since $k/2\le s$. At weight $k-1$
+the only possibilities are $p_{k-1}$ and $p_1p_rp_s$. At weight $k-2$
+the only possibility is $p_rp_s$. These exhaust the differences,
+by parity and the minimal weights above. Lemma~\ref{lem:coeff} gives
+\[
+ 0=\delta\,\Del(P_s^2)+
+ k\{M(r,s)-k(k-1)-\delta n\}P_r b.
+\]
+If $\delta=0$, the expression in braces is
+$-2rs-r^2/2-2r<0$, which is impossible. Hence $s=r+2$ and division
+by $b$ gives~\eqref{eq:ref}. The preceding odd equation gives
+\eqref{eq:odd}.
+
+Fix one oriented member of a fiber. Any other oriented member must
+have the same first nonzero even index and value and the specified
+reflected value at the next even index. Two such other members would
+agree at both indices, contrary to the just-proved necessary condition
+for a distinct pair.
+\end{proof}
+
+\begin{corollary}\label{cor:few}
+Let $L\ge1$ and restrict to diagrams with at most $L$ diagonal cells.
+The numbers $Z_1,\ldots,Z_{4L}$ already separate these diagrams into
+classes of at most two up to transposition. Whenever a class has two
+members, the same reflection law holds.
+\end{corollary}
+\begin{proof}
+The rational function
+\[
+ H_\lambda(z)=\prod_{i=1}^d\frac{1-A_i/z}{1+B_i'/z}
+   =\exp\left(-\sum_{j\ge1}\frac{P_j(\lambda)}{j z^j}\right)
+\]
+is determined by the first $2L$ coefficients at infinity, by
+cross-multiplication. It distinguishes shapes by the signs of its
+roots and poles. For a distinct pair up to transposition each of $X,Y$
+must be nonzero somewhere through $2L$, since equality of the even
+sums through that point in either orientation gives equality of the
+odd sums through it by triangularity. The proof of the theorem now
+uses only $Z_j$ with $j\le4L$. Indeed if the two indices coincide
+we use $2r\le4L$, and otherwise $r+s+2\le4L$.
+\end{proof}

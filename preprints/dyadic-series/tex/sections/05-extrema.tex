@@ -1,0 +1,77 @@
+\section{Enclosing the extreme values of the periodic function}\label{s:digits}
+
+To finish Theorem~\ref{t:bounds} we bound $F$ on $[1,2]$ and
+evaluate it near each extreme value. Here we use Hermite interpolation
+in a truncation of \eqref{eq:Q}. Section~\ref{s:lean} gives a second
+verification of \eqref{eq:values} based on \eqref{eq:double}.
+For $x\in[1,2]$ set
+\[
+ p_j(x)=\prod_{\ell=j}^{5}(1-\ee^{-2^\ell x}),\qquad
+ H(x)=\sum_{j=-13}^{5}p_j(x)-5-\logtwo x .
+\]
+
+The truncation error and the fourth derivative control the
+accuracy of the interpolation.
+
+\begin{lemma}\label{l:error}
+On $[1,2]$ we have $\norm{F-H}_\infty<10^{-24}$ and $\norm{H^{(4)}}_\infty<21000$.
+\end{lemma}
+\begin{proof}
+Put $q=\ee^{-64}$. Each of the 19 retained products changes by at most $q/(1-q)$ when its factors with $\ell\ge6$ are removed. The omissions for $j\ge6$ cost at most $\sum_{h\ge0}(h+1)q^{h+1}=q/(1-q)^2$. Indeed $2^{6+h}x\ge64(h+1)$. For $j=-m\le-14$ the $m$ negative-index factors give $Q(2^{-m}x)\le2^{-m(m-1)/2}$. Thus the error is at most
+\[
+ 19\frac{q}{1-q}+\frac{q}{(1-q)^2}
+ +\frac{2^{-91}}{1-2^{-14}}<10^{-24},
+\]
+where $\ee>27/10$ suffices.
+
+For $1\le r\le4$, write $A_r=\sum_{\ell=-13}^{5}2^{r\ell}\ee^{-2^\ell}$. The negative indices contribute at most one. The nonnegative indices contribute at most $\sum_{n\ge1}n^r2^{-n}$. Applying $t\,\mathrm d/\mathrm dt$ repeatedly to $1/(1-t)$ and evaluating at $1/2$ gives $A_1\le3$, $A_2\le7$, $A_3\le27$ and $A_4\le151$. Distribute the four differentiations among factors, bounding the undifferentiated factors by one. Then
+\[
+ |p_j^{(4)}|\le A_4+4A_3A_1+3A_2^2+6A_2A_1^2+A_1^4\le1081 .
+\]
+The derivative of order four of the logarithmic term has magnitude at most $6/\log 2<12$. Summing gives the asserted bound.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:values}]
+Set $L=0.62949466975834344088$ and $U=0.62951249321033706247$. The exact integer calculation is included in \tx{computations/finite.py} in the accompanying source.
+
+On a singleton $\{a\}$ we enclose $H(a)$ directly, retaining the
+rounding and truncation errors. On an interval $[a,b]\subseteq[1,2]$
+of width $w=b-a>0$, we form the four quantities
+\begin{equation}\label{eq:bern}
+ H(a),\qquad H(a)+wH'(a)/3,\qquad H(b)-wH'(b)/3,\qquad H(b).
+\end{equation}
+These are the Bernstein coefficients of the cubic matching $H,H'$ at the endpoints. The four basis functions $\binom3j t^j(1-t)^{3-j}$, $t=(x-a)/w$, are nonnegative and sum to one. For $a<x<b$ subtract the interpolant and a suitable multiple of $(x-a)^2(x-b)^2$ so that the difference vanishes also at $x$. Four applications of Rolle's theorem show that the multiplier equals $H^{(4)}(\xi)/24$ for some $\xi\in(a,b)$. The interpolation error is therefore bounded by $21000w^4/384<55w^4$.
+
+We use intervals with endpoints in $2^{-160}\Z$, rounding every lower endpoint down and upper endpoint up. The calculation at the endpoints proceeds as follows.
+\begin{enumerate}
+\item Bound $\ee^{-x/8192}$ between its alternating Taylor sums of degrees 11 and 12, then square 18 times to get all the exponential factors. To enclose $\log x$ and $\log 2$ use
+\[
+ \log v=2\sum_{i=0}^{39}\frac{z^{2i+1}}{2i+1}+r,\quad
+ z=(v-1)/(v+1),\quad 0\le r\le 3^{-80},
+\]
+since $0\le z\le1/3$.
+\item Start at $(p,d)=(1,0)$. For $j$ decreasing from $5$ to $-13$ put $u=\ee^{-2^j x}$ and update simultaneously
+\[
+ (p,d)\longleftarrow \bigl((1-u)p,\ (1-u)d+2^j u p\bigr).
+\]
+Accumulate the successive pairs to obtain the two sums for $H,H'$ and subtract $(5+\logtwo x,1/(x\log 2))$.
+\item For $w>0$ enclose \eqref{eq:bern}, take the smallest lower endpoint and the largest upper endpoint, and expand by $55w^4+10^{-24}$ on both sides, rounding both errors upwards. At $w=0$ we expand the enclosure of $H(a)$ by $10^{-24}$ on each side.
+\end{enumerate}
+Starting at $[1,2]$, accept an interval if its expanded enclosure lies strictly inside $(L,U)$. Otherwise bisect and perform the same test on both halves. For the reverse bounds on the two extrema take the singletons
+\[
+ x_- = 2^{-160}\lfloor2^{160}\cdot1.6393337362476138\rfloor,\qquad
+ x_+ = 2^{-160}\lfloor2^{160}\cdot1.1591839018252066\rfloor .
+\]
+The finite comparison results are
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+\text{Domain}&\text{Comparisons}&\text{Subdivision}\\ \midrule
+ {}[1,2]&L<F<U&173\text{ leaves, depth at most }27\\
+ \{x_-\}&F<L+10^{-20}&\text{none}\\
+ \{x_+\}&F>U-10^{-20}&\text{none}\\
+\bottomrule
+\end{array}
+\]
+Each bisection preserves the union of the intervals and the total length of the accepted intervals is one. Lemma~\ref{l:error} now gives \eqref{eq:values}. No assertion about the location or uniqueness of either optimizer is needed.
+\end{proof}

@@ -1,0 +1,67 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "The permutations avoiding 1234 and 1324 are not P-recursive",
+      "bytes": 32740,
+      "sha256": "a1eaa361e5ad380626513e70484c3c764c30dd08ac3fa2538f73c04ff1901b4f"
+    },
+    {
+      "file": "02.md",
+      "title": "A053617　同时避免 1234 和 1324 的排列",
+      "bytes": 1970,
+      "sha256": "8c9aa11fbbc01bf012924a3d99936b04e22dcc97ac0996f5e2406d4ae7ca4c4d"
+    },
+    {
+      "file": "03.md",
+      "title": "A053617 的双路径递推及完整 Lean 证明",
+      "bytes": 13647,
+      "sha256": "50545faa2fea769f1841ea1ba8ae7d073905f7f50142f034e4e69f3e5a3c9db0"
+    },
+    {
+      "file": "04.md",
+      "title": "A053617 的生成函数为什么不是 D-有限函数",
+      "bytes": 3283,
+      "sha256": "da131c3f3cc8d05f46e3a66583123342f49d19247645190216a0d9621717a134"
+    }
+  ],
+  "index": "c8b91dc20e8a43ed9bba3bf14729cd190139380be2897b7de21d941ad42e8c93",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "8a6342604fac05c6c1f53801e540e36003f31fa4ce63eeb01d2235e2d10fad06",
+    "lean": 9,
+    "module_headers": 0,
+    "bytes": 387695,
+    "imports": [
+      "OMAStatements.S_oeis_a053617"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "A053617.lean": "4c85252a60e6111debad9e6df90d171264f2cb166b9173fd9ee71549374b7f22",
+      "Arithmetic.lean": "06ea75f8196c03c96ce0ffce6e4404766a7a1d0a863777f8ec5871e5e5579dcc",
+      "Generating.lean": "54ff2e3d50ef14c6cf9e4e3709bffef8de3eb3cd4cff8a1edc185bc12449f637",
+      "INDEX.txt": "f130de627d873269537819d7efa72e18be7ecbbad60e681b71338f4f8d9f3551",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Layer.lean": "95314eb2b9d0d373c860eb03a1e39ee4bd4d714592f9d5090b65892b5764dff4",
+      "Parity.lean": "70b3f068d49887a0c191ee6dd1939b2de373fcaf8418fbb58fbd9d35c15cb273",
+      "Quadratic.lean": "defeac8e58b03c0fa22d8fbeac1075ce01e38f6efceada9345ae98ad8d8c7843",
+      "Transfer.lean": "f3648d383a4f8bea0b55a85793f36ad31412c3f2ca26913944b7dee5f37f5712",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "Walk.lean": "4d32dedf93d9aa4d77f7b8ef7eedec52ad79aecec243716c1d58a87e12fc8dd6",
+      "oeis-a053617.lean": "85b5f1313adcf1d679cc29753826382b64e419ecc068e2a14b17a9c763227546"
+    }
+  },
+  "computation": {
+    "files": {
+      "check_walk.py": "4f690d070383903145e89ae831e7dd416b2046a4d3012392ca477b9178f0600b",
+      "verify.py": "714fe0061e9aab246ba36a4a51f04a7c333c1fa0bb2ce223ed3f5271d26317cc"
+    },
+    "packed": {}
+  },
+  "guide": "0a460b1d7f05e95e073c89c819866ca7294b75080cd3379867bf65672905b954"
+}

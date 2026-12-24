@@ -1,0 +1,98 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{21,70,109}
+\usepackage[unicode,colorlinks,allcolors=link]{hyperref}
+\hypersetup{pdftitle={Choosing isometric embeddings on the whole cone of metrics},
+ pdfsubject={A smooth homogeneous section for compact manifolds}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Met}{\mathcal G}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Emb}{\operatorname{Emb}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\E}{\mathcal E}
+\newcommand{\C}{C^\infty}
+\newcommand{\snorm}[1]{\left\lVert #1\right\rVert}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\raggedbottom
+\title[A choice of isometric embeddings]{Choosing isometric embeddings\\
+on the whole cone of metrics}
+\date{Research draft for independent review, 20 December 2026}
+\begin{abstract}
+On a compact smooth $d$-manifold without boundary, $d\ge1$, we construct a
+smooth section of the induced metric map on free embeddings in dimension
+$(7d^2+19d)/2$. It can be chosen homogeneous or with image in a prescribed
+ball. The construction uses a local right inverse at just one free
+embedding. A partition on the product of the manifold with a real interval
+selects the spatial scale simultaneously for all metrics. A fixed family
+of exact one-forms corrects the resulting low-order approximation by
+pointwise linear algebra, before a common frequency is chosen.
+\end{abstract}
+\maketitle
+
+\section{The selection problem}
+
+Let $M$ be a nonempty compact smooth Hausdorff second countable
+manifold without boundary, of dimension $d\ge 1$. Endow smooth section
+spaces with their compact-open $\C$ topology. Write $\Met(M)$ for the
+open cone of Riemannian metrics in $\Gamma(\Sym^2 T^*M)$. For Euclidean
+maps $f$ let
+\[
+ P(f)=f^*e=\sum_j (\dd f_j)^2,
+ \qquad \alpha^2=\alpha\otimes\alpha
+\]
+where $e$ is the standard Euclidean metric. A map is \emph{free} if at
+every point its $d$ first and $a=d(d+1)/2$ distinct second coordinate
+derivatives are linearly independent. The chain rule shows that the
+condition is independent of the coordinates.
+
+\begin{theorem}\label{th:main}
+Set $n=(7d^2+19d)/2$. There is a smooth map
+\[
+ F:\Met(M)\longrightarrow \Emb^\infty(M,\R^n)
+ \quad\text{with}\quad P(F(g))=g
+\]
+whose values are free. It may be chosen homogeneous, so that
+$F(cg)=\sqrt c\,F(g)$ for all $c>0$. As an alternative normalization,
+given any smooth function $\rho:\Met(M)\to(0,\infty)$ we may require
+$\sup_{p\in M}|F(g)(p)|<\rho(g)$.
+\end{theorem}
+
+This answers the selection question of Linda~\cite{mo} in the form
+specified in~\cite{formal}. Here smoothness between Fréchet spaces
+means existence and joint continuity of iterated directional
+derivatives. In particular the section handles continuous parameter
+families on arbitrary parameter spaces. No bound on derivatives or
+condition numbers of all the metrics in a family is imposed.
+
+The classical smooth embedding theorem is due to Nash~\cite{nash}.
+For a time-dependent family, Zergänge~\cite[Theorem 1.1]{zergange}
+studied smooth variation for short time. We use Hamilton's
+right-inverse theorem~\cite{hamilton,haller} for the local part. The
+purpose of the construction below is to return to the same neighborhood
+of the same metric for every input. This avoids continuation along
+paths of metrics.
+
+\paragraph{Proof strategy.}
+Reserve a small multiple of each of two fixed metrics. Approximate the
+remainder on coordinate balls using only $d$ linear phases per ball.
+The number of balls can be arbitrarily large. The parameter that
+controls their size is just one real number, so a partition on a space
+of dimension $d+1$ lets us share coordinates in $d+2$ groups. The
+first reserve corrects the discrepancy using only its uniform norm.
+After this pointwise correction, orthogonal sine and cosine coordinates
+produce an error small in a prescribed high norm. The second reserve
+then allows one application of the local inverse.
+
+\input{fixed}
+\input{construction}
+\input{consequences}
+\end{document}

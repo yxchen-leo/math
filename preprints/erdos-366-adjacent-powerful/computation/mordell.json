@@ -1,0 +1,140 @@
+{
+  "files": [
+    {
+      "name": "neg0.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/0-10%5E6.pdf",
+      "pages": 931,
+      "sha256": "5ad1afe4b3f64fbebfc8939e297782392c0b04d544d51d2a50f97732b44ab903",
+      "rows": 117026,
+      "signed_points": 296425
+    },
+    {
+      "name": "neg1.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/10%5E6-2*10%5E6.pdf",
+      "pages": 1505,
+      "sha256": "835829d38083550f3072c4f3eb4dac469e1ac45a104b18b475798aa78c1522ee",
+      "rows": 94477,
+      "signed_points": 230453
+    },
+    {
+      "name": "neg2.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/2*10%5E6-3*10%5E6.pdf",
+      "pages": 1393,
+      "sha256": "d6e6b55efd94880266ecf029637f0a4a851b3b92f391e238fbee0f71d141869b",
+      "rows": 87490,
+      "signed_points": 210927
+    },
+    {
+      "name": "neg3.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/3*10%5E6-4*10%5E6.pdf",
+      "pages": 1323,
+      "sha256": "3bbe72532eb392245934337bd9f06b4ea1a0fc68a3deb8010a889a068f21346b",
+      "rows": 83129,
+      "signed_points": 198680
+    },
+    {
+      "name": "neg4.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/4*10%5E6-5*10%5E6.pdf",
+      "pages": 1279,
+      "sha256": "dff4d04f3522bb00490a112119e2f1e79ef70a346b218ee2200a8215e20bd642",
+      "rows": 80376,
+      "signed_points": 191000
+    },
+    {
+      "name": "neg5.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/5*10%5E6-6*10%5E6.pdf",
+      "pages": 1237,
+      "sha256": "8d1253476a7fa9c3ed1b6039d4e9d94203bc2af35fe33b56a9bd8d7ea0fb579e",
+      "rows": 77747,
+      "signed_points": 184469
+    },
+    {
+      "name": "neg6.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/6*10%5E6-7*10%5E6.pdf",
+      "pages": 1205,
+      "sha256": "f757392a2d51469e2cf99244ff2c6c3ba4ee1af4d94aea551dbe151b2993e0da",
+      "rows": 75657,
+      "signed_points": 178850
+    },
+    {
+      "name": "neg7.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/7*10%5E6-8*10%5E6.pdf",
+      "pages": 1181,
+      "sha256": "ac6040e4144d5b51dca8b7c9cac48f87976dbda5978211f425e38d7054ffc257",
+      "rows": 74187,
+      "signed_points": 175344
+    },
+    {
+      "name": "neg8.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/8*10%5E6-9*10%5E6.pdf",
+      "pages": 1160,
+      "sha256": "6f2b3c427adec1fe814406fa30360856eebb4db4ecc410cb21fc10ec613fc778",
+      "rows": 72861,
+      "signed_points": 171308
+    },
+    {
+      "name": "neg9.pdf",
+      "url": "https://personal.math.ubc.ca/~bennett/9*10%5E6-10*10%5E6.pdf",
+      "pages": 1141,
+      "sha256": "c46be49768fb5cf49897695dc923e11665e24130a2fa806ef1266d7b20b11f1a",
+      "rows": 71654,
+      "signed_points": 167741
+    }
+  ],
+  "total_pages": 12355,
+  "total_rows": 834604,
+  "total_points": 2005197,
+  "table_2_match": true,
+  "stages": {
+    "twists": 4563,
+    "twists_with_points": 1126,
+    "positive_points": 1581,
+    "normalized_points": 211,
+    "left_full": 103,
+    "right_full": 21,
+    "matched_by_descent": 148
+  },
+  "hits_D_A_B_u_v_n": [],
+  "largest_one_sided_n_D_A_B_u_v": [
+    [
+      913353800,
+      3205512,
+      2,
+      633,
+      21370,
+      113
+    ],
+    [
+      167521249,
+      372100,
+      1,
+      610,
+      12943,
+      65
+    ],
+    [
+      129709321,
+      3541924,
+      1,
+      1882,
+      11389,
+      41
+    ],
+    [
+      89605156,
+      3129361,
+      1,
+      1769,
+      9466,
+      37
+    ],
+    [
+      70329800,
+      121032,
+      2,
+      123,
+      5930,
+      83
+    ]
+  ]
+}

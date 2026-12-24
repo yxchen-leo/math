@@ -1,0 +1,88 @@
+\section{The finite ranges}\label{s:finite}
+
+For $\log n\le250$ we can estimate probabilities on finite groups.
+We use the binary and finite Fourier methods of \tx{para1lel} \cite{para,paranote}. We keep track of the conditional entropy throughout and give a version of the second estimate that works with whole rectangular blocks.
+
+\subsection{Binary projection for \texorpdfstring{$\log n\le99$}{log n at most 99}}
+For an integer $1\le q\le\min(s,n)$ reduce the first $q$ outputs modulo two.
+The string $X-X'$ modulo two is uniform and independent of $V$.
+Write $(Rv)_j=v_{j+1}$ on $\F_2^n$. For $a\in\F_2^q$ let
+$P_a(z)=\sum_{i<q}a_i z^i$. A collision implies equality of
+the two binary prefixes. Given $V$, the average of the character
+corresponding to $a$ is
+\[
+ \E_{X,X'}(-1)^{\langle X-X',P_a(R)V\rangle}
+     ={\bf1}_{P_a(R)V=0}.
+\]
+Thus $\cc_s\le 2^{-q}\sum_a\pr(P_a(R)V=0)$ by character
+orthogonality on $\F_2^q$.
+
+Identify $v$ with $\sum_j v_j z^{-j}$ in $\F_2[z]/(z^n-1)$, so
+$R$ acts by multiplication by $z$. For $a\ne0$ let
+$g=\gcd(P_a,z^n-1)$. Cancelling $g$ shows that the kernel consists
+of multiples of $(z^n-1)/g$, even if $z^n-1$ has repeated roots.
+Its dimension is $\deg g\le q-1$, so $\pr(P_a(R)V=0)\le 2^{q-1-n}$.
+Separating the term $a=0$ gives
+\begin{equation}\label{e:parity}
+ \cc_s\le 2^{-q}\{1+(2^q-1)2^{q-1-n}\}.
+\end{equation}
+For $n=2$ take $q=1$ to get $5/8<2^{-1/5}$.
+For $n\ge3$ take $q=\lceil n/10\rceil+1$. Then $2q-1\le n$ and $q\le s_0(n)$. For the latter, use $10q\le n+19$ and $\log n\le99$ if $n\ge2000$. For smaller $n$ use $\log n<11$ and $11q\le10n$.
+The right side of \eqref{e:parity} is now at most
+$2^{1-q}\le2^{-n/10}$. Hence \eqref{e:jensen} gives the required
+bound for $s\ge s_0(n)$, including $n=2$ by the separate estimate.
+
+\subsection{Fourier averaging modulo sixteen for \texorpdfstring{$99<\log n\le250$}{log n between 99 and 250}}
+Take $q=\lfloor n/25\rfloor\le s_0(n)$ and $d=q+15$.
+We first find a high-probability set of first rows.
+In the random matrix $D(X)=M_q(X)$ let $D_b(X)$ consist of the
+$d$ consecutive columns starting at $q+bd$, for $0\le b<22$.
+These blocks are disjoint and $q+22d\le n$ since $n\ge30000$.
+
+For a fixed $a\in\F_2^q\setminus\{0\}$ and a fixed $b$ we have
+$\pr_X(a^\top D_b(X)=0)=2^{-d}$. Indeed, take the smallest
+$i$ with $a_i=1$. For successive columns $j$ the equations
+determine fresh bits $X_{j-i}$ from earlier bits, without
+wrapping around the string. Let $E$ be the event that every
+block has row rank $q$ over $\F_2$. The union bound gives
+\[
+ \pr_X(E^c)\le22(2^q-1)2^{-d}<22\cdot2^{-15}<1/1000 .
+\]
+
+Now fix a realization $x$ in $E$ and put $D=D(x)$, $D_b=D_b(x)$.
+For $G=\Zmod$, the map $w\mapsto D_b^\top w$ from $G^q$ to
+$G^d$ is injective. Indeed, a nonzero element of the kernel could be multiplied by a power of two to give a nonzero element whose entries are $0$ or $8$, contradicting binary injectivity.
+
+Write $\psi(t)=|1+\ee^{2\pi\ii t/16}|/2$ on $G$. With $x$ still fixed and $V$ uniform, for each $y\in G^q$, Fourier inversion, followed by omission of factors at most one, gives
+\[
+ \pr(DV=y\bmod 16)\le 16^{-q}\sum_{w\in G^q}
+ \prod_{b=0}^{21}\prod_{j=0}^{d-1}\psi((D_b^\top w)_j).
+\]
+H\"older's inequality with 22 equal exponents bounds the sum by
+$\big(\sum_{t\in G}\psi(t)^{22}\big)^d$, since each block map is injective.
+Expanding $|1+\ee^{2\pi\ii t/16}|^{22}$ as the product of two eleventh powers and summing over $t$ selects equal exponents. Thus
+\[
+ \frac1{16}\sum_{t\in G}\psi(t)^{22}=\frac{\binom{22}{11}}{2^{22}}
+ =\frac{705432}{2^{22}}\le2^{-51/20}.
+\]
+Indeed, $705432^{20}<2^{389}$.
+Thus each atom of $DV\bmod16$ at this $x$ has probability at
+most $16^{d-q}2^{-51d/20}=2^{60-51d/20}$. Reduction modulo
+sixteen is a function of the integer prefix. The entropy of the
+residue vector is at least minus the binary logarithm of its
+largest atom. Hence
+\[
+ \begin{aligned}
+ H(Y_{s_0(n)}\mid X=x)
+ &\ge H(Y_q\mid X=x)\ge H(DV\bmod16)\\
+ &\ge 51d/20-60.
+ \end{aligned}
+\]
+Outside $E$ we use nonnegativity of entropy. Averaging over the
+first row and using $n\le25q+24$ and $q\ge1200$ gives
+\[
+ H(Y_{s_0(n)}\mid X)\ge\frac{999}{1000}
+       \left(\frac{51}{20}(q+15)-60\right)\ge\frac n{10}.
+\]
+The reflection identity and monotonicity under appending rows
+give \eqref{e:main} throughout the two finite ranges.

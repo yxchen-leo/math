@@ -1,0 +1,31 @@
+{
+  "slug": "smoothing-open-surface-flows",
+  "title": "Smoothing continuous flows on open surfaces",
+  "short_title": "Smoothing flows on open surfaces",
+  "area": "Dynamics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "On a connected second-countable smooth open surface every continuous real flow is orbit equivalent, preserving the direction of time, to a jointly C¹ flow. Smooth equivalence holds precisely when all compact minimal sets are fixed points or cycles.",
+  "summary_zh": "在连通、第二可数的光滑开曲面上，任意连续实流都可沿轨道保向换参成联合 C¹ 流。可换成光滑流当且仅当紧极小集都是不动点或周期轨道。",
+  "coverage": "允许改变轨道参数。两种光滑阶数的条件不同，两种构造都可固定平衡点。",
+  "references": {
+    "problem": "MO 510430",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "0a9b104b43aa455d87cbb6617ff7e9b091ef4625",
+        "branch": "codex/research-mo-510430"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/smoothing-open-surface-flows/paper.pdf",
+    "local_source": "preprints/smoothing-open-surface-flows/tex/main.tex",
+    "pages": 13,
+    "paper_sha256": "fda5cfaeedb1bae414786501f4f15ba5910cd86a4c96e188606b812580b0a8e4",
+    "materials": "preprints/smoothing-open-surface-flows/materials.json"
+  }
+}

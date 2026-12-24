@@ -1,0 +1,20 @@
+\subsection*{Verification and scope}
+The accompanying Python implementation combines two value sets
+by adding their square-class tails. In a pair of nonzero terms, a
+relative order of three or more leaves the leading class unchanged,
+so only differences zero, one and two need to be combined. A separate
+check enumerates actual square residues at a fixed modulus. The Lean
+files verify the rational implication behind Theorem~\ref{thm:parity}
+from explicit local hypotheses, the integer endpoint example, and
+finite residue calculations in Lemmas~\ref{lem:gap} and~\ref{lem:four}.
+They also check the rational recurrence in Section~\ref{sec:bounds}
+and the sum in Table~\ref{tab:height}. The code for the inverse
+tests concerns $\Zt$.
+The local and global theorems used in the mathematical proofs are
+external to those files.
+
+\subsection*{Acknowledgment}
+The questions and the density formula in \cite{CPRT} motivated this
+work. OpenAI Codex (\file{gpt-6.3-astra}) assisted extensively with
+the mathematical arguments, literature search, implementation,
+verification and writing. This manuscript is available for review.

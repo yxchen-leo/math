@@ -1,0 +1,872 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[letterpaper,margin=1.13in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,44,68}
+\definecolor{link}{RGB}{0,94,108}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Failure of the Baire property for bounded forward flows in dimensions at least three},
+pdfsubject={Strong Whitney topology and locally uniform bounds}}
+\setlength{\emergencystretch}{1.45em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Bounded forward flows in the strong Whitney topology]{Failure of the Baire property for bounded forward flows in dimensions at least three}
+\date{Manuscript for independent review, 21 December 2026}
+\begin{abstract}
+We consider vector fields on Euclidean space whose forward orbits from
+each compact set have a common bound. In every dimension at least
+three this space fails to be Baire for the relative strong $C^r$
+Whitney topology at every finite order $r\ge 1$. We construct one
+smooth example for all these orders. Two families of trajectories
+approach the same point of a transverse section without meeting.
+After an arbitrarily small perturbation, a planar crossing argument
+ensures a genuine passage. Iteration along a finite chain gives
+excursions of arbitrary size from a fixed compact ball. Extra
+contracting variables allow the construction to persist in higher
+dimensions. On the line the space is Baire.
+\end{abstract}
+\maketitle
+
+MathOverflow question~\cite{mo} asks whether locally uniform bounds on
+forward trajectories preserve the Baire property for vector fields.
+We consider the finite-order Euclidean version of the question in
+\cite{lts}. A construction using two families of shrinking strips
+\cite{strips} applies in dimension three for $r\ge2$. The following
+construction also applies to $C^1$ fields.
+
+\begin{theorem}
+For every pair of integers $d\ge3$ and $1\le r<\infty$, let $\mathcal B_r$
+consist of the $C^r$ vector fields on $\mathbb R^d$ for which all positive
+semiorbits are global and the union of the semiorbits from each compact
+set is bounded. In the relative strong Whitney $C^r$ topology, $\mathcal
+B_r$ has a nonempty relatively open subset which is meagre in itself. In
+particular $\mathcal B_r$ is not Baire.
+\end{theorem}
+
+In each dimension the same smooth field will serve for every $r$. Sections
+1--6 treat dimension three. Section 7 treats higher dimensions and Section
+8 gives the positive result on the line. The topology here has
+neighborhoods given by finite intersections of strict bounds on all
+derivatives through order $r$ with positive continuous tolerances, as in
+the catalogue statement~\cite{lts}. All derivative norms of a given order
+in the finite-dimensional spaces are equivalent.
+
+\section{Escape as an obstruction}
+
+Fix a compact ball $K$. For each $k=1,2,\ldots$ the condition that some
+point of $K$ travels beyond radius $k$ in finite forward time is open in
+$\mathcal B_r$, by continuous dependence on a compact orbit segment. We
+will make each such condition dense in the same nonempty open subset
+$\mathcal U\subset\mathcal B_r$. Their intersection is empty by the common
+bound for $K$, proving the theorem in the dimension at hand.
+
+Every compactly supported change of an element of $\mathcal B_r$ stays in
+$\mathcal B_r$ if it is $C^r$. Indeed let the support be contained in a
+compact set $L$. From any compact $H$, each point reached before the
+maximal forward time either belongs to $L$ or is on an old forward
+trajectory from $H\cup L$. To see this, use the last visit to $L$ up to
+the time in question, or time zero if there was no visit. At the last
+visit use continuity and uniqueness, since the differential equation
+agrees with the old one immediately afterwards. The resulting uniform
+bound and the continuation theorem give global forward existence. In
+particular we can perturb any finite number of parts of a field in
+$\mathcal U$ within the bounded class.
+
+Here is the mechanism. At a middle section the incoming and backward
+outgoing families each have two branches ending at a missing point. At the
+reference field the first pair lies in a narrow horizontal double cone,
+the second in a vertical one. For the reference flow the two missing
+points coincide, so the families are disjoint. For nearby fields fill in
+the two missing points temporarily. The completed arcs must cross for
+elementary topological reasons. An arbitrarily small change makes
+intersections at the two added points impossible. The intersections which
+remain then correspond to finite flights. We will apply this argument to
+open sets of reachable points along a finite chain.
+
+\section{The smooth reference field}
+
+Arrange one copy each of $P_i,A_i,B_i$, for $i=0,1,\ldots$, in that order
+along a ray, using separated boxes as in Figure~\ref{fig:links}. A $P$ box
+contains a saddle return. Each of the other boxes contains an equilibrium.
+Arrows run from $P_i$ through $A_i,B_i$ to $P_{i+1}$, in addition to the
+returns inside the $P$ stages. The following data specify trajectories.
+Multiplying velocities by positive smooth functions inside boxes and tubes
+will be used for smooth gluing.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.98\linewidth]{links.pdf}
+\caption{The link from one periodic saddle to the next. Two small windows
+on opposite sides of an equilibrium correspond to the two signs. The
+central section lies in a single tube.}
+\label{fig:links}
+\end{figure}
+
+\smallskip\noindent\textbf{The $P$ box.} Use the square $|x|,|y|<2$ in the
+middle of a vertical box of height two, with upward flow. From the top
+face of this box to its bottom use a returning tube with map
+\[
+ D(x,y)=(x/4,4y),\qquad |x|<1.8,\quad |y|<0.45 .
+\]
+Thus the return on the middle section has the same formula on this window.
+Use the number $\rho=0.04$ below. On the top there are two further windows
+\[
+ |x|<\rho,\qquad |y-s|<\rho,\qquad s=\pm1 .
+\]
+On the bottom, for $i>0$, the two further windows are $|x-s|<\rho,\
+|y|<\rho$. All closures on any one face are disjoint.
+
+\smallskip\noindent\textbf{The equilibrium boxes.} Each is the cube
+$[-2,2]^3$ in its own coordinates $(X,Y,Z)$. In $A$ the field before time
+change is
+\[
+ L(X,Y,Z)=(-X,-Y,Z).
+\]
+In $B$ it is $-L$. Each cube has the same open windows
+\[
+ X=2s,\quad |Y|,|Z|<\rho\quad(s=\pm1),\qquad
+ Z=2,\quad |X|,|Y|<0.3 .
+\]
+In $A$ the first two are incoming and the last outgoing. In $B$ the roles are reversed.
+
+\smallskip\noindent\textbf{The three kinds of connecting tubes.}
+
+\begin{itemize}
+\item From the $s$ window of $P_i$ to the corresponding $X=2s$ window of
+$A_i$ send $(x,y)$ to $(Y,Z)=(-s x,y-s)$.
+\item From $Z=2$ of $A_i$ to $Z=2$ of $B_i$ send $(X_A,Y_A)$ to
+$(X_B,Y_B)=(Y_A,X_A)$. On a straight part between them use a section $T_i$
+with coordinates $(u,v)=(X_A,Y_A)=(Y_B,X_B)$.
+\item From the $X=2s$ window of $B_i$ to $P_{i+1}$ send $(Y,Z)$ to $(x,y)=(s+Z,-sY)$.
+\end{itemize}
+
+These are orientation preserving in the transverse orientations determined
+by forward time and ambient orientation. For example the orientation signs
+in coordinates $(Y,Z)$ on the $X$ faces are $-s$ in $A$ and $s$ in $B$,
+and in coordinates $(X,Y)$ on the $Z$ faces they are $+1$ and $-1$. The
+three displayed Jacobians have signs $-s,-1,s$ respectively.
+
+
+\subsection*{Realization in three-dimensional space}
+
+Here are details of gluing, since a wall which accidentally allowed
+crossings would change the example. Place the successive box centers at
+intervals of 20 on a horizontal ray with consistent coordinate
+orientations. At every window use the short flow collar of the indicated
+untimed field, extended across the face, with the intersection with the
+face as label. In these collars the longitudinal parameter is the time of
+the untimed field. The $X$ and $Z$ collars have parallel planar sections
+whose coordinates relative to their centers vary by positive diagonal
+scalings. The normal parameter is strictly monotone. All windows have room
+for collars extending slightly across their closures. Take these disjoint
+and thin, so they stay away from $[-1.6,1.6]^3$ in the equilibrium boxes
+and from the middle sections in the $P$ boxes.
+
+Connect the collars as follows.
+
+\begin{enumerate}
+\item Use distinct regular arcs outside the boxes joining the window
+centers, including the returns, with the prescribed straight end portions.
+Each can be kept in the slab from its first box to its last with a small
+margin around the boxes and with bounded transverse extent. To see this
+reserve the short straight portions, join them by polygonal paths in the
+exterior around the boxes, move interior vertices into general position,
+then smooth the corners. At each stage only finitely many previously
+chosen arcs have to be avoided. Two arcs in three dimensions can be made
+disjoint by such small moves since their dimensions sum to two. The
+arrangement is locally finite. Short straight portions may also be
+included in each joining arc for the intermediate sections.
+\item Just past the collars shrink each window about its center by
+positive scalings to a very small cross section. Allow the reverse
+enlargement at the other end. Start the shrinkings with the collar
+scalings and normal speed and use smooth cutoffs in the longitudinal
+parameter. Near a box the reserved straight extensions have disjoint
+enlarged window neighborhoods for this purpose. Between them use small
+normal tubes of the arcs with oriented frames interpolating the prescribed
+end frames. In the frames, the required linear label changes have positive
+determinant by the sign checks. They are joined by smooth paths of
+invertible matrices constant near the ends, by rotations and positive
+scalings in the present examples. Make the intermediate cross sections
+small enough for these bounded changes to fit. This gives product
+coordinates on each tube, extending smoothly over the window closure and
+agreeing with the flow collars. The straight middle portion for $T_i$ may
+use rescaled labels, so its coordinate values remain exactly $(X_A,Y_A)$.
+\item In tube coordinates give the longitudinal vector field a positive
+speed depending only on the label, smooth and flat at the window boundary,
+extended by zero. One can take products of one-variable bumps. At the
+receiving end use the transported speed. In each box multiply the
+indicated untimed field by a smooth scalar positive in the interior, flat
+and zero at the boundary except for the window contributions described
+next. Start with a smooth positive interior bump, flat at the faces, equal
+to one on the central cube $[-1.6,1.6]^3$ for $A,B$. In each collar add
+the assigned speed of its label times a smooth nonnegative cutoff of the
+collar parameter, one near the face and zero before the collar ends. The
+jets from the two sides of the face now agree to every order. In the $P$
+boxes use the upward unit vector for the untimed field.
+\end{enumerate}
+
+Extend by zero off these regions. This defines a smooth field $F_0$ by
+local finiteness. The open windows are crossed in finite time at each
+label; on compact subwindows one has ordinary smooth transitions. A
+trajectory cannot reach a zero of the field in finite time from a
+different point, by uniqueness. Thus there are no other passages out of a
+box or across a tube wall. The time changes preserve the trajectories used
+above.
+
+\subsection*{Why the reference field belongs to the bounded class}
+
+A forward passage through $A$ from $(2s,Y_0,Z_0)$ to $Z=2$ requires $Z_0>0$, and there
+\[
+ (u,v)=(sZ_0,Y_0Z_0/2).
+\]
+This uses the untimed flight duration $\log(2/Z_0)$. In particular $u\ne0$
+and $|v|<0.02|u|$. Tracing a passage through $B$ backwards from its $X$
+face gives $v\ne0$ and $|u|<0.02|v|$. These conditions are disjoint, as in
+the left panel of Figure~\ref{fig:gaps}. For $Z_0\le0$ no passage reaches
+the required $Z$ face. Consequently no trajectory from $P_i$ reaches
+$P_{i+1}$.
+
+A compact set meets just finitely many boxes and tubes. From any one the
+forward path can only stay in bounded pieces or proceed in the indicated
+order. It can visit at most one new $P$ stage, since passage to the next
+is then impossible. The union of all pieces accessible from the compact
+set is bounded. The continuation theorem gives global existence, proving
+$F_0\in\mathcal B_r$.
+
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.91\linewidth]{gaps.pdf}
+\caption{The cones at the reference section are drawn wider for
+visibility. Open circles denote points added to complete paths. In the
+right panel the shifted horizontal path meets the vertical path at a point
+of both actual flights.}
+\label{fig:gaps}
+\end{figure}
+
+\section{What persists with only one derivative}
+
+A finite passage between transverse sections near any compact set of
+labels in its open domain persists with $C^1$-close transition map when
+the field is sufficiently $C^1$-close on a compact neighborhood of the
+flights. This follows from the variational equation for the flow and the
+implicit function theorem for the hitting time, with a finite cover for a
+compact set. It applies backwards too for each finite backward passage.
+Each passage is locally a diffeomorphism by the reversed flight and
+transversality. The following two local assertions address the unbounded
+passage times.
+
+\subsection{Straightening}
+
+For use in the central part of $A$, or $B$ in reverse time, a field
+sufficiently $C^1$-close to $L$ has local coordinates $C^1$-close to
+identity in which the equilibrium is zero and the stable plane and
+unstable axis are coordinate spaces. In these coordinates, denoting the
+variables by $(w,z)\in\mathbb R^2\times\mathbb R$, the equations satisfy
+\[
+ |\dot w+w|\le 0.1 |w|,\qquad |\dot z-z|\le 0.1 |z|
+ \qquad (|w|,|z|\le1.3).
+ \tag{1}
+\]
+Here $|w|$ is Euclidean. For a perturbed return on $P$, the continued
+fixed point and its stable and unstable curves likewise straighten by a
+$C^1$-small coordinate change. The return in straightened coordinates is
+$C^1$-close to $D$ and preserves the two axes wherever we use it.
+
+We include justification of the regularity and estimates. First extend the
+deviation of the field from $L$ by a fixed smooth cutoff equal to one on
+$[-1.45,1.45]^3$ and supported in the interior of the central cube. Center
+at the nearby zero given by the implicit function theorem. The extended
+field now has the form $L+(p,q)$ where the deviations vanish at zero and
+have arbitrarily small uniform first derivatives. With prescribed stable
+coordinate $w(0)=a$, the equations for a solution tending to zero at
+positive infinity are
+\[
+ \begin{aligned}
+ w(t)&=e^{-t}a+\int_0^t e^{s-t}p(w(s),z(s))\,ds,\\
+ z(t)&=-\int_t^\infty e^{t-s}q(w(s),z(s))\,ds .
+ \end{aligned}
+\]
+The right side acts on the Banach space of continuous paths tending to
+zero with the supremum norm. The integral operators have norm at most one
+in each component and preserve decay, by splitting off a compact time
+interval. The map is a contraction for small derivatives, and is $C^1$ in
+the path since the derivatives of $p,q$ are uniformly continuous on
+bounded sets. The fixed point depends $C^1$ on $a$ by the implicit
+function theorem, since the path derivative of the right side has norm
+less than one. Its value and first derivative are close on bounded
+parameter sets to those for zero deviation, by the same contraction
+estimate and the differentiated equations. Thus the stable graph $z=S(w)$
+is small in $C^1$. Reverse time and exchange the two spaces to obtain the
+unstable graph $w=U(z)$. Invariance follows by shifting the paths and
+uniqueness, and for short shifts in the opposite direction by finite
+continuation of a decaying orbit.
+
+Use the change from straightened to centered physical coordinates
+\[
+ (w,z)\longmapsto(w+U(z),z+S(w)).
+\]
+Its derivative is close to identity. One must take care here because a
+$C^1$ change of coordinates need not leave a $C^1$ vector field. To see
+(1) directly, write the centered physical field as $(G,H)$, and for the
+moment denote the straightened velocities by $(W,Z)$. Then
+\[
+ (I-DU(z)DS(w)) W = G-DU(z)H,\qquad
+ (1-DS(w)DU(z)) Z = H-DS(w)G
+\]
+with $G,H$ evaluated at the changed point. The first right side vanishes
+at $w=0$ by invariance of the unstable graph. For fixed $z$ its derivative
+with respect to $w$ is uniformly close to $-I$, using only first
+derivatives. The second vanishes at $z=0$ and for fixed $w$ its derivative
+with respect to $z$ is uniformly close to one. Integration in those
+respective variables and inversion of the near-identity left factors give
+(1). Existence, uniqueness and continuous dependence in these coordinates
+are inherited from the physical trajectories. No second derivative of a
+straightening map is required.
+
+For $P$ use a smooth cutoff on a compact subrectangle of the reference
+return window, one on $|x|\le1.6,\ |y|\le0.4$. The resulting perturbation
+of $D$ is a global diffeomorphism since composition with $D^{-1}$ is
+identity plus a map of Lipschitz constant less than one. At its continued
+fixed point the analogous contraction for a decaying sequence, with
+perturbation $(p,q)$ of the map, is
+\[
+ x_k=4^{-k}x_0+\sum_{j=0}^{k-1}4^{-(k-1-j)}p(x_j,y_j),
+ \qquad y_k=-\sum_{j=k}^\infty 4^{k-1-j}q(x_j,y_j).
+\]
+The sums of the weights are uniformly bounded, giving the same $C^1$ graph
+conclusion on null sequences. Apply it also to the inverse with
+coordinates exchanged. The same graph change now conjugates a map to a
+$C^1$-close map. For $|x|\le1.4,\ |y|\le0.35$ its inputs stay in the
+unchanged part of the cutoff. Stable points with $|x|\le1.3$ and inverse
+iterates along the unstable segment $|y|\le1.3$ also use the true return.
+Indeed the first inverse step on that segment has vertical size at most
+$1.3/4+o(1)<0.4$ and later ones contract further.
+
+
+\subsection{Repeated returns at a periodic saddle}
+
+In the straightened coordinates of $P$, start with an open neighborhood of
+a point $(x_0,0)$ of the stable axis with $|x_0|<1.3$. It contains a small
+vertical interval there. For all sufficiently large integers $n$ the
+reachable points after $n$ returns include a graph over $[-1.2,1.2]$
+converging uniformly to $x=0$.
+
+Indeed horizontal coordinates contract by a factor at most $0.3$ by
+invariance of $x=0$ and the mean value theorem. The tangent cone $|dx|\le
+|dy|$ maps into itself with vertical expansion at least $3.8$, by $C^1$
+closeness to $D$. Restrict each input to $|y|\le0.35$ and output to
+$|y|\le1.2$. Vertical order on the graph is preserved, the point over zero
+still lies over zero, and each vertical extent grows by a factor at least
+$3.8$ up to the cutoff since $3.8\cdot0.35>1.2$. The graph after $n$
+returns has $|x|\le1.4(0.3)^n$. These estimates use fixed compact subsets
+of the return window.
+
+\subsection{The two completed arcs on the middle section}
+
+Fix a link, suppressing its index. The following construction is for all
+sufficiently close fields. We first use the unstable arc at $P_i$ in
+straightened coordinates. From near each point $(0,s)$, follow the tube to
+the inner section $w_1=s$ of $A$, written in its straightened coordinates.
+This is a finite transverse flight near the reference one. Indeed at the
+reference field, starting at $(0,s+t)$ gives $(w_1,w_2,z)=(s,0,2t)$ on the
+inner section. Thus on the perturbed arc the incoming height $z$ is still
+a regular parameter by $C^1$ closeness. Use the parameter interval
+\[
+ 0\le z_0\le b,\qquad b=0.02.
+\]
+The two initial arcs in $A$ have $w=(s,o(1))$, uniformly as the
+perturbation tends to zero. All corresponding points on the unstable arc
+of $P_i$ have $|y|<1.2$.
+
+When $z_0>0$ the orbit reaches $z=1$. It stays in the central region of
+(1), since $|w|$ contracts and $z$ increases. The flight time $T$ and
+endpoint obey
+\[
+ \frac{\log(1/z_0)}{1.1}\le T\le\frac{\log(1/z_0)}{0.9},\qquad
+ |w(T)|\le1.2 e^{-0.9T}\le1.2 z_0^{9/11}.
+ \tag{2}
+\]
+The final bound is below $0.06$ for $z_0\le b$. Hence the next finite
+passage from this inner section to $T_i$ stays in a compact subwindow of
+the $Z$ face, near the reference map $(w_1,w_2)\mapsto(w_1/2,w_2/2)$. For
+$z_0=0$ the actual orbit stays on the stable plane. Fill in the missing
+endpoint of the image by the forward image of $(0,0,1)$ in straightened
+coordinates. Both branches have this same limit point, by (2). Call it
+$p$.
+
+Joining the two branches at $p$ gives a continuous path $H:[-b,b]\to T_i$,
+using parameter $s z_0$ on branch $s$. Its image except possibly the point
+$p$ consists of actual finite flights. Away from parameter zero the path
+is $C^1$ by the finite flight argument. It converges uniformly to the
+reference path $t\mapsto(t/2,0)$ as the field approaches $F_0$ in $C^1$ on
+the indicated compact regions. To verify uniformity, use (2) and uniform
+continuity bounds on the final finite map for $0<z_0<\xi$, and ordinary
+finite-flight dependence on $[\xi,b]$, then take $\xi$ small. No uniform
+control of the slope at the missing point is needed.
+
+In reverse time start with the stable arc near $(s,0)$ of $P_{i+1}$. The
+inverse last tube takes $(s+t,0)$ at the reference field to $Y=0,\ Z=t$ on
+the $X=2s$ face of $B$. In reverse time the local equations at $B$ are the
+same as at $A$, and the two section coordinates are exchanged at $T_i$.
+Thus the same argument gives a continuous path $V:[-b,b]\to T_i$ with a
+single parameter value zero filled in, $q=V(0)$. This path is $C^1$ off
+zero and uniformly close to $t\mapsto(0,t/2)$. Each nonzero parameter
+gives an actual forward route to the stable arc at $P_{i+1}$ with
+$|x|<1.2$.
+
+Use neighborhoods small enough that in maximum norm each completed path is
+within $b/10$ of its reference path. These bounds, the return estimates,
+and the validity of all the compact passages just used require only $C^1$
+closeness on a locally finite collection of compact sets. Such conditions
+contain a strong Whitney neighborhood of $F_0$. For instance take cutoffs
+on locally finite enlarged neighborhoods equal to one on the compact sets,
+and use the reciprocal of one plus the sum of these cutoffs divided by
+their respective positive tolerances. Include constants for the
+equivalence of derivative norms. Intersect a sufficiently small such open
+neighborhood with $\mathcal B_r$ to obtain $\mathcal U$.
+
+
+\section{Moving the missing points}
+
+Fix a field in $\mathcal U$ and any relative neighborhood of it there. Fix
+finitely many successive links starting at $P_0$. We can make arbitrarily
+small compactly supported $C^r$ changes so that on each selected link
+\[
+ p\notin V([-b,b]),\qquad q\notin H([-b,b]).
+ \tag{3}
+\]
+Here $p,q,H,V$ refer to the resulting paths. We give the details to avoid
+a loss of a derivative in a flow box.
+
+First make the field smooth near short pieces of the selected incoming
+tubes just before the sections $T_i$, by mollifying on compact
+neighborhoods and interpolating with fixed smooth cutoffs. This costs
+arbitrarily little in $C^r$ since $r$ is finite. All changes are allowed
+within the prescribed neighborhood since the strict defining inequalities
+have a positive margin on compact supports, and Section 1 preserves
+membership in $\mathcal B_r$. Now form the paths for this field, after
+smoothing. In each smooth region use flow coordinates $(\sigma,u,v)$ on a
+short interval of time just before the section, labeling by the terminal
+section coordinates $(u,v)$. There is room for a common interval on a
+closed rectangle containing both paths in its interior. This follows from
+transversality and compactness, since at the reference field the whole
+small rectangle lies in an open tube window. Use the box only on the
+incoming side. The other local maps used for the link or adjacent links
+avoid its interior, by the disjointness of the reference pieces and
+closeness on the fixed compact flights. The arbitrarily long portions of
+orbits in (1) and on the periodic returns lie in separate regions.
+
+In these coordinates add to $\partial_\sigma$ the field
+\[
+ \chi(\sigma)\,\eta(u,v)\,(h_1\partial_u+h_2\partial_v)
+\]
+with smooth compactly supported cutoffs, $\int\chi=1$, $\chi\ge0$, and
+$\eta=1$ on a neighborhood of the paths with a positive margin. For a
+sufficiently small constant vector $h=(h_1,h_2)$ this replaces $H$ by
+$H+h$, including its missing point, and leaves $V$ unchanged. The
+perturbation tends to zero in $C^r$ since the box is smooth. The forbidden
+translations for (3) form
+\[
+ (V([-b,b])-p)\ \cup\ (q-H([-b,b])) .
+\]
+This set has planar Lebesgue measure zero. Each path is covered by a point
+and countably many $C^1$ arcs on compact intervals away from zero. Each
+such arc has measure zero by bounded derivative and subdivision. We can
+therefore meet (3) with arbitrarily small translations, independently at
+the finitely many links, retaining the strict path bounds. The resulting
+field remains in the given relative neighborhood.
+
+\section{Propagation of attainable open sets}
+
+First recall a planar fact. If $H$ is within $b/5$ of $t\mapsto(t/2,0)$
+and $V$ within $b/5$ of $t\mapsto(0,t/2)$, in maximum norm on $[-b,b]$,
+they intersect. For $G(t,s)=H(t)-V(s)$ the first component has strictly
+negative and positive signs at $t=-b,b$ respectively. The second has
+positive and negative signs at $s=-b,b$. Apply Brouwer's fixed point
+theorem on the square to
+\[
+ (t,s)\longmapsto\operatorname{clamp}\big(t-G_1(t,s),s+G_2(t,s)\big),
+\]
+where each coordinate is clamped to $[-b,b]$. No fixed point is on a face
+by the signs. At an interior fixed point $G=0$.
+
+For the chosen perturbed field take a compact ball $K$ containing the
+first $P$ box in its interior, fixed independently of the field. Say a
+point is attainable if a trajectory from $K$ reaches it in finite
+nonnegative time. Initially an open subset of the $P_0$ section consisting
+of attainable points contains the continued saddle. Suppose an attainable
+open set in $P_i$ meets the straightened stable axis at a point with
+$|x|<1.3$. We show the same assertion at $P_{i+1}$.
+
+The path $H$ itself came from an unstable arc. It need not be attainable.
+By (3) there is a small closed disk centered at $p$ disjoint from
+$V([-b,b])$, and $q$ has strictly positive distance from the compact image
+of $H$. Take the disk radius less than $b/40$, and take $0<\xi<b/40$ so
+that $H([-\xi,\xi])$ lies in the interior of the disk. On the two
+remaining compact parameter intervals, the starting points on the unstable
+arc follow finite itineraries to $T_i$ inside open windows. All these
+flights persist uniformly for sufficiently close starting points along the
+same sections, by compactness and transversality.
+
+Use the graphs from Section 3.2, with the same initial vertical
+coordinates as these two pieces of the unstable arc. Their finite images
+on the two compact parameter intervals are attainable and uniformly as
+close as desired to $H$ there. Each image point has an open neighborhood
+of attainable points on the section, since the finite itinerary, including
+its preliminary returns, is a composition of local diffeomorphisms on
+transverse sections starting from an open attainable set. Take the
+approximations so close that the two new endpoints at parameters $\pm\xi$
+are inside the disk and the two paths avoid $q$. Join these endpoints by
+an artificial straight segment over $[-\xi,\xi]$ as in
+Figure~\ref{fig:attainable}. The completed new path is still within $b/5$
+of the horizontal reference path by the choice of disk and the original
+$b/10$ bound.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.88\linewidth]{attainable.pdf}
+\caption{The attainable pieces approximate the horizontal path outside a
+short interval. Inside the disk the straight segment can be discarded
+after the crossing argument.}
+\label{fig:attainable}
+\end{figure}
+
+The planar fact gives an intersection with $V$. It cannot be on the
+artificial segment since the disk misses $V$, and cannot be $q$. Thus an
+attainable open neighborhood meets a point which travels in finite forward
+time to the indicated stable arc on $P_{i+1}$. This last flight is again
+locally a diffeomorphism, so an attainable open neighborhood there meets
+the stable axis with $|x|<1.2$. This proves the induction. There is no
+need for a trajectory lying on the stable axis to leave its saddle.
+
+\section{Conclusion in dimension three}
+
+For each integer $k>0$ choose $j$ with the whole $P_j$ box outside the
+closed ball of radius $k$. Section 4 makes the required perturbation on
+the first $j$ links in any given relative neighborhood in $\mathcal U$.
+Section 5 gives an actual trajectory from $K$ reaching $P_j$. This proves
+density of escape for every $k$, completing the proof in dimension three
+by Section 1.
+
+In particular the strictly inward compact trapping exhaustion condition
+used in the proposed reduction~\cite{reduction} cannot be dense, also for
+$r=1$. Indeed a compact trapping sublevel containing $K$ in its interior
+would persist as a trap in a neighborhood by the strict boundary
+inequality. This would contradict density of escape past a ball containing
+that sublevel. The relevance of this density issue was pointed out in desk
+note~\cite{density}.
+
+
+\section{All higher Euclidean dimensions}
+
+In fact the same conclusion holds in every dimension $d=3+l$ for $l>0$.
+Extra directions can be made strongly contracting. A translation in the
+full section can change the invariant three-dimensional graph on which we
+use the preceding argument. To handle that change we exclude, in advance,
+a null set of translations defined using the stable and unstable manifolds
+in the full space.
+
+\subsection{A small invariant graph}
+
+Choose a positive smooth scalar $\theta(x)$ on $\mathbb R^3$ so that
+$f=\theta F_0$ has bounded value and first derivative. For example take a
+locally finite smooth partition of unity with compact supports, number its
+terms, and give the $j$th term a positive constant multiplier so small
+that the corresponding multiple of that term times $F_0$ has supremum norm
+and first derivative norm at most $2^{-j}$. The three-dimensional
+trajectories are only reparametrized. In particular forward trajectories
+from each compact set are bounded and complete. In $\mathbb
+R^3\times\mathbb R^l$ use the field
+\[
+ (f(x),-K_0 y).
+\]
+Here $K_0$ is a large positive constant, unrelated to the initial ball
+$K$. This field belongs to the bounded class by the two separate
+equations.
+
+Consider nearby fields
+\[
+ \dot x=g(x,y),\qquad \dot y=-K_0 y+v(x,y)
+\]
+where $g-f,v$ and their derivatives are uniformly small. Write $\|Dg\|\le
+L_0$ and $|v|,\|Dv\|\le\varepsilon$. Use a maximum norm for pairs. Choose
+$L_0$ first, larger than $1+\sup\|Df\|$, take $\sigma>2L_0$, then
+$K_0>3\sigma$ and $\varepsilon$ small. These choices can be imposed in a
+strong neighborhood. The fields are globally Lipschitz and their flows
+exist in both directions.
+
+For each $\xi\in\mathbb R^3$ solve on $t\le0$
+\[
+ x(t)=\xi-\int_t^0 g(x(s),y(s))\,ds,\qquad
+ y(t)=\int_{-\infty}^t e^{-K_0(t-s)}v(x(s),y(s))\,ds.
+\]
+Use the Banach spaces of continuous paths $Z=(x,y)$ with finite norm
+$\|Z\|_\alpha=\sup_{t\le0} e^{\alpha t}|Z(t)|$ for
+$\alpha=\sigma,2\sigma$. The right side maps each space into itself and
+has Lipschitz constant at most
+\[
+ \max\{L_0/\alpha,\varepsilon/(K_0-\alpha)\}<1/2 .
+\]
+The fixed points agree by inclusion and uniqueness. Put $h(\xi)=y(0)$. The
+graph has $|h|\le\varepsilon/K_0$ and is invariant. Indeed a finite time
+shift of the resulting trajectory, extended by the flow for positive time,
+still solves the equations with the new terminal $x$ coordinate. The
+exponential integral identity follows by variation of constants and the
+shifted negative tail still belongs to the weighted space.
+
+For clarity, $h$ is $C^1$ even when $g,v$ are only $C^1$. The paths
+$Z_\xi$ are Lipschitz in $\xi$ in the $\sigma$ norm with constant at most
+two. Solve the equations linearized along $Z_\xi$, with terminal variation
+$\zeta$ in the first equation, for a path $W$. The same bounds give
+$\|W\|_\sigma\le2|\zeta|$. This is the derivative in the $2\sigma$ norm.
+Indeed, subtracting the linearization for an increment $\zeta$ leaves the
+Taylor remainders of $g,v$ inside the integrals. On every fixed interval
+$[-T,0]$ the remainders divided by $|\zeta|$ tend uniformly to zero by
+compactness. On $t<-T$ their weighted $2\sigma$ norms after division are
+at most $C e^{-\sigma T}$ by the first derivative bounds and the $\sigma$
+estimate for the increment. The integral operators are bounded in the
+$2\sigma$ norm and the remaining linear term contracts. This proves
+differentiability. The same split applied to differences of the linearized
+equations, uniformly for $|\zeta|\le1$, proves continuity of the
+derivative. Evaluation at zero gives $\|Dh\|\le 2\varepsilon/(K_0-\sigma)$
+by the second equation.
+
+The induced three-dimensional field on this graph, with time rescaled, is
+\[
+ \widehat F(x)=g(x,h(x))/\theta(x).
+\]
+We can impose all the $C^1$ closeness requirements of Sections 2--5 for
+this field on a nonempty relatively open strong neighborhood of the
+product field. Indeed $f(x)$ is independent of $y$, so the errors before
+division are bounded by $|g-f|$ and $\|D(g-f)\|(1+\|Dh\|)$ at $(x,h(x))$.
+Use tolerances depending on $x$, uniformly for $|y|\le1$, small enough to
+absorb $1/\theta$ and its first derivatives on each compact set in the
+locally finite family. We can make all the estimates strict with spare
+margins. On the graph the trajectories of the full flow project to the
+corresponding trajectories up to positive time change. Every finite
+passage has a compact image, so remains finite. The induced field also has
+the boundedness property, by lifting compact sets to the graph and
+applying the bound in the full space followed by continuation in three
+dimensions.
+
+
+\subsection{Translations in the full section}
+
+Given a field in this neighborhood, smooth it locally as in Section 4 for
+the finite list of links of interest, preserving all strict requirements.
+On each such link work in the full $(d-1)$-dimensional section $\widetilde
+T_i=T_i\times\mathbb R^l$ restricted to a small open patch containing the
+requisite lifts. Use a short smooth flow box on the incoming side labeled
+by the full terminal coordinates $(u,v,y)$. The size of the patch and the
+length of the box can be chosen after fixing the link. For detail, take a
+closed rectangle around the reference paths with interior margins, times a
+closed ball in the extra coordinates containing $|y|\le\varepsilon/K_0$ in
+its interior. At the product field, transversality holds throughout and a
+short common flow collar projects into the interior of the straight part
+of the reference tube. Take such a collar short enough to be disjoint from
+all other pieces of the chosen itineraries. Closeness on compact sets
+preserves this description. The initial neighborhood can require these
+conditions on all links by local finiteness. Inside this collar perform a
+translation by an arbitrarily small vector $h_{\ast}\in\mathbb R^{d-1}$ as
+in Section 4, constant across a smaller patch with margins for the path
+estimates and the bound on the graph. Throughout this argument the ambient
+field is changed only by compactly supported perturbations of the required
+regularity.
+
+We impose the usual local conditions for uniqueness of the full hyperbolic
+continuations as well. To spell out a detail at infinity, around each
+reference equilibrium or periodic orbit choose a small continuation
+neighborhood in the full space. The projected orbit on the graph can be
+kept as close as needed in the three base coordinates. Along its lift the
+bound for the extra coordinates improves to $\sup |v|/K_0$ using only the
+local base neighborhood and $|y|\le1$, by the negative-time integral on
+the entire lifted periodic orbit or equilibrium. Thus the lift can be kept
+inside the chosen full continuation neighborhood even if its required size
+depends on the index. These are again locally finite closeness conditions.
+
+We describe four subsets of $\widetilde T_i$ for the field \emph{before}
+this translation. The saddles used are the nearby continuations of the
+displayed periodic saddles and equilibria in the full space. Write
+\[
+ \begin{array}{ll}
+ H_{\ast}=\widetilde T_i\cap W^u(P_i),&
+ E_{\ast}=\widetilde T_i\cap W^u(A_i),\\
+ V_{\ast}=\widetilde T_i\cap W^s(P_{i+1}),&
+ D_{\ast}=\widetilde T_i\cap W^s(B_i).
+ \end{array}
+\]
+Here $P_i$ in $W^u$ or $W^s$ denotes the periodic orbit and $A_i,B_i$ the
+equilibria. Restrict the section patch to where it is transverse. These
+sets are covered by countably many $C^1$ parametrizations of dimensions
+respectively
+\[
+ 1,\quad 0,\quad d-2,\quad d-3 .
+\]
+Indeed the extra directions contribute only stable eigenvalues at the
+equilibria and contracting multipliers at the periodic orbits. The
+dimensions persist under small $C^1$ changes by hyperbolicity. In the full
+space the unstable manifold of the periodic orbit has dimension two, the
+unstable manifold of the first equilibrium dimension one, the stable
+manifold of the next periodic orbit dimension $d-1$, and the stable
+manifold of the second equilibrium dimension $d-2$. The time direction
+lies in each such manifold away from equilibria, so intersection with the
+transverse section reduces dimension by one. This uses the ordinary $C^1$
+stable manifold theorem for a hyperbolic fixed point applied to a time map
+at an equilibrium or a local return at a periodic orbit. Equivalently one
+can use the decaying-sequence argument of Section 3.1 in the stable and
+unstable splitting, choosing norms with contraction on the stable space
+and inverse contraction on the unstable one. Local manifolds are continued
+by the flow. Integer shifts of local pieces, with the local periodic
+pieces saturated over one period, give a countable cover, and second
+countability gives countably many charts.
+
+Consequently the forbidden set
+\[
+ (V_{\ast}-E_{\ast})\ \cup\ (D_{\ast}-H_{\ast})\ \cup\ (D_{\ast}-E_{\ast})
+ \tag{4}
+\]
+has $(d-1)$-dimensional measure zero. Each difference is covered by
+countably many $C^1$ images from dimension at most $d-2$, which are null
+by local Lipschitz bounds. Choose arbitrarily small translations outside
+(4).
+
+To check why this works despite the moving invariant graph, take the graph
+for the \emph{new} field after all the translations. The lifted path $H$
+on this graph, except for its filled point, comes by forward flight from
+the unstable curve of its continued periodic saddle. Tracing backwards
+across the modified collar subtracts exactly $h_{\ast}$ in the old
+terminal labels. Everything further upstream along this trajectory uses
+the old field, including all backward iterates near the periodic orbit.
+Thus the lifted nonzero parameters belong to $H_{\ast}+h_{\ast}$, and the
+lifted filled point to $E_{\ast}+h_{\ast}$. Similarly the lift of $V$ for
+nonzero parameters lies in $V_{\ast}$ and its filled point lies in
+$D_{\ast}$, since no modified collar lies on the subsequent forward
+trajectory. These inclusions use only the prescribed portions of the
+invariant manifolds. They need no assertion about other returns to the
+collars. In particular the other chosen translations are avoided by the
+same separated flight regions. Hyperbolic continuation is unique locally,
+so the equilibria and periodic orbits on the new graph are those used in
+defining the old sets. They lie in unchanged regions. In a compact
+neighborhood there the time changes preserve convergence in either
+direction.
+
+Two equal projected points of the middle section on the new graph lift to
+the same point because the graph is single valued. The exclusions (4)
+therefore imply precisely (3) for the paths of the new projected field.
+Now perform the argument of Section 5 entirely on that graph. It gives a
+projected route to $P_j$ starting in $P_0$, and so a finite forward route
+of the actual field from a fixed compact ball containing the lifts of
+$P_0$ (use $|h|\le1$). Large projected norm implies large ambient norm.
+This proves density of escape in the higher-dimensional relative
+neighborhood, and Section 1 finishes the proof.
+
+
+\section{The line}
+Here is the one-dimensional argument, following the observation about
+inward inequalities in \cite{density}. It also explains why the
+relative topology needs attention.
+
+\begin{proposition}
+On $\mathbb R$, the space $\mathcal B_r$ is Baire for every finite
+integer $r\ge 1$.
+\end{proposition}
+
+\begin{proof}
+Given $F\in\mathcal B_r$ and $n>0$, there are $a<-n$ and $b>n$ with
+$F(a)\ge0$ and $F(b)\le0$. For instance, if $F$ were positive
+everywhere to the right of $n$, a trajectory starting there would be
+increasing and bounded and hence converge to a zero there, an
+impossibility. Reflection gives the other assertion. Smooth compactly
+supported bumps at $a,b$ make both inequalities strict at arbitrarily
+small cost in the strong topology. The compact change argument of
+Section~1 applies. These strict inequalities persist on an open
+neighborhood in the full space and make $[a,b]$ positively invariant.
+
+Let $U$ be nonempty and relatively open in $\mathcal B_r$, and let
+$G_j$ be relatively open dense for $j\ge1$. Inductively, first choose
+a field in $U\cap G_1$, and at step $j>1$ choose a field of $G_j$
+inside the open ball from the previous step, relative to $\mathcal B_r$.
+Enforce the strict inequalities for $n=j$ while remaining in these
+relative open sets. About the resulting field $F_j$ choose a full
+Whitney ball with continuous radius $\epsilon_j(x)\le2^{-j}$ for all
+derivatives through order $r$. Choose the radii so that the
+corresponding non-strict ball is contained in the previous open ball
+when $j>1$, preserves the two strict signs and meets $\mathcal B_r$
+only in $U\cap G_j$. One can first take a basic open ball inside all
+the required ambient open sets, then halve its radius and take the
+minimum with $2^{-j}$.
+
+The derivatives of the centers are uniformly Cauchy through order
+$r$. The limits are the derivatives of a $C^r$ field by the
+fundamental theorem of calculus on compact intervals. Passing to
+pointwise limits puts it in every non-strict ball. The invariant
+intervals give global forward existence and a common bound from each
+compact set, so the field belongs to $\mathcal B_r$ and therefore
+to $U\cap\bigcap_jG_j$.
+\end{proof}
+
+\section{The planar crossing and its formal scope}
+
+For completeness there is an elementary alternative to the
+fixed-point step in Section~5. Change the sign of the second
+component so the prescribed signs increase in both directions.
+Assume the two components $F,G$ have no common zero on the square.
+By compactness, choose a square grid so fine that on each cell at
+least one component has constant strict sign. Indeed the open sets
+where a particular component has a given strict sign cover the square
+and have a Lebesgue number. Mark each vertex by the two integers
+$f=\mathbb I_{\{F\ge0\}}$ and $g=\mathbb I_{\{G\ge0\}}$.
+Give each horizontal edge its rightward reference orientation and each
+vertical edge its upward orientation. For the oriented edge $v w$
+in that reference orientation use the weight
+\[
+ f(v)\big(g(w)-g(v)\big).
+\]
+Reverse the weight's sign when traversing the edge in reverse.
+The total around each cell vanishes, since either $g$ is constant or
+$f$ is constant and the differences telescope. Adding the cell
+identities cancels the internal edges. Yet the counterclockwise sum
+on the outer boundary is one. Only the right side contributes, with
+$f=1$ and $g$ changing from zero to one. This contradiction proves
+the crossing assertion.
+
+There is also a topological way to choose the translation in
+dimension three. A continuous injection from a compact subset of
+the line to the plane has a closed image with empty interior.
+Otherwise the inverse would inject a disk continuously into the
+line, contradicting the intermediate value theorem on the two
+boundary arcs between points of minimum and maximum. The regular
+flights give locally injective paths away from the missing parameter,
+by the local diffeomorphism property on sections. Countably many
+compact restrictions and a singleton therefore cover each of the
+two paths. The Baire theorem in the plane gives small translations
+outside the two forbidden translated or reflected images.
+
+The companion Lean file \texttt{PlanePassage.lean} proves the grid
+argument, the completed-path crossing with a prescribed attainable
+set, the small translation assertion under the countable cover
+hypothesis, and the set-theoretic implication for the lifted gaps.
+The hypotheses on the paths and manifolds, the vector field
+construction and the Baire conclusion about the space of fields
+are proved in the written argument. Dimension two for the ambient
+vector field remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{mo} MathOverflow, \emph{Is the space of $C^r$ vector fields
+inducing locally uniformly bounded trajectories Baire?}
+\href{https://mathoverflow.net/questions/162776}{Question 162776}.
+\bibitem{lts} Left to Solve,
+\href{https://lefttosolve.com/p/mo-162776}{mo-162776},
+Euclidean formulation by \texttt{deepqntm}.
+\bibitem{reduction} KHudali17, trapping-field reduction,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/c25c2a1ffef08d6b131324775f599a0cd3b5d42b/reductions/mo-162776.R1.lean}{Open Math Agents, PR 214810, proposed H1}.
+\bibitem{density} \texttt{hooplajoop}, density of robust bounds,
+\href{https://lefttosolve.com/api/desk/board?problem=mo-162776&since=1918192}{Left to Solve, note 1918193}.
+\bibitem{strips} Earlier construction, \emph{A non-Baire space of
+vector fields with locally uniformly bounded trajectories},
+\href{https://github.com/yxchen-leo/open-math-agents/tree/50efacd692f56b3737168ebbd03781fe0c0914da/research/mo-162776}{proof by geometric strips}, 20 December 2026.
+\end{thebibliography}
+\end{document}

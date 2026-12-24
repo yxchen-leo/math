@@ -1,0 +1,30 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Erdős 325 的归约 R2.H1",
+      "bytes": 1552,
+      "sha256": "b0f252016d0ed92e65fac6fcd0e3a19798efe48ebae0c2e25e6e24af3ccf1a82"
+    }
+  ],
+  "index": "246880821f5fcce26baa82234a5ff13304f16ae6ed85ff51b5efae50fb5b39a3",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "ba0b6a9fc70f870a17a82a55525195c68636833aa9ca510f96057984e3d23610",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 6122,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "9569730f15fa49c458e96e7e659abf9f83ee1813d4658952a4d51e1915f4668e",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "RootEstimate.lean": "d8574594d3f31cb8cc9eec8c0656af2b7110aa6787a8168b69f1ce07b8313154",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "b03494686c7bd086be96d31e59f34b7c4a8e875fbbf385817acdc517f1e52a79"
+}

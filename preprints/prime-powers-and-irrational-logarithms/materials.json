@@ -1,0 +1,33 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Prime powers with irrational logarithmic exponent",
+      "bytes": 2430,
+      "sha256": "bd43b945685df0995de615c1b2375a0fdf38e97b8848c074eb7aa4a95f0683d0"
+    }
+  ],
+  "index": "1df53dd75d12d1c075dcb7e39639507ff30205a4579ac4fa0a993df54a93c511",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "58d76f82c719ea1a21857c742d86a3f026ab5c53e57ce79b931d95689a21256d",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 8185,
+    "imports": [
+      "OAI.NumberTheory.Transcendence.Proofs.ExponentialAndLogarithmIndependence",
+      "OAI.NumberTheory.Transcendence.Shared.PrimeLogs"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "a65b8fbf714b7559d5cabe91898088c2e182351d11308b003a1307fbd1cf9594",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "正式证明/PrimePower.lean": "045da4e4ca6177a1564fff72e869899f588bcb8bd8de6a9be09fe1238a16c927"
+    }
+  },
+  "guide": "bbc5977bc25ae0424a16a8f99c93c3f71c5d27f67b657171735a0267938ae16b"
+}

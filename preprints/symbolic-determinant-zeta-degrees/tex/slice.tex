@@ -1,0 +1,116 @@
+\section{A normalized determinant and its support}\label{sec:slice}
+
+We now assume $m\ge2$. We work over any algebraically closed field.
+Use the following affine family in~\eqref{eq:det},
+\begin{equation}\label{eq:slice}
+ A_1=I,\qquad A_2\text{ diagonal},\qquad
+ (A_3)_{1j}=1\quad (2\le j\le m).
+\end{equation}
+All other entries are independent. The coefficient of $x_1^m$ is one.
+Put $d=2m-1$, $h=m^3-2m+2$. There are $a=h-m$ free parameters in the
+first row and $b=h-1$ in each other row, for a total of
+$s=mh-d=(m^2-1)^2$.
+
+\begin{lemma}\label{lem:finite}
+The family~\eqref{eq:slice} maps dominantly onto $X_m$ with finite
+generic fiber. Its parameter function field has degree at least
+$2\cdot m!$ over $K(X_m)$.
+\end{lemma}
+
+\begin{proof}
+An invertible $A_1$ can be made the identity by left multiplication.
+The new $A_2$ generically has distinct eigenvalues. Diagonalize it by
+conjugation. In this basis a generic $A_3$ has all off-diagonal entries
+nonzero. Conjugating by the diagonal matrix with entries
+$1,(A_3)_{12},\ldots,(A_3)_{1m}$ gives~\eqref{eq:slice}.
+All steps preserve the projective polynomial. For density one can fix
+$A_1,A_2$ satisfying the first two open conditions and a diagonalizing
+basis. The remaining conditions hold on a dense open set of the other
+matrices. Taking closures first in these other matrices and then in
+the first two proves dominance.
+
+We give the linear preserver argument to cover all characteristics.
+If two normalized tuples of basis matrices yield the same projective
+polynomial, they yield the same polynomial by the coefficient of $x_1^m$.
+The linear isomorphism $U$ carrying the first basis to the second
+preserves the determinant. At a matrix of rank $r$ the lowest nonzero
+homogeneous part in an arbitrary matrix increment has degree $m-r$.
+Reduce the point to $\operatorname{diag}(I_r,0)$ and use the determinant
+of the complementary block of the increment. Thus $U$ preserves rank,
+in particular the rank-one cone.
+
+The maximal linear subspaces of that cone with zero adjoined are
+$\{uv^\tr:v\in K^m\}$ for fixed nonzero $u$, and the analogous spaces
+with $v$ fixed. Indeed, two summands independent in both factors give
+rank two. Once two independent elements have a common first factor,
+every further element must share that factor, and the other case is
+symmetric. Distinct spaces in the same family meet only at zero, while
+opposite families meet in lines. Composing with transpose if needed,
+we can assume $U$ preserves the two families. The images of the matrix
+units have the form $c_{ij}u_i v_j^\tr$ with $c_{ij}\ne0$. Both systems
+of vectors are bases by spanning. The rank of the image of the all-ones
+matrix shows $(c_{ij})$ has rank one. Absorbing these factors gives
+$U(M)=P M Q$ or $U(M)=P M^\tr Q$. As $U(I)=I$, necessarily $Q=P^{-1}$.
+
+On the dense open set of bases with simple $A_2$ and nonzero
+off-diagonal entries of $A_3$, the conjugating matrix must be monomial.
+For each permutation and each choice of transpose, the first row
+of $A_3$ determines the remaining diagonal change up to a scalar.
+The restricted map on this open set therefore has finite fibers.
+The set is nonempty since the basis condition and the generic conditions
+used in normalization can all be imposed before normalization.
+It follows that $\dim X_m=s$.
+
+Conversely each of the $2\cdot m!$ choices gives a rational
+transformation of the normalized tuple fixing the output, by
+renormalizing the first row after applying that choice. These are
+invertible rationally, since conjugating by a diagonal matrix stays
+within the same diagonal orbit under permutations and transpose, and
+the normalized point of such an orbit is unique. Distinct permutations
+act differently on the simple diagonal. Equality between the two
+transpose choices on a basis would identify transpose with an inner
+automorphism on all matrices, contrary to noncommutativity. The
+extension therefore has at least $2\cdot m!$ distinct automorphisms
+over the output field. This gives the degree bound even when the
+characteristic divides the group order.
+\end{proof}
+
+\subsection{A perfect matching for every monomial}
+Let $G_m$ be the multigraph of Theorem~\ref{thm:support}. For each
+cell $(i,j)$ make an edge for every summand in its linear form in
+the normalized determinant. There are $m^2$ summands on the diagonal
+and $m^2-2$ elsewhere, since $A_1$ and $A_2$ are diagonal. The $m$
+copies of $x_1$ and the $m-1$ fixed copies of $x_3$ in the first row
+are precisely the constant-coefficient terms. Their edges make a
+spanning tree $\mathcal T$. Each other edge carries its own parameter.
+
+A determinant term chooses a perfect matching and contributes the product
+of its parameters, with a sign and an $x$-monomial. Its parameter exponent
+vector records the matching off $\mathcal T$. Given all off-tree edge
+weights and all vertex sums, the tree edge weights are unique. This
+follows by eliminating leaves, and also proves integrality for integral
+data when the sums on the two sides agree. Thus two distinct matchings
+cannot give the same parameter exponent vector. There is no cancellation
+in the joint support, including in characteristic two.
+
+Let $A$ denote the unsigned vertex-edge incidence matrix with the last
+right vertex row deleted. The polytope
+\[
+ \cP_m=\{z\in\RR_{\ge0}^{mh}: Az=\mathbf1\}
+\]
+is the convex hull of perfect matchings. Indeed the missing sum is
+forced. Every point has a perfect matching in its positive support,
+since summing weights gives Hall's condition. Subtract the minimum
+weight on such a matching times its incidence vector and, unless
+finished, renormalize. Induction on positive support proves the claim.
+The equal positive weights $1/h$ show that the dimension is $mh-d$.
+
+Projection off $\mathcal T$ identifies $\cP_m$ with the joint Newton
+polytope of~\eqref{eq:slice}, preserving lattice volume by leaf
+elimination. Lemmas~\ref{lem:poly} and~\ref{lem:finite} prove the degree
+bound of Theorem~\ref{thm:support}. Keeping only the row inequalities
+in the projected coordinates would give
+\[
+ s!\, V_m\le\frac{s!}{(h-m)!\,((h-1)!)^{m-1}}.
+\]
+The size of the improvement will follow from the volume calculation.

@@ -1,0 +1,133 @@
+\section{The exceptional frequencies}\label{s:exception}
+To finish the estimate in \eqref{e:project} we must bound the
+volume of the exceptional frequencies. For the lattices
+\eqref{e:lattice}, the shift symmetry will allow us to describe
+the subspace from Lemma~\ref{l:reverse} by a single slope.
+
+\begin{proposition}\label{p:exception}
+For every power of two $m\ge2$,
+\[
+ \abs{\{y\in[0,1)^m:\rho(\Latt_y)>\ee^m\}}
+ \le (\ee^{18}/\sqrt m)^m.
+\]
+\end{proposition}
+
+\begin{proof}
+We classify the possible subspaces, sum over the denominators of
+their slopes and evaluate the remaining real integral.
+
+\noindent\textbf{Step 1. Invariant subspaces.}
+Write $f(z)=z^m+1$, $K=\Q[z]/(f)$ and $\OO=\Z[z]/(f)$.
+We identify elements of $K$ with their rational coefficient vectors
+in the monomial basis. Under this identification $\OO=\Z^m$ as
+an additive group. Since $m$ is a power of two, $f$ is the
+$2m$th cyclotomic polynomial. In particular $f(z+1)$ is Eisenstein
+at two, since it reduces to $z^m$ and has constant term two.
+
+We will use that $\OO$ is the full ring of integers $\OO_K$.
+For $\theta$ the class of $z$ we have
+\[
+ [\OO_K:\OO]^2\abs{\operatorname{disc} K}
+   =\abs{\operatorname{disc} f}
+   =\abs{\mathrm N_{K/\Q}(f'(\theta))}=m^m .
+\]
+Here $f'(\theta)=m\theta^{m-1}$ and $\theta$ is a unit. Thus only
+two could divide the index. By Dedekind's criterion in the
+Eisenstein case \cite[Example~2.11, pp.~4--5]{Dedekind}, two
+does not divide $[\OO_K:\Z[\theta-1]]$. Since
+$\Z[\theta-1]=\OO$, the index is one.
+
+Multiplication by $z$ is an orthogonal signed shift of order $2m$.
+The invertible map
+\[
+ L_y(a,b)=(a/S,S(b-T_y a))
+\]
+commutes with the simultaneous shift on both components.
+It maps $\Z^{2m}$ onto $\Latt_y$, so this shift preserves the lattice.
+If $\rho(\Latt_y)>\ee^m$, Lemma~\ref{l:reverse} gives a nonzero
+invariant $W$ spanned by $\Gamma=\Latt_y\cap W$ with
+$\covol_W(\Gamma)<1$.
+
+The inverse image $L_y^{-1}W$ is spanned over $\R$ by the integer
+vectors in $L_y^{-1}\Gamma$. Their rational span in $K^2$ is
+invariant under multiplication by $z$ and hence a $K$-subspace.
+If it were $K^2$, then $W=\R^{2m}$ and $\Gamma$ would have
+covolume one. For the vertical line we would have
+$\Gamma=\{0\}\times S\Z^m$ of covolume $S^m$ in $W$.
+Both possibilities contradict $\covol_W(\Gamma)<1$. The rational
+span is therefore the line $b=\alpha a$ for some $\alpha\in K$.
+
+\smallskip
+\noindent\textbf{Step 2. Denominators.}
+Write $I_\alpha=\{a\in\OO:\alpha a\in\OO\}$, a nonzero integral
+ideal, and put $\normI(I)=[\OO:I]$. For $u\in\R^m$ set
+\[
+ J(u)=\int_{\R^m}\exp\left(-\pi\left(
+ \norm a^2/S^2+S^2\norm{T_u a}^2\right)\right)\dd a .
+\]
+The map $a\mapsto L_y(a,T_\alpha a)$ from $\R^m$ onto $W$ has
+volume factor $1/J(y-\alpha)$. Indeed, the standard Gaussian
+$\exp(-\pi\norm x^2)$ has integral one on $W$ with its induced
+Euclidean measure. Its pullback has integral $J(y-\alpha)$.
+The inverse image of $\Gamma$ under this map is exactly $I_\alpha$.
+Hence
+\begin{equation}\label{e:den}
+ \covol_W(\Gamma)=\frac{\normI(I_\alpha)}{J(y-\alpha)}<1 .
+\end{equation}
+In particular,
+\[
+ \{y\in[0,1)^m:\rho(\Latt_y)>\ee^m\}
+   \subseteq \bigcup_{\alpha\in K}
+     \{y\in[0,1)^m:J(y-\alpha)>\normI(I_\alpha)\}.
+\]
+The indicator of the event for a single $\alpha$ is at most
+$(J(y-\alpha)/\normI(I_\alpha))^4$.
+Adding an element of $\OO$ to $\alpha$ leaves $I_\alpha$
+unchanged. For any representative of a class in $K/\OO$, the
+corresponding translates of the unit cube tile coefficient space.
+Integrating the nonnegative sum and grouping by these classes,
+we bound the exceptional measure by
+\begin{equation}\label{e:mass}
+ \left(\sum_{\alpha\in K/\OO}\normI(I_\alpha)^{-4}\right)
+ \int_{\R^m}J(u)^4\dd u .
+\end{equation}
+For a given nonzero ideal $I$ all classes with $I_\alpha=I$
+lie in $I^{-1}/\OO$, where
+$I^{-1}=\{u\in K:uI\subseteq\OO\}$. In the ring of integers
+$II^{-1}=\OO$. For $0\ne c\in I$ the ideals $(c)$ and
+$(c)I^{-1}$ are integral. By multiplicativity of ideal norms,
+\[
+ [I^{-1}:\OO]=[(c)I^{-1}:(c)]
+   =\frac{\normI((c))}{\normI((c)I^{-1})}=\normI(I).
+\]
+This bounds the number of classes of exact denominator $I$
+from above. By unique factorization of nonzero ideals we obtain
+\[
+ \sum_{\alpha\in K/\OO}\normI(I_\alpha)^{-4}\le
+ \sum_{0\ne I\subseteq\OO}\normI(I)^{-3}
+ \le\prod_{p\ {\rm prime}}(1-p^{-3})^{-m}=\zeta(3)^m.
+\]
+Indeed, the factorization of $(p)$ for a rational prime $p$
+has norm $p^m$. Each prime factor has norm a positive power of
+$p$, so there are at most $m$ such factors.
+
+\smallskip
+\noindent\textbf{Step 3. The real integral.}
+Write $\ell=m/2$ and let $\sigma_j$, $1\le j\le\ell$, evaluate a polynomial at one root in each conjugate pair of roots of $z^m+1$.
+The real map
+\[
+ u\longmapsto (\xi_j)_{j=1}^\ell,\qquad \xi_j=\sigma_j(u)/\sqrt\ell,
+\]
+is an isometry onto $\C^\ell$ with its usual real Euclidean measure. In fact the sum of squared moduli over all $m$ roots is $m\norm u^2$ by orthogonality. In these coordinates $T_u$ multiplies coordinate $j$ by $\sqrt\ell\,\xi_j$. Consequently
+\[
+ J(u)=\prod_{j=1}^\ell\big(S^{-2}+S^2\ell\abs{\xi_j}^2\big)^{-1}.
+\]
+Using polar coordinates separately in each plane yields
+\[
+ \int_{\R^m}J(u)^4\dd u
+ =\left(\int_0^\infty\frac{2\pi t\dd t}{(S^{-2}+S^2\ell t^2)^4}\right)^\ell
+ =\left(\frac{\pi S^4}{3\ell}\right)^\ell.
+\]
+Using the two bounds in \eqref{e:mass} proves the assertion, since
+$\zeta(3)\sqrt{2\pi/3}\,S^2<2^{16}<\ee^{18}$.
+\end{proof}

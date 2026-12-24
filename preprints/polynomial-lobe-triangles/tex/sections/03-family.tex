@@ -1,0 +1,34 @@
+\section{A comparison uniform in the exponent}\label{sec:family}
+For $b=1-A^{-2}$ and $d=n/A^2$, the inequalities
+$-v/(1-v)\le\log(1-v)\le-v$ on $[0,1)$ give
+\[
+ K_{d/b}\le p_{A,n}\le K_d\quad\text{on }[-1,1],\qquad
+ J(d/b)\ge\sqrt b\,J(d).
+\]
+For the last inequality restrict the integral to
+$[-\sqrt b,\sqrt b]$ and substitute $x=\sqrt b\,y$. Both the maximal
+area of a triangle and the area of its containing region are monotone
+in the profile. Bounding these quantities separately gives
+\begin{equation}\label{eq:uniform}
+ \sqrt b\,\Rg(d/b)\le R_{A,n}\le\Rg(d)/\sqrt b .
+\end{equation}
+If $n/A^2\to c$ for a finite $c\ge0$, both bounds tend to
+$\Rg(c)$ by continuity. In particular $n=\lfloor DA^2\rfloor$
+gives a ratio tending to $W/J$. The upper bound, uniform in $n$,
+is at most $\Rg(D)/\sqrt b$. Thus $R_A\to W/J$ and $\rho\ge W/J$.
+This proves the reverse implication of Theorem~\ref{th:degree}.
+For the forward implication suppose $R_A-R_{A,n(A)}\to0$.
+Since $\sqrt b\,R_{A,n(A)}\le\Rg(n(A)/A^2)\le\Rg(D)$, we get
+$\Rg(n(A)/A^2)\to\Rg(D)$. By Proposition~\ref{prop:unique}, outside
+$(D-\epsilon,D+\epsilon)$, for $0<\epsilon<D$, the function is at most
+$\max(\Rg(D-\epsilon),\Rg(D+\epsilon))<\Rg(D)$. This proves the
+convergence of exponents without a boundedness assumption on $n/A^2$.
+
+There is a second useful transfer, used in the formal proof. Choose
+$n=\lfloor DA^2\rfloor+1$. Then $p_{A,n}\le K$ and
+$p_{A,n}(bx)\ge bK(x)$ for $\abs{x}\le1$.
+Indeed, use $\log(1-v)\ge-v/(1-v)$ at $v=b^2x^2/A^2$ with
+$n/A^2\le D+1-b$. The needed exponent bound follows from
+$(D+1-b)b^2\le D(1-(1-b)b^2)$, by $D>1$ and
+$1-2b^2+b^3\ge(1-b)b^2$. Thus one may shrink the limiting triangle by
+$b$ in each direction to obtain $R_A\ge b^2 W/J$.

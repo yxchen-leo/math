@@ -1,0 +1,150 @@
+\section{A row with unrestricted support}\label{sec:row}
+
+Here and in Section~\ref{sec:switch} we use $M$ itself and put
+$R=N-M$. In particular, $M$ may exceed $N/2$. Call a row of $B$
+\emph{pure} if one entry is $N$. A split of $B$ is a matrix
+$A\in\cD_{k,M}$ with $A\le B$. For a split put
+\begin{equation}\label{eq:rowmass}
+ L(b,a)=C\frac{\binom ba}{\binom{N-b}{M-a}},\qquad
+ U_i(A)=\prod_j L(b_{ij},a_{ij}),\qquad
+ w_B(A)=C^{-2k}\prod_i U_i(A).
+\end{equation}
+Thus $L(0,0)=1$ and $\sum_A w_B(A)=Z(B,M)$.
+
+The two estimates we need have different roles. A row with at
+most two positive entries contributes exactly $C^2$. For any
+other row we keep track of the number of ways to choose its
+$M$ positions. Summing that multiplicity pays for one unrestricted
+row. We first prove the binomial inequality behind the second estimate.
+
+\begin{samepage}
+\begin{lem}\label{lem:strip}
+Let $m,r$ be positive integers and $d$ a nonnegative integer.
+Suppose a finite family of pairs of nonnegative integers $(x_i,y_i)$
+satisfies $x_i\le m$, $\sum_i x_i=dm$ and $\sum_i y_i=dr$. Then
+\[
+ \prod_i\binom{x_i+y_i}{x_i}\le\binom{m+r}{m}^{d}.
+\]
+Equality holds exactly when every pair is $(0,0)$ or $(m,r)$.
+There is no upper bound on a single $y_i$ apart from the total.
+\end{lem}
+\end{samepage}
+
+\begin{proof}
+We construct a linear upper bound on a strip. Put
+\[
+ \theta=\frac{2r+1}{2m+2r+1},\qquad
+ V(x,y)=\log\binom{x+y}{x}+y\log\theta .
+\]
+We claim that, for $0\le x\le m$ and $y\ge0$ integral,
+\begin{equation}\label{eq:plane}
+ V(x,y)\le\frac{x}{m}V(m,r),
+\end{equation}
+with equality only at the two stated pairs. The term $y\log\theta$
+will cancel on summation.
+
+For $t>0$ define $g(t)=\log(\theta(1+t)/t)$ and
+$f(t)=\max\{g(t),0\}$. Since $g'(t)=-1/(t(1+t))$, the function
+$g$ is strictly decreasing and convex. Thus $f$ is nonincreasing
+and convex. For $x>0$ the successive increments of $V(x,y)$
+in $y$ are $g(j/x)$, $j=1,2,\dots$. At $x=m$ they are positive
+through $j=r$ and negative from $j=r+1$ on, since their sign
+changes at $j=r+1/2$. In particular, $V(m,y)$ has its unique
+maximum at $r$.
+
+We compare the sums of $f$ over two grids. For $h\ge0$ integral
+and $n\ge1$ put
+\[
+ S_n(h)=\sum_{j=1}^n f(h+j/n).
+\]
+Then $S_n(h)/n$ is nondecreasing in $n$. Indeed, write
+$v_j=f(h+j/(n+1))$ for $1\le j\le n+1$. The point $h+j/n$
+is a convex combination of the points with values $v_j,v_{j+1}$,
+with weight $j/n$ on the second. Summing the resulting inequalities
+gives
+\[
+ n S_n(h)\le\sum_{j=1}^n\big((n-j)v_j+jv_{j+1}\big)
+    =(n-1)S_{n+1}(h)+v_{n+1}.
+\]
+As $v_{n+1}$ is at most the mean of the $v_j$, division gives
+the assertion. The comparison is strict if $v_1>v_{n+1}$.
+For $h=0$ and $n=m-1\ge1$ this holds because $g(1/m)>0$
+and $g$ is strictly decreasing.
+
+Now suppose $0<x<m$ and take an integer $H\ge y+r$.
+Replacing negative increments by zero and extending the sum gives
+\[
+ \frac{V(x,y)}x
+ \le\sum_{h=0}^{H-1}\frac{S_x(h)}x
+ <\sum_{h=0}^{H-1}\frac{S_m(h)}m
+ =\frac{V(m,r)}m .
+\]
+The strict step comes from the first unit interval. If $x=m$,
+use the unique maximum above. If $x=0$, then
+$V(0,y)=y\log\theta\le0$, with equality only for $y=0$.
+This proves~\eqref{eq:plane}. Sum it over $i$, cancel
+$dr\log\theta$ and exponentiate. Equality requires equality in
+each instance of~\eqref{eq:plane}.
+\end{proof}
+
+\begin{prop}\label{prop:massrow}
+For every split $A$ of $B$ and every row $i$,
+\begin{equation}\label{eq:rowlower}
+ U_i(A)\ge C\prod_j\binom{b_{ij}}{a_{ij}},
+\end{equation}
+with equality exactly for a pure row. With at most two positive
+entries we have $U_i(A)=C^2$.
+\end{prop}
+\begin{proof}
+Write $a_j=a_{ij}$ and $b_j=b_{ij}$. Apply Lemma~\ref{lem:strip}
+with $m=M$, $r=R$, $d=k-1$ and
+\[
+ x_j=M-a_j,\qquad y_j=R-(b_j-a_j).
+\]
+These are nonnegative since both $A$ and $B-A$ have the required
+margins. Their totals are $(k-1)M$ and $(k-1)R$, respectively.
+Thus $\prod_j\binom{N-b_j}{M-a_j}\le C^{k-1}$, which
+gives~\eqref{eq:rowlower}. In the equality case each $b_j$
+is either $0$ or $N$. Conversely a pure row gives equality.
+For two positive entries the data are $(b,a)$ and $(N-b,M-a)$,
+so the two binomial ratios cancel. A pure row also has mass $C^2$.
+\end{proof}
+
+\begin{thm}\label{thm:row}
+If all but at most one row of $B$ have at most two positive
+entries, then $Z(B,M)\ge1$, with equality exactly at scaled
+permutation matrices. The same conclusion holds with columns
+in place of rows.
+\end{thm}
+\begin{proof}
+First fix any row $i$, without a restriction on the other rows.
+We claim that
+\begin{equation}\label{eq:draw}
+ \sum_{A}\prod_j\binom{b_{ij}}{a_{ij}}\ge C .
+\end{equation}
+Write $B$ as a sum of $N$ permutation matrices, using the
+decomposition in Section~\ref{sec:finite}. Label these layers
+even if some are equal. Each choice of $M$ layers produces a
+split by addition. For a given split $A$ the row $i$ prescribes
+exactly $a_{ij}$ choices from the $b_{ij}$ layers sending $i$
+to $j$. This bounds the size of the fiber by the product
+in~\eqref{eq:draw}. Counting all $C$ choices proves the claim.
+
+If $B$ is a scaled permutation there is a unique split and its
+weight is one. Otherwise choose a nonpure row $i$ so that every
+other row has at most two positive entries. This is possible also
+when all rows have at most two. Each of the other rows contributes
+$C^2$ by Proposition~\ref{prop:massrow}. At least one split exists,
+and~\eqref{eq:rowlower} is strict in row $i$ for every split.
+Consequently
+\[
+ Z(B,M)=\frac{1}{C^2}\sum_A U_i(A)
+ >\frac1C\sum_A\prod_j\binom{b_{ij}}{a_{ij}}\ge1.
+\]
+Transposition gives the column assertion.
+\end{proof}
+
+The proof of Corollary~\ref{cor:point} now applies to matrices $X$
+with at most one row of unrestricted support and at most two
+positive entries in every other row. In this case no previous
+coefficient inequality is needed.

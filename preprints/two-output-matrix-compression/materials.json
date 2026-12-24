@@ -1,0 +1,31 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Matrix compression with output size two",
+      "bytes": 2945,
+      "sha256": "f0a14e934c1fdd18a92f4f601204b05ffa3a47653624752b8cb0c976e8beacdb"
+    }
+  ],
+  "index": "2babf3c8fb946867133042c74dc4336818fbda7ac0e5481c5fbcf511d3b6a447",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "d89f0c6da9d98fded30343ffe60be999852c78423a97047728972cd26379207f",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 11343,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "AuditBinary.lean": "82fa9ee81c662facd71b8280f77907eeb5e8029452d6f3e1ac92947efb36286d",
+      "BinaryCompression.lean": "c7c9abe57de91ca8970e0084f1af940e7a303f500b116e0bcd0ab6d44d6f00d3",
+      "INDEX.txt": "f221721b1ff521f8a3ecf847c6f3f72477eb605293e5c7056476e1e2b9241876",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "e942754e3d9e811f4bf76ccdab2318ab67e46228adbace66ace28238133d6dff"
+}

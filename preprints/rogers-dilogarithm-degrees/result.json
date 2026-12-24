@@ -1,0 +1,21 @@
+{
+  "slug": "rogers-dilogarithm-degrees",
+  "title": "Two-term Rogers dilogarithm identities",
+  "short_title": "Two-term Rogers dilogarithm identities",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "The notes classify seven cases under the unit, independence and exponent hypotheses. The implication from a single real Rogers dilogarithm identity requires a density hypothesis.",
+  "summary_zh": "在所列代数单位、乘法无关和指数矩阵条件下，将所有嵌入的调节子消失与全实性、循环三次域联系起来，并分类得到七组记录。",
+  "coverage": "从单个实 Rogers 二对数恒等式推出一般结论仍使用周期稠密性前提。该项与无条件的代数分类分列。",
+  "references": {
+    "problem": "MO 512872"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/rogers-dilogarithm-degrees/notes/01.md",
+    "materials": "preprints/rogers-dilogarithm-degrees/materials.json"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "固定对角钩长时的最大维数 Young 图",
+      "bytes": 2673,
+      "sha256": "a50bd63da3afdc085a546b341e75169b9838c457a9cebfcc6b32672a203ffcc5"
+    }
+  ],
+  "index": "284b596392d687dd2adf7052cbf8bb4cc24611def9647eaa5c44d16758176f75",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "d392ec3b4357dcfe47a4a5982d51e82110e4248a1cb888a443352edfb397e4f6",
+    "lean": 2,
+    "module_headers": 0,
+    "bytes": 15798,
+    "imports": [],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "2d245a2fa13ac4bfad2d82c2d102e127aa7b9e69ec5c9ec94cfdb238b5bf00be",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/DiagramHooks.lean": "c8076a3967e6f8c6a4b7f5e326e88416ccc1f7f63da77f14d5635782174a5543",
+      "lean/FrobeniusBalance.lean": "aa80341644593e48953607eb9019cd64c8803ef7d0f877a1b3c68d8f732a6c04"
+    }
+  },
+  "computation": {
+    "files": {
+      "verification/exhaust.py": "5a0b4745aee8b9a17600de27714b1c1929241848409168d8434192aac2a3fc66"
+    },
+    "packed": {}
+  },
+  "guide": "82c82b5a230fb7e9557d297da84a5b7831a7adc0c5241f858d3185cdf58c9d83"
+}

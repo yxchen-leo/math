@@ -1,0 +1,23 @@
+{
+  "slug": "smoothing-one-dimensional-actions",
+  "title": "A change of length for one-dimensional actions with subexponential orbits",
+  "short_title": "Smoothing one-dimensional actions",
+  "area": "Dynamics",
+  "authors": [],
+  "status": "preprint",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A countable action by homeomorphisms of an interval or circle is conjugate to a C¹ action if every point orbit grows subexponentially under each finite set of group elements.",
+  "summary_zh": "可数群在区间或圆周上的同胚作用，若每个点的轨道对每个有限群元素集都次指数增长，则拓扑共轭于 C¹ 作用。",
+  "coverage": "论文另给出相对于满支撑无原子概率测度的几乎处处版本。这是不同于开曲面流的独立推广。",
+  "references": {
+    "problem": "MO 510430 · related theorem"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/smoothing-one-dimensional-actions/paper.pdf",
+    "local_source": "preprints/smoothing-one-dimensional-actions/tex/main.tex",
+    "pages": 7,
+    "paper_sha256": "72bab871bf9b7a824545b1551783040a5da376b82f3c0a623085f56c076d8663"
+  }
+}

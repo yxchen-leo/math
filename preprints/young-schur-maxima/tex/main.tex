@@ -1,0 +1,32 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Maximal dimensions in the Young and Schur graphs},
+  pdfsubject={Ordinary and strict partitions, hook lengths and local statistics}}
+\title[Maximal dimensions in the Young and Schur graphs]{Maximal dimensions in the Young and Schur graphs}
+\date{December 21, 2026\quad\textperiodcentered\quad Local research draft}
+\begin{document}
+\begin{abstract}
+We determine the maximum number of paths from the root to a vertex at level
+$n$ in the Young and Schur graphs, up to a factor $\exp(O(n^{1/4}))$.
+For ordinary partitions the maximum is
+$\sqrt{n!}\exp(-d\sqrt n+O(n^{1/4}))$, where we give a convergent series
+for $d=0.7003423461\ldots$.
+For strict partitions it is
+$\sqrt{n!/2^n}\exp(-d_{\rm s}\sqrt n+O(n^{1/4}))$, with
+$d_{\rm s}=(d-2\log(2)/\pi)/\sqrt 2$.
+We express the logarithm of the hook product in terms of the numbers
+of up steps in intervals along the boundary. The same estimates determine
+the limiting frequencies of all fixed finite boundary words in maximizing
+diagrams.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{boundary}
+\input{energy}
+\input{rounding}
+\input{construction}
+\input{maxima}
+\input{words}
+\input{evaluation}
+\input{references}
+\end{document}

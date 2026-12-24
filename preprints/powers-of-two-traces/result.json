@@ -1,0 +1,86 @@
+{
+  "slug": "powers-of-two-traces",
+  "title": "Parameter-free traces on finitely generated multiplicative monoids",
+  "short_title": "Parameter-free traces",
+  "area": "Logic",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "published",
+  "kind": "Conservative embedding and characterization",
+  "scope": "full",
+  "summary": "On the nonnegative powers of two, including 1, ambient parameter-free formulas induce no additional traces beyond the addition and multiplication graphs. The paper extends the analysis to finitely generated multiplicative submonoids of the nonzero complex numbers.",
+  "references": {
+    "problem": "MO 484017",
+    "pull_requests": [
+      303536
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/mo-484017/"
+  },
+  "source": {
+    "repository": "yxchen-leo/powers-of-two-traces",
+    "revision": "8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3",
+    "release": "v1.2.0",
+    "release_revision": "8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3",
+    "paper": "output/pdf/PowersOfTwo.pdf",
+    "paper_sha256": "e7726b20a8c8fe0f1d185da3554aedb7718f58c30f9743cace32aae15af8aa46",
+    "toolchain": "v4.35.0",
+    "theorems": [
+      "PowersOfTwoClaim.conservative",
+      "PowersOfTwoClaim.withParameters",
+      "PowersOfTwoClaim.countablePredicate",
+      "PowersOfTwoClaim.quotientMonoid",
+      "PowersOfTwoClaim.quotientAction",
+      "PowersOfTwoClaim.obstruction",
+      "PowersOfTwoClaim.finiteLifts",
+      "PowersOfTwoClaim.unitEquation",
+      "MonoidTrace.trace_iff_sums",
+      "MonoidTrace.extends_uniquely",
+      "MonoidTrace.generators_orbit",
+      "MonoidTrace.trace_iff_minimal_cover",
+      "MonoidTrace.finite_unit_criterion",
+      "MonoidTrace.finite_criterion",
+      "MonoidTrace.trace_iff_ultra",
+      "MonoidTrace.trace_iff_sequences",
+      "MonoidTrace.parameters_iff",
+      "MonoidTrace.rigid_iff_pointwise",
+      "MonoidTrace.parameters_iff_rigid",
+      "MonoidTrace.parameters_iff_pointwise",
+      "MonoidTrace.mann_finite_units",
+      "MonoidTrace.Mann.finite_ratios",
+      "MonoidTrace.projective_criterion",
+      "MonoidTrace.mann_criterion",
+      "MonoidTrace.binary_criterion",
+      "MonoidTrace.independent_directions",
+      "MonoidTrace.dyadic_all",
+      "MonoidTrace.laurent_submonoid",
+      "MonoidTrace.boundary_separation"
+    ],
+    "paper_url": "https://github.com/yxchen-leo/powers-of-two-traces/blob/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3/output/pdf/PowersOfTwo.pdf",
+    "availability": "standalone",
+    "lean": {
+      "project": "lean",
+      "config": "lean/comparator.json",
+      "config_sha256": "3953ad26c70cb6652e4fc3e66fdf6ab69c22517cd625134eb496071a6e2394c3",
+      "challenge": "lean/Challenge.lean",
+      "solution": "lean/Solution.lean",
+      "metadata": "formalization.yaml"
+    },
+    "local_paper": "preprints/powers-of-two-traces/paper.pdf",
+    "local_source": "preprints/powers-of-two-traces/tex/main.tex",
+    "pages": 15,
+    "materials": "preprints/powers-of-two-traces/materials.json",
+    "rights": "preprints/powers-of-two-traces/rights",
+    "rights_sha256": {
+      "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE.txt": "866dfcc4809a26cce67217e3696efeae2ad88cf8364c2834b8d5f27e61b8cde6"
+    }
+  },
+  "summary_zh": "对含 1 的二的非负整数次幂，环境结构的无参数公式没有增加可定义迹。论文还研究非零复数的有限生成乘法子幺半群。",
+  "coverage": "29 项独立对照覆盖原题、外部有限复参数、可数谓词的有界性以及若干有限生成乘法子幺半群上的判据。定理 1.1 显式保留有限比值或 Mann 性质的假设。相容对给出的一般分类仍由论文证明。",
+  "lean": {
+    "config": "lean/ComparatorChallenges/PowersOfTwo.json",
+    "metadata": "lean/Palomar/PowersOfTwo/formalization.yaml",
+    "project": "lean"
+  }
+}

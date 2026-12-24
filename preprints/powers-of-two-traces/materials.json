@@ -1,0 +1,46 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Definability on powers of two in the complex field",
+      "bytes": 3951,
+      "sha256": "c7b090f969d15e816f0e02d82d72ad46fc4962497128d7e2589ffee531127fad"
+    },
+    {
+      "file": "02.md",
+      "title": "二的幂在复数域中能定义哪些关系？",
+      "bytes": 9499,
+      "sha256": "13755343ed02c5f00641070ec94b6d37e6ca0cc796c8b2d5173d6f35948eb642"
+    },
+    {
+      "file": "03.md",
+      "title": "有限生成乘法幺半群上的无参数可定义性",
+      "bytes": 20420,
+      "sha256": "bbd09ffe06bf3f9e37465a13903e5bb9403e2f3117f8ffc990f5aa82e880f731"
+    }
+  ],
+  "index": "62c109c4ae0b8607e2769a031dcf7bd51706d90fcc10b383967a8737f2652ff2",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "44e863a85d96393f587f75d7c021f32a86d0444d45e2eaa8c52c48c8cd7e299f",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 19476,
+    "imports": [
+      "OMAStatements.S_mo_484017"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "fc51dbc42f9f7d0b08dce044e0c22ae9d1bc605214525bd1149c7139fa00541a",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Lean/mo-484017.lean": "52c3be2a67de7d2a8e91cba09e83bf230ec531d3c4471da2837d6009ffdaeff9",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc"
+    }
+  },
+  "guide": "a4adde1d9141507f248d4c0b724b43e0898475612cc51714e15b49eed17f935e"
+}

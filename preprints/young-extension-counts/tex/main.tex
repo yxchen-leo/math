@@ -1,0 +1,182 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdftitle={A two-candidate theorem for Young-diagram extension counts},
+ pdfsubject={Partial result on MathOverflow 444983}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Del}{\mathop{\rm Diff}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\fall}[2]{(#1)_{\downarrow #2}}
+\newcommand{\sige}{\varsigma}
+\newcommand{\NO}[1]{{:}#1{:}}
+\newcommand{\vac}{\varnothing}
+\newcommand{\ve}{\varepsilon}
+\begin{document}
+\title[Two candidates for an extension census]{A two-candidate theorem for\\ Young-diagram extension counts}
+\date{Partial result for independent review, revised 21 December 2026}
+\begin{abstract}
+For each partition, count the extensions of one fixed standard tableau
+by each possible number of new entries. We show that any such sequence
+comes from at most two partitions up to transposition. In a putative
+collision the first nonzero even shifted power sum is determined up to
+sign. The first discrepancy must occur at the very next even index, and
+the two possible values there satisfy an explicit reflection law. The
+proof uses two lower homogeneous components of a logarithmic sum of
+shifted Schur functions. The Newton polygon of the deletion polynomial
+at each prime recovers the number of hooks divisible by each power
+of that prime. At two we prove multiplicative independence of staircase
+determinants by factoring a Toeplitz symbol. This recovers a
+multiset of staircase heights at every level of the binary core
+tower. We also show uniqueness within every fixed hook multiset and derive a divisibility test for collisions. For every fixed shape
+all sufficiently large square dilations are determined uniquely
+up to transposition among all shapes. This follows by sampling
+the limiting hook profile at prime scales and applying the parity
+of the inverse moment equations. The unrestricted question remains open.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}
+Write $f_\lambda(k)$ for the number of saturated chains of $k$ up-steps
+starting at a Young diagram $\lambda$, with arbitrary endpoint. Labelling
+the new cells in order identifies these chains with extensions of a
+fixed standard Young tableau. MathOverflow question 444983 \cite{MO}
+asks whether the entire sequence determines the diagram up to
+transposition. Transposition preserves the sequence.
+
+Use the shifted power sums
+\[
+ P_j(\lambda)=\sum_{i\ge1}
+ \big((\lambda_i-i+\tfrac12)^j-(-i+\tfrac12)^j\big),\qquad j\ge1.
+\]
+If $(a_1,\ldots,a_d\mid b_1,\ldots,b_d)$ are the Frobenius coordinates,
+put $A_i=a_i+1/2$ and $B_i'=b_i+1/2$. Then
+\begin{equation}\label{eq:frob}
+ P_j=\sum_{i=1}^d (A_i^j-(-B_i')^j),\quad P_1=n=|\lambda|,
+ \qquad P_j(\lambda^\top)=(-1)^{j-1}P_j(\lambda).
+\end{equation}
+Indeed the occupied half-integers outside the negative half-line are
+the $A_i$, and the holes inside it are the $-B_i'$. Equivalently,
+telescope along each diagonal hook. The series
+$\sum_{j\ge1}P_j z^{-j-1}$ is the sum of the simple fractions
+$1/(z-A_i)-1/(z+B_i')$, so all the $P_j$ determine the shape. If all
+even terms vanish the shape is self-conjugate. Otherwise orient the
+shape by making its first nonzero even term positive.
+
+\begin{theorem}\label{thm:two}
+A fixed extension census has at most two shapes up to transposition.
+A self-conjugate shape is unique. If two distinct oriented shapes
+$\lambda,\mu$ have the same census, their first nonzero even index $r$
+and its value $P_r$ coincide. Put $s=r+2$, $k=r+s+2$. Then
+\begin{align}
+ P_s(\lambda)&\ne P_s(\mu),\nonumber\\
+ P_s(\lambda)+P_s(\mu)&=
+ kP_r\left(n+2rs+\tfrac12r^2+2r-
+             \frac{(r+1)(r^2+3r+1)}{24}\right).\label{eq:ref}\\
+ P_j(\lambda)&=P_j(\mu) \quad(j\text{ odd},\ j<r+s+1),\nonumber\\
+ P_{r+s+1}(\lambda)-P_{r+s+1}(\mu)
+ &=2(r+s+1)P_r\big(P_s(\lambda)-P_s(\mu)\big).\label{eq:odd}
+\end{align}
+\end{theorem}
+
+For $r=2$, write $C_j=\sum_{(i,h)\in\lambda}(h-i)^j$, with
+$C_0=n$. Then $P_2=2C_1$ and $P_4=4C_3+C_1$. Equation~\eqref{eq:ref}
+becomes $C_3(\lambda)+C_3(\mu)=(4n+82)C_1$. This case has already
+appeared in the smaller-Durfee-square argument \cite{small}. The
+first-order mixed coefficient used below also occurs in the public
+notes on this problem \cite{desk}. We compute the next order for all
+even indices. Its nonvanishing away from $s=r+2$ is essential.
+
+\section{A polynomial invariant}\label{sec:invariant}
+Let $d_i(\lambda)$ be the number of down-chains of length $i$, including
+$d_0=1$. In the completed span of the diagrams let $U,D$ sum all
+up-steps and down-steps, and let $\Omega$ be the sum of all diagrams.
+Both $DU-UD=1$ and $D\Omega=(1+U)\Omega$ follow by matching off-diagonal
+paths and counting corners. Thus
+\[
+  e^{xD}\Omega=e^{x+x^2/2}e^{xU}\Omega,\qquad
+  \sum_{i\ge0}f_\lambda(i)\frac{x^i}{i!}
+   =e^{x+x^2/2}\sum_{i=0}^n d_i(\lambda)\frac{x^i}{i!}.
+\]
+For the first equality one can differentiate the right side and use
+$D e^{xU}=e^{xU}(D+x)$. This reduction was pointed out by Stanley
+\cite{MO,Stanley}. As $d_n>0$, the census recovers $n$ and all $d_i$.
+Define
+\begin{equation}\label{eq:B}
+ B_\lambda(t)=\sum_{h=0}^n B_h t^h,\qquad
+ B_h=\fall{n}{h}\frac{d_{n-h}}{d_n},\qquad
+ Z_h=h[t^h]\log B_\lambda(t)\quad(h\ge1),
+\end{equation}
+where $\fall{n}{h}=n(n-1)\cdots(n-h+1)$. Set $B_h=0$ for $h>n$.
+In particular $Z_h$ is defined even above $n$.
+
+Choose $N$ at least both $h$ and the length of $\lambda$. Put
+$y_i=\lambda_i-i+1/2$ and $m_j=\nu_j+N-j$. Then
+\begin{equation}\label{eq:fact}
+ B_h=\sum_{\nu\vdash h}s^*_\nu(\lambda),\qquad
+ s^*_\nu(\lambda)=
+ \frac{\det[\fall{y_i+N-1/2}{m_j}]_{i,j=1}^N}
+      {\det[y_i^{N-j}]_{i,j=1}^N}.
+\end{equation}
+This is the shifted Schur relative-dimension formula \cite[Theorem 8.1]{OO}.
+Indeed $f^{\lambda/\nu}/(n-h)!$ is the determinant of
+$1/(\lambda_i-i-\nu_j+j)!$, with negative factorials interpreted as
+zero. This follows by the reflection principle for walks with strictly
+decreasing coordinates, since each move increments one coordinate.
+For $\nu\not\subseteq\lambda$ no admissible walk exists, and the
+determinant vanishes also if $h>n$. Divide by the corresponding
+empty-shape determinant and multiply both determinants row by row by
+$(\lambda_i+N-i)!$. The denominator becomes a Vandermonde determinant
+by monicity. Summing over endpoints gives~\eqref{eq:fact}.
+
+We use formal power sums $p_j$ of weight $j$ and evaluate them at
+$P_j(\lambda)$. There is a universal polynomial of weight at most $h$
+for $B_h$. To see this, expand the numerator in~\eqref{eq:fact} by
+lowering exponents, then reorder as an ordinary Schur alternant. If
+$\ell$ is the length of $\nu$, the last $N-\ell$ exponents are already
+the smallest possible distinct nonnegative ones, so these columns cannot
+be lowered in a surviving term. For the remaining columns, decreasing
+the exponent $m$ by $b$ has coefficient
+\[
+ e_b(N-\tfrac12,N-\tfrac32,\ldots,N-m+\tfrac12).
+\]
+For fixed $b$ this is a polynomial in $N,m$ by Newton's identities and
+power summation. After reordering, the surviving lowerings and signs
+are independent of sufficiently large $N$. In fact a lowered exponent
+in the trailing block gives a repeated column. The resulting ordinary
+Schur polynomial in $y$ is evaluated at power sums
+$p_j+\sum_{i=1}^N(-i+1/2)^j$. Hence the expression is polynomial in
+$N$ for large $N$. For each fixed $\lambda$ it is constant there and
+we may evaluate its polynomial continuation at $N=0$. The background
+power sums then vanish. A total lowering by $b$ contributes precisely
+weight $h-b$.
+
+Every $B_h$ and $Z_h$ is invariant under negating the even $p_j$. Indeed
+this holds on all diagrams by transposition, and the $P_j$ are
+algebraically independent as functions on diagrams. For any finite
+list $P_1,\ldots,P_l$ use $l$ rows. The integral weakly decreasing
+nonnegative tuples are Zariski dense by taking successive differences.
+Ordinary power sums through order $l$ in $l$ variables are algebraically
+independent, and translating variables and subtracting constants
+preserves this property. Thus monomials have an even number of
+even-indexed factors, counted with multiplicity.
+
+\input{obstruction}
+\input{operators}
+\input{core}
+\input{binary}
+\input{applications}
+\input{largeScales}
+\input{references}
+\end{document}

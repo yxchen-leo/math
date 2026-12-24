@@ -1,0 +1,24 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A276770 的长轨道与条件尾概率",
+      "bytes": 2493,
+      "sha256": "19998d84e67c70dc06ddbf653a11104b33abdea842c537bcbddbaaaeb969e1e2"
+    },
+    {
+      "file": "02.md",
+      "title": "Necessary conditions for positive logarithmic mean duration in A276770",
+      "bytes": 15649,
+      "sha256": "78f1706280d1597b2c62fd21c62da57ec8b62d5d556104ec23b1c750f29d7f1c"
+    }
+  ],
+  "index": "868268f58934cd631e6cacdb43292a269dcd30a1923aaf4eadce5a30a8dc29c6",
+  "computation": {
+    "files": {
+      "scripts/verify.py": "b7bb88e84edc03da01ad23d0c78eb0745fb856df38d386ea2a59e5f3404c7c79"
+    },
+    "packed": {}
+  },
+  "guide": "29355f335c4090ef1e4f461ae54808b6ead55ddd472ed706457a93d6dc6e854c"
+}

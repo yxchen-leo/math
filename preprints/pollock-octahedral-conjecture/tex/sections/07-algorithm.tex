@@ -1,0 +1,179 @@
+\section{The finite verification}\label{sec:check}
+
+We describe the computation and prove that a successful run implies
+Lemma~\ref{lem:cover}. The data consist of small positive triples and
+their proposed compatible pairs. No solutions of the large covering
+problem are taken on trust.
+
+\subsection{Constructing the local tables}\label{sub:tables}
+For each $f$ let $\mathcal W_f$ be the supplied list of pairs $(h,g)$.
+Check \eqref{eq:compatible} for each pair by trying the six
+permutations and testing whether the three ratios are integer squares.
+Check membership of $g$ in the Jones--Pall list, the prime divisors
+of $g_1g_2g_3$, and $h\mid 62208$. Write $J_2,K_3$ for the largest
+precisions of the current pass. On $\Z/2^{J_2}\Z\times
+\Z/3^{K_3}\Z\times\Z/5\Z$ form the Boolean array
+\begin{equation}\label{eq:tensor}
+ C_f=\bigvee_{(h,g)\in\mathcal W_f}
+ \In{\Bset_2(h,g,J_2)}\otimes
+ \In{\Bset_3(h,g,K_3)}\otimes
+ \In{\Bset_5(h,g,1)} .
+\end{equation}
+An outer product here is the conjunction of its three entries, and
+$\vee$ is entrywise disjunction. This first takes a product for
+one common witness, then allows a choice of witness. Switching
+the operations would give the error in Example~\ref{ex:mix}.
+
+To evaluate $\Bset_p$, start with the singleton $\{0\}$ in
+$\Z/D_p\Z$. For each coefficient $hg_i$, add the set of residues
+$hg_i X^2$, $0\le X<D_p$, by taking the union of translates.
+After three steps keep the classes whose every lift occurs in the
+result. This is an exact finite calculation of
+Definition~\ref{def:local}. In particular it is sound at zero and
+on classes with arbitrarily high valuation.
+
+For $0\le\lambda\le J_2$, $0\le\mu\le K_3$ use the smaller table
+\begin{equation}\label{eq:low}
+ C_f^{\lambda,\mu}(a_2,a_3,a_5)=
+ \bigwedge_{\substack{u_2\equiv a_2\bmod 2^\lambda\\
+                      u_3\equiv a_3\bmod 3^\mu}}
+           C_f(u_2,u_3,a_5),
+\end{equation}
+where $u_2,u_3$ range over the full table. The intersection is
+taken \emph{after} \eqref{eq:tensor}. A witness may depend on the
+actual higher digits. The three local decisions at those digits
+still use a common witness. At lower table precisions than
+\eqref{eq:digits}, the test for the selected witness already
+checks every lift up to $D_p$. Thus it implies the required test
+at precision $m_p$ for each actual completion.
+
+For clarity, the representation of a table in the program is as
+follows. A residue $u$ at precision $i$ for a prime $p$ has
+index $p^i+u$. For each index at $2$ the table stores the identifier
+of a row indexed by classes at $3$. Each entry of that row is
+a five-bit set. Identical rows are shared across all triples.
+There are $74$ distinct rows in the first pass and $77$ in the second,
+including the zero row. For each candidate the polynomial
+\eqref{eq:odd} divided by $q$ maps the $50$ states in
+\eqref{eq:states} to five residues. A precomputed inverse image
+of a five-bit set gives the mask of states it covers.
+
+\subsection{The direct traversal}
+Fix one rectangle $\mathcal R$ and one allowed class of $A$.
+We write $b_{\max}$ for the largest $b$ in this pass. A node of
+depth $k$ records $(L,G,H)\bmod3^k$ and the set of states
+\eqref{eq:states} still requiring a witness. Start at depth zero
+with all states. The following rules define the test.
+
+\begin{enumerate}
+\item For $0\le b\le\min(k,b_{\max})$ take candidates satisfying
+\eqref{eq:choice} and \eqref{eq:corners}. Use the filter
+\eqref{eq:filter} for $b>0$. Compute $T\bmod3^k$ by
+\eqref{eq:odd} and check \eqref{eq:integral}.
+\item Use $\lambda$ from \eqref{eq:two} and
+$\mu=\min(k-b,K_3)$. For each surviving state, the arguments of
+\eqref{eq:low} are
+\[
+        M_*\bmod 2^\lambda,\qquad
+        T/q\bmod 3^\mu,\qquad T/q\bmod5.
+\]
+Remove the state when this entry is true. A candidate previously
+tested at depth $b+K_3$ need never be tested again.
+\item An empty set passes. Otherwise, if $k=b_{\max}+K_3$,
+report an unresolved case. At smaller depth visit all $27$
+children obtained by adding $3^k$ times each triple in
+$\{0,1,2\}^3$. Require every child to pass.
+\end{enumerate}
+
+A resource limit can interrupt a test. This returns the same
+unresolved status as failure at the last depth. A rectangle with an
+unresolved class is subdivided, or passed to the next stage. The
+program reports success only after all such cases have been treated.
+
+\begin{lem}\label{lem:sound}
+When the direct traversal passes, each input with the specified
+class of $A$ and with \eqref{eq:micro} inside $\mathcal R$ has a
+witness to Lemma~\ref{lem:cover}.
+\end{lem}
+\begin{proof}
+Follow the actual residues of $L,G,H$ at $3$ and the actual state
+at $5$. Their branch cannot end in an unresolved case. At the first
+removal of the state, \eqref{eq:two} and \eqref{eq:integral} imply
+that $M_*$ is integral. The actual higher digits are included in
+\eqref{eq:low}. Equation~\eqref{eq:tensor} therefore gives a pair
+passing the three tests, using invariance under square units at
+$3,5$. Take $r=M_*\bmod B$. Equation~\eqref{eq:direct} gives
+\eqref{eq:congruence}. The endpoint tests give the remaining
+conditions by Section~\ref{sec:params}.
+\end{proof}
+
+\subsection{A second traversal}
+We can compute the $27$ transitions together. This version also
+uses a different evaluation of \eqref{eq:odd}, with common
+denominator $12v^2$. For the change of $(L,G,H)$ by
+$3^k(l,g',h')$, let
+\[
+             r'=j/v\bmod3,\qquad e'=2Uq/v\bmod3.
+\]
+Expansion gives
+\begin{equation}\label{eq:change}
+\begin{aligned}
+  \Delta T&\equiv 3^k(v/4)\,\delta_{r',e'}\pmod {3^{k+1}},\\
+  \delta_{r',e'}&=l+(r'-e')g'+(4Hr'-2(r')^2)h'
+                         +2r'3^k(h')^2\pmod3.
+\end{aligned}
+\end{equation}
+The last term matters at $k=0$. One must also retain $e'$ for
+$b=0$. For each of the nine pairs $(r',e')$, accumulate three
+masks according to the three possible values of $\delta_{r',e'}$.
+For a previously available candidate the new digit of $T/q$
+follows from the first line of \eqref{eq:change}.
+
+For a new candidate with $b=k+1$ we first require
+$3^k\mid T$. At $k=0$ this is automatic. Otherwise use
+$j/v$ among the three roots of $\Phi$ modulo $3^{k+1}$,
+as $q=3^{k+1}$. Given this preliminary test, the extra condition
+$3^{k+1}\mid T+\Delta T$ selects just one value of
+$\delta_{r',0}$, since $v/4$ is a unit. A new candidate is
+tested at $\mu=0$ in this child. The candidate and its required
+digit are retained for the descendants of that child.
+
+For each actual triple $(l,g',h')$ combine the masks at its
+nine values of $\delta_{r',e'}$. A state covered at all three
+values for a given pair may be removed before the $27$ combinations
+are formed. This is the same test as visiting the children directly,
+by \eqref{eq:change}. No assumption on independence among the nine
+values is made.
+
+\subsection{Results and exhaustion}
+The initial cells are squares of side $1/64$, on $118$ rows and
+$512$ columns, with $12$ classes of $A$ each. Thus the initial
+count is $724992$. An unresolved cell is replaced by its four
+equal quarters with the same class. For a side $2^{-\ell}$ we
+call $\ell$ its level. Table~\ref{tab:passes} gives the parameters.
+The second pass starts from all unresolved level-$9$ cells, with
+\emph{all} classes modulo $512$ reducing to their recorded class
+modulo $128$ in the image of $6x^2+1$.
+
+\begin{table}[ht]
+\centering
+\caption{Parameters of the two passes. Pairs count all $(f,h,g)$
+tested for compatibility.}\label{tab:passes}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Pass&Levels&$b_{\max}$&$d_{\max}$&$J_2$&$K_3$&Triples $f$&Pairs\\
+\midrule
+First&6--9&10&24&6&4&585&660\\
+Second&9--17&13&25&8&5&947&1064\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{sections/counts}
+For each level except the last of a pass, the next number to test
+is four times the difference between the tested and passed counts.
+At the transition the $2029$ remaining cells and classes give $4576$
+cells and refined classes. At level $16$ every remaining case passes.
+This accounts for every input in \eqref{eq:inputs}. By
+Lemma~\ref{lem:sound} we have proved Lemma~\ref{lem:cover}, completing
+the proof of Theorem~\ref{thm:main}.

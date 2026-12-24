@@ -1,0 +1,107 @@
+[
+  {
+    "k": 2,
+    "prime": 1009,
+    "points": 8,
+    "rank": 90,
+    "dimension": 90
+  },
+  {
+    "k": 3,
+    "prime": 1009,
+    "points": 11,
+    "rank": 168,
+    "dimension": 168
+  },
+  {
+    "k": 4,
+    "prime": 1009,
+    "points": 14,
+    "rank": 270,
+    "dimension": 270
+  },
+  {
+    "k": 5,
+    "prime": 1009,
+    "points": 17,
+    "rank": 396,
+    "dimension": 396
+  },
+  {
+    "k": 6,
+    "prime": 1009,
+    "points": 20,
+    "rank": 546,
+    "dimension": 546
+  },
+  {
+    "k": 7,
+    "prime": 1009,
+    "points": 23,
+    "rank": 720,
+    "dimension": 720
+  },
+  {
+    "k": 8,
+    "prime": 1009,
+    "points": 26,
+    "rank": 918,
+    "dimension": 918
+  },
+  {
+    "k": 9,
+    "prime": 1009,
+    "points": 29,
+    "rank": 1140,
+    "dimension": 1140
+  },
+  {
+    "k": 10,
+    "prime": 1009,
+    "points": 32,
+    "rank": 1386,
+    "dimension": 1386
+  },
+  {
+    "k": 11,
+    "prime": 1009,
+    "points": 35,
+    "rank": 1656,
+    "dimension": 1656
+  },
+  {
+    "k": 12,
+    "prime": 1009,
+    "points": 38,
+    "rank": 1950,
+    "dimension": 1950
+  },
+  {
+    "k": 13,
+    "prime": 1009,
+    "points": 41,
+    "rank": 2268,
+    "dimension": 2268
+  },
+  {
+    "k": 14,
+    "prime": 1009,
+    "points": 44,
+    "rank": 2610,
+    "dimension": 2610
+  },
+  {
+    "k": 15,
+    "prime": 1009,
+    "points": 47,
+    "rank": 2976,
+    "dimension": 2976
+  },
+  {
+    "k": 16,
+    "prime": 1009,
+    "points": 50,
+    "rank": 3366,
+    "dimension": 3366
+  }
+]

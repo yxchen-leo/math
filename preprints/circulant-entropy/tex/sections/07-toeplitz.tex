@@ -1,0 +1,178 @@
+\section{Toeplitz matrices and online convolution}\label{s:application}
+In Theorem~\ref{t:main} we may condition on the first row $X$.
+We use this to choose a fixed matrix for Theorem~\ref{t:toe},
+then choose one such matrix at each of several heights for
+online convolution.
+
+\begin{proof}[Proof of Theorem~\ref{t:toe}]
+For $h\ge2$ we have $h\le n=\fl{h\lgx h}\le h\log h/\log 2$, so
+\[
+ s_0(n)\le\frac{10n}{\log n}\le \frac{10h}{\log 2}\le15h.
+\]
+Fix $X=x$. In the output with $15h$ rows, each consecutive block of $h$ rows has the law of $M_h(x)V$, since shifting the block is equivalent to cyclically permuting $V$.
+Indeed the block starting at row $a$ has coordinates
+$\sum_j x_j V_{j+a+i}$ for $0\le i<h$. By Theorem~\ref{t:main},
+projection onto the first $s_0(n)$ rows and subadditivity over
+the fifteen blocks, we have
+\[
+ n/10\le H(Y_{s_0(n)}\mid X)
+       \le H(Y_{15h}\mid X)
+       \le15\,\E_x H(M_h(x)V).
+\]
+At least one $x$ attains the average or more, and the matrix has constant diagonals by construction. Finally $\fl{h\lgx h}\ge h\lgx h/2$.
+\end{proof}
+
+For $h=1$ the width and required entropy are zero. Thus
+$\alpha=1$ and $\gamma=1/300$ suffice in
+\cite[Conjecture~1, p.~16]{CJS}. At the heights $h=2^e$ used
+below the width $he$ is already an integer.
+
+\subsection{The model}
+An initially zero window holds $N$ bits, oldest first. An update
+drops the oldest bit and appends the next input bit. Before the
+next update the algorithm must report the integer inner product
+of the window with a fixed binary string $F$.
+
+A probe reads or writes a cell. A cell address and its contents
+each occupy $w$ bits. Within one update, computation is free.
+Only the cells carry state to the next update. In particular, a
+deterministic algorithm specifies initial cell contents and a finite
+decision tree for each time and incoming bit. A read branches on
+the word returned, a write changes the contents at one address,
+and a leaf reports an integer. The trees and the initialization
+may depend on $F$. We count every probe, including repeated probes.
+
+An independent random tape may choose the entire algorithm. We
+require that the cost on each input be measurable up to null sets
+and that each input be answered correctly with probability one.
+For this model we give an explicit version of the lower bound in
+\cite[Theorem~1, p.~4]{CJS}.
+
+\begin{corollary}\label{c:online}
+For every integer $N\ge 2^{64}$ there is a binary string $F$ of
+length $N$ with the following property. For every word size
+$w\ge1$ and every such algorithm, some input of $N$ bits has
+expected total probe count at least
+\[
+ \frac{N(\lgx N)^2}{2073600\,w\,\lgx\lgx N}.
+\]
+\end{corollary}
+
+We adapt the information transfer argument of \cite{CJS}. The
+lengths of the gaps will distinguish contributions from different
+scales.
+
+\begin{proof}
+Write $L=\lgx N$, $D=\fl{L}+1$ and $q=\fl{D/4}$. We first
+work with a deterministic algorithm and independent uniform input
+bits. We shall choose $F$ before fixing the algorithm or $w$.
+
+\medskip
+\noindent\textbf{Step 1. Place all the matrices in one string.}
+Set
+\[
+ k=2\fl{\lgx D}+4,\qquad b=\fl{q/k}+1 .
+\]
+For $0\le \ell<b$ take
+\[
+ e=q+1+\ell k,\qquad h=2^e,\qquad a=he,\qquad g=\fl{h/D}+1 .
+\]
+At each scale and each start $0\le t<\fl{N/2}$, consider three
+consecutive intervals, starting at $t$, of lengths $a$, $g$ and
+$h$. We call the middle one the gap.
+
+Here $q\ge16$ and $q+1\le e\le2q+1$. Since $D\le 4q+3$, we have
+$2(D+2)\le8q+10\le 2^q$, where the last step follows by induction
+starting at $q=16$. In particular $h\ge D$ and $e\le D$, so
+\[
+ a+g+h\le h(D+2)\le 2^{3q}\le 2^{D-2}\le N/2.
+\]
+Thus all three intervals fit. If $h'$ is a larger scale, then
+$h'/h\ge 2^k\ge4D^2$, whence
+\begin{equation}\label{e:scale}
+ g'>h'/D\ge4Dh>a+g+h .
+\end{equation}
+
+For each scale take an $h$ by $a$ matrix $M$ from
+Theorem~\ref{t:toe}. Prescribe the bits
+\[
+ F_{N-1-a-g-i+j}=M_{ij},\qquad 0\le i<h,\quad 0\le j<a .
+\]
+At a given scale equal indices give equal $j-i$, so the Toeplitz
+property makes these prescriptions consistent. At a larger scale
+the largest index is $N-2-g'<N-a-g-h$ by \eqref{e:scale}.
+Set every unspecified bit to zero.
+
+\medskip
+\noindent\textbf{Step 2. Recover the last $h$ outputs.}
+Fix a scale and a start $t$, and reveal all input bits outside
+the first interval. At time $t+a+g+i$ the bit received at time
+$t+j$ is at position $N-1-a-g-i+j$ of the window. The outputs
+in the third interval are therefore $MV$ plus a known vector,
+where $V$ is a uniform $a$-bit string. Their entropy, even after
+the outside bits have been fixed, is at least $he/300\ge hD/1200$.
+
+It suffices to remember two sets of cells. Let $G_{h,t}$ consist of the addresses
+probed both in the first interval and in the gap. Let $I_{h,t}$
+consist of those probed in the first and third intervals but
+never in the gap. Send the addresses in the union, in increasing
+order, together with their contents at the end of the first interval.
+Prefix each record by a one and end the list with a single zero.
+The code is prefix-free, of length
+\[
+ 1+(2w+1)(|G_{h,t}|+|I_{h,t}|).
+\]
+
+The decoder simulates all updates before $t$, skips the first
+interval, restores the listed cells and resumes at time $t+a$.
+Any cell that changed during the skipped interval and is
+probed in the gap or third interval is on the list. Until the end
+of the third interval, the simulated reads therefore agree with
+the actual reads. Indeed, up to the first possible disagreement
+the decoder follows the same branches and makes the same writes.
+A first disagreement is impossible, since the cell read was
+either restored, unchanged or already overwritten in the simulation.
+
+The expected length of a prefix code is at least the entropy of
+its message. Here the message determines the desired outputs for
+each fixed choice of the outside bits. Averaging over those bits
+and using $hD\ge2400$ and $2w+1\le3w$ gives
+\[
+ \E(|G_{h,t}|+|I_{h,t}|)
+ \ \ge\ \frac{hD/1200-1}{2w+1}
+ \ \ge\ \frac{hD}{7200w}.
+\]
+
+\medskip
+\noindent\textbf{Step 3. Bound the total weight.}
+For one input let $P$ be the number of probes. Give each listed
+address weight $1/h$ at its scale and start. For $G_{h,t}$,
+assign this weight to its first probe in the gap. A fixed probe
+belongs to at most $g$ gaps at that scale. Since
+$g/h\le 1/D+1/h\le 2/D$ and $b\le D$, all gap contributions
+together are at most $2P$.
+
+For $I_{h,t}$, use the first probe in the third interval. The
+previous probe of the same cell was in the first interval. The
+difference of their update times lies in $[g+1,a+g+h-1]$.
+These ranges are disjoint by \eqref{e:scale}, so a probe can
+receive this weight at only one scale. It then belongs to at most
+$h$ third intervals. This gives at most $P$ more.
+
+Summing the lower bound of Step~2 with these weights, we obtain
+\[
+ 3\E P\ \ge\ \fl{N/2}\,\frac{bD}{7200w}.
+\]
+We have $D\le 4q+3<4kb$ and $L\le D\le 2L$.
+Thus $k\le 2\lgx D+4\le 8\lgx L$ and
+$b\ge L/(32\lgx L)$. Together with $\fl{N/2}\ge N/3$ this
+gives the claimed bound on the mean over uniform inputs.
+
+For a randomized algorithm, almost every tape gives correct
+answers on \emph{all} inputs, since there are only finitely many
+inputs. Apply the deterministic bound on each such tape. Integrate
+the finite sum of nonnegative costs over the tape distribution.
+The resulting average of the expected costs is at least the
+stated bound, so some input has at least that expected cost.
+This also covers infinite expectations.
+\end{proof}

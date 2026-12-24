@@ -1,0 +1,133 @@
+\section{Tensor images and integral restrictions}\label{sec:tensors}
+
+\subsection{A degree estimate for secants}
+Let $Y\subseteq\PP^b$ be integral over $K$ of dimension $t$ and degree
+$\delta$. Write $X=\sigma_r(Y)$ for the projective closure of classes
+of nonzero sums of $r\ge1$ vectors on its affine cone. Put $s=\dim X$
+and $c=r(t+1)-1-s$. This uses the actual dimension, even when a
+defect or the ambient dimension lowers it.
+
+\begin{proposition}\label{prop:sec}
+One has $\deg X\le\delta^r\min\{1,r^c/r!\}$. If $X$ descends to
+a finite field, Theorem~\ref{thm:answer} applies with this upper
+bound rounded down.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be the homogeneous coordinate ring of $Y$ and
+$A=R^{\otimes_K r}$ with total grading. This is a domain, since
+the cones are integral over an algebraically closed field. The
+coordinate ring $B$ of $X$ injects into $A$ by mapping each
+coordinate to its sum over the factors. Put $F=\Frac B$. Then
+$\Frac A$ has transcendence degree $c$ over $F$.
+
+Take $c$ homogeneous elements $u_i$ of $A$ algebraically independent
+over $F$, with degrees $d_i$. Suppose $\Frac A$ has degree at least
+$e$ over $F(u_1,\ldots,u_c)$. Then $e$ homogeneous elements of $A$
+can be taken independent over that field. Indeed, localizing $A$ at
+the nonzero elements of $B[u_1,\ldots,u_c]$ gives an algebraic domain
+over that field and therefore a field, spanned by homogeneous monomials
+from $A$. These $e$ elements give a direct sum of shifted copies of
+$B[u_1,\ldots,u_c]$ inside $A$ as graded vector spaces.
+
+Let $\mathcal H$ denote a Hilbert series, with
+$\mathcal H_R(z)(1-z)^{t+1}\to\delta$ as $z\uparrow1$ by the
+Hilbert polynomial. With shifts $l_j$ as above, for $0<z<1$,
+\[
+ \mathcal H_R(z)^r=\mathcal H_A(z)\ge
+  \frac{\mathcal H_B(z)\sum_{j=1}^e z^{l_j}}
+       {\prod_{i=1}^c(1-z^{d_i})}.
+\]
+Multiplication by $(1-z)^{r(t+1)}$ and passage to the limit give
+$e\deg X\le\delta^r\prod_i d_i$.
+
+First choose the $u_i$ among degree-one generators and use $e=1$.
+For the second bound take, for each coordinate, its elementary
+symmetric functions over the $r$ copies. Every coordinate in a copy
+is integral over these elements by its monic equation. We can thus
+choose the $u_i$ among them with $d_i\le r$. The symmetric group
+acts faithfully by permutation of the factors, since a nonzero linear
+coordinate on one cone can be varied independently of another.
+It fixes $F$ and these $u_i$, so $e=r!$ is allowed in all
+characteristics.
+\end{proof}
+
+For a Segre variety of factors $\PP^{t_j}$, the dimension is
+$t=\sum t_j$ and the degree is $t!/\prod_j t_j!$ by the product of
+the Hilbert functions. This gives an input to the zeta bound for
+the projective variety of tensors of border rank at most $r$.
+One can also use the degree-$a$ Veronese image of $\PP^t$, of degree
+$a^t$ in monomial coordinates.
+
+\subsection{Integral flattenings of the determinant map}
+The multilinear coefficient map in the $m$ rows of the original
+array has a split version with legs $j_1,\ldots,j_m$ for columns,
+legs $v_1,\ldots,v_m$ for variable labels and an output $\alpha$
+with $\sum_{i=1}^w\alpha_i=m$. Its integral tensor is
+\[
+ T_{m,w}=\eps_m\otimes\Gamma_{m,w},\qquad
+ \Gamma_{m,w}(v,\alpha)=
+ \mathbf1_{\alpha=\sum_{i=1}^m e_{v_i}},
+\]
+where $\eps_m(j)$ is the sign of the permutation $j$, zero for
+repeated entries. Contracting against the $m$ arrays of row
+coefficients gives the coefficient vector in~\eqref{eq:det}.
+This formula also makes sense for arbitrary $w\ge1$.
+
+\begin{proposition}\label{prop:smith}
+For any cut with $t$ column legs and $u$ variable legs opposite
+$\alpha$, the matrix has exactly $\binom mt\binom{w+u-1}{u}$
+nonzero Smith factors, all one. The squared Frobenius norm of the
+tensor is $m!\,w^m$.
+\end{proposition}
+
+\begin{proof}
+For $\eps_m$ the nonzero rows up to sign are indexed by $t$-subsets
+of $[m]$. Distinct subsets have disjoint sets of completions. For
+$\Gamma_{m,w}$ rows up to equality are indexed by degree-$u$ monomials.
+The remaining letters and $\alpha$ recover this monomial by subtraction.
+Distinct rows again have disjoint support. Each surviving row of the
+product has a unit and is disjoint from the others. Integral row and
+column operations give the claimed Smith form. Each permutation and
+word contributes one entry of square one.
+\end{proof}
+
+\subsection{Placed tensors}
+We now use the tensor functional axioms and the simultaneous comparison
+theorem of~\cite{adelic}, in the setting of~\cite{atg}. The preceding
+proofs are independent of these inputs. Use natural logarithms. Legs at
+the same point of the plane may be grouped. Products retain all
+positions and have additive values. Integral maps applied separately
+at the points cannot increase a value. A diagonal tensor with $R$ unit
+summands has value $W(S)\log R$, where $W(S)$ is half the perimeter of
+the convex hull of its sites, counting a segment twice. This follows
+from the direct sum rule, since the scalar units here are $\pm1$.
+On collinear sites $W(S)$ is their span length.
+
+Write $H$ for a geometric functional and $P_{\lambda,p}$ for a local
+one at prime $p$ and scale $\lambda>0$ from the simultaneous theorem.
+All restrictions below use integer matrices. Their bounds hold for
+every realization in the support of the local laws. For a two-site
+placement of each factor, independently at distances $L_1,L_2$,
+Proposition~\ref{prop:smith} gives
+\[
+ H(T_{m,w})=P_{\lambda,p}(T_{m,w})
+ =L_1\log\binom mt+L_2\log\binom{w+u-1}{u}.
+\]
+The two pairs need not coincide. A factor at one site has value zero by
+integrality and the presence of a unit.
+
+\input{lines}
+
+For arbitrary placements the simultaneous comparison theorem
+of~\cite{adelic} gives one choice of $H$ and of laws valid for all
+these tensors, with
+\[
+ 0\le\sum_p\E[H(T_{m,w})-P_{\lambda,p}(T_{m,w})]
+ \le \frac{\lambda}{2}\big(\log(m!)+m\log w\big).
+\]
+The upper bound is $\lambda$ times the log Frobenius norm. If either
+factor has one of the exact placements above, its corresponding term
+on the right can be dropped by additivity and comparison for the other
+factor. This estimate concerns a sum of expectations. The equalities
+for the specified placements hold pointwise at each prime.

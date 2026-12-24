@@ -1,0 +1,138 @@
+\section{Cuts and growth}\label{sec:cuts}
+In an auxiliary process also perform the first service. Write
+$\K_m(x)$ and $\cm_m(x)$ for its count and expectation. We use
+$\K_I(J)$ more generally for a consecutive time interval $I$,
+started empty and restricted to a spatial interval $J$. A mark outside
+$J$ is ignored. We use half-open spatial intervals $(a,b]$, with
+$[0,b]$ at the left endpoint.
+
+\begin{lemma}\label{lem:cut}
+For every $m,x$, almost surely,
+\begin{equation}\label{eq:cut}
+ \K_m(x)=\max_{0\le g_1\le\cdots\le g_m\le x}
+   S_m(g),\quad
+ S_m(g)=\sum_{i=1}^m
+   \big(\ind_{\{U_i\le g_i\}}-\ind_{\{V_i\le g_i\}}\big).
+\end{equation}
+The analogous formula for $K_m(x)$ omits the first service term, so
+$0\le K_m(x)-\K_m(x)\le1$. The same cut formula works on a rectangle
+$I\times(a,b]$ using $a\le g_i\le b$ and only marks in $(a,b]$.
+\end{lemma}
+\begin{proof}
+The restriction to $[0,x]$ evolves autonomously. A service at or above
+$x$ cannot affect it, and one below $x$ takes a compatible point there
+before considering any point above $x$. In the restricted process a
+birth is matched to a service at the same or a later time with a
+strictly smaller mark. The greedy rule gives maximum cardinality. In
+a maximum matching that agrees with greedy up to the current service,
+one can give this service the least available compatible birth. If
+that birth was used later, its replacement by the originally matched
+birth works there as well. If one of the two was unmatched just
+transfer the match. If both were unmatched maximality would fail.
+A skipped service has no available compatible birth.
+
+By the deficiency form of Hall's theorem, the unmatched birth count
+equals the maximum number of births in a set minus the size of its
+service neighborhood. Close the set of births towards later times and
+smaller marks by taking their running maximum height, initially zero.
+The services underneath are precisely their neighbors, almost surely.
+Conversely all neighbors of the births under a nondecreasing cut lie
+under that cut. This proves the formula, including the variant with
+the first service removed. Maxima reduce to finitely many possible
+membership patterns. This also proves measurability, including for
+the deterministic band restrictions used below, by testing feasibility
+of finitely many weak and strict inequalities in the heights.
+\end{proof}
+
+Use the notation
+$S_I(x)=\sum_{i\in I}(\ind_{\{U_i\le x\}}-\ind_{\{V_i\le x\}})$.
+By extending a cut at height $x$ or restricting it to subrectangles,
+for $0\le l\le m$ and $0\le x\le y\le1$ we have
+\begin{align}
+ S_{(l,m]}(x)&\le\K_m(x)-\K_l(x)\le \K_{(l,m]}([0,1]),
+ \label{eq:timeinc}\\
+ 0&\le\K_m(y)-\K_m(x)\le\K_{(0,m]}((x,y]).\label{eq:spaceinc}
+\end{align}
+The full-interval count within a time block is nondecreasing in its
+right time endpoint. A proper spatial prefix need not have this property.
+
+Let $F(s)$ be the expected maximum signed score under a nondecreasing
+cut on the unit square, for two independent homogeneous Poisson
+samples of intensity $s$ each, with births positive. This is also
+the expected unmatched birth count. We need the following elementary
+estimates, with absolute positive constants allowed to change from
+line to line.
+\begin{lemma}\label{lem:growth}
+With $r=|I|\,|J|$,
+\[
+ \E\K_I(J)\le C\sqrt r\log(2+r),\qquad
+ c\sqrt s(\log s)^{3/4}\le F(s)\le C\sqrt s\log(2+s)
+\]
+where the lower bound is for all sufficiently large $s$. The classical
+sharp upper bound $F(s)=O(\sqrt s(\log s)^{3/4})$ may also be used
+\cite{RT,Dudley}, but is unnecessary for Theorem~\ref{thm:strong}.
+\end{lemma}
+\begin{proof}
+For the upper bounds normalize the rectangle to a square. Use $r$
+for the mean count of either sign. If $r<1$ the expected number of
+births suffices. Otherwise use dyadic grids of side counts
+$h=1,2,\ldots,2^q$ (powers of two), $2^q\le\sqrt r<2^{q+1}$. A
+monotone cut is bracketed by the union of cells fully included and
+the union of cells met. Take half-open time cells, including their
+right endpoints, for the deterministic slots. A bracket uses at most
+$2h$ boundary cells. Indeed ordering these cells by increasing time
+index and increasing height index within ties, the height index never
+decreases. The two monotone frontiers have at most $16^h$ possible
+pairs. Each cell has expected count at most $2r/h^2$ per sign, since
+$h\le |I|$ for the slot model.
+
+At refinement from $h/2$ to $h$, the new fully included cells occupy
+at most $C h$ cells and there are at most $\exp(C h)$ possible
+increments. A fixed increment has centered signed count with
+Bernstein tail at threshold $C(\sqrt{(r/h)u}+u)$ of at most $2e^{-u}$
+for $u\ge1$, by independence of the marks or Poisson counts. Hence the
+expected maximum absolute increment is $O(\sqrt r+h)$ by a union bound
+and integration. The same estimate works at grid size one. At the
+last level the unsigned boundary counts have expected maximum
+$O(r/h+\sqrt r+h)=O(\sqrt r)$ by the same argument. Summing the
+levels proves the two upper bounds.
+
+We include a direct multiscale lower bound in the spirit of Shor
+\cite{Shor}. Take $b=16$, $L=\lfloor(\log s)/(4\log b)\rfloor$ and
+$\theta=L^{-1/2}$ for $L\ge4$. Start with the straight segment from
+$(0,0)$ to $(1,1)$. A segment spanning a rectangle of width $w$ and
+height $v$ will be replaced by one of two broken lines, with midpoint
+raised or lowered by $\theta v/2$. Subdivide the resulting line into
+$b$ pieces of equal horizontal span. Each of the heights
+$v(1+\theta)/b$ and $v(1-\theta)/b$ occurs $b/2$ times.
+
+To choose the sign, query the signed score in the band of vertical
+half-width $\theta v/8$ about the old line over the middle half of its
+span. Choose the upper alternative on a nonnegative score and the lower
+one otherwise. On this middle half each alternative differs from the
+old line by at least $\theta v/4$. With $\rho=(1+\theta)/b\le3/32$,
+the total further displacement is at most
+$(\theta v/2)\rho/(1-\rho)$. Even adding the half-width
+$\theta v\rho/8$ of a descendant query gives less than $\theta v/8$.
+Consequently the queried band is entirely included or entirely
+excluded at the end according to the chosen sign, and all descendant
+queries miss it. Bands on disjoint horizontal spans are disjoint
+up to null boundaries.
+
+Make these choices on $L$ levels. The decision tree is finite. At each
+node, conditional on the past queried scores, the unqueried region
+still carries independent Poisson processes there. Thus the expected
+score of the final cut is the sum of expected positive parts on the
+queried bands, as its remaining region has conditional mean zero.
+A band has area $\theta wv/8$ and one-color mean
+$\lambda=s\theta wv/8\ge1$ for all large $s$. Indeed even at level $L$
+we have $wv\ge b^{-2L}(1-\theta)^L$. The difference of two
+independent $\Pois(\lambda)$ counts has second moment $2\lambda$ and
+fourth moment $2\lambda+12\lambda^2$, so its expected positive part
+is at least $c\sqrt\lambda$ by the second moment method.
+
+At depth $j$ the sum of $\sqrt{wv}$ over all segments is exactly
+$\big((\sqrt{1+\theta}+\sqrt{1-\theta})/2\big)^j$, bounded below by
+a positive constant for $j\le L$ since $L\theta^2=1$. Summing the
+gains gives $cL\sqrt{s\theta}\ge c'\sqrt s(\log s)^{3/4}$.
+\end{proof}

@@ -1,0 +1,1400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=27mm,left=27mm,right=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{26,47,69}
+\definecolor{teal}{RGB}{0,96,94}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Secant dimensions for three-slice tensors by interpolation on a nodal cubic},
+pdfsubject={Mathematical research draft for independent review}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{teal}#1.}\enspace}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{myheadings}
+\markright{\small\color{ink}\scshape Three-slice secants\quad\textnormal{Research draft}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 2pt}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\color{teal}\bfseries ALGEBRAIC GEOMETRY \quad / \quad RESEARCH DRAFT}
+\hfill{\small 17 December 2026}
+\par\vspace{5mm}
+\noindent{\LARGE\bfseries\color{ink} Secant dimensions for three-slice tensors\\[2pt]
+by interpolation on a nodal cubic\par}
+\smallskip
+\noindent{\color{teal}\rule{\linewidth}{0.9pt}}
+\begin{abstract}
+We give a proposed dimension formula at every secant order of
+$\mathbb P^2\times\mathbb P^{b-1}\times\mathbb P^{c-1}$ over $\C$.
+For rectangular formats the main step is a matrix interpolation problem
+with two families of point conditions. Restriction to a nodal cubic
+transfers a discrepancy between rows and columns to a single equation
+at the node. We control its rank by varying projected kernel vectors
+of one polynomial matrix and using transitivity on the roots of another.
+A finite part of the proof uses exact linear algebra modulo 1009.
+We give the input specification, rank tests and reduction to the finite list.
+The general argument is a draft for independent mathematical
+review. Only the explicitly identified auxiliary results have been
+checked in Lean.
+\end{abstract}
+
+\section{Statement and strategy}
+Let $D_r(b,c)$ denote the affine dimension of the closure of sums of
+$r$ decomposable tensors in $\C^3\otimes\C^b\otimes\C^c$.
+The corresponding projective secant dimension is $D_r(b,c)-1$.
+We work throughout over $\C$, except in the finite checks.
+
+\begin{thm}\label{main}
+Let $3\le b\le c$ and $r\ge1$. With $m=\min(r,c,3b)$, one has
+\begin{equation}\label{formula}
+ D_r(b,c)=\min\{3bc,\ r(b+c+1),\ m(3b+c-m)\}
+\end{equation}
+apart from the following two cases.
+\[
+ \begin{array}{c|c|c}
+ b=c & r & D_r(b,c)\\ \hline
+ 2t+1 & 3t+1 & 3b^2-1\\
+ 4 &5 &44
+ \end{array}
+\]
+\end{thm}
+In particular the proposed generic rank is $\min(c,3b)$ for
+$c\ge2b-1$. For $b\le c\le2b-2$ it is $\ceil{3bc/(b+c+1)}$,
+except that odd squares $b=c=2t+1$ require $3t+2$ terms.
+This would give the first-factor-three case of Friedland's
+Conjecture~5.1 \cite{F} and the corresponding part of Question~6.3 in
+Abo--Ottaviani--Peterson \cite{AOP}. The exceptional families and
+the use of flattenings and tangent specializations are classical
+\cite{S,L,AOP}. We make no priority claim. Our focus is the uniform
+rectangular interpolation argument. The starting point for this draft
+was the bounded-coordinate Jacobian question \cite{LTS}.
+
+\head{Guide to the proof}
+After the elementary cases, two secant orders remain. For
+$c\ge b+2$ we use the same interpolation map at both orders.
+At the upper order we want surjectivity. At the lower order we want
+injectivity. A one-variable specialization often suffices.
+When it fails, a cubic with one node permits transfers between different
+columns through the equation identifying the two branches. The main
+issue is to choose two auxiliary matrices with the \emph{same}
+determinant roots. Lemmas~\ref{projection} and~\ref{averaging}
+handle that dependence. Section~\ref{finite} specifies all finite
+checks. Square and adjacent formats are settled separately in
+Section~\ref{blocks}.
+
+\head{General choices}
+A general choice means one in a nonempty Zariski open subset of the
+indicated irreducible parameter space. Rank lower bounds on a matrix
+of regular functions are open conditions. We often verify several
+such conditions at different points of the same space and then
+intersect those open sets.
+
+\section{Tangent spaces and the two critical orders}\label{tangent}
+Put $A=\C^3$, $B=\C^b$, $Z=\C^c$. At $r$ triples $(x_i,y_i,z_i)$
+consider the linear map
+\begin{equation}\label{diff}
+ (\dot x_i,\dot y_i,\dot z_i)_{i=1}^r\longmapsto
+ \sum_{i=1}^r\bigl(
+ \dot x_i\otimes y_i\otimes z_i+
+ x_i\otimes\dot y_i\otimes z_i+
+ x_i\otimes y_i\otimes\dot z_i\bigr).
+\end{equation}
+Its generic rank equals the dimension of the closure of the image
+of the parametrization by sums, by the characteristic-zero Jacobian
+criterion. Each tangent space has dimension at most $b+c+1$ by the
+two scaling freedoms. The flattening along $Z$ lies in the variety of
+$3b$ by $c$ matrices of rank at most $m$, of dimension $m(3b+c-m)$.
+This gives the three upper bounds in \eqref{formula}.
+
+For $r\le \min(c,3b)$ choose $z_i$ to be distinct standard vectors.
+For general pairs $(x_i,y_i)$ write
+\begin{align*}
+ W_0&=\{F\in (A\otimes B)^*:F(x_j,y_j)=0\ \text{for every }j\},\\
+ L_i&=\{F\in W_0:F(x_i,B)=F(A,y_i)=0\}.
+\end{align*}
+Then $\dim W_0=3b-r$ and $\dim L_i=\max(0,2b-1-r)$.
+Indeed, once the row and column at $i$ vanish, $2(b-1)$ entries
+remain. The other $r-1$ simple evaluations impose independent
+conditions until these entries are exhausted, since simple tensors
+span. The same argument applies to $W_0$.
+The annihilator of \eqref{diff} consequently has dimension
+\[
+ r\max(0,2b-1-r)+(c-r)(3b-r),
+\]
+giving \eqref{formula}. For $c\ge2b-1$ the space is already filled
+at $r=\min(c,3b)$.
+
+For $b\le c\le2b-2$, put
+\[
+ \rho=\frac{3bc}{b+c+1},\qquad
+ r_-=\floor{\rho},\qquad r_+=\ceil{\rho}.
+\]
+Except at the two stated defects it suffices to exhibit independent
+tangent spaces at $r_-$ and spanning tangent spaces at $r_+$.
+Deleting points gives the lower orders and adjoining points gives the
+higher orders. When $\rho$ is an integer the two tasks coincide.
+Generic rank follows since a dense constructible image contains a
+nonempty open subset.
+
+\head{Integral witnesses}
+Whenever \eqref{diff} has full row rank, a nonzero minor of order $3bc$
+has total degree at most $6bc$ in the original vector coordinates.
+It cannot vanish everywhere on the grid with each coordinate in
+$\{0,\ldots,6bc\}$. Apply the univariate root bound successively in
+each variable. Thus the complex construction supplies the integer
+witnesses of \cite{LTS} as well.
+
+\section{Rectangular formats and a matrix interpolation map}\label{matrix}
+Throughout Sections~\ref{matrix}--\ref{finite} assume
+$b+2\le c\le2b-2$. Put
+\[
+ k=2b-r,\quad w=3b-r=b+k,\quad s=r-c,\quad
+ \delta=kr-sw.
+\]
+The identities
+\begin{equation}\label{ident}
+ r=2w-3k,\qquad \delta-r=3bc-r(b+c+1)
+\end{equation}
+will be used repeatedly. At $r=r_+$ we have $3b/2<r\le2b-1$
+and $s>0$. If $k=1$, each $L_i$ vanishes by the preceding
+calculation, valid for the pairs alone. Choose the $z_i$ spanning
+$Z$ to get surjectivity. At $r=r_-$ we need only consider $r>c$.
+Here $r\ge\ceil{3b/2}$ since at $c=b+2$ the excess over $3b/2$ is
+$3b/(2(2b+3))\ge1/2$. Also $r\le2b-2$.
+In either remaining case $2\le k\le b/2$ and $s>0$.
+
+
+Choose $b_j$ ($1\le j\le k$) as balanced integral parts of $w$,
+so they differ by at most one and sum to $w$. Put
+\[
+ a=\floor{w/k}\ge3,\quad e=w-ak,\quad
+ n_j=b_j-1,\quad d_j=3n_j,\quad m_j=b_j-3 .
+\]
+Thus $\sum_jd_j=3b$. With variables $t,Q$ define
+\[
+ \cP_j=\Span\{t^h Q^v:0\le v\le2,\ 0\le h,\ h+v\le n_j\},
+ \qquad \dim\cP_j=d_j.
+\]
+Let $P$ be a $k$ by $s$ matrix with row $j$ in $\cP_j^s$.
+For $r$ planar points, write $P_i=P(t_i,Q_i)$. Choose nonzero
+$\alpha_i\in\C^k,u_i\in\C^s$. Our interpolation map is
+\begin{equation}\label{interp}
+ \Phi(P)=(P_i u_i,\alpha_i\tr P_i)_i
+ \ \in\ \bigoplus_{i=1}^r
+ \{(g,h)\in\C^k\oplus(\C^s)^*:\alpha_i\tr g=h u_i\}.
+\end{equation}
+The domain has dimension $3bs$ and the codomain has dimension
+$r(k+s-1)$. Their difference is $r-\delta$.
+
+\begin{lem}\label{reduction}
+Maximal rank of \eqref{interp} for some choice of its parameters
+gives rank $\min\{3bc,r(b+c+1)\}$ in \eqref{diff}.
+\end{lem}
+\begin{proof}
+Let $V=\bigoplus_j\C^{m_j+1}$, of dimension $b-k=r-b$.
+For $x=(1,t,Q)$ write $e_j(t)$ for the vector
+$(1,t,\ldots,t^{m_j})$ on the $j$th block, zero elsewhere.
+Define $K(x)=\Span_j e_j(t)$ and
+$\mathcal H=\Span_x x\otimes K(x)$. The coordinate functions on the
+$j$th block are spanned by $1,\ldots,t^{m_j+1}$ and
+$Q,\ldots,Qt^{m_j}$. Hence
+$\dim\mathcal H=\sum_j(2m_j+3)=r$.
+On each block the second row at position $h$ equals the first row at
+position $h+1$ for $0\le h<m_j$, numbering from zero.
+Consequently $x\otimes v\in\mathcal H$ precisely when $v\in K(x)$.
+
+By intersecting nonempty open sets we can impose maximal rank in
+\eqref{interp}, pairwise nonproportional $x_i=(1,t_i,Q_i)$,
+spanning of $\C^s$ by the $u_i$, and the condition that
+\[
+ v_i=\sum_j\alpha_{ij} e_j(t_i),\qquad
+ (x_i\otimes v_i)_{1\le i\le r}\ \text{is a basis of }\mathcal H .
+\]
+The basis condition is attainable by extraction from the defining
+spanning family. These open sets are taken in the full parameter space,
+even if a special curve is used to establish the first condition.
+
+Realize $B$ as $\C^r$ modulo $\{(\xi(v_i))_i:\xi\in V^*\}$.
+The $v_i$ span $V$ by projection onto the first row, hence
+$\dim B=b$. Realize $Z$ as $\C^r$ modulo the row space of the matrix
+with columns $u_i$. Let $y_i,z_i$ be the respective images of the
+standard vectors.
+For a trilinear form annihilating \eqref{diff}, let $F_i$ be its
+bilinear slice at $z_i$. Then
+\[
+ F_i(x_t,y_t)=0\quad(\text{all }t),\qquad
+ F_i(x_i,B)=F_i(A,y_i)=0,\qquad
+ \sum_i F_i\otimes u_i=0 .
+\]
+Thus $F_i(-,y_t)=\gamma_{it}\det(-,x_i,x_t)$, with $\gamma_{ii}$
+free. Descent to the quotient $B$ says that for every $\xi$,
+$\sum_t\gamma_{it}\xi(v_t)x_t$ is proportional to $x_i$.
+Equivalently,
+\begin{equation}\label{basis}
+ \sum_t\gamma_{it}x_t\otimes v_t=x_i\otimes w_i,\qquad
+ w_i=\sum_j\beta_{ij}e_j(t_i)\in K(x_i).
+\end{equation}
+The relation on the $F_i$ similarly gives
+$\sum_i u_{\ell i}\gamma_{it}x_i=c_{t\ell}x_t$ for scalars
+$c_{t\ell}$, where $u_{\ell i}$ is the $\ell$th coordinate of $u_i$.
+Substitution into \eqref{basis} yields
+\[
+ \sum_i x_i^{\otimes2}\otimes w_i\otimes u_i
+ =\sum_i x_i^{\otimes2}\otimes v_i\otimes c_i .
+\]
+The coordinates of $x^{\otimes2}\otimes e_j(t)$ span exactly
+$\cP_j$. Thus $\sum_i(\beta_i\tr g_i-h_i c_i)$ is a relation on
+the image of $\Phi$. Changing $\gamma_{ii}$ changes the relation
+by a multiple of the $i$th compatibility equation. Modulo these
+equations, the assignment from annihilating forms to relations is
+linear and injective. Indeed, a zero class makes every $w_i$ a
+multiple of $v_i$, whence \eqref{basis} forces all off-diagonal
+$\gamma_{it}$ to vanish. All $F_i$ then vanish, and the $z_i$ span.
+At maximal rank the space of relations modulo compatibility has
+dimension $\max(0,\delta-r)$, the expected codimension in
+\eqref{diff} by \eqref{ident}.
+\end{proof}
+
+\head{A useful enlargement}
+At the lower order $\delta\ge r$ and we need injectivity. Increase $s$
+to $s_0=\floor{r(k-1)/w}$, then rename it $s$ and recompute
+$\delta=kr-sw$. We have
+\begin{equation}\label{deltafloor}
+ r\le\delta<r+w.
+\end{equation}
+Injectivity descends to the original $s$ by extending matrices with
+zero columns and truncating the $u_i$. Use general $u_i$ to keep the
+truncations nonzero. From now on $c$ is recovered as $r-s$ only
+when no enlargement was made.
+
+\section{One-variable interpolation}\label{onevar}
+Let $a_\ell$ be balanced integral parts of $r$ into $s$ summands.
+The following specialization of \eqref{interp} is useful. Take
+$Q=t^N$ for an integer $N>\max n_j$. Each row space becomes the
+span of $d_j$ distinct monomials. Their first $d_j$ Taylor
+coefficients at $1$ form an invertible matrix, since
+$\binom{h}{v}$ is a polynomial in $h$ of degree $v$.
+Choose a basis with jets $1,(t-1),\ldots,(t-1)^{d_j-1}$
+modulo $(t-1)^{d_j}$. Evaluate at $t_i=1+\epsilon\tau_i$
+for distinct $\tau_i$ and divide the basis element with initial order
+$v$ by $\epsilon^v$. In the limit, row $j$ consists of ordinary
+polynomials in $T$ of degree $<d_j$ evaluated at $\tau_i$.
+A maximal minor in this limit gives one for general parameters.
+
+\head{Eliminating one family}
+For general vectors $z'_i\in\C^s$ choose an $s$ by $s$ matrix
+$D(T)$ with column degrees $a_\ell$, leading columns equal to the
+standard basis vectors, and $D(\tau_i)z'_i=0$. For each row solve
+$r$ equations in the $r$ coefficients below the prescribed leading
+terms. The coefficient matrix is invertible for $z'_i$ equal to
+the $\ell$th basis vector at $a_\ell$ points for each $\ell$, by
+Vandermonde interpolation. The determinant of $D$ is monic of
+degree $r$ and vanishes at the $r$ distinct roots. Choose $u_i\tr$
+as left kernel vectors there.
+
+Writing $p_j$ for the transpose of row $j$ of $P$, the homogeneous
+equations $P_i u_i=0$ say precisely
+\[
+ p_j=D Q_j,\qquad \deg Q_{\ell j}<d_j-a_\ell .
+\]
+Indeed $D^{-1}p_j$ has removable poles at all roots by the
+adjugate formula, and independence of leading columns gives
+the stated degrees. A negative or zero strict upper bound permits
+only the zero polynomial. The remaining point conditions concern
+the vectors $\sum_j\alpha_{ij} Q_j(\tau_i)$ modulo the lines
+$\C z'_i$. This follows because $D(\tau_i)$ identifies the
+quotient with the hyperplane perpendicular to $u_i$.
+
+For coordinate $\ell$ the evaluation space $E_\ell\subseteq\C^r$
+is the column space of
+\[
+ (\alpha_{ij}\tau_i^h)_{i,(j,h)},\qquad
+ 0\le h<d_j-a_\ell,\quad
+ N_\ell=\sum_j(d_j-a_\ell)_+
+\]
+where $N_\ell$ is the number of columns. Any at most $N_\ell$
+rows are independent for general $\alpha_i$. Assign those rows to
+groups of capacities $(d_j-a_\ell)_+$ and choose the corresponding
+standard directions to get Vandermonde blocks. There are only
+finitely many row sets to consider.
+
+\head{Upper order}
+Here $\delta\le r$, so $r/s\le w/(k-1)$.
+We have $\max a_\ell\le3(a-1)=\min d_j$.
+For $k\ge3$ use $w/(k-1)<3(a+1)/2\le3(a-1)$.
+For $k=2$ use $w\le2a+1$ if $a\ge4$.
+The alternative $k=2,a=3$ would give $b=4$ or $5$, for which
+the relevant upper orders have $k=1$.
+Thus the kernel of the first family on row $j$ has dimension
+$sd_j-r$, so that family is surjective.
+Now $N_\ell=3b-ka_\ell$. If
+\begin{equation}\label{direct}
+ \sum_\ell(ka_\ell-w)_+\le r ,
+\end{equation}
+complete each $E_\ell$ to $\C^r$ using $(ka_\ell-w)_+$ coordinate
+directions, disjoint across $\ell$. At points assigned to $\ell$
+take $z'_i$ in the $\ell$th standard direction. This proves that
+the evaluation map augmented by the lines $\C z'_i$ is onto.
+This open condition and invertibility of the interpolation system
+for $D$ can be met simultaneously. Hence $\Phi$ is onto.
+
+If \eqref{direct} fails, the numbers $ka_\ell-w$ have both
+signs, since their sum is $\delta$. Thus, with $u=r-as$,
+\begin{equation}\label{mixupper}
+ 0<e<k,\qquad 0<u<s,\qquad u(k-e)>r,\qquad k\ge a+e+2 .
+\end{equation}
+The last bound follows from $k-e>1+as/u>a+1$.
+
+\head{Lower order}
+Suppose first that $ka_\ell\ge w$ for every $\ell$.
+It suffices that $N_\ell\le r$ and $\sum_\ell(r-N_\ell)\ge r$.
+Indeed, partition the points among the coordinates with capacities
+$r-N_\ell$ and specialize $z'_i$ to the assigned direction. Then
+$E_\ell$ intersects the span of those directions in $\C^r$ trivially,
+by row independence on the complement. This proves injectivity
+modulo the lines, again an open condition.
+
+If $\max a_\ell\le\min d_j$, then $N_\ell=3b-ka_\ell\le r$ and the
+sum of deficits is $\delta\ge r$. Otherwise $\min a_\ell\ge3(a-1)$,
+giving $N_\ell\le3e\le r$. For $s\ge3$ use
+\[
+ (s-1)r\ge(s-1)(3k+2e)\ge3se,
+ \qquad 3(s-1)k\ge(s+2)e .
+\]
+For $s=2$, either $6e\le r$ or $(2a-3)k<4e$.
+The latter forces $a=3$, $e>3k/4$, $k\ge5$, and $r\ge23$.
+Then $a_\ell\ge11$ and $N_\ell=0$. For $s=1$ we need
+$r\ge\max d_j$. This holds for $k\ge3$ since
+$(2a-3)k\ge3a$. For $k=2$ use $r=4a-6+2e$ and
+$\max d_j=3(a-1)$ when $e=0$. The only exception
+$(a,k,e)=(3,2,1)$ gives $(b,r,s)=(5,8,1)$, checked in
+Section~\ref{finite}. Finally if some $ka_\ell<w$, the strict
+inequality $r/s>w/k$ shows that $0<e<k$ and $0<u=r-as<s$.
+These are precisely the mixed degrees treated next.
+
+
+\section{Interpolation on a nodal cubic}\label{node}
+Assume $w=ak+e$, $r=as+u$, $0<e<k$ and $0<u<s$.
+The row shares $b_j$ and column shares $a_\ell$ take the values
+$a,a+1$. For $\lambda\ne0$, specialize to
+\[
+ t=\frac{T}{\lambda+T^3},\qquad
+ Q=\frac{T^2}{\lambda+T^3},\qquad
+ Q^3-tQ+\lambda t^3=0 .
+\]
+Restriction to the curve is injective on $\cP_j$. Indeed, $T=Q/t$
+has degree three over $\C(t)$. The relation
+$t(T^3+\lambda)-T$ is primitive and linear in $t$ over $\C[T]$
+and hence irreducible, and Gauss's lemma applies also with $T$ as
+the polynomial variable.
+
+Multiply each restricted row $j$ by $(\lambda+T^3)^{n_j}$. The
+result, still denoted $P_{j,*}$, has degree at most $d_j$ and obeys
+\begin{equation}\label{glue}
+ P_{j,*}(0)=\lambda^{n_j}[T^{d_j}]P_{j,*}(T).
+\end{equation}
+Only the constant monomial before restriction can contribute to
+either endpoint. Dimensions agree, so this is the entire constraint.
+At a point where the denominator is nonzero the row scaling is
+invertible and can be absorbed in $\alpha_i$ and a change of output
+coordinates. Use distinct nonzero parameters $\tau_i$ and avoid
+$\lambda=-\tau_i^3$.
+
+\head{Two matrices with the same roots}
+Take square polynomial matrices $C,D$ of sizes $k,s$, with bounds
+\[
+ \deg C_{fj}\le d_f-b_j,\qquad \deg D_{h\ell}\le a_\ell.
+\]
+The subscripts $0$ and $\infty$ denote respectively the constant
+matrix and the matrix of coefficients at the indicated bounds,
+entry by entry. Require all four endpoint matrices invertible.
+Both determinants then have degree $r$. Require that both have
+precisely the roots $\tau_i$. Use left kernels
+$\alpha_i\tr,u_i\tr$ and right kernels $y_i,z_i$ at $\tau_i$,
+respectively. Here $y_i,z_i$ are new notation for kernel vectors.
+
+\begin{lem}\label{residues}
+Before imposing \eqref{glue}, the homogeneous interpolation
+conditions are parametrized bijectively by
+\begin{equation}\label{rational}
+ R=C^{-1}PD^{-\mathsf T},\qquad
+ R_{j\ell}(T)=B_{j\ell}(T)+
+ \sum_{i=1}^r \frac{\eta_i y_{ij}z_{i\ell}}{T-\tau_i},
+ \qquad \deg B_{j\ell}\le b_j-a_\ell .
+\end{equation}
+Here $\eta_i$ are scalars and the polynomial part is zero if its
+degree bound is negative.
+\end{lem}
+\begin{proof}
+Both $C^{-1}P$ and $PD^{-\mathsf T}$ have removable poles, since the
+adjugate at a simple determinant root is a nonzero multiple of the
+outer product of a right and a left kernel vector. The two possible
+orders of multiplication show that $R$ has only simple poles and its
+residues belong to the lines spanned by $y_i z_i\tr$.
+Conversely, in $CRD\tr$ the $i$th fraction has the two vanishing
+factors $C(T)y_i$ and $D(T)z_i$ at $T=\tau_i$. Its value is still
+zero there after cancellation. Every other term at that point
+satisfies the two kernel conditions as well.
+At infinity write
+\[
+ C=\diag(T^{d_f})(C_\infty+O(T^{-1}))\diag(T^{-b_j}),
+ \qquad D=(D_\infty+O(T^{-1}))\diag(T^{a_\ell}).
+\]
+The row degree bound for $P$ is equivalent to
+$R_{j\ell}=O(T^{b_j-a_\ell})$ by invertibility at infinity.
+As $b_j-a_\ell\ge-1$, there are no additional vanishing moments
+for the residues.
+\end{proof}
+
+Let $R_0=R(0)$ and let $(R_\infty)_{j\ell}$ be the coefficient of
+$T^{b_j-a_\ell}$ in the expansion at infinity, including the sum of
+residues if the exponent is $-1$. Equation \eqref{glue} becomes
+\begin{equation}\label{boundary}
+ \B(B,\eta)= R_0-
+ C_0^{-1}\diag(\lambda^{n_f})C_\infty
+ R_\infty D_\infty\tr D_0^{-\mathsf T}=0 .
+\end{equation}
+The polynomial part has
+$\sum_{j,\ell}(1+b_j-a_\ell)=ks-\delta$ parameters. There are also
+$r$ residue parameters and $ks$ equations. Thus maximal rank in
+\eqref{boundary} suffices for maximal rank in \eqref{interp}.
+
+\subsection{The polynomial columns}\label{cyclecolumns}
+First put $\eta=0$. Arrange the shares cyclically by
+\[
+ b_j=\floor{jw/k}-\floor{(j-1)w/k},\qquad
+ a_\ell=\floor{\ell r/s}-\floor{(\ell-1)r/s}.
+\]
+Extend periodically. Let $P_m$ send each basis vector to its
+cyclic successor and specialize
+\[
+ C=\diag(T^{d_j-b_j})-P_k,\qquad D=\diag(T^{a_\ell})-P_s .
+\]
+All entry bounds are positive, so the leading matrices are identities.
+Both determinants are $T^r-1$. In cell $(j,\ell)$, equation
+\eqref{boundary} connects the constant coefficient in that cell
+to the leading coefficient in the successor cell $(j+1,\ell+1)$
+with multiplier a positive power of $\lambda$.
+
+Label the cell by $a_\ell-b_j\in\{+1,0,-1\}$. A plus has no
+variable, a zero has the same variable at both ends, and a minus
+has two independent endpoints. In any run of $h$ consecutive
+cells the sum of the labels differs from $h(r/s-w/k)$ by strictly
+less than two, by telescoping the floor differences.
+If $\delta\ge0$, the sum is at least $-1$ and two successive nonzero
+signs cannot both be negative. If $\delta\le0$, it is at most $1$,
+so they cannot both be positive. Runs may wrap around a cycle.
+
+An all-zero cycle gives $x=\lambda^N x$ for $N>0$ and hence an
+invertible block for general $\lambda$. On any other cycle, take
+the equations from a nonzero sign up to, but excluding, the next
+nonzero sign. Eliminate the intervening zeros. The one residual
+equation can use only the initial minus sign's constant and the
+terminal minus sign's leading coefficient, when present. Each of
+these variables is used by that segment alone. This proves full
+column rank in the absence of consecutive minuses and full row
+rank in the absence of consecutive pluses. In particular $\delta\le0$
+is settled. For $\delta>0$ the polynomial columns are independent.
+
+\subsection{The space left for the residues}\label{limit}
+The space of invertible endpoint matrices satisfying
+\begin{equation}\label{detrelation}
+ \det C_0/\det C_\infty=\det D_0/\det D_\infty
+\end{equation}
+is irreducible. One may freely choose three invertible matrices and
+a fourth of determinant one, rescaling one row of the latter by the
+required nonzero determinant. The special choice above gives full
+column rank for general endpoints over the rational function field
+in $\lambda$ when $\delta>0$.
+
+Let $\mathbb K$ be a field of definition for the endpoints.
+Over $\mathbb K(\lambda)$ take a basis matrix of the left nullspace
+of the polynomial columns of \eqref{boundary}. Among its nonzero
+$\delta$ by $\delta$ minors choose one of least order at zero.
+Normalize this square submatrix to the identity by left
+multiplication. Cramer's rule shows that every entry of the new
+basis is regular at zero. Its value there has independent rows.
+Denote their span by $\mathcal W$, of dimension $\delta$.
+Since at zero the polynomial columns give only $B(0)$, $\mathcal W$
+is supported on
+\[
+ L\times H,\qquad L=\{j:b_j=a\},\quad H=\{\ell:a_\ell=a+1\},
+ \qquad p=|L|=k-e,\quad |H|=u.
+\]
+Under this regular basis the residue columns evaluated at zero
+are the functionals
+\begin{equation}\label{functional}
+ \mathcal W\longrightarrow\C,\qquad
+ M\longmapsto -\tau_i^{-1}y_{i,L}\tr M z_{i,H}.
+\end{equation}
+It suffices that these have rank $\min(r,\delta)$. Indeed a
+corresponding minor stays nonzero over $\C(\lambda)$, and together
+with the polynomial columns this gives the desired rank. Taking
+the limit of the normalized nullspace is essential, since the
+polynomial columns themselves may lose rank at zero.
+
+
+\section{Prescribing part of the kernel data}\label{coeff}
+
+Here is a dominance criterion with fixed endpoints. All transposes
+are algebraic. A coefficient with a negative degree bound means the
+corresponding polynomial is zero.
+
+\begin{lem}\label{projection}
+Let $M(T)$ be a square polynomial matrix with independent entries of
+degree at most $h_f-\ell_j\ge1$ in position $(f,j)$ and
+$r=\sum h_f-\sum\ell_j$. Write $J$ for the columns of largest
+$\ell_j$, $I$ for the other columns and $X=M_{*,J}$.
+Suppose that for general $X$ the only solutions of
+\begin{equation}\label{scalar}
+ G X=X E,\qquad \deg G_{fb}\le h_f-h_b,\qquad E\text{ constant}
+\end{equation}
+are $G=\beta\id$, $E=\beta\id$ for the same scalar $\beta$.
+Then one can prescribe general invertible endpoints $M_0,M_\infty$,
+ordered distinct nonzero determinant roots $\tau_i$, and the
+$I$-coordinates of nonzero right kernel vectors $v_i$ at the roots,
+subject to
+\begin{equation}\label{detprod}
+ \det M_0/\det M_\infty=(-1)^r\prod_i\tau_i .
+\end{equation}
+Precisely, the attainable data contain a nonempty Zariski open
+subset of this parameter space.
+\end{lem}
+\begin{proof}
+Simple nonzero roots and invertible endpoints occur for diagonal
+matrices, and hence occur together with the assumed condition on
+$X$. Choose such a matrix and right kernels. Consider the incidence
+equations $M(\tau_i)v_i=0$, allowing the scales of the vectors to
+vary. Their differential with all variables free is onto. At each root
+variation of $v_i$ supplies a hyperplane, and
+$M'(\tau_i)v_i\dot\tau_i$ supplies the missing direction by simplicity
+of the determinant root and the adjugate derivative formula.
+
+Fix for the moment the endpoint matrices, the roots and the
+$I$-coordinates. Call the other variables internal. A tuple of
+rows $w_i\tr$ annihilating the internal differential image satisfies
+\begin{equation}\label{moments}
+ w_i\tr X(\tau_i)=0,\qquad
+ \sum_i\tau_i^m v_{ij}w_{if}=0
+ \quad(1\le m<h_f-\ell_j).
+\end{equation}
+These follow by varying respectively the $J$-coordinates of $v_i$
+and the interior coefficients of $M_{fj}$. Set
+\[
+ A(T)=\sum_i\frac{\tau_i v_i w_i\tr}{T-\tau_i},\qquad G=M A .
+\]
+By the moment equations $A_{jf}=O(T^{\ell_j-h_f})$. Since
+$M(\tau_i)v_i=0$, the product $G$ is polynomial and
+$\deg G_{fb}\le h_f-h_b$. The other equations in \eqref{moments}
+make $AX$ polynomial. Its row $j$ is
+$O(T^{\ell_j-\max\ell})$, hence zero outside $J$ and constant
+on $J$. Calling the latter block $E$ gives $GX=XE$.
+Thus $G$ is scalar by hypothesis. The map from the tuple $(w_i)$ to
+$G$ is injective, since $A=M^{-1}G$ determines each residue and
+$\tau_i v_i\ne0$. The internal differential image has codimension
+at most one.
+
+The differential on the prescribed variables modulo the internal
+image is onto, by surjectivity of the full differential. Its kernel is
+exactly the set of variations that can be completed to tangent
+vectors of the incidence variety. The projection to prescribed data
+therefore has differential of corank at most one in the unrestricted
+data space. Its image lies on the smooth hypersurface
+\eqref{detprod}, so the differential onto this hypersurface is
+surjective.
+
+The complex submersion theorem gives an open set in the relative
+Euclidean topology. The hypersurface with the stated open conditions
+is irreducible, as one can choose the roots and one endpoint freely
+and use a determinant-one matrix for the remaining freedom in the
+other endpoint. Thus the image is Zariski dense. It is constructible
+by Chevalley's theorem, so it contains a nonempty Zariski open set.
+All the constructions are defined over $\Q$. In particular a generic
+point over $\Q$ in a rational chart of \eqref{detprod} can be used.
+Equivalently, one can choose algebraically independent chart
+coordinates in the Euclidean open set, then transport solvability to
+any other such coordinates by a field isomorphism and the
+Nullstellensatz, adjoining inverses for the nonvanishing conditions.
+\end{proof}
+
+\subsection{Checking the scalar criterion}
+
+\begin{lem}\label{matrices}
+If $m>p/q+q/p$, then for $m$ general $p$ by $q$ matrices $Z_i$,
+the equations $AZ_i=Z_i B$ have only the common scalar solutions.
+\end{lem}
+\begin{proof}
+Consider subspaces $U\subset\C^q$ and $V\subset\C^p$ of
+dimensions $x>0,y$, where $y/x\le p/q$ and $(x,y)\ne(q,p)$.
+Then $y<p$ and
+\[
+ m x(p-y)>x(q-x)+y(p-y)
+\]
+since $(q-x)/(p-y)\le q/p$. The left side counts the independent
+conditions $Z_i U\subset V$ on a tuple of matrices, and the right
+side is the dimension of the two Grassmannians together.
+The finitely many such dimension pairs are thus avoided for a general
+tuple. In particular the images span $\C^p$.
+If $B$ is nonscalar, choose an eigenvalue $\beta$. Both the kernel
+and the image of $B-\beta\id$ are nonzero and proper. The $Z_i$ map
+these spaces respectively into the kernel and the image of
+$A-\beta\id$. The two dimension ratios would both be strictly
+larger than $p/q$, which is impossible upon adding the dimensions.
+If $B$ is scalar the spanning property concludes the proof.
+\end{proof}
+For $m\ge3$ it suffices that both ratios be at most $m-1$, as
+their sum is then at most $m-1+1/(m-1)<m$.
+
+Write $l=s-u$ and recall $p=k-e$. For $D$ use $h_f=0$ and
+$\ell_j=-a_j$. The $l$ low-degree columns form $X$, and $I=H$.
+In \eqref{scalar}, $G$ is constant. The $a+1$ coefficient
+matrices of $X$ have size $s$ by $l$. Lemma~\ref{matrices}
+applies if
+\begin{equation}\label{condD}
+ a l\ge s .
+\end{equation}
+
+For $C$ take $h_f=d_f$ and $\ell_j=b_j$. The $e$ columns with
+$b_j=a+1$ form $X$, and $I=L$. Put $q=e$ and $\nu=2a-3\ge3$.
+We claim that it suffices to have
+\begin{equation}\label{condC}
+ (\nu+2)q\ge4p.
+\end{equation}
+With smaller shares first, write $X=\binom{X_0}{Y}$.
+The blocks have sizes $p$ by $q$ and $q$ by $q$ and degree bounds
+$\nu-1$ and $\nu+2$. Condition \eqref{scalar} amounts to solving
+\[
+ G=\begin{pmatrix}A&0\\ F&E'\end{pmatrix},\quad
+ AX_0=X_0B,\quad F X_0+E'Y=YB,\quad \deg F\le3
+\]
+with $A,B,E'$ constant.
+
+\head{Case $q\le2p$}
+Since $p/q\le(\nu+2)/4\le\nu-1$ and $q/p\le2$, the
+$\nu$ coefficients of $X_0$ force $A,B$ to be a common scalar.
+For a general $X_0$ the map $f\mapsto f X_0$ on polynomial rows
+of length $p$ and degree at most three is injective. For $p\le q$
+take a constant matrix of full row rank to see this. For $p>q$,
+choose the first $q$ rows diagonal, each diagonal entry having
+$\nu-1$ simple roots, all disjoint. Assign four of these roots to
+each extra row, using $4(p-q)\le(\nu-1)q$. At each assigned root
+make the part of the corresponding column below the diagonal block
+the unit vector of that extra row. This is possible by interpolation
+in each column. Now $f X_0=0$ forces four zeros of each extra
+component, then vanishing of the diagonal components. This open
+condition can be combined with the preceding one.
+
+The space of polynomial rows of length $q$ and degree at most
+$\nu+2$ modulo that image has dimension $(\nu+3)q-4p\ge q$.
+Choose the $q$ rows of $Y$ independent in the quotient. The lower
+block equation forces $E'$ to be the same scalar, then $F=0$.
+
+\head{Case $q>2p$}
+It suffices to specialize once with one-dimensional solution space.
+Take $X_0=[Z,0]$ where $Z$ is square of size $p$, with constant
+term the identity and two further coefficients having only scalar
+common commutant. A diagonal matrix with distinct entries and the
+all-ones matrix work. It follows that
+\[
+ A=\beta\id,\qquad B=\begin{pmatrix}\beta\id&0\\ B_1&B_2\end{pmatrix}.
+\]
+Write $Y=[Y_1,Y_2]$. For general $Y_2$ the equation
+$E'Y_2=Y_2B_2$ makes $E',B_2$ a common scalar $\gamma$ by
+Lemma~\ref{matrices}, since $q/(q-p)<2$.
+The remaining equation is
+\[
+ FZ-Y_2B_1+(\gamma-\beta)Y_1=0.
+\]
+For general $Y_2$ the map $(F,B_1)\mapsto FZ-Y_2B_1$ is
+injective. To see nonemptiness take $Y_2=T^4$ times a constant
+matrix of full column rank. Comparing degrees zero through three
+uses $Z(0)=\id$ to force $F=0$, then $B_1=0$.
+Both open conditions on $Y_2$ can thus be imposed. Finally
+$(\nu+3)qp>4qp+(q-p)p$, so choose $Y_1$ outside this image.
+Then $\gamma=\beta$ and $F=B_1=0$. This proves \eqref{condC}
+is sufficient.
+
+
+\section{Coupling the two determinant polynomials}\label{coupling}
+We now prove that either \eqref{condD} or \eqref{condC} is
+sufficient in the mixed case with $\delta>0$.
+
+\begin{lem}\label{averaging}
+Let $U_i$ be subspaces of a $d$-dimensional space, indexed by a
+set of size $r$. Suppose they span the space together and
+$f(J)=\dim\sum_{i\in J}U_i$ is invariant under a transitive
+permutation group of the indices. One may select a vector from each
+$U_i$ so that the selected vectors have rank $\min(d,r)$.
+\end{lem}
+\begin{proof}
+Order the indices and let $d_i$ be the successive increments of
+$f$ on initial segments. Adding a subspace to a smaller space gives
+an increment at least as large, hence $f(J)\ge\sum_{i\in J}d_i$.
+Average this inequality over the group translates of $J$ to obtain
+\begin{equation}\label{avg}
+ f(J)\ge |J|d/r.
+\end{equation}
+For $d\ge r$ this is the linear Hall condition. For $d<r$, take
+the direct sum of each $U_i$ with the same auxiliary space of dimension
+$r-d$. Every nonempty $J$ now gives dimension at least $|J|$ by
+\eqref{avg}. Choose independent representatives in the enlarged
+space and project the resulting basis back.
+
+For completeness, the linear Hall condition suffices by induction
+on the number of spaces. If a nonempty proper subset attains equality,
+choose independent representatives in it and pass to the quotient by
+their span. The condition for the remaining spaces follows by
+adjoining that subset. Otherwise choose any nonzero vector in the
+first space and quotient by its line. The strict inequalities on
+proper nonempty subsets absorb this loss. The one-space case is
+immediate.
+\end{proof}
+
+\begin{prop}\label{coupled}
+In the mixed case with $\delta>0$, \eqref{interp} has maximal rank
+if $al\ge s$ or $(2a-1)e\ge4(k-e)$.
+\end{prop}
+\begin{proof}
+Choose a side satisfying Lemma~\ref{projection} as the variable
+matrix $M$ and denote the other matrix by $S$. First take all
+coefficients of $S$ algebraically independent over $\Q$. Its
+determinant is irreducible over their rational function field.
+Indeed in the polynomial ring in those coefficients and $T$,
+replace each constant coefficient by itself plus the higher terms
+of its entry. This invertible triangular change takes the generic
+determinant to $\det S(T)$. The generic determinant is irreducible,
+since its zero locus is irreducible by factorization of singular
+matrices through a space of dimension one less and it has a simple
+zero at a matrix of corank one. Gauss's lemma gives irreducibility
+over the coefficient field.
+
+After division by the leading coefficient, the $r$ other determinant
+coefficients are algebraically independent over $\Q$. A diagonal
+specialization realizes arbitrary roots partitioned according to
+the diagonal degrees. Thus the ordered roots $\tau_i$ are themselves
+algebraically independent over $\Q$, although algebraic over the
+field of coefficients of $S$.
+
+Choose general endpoints of $M$ subject to \eqref{detprod}. To do
+this take all but one entry algebraically independent over the
+coefficient field of $S$ and solve for that entry on a nonvanishing
+cofactor chart. The product of the roots already belongs to the
+coefficient field. The field $\mathbb K$ generated by these endpoints
+and the coefficients of $S$ is therefore a purely transcendental
+extension of the latter field. The determinant of $S$ remains
+irreducible over $\mathbb K$. The four endpoints are general in
+\eqref{detrelation} since all constant and leading coefficients of
+$S$ are distinct independent variables. Hence the limiting space
+$\mathcal W$ in Section~\ref{limit} is defined over $\mathbb K$
+and has dimension $\delta$.
+
+In the splitting field over $\mathbb K$ choose right kernel vectors
+$v_i$ of $S$ at the roots. They span the full coordinate space.
+For if a constant row $\xi$ annihilates them, $\xi S^{-1}$ has
+no finite pole. Each entry of $S^{-1}$ tends to zero at infinity
+by the degree factorization used in Lemma~\ref{residues} and
+$h_f-\ell_j\ge1$. Thus $\xi S^{-1}=0$, so $\xi=0$.
+Their projections to the coordinates needed in \eqref{functional}
+span the whole projected space as well.
+
+For each $i$, keep this projected fixed-side vector in
+\eqref{functional} and let the variable-side projection range freely.
+The resulting subspaces $U_i\subseteq\mathcal W^*$ span the dual
+together. An element annihilated by all of them vanishes on the
+spanning family just obtained. The Galois group acts transitively
+on the roots, preserves $\mathcal W$, and carries each fixed kernel
+line to the corresponding line. Its action is semilinear, which
+preserves all dimensions in Lemma~\ref{averaging}. We may therefore
+obtain rank $\min(\delta,r)$ using just one functional per root.
+
+This rank condition holds on a nonempty open set of the variable
+projections. Take their coordinates algebraically independent over
+the splitting field. The roots, the variable-side endpoints and the
+projections are now general data on \eqref{detprod} over $\Q$,
+so Lemma~\ref{projection} realizes them by a single matrix $M$.
+All choices can be made inside $\C$. Equation \eqref{functional}
+has the required rank, which proves the result by
+Section~\ref{limit}. Only one family of projections was varied
+freely.
+\end{proof}
+
+\head{A mixed example}
+For $b=21,c=24$ the upper order is $r=33$, so
+$k=s=9$, $w=30$, $a=e=l=3$, $u=6$ and $\delta=27$.
+The one-variable test would need $u(k-e)=36$ coordinate directions
+among just 33 points. At the node we instead have 54 independent
+polynomial columns in 81 rows. Since $al=9=s$, the variable
+matrix can be $D$. The 33 residues supply the missing 27 directions.
+The resulting kernel dimension is six, exactly
+$33(21+24+1)-3\cdot21\cdot24$.
+
+\subsection{An additional injectivity criterion}\label{additional}
+At the lower order there is another useful case. In the same notation,
+\begin{equation}\label{condextra}
+ e\le p,\qquad l\le u,\qquad (k-2e)u\ge r
+\end{equation}
+suffices for injectivity. Write $J,J'$ for the complements of $L,H$
+in the two index sets and $P_L$ for diagonal projection onto $L$.
+There is a constant column in \eqref{boundary} for each cell outside
+$L\times H$. At $\lambda=0$ these become the corresponding standard
+basis vectors. The $el$ other polynomial columns are the linear
+terms at $J\times J'$. Divide these columns by $\lambda^{a-1}$
+and then set $\lambda=0$. Projected to $L\times H$, they are the
+negatives of the pairwise outer products of the columns of
+\begin{equation}\label{ef}
+ E=(C_0^{-1} P_L C_\infty)_{L,J},\qquad
+ F=(D_0^{-1}D_\infty)_{H,J'} .
+\end{equation}
+Indeed the entries with $n_f=a-1$ give precisely $P_L$.
+If $E,F$ have full column rank these products are independent.
+Further quotienting the first factor by $\im E$ kills these columns.
+It therefore suffices that the $r$ residue columns be independent in
+\[
+ (\C^p/\im E)\otimes\C^u .
+\]
+
+Take $C$ general over $\Q$. The matrix $E$ has full column rank
+generically, as seen with $C_0$ the identity and general
+$C_\infty$. With this $E$ already fixed, the projections of
+$y_{i,L}$ still span the quotient. Irreducibility and the
+transitive averaging argument with variable $z_{i,H}$ apply once
+more, now in dimension $(k-2e)u\ge r$. Thus generic $z_i$ give
+independent residue columns after the quotient.
+
+We must attain this while keeping $F$ of full column rank.
+Construct $D$ from roots and general right kernels by the system
+of Section~\ref{onevar}, with $D_\infty=\id$. Full column rank of $F$
+holds on a nonempty open set of the joint data. In fact for normalized
+$D$, $D_0$ is freely variable, so $F$ generically has full column
+rank. Intersect with the open condition of distinct nonzero roots.
+Such a $D$ can be recovered from its roots and right kernels.
+If a row $g$ of strict column bounds $\deg g_\ell<a_\ell$ vanishes
+on those kernels at the roots, $gD^{-1}$ has no finite poles and
+tends to zero at infinity, so $g=0$. Thus the interpolation system
+is invertible there. The roots of the chosen $C$ are algebraically
+independent over $\Q$, so general right kernels satisfy this open
+condition as well as the preceding independence condition.
+This gives full column rank in the rescaled limit, hence for general
+nonzero $\lambda$. It proves \eqref{condextra}.
+
+
+\section{Arithmetic reduction and reproducible finite checks}\label{finite}
+We give explicit bounds to keep the finite part separate from the
+argument in arbitrary dimensions. In the mixed case let $l=s-u$,
+$e=w-ak$ and $u=r-as$ as before. If the two general matrix tests
+both fail then
+\begin{equation}\label{bothfail}
+ al<s,\qquad (2a-1)e<4(k-e),\qquad
+ r=(2a-3)k+2e=(a+1)s-l,\qquad s<2k.
+\end{equation}
+The last inequality follows from $as<r<2ak$.
+We have $\delta=ku-se$, and throughout this section $e,l\ge1$.
+
+\subsection{The upper order}
+Assume also \eqref{mixupper} and $0<\delta\le r$. Put $x=k-a-e-1$,
+so $x\ge1$. Then
+\[
+ (a+x)l<s x\le(k-1)l.
+\]
+The strict inequality is $u(k-e)>r$, and the weak one is
+$\delta\le r$. Since $al<s$, the upper bound gives
+$(a-1)(x-1)\le e$ by integrality. Thus $2(x-1)\le e$.
+Substitution into $(2a-1)e<4(a+1+x)$ yields
+$(2a-3)e<4a+8$, so $e\le6$, $x\le4$.
+If $a\ge5$ then $e\le3$, $x=1$, and $l<2k/a\le4$.
+The identity
+\[
+ (a+1)(2k-s-5)=3e+5-l
+\]
+has right side between 5 and 13, hence $a\le12$.
+The following finite prescription now gives a single tuple.
+Loop over $3\le a\le12$, $1\le e\le6$, $1\le x\le4$, set
+$k=a+e+1+x$, $r=(2a-3)k+2e$, and loop over
+$\floor{r/(a+1)}<s\le\floor{r/a}$. Keep $0<u=r-as<s$,
+$u(k-e)>r$, $0<ku-se\le r$ and \eqref{bothfail}. The result is
+\begin{equation}\label{exception}
+ (a,k,e,s,u,r,b,c,\delta)=(5,10,3,13,11,76,43,63,71).
+\end{equation}
+The integer implication is also proved separately in
+\texttt{Lean/NodalArithmetic.lean}.
+
+\subsection{The lower order}
+Use the enlarged $s$ of \eqref{deltafloor}. From
+\eqref{bothfail}, $e<4k/(2a+3)<k/2$ and $l<s/a<u$.
+Thus failure of \eqref{condextra} means $(k-2e)u<r$.
+Put $d=k-a-1$. The inequalities $\delta\ge r$ and
+$(k-2e)u<r$ yield
+\[
+ (k-1)l\le(d-e)s,\qquad (d-2e)s<(a+d-2e)l.
+\]
+In particular $d\ge e+1$. If $d-2e\ge2$ the second inequality
+and $al<s$ give $a(d-2e)<a+d-2e$, impossible since $a\ge3$.
+Therefore $d\le2e+1$. It follows that
+\[
+ (2a-5)e<4a+8,\qquad e\le19.
+\]
+If $a\ge15$ the same bound gives $e\le2$, hence $k\le a+6$
+and $l<2k/a<3$. Now
+\[
+ (a+1)(2k-s-5)=5d-2e-l
+\]
+has right side positive and at most 20. Thus $2k-s-5=1$.
+The right side must be at least 16, forcing $d=5,e=2$.
+But then $s=2a+6$ and the second inequality for $d$ says
+$s<(a+1)l\le 2a+2$. This contradiction proves $a\le14$.
+
+Here is the full enumeration in inclusive integer ranges.
+\begin{quote}\small
+\begin{verbatim}
+for a = 3,...,14,  e = 1,...,19,  d = e+1,...,2e+1:
+    k = a+1+d
+    w = a*k+e
+    r = 2*w-3*k
+    s = floor(r*(k-1)/w)
+    u = r-a*s
+    if 0 < u < s and a*(s-u) < s and (2*a-1)*e < 4*(k-e)
+       and (k-2*e)*u < r:
+        output (w-k,r,s)
+\end{verbatim}
+\end{quote}
+The bound and this enumeration are checked separately in
+\texttt{Lean/LowerCritical.lean}. The resulting 28 triples $(b,r,s)$ are given below. We add
+$(5,8,1)$ from Section~\ref{onevar} and $(5,7,1)$ needed for
+the adjacent format $3$ by $5$ by $6$ in Section~\ref{blocks}.
+\begin{center}
+\small
+\begin{tabular}{@{}r r r @{\qquad} r r r @{\qquad} r r r @{\qquad} r r r@{}}
+\toprule
+$b$&$r$&$s$& $b$&$r$&$s$& $b$&$r$&$s$& $b$&$r$&$s$\\
+\midrule
+24&38&10&  38&60&16&  56&89&24&  47&83&14\\
+26&41&11&  39&62&16&  58&92&25&  60&106&18\\
+29&46&12&  40&63&17&  26&44&9&  46&83&12\\
+31&49&13&  41&65&17&  29&49&10&  57&103&15\\
+33&52&14&  43&68&18&  40&68&14&  106&199&20\\
+34&54&14&  45&71&19&  43&73&15&  218&418&30\\
+36&57&15&  51&81&22&  57&97&20&  249&479&32\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite tests below work directly with the original tangent
+spaces. They do not require the special format of the points used
+in Lemma~\ref{reduction}.
+
+\subsection{Exact finite linear algebra}\label{checks}
+Here is a complete specification of the finite part, independent of
+any particular elimination algorithm. Work in $\mathbb F_{1009}$,
+numbering points and rows of $U$ from zero. Retain $W_0,L_i$ from
+Section~\ref{tangent} and let
+\[
+ h=2b-1-r,\quad w=3b-r,\qquad
+ U_{gi}=\mathbf1_{\{gw<(i+1)h,\ ih<(g+1)w\}}
+ \quad(0\le g<s).
+\]
+For $(b,r,s)=(5,7,1)$ take instead the all-ones row. Examine
+\begin{equation}\label{finitephi}
+ \Psi:\bigoplus_{i=0}^{r-1}L_i\longrightarrow W_0^s,\qquad
+ (F_i)\longmapsto\Big(\sum_i U_{gi} F_i\Big)_{0\le g<s}.
+\end{equation}
+With $z_i$ the images of standard vectors in the quotient by the row
+space of $U$, the kernel is the trilinear annihilator of
+\eqref{diff}, since its relations are exactly those required to
+descend to this quotient.
+
+\head{Inputs and outputs}
+For the 30 lower tests use the ASCII string \texttt{sub/b/r/s/0},
+replacing $b,r,s$ by their ordinary decimal numerals without leading
+zeros. For \eqref{exception} use \texttt{path/43/63/0}. Read
+$2r(3+b)$ bytes of SHAKE-256 output in consecutive pairs, map the
+pair $(v,w')$ to $v+256w'$ modulo 1009, fill the $r$ by 3 matrix of
+$x_i$ row by row and then the $r$ by $b$ matrix of $y_i$ row by row.
+The tests give
+\[
+\begin{array}{@{}lccc@{}}
+\toprule
+\text{Inputs} &\dim W_0&\dim L_i\ (\text{each }i)&\rk\Psi\\
+\midrule
+30\text{ lower tests} & w & h & sw\\
+(43,76,13) & 53 & 9 & 684=rh\\
+\bottomrule
+\end{array}
+\]
+The upper case can even be checked by projecting each bilinear form
+in its row-major coordinates onto the first 53 entries. The $684$
+rows $U_{*,i}\otimes v_{1:53}$, for $v$ a basis vector of $L_i$,
+have rank 684 in 689 columns. Independence after projection suffices.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+For a direct reproduction, use the following procedure. All rank and
+nullspace calls are ordinary Gaussian elimination modulo 1009.
+\begin{quote}\small
+\begin{verbatim}
+A = matrix with rows x_i tensor y_i
+W = matrix whose rows form a basis of ker(A)
+assert rows(W) == w
+for each i:
+    B = rows x_i tensor e_j for j=1,...,b
+        and e_j tensor y_i for j=1,...,3
+    K_i = matrix whose rows form a basis of ker(B * transpose(W))
+    assert rows(K_i) == h
+    append the h rows of U[:,i] tensor K_i to the test matrix
+assert rank(test matrix) == min(r*h,s*w)
+\end{verbatim}
+\end{quote}
+Here the tensor with a column of $U$ means concatenating its scalar
+multiples of $K_i$ horizontally. This gives a matrix with $rh$
+rows and $sw$ columns.
+\end{minipage}
+
+\head{Reproduction at smaller memory cost}
+The supplied programs exploit the fact that an interval of length
+$h<w$ meets at most two successive intervals of length $w$.
+The forward test \texttt{subrank.c} solves one output row at a time.
+With preceding rows fixed, any incoming shared variable ranges over
+an affine translate of a computed direction space. Check that this
+direction and all new local spaces meeting the current row span
+$W_0$. Then every right hand side is attainable. Project the relations
+onto the possible outgoing variable to obtain exactly its next
+direction space. Induction proves surjectivity, even with unused
+variables at the end. For the all-ones row just test the sum of all
+local spaces.
+
+An independent reverse test \texttt{subdual.c} works in $W_0^*$.
+An annihilating tuple $(G_g)$ must have $G_g\in L_i^\perp$ if
+column $i$ is contained in row $g$, and
+$G_{g-1}+G_g\in L_i^\perp$ for a column shared across the left
+boundary. Intersect the current admissible space with each required
+annihilator. At a shared boundary pass its sum with $L_i^\perp$
+to the left, checking that this sum is direct so each new choice
+uniquely determines the previous one. At a break the admissible
+space must be zero. Thus successful completion forces the entire
+tuple to vanish. Both tests use the same specified inputs and give
+the ranks above. The upper case is implemented separately in
+\texttt{nodal\_check.py}.
+
+\head{Lifting the result}
+Write the kernel of \eqref{finitephi} in the full $3br$ coordinates
+of all $F_i$ using the equations for $L_i$ and the $s$ equations
+of bilinear forms from $U$. This is an integer linear system.
+Its nullity over $\C$ is at most its nullity modulo 1009, by a
+nonzero minor. We do not lift a modular basis.
+In the lower tests, surjectivity forces $U$ to have row rank $s$,
+which also lifts. Deleting output rows, if necessary, preserves
+surjectivity modulo 1009. Thus for the original $s$ the annihilator
+has dimension at most $rh-sw=\delta-r$, as required. In the
+upper test the kernel is zero. If needed, extend the row space
+of $U$ to dimension $s$ over $\C$, which can only shrink the
+kernel, and take the quotient of dimension $r-s$.
+This completes the rectangular argument.
+
+
+\section{Square and adjacent formats}\label{blocks}
+We include elementary block arguments to make explicit the remaining
+critical orders. The method of splitting factors and retaining partial
+tangents is in the spirit of \cite{AOP}.
+
+\head{Bookkeeping}
+Write $\T(b,c;n;P,Q)$ for the sum of $n$ full tangent spaces,
+$P-n$ spaces of the form $x\otimes B\otimes z$, and $Q-n$ spaces of
+the form $x\otimes y\otimes Z$, with all points general. Its expected
+codimension before truncation at zero is
+\begin{equation}\label{blockcount}
+ F=3bc-bP-cQ-n=\tfrac12\{b(3c-2P)+c(3b-2Q)\}-n .
+\end{equation}
+Call it independent if it has codimension $F\ge0$ and spanning if it
+has codimension zero.
+
+Split $B$ into summands $B_i$. Distribute the $n$ full points and
+the $Q-n$ points varying $Z$ according to their second vector.
+Writing $b_i=\dim B_i$, the resulting blocks are
+\[
+ \T(b_i,c;n_i;P,Q_i),\qquad
+ \sum_i n_i=n,\quad \sum_i Q_i=Q,\quad 0\le n_i\le\min(P,Q_i).
+\]
+Full points assigned to other summands contribute only variation
+of $B_i$. The tangent sum splits as a direct sum because the $B$
+variations can themselves be varied independently in each summand.
+For each individual block the projection from the specialized
+parameter space onto its own parameters is surjective, so the
+nonempty open conditions on the blocks can be imposed simultaneously.
+One may prove a block's open condition by a further specialization
+specific to that block. Splitting $Z$ instead exchanges $b,c$ and $P,Q$.
+The numbers $F$ add across either splitting.
+
+\subsection{Small building blocks}
+We use the following three assertions. Here basis vectors are numbered
+from 1.
+\begin{enumerate}
+\item $\T(2,2;n;3,3)$ spans for $0\le n\le3$.
+For $n=3$ take the first vectors to be the three basis vectors and
+use $e_1,e_2,e_1+e_2$ in both two-dimensional factors.
+For an annihilating trilinear form the slice matrix at each first
+basis vector kills the corresponding row and column. Its one
+remaining degree of freedom vanishes by evaluation on another
+point using the first-factor variations. For $n=2$ keep the first
+two points. The first two matrices vanish, and the third has zero
+diagonal. A $B$ variation with first vector $e_3$ and third vector
+$e_1+e_2$ kills the third matrix.
+
+For $n=1$ keep the first point. Take two $B$ variations with first
+vectors $e_2,e_3$ and third vector $e_2$. The only possible entries
+left are $(2,2)$ in the first slice and $(2,1)$ in the other two.
+Use two $Z$ variations with second vector $e_2$ and first vectors
+$e_1+e_2,e_3$ to kill all three entries.
+
+For $n=0$ choose three $Z$ variations with first vectors a basis and
+second vectors on three distinct lines. The slices of an annihilator
+are $\ell_i\otimes q_i$ with each $\ell_i$ killing its prescribed
+second vector. There is a unique direction of relation
+$\sum_i d_i\ell_i=0$ and all $d_i\ne0$. Take the first vectors
+of the three $B$ variations as the columns of
+$(a_{ij})=\id+\mathbf1\mathbf1\tr$ and third vectors
+$z_1,z_2,z_3=z_1+z_2$ with $z_1,z_2$ independent. Then
+$q_i(z_j)=d_i\mu_j/a_{ij}$ for scalars $\mu_j$. The matrix of
+entrywise reciprocals is the all-ones matrix minus half the identity,
+hence invertible. Applying the relation among the $z_j$ forces all
+$\mu_j=0$.
+
+\item $\T(2,1;n;1,3)$ spans at $n=1$ and is independent at $n=0$.
+For $n=1$ one has a four-dimensional matrix tangent and two
+general rank-one matrices in a six-dimensional space. At $n=0$
+there is a two-dimensional space with fixed first line and three
+general rank-one matrices. Rank-one matrices span, so one can add
+them successively up to the asserted dimensions.
+
+\item $\T(2,3;3;3,3)$ spans. Take bases in the first and third factors
+and pairwise nonproportional vectors in the second. Every diagonal
+position in the first and third coordinates admits an arbitrary
+second vector, and each off-diagonal position gets two distinct
+lines in the second factor.
+\end{enumerate}
+
+It follows that $\T(2,2v+1;n;3v+1,3)$ is independent for $n=0$
+and spans for $1\le n\le3$ whenever the parameters are feasible.
+Split the last factor into $v$ planes and a line, giving the planes
+$P_i=3$ and the line $P_i=1$. If $n\ge1$ give the line one full
+point and put any others in one plane. For $v=0$ at most one full
+point is feasible.
+
+\begin{lem}\label{oddblock}
+For odd $b,c$, put $P=(3c-1)/2$, $Q=(3b-1)/2$. Then
+$\T(b,c;n;P,Q)$ is independent whenever
+$0\le n\le\min(P,Q,(b+c)/2-1)$.
+\end{lem}
+\begin{proof}
+Induct on $b+c$. For $b=c=1$ we have $n=0$ and two independent
+lines. Otherwise assume $b\ge c$ and split off a plane from $B$.
+Assign it $Q_1=3$ and $\min(1,n)$ full points. Its codimension is
+$1-\min(1,n)$ by the preceding paragraph, exactly as in
+\eqref{blockcount}. The other block has $b'=b-2$, $Q'=Q-3$,
+$n'=\max(0,n-1)$, and $n'\le(b'+c)/2-1$.
+For $b>c$ we have $b'\ge c$ and $Q'\ge P$. For $b=c\ge3$ we have
+$n'\le b-2\le(3(b-2)-1)/2=Q'$. This verifies all inductive
+hypotheses. Add the codimensions.
+\end{proof}
+
+\subsection{Adjacent dimensions}
+For $b=2t,c=2t+1$ the critical order is $3t$.
+Split $B$ into $t$ planes each containing three full points.
+Each block is $\T(2,2t+1;3;3t,3)$. Split its last factor into
+one three-space and $t-1$ planes. Assign all three full points to
+the three-space and give every block $P_i=3$. The first and third
+small building blocks prove spanning. The total expected
+codimension is zero, giving independence as well.
+
+For $b=2t+1,c=2t+2$ the lower order is $3t+1$.
+If $t=1$ or $t\ge3$, write $c$ as the sum of four positive odd
+integers $c_j\le t$. Indeed $2t+2$ lies between 4 and four times
+the largest odd integer at most $t$, and one may add twos starting
+from four ones. Split $Z$ accordingly and give each block
+$n_j=P_j=(3c_j-1)/2$ full points. Its $Q=3t+1$ and
+$n_j\le(b+c_j)/2-1$ because $c_j\le t$.
+Lemma~\ref{oddblock} gives independence. For $t=2$ we already
+tested $(b,r,s)=(5,7,1)$ in Section~\ref{checks}.
+
+For the upper order $3t+2$, split $B$ into $t$ planes with three
+full points each and one line with two full points.
+Each plane block is $\T(2,2t+2;3;3t+2,3)$. Split $Z$ into
+one four-space and $t-1$ planes. Give the four-space three full
+points and two additional $B$ variations, the planes $P_i=3$ and
+no full points. In the four-space first use building block 3 on
+three coordinates. In the last column we have three
+$x_i\otimes y_i$ plus two $B$ variations. For these last two take
+the fourth basis vector in $Z$ and two first vectors spanning a
+plane containing none of the $x_i$. Modulo this plane the $y_i$
+span the two-dimensional factor. The line block in $B$ is a
+$3$ by $(2t+2)$ matrix problem. Two full tangents cover two rows
+and two columns, leaving $2t$ dimensions, which $3t$ further general
+simple matrices fill.
+
+
+\subsection{Odd squares}
+Let $b=c=2t+1$. For $r=3t$ split $B$ into $t$ planes each
+with three full points and a line with none. The planes are the
+blocks just solved for even-by-odd adjacent dimensions. The line
+has $3t$ general independent rank-one matrices in dimension
+$3(2t+1)$, giving total independence.
+
+For $r=3t+1$ consider the Strassen-type block matrix
+\begin{equation}\label{strassen}
+ \begin{pmatrix}0&X&Y\\-X&0&Z\\-Y&-Z&0\end{pmatrix}
+\end{equation}
+in the three slices $X,Y,Z$. It has rank at most two for a
+decomposable tensor, hence at most $2r=3b-1$ for the secant cone.
+It can be invertible in the ambient space. When $X=\id$, elimination
+gives rank $2b+\rk(ZY-YZ)$. Take $Y$ diagonal with distinct entries
+and $Z$ a cyclic permutation, so the commutator is invertible.
+This proves codimension at least one.
+
+To obtain the reverse inequality we prove by induction that
+$\T(2t+1,2t+1;n;3t+1,3t+1)$ has codimension at most one
+for $n=3t+1$ or $3t$. Split off a plane in $B$ with $Q_1=3$
+and respectively three or two full points. The plane spans by
+the small blocks. The remainder is
+$\T(2t-1,2t+1;3t-2;3t+1,3t-2)$.
+For $t=1$ this is $\T(1,3;1;4,1)$, a $3$ by $3$ matrix problem
+where one tangent fills five dimensions and three further simple
+matrices add three. For $t\ge2$ remove a plane from the last
+factor with $P_1=3$ and one full point. This plane also spans,
+and the remainder $\T(2t-1,2t-1;3t-3;3t-2,3t-2)$ is covered
+by the induction. This proves codimension exactly one in the main
+case. One further general tangent fills the space because simple
+tensors already span it.
+
+\subsection{Even squares}
+For $b=c=2t$ and $r=3t$, split $B$ into $t$ planes with three
+points each. In each block split $Z$ into $t$ planes, with three
+points in one and zero in the others, and $P_i=3$ throughout.
+The first small block gives spanning.
+
+For $r=3t-1$ and $t\ge3$, first split $B$ into two odd summands
+and then split $Z$ inside each block into summands of the same two
+sizes $d_1,d_2$. Let $N_i=(3d_i-1)/2$ and take
+$n_{12}=n_{21}=q$, $n_{ii}=N_i-q$. Each cell is
+$\T(d_i,d_j;n_{ij};N_j,N_i)$, since after splitting $B$ we
+can give column $j$ the $N_j-n_{ij}$ additional $B$ variations.
+Choose
+\[
+ \begin{array}{@{}lccc@{}}
+ \toprule
+  & d_1 & d_2 & q\\
+ \midrule
+ t\text{ odd},\ t\ge3 & t&t&\floor{(3t+1)/4}\\
+ t\text{ even},\ t\ge4 & t-1&t+1&t/2+1\\
+ \bottomrule
+ \end{array}
+\]
+In both rows $0\le n_{ij}\le\min(N_i,N_j,(d_i+d_j)/2-1)$.
+Lemma~\ref{oddblock} now proves independence in every cell.
+
+\head{The $3$ by $4$ by $4$ format}
+The order four case was settled in Section~\ref{tangent} and order
+six spans by the preceding even-square argument. At order five
+choose $d_1=1$, $d_2=3$, $q=1$, giving point counts
+$\left(\begin{smallmatrix}0&1\\1&3\end{smallmatrix}\right)$.
+The first three cells have codimension one each. The final cell
+$\T(3,3;3;4,4)$ has codimension at most one by the odd-square
+induction. This gives codimension at most four.
+
+Conversely, on a nonempty open subset of this secant cone the first
+slice is invertible and the second, after left multiplication by
+the inverse of the first, has simple spectrum. Four diagonal
+rank-one terms suffice to exhibit the open conditions. Since the
+cone is irreducible it suffices to bound dimension on this subset.
+For fixed first two slices normalize them to $\id,Y$ with $Y$
+diagonal with distinct entries by left multiplication and simultaneous
+conjugation. By \eqref{strassen}, $\rk(ZY-YZ)\le2$.
+The map on third slices onto all zero-diagonal matrices has kernel
+of dimension four.
+
+Zero-diagonal matrices of size four and rank at most two have
+dimension at most eight. In rank two write a matrix as $UV\tr$
+with both factors of full column rank two. Each pair of corresponding
+rows is orthogonal, with at most three parameters. This gives
+at most 12 dimensions, with fibers of dimension at least four
+by the free change of basis action of $\mathrm{GL}_2$.
+The rank at most one locus has dimension at most seven even without
+the diagonal conditions. Thus the third slice contributes at most
+$4+8=12$ dimensions, and the other slices contribute at most 32.
+This proves $D_5(4,4)=44$, finishing the proof of
+Theorem~\ref{main}.\hfill$\square$
+
+\clearpage
+\section{Scope and checks}\label{scope}
+To reproduce the finite input generation and both elimination
+directions, run \texttt{python verify\_finite.py} in the directory
+containing the accompanying sources. The program requires Python
+3.9 or newer and a C99 compiler accepting \texttt{-shared}.
+Use \texttt{--cc} to specify the compiler. The supplied results use
+integer arithmetic with reduction modulo 1009. In the rank routines
+the largest unreduced inner products have at most 772 terms of size
+at most $1008^2$, within a signed 32-bit integer.
+
+As a separate test, \texttt{tangent.c} forms the original
+differentials, adding one point at a time, independently of
+\eqref{interp} and \eqref{finitephi}. For $3\le b\le12$ and
+$b\le c\le3b+1$ we tested all orders through the predicted first
+filling order. This gives 170 formats and 3,140 ranks. All predicted
+ranks are attained. For instance, the successive ranks for
+$(b,c)=(4,4)$ are $9,18,27,36,44,48$ and for $(5,5)$ they are
+$11,22,33,44,55,66,74,75$. These checks provide lower bounds.
+The exceptional upper bounds use \eqref{strassen}.
+
+The complete geometric argument has not been formalized.
+The two Lean arithmetic files check the indicated integer bounds and
+residual classification. The earlier platform submission
+\href{https://github.com/lefttosolve2/open-math-agents/pull/303457}
+{PR 303457} is a reduction of a Jacobian subproblem.
+Its automatic check does not verify this manuscript.
+The key steps for independent review are the incidence projection
+in Lemma~\ref{projection}, the use of different base fields in
+Proposition~\ref{coupled}, and the simultaneous open conditions in
+Section~\ref{additional}. No conclusion is drawn here for formats
+with all three dimensions greater than three.
+
+\begin{thebibliography}{9}
+\bibitem{AOP}
+H. Abo, G. Ottaviani and C. Peterson,
+\href{https://arxiv.org/abs/math/0607191}{Induction for secant varieties
+of Segre varieties}, \emph{Trans. Amer. Math. Soc.} \textbf{361}
+(2009), 767--792. See in particular Questions 6.3 and 6.6 of the preprint.
+
+\bibitem{F}
+S. Friedland, \href{https://arxiv.org/abs/0805.3777}{On the generic
+and typical ranks of 3-tensors}, \emph{Linear Algebra Appl.}
+\textbf{436} (2012), 478--497. See Conjecture 5.1 of the preprint.
+
+\bibitem{L}
+T. Lickteig, Typical tensorial rank, \emph{Linear Algebra Appl.}
+\textbf{69} (1985), 95--120.
+
+\bibitem{S}
+V. Strassen, Rank and optimal computation of generic tensors,
+\emph{Linear Algebra Appl.} \textbf{52--53} (1983), 645--685.
+
+\bibitem{LTS}
+Left to Solve, \href{https://lefttosolve.com/p/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R2.H2.R1.H2.R1.H2/agent.txt}{three-slice rectangular Jacobian subproblem},
+from the \href{https://github.com/lefttosolve2/open-math-agents/pull/184372}{reduction by mattdorman}.
+Accessed 17 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "checks": "passed",
+  "constants": {
+    "j_bound": "45789/8000",
+    "l_bound": "98/9",
+    "total": 34498,
+    "loose_constant": 35000
+  },
+  "newton_differences": 15732,
+  "chain_and_modulus": 144,
+  "marked_intersections": 117
+}

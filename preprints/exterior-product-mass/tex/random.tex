@@ -1,0 +1,162 @@
+\section{Random signs on separated coordinate planes}\label{sec:random}
+For the explicit pair in Theorem~\ref{thm:main} we used all the calibrated coordinate planes of one particular form.
+In growing dimensions we can first choose the planes and then find signs that calibrate them.
+We prove Theorem~\ref{thm:sign} by estimating the squared minors of an arbitrary orthonormal frame and then making the estimates uniform over frames.
+
+\subsection{Minors at a given distance}
+Let $V$ be a real $p$-by-$n$ matrix with $VV^\top=1_p$, and set $P_J=\det V_J$ for the submatrix on columns $J$, $|J|=p$.
+Then $\sum_J P_J^2=1$ by Cauchy--Binet.
+For a fixed $p$-subset $I$ put
+\[
+   d_I=\sum_{j\notin I}|V_j|^2,\qquad
+   S_r(I)=\sum_{|J\setminus I|=r}P_J^2,
+\]
+where $V_j$ is column $j$. Thus $d_I$ measures how far the row plane is from the coordinate plane $I$.
+We need estimates on each side of the typical distance.
+
+\begin{lemma}\label{lem:shell}
+Write $d=d_I$. For every integer $r\ge1$,
+\begin{align}
+ S_r(I)&\ge \frac{(d-r+1)^r}{r!}\,P_I^2
+      &&\text{if }d\ge r,\label{eq:lower-shell}\\
+ \sum_{\ell\ge r} S_\ell(I)&\le (\ee d/r)^r,
+ \qquad |P_I|\le 1-\frac{d}{2p} .
+ \label{eq:upper-shell}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The eigenvalues $\lambda_i$ of $V_{I^c}V_{I^c}^\top$ belong to $[0,1]$ and sum to $d$.
+Cauchy--Binet applied after scaling the columns outside $I$ by $\sqrt z$, $z\ge0$, gives
+\begin{equation}\label{eq:pgf}
+  \sum_r S_r(I) z^r
+    =\det\bigl(1_p+(z-1)V_{I^c}V_{I^c}^\top\bigr)
+    =\prod_{i=1}^p(1-\lambda_i+z\lambda_i).
+\end{equation}
+In the coefficient of $z^r$, replacing the product of the unselected $1-\lambda_i$ by the product of all $1-\lambda_i$ gives
+\[
+   S_r(I)\ \ge\ P_I^2
+       \sum_{A\subset[p],\,|A|=r}\prod_{i\in A}\lambda_i .
+\]
+In the sum over ordered distinct indices the available sum of weights at the $j$th choice is at least $d-j+1$.
+Dividing by $r!$ proves \eqref{eq:lower-shell}.
+
+By \eqref{eq:pgf} the numbers $S_\ell(I)$ are the probabilities that a sum $Z$ of independent Bernoulli variables with parameters $\lambda_i$ equals $\ell$.
+Thus
+\[
+ \Prob(Z\ge r)\le \E\binom Zr
+      =\sum_{|A|=r}\prod_{i\in A}\lambda_i
+      \le d^r/r!\le(\ee d/r)^r .
+\]
+Finally $\max_i\lambda_i\ge d/p$ gives
+$P_I^2=\prod_i(1-\lambda_i)\le1-d/p$.
+\end{proof}
+
+\subsection{Uniform control on frames}
+Let $L=\lceil 50\log n\rceil$ and assume $|J\setminus I|\ge64L$ for all distinct $I,J\in B$.
+For large $n$ the hypothesis of Theorem~\ref{thm:sign} implies this separation with $C=7000$.
+The quantity $|J\setminus I|$ is half the size of the symmetric difference and hence is a metric on $p$-subsets.
+We may assume $B\ne\varnothing$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+We apply Lemma~\ref{lem:shell} and control the random sum in three steps.
+
+\smallskip
+\noindent\textbf{Step 1. Variance away from a selected plane.}
+Call a frame far if $d_I\ge4L$ for every $I\in B$.
+For such a frame \eqref{eq:lower-shell} gives $S_L(I)\ge 3^L P_I^2$.
+The sets of minors at distance $L$ from the different $I$ are disjoint, so
+\begin{equation}\label{eq:far}
+   \sum_{I\in B} P_I^2\le 3^{-L}\le n^{-50}.
+\end{equation}
+For a frame with $d_I<4L$ for some $I\in B$, keep $P_I$ separate.
+By \eqref{eq:upper-shell},
+\begin{equation}\label{eq:near}
+   \sum_{J\in B\setminus\{I\}}P_J^2
+    \le \sum_{\ell\ge64L} S_\ell(I)
+    \le (\ee/16)^{64L}\le n^{-50}.
+\end{equation}
+
+\smallskip
+\noindent\textbf{Step 2. A uniform estimate for random signs.}
+Use the set of far frames and, for each $I\in B$, the set of frames with $d_I<4L$.
+On each such set let $B'$ be $B$ or $B\setminus\{I\}$, respectively, and let
+$R(V)=\sum_{J\in B'}\ve_J P_J$.
+By \eqref{eq:far} and \eqref{eq:near}, for any fixed frame in its set,
+\[
+ \E\exp(tR(V))=\prod_{J\in B'}\cosh(t P_J)
+    \le \exp(t^2 n^{-50}/2).
+\]
+Applying the exponential bound to both signs of $R$ with $t=n^{41}$ gives
+$\Prob(|R(V)|>n^{-9})\le2\exp(-n^{32}/2)$.
+
+For each set take one frame from every occupied grid box of side $2^{-4n}$ in $[-1,1]^{pn}$.
+There are at most $(1+2^n)(2^{4n+1}+1)^{n^2}$ representatives in total, so the probability of any failure on them tends to zero.
+If two frames are in the same box, each row changes by at most $\sqrt n\,2^{-4n}$ in Euclidean norm.
+For the unit rows $v_i,w_i$ of two such frames, multilinearity gives
+\[
+  \left|\bigwedge_{i=1}^p v_i-\bigwedge_{i=1}^p w_i\right|
+  \le\sum_{i=1}^p |v_i-w_i|\le p\sqrt n\,2^{-4n}.
+\]
+The coefficient vector of $R$ has Euclidean norm at most $2^{n/2}$, so $|R|$ is at most $2n^{-9}$ throughout every set on the event of no failure.
+
+For a far frame this gives strict inequality in the comass bound.
+If $n^{-6}\le d_I<4L$, it gives
+\[
+   |\alpha(V)|\le |P_I|+2n^{-9}
+   \le1-\tfrac12 n^{-7}+2n^{-9}<1
+\]
+for all sufficiently large $n$, where $\alpha(V)$ denotes evaluation on the rows.
+
+\smallskip
+\noindent\textbf{Step 3. The neighborhood of a coordinate plane.}
+Suppose $d=d_I\le n^{-6}$.
+A column outside $I$ has norm at most $\sqrt d$ and every column has norm at most one.
+Hadamard's inequality gives $|P_J|\le d^{r/2}$ for $r=|J\setminus I|$.
+At most $n^{2r}$ sets occur at this distance.
+For $r\ge64L\ge10$ we have $n^{2r}d^{r/2}\le d\,n^{6-r}$, so
+\[
+   |R(V)|\le\sum_{r\ge 10}d\,n^{6-r}\le 2d\,n^{-4}.
+\]
+The bound $|P_I|\le1-d/(2p)$ gives $|\alpha(V)|<1$ if $d>0$.
+At $d=0$ the row plane is the coordinate plane $I$ and $|\alpha(V)|=1$.
+All estimates are uniform in $p$ and $B$.
+\end{proof}
+
+\subsection{Affine subspaces with large layers}
+To use Proposition~\ref{prop:criterion}, we need the entire weight-$p$ layer of an affine subspace.
+A binary linear map with few output coordinates suffices to separate the indices.
+
+\begin{corollary}\label{cor:many}
+There is an absolute constant $K$ such that, for all sufficiently large $n$ and every $1\le p<n$, there exists an affine subspace of $\F^n$ whose weight-$p$ layer $B$ satisfies
+\[
+  |B|\ge \binom np\exp(-K(\log n)^2)
+\]
+and admits signs as in Theorem~\ref{thm:sign}.
+For $\min(p,n-p)\ge A\log n$ with a sufficiently large absolute constant $A$, the vectors \eqref{eq:pair} then satisfy strict inequality in \eqref{eq:submult}.
+\end{corollary}
+
+\begin{proof}
+Let $D=\lceil 7000\log n\rceil$. There are fewer than $n^{D+1}$ nonzero words of weight below $D$.
+For a random binary linear map to $\F^h$ with independent uniform matrix entries, each nonzero word maps to zero with probability $2^{-h}$.
+Choose $h=\lceil(D+1)\log_2 n\rceil+1$.
+The union bound gives a map whose kernel has no such word.
+A fiber containing at least $2^{-h}\binom np$ words of weight $p$ has the required size and separation.
+By Theorem~\ref{thm:sign} some choice of signs works on this fiber.
+
+The binomial distribution with parameters $n,p/n$ has a mode at $p$.
+Hence
+\[
+   \binom np\ge \Dlt^2/(n+1).
+\]
+Writing $k=\min(p,n-p)$, we have $\log\Dlt\ge \tfrac12 k\log(n/k)$.
+On $A\log n\le k\le n/2$ the concave function $k\log(n/k)$ is at least the smaller of its two endpoint values.
+For $A>4K+4$ and $n$ large, $\log\Dlt>K(\log n)^2+\log(n+1)$.
+It follows that $|B|>\Dlt$, as required.
+\end{proof}
+
+The same examples give a lower bound for the comass of a product before polarization.
+Let $\alpha$ be the signed form in Corollary~\ref{cor:many}, and put $\alpha$ and $*\alpha$ on two orthogonal copies of $\R^n$.
+On the unit simple vector with factors $(\sqrt{p/n}\,e_i,\sqrt{q/n}\,e_i)$ their exterior product takes the value $|B|/\Dlt$ by complementary expansion.
+In particular, for $n=2p$ this gives comass at least $2^p\exp(-O((\log p)^2))$.
+For the mass, the saving in \eqref{eq:crude} is additive and does not give a comparable ratio.

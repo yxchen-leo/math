@@ -1,0 +1,274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,44,68}
+\definecolor{link}{RGB}{0,94,108}
+\usepackage[unicode,colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={A non-Baire space of vector fields with locally uniformly
+bounded trajectories},
+pdfsubject={A negative answer to MathOverflow 162776}}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\title[Vector fields with locally bounded trajectories]{A non-Baire space of
+vector fields with\\ locally uniformly bounded trajectories}
+\date{Manuscript for independent review, 20 December 2026}
+\begin{abstract}
+Consider the space of $C^r$ vector fields on $\mathbb R^3$ for
+which the forward orbits of each compact set are uniformly bounded.
+For every finite integer $r\ge2$ this space fails to be Baire in
+the relative strong Whitney topology. In a nonempty open set of
+such fields there is a fixed compact ball from which arbitrarily
+long finite excursions occur densely. The construction uses
+pairs of saddle returns. A small translation forces a crossing
+between the two families of arcs, even when their rates of
+contraction vary independently.
+\end{abstract}
+\maketitle
+\section{The question and the result}
+MathOverflow question 162776 \cite{mo} asks whether imposing
+locally uniform boundedness of forward trajectories on a space of
+vector fields preserves the Baire property. The following negative
+answer also addresses the finite-order Euclidean formulation
+\cite{lts}. Throughout, $r$ is a finite integer at least two.
+We leave $r=1$ open.
+
+Write $\mathcal B_r$ for the $C^r$ fields on $\mathbb R^3$ whose forward
+solutions are global and uniformly bounded over all times and each compact set
+of starting points, with the relative strong Whitney topology. Finite
+intersections of strict pointwise bounds on derivatives through order $r$, with
+continuous positive tolerances, give the topology used here. The
+finite-dimensional choices of derivative norms are equivalent. Local uniqueness
+identifies the trajectories in the platform statement with the ordinary forward
+flow.
+
+\begin{theorem}
+There is a nonempty relatively open set $\mathcal U\subset\mathcal B_r$ and a
+fixed compact ball $K$ such that for every $R>0$ the fields admitting a forward
+trajectory from $K$ to outside the closed ball of radius $R$ are dense in
+$\mathcal U$. In particular $\mathcal B_r$ is not Baire.
+\end{theorem}
+
+Indeed, escape beyond $R$ at a finite time is relatively open by continuous
+dependence on a compact trajectory segment. For positive integer $R$ these open
+sets have empty intersection in $\mathcal U$ by the very definition of
+$\mathcal B_r$. An open subspace of a Baire space is Baire.
+
+A useful observation is that \emph{every compactly supported change of a field
+in $\mathcal B_r$ stays in $\mathcal B_r$}, provided the resulting field is
+$C^r$. If the change is supported in a compact set $L$, a point of a new
+forward trajectory starting in a compact $H$ is either in $L$ or on an old
+forward trajectory from $H\cup L$. Use the last visit to $L$ up to the time in
+question, or the initial point if there was no visit. This gives a uniform
+bound on the maximal forward intervals. The ODE continuation theorem then gives
+forward completeness.
+
+We construct one smooth field as an infinite chain of sections. Two families of
+narrow strips are disjoint at each link of the reference field. At a nearby
+field a small displacement of the two limiting curves forces an actual crossing
+between selected members of the families. The number of returns needed can be
+arbitrarily large. Only finitely many links have to be changed for any
+prescribed escape distance.
+
+\section{A crossing estimate}
+
+Fix
+\[
+\lambda=1/4,\qquad e=10^{-4},\qquad I=[0.24999,0.25001].
+\]
+The notation $u\sim v$ below means $(1-e)v\le u\le(1+e)v$ for $v>0$.
+
+Consider continuous graphs on $-1\le Y\le 1$ of the two forms
+\[
+\alpha(Y)+A_n(Y),\qquad \beta(Y)+B_m(Y),\qquad n,m\ge N .
+\]
+Assume for some $a,b\in I$ that the endpoint heights above their respective
+limits satisfy
+\[
+ A_n(-1)\sim a^n,\quad A_n(1)\sim a^n,\quad
+ B_m(-1)\sim b^m,\quad B_m(1)\sim\lambda b^m .
+\]
+\begin{lemma}\label{lem:cross}
+If the two endpoint values of $\delta=\beta-\alpha$ are nonzero and
+sufficiently small in absolute value (uniformly for fixed $N$), there are
+$n,m\ge N$ for which the difference between the graphs has strictly opposite
+signs at the endpoints.
+\end{lemma}
+\begin{proof}
+Opposite signs of $\delta$ suffice immediately by taking both indices large.
+For two positive values we allow the two estimates on $B_m$ to have a common
+extra factor $c=1$ or $4$. Denote the endpoints in order by $0,1$ as subscripts
+only. Suppose there is no strict sign change. Choose the largest $n$ such that
+$\delta_0\le 0.05 a^n$. Thus
+\[
+ 0.012 < \delta_0/a^n \le 0.05 .
+\]
+Comparing $A_{n+2}$ with $B_m$ for $m$ tending to infinity gives
+$\delta_1/a^n\le (1+e)a^2<0.063$, since at the first endpoint $(1-e)a^2>0.05$.
+Choose the largest $m$ with $c b^m/a^n\ge 0.995$. We may assume $n,m\ge N+4$ by
+taking the threshold for $\delta_0$ small, since the bases lie in the fixed
+compact interval $I$. Write $s=c b^m/a^n$, so $0.995\le s<3.981$.
+
+If $s\le 3.6$, the first endpoint of $A_n-B_m-\delta$, divided by $a^n$, is at
+most $1+e-0.995(1-e)-0.012<0$. The second is at least $1-e-0.9(1+e)-0.063>0$.
+If $s>3.6$, replace $n,m$ by $n-4,m-4$. The new ratio is
+$s(a/b)^4\in(3.59,3.983)$, and the second normalized displacement is at most
+$0.063a^4<0.00025$. The first sign is negative and the second is positive
+because
+\[
+ 1-e-\lambda\cdot 3.983(1+e)-0.00025>0 .
+\]
+This is the desired contradiction. For two negative values exchange the two
+families and reverse the endpoints. Divide all differences at the new first
+endpoint by $\lambda$, leaving the new second endpoint unchanged. The positive
+case applies with the two bases interchanged and $c=4$. \end{proof}
+
+\section{Sections and maps of the reference field}
+
+For $i\ge 0$ take planar sections $P_i,A_i,B_i$ in this order along a chain,
+with $P_{i+1}$ following $B_i$. The use of letters for sections is separate
+from the height sequences in Section 2. Use open square coordinates $(-3,3)^2$
+denoted by $(x,y)$ at each section. Each section has a return to itself. At
+$P_i,A_i$ this is the map
+\[
+ D(x,y)=(\lambda x,4y),\qquad |x|<2,\quad |y|<1/2.
+\]
+At $B_i$ the forward return is $D^{-1}$ on the image rectangle of $D$. Thus $D$
+describes the backward return at $B_i$.
+
+Choose $\sigma=10^{-8}$ and $\tau=10^{-6}$. Take a smooth function $q(Y)$ with
+values in $[\lambda(1+\tau),1-\tau]$, constant $1-\tau$ for $Y\le -1$ and
+constant $\lambda(1+\tau)$ for $Y\ge1$. For instance interpolate by a smooth
+monotone cutoff. The other forward transitions, written with the coordinates of
+the source on the right, are as follows.
+
+\begin{itemize}
+\item From $P_i$ to $A_i$ use $(1+x,y-1)$ for $|x|<\sigma$, $|y-1|<1/100$.
+\item From $A_i$ to $B_i$ put $Y=20(y-1)$ and use $(x/q(Y),y)$ for $|Y|<1.2$,
+$|x|<0.1q(Y)$. Use an intermediate section $T_i$ with coordinates $(X,Y)$, so
+the first part sends $(x,y)$ to $(x,20(y-1))$ and the \emph{backward} part from
+$B_i$ sends $(x,y)$ to $(q(20(y-1))x,20(y-1))$. Both images are the same open
+window.
+\item From $B_i$ to $P_{i+1}$ use $(1+y,1-x)$ for $|x-1|<\sigma$, $|y|<1/100$.
+\end{itemize}
+
+At each section, outgoing windows have disjoint closures and incoming windows
+have disjoint closures, checked separately for the two directions. All maps
+preserve planar orientation. Figure~\ref{fig:chain} illustrates a link. The
+following realization specifies what happens outside the indicated windows.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.99\linewidth]{sections.pdf}
+\caption{One link of the chain. The top arrows are forward passages.
+The lower arrows show how to compare the two families of arcs on
+the same middle section.}
+\label{fig:chain}
+\end{figure}
+
+\subsection{Smooth realization in three dimensions}
+
+Use disjoint vertical boxes with the indicated square as middle section and
+vertical coordinate $-1\le z\le1$. Place them at horizontal positions $20j$ for
+successive boxes $j=0,1,\ldots$. Each arrow, including a return, goes by a tube
+from its window on the top face of the source to its image on the bottom face
+of the target. The projections of the source and target windows to the
+respective middle squares use their displayed coordinates.
+
+Here are details justifying this realization.
+
+\begin{enumerate}
+\item Use straight vertical collars at each attachment, disjoint on the same
+face. Just beyond a collar shrink each window by positive homotheties about its
+central point to a very small cross section. These shrinkages fit in disjoint
+rectangular neighborhoods, since even the bounding rectangles of the windows on
+the same face have disjoint closures. Use the reverse operation at the other
+end. Connect the resulting centers by disjoint smooth regular arcs in the
+exterior, with the prescribed straight ends. A loop can be routed in a
+neighborhood of the corresponding box and a joining arc in the slab between
+neighboring boxes, allowing a small margin at both ends. These exteriors are
+path connected around the boxes. Polygonal paths with the given short ends can
+be put in general position by moving interior vertices in three dimensions (two
+curves have total dimension two), then rounded away from the ends. This also
+avoids the other attachment collars by first reserving short straight
+extensions and routing beyond them. Only finitely many arcs meet any bounded
+region. Equivalently choose repeating routes, avoiding intersections with the
+neighboring translates by the same finite general-position choice.
+\item A small normal tube of each arc has an oriented frame agreeing with the
+prescribed horizontal coordinates at the two vertical ends. Rotate the frame
+along the interval to match the end frames. In this product tube transport the
+initial coordinates to the terminal ones by a smooth path of embeddings
+constant near the ends. The affine maps above are translations with a rotation
+or positive diagonal scaling after centering. For the remaining map interpolate
+its multiplier $1/q(20(y-1))$ linearly from $1$ while keeping $y$ fixed, which
+stays injective with positive Jacobian. These paths have uniformly bounded
+images on each closed source window. Scaling sufficiently small therefore fits
+them inside the normal tube. The first and second parts of this last tube can
+be separated by a straight part where the coordinates are exactly the labels
+$(X,Y)$ above. There is room for an open flow box over every compact subwindow
+of $T_i$. Thus the whole connecting tube can be parametrized by source labels
+and a longitudinal coordinate, with the stated endpoint maps and with product
+collars of unit vertical speed before time change.
+\item In these parameters take longitudinal flow with speed a smooth positive
+function of the label in its open window, flat and zero outside. For a
+rectangle one can use products of smooth one-variable bumps positive throughout
+the intervals. Pull these back by the smooth rectangle coordinates for the
+variable-width window. All the coordinate embeddings above extend across the
+closed windows, so this field extends smoothly by zero along the sides. On the
+receiving end its vertical speed is the same function composed with the inverse
+map. On the bottom and top faces of each box let $c_-,c_+$ be the sums of the
+prescribed speeds, extended by zero. Inside the box use only vertical flow,
+with speed
+\[
+ \chi_-(z)c_-(x,y)+\chi_+(z)c_+(x,y)+\rho(z)\theta(x,y).
+\]
+Here $\chi_\pm$ are nonnegative, one near their respective ends and zero near
+the opposite ends, $\rho$ is positive on $(-1,1)$ and flat and zero at and
+outside its ends, and $\theta$ is such a bump for the open square. The jets
+agree on the faces, including at the window boundaries, and the field is zero
+elsewhere.
+\end{enumerate}
+
+The result is smooth by local finiteness. On the open windows all passages take
+finite time for each point, with smooth time and map on compact subwindows. All
+other attempts to leave a box stop asymptotically at a zero of the field, since
+horizontal coordinates stay fixed inside and uniqueness forbids reaching a zero
+in finite time. A point starting inside a tube can only move to its designated
+box. There are no additional routes between boxes.
+
+\subsection{Boundedness of the reference flow}
+
+An orbit entering $A_i$ from $P_i$ has $1-\sigma<x<1+\sigma$. After $n$ returns
+and passage to $T_i$ its first coordinate belongs to
+$\lambda^n(1-\sigma,1+\sigma)$. An orbit proceeding through $B_i$ to $P_{i+1}$
+must, by tracing back its $m$ returns, have $X$ in
+$q(Y)\lambda^m(1-\sigma,1+\sigma)$. These intervals, illustrated by their
+center curves in Figure~\ref{fig:crossing}, never meet since
+\[
+ \lambda<q(Y)\frac{1-\sigma}{1+\sigma}
+ \le q(Y)\frac{1+\sigma}{1-\sigma}<1 .
+\]
+Indeed their intersection would place the integral power $\lambda^{n-m}$
+strictly between $\lambda$ and $1$. Thus no forward trajectory from $P_i$ to
+$P_{i+1}$ is possible. Any compact set meets only finitely many boxes and
+tubes, and a trajectory starting there can proceed past at most one more $P$
+section. All such forward trajectories stay in a fixed bounded set.
+Continuation gives existence for all positive times, proving membership in
+$\mathcal B_r$.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=.98\linewidth]{crossings.pdf}
+\caption{One normalized pair for $a=b=\lambda$, $n=m$.
+The solid incoming graph has height one. The dashed curve has
+height $q(Y)$ at left and $q(Y)+0.04$ at right. The gap of
+$10^{-6}$ at $Y=-1$ on the left is below printing resolution.
+The crossing argument also allows unequal rates and nonconstant
+displacement.}
+\label{fig:crossing}
+\end{figure}
+
+\input{middle}

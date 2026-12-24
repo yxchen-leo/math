@@ -1,0 +1,173 @@
+\section{Computing the two lower weights}\label{sec:operators}
+We give the operator calculation, including the normalization of its
+currents. The Hall inner product makes the Schur functions orthonormal.
+Multiplication by $p_i$ and $i\partial_{p_i}$ are adjoints, as follows
+from the Cauchy identity. We use the ordinary Littlewood identity
+\cite[I.5, Example 4]{Mac}
+\[
+ G=\sum_\nu s_\nu=
+ \prod_a(1-x_a)^{-1}\prod_{a<b}(1-x_ax_b)^{-1}
+ =\exp\left(\sum_{i\ {\rm odd}}\frac{p_i}{i}
+                       +\sum_{i\ge1}\frac{p_i^2}{2i}\right).
+\]
+Here $p_i=\sum_a x_a^i$. Since zero lowering in~\eqref{eq:fact}
+gives $s_\nu$, taking the logarithm proves~\eqref{eq:top}.
+
+\subsection{One-particle moves}
+Represent $s_\nu$ by the decreasing occupied integers $m=\nu_i-i$,
+including the infinite tail $-i$. Moving one occupied integer to an
+occupied destination gives zero. Otherwise insert it in order, with
+a minus sign for each crossing. These are just the signs in an
+alternating determinant. In the polynomial continuation to $N=0$ in
+Section~\ref{sec:invariant}, the coefficients of drops by one and two
+from $m$ are respectively
+\[
+ a(m)=-m^2/2,\qquad b(m)=(3m^4-4m^3+m)/24.
+\]
+In fact the formal sum of the shifts is $-m^2/2$ and their sum of
+squares is $m(4m^2-1)/12$. Let $L_1$ sum moves $m\to m-1$ weighted
+by $a(m)$. Let $L_2$ sum moves $m\to m-2$ weighted by
+\[
+ b(m)-\tfrac12a(m)a(m-1)=\frac{m(m-1)(2m-1)}{24}.
+\]
+Writing $w$ for a formal variable recording the drop, the transformation
+from ordinary to shifted Schur functions through drop two is
+\[
+  1+wL_1+w^2(\tfrac12 L_1^2+L_2)+O(w^3).
+\]
+To verify this, on a single column take the logarithm of the triangular
+matrix of lowerings through order two. Its two coefficients are exactly
+the indicated moves. The exterior power of an exponential is the
+exponential of the sum of its infinitesimal actions on the columns,
+as follows by differentiating the tensor product. This argument may be
+made on a finite tail long enough to contain every affected position.
+For total drop at most two, the frozen tail causes no extra terms.
+
+The logarithm after applying the transformation to $G$ now gives
+\begin{equation}\label{eq:D}
+ D_1=G^{-1}L_1G,\qquad
+ D_2=G^{-1}L_2G+
+       \tfrac12\left(G^{-1}L_1^2G-(G^{-1}L_1G)^2\right).
+\end{equation}
+Here $L_iG$ denotes application to the series. Weight plus drop is
+the original size in~\eqref{eq:B}, and is additive under multiplication.
+Thus inserting $w$ before taking the logarithm precisely groups the
+terms defining $D_e$.
+
+\subsection{Currents}
+Put $\alpha_{-i}=p_i$, $\alpha_i=i\partial_{p_i}$ for $i>0$,
+$\sige(z)=e^{z/2}-e^{-z/2}$, and
+\[
+ A(u)=\sum_{i>0}(\alpha_{-i}u^{-i}+\alpha_i u^i),\qquad
+ A_3(u)=\sum_{i>0}i^2(\alpha_{-i}u^{-i}+\alpha_i u^i).
+\]
+Colons place all derivatives to the right without commuting terms
+being added. Let $\E_q(z)$ sum the moves $m\to m-q$ weighted by
+$e^{z(m-(q-1)/2)}$, for $q\ne0$. For $q=0$ use the sum of the occupied
+diagonal weights minus the sum on the empty diagram, plus
+$1/\sige(z)$. The following standard current formula, in conventions
+as in \cite[Section 2]{OP}, will be convenient.
+\begin{equation}\label{eq:E}
+ \E_q(z)=\frac{[u^q]}{\sige(z)}
+ \NO{\exp\left(\sum_{i\ge1}
+       \frac{\sige(iz)}{i}(\alpha_{-i}u^{-i}+\alpha_i u^i)\right)}.
+\end{equation}
+
+For completeness, multiplication by $p_i$ moves one exponent up by
+$i$ by expanding an alternant. Its adjoint moves one down by $i$.
+Composition of two move sums in a commutator cancels all different-column
+terms, leaving the one-column commutator. Taking differences of the
+exponential weights gives, for $i>0$,
+\[
+ [\E_q(z),\alpha_{-i}]=\sige(iz)\E_{q-i}(z),\qquad
+ [\alpha_i,\E_q(z)]=\sige(iz)\E_{q+i}(z).
+\]
+For total shift zero, use the vacuum-subtracted diagonal for the
+nonconstant part. The constant is the empty-to-empty entry, given by
+the $i$ allowed moves out of the negative tail,
+$\sum_{m=-i}^{-1}e^{z(m+(i+1)/2)}=\sige(iz)/\sige(z)$. Equivalently one
+can take finite matrices and subtract the same diagonal commutator on
+the empty diagram before passing to the tail limit. Both commutators
+also hold for the right side of~\eqref{eq:E} by differentiation and
+$[\alpha_i,\alpha_{-j}]=i\ind_{\{i=j\}}$. The empty-to-empty entries
+are equal on both sides. Moving the multipliers and their adjoints
+past the current determines all its matrix elements between power-sum
+monomials, proving the formula.
+
+Extracting coefficients of $z$ gives
+\begin{equation}\label{eq:L}
+ L_1=-\frac16[u]\NO{A^3},\qquad
+ L_2=\frac1{48}[u^2]\NO{A^4+A A_3-A^2}.
+\end{equation}
+Indeed $L_1=-[z^2]\E_1(z)$ and the linear correction
+$[u](A_3-A)/24$ vanishes. For $L_2$ the amplitude is
+$((m-1/2)^3-(m-1/2)/4)/12$, so we take
+$\tfrac12[z^3]\E_2(z)-\tfrac1{48}[z]\E_2(z)$.
+
+\subsection{Evaluating on the Littlewood series}
+Set
+\[
+ U_i(u)=u^i+u^{-i},\qquad B(u)=\frac{u}{1-u^2},\quad
+ C(u)=\sum_{i\ge1}i u^{2i}=B(u)^2,\quad
+ X_u=B(u)+\sum_{i\ge1}p_i U_i(u).
+\]
+Here $B(u)$ is a scalar auxiliary series, distinct from $B_\lambda$.
+Use $C_u=C(u)$ and
+\[
+ X_{3,u}=\sum_{\substack{i\ge1\\i\ {\rm odd}}}i^2u^i+
+             \sum_{i\ge1}i^2p_i U_i(u),\qquad
+ T=T(u,v)=\sum_{i\ge1} i u^i U_i(v).
+\]
+Applying the normally ordered exponential of $aA(u)$ to $G$ and
+dividing by $G$ gives $\exp(aX_u+a^2C_u/2)$. This follows by translating
+$p_i$ by $aiu^i$ in the explicit exponential for $G$. For two
+normally ordered exponentials, first $bA(v)$ acting on $G$, then
+$aA(u)$ acting on the result, there is the extra factor
+$\exp(abT)$ from translating $X_v$. Thus~\eqref{eq:D} becomes
+\begin{align}
+ D_1&=-\tfrac16[u]\big(X_u^3+3C_uX_u\big),\label{eq:Gauss}\\
+ D_2&\equiv\tfrac1{48}[u^2]\big(
+ X_u^4+6C_uX_u^2+X_uX_{3,u}-X_u^2\big)\nonumber\\
+ &\quad+\tfrac1{72}[uv]\big(
+ 9T(X_u^2+C_u)(X_v^2+C_v)+18T^2X_uX_v+6T^3\big)
+ \pmod{\text{constant in the }p_i}.\label{eq:Gauss2}
+\end{align}
+The mixed expression is obtained by differentiating three times in
+each parameter and removing the terms without a cross pairing. All
+these coefficient extractions are finite for fixed monomial. In the
+two-variable expression, first the $u$ degree bounds the indices in
+$T$, and then the $v$ degree bounds the remaining terms.
+
+\subsection{Extraction}
+For $D_1$ the desired coefficients in the order of~\eqref{eq:d1} are
+\[
+ -[u]B U_r U_s=-2,\quad
+ -[u]B^2U_{k-1}=-k/2,\quad
+ -[u]U_1 U_r U_s=-\delta.
+\]
+For $D_2$ put $g=s-r$. The three contributions to $[p_rp_s]$ from
+the first line of~\eqref{eq:Gauss2}, the $9T$ term and the $18T^2$
+term, respectively, are
+\begin{align*}
+ M_0&=(s+2)/2+\delta(r^2+s^2-2)/48,\\
+ 4M_1&=(1+r+s)(2+r+s)+(1+g)(2+g)\\
+      &\qquad{}+r(r+2)+s(s+2)+2r,\\
+ 4M_2&=(s+1)^2-r^2-1+\delta\binom{r+2}{3}.
+\end{align*}
+Here are details to make the near-diagonal terms explicit.
+For $M_0$ use $[u^2]B^2 U_r U_s=s+2$ and
+$[u^2]U_r U_s=\delta$. For $M_1$, putting both variables on the left
+leaves the two indices $i=1+r+s,1+g$ in $T$, with
+$[v]B(v)^2 U_i(v)=(i+1)/2$. Putting both on the right gives zero.
+Putting $p_r$ on the left and $p_s$ on the right uses the even indices
+$2\le i\le r$, each contributing
+$i[v]B(v)U_s(v)U_i(v)=i(2+\ind_{\{i=s\}})$ to $4M_1$. Exchange $r,s$
+for the other placement.
+
+Finally the ordered indices $i,j$ in $T^2$ must sum to $1+r$ or $1+s$.
+For sum $1+r$ the only possibility on the right is $s-i-j=1$, giving
+$\delta\sum_{i=1}^r i(1+r-i)$. For sum $1+s$ the right side requires
+$|i-j|=r-1$ or $r+1$. Summing the products $ij$ gives
+$\big(2(s+1)^2-(r-1)^2-(r+1)^2\big)/2$. Adding the three contributions
+and using $s=r+2$ in the terms with $\delta$ gives~\eqref{eq:M}.
+This proves Lemma~\ref{lem:coeff}.

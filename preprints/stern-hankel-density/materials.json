@@ -1,0 +1,26 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Stern 移位 Hankel 行列式的非零密度",
+      "bytes": 1326,
+      "sha256": "2e5171842efaf18864ed48a90de17ae418cc336f42360bd5417c71898ee5dc82"
+    },
+    {
+      "file": "02.md",
+      "title": "Stern 移位 Hankel 行列式的前三层判别与非零密度",
+      "bytes": 15468,
+      "sha256": "26c0de507f3588302e50c6649323d01210b1870ef657ab7d391c1efdd5db05e0"
+    }
+  ],
+  "index": "ed136601f05b7744fe4491960fc61f525406796b809c4c11265515797c73b442",
+  "computation": {
+    "files": {
+      "checks/crosscheck.py": "1f675be0f8635068a42117cb1d28c74ee619f59fa39d04d4669d5173f7559347",
+      "checks/machine.py": "7fa1274581fe3d981b5816ee5ccf9fc77503336381d6bfd80bd6d9f68fa798c2",
+      "checks/transitions.json": "3845e140bf6d6c5ed03b5de93627a694353b46f4a8fdd754f920c7e7d3cf4c7b"
+    },
+    "packed": {}
+  },
+  "guide": "c75812f2eaed9ef0300790f7e7170981c5e12b3a2539a0526a4266df697d323f"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "gillibert-tree-divisibility",
+  "title": "An edge involution for spanning-tree divisibility",
+  "short_title": "An edge involution for spanning-tree divisibility",
+  "area": "Combinatorics",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "If a finite connected vertex-transitive simple graph has n vertices and τ spanning trees and 4 divides n, then n divides τ. The proof gives further sufficient conditions involving parity.",
+  "summary_zh": "设有限连通顶点传递简单图有 n 点和 τ 棵生成树。若 4 整除 n，则 n 整除 τ。证明还给出 τ 或点度为偶数时的充分条件。",
+  "coverage": "区分原题的整除命题和更强的推论。与临界群的循环性分篇处理。",
+  "references": {
+    "problem": "Gillibert · spanning trees",
+    "pull_requests": [
+      347547
+    ]
+  },
+  "byline": "unlisted",
+  "library": [
+    "Math.Library.Combinatorics.TreeParity"
+  ],
+  "source": {
+    "local_paper": "preprints/gillibert-tree-divisibility/notes/01.md",
+    "materials": "preprints/gillibert-tree-divisibility/materials.json"
+  }
+}

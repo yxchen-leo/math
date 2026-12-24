@@ -1,0 +1,69 @@
+\subsection{A general dilation criterion}
+For a base diagram of size $n$ put $J=C_1$ and
+\[
+  A=3n^2-n-6C_2,\qquad D=(4n-1)J-2C_3.
+\]
+
+\begin{theorem}\label{thm:dilate}
+If $J A D\ne0$, the $m$-fold square enlargement is uniquely determined
+up to transposition among all shapes for every sufficiently large $m$.
+One sufficient bound, using $K_i=\sum_c (|c|+1)^i$ summed over the cells
+and $M=K_6+16|J|(|D|+83|J|)$, is
+\[
+ m^2>\max\left\{\frac{166|J|}{|D|},
+   \frac{2(266n+15666)}{|A|},\frac{720\sqrt{K_4 M}}{|A D|}\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+We recall a low-order identity already used in \cite{small}. For any
+pair with equal census, aligned so their common $J$ is nonzero, write
+$\Delta C_i=C_i(\mu)-C_i(\lambda)$. If the pair is distinct, put
+$\eta=\Delta C_3=(4n+82)J-2C_3$. Then
+\begin{equation}\label{eq:five}
+ 90\Delta C_5=(-6C_2+3n^2+265n+15666)\eta .
+\end{equation}
+An independent derivation by finite polynomial verification is provided
+below. Equation~\eqref{eq:next} gives $\Delta C_6=16J\eta$.
+
+For the enlarged diagram write the moments as $C_j(m)$ and put
+$n_m=nm^2$. The same averaging as in Proposition~\ref{prop:dilate} gives
+\begin{align*}
+ C_1(m)&=m^3 J,\\
+ C_2(m)&=m^4 C_2+(m^4-m^2)n/6,\\
+ C_3(m)&=m^5 C_3+(m^5-m^3)J/2.
+\end{align*}
+Thus $\eta_m=m^5D+83m^3 J$, and the coefficient multiplying $\eta_m$
+in~\eqref{eq:five} equals $m^4 A+266nm^2+15666$. Under the first two
+bounds the absolute value of $\Delta C_5$ would exceed
+$m^9|A D|/360$. Yet $C_4$ of both enlarged candidates is at most
+$m^6K_4$, and their sixth moments are at most $m^8 M$ by the formula for
+$\Delta C_6$. Cauchy--Schwarz bounds the same absolute difference by
+$2m^7\sqrt{K_4 M}$, contradicting the last bound.
+\end{proof}
+
+Here is a reproducible polynomial check of~\eqref{eq:five} that does
+not require the earlier formalization. Regard $B_j$ as a polynomial in
+$C_0,\ldots,C_9$ of weights $1,\ldots,10$ via the cell formula preceding
+Corollary~\ref{cor:test}. Put $\Phi=B_{10}-(n-45)B_9$. Replace
+\[
+ C_3\mapsto C_3+\eta,\quad C_6\mapsto C_6+16J\eta,\quad
+ C_i\mapsto C_i+u_i\quad (i=5,7,8,9).
+\]
+Write $\Phi^*$ for the resulting polynomial. The identity to verify is
+\[
+ \Phi^*-\Phi=
+ 4J\big((-6C_2+3n^2+265n+15666)\eta-90u_5\big).
+\]
+It has weight at most 10, assigning $u_i$ weight $i+1$. It is affine
+in the four $u_i$ jointly, so test zero and the four unit vectors.
+For each choice it suffices to evaluate on every diagram of size
+at most 10. Indeed the shifted Schur functions of these sizes have
+ordinary Schur leading terms so form a filtered basis. Their evaluation
+matrix on this same set is triangular by containment, with nonzero
+diagonal by~\eqref{eq:fact}. This explains why 139 diagrams, used five
+times, prove the identity. The short program \texttt{reflection.py}
+evaluates $\Phi$ by deletion recursion and $\Phi^*$ by
+Proposition~\ref{prop:pf}, all over $\Q$. All 695 differences vanish
+after subtraction of the right side. Since the remaining moments
+are shared, equal censuses imply~\eqref{eq:five}.

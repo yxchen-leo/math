@@ -1,0 +1,21 @@
+{
+  "slug": "zeta-bounded-height-decision",
+  "title": "A bounded-height decision problem for zeta zeros",
+  "short_title": "A bounded-height decision problem for zeta zeros",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "A classical existence proof gives an algorithm deciding, for each positive rational height, whether a zeta zero off the critical line in the open critical strip lies within that height. The argument leaves the computational branch unspecified and RH open.",
+  "summary_zh": "经典地证明存在一个算法，对每个正有理高度判定开临界带中临界线外是否有绝对高度不超过该值的零点。",
+  "coverage": "只处理原帖末问。论证没有选出实际可运行的分支，也没有判定黎曼猜想或逐个零点的位置。",
+  "references": {
+    "problem": "MO 393231"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/zeta-bounded-height-decision/notes/01.md",
+    "materials": "preprints/zeta-bounded-height-decision/materials.json"
+  }
+}

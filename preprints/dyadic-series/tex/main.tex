@@ -1,0 +1,33 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Sharp logarithmic bounds and oscillations in a dyadic product series},
+pdfsubject={Classical Analysis and ODEs},
+pdfkeywords={infinite products, dyadic series, logarithmic oscillation, sharp constant}}
+\title[Oscillations in a dyadic product series]{Sharp logarithmic bounds and oscillations\\ in a dyadic product series}
+\author{Chen Yanxi}
+\date{December 16, 2026. Revised December 22, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 26D15. Secondary 40A05, 41A60}
+\keywords{infinite products, dyadic series, logarithmic oscillation, sharp constant}
+\begin{document}
+\begin{abstract}
+For a positive integer $s$ let
+$S(s)=\sum_{k\ge0}\prod_{j=1}^k(1-(1-2^{-j})^s)$ and
+$D(s)=S(s)-\log_2 s$. We prove that the
+subsequential limits of $D(s)$ form an interval $[c_-,c_+]$ and that
+$D(s)>c_-+1/(10s)$ for every $s$. In particular, $c_-$ is the best
+uniform lower bound. We enclose each endpoint to within $10^{-20}$.
+We also prove that
+$D(s)=F(s)+G(s)/s+O(s^{-2})$, where $F$ and $G$ are nonconstant
+continuous functions invariant under doubling. Lean~4 verifies both
+the sharp bounds and the first correction term.
+\end{abstract}
+\maketitle
+
+\input{sections/01-bounds}
+\input{sections/02-doubling}
+\input{sections/03-comparison}
+\input{sections/04-first-correction}
+\input{sections/05-extrema}
+\input{sections/06-verification}
+\input{references}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Non-D-finiteness for permutations avoiding 1234 and 1324},
+pdfsubject={Combinatorics},
+pdfkeywords={pattern avoidance, permutations, D-finiteness, P-recursiveness, formal power series}}
+\title[Permutations avoiding 1234 and 1324]{Non-$D$-finiteness for permutations avoiding 1234 and 1324}
+\author{Chen Yanxi}
+\date{December 20, 2026\quad Version 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 05A15. Secondary 05A05, 11B37, 13F25}
+\keywords{pattern avoidance, permutations, D-finiteness, P-recursiveness, formal power series}
+\begin{document}
+\begin{abstract}
+We prove Pantone's conjecture that the ordinary generating series
+for permutations avoiding $1234$ and $1324$ is not $D$-finite.
+Over any field of characteristic zero, even an eventual nonzero linear
+recurrence with polynomial coefficients for the counts is impossible,
+as is a nonzero linear differential equation with polynomial right side
+and polynomial coefficients for the series. We count pairs of marked
+paths. Modulo two, their recurrence excludes relations of degree at most two over
+$\F_2(w)$ for a transformed series. A Hankel determinant estimate
+shows that $D$-finiteness would imply a relation of degree at most
+two over $\Q(w)$, contradicting the reduction. We formalize the
+main theorem in Lean~4.
+\end{abstract}
+\maketitle
+
+\input{sections/01-statement}
+\input{sections/02-paths}
+\input{sections/03-transform}
+\input{sections/04-parity}
+\input{sections/05-layers}
+\input{sections/06-columns}
+\input{sections/07-roots}
+\input{sections/08-determinants}
+\input{sections/09-conclusion}
+\input{sections/10-formalization}
+\input{references}
+\end{document}

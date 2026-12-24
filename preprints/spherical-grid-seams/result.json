@@ -1,0 +1,21 @@
+{
+  "slug": "spherical-grid-seams",
+  "title": "A seam estimate for spherical grids",
+  "short_title": "A seam estimate for spherical grids",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "A local covering condition on the interface of good and bad triangles in a fixed stereographic chart yields a square-root lower bound for the number of edges of nonstandard length.",
+  "summary_zh": "若好坏三角形交界能在固定球极投影区域内由满足局部数目约束的细圆盘沿粗方格覆盖，则偏离标准长度的边数至少为平方根量级。",
+  "coverage": "接缝的空间分布是假设。未证明没有附加条件的球面剖分下界。",
+  "references": {
+    "problem": "MO 391508"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/spherical-grid-seams/notes/01.md",
+    "materials": "preprints/spherical-grid-seams/materials.json"
+  }
+}

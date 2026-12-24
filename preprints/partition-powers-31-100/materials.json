@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "分拆数与完全幂，31 至 100",
+      "bytes": 2034,
+      "sha256": "c456f62c78dba3e550095d34c34d650b133483096b1d283b174cd501f074fe6d"
+    },
+    {
+      "file": "02.md",
+      "title": "用单整数递推验证一段分拆数不是完全幂",
+      "bytes": 2771,
+      "sha256": "5a5a68746f9bf47ced6b56370f832797bcef7560e8d3f0c8cb161e1c5ea65871"
+    }
+  ],
+  "index": "04d980d03c6808f945800547cde3775db5da060a6062f33d188b399351968090",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "86fdd6add4fee10b6f88f1f2067485d387cd993b7850e3c263ef9a454dd648a8",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 10283,
+    "imports": [
+      "OMAReductions.R_mo_315828_R1_H2_R1"
+    ],
+    "tooling": [],
+    "credits": [],
+    "files": {
+      "INDEX.txt": "65f6486f8596ef227dd34f2a6116bb0cee2b0169af7a9dcb51f6110f768123d1",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "finite-31-100/proofs/mo-315828.R1.H2.R1.H1.lean": "df4ad4bb162b43ba7a9173771c20ae67579e7800474b615276dd59e675742e0d"
+    }
+  },
+  "computation": {
+    "files": {
+      "finite-31-100/checks/compare.py": "6ab64719a861899000b06b853da2415fdc55ae83b44333d4e3d0bcf764a03c5d"
+    },
+    "packed": {}
+  },
+  "guide": "fdcc68eed2f4b6c58199dd7eb01e332ec863621d471065e74ce29dc43cf7832a"
+}

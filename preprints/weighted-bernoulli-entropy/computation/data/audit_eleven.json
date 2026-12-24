@@ -1,0 +1,40 @@
+{
+  "moment_checks": 300,
+  "polynomial_boxes": [
+    {
+      "n": 24,
+      "depth": 3,
+      "boxes": 4,
+      "other_leaves": 69
+    },
+    {
+      "n": 64,
+      "depth": 5,
+      "boxes": 6,
+      "other_leaves": 87
+    }
+  ],
+  "gaussian_millionths": 980033,
+  "grid": [
+    {
+      "first": 24,
+      "last": 63,
+      "nodes": 1960,
+      "millionths": 988213,
+      "first_peak": [
+        63,
+        6
+      ]
+    },
+    {
+      "first": 64,
+      "last": 511,
+      "nodes": 21952,
+      "millionths": 979746,
+      "first_peak": [
+        479,
+        0
+      ]
+    }
+  ]
+}

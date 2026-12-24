@@ -1,0 +1,28 @@
+{
+  "slug": "powers-of-prime-logarithms",
+  "title": "Powers of prime logarithms",
+  "short_title": "Powers of prime logarithms",
+  "area": "NumberTheory",
+  "authors": [],
+  "status": "research",
+  "kind": "Under stated inputs",
+  "scope": "conditional",
+  "summary": "For each fixed positive integer q, the cited transcendence input gives rational linear independence of the q-th powers of the natural logarithms of distinct primes.",
+  "summary_zh": "固定任意正整数 q，各个素数的自然对数的 q 次幂在有理数上线性无关。进一步讨论正整数对数的幂和乘积。",
+  "coverage": "记录外部超越性输入及后续推论的范围。对数之积需同时考虑整数的素因子分解关系。",
+  "references": {
+    "problem": "MO 83435",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "4c60dc729556941ecec41963a23dbb2833bd0a1c",
+        "branch": "codex/mo-83435-prime-logarithms"
+      }
+    ]
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/powers-of-prime-logarithms/notes/01.md",
+    "materials": "preprints/powers-of-prime-logarithms/materials.json"
+  }
+}

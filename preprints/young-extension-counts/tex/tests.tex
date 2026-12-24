@@ -1,0 +1,88 @@
+\subsection{Explicit tests on one diagram}
+For even $r$ the first nonzero even $P_r$ is $r C_{r-1}$, because
+\[
+ P_j=\sum_{\text{cells of content }c}
+       \left((c+\tfrac12)^j-(c-\tfrac12)^j\right).
+\]
+Thus in a putative collision all the odd $C_i$ below $r-1$ vanish and
+the even $C_i$ through $2r$ are shared. Set
+\[
+ \beta_r=2rn+5r^3+12r^2-\frac{r(r+1)^2(r+2)}{12},\qquad
+ v=\beta_r C_{r-1}-C_{r+1}.
+\]
+Equation~\eqref{eq:ref}, using
+$P_{r+2}=(r+2)C_{r+1}+\binom{r+2}{3} C_{r-1}/4$, forces
+$C_{r+1}(\mu)=v$ when the unmarked moments refer to $\lambda$.
+It follows from~\eqref{eq:odd} that
+\begin{equation}\label{eq:next}
+ C_{2r+2}(\mu)=C_{2r+2}+2r(r+2)C_{r-1}(v-C_{r+1}).
+\end{equation}
+
+\begin{corollary}\label{cor:test}
+Each of the following conditions on a single shape suffices for
+uniqueness up to transposition.
+\begin{enumerate}
+\item $v=C_{r+1}$ or $v-C_{r+1}\notin (r+1)!\,\Z$.
+\item $v^2>C_r C_{r+2}$.
+\item The matrix $[C^*_{i+j}]_{0\le i,j\le r/2+1}$ is not positive
+semidefinite, where the moments are unchanged except $C^*_{r+1}=v$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first moment discrepancy must be nonzero. For integer content $c$
+the quantity $\fall c{r+1}$ is divisible by $(r+1)!$, also for
+negative $c$. All lower moments agree. The second test is
+Cauchy--Schwarz on the powers $c^{r/2},c^{r/2+1}$. For the third
+test a genuine moment matrix is a sum over the cells of positive
+semidefinite rank-one matrices.
+\end{proof}
+
+When $r=2$, the determinant in the third test is negative exactly when
+\[
+ (nv-C_1C_2)^2>(n C_2-C_1^2)(n C_4-C_2^2).
+\]
+The test for higher $r$ also yields families of unbounded Durfee rank.
+
+\begin{proposition}\label{prop:dilate}
+For every integer $m\ge1$, replacing each cell of $(6,3,2,2,2)$ by an
+$m$-by-$m$ square yields a diagram uniquely determined up to transpose by
+its extension census, among all diagrams.
+\end{proposition}
+\begin{proof}
+The base moments $C_0,\ldots,C_6$ are
+$15,0,100,90,1432,2850,26200$. Write $C_j(m)$ for the enlarged
+moments. A cell of old content $c$ contributes
+$m^{j+2}\mathbb E(c+X)^j$, with $X=(I-J)/m$ and $I,J$ independent
+uniform on $0,\ldots,m-1$. Odd moments of $X$ vanish. All positive
+even moments are at most $\mathbb E X^2=(1-m^{-2})/6$. Hence
+\begin{align*}
+ C_1(m)&=0,\qquad C_3(m)=90m^5,\qquad C_5(m)\le3000m^7,\\
+ C_4(m)&\le1535m^6,\qquad C_6(m)\le30033m^8.
+\end{align*}
+Here $r=4$ and $\beta_4=8(15m^2)+462$. The reflected fifth moment
+would be at least $7800m^7$, contradicting $7800^2>1535\cdot30033$.
+The enlarged Durfee rank is $2m$.
+\end{proof}
+
+\input{dilations}
+
+\subsection{Finite checks and scope}
+The companion program \texttt{coefficients.py} verifies the four
+coefficients in Lemma~\ref{lem:coeff} for all 780 pairs of even
+indices $2\le r<s\le80$. It expands ordinary power sums in alternants,
+then enumerates source columns at drop one or two. It does not use
+the current calculation. The calculation uses the ordinary character
+pairing $[p_\rho]s_\nu=\langle p_\rho,s_\nu\rangle/z_\rho$ and, for
+the triple, subtracts the product coming from the logarithm.
+
+The independent programs \texttt{pfaffian.py}, \texttt{inverse.py}
+and \texttt{roundtrip.py} check the direct and inverse computations.
+Over all 2,714 partitions of sizes zero through 20 the 1,385
+transposition classes give 1,385 different tested prefixes. Direct
+down-chain recursion agrees with the Pfaffian, and direct up-chain
+recursion checks the exponential identity through eight new cells.
+Three extra round trips of sizes 60, 133 and 175 use a specified
+Durfee bound and first nonzero even indices 6, 8 and 8, respectively.
+These extra inputs use the Pfaffian in the forward direction. The
+finite checks supplement the proofs. No general exclusion of the
+reflected candidate, or Lean verification of this manuscript, is claimed.

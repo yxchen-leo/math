@@ -1,0 +1,38 @@
+{
+  "challenge_module": "ComparatorChallenges.SmoothGrouping",
+  "solution_module": "Math.InformationTheory.SmoothGrouping.Main",
+  "theorem_names": [
+    "SmoothGroupingClaim.optimum",
+    "SmoothGroupingClaim.criterion86",
+    "SmoothGroupingClaim.nonattainment",
+    "SmoothGroupingClaim.thresholdOne",
+    "SmoothGroupingClaim.fourLetters",
+    "SmoothGroupingClaim.extremizing",
+    "SmoothGroupingClaim.finiteTail",
+    "SmoothGroupingClaim.exampleFit",
+    "SmoothGroupingClaim.conditional",
+    "EntropyGrouping.slack_decomposition",
+    "EntropyGrouping.loss_decomposition",
+    "EntropyGrouping.endGain_strict",
+    "EntropyGrouping.singleton_max",
+    "EntropyGrouping.FourLetterTable.example_constants",
+    "EntropyGrouping.FourLetterTable.zero_100",
+    "EntropyGrouping.FourLetterTable.zero_10000",
+    "EntropyGrouping.FourLetterTable.zero_1000000",
+    "EntropyGrouping.FourLetterTable.zero_100000000",
+    "EntropyGrouping.FourLetterTable.quarter_100",
+    "EntropyGrouping.FourLetterTable.quarter_10000",
+    "EntropyGrouping.FourLetterTable.quarter_1000000",
+    "EntropyGrouping.FourLetterTable.quarter_100000000",
+    "EntropyGrouping.FiniteCap.optimum_attained",
+    "EntropyGrouping.FiniteCap.finite_alphabet_asymptotic",
+    "EntropyGrouping.FiniteCap.power_law",
+    "EntropyGrouping.FiniteCap.four_letter_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

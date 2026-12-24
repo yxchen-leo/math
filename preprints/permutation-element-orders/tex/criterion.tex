@@ -1,0 +1,85 @@
+The theorem of Erd\H{o}s and Tur\'an \cite[Theorem I]{ET} gives
+\[
+  \log s(n)\sim \frac{2\pi}{\sqrt6}\sqrt{\frac{n}{\log n}} .
+\]
+In particular $c_n\to0$. To determine a maximum one needs control
+starting at a specific degree. We obtain the common bound
+$c_n,d_n<0.9765$ for $n\ge72^2$ without explicit estimates for the
+distribution of primes. The factor at each of the four smallest primes
+is kept intact. The remaining prime powers are bounded using one
+period of the reduced residue classes modulo $210$.
+
+The symmetric group conjecture concerns the first entry of the
+first row. The other three entries give related extremal results.
+All the finite computations needed here are given in
+Section~\ref{sec:finite}. In particular, we do not need to import
+tables from the literature.
+
+\section{The two costs of an order}\label{sec:cost}
+
+For a positive integer $m=\prod_{p\mid m}p^{e_p}$ put
+\[
+ \ell(m)=\sum_{p\mid m}p^{e_p},\qquad
+ \ell_+(m)=\ell(m)+2\mathbf 1_{2\mid m}.
+\]
+Both costs of $1$ are zero. The first cost for $m>1$ is the least
+faithful permutation degree of a cyclic group of order $m$,
+a special case of the classical theory of minimal permutation
+representations \cite{Johnson}. We recall both criteria for use
+in the calculation. See also \cite[Theorems 6.1 and 6.3]{SK} and
+the sequences \cite{Sseq,Aseq}.
+
+\begin{lem}\label{lem:criterion}
+An integer $m\ge1$ belongs to $\mathcal O(S_n)$ exactly when
+$\ell(m)\le n$. It belongs to $\mathcal O(A_n)$ exactly when
+$\ell_+(m)\le n$.
+\end{lem}
+\begin{proof}
+A permutation has order the least common multiple of its cycle
+lengths. Split each nontrivial cycle length $b$ into its exact
+prime-power factors. Their sum is at most $b$, by the inequality
+$u+v\le uv$ for $u,v\ge2$ and induction. Over all cycles, keep only
+one largest power of each base. The sum retained is $\ell(m)$,
+so $\ell(m)\le n$.
+
+An even permutation of even order has a positive even number of
+cycles of even length. In retaining the largest power of $2$, we
+discard at least one other power of $2$, saving at least two points.
+Thus $\ell(m)+2\le n$ in this case.
+
+Conversely, take a disjoint cycle of length $p^{e_p}$ for each prime
+dividing $m$. Their orders are coprime in pairs. If $m$ is odd,
+all of these cycles are even permutations. If $m$ is even, one
+cycle has even length. An extra disjoint transposition changes
+the sign and leaves the least common multiple unchanged. Fixed
+points fill out the remaining places in either construction.
+\end{proof}
+
+It is helpful to allow an arbitrary charge $u(p)\in\N$ when a
+positive power of $p$ is used, where $0\in\N$. Put
+\[
+ L_u(m)=\sum_{p\mid m}\big(p^{e_p}+u(p)\big),\qquad
+ T_u(n)=\#\{m\ge1:L_u(m)\le n\}.
+\]
+The choices $u=0$ and $u(p)=2\mathbf 1_{p=2}$ give $s$ and $a$.
+For a cutoff $N$ define
+\[
+ R_{p,u}(X)=1+\sum_{\substack{j\ge1\\p^j\le N}} X^{p^j+u(p)},\qquad
+ H_{N,u}(X)=(1+X+\cdots+X^N)\prod_{p\le N}R_{p,u}(X),
+\]
+where $p$ always runs over primes. For $0\le n\le N$,
+\begin{equation}\label{eq:series}
+             T_u(n)=[X^n]H_{N,u}(X).
+\end{equation}
+Indeed one selects a single exponent, possibly zero, for each base.
+Unique factorization distinguishes the selections. For a selection of
+cost at most $n$, the initial geometric sum supplies exactly one
+term bringing the total degree to $n$. A prime power exceeding $N$
+cannot participate since the extra costs are nonnegative.
+
+For example, the order $12=4\cdot3$ first occurs on $7$ letters
+in a symmetric group and on $9$ in an alternating group. The
+positive exponents in the row at $2$ are $2,4,8,\ldots$ in the
+first product and $4,6,10,\ldots$ in the second. Keeping the mutually
+exclusive choices in this row is important for both the counts and
+the bound that follows.

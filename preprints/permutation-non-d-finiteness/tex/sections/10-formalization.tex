@@ -1,0 +1,54 @@
+\section{Formal verification and provenance}\label{s:lean}
+The \href{https://github.com/yxchen-leo/permutation-non-d-finiteness/tree/v1.1.0}{Lean~4 project}
+starts with permutations of a finite ordered set and defines occurrences
+by four increasing indices and all pairwise order comparisons.
+The comparison file states twelve targets separately. They include
+Theorem~\ref{t:main}, its homogeneous consequence, the rational recurrence
+obstruction and both equivalences with rational recurrences in
+Proposition~\ref{p:fields}. The following table locates the arguments.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Role in the argument\\
+\midrule
+\tx{Encoding}, \tx{Walks} & Two words, reflection and \eqref{eq:walk}\\
+\tx{Transfer} & Change of basis in \eqref{eq:band} and diagonal equations\\
+\tx{Parity} & Recovery of $H$ and Proposition~\ref{p:noquad}\\
+\tx{Layers} & Equation \eqref{eq:angular} for $F_N(v)$ and Lemma~\ref{l:columns}\\
+\tx{Obstruction} & Descent in $m$, \eqref{eq:root} and vanishing\\
+\tx{Arithmetic} & Differential systems and Hankel determinants\\
+\tx{Recurrence} & Change of field and Proposition~\ref{p:fields}\\
+\tx{Generating} & Application to permutation counts\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal derivation of \eqref{eq:band} uses shift identities for
+coefficient arrays. In Section~\ref{s:transfer} we give a rational
+generating function calculation. In the arithmetic argument, Lean
+uses coefficient estimates after clearing denominators on smaller
+disks. Section~\ref{s:hankel} treats poles on the open unit disk.
+The formal proof of the rational recurrence obstruction constructs
+the differential system directly from the shifts and includes a
+constant component for initial terms.
+
+For comparison, the accompanying programs expand \eqref{eq:cleared}
+and the factorization of $p$ in Section~\ref{s:roots} over the integers.
+They compare direct enumeration for $0\le n\le11$ with counts
+obtained by a container enumeration as in~\cite[Section~5.2]{albert}.
+Using the latter counts through $n=40$, they check the substitution
+in \eqref{eq:change} against \eqref{eq:band} and \eqref{eq:recover}
+through $q^{40}$, and test \eqref{eq:tri} for $0\le i\le6$ through
+$w^{80}$. These calculations supply no hypotheses to the proof.
+
+\subsection*{Attribution and assistance}
+Sudharsan Rajendiran supplied the Lean problem statement for
+OEIS A053617. Contributors \tx{12fn} and \tx{HamsaOmar-dev}
+discussed the complement and related avoidance classes on Left to Solve.
+The author's earlier manuscript under \tx{yxchen-leo} uses containers
+(revision \tx{a415787} in~\cite{formal}). The formal proof in the same
+reference uses the two paths studied here.
+OpenAI Codex (GPT-6) assisted extensively with research, proof construction,
+formalization, tests and writing. OpenAI Codex (\tx{gpt-6.3-astra}) assisted
+with the revised text, equivalence proofs and verification.

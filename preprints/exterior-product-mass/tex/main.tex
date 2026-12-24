@@ -1,0 +1,132 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={The mass of an exterior product on orthogonal subspaces},
+  pdfsubject={Counterexamples to the mass identity in Federer's Geometric Measure Theory, 1.8.4}}
+\title[Mass of an exterior product]{The mass of an exterior product\\ on orthogonal subspaces}
+\date{December 20, 2026\quad\textperiodcentered\quad Local research draft}
+\begin{document}
+\begin{abstract}
+Federer asked whether the mass of an exterior product of multivectors supported on orthogonal subspaces equals the product of their masses.
+We give a negative answer. We construct two $8$-vectors in orthogonal copies of $\R^{128}$, each of mass $294$, whose exterior product has mass at most $85\,340<294^2$.
+We use a calibration of Z\"ust on $\R^{16}$ to certify both factors and a signed average of unit simple vectors to decompose part of their product.
+The construction applies more generally to calibrations with sufficiently many coordinate planes of a prescribed parity pattern.
+We also construct such calibrations by choosing random signs, obtaining a second proof of failure in high degrees.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $S$ and $T$ be orthogonal subspaces of a finite-dimensional real inner product space $V$.
+For $\xi\in\Lam^p S$ and $\eta\in\Lam^q T$, the mass norm satisfies
+\begin{equation}\label{eq:submult}
+ \M(\xi\wedge\eta)\le \M(\xi)\M(\eta).
+\end{equation}
+Federer proved equality when either factor is simple and asked whether equality always holds \cite[\S1.8.4]{Fed}.
+The question also appears in \cite{MO}.
+We prove that the inequality can be strict with both factors of degree eight.
+
+\begin{theorem}\label{thm:main}
+Let $V=S\oplus T$ be an orthogonal sum with $\dim S=\dim T=128$.
+There exist nonsimple $\xi\in\Lam^8 S$ and $\eta\in\Lam^8 T$ with
+\[
+  \M(\xi)=\M(\eta)=294,\qquad
+  \M(\xi\wedge\eta)\le 85\,340 <86\,436=294^2.
+\]
+In the same spaces there exist multivectors of degree eight and mass one whose product has mass less than $39/40$.
+\end{theorem}
+
+We recall the normalization of the two dual norms \cite[\S1.8.1]{Fed}.
+An exterior product of vectors is called simple.
+For a multivector $Z$ and a form $\alpha$ of the same positive degree, put
+\begin{align}
+ \M(Z)&=\inf\left\{\sum_i |Z_i|:\ Z=\sum_i Z_i,\quad Z_i\text{ simple}\right\},
+ \label{eq:mass}\\
+ \Co(\alpha)&=\sup\{|\alpha(U)|:\ U\text{ simple},\ |U|=1\}.
+ \label{eq:comass}
+\end{align}
+Here $|\cdot|$ denotes the Euclidean norm induced on the exterior powers, and all decompositions are finite.
+The unit ball in \eqref{eq:mass} is the convex hull of the compact set of unit simple vectors, so
+$\M(Z)=\sup_{\Co(\alpha)\le1}\alpha(Z)$.
+An orthogonal projection contracts the Euclidean norm of a simple vector and preserves simplicity, allowing the mass of a vector supported in $S$ to be computed in $S$ or in $V$.
+Taking products of decompositions proves \eqref{eq:submult}.
+
+A form of comass one is a calibration.
+For forms $\alpha$ and $\beta$ on $S$ and $T$, respectively, we regard them as forms on $V$ by orthogonal projection.
+If $\alpha,\beta$ calibrate the factors, in the sense that
+$\alpha(\xi)=\M(\xi)$ and $\beta(\eta)=\M(\eta)$, then
+\[
+  (\alpha\wedge\beta)(\xi\wedge\eta)=\M(\xi)\M(\eta).
+\]
+Thus $\Co(\alpha\wedge\beta)\le1$ would imply equality in \eqref{eq:submult}.
+Morgan proved this comass bound in several cases, including $\deg\alpha\le2$ \cite[Theorem~5.1]{Morgan}.
+Z\"ust constructed a calibration $\Phi$ on $\R^{16}$ for which the product of two orthogonally supported copies has comass at least $294/256$ \cite[Theorem~1.1 and Corollary~1.4]{Z}.
+The distinction between the two questions is essential.
+Even if $\alpha\wedge\beta$ has comass greater than one, a different form of comass one might still attain $\M(\xi)\M(\eta)$ at the given product.
+
+\subsection{A decomposition that saves mass}
+To prove strict inequality in \eqref{eq:submult}, we exhibit a decomposition of a single product.
+The form $\Phi$ takes the values $\pm1$ on $294$ coordinate $8$-vectors.
+We orient each of these vectors so that the value is $1$.
+Their sum has mass $294$. We first replace each vector by a signed average of diagonal copies, preserving the mass of the sum.
+This places the two factors of the desired product in dimension $128$ each.
+
+Of the $294^2$ terms of the product, we group the $294$ indexed by complementary subsets.
+A single unit simple $16$-vector, after signed averaging and multiplication by $256$, represents their sum.
+The other terms cost at most one each in \eqref{eq:mass}.
+This gives the bound $86\,436-294+256=86\,398$.
+Averaging the same decomposition under signed permutations then gives Theorem~\ref{thm:main}.
+
+Two parts of this argument apply in arbitrary positive degrees $p$ and $q$ with $n=p+q$.
+First, polarization into $p$ copies preserves the mass in degree $p$.
+Here we use the sharp permanent inequality of Carlen, Lieb and Loss \cite[Theorem~1.1]{CLL}.
+Second, averaging coordinate signs selects a prescribed affine subspace of $\F^n$.
+If the coordinate planes in its weight-$p$ layer admit orientations calibrated by one form, we can represent all complementary terms at cost
+\begin{equation}\label{eq:price}
+  \Dlt = (n/p)^{p/2}(n/q)^{q/2}.
+\end{equation}
+Strict inequality follows whenever the layer has more than $\Dlt$ elements.
+
+\subsection{Many calibrated planes}
+We also give a probabilistic construction that does not use the calibration on $\R^{16}$.
+We identify coordinate $p$-planes with the $p$-subsets of $\{1,\ldots,n\}$, and write $e^I$ for the corresponding increasing coordinate forms.
+The next result gives simultaneous equality in \eqref{eq:comass} on a large prescribed family of planes.
+
+\begin{theorem}\label{thm:sign}
+There is an absolute constant $C$ such that the following holds for all sufficiently large $n$ and $1\le p<n$.
+If a family $B$ of $p$-subsets of $\{1,\ldots,n\}$ satisfies
+\[
+   |I\mathbin{\triangle}J|\ge C\log n\qquad(I,J\in B,\ I\ne J),
+\]
+then for independent uniform signs $\ve_I$, with probability tending to one uniformly in $p$ and $B$,
+\[
+  \alpha=\sum_{I\in B}\ve_I e^I
+  \quad\text{satisfies}\quad \Co(\alpha)\le1 .
+\]
+For nonempty $B$ the comass is then one, and the underlying unoriented planes of equality are exactly the coordinate planes in $B$.
+\end{theorem}
+
+When $n=2p$, Corollary~\ref{cor:many} gives a calibration whose nonzero coefficients are signs on the weight-$p$ layer of an affine subspace.
+There are at least $4^p\exp(-O((\log p)^2))$ such coefficients, more than $2^p=\Delta_{2p,p}$ for large $p$.
+The proof uses the distribution of squared minors of an orthonormal frame.
+For a frame far from every selected plane, each selected minor has square much smaller than the sum of squares over its neighbors.
+The neighborhoods can be taken disjoint, so the random sum has small variance.
+Close to a selected plane we keep its coefficient separate and estimate the remainder.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:polar} constructs the mass-preserving polarization and proves the criterion using complementary subsets.
+In Section~\ref{sec:example} we check the parity condition for Z\"ust's form and exploit its symmetries to prove Theorem~\ref{thm:main}.
+Section~\ref{sec:random} proves Theorem~\ref{thm:sign} and applies the criterion in high dimensions.
+
+\noindent\textbf{Conventions and notation.}
+All spaces are finite-dimensional real Euclidean spaces unless a complex structure is specified.
+We write $[n]=\{1,\ldots,n\}$, $e_I$ for increasing wedges of an ordered orthonormal basis, and $I^c=[n]\setminus I$.
+Set $\sigma_I\in\{1,-1\}$ by $e_I\wedge e_{I^c}=\sigma_I e_{[n]}$.
+The Hodge star on forms satisfies $*e^I=\sigma_I e^{I^c}$.
+A linear map also denotes its induced maps on the exterior powers when the degree is clear.
+We identify subsets of $[n]$ with their incidence vectors in $\F^n$.
+Logarithms are natural.
+
+\input{polarization}
+\input{example}
+\input{random}
+\input{references}
+\end{document}

@@ -1,0 +1,959 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
+  description: We prove that nondecrease of OEIS A279609, even after deleting any fixed finite prefix, is
+    equivalent to the Riemann hypothesis (RH). The real Lagarias difference on the colossally abundant numbers
+    is bounded below exactly under RH. The stronger suggestion that the j-th floor divided by two to the
+    power j is nondecreasing is false. Its first decrease is from position 24 to 25. Neither the unscaled
+    conjecture nor RH is decided. We also verify the executable priority queue that produces the finite
+    enumeration, including its cutoff and each of its 6664 selections.
+  authors:
+  - Chen Yanxi
+  responsible_maintainers:
+  - Chen Yanxi
+  license: Apache-2.0
+sources:
+- title: The Riemann hypothesis and the Lagarias difference on colossally abundant numbers
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/output/A279609.pdf
+  type: paper
+  relationship: formalizes
+  location: Sections 1 through 8, in particular Theorems 1.1 and 7.1 and Corollaries 1.2 and 3.3
+  note: 24 December 2026 manuscript. The preprint and its Lean development were prepared together. The paper,
+    PDF and TeX have separate copyright.
+- title: OEIS A279609
+  authors:
+  - Gene Ward Smith
+  id: https://oeis.org/A279609
+  type: web discussion
+  relationship: adapts
+  note: The original nondecrease question and the stronger suggestion in the comments concern the formula.
+    The 22-row file is an external observation. See Sections 1 and 8 for its fixed values and indexing.
+- title: OEIS A004490
+  id: https://oeis.org/A004490
+  type: other
+  relationship: background
+  note: The increasing order of the colossally abundant integers, with 2 at position 1.
+- title: Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann
+  authors:
+  - Guy Robin
+  id: Journal de Mathématiques Pures et Appliquées 63 (1984), 187–213
+  type: paper
+  relationship: background
+  location: Theorem 1 and Proposition 1 in each of Sections 3 and 4
+- title: An elementary problem equivalent to the Riemann hypothesis
+  authors:
+  - Jeffrey C. Lagarias
+  id: https://doi.org/10.1080/00029890.2002.11919883
+  type: paper
+  relationship: background
+  location: Theorem 1.1 and Propositions 3.1 and 3.2 in arXiv:math/0008177v2
+- title: On Robin's inequality
+  authors:
+  - Christian Axler
+  id: https://doi.org/10.1007/s11139-022-00683-0
+  type: paper
+  relationship: background
+  location: Section 2, after Lemma 2
+- title: On SA, CA, and GA numbers
+  authors:
+  - Geoffrey Caveney
+  - Jean-Louis Nicolas
+  - Jonathan Sondow
+  id: https://doi.org/10.1007/s11139-012-9371-0
+  type: paper
+  relationship: background
+  location: Lemma 3(i)
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/124977
+  relationship: adapts
+  note: The Left to Solve Lean statement of the OEIS A279609 question by rantech-za supplies the formulation
+    of colossally abundant integers and the monotonicity problem.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/227278
+  relationship: adapts
+  note: The reduction by yxchen-leo organizes the forward implication.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/262051
+  relationship: adapts
+  note: The H1 proof by yxchen-leo supplies the finite prefix argument.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/262049
+  relationship: adapts
+  note: The H2 proof by yxchen-leo supplies the supporting exponent argument.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/262048
+  relationship: adapts
+  note: The H4 proof by yxchen-leo supplies the harmonic interpolation argument.
+- id: https://github.com/kimihiro64/Robin1984/tree/5ce18bf3487c68d9353276ef5811057f60d17808
+  relationship: adapts
+  note: We port the relevant parts of Jonas Whidden's Robin1984 for the large-height Robin bound, finite
+    estimates, maximizers, Lagarias estimates and the Nicolas–Landau argument.
+- id: https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/f8f58c749d6cde8a641348fcd5e4702993651cd6
+  relationship: adapts
+  note: We port the analytic number theory modules used by Robin1984. See the original copyright notices
+    and PORTING.md for attribution and a description of the changes.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=1
+  relationship: builds-on
+  note: The earlier manuscript and its single registered conjunction. The present project includes the indexing,
+    H3 equivalence, and scaled counterexample.
+- id: https://github.com/yxchen-leo/A279609-RH/tree/3d02388e5425b7304b047733e0febdd7c00f11d2
+  relationship: builds-on
+  note: The standalone development supplies these Lean proofs. The local copy reorganizes imports and records
+    changes and credits in notices/sources.json.
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11M26
+  - 11A25
+  - 11N37
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    tool_setup: 21, 22 and 24 December revisions. Lean 4.35.0, pinned Mathlib, Lean kernel replay, Python
+      and TeX.
+  notes: Chen Yanxi directed the project. OpenAI Codex helped develop the arguments, write and test the
+    Lean and Python code, port the project and draft most of the text. The model identifier refers to the
+    revisions of 21, 22 and 24 December. Earlier editions credit OpenAI Codex without a verified variant
+    here.
+status:
+  scope: Thirteen independent targets covering Theorem 1.1, its indexing and sign consequences, the Robin
+    condition, the negative excursions, the quantitative growth estimate, the unique exceptional pair under
+    RH, and the exact scaled counterexample in Theorem 7.1. The statement holes reside in Challenge alone.
+    Solution and its entire proof closure exclude Challenge. Further theorems cover Proposition 6.2, the
+    two contacts in Figure 1 and all differences from the fixed 22 integers in Section 8. The thirteen targets
+    do not depend on that historical table. Historical source files, plots and external program checks belong
+    to the linked standalone development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: A279609Registry.criteria
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.all_pairs
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.shifted
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.nonnegative
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.robin_criterion
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.excursions
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.growth
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.exception
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.inputs
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.values
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.deficit
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.first_scaled_drop
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: A279609Registry.scaled_failure
+    file: lean/Math/NumberTheory/OEISA279609/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: The catalogue quantifies over all ordered pairs of colossally abundant numbers, including
+    ties. The proof translates the integer floor using the divisor sum and identifies the all-pairs statement
+    with monotonicity of the increasing enumeration. The scaled question in Smith’s comment is outside that
+    catalogue statement. Position 24 is Lean index 23. The H3 equivalence does not supply H3 unconditionally.
+    The priority queue in Lean uses a pairing heap. The appendix uses the Python binary heap. Both compute
+    the same path on the stated input. The historical data are absent from the premises of the results about
+    the formula. The archive numbered the main result Theorem 1. Theorem 1.1 is the same equivalence.
+review:
+  status: unchecked
+  notes: The local collection has no separate editorial review. Check the standalone record for the precise
+    snapshot and declarations covered by any review.
+alignment:
+  challenge: lean/ComparatorChallenges/OEISA279609.lean
+  solution: lean/Math/NumberTheory/OEISA279609/Main.lean
+  comparator: lean/ComparatorChallenges/OEISA279609.json
+  statements:
+  - source: Theorem 1.1 (main)
+    lean: A279609Paper.main
+    module: lean/Math/NumberTheory/OEISA279609/Paper.lean
+    status: proved
+  - source: Theorem 1.1 and its two proofs in Section 8 (main)
+    lean: A279609Equivalence.main
+    module: lean/Math/NumberTheory/OEISA279609/Equivalence.lean
+    status: proved
+  - source: Section 1, Lagarias criterion, divisor bounds and unboundedness (lagarias_criterion)
+    lean: A279609Background.lagarias_criterion
+    module: lean/Math/NumberTheory/OEISA279609/Background.lean
+    status: proved
+  - source: Section 1, Lagarias criterion, divisor bounds and unboundedness (divisor_identity)
+    lean: A279609Background.divisor_identity
+    module: lean/Math/NumberTheory/OEISA279609/Background.lean
+    status: proved
+  - source: Section 1, Lagarias criterion, divisor bounds and unboundedness (divisor_upper)
+    lean: A279609Background.divisor_upper
+    module: lean/Math/NumberTheory/OEISA279609/Background.lean
+    status: proved
+  - source: Section 1, Lagarias criterion, divisor bounds and unboundedness (factorial_lower)
+    lean: A279609Background.factorial_lower
+    module: lean/Math/NumberTheory/OEISA279609/Background.lean
+    status: proved
+  - source: Section 1, Lagarias criterion, divisor bounds and unboundedness (unbounded_ratio)
+    lean: A279609Background.unbounded_ratio
+    module: lean/Math/NumberTheory/OEISA279609/Background.lean
+    status: proved
+  - source: Section 1, Lagarias criterion, divisor bounds and unboundedness (ca_large)
+    lean: A279609Converse.ca_large
+    module: lean/Math/NumberTheory/OEISA279609/ReverseCore.lean
+    status: proved
+  - source: (1.1) (floor_realGap)
+    lean: A279609Certificate.floor_realGap
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: (1.2) (ca_iff)
+    lean: CA279609.ca_iff
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: Figure 1, slope of the supporting line (figure_slope)
+    lean: A279609Layers.figure_slope
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Lemma 2.1, (2.1) (lemma2)
+    lean: A279609PaperReview.lemma2
+    module: lean/Math/NumberTheory/OEISA279609/PaperLemmas.lean
+    status: proved
+  - source: Lemma 2.2 (lemma3)
+    lean: A279609PaperReview.lemma3
+    module: lean/Math/NumberTheory/OEISA279609/PaperLemmas.lean
+    status: proved
+  - source: Lemmas 2.1 and 2.2, supporting line and transfer (lemma3_integer)
+    lean: A279609PaperReview.lemma3_integer
+    module: lean/Math/NumberTheory/OEISA279609/PaperLemmas.lean
+    status: proved
+  - source: (3.1) (equation4)
+    lean: A279609Robin.equation4
+    module: lean/Math/NumberTheory/OEISA279609/RobinProof.lean
+    status: proved
+  - source: (3.2) (equation5)
+    lean: A279609Robin.equation5
+    module: lean/Math/NumberTheory/OEISA279609/RobinProof.lean
+    status: proved
+  - source: (3.3) (equation6)
+    lean: A279609Intervals.equation6
+    module: lean/Math/NumberTheory/OEISA279609/Intervals.lean
+    status: proved
+  - source: Lemma 3.1 (lemma4)
+    lean: A279609PaperReview.lemma4
+    module: lean/Math/NumberTheory/OEISA279609/PaperLemmas.lean
+    status: proved
+  - source: Proposition 3.2 (proposition5)
+    lean: A279609Converse.proposition5
+    module: lean/Math/NumberTheory/OEISA279609/Oscillation.lean
+    status: proved
+  - source: Proposition 3.2 and the converse in Sections 3 and 8 (second_derivative)
+    lean: A279609Analytic.second_derivative
+    module: lean/Math/NumberTheory/OEISA279609/Analytic.lean
+    status: proved
+  - source: Proposition 3.2 and the converse in Sections 3 and 8 (curvature_limit)
+    lean: A279609Analytic.curvature_limit
+    module: lean/Math/NumberTheory/OEISA279609/Analytic.lean
+    status: proved
+  - source: Proposition 3.2 and the converse in Sections 3 and 8 (strict_concavity)
+    lean: A279609Analytic.strict_concavity
+    module: lean/Math/NumberTheory/OEISA279609/Analytic.lean
+    status: proved
+  - source: Proposition 3.2 and the converse in Sections 3 and 8 (transfer_oscillation)
+    lean: A279609Analytic.transfer_oscillation
+    module: lean/Math/NumberTheory/OEISA279609/Analytic.lean
+    status: proved
+  - source: Proposition 3.2 and the converse in Sections 3 and 8 (unbounded_of_excursions)
+    lean: A279609Paper.unbounded_of_excursions
+    module: lean/Math/NumberTheory/OEISA279609/Paper.lean
+    status: proved
+  - source: (4.1) (equation7)
+    lean: A279609Layers.equation7
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: (4.2) (equation8)
+    lean: A279609Layers.equation8
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (rate_strict)
+    lean: A279609Layers.rate_strict
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (rate_limit)
+    lean: A279609Layers.rate_limit
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (rate_first)
+    lean: A279609Layers.rate_first
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (finite_layers)
+    lean: A279609Layers.finite_layers
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (layer_criterion)
+    lean: A279609Layers.layer_criterion
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (large_parameter)
+    lean: A279609Layers.large_parameter
+    module: lean/Math/NumberTheory/OEISA279609/Layers.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (central)
+    lean: A279609Details.central
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Section 4, layer identities, Lemma 4.1 and Corollary 4.2 (prime_estimates)
+    lean: A279609Details.prime_estimates
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Lemma 4.1 (large_prime_power)
+    lean: CA279609.large_prime_power
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: Corollary 4.2, (4.3) (corollary7)
+    lean: A279609PaperReview.corollary7
+    module: lean/Math/NumberTheory/OEISA279609/PaperLemmas.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (harmonic_limits)
+    lean: A279609Details.harmonic_limits
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (compact_bounds)
+    lean: A279609Details.compact_bounds
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (extension_harmonic)
+    lean: A279609.extension_harmonic
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: (5.1) (hprime)
+    lean: A279609Details.hprime
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (offset_monotone)
+    lean: A279609Details.offset_monotone
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (lower_extension)
+    lean: A279609Details.lower_extension
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (constants)
+    lean: A279609Intervals.constants
+    module: lean/Math/NumberTheory/OEISA279609/Intervals.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (elementary_bounds)
+    lean: A279609Intervals.elementary_bounds
+    module: lean/Math/NumberTheory/OEISA279609/Intervals.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (intermediate_bound)
+    lean: A279609Details.intermediate_bound
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Lemma 5.1, (5.2) (lemma8)
+    lean: A279609PaperReview.lemma8
+    module: lean/Math/NumberTheory/OEISA279609/PaperLemmas.lean
+    status: proved
+  - source: Section 5, interpolation and Lemma 5.1 (derivative_gap)
+    lean: A279609Details.derivative_gap
+    module: lean/Math/NumberTheory/OEISA279609/Details.lean
+    status: proved
+  - source: Sections 5 and 8, growth under the uniform premise and eventual monotonicity (equation12)
+    lean: A279609Growth.equation12
+    module: lean/Math/NumberTheory/OEISA279609/Growth.lean
+    status: proved
+  - source: Sections 5 and 8, growth under the uniform premise and eventual monotonicity (analytic_eventual)
+    lean: A279609Analytic.analytic_eventual
+    module: lean/Math/NumberTheory/OEISA279609/Analytic.lean
+    status: proved
+  - source: Section 6, Lemma 6.1, endpoint and exceptional pair (initial_floors)
+    lean: A279609Numbers.initial_floors
+    module: lean/Math/NumberTheory/OEISA279609/Numbers.lean
+    status: proved
+  - source: Section 6, Lemma 6.1, endpoint and exceptional pair (initial_pairs)
+    lean: A279609Finite.initial_pairs
+    module: lean/Math/NumberTheory/OEISA279609/Finite.lean
+    status: proved
+  - source: (6.1) (endpoint_log)
+    lean: A279609Numbers.endpoint_log
+    module: lean/Math/NumberTheory/OEISA279609/Numbers.lean
+    status: proved
+  - source: Lemma 6.1 (lemma10)
+    lean: A279609Finite.lemma10
+    module: lean/Math/NumberTheory/OEISA279609/Finite.lean
+    status: proved
+  - source: Section 6, Lemma 6.1, endpoint and exceptional pair (unique_drop)
+    lean: A279609Finite.unique_drop
+    module: lean/Math/NumberTheory/OEISA279609/Finite.lean
+    status: proved
+  - source: (6.2) (rate_formula)
+    lean: A279609Certificate.rate_formula
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (update)
+    lean: A279609Rounding.update
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (terminal_ceiling)
+    lean: A279609Cutoff.terminal_ceiling
+    module: lean/Math/NumberTheory/OEISA279609/Cutoff.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (compulsory)
+    lean: A279609Cutoff.compulsory
+    module: lean/Math/NumberTheory/OEISA279609/Cutoff.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (cutoff_unique)
+    lean: A279609Cutoff.cutoff_unique
+    module: lean/Math/NumberTheory/OEISA279609/Cutoff.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (prefix_chart)
+    lean: A279609Path.prefix_chart
+    module: lean/Math/NumberTheory/OEISA279609/SupportPath.lean
+    status: proved
+  - source: (6.3) (interval_test)
+    lean: A279609Path.interval_test
+    module: lean/Math/NumberTheory/OEISA279609/SupportPath.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (all_separated)
+    lean: A279609Path.all_separated
+    module: lean/Math/NumberTheory/OEISA279609/SupportPath.lean
+    status: proved
+  - source: Sections 6 and 8, rates, cutoff and exhaustion (extension_length)
+    lean: A279609Finite.extension_length
+    module: lean/Math/NumberTheory/OEISA279609/Finite.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (rounded)
+    lean: A279609Rounding.rounded
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (add)
+    lean: A279609Rounding.add
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (sub)
+    lean: A279609Rounding.sub
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (scale)
+    lean: A279609Rounding.scale
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (product)
+    lean: A279609Rounding.product
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (quotient)
+    lean: A279609Rounding.quotient
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (log_split)
+    lean: A279609Rounding.log_split
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: (7.1) (equation16)
+    lean: A279609Intervals.equation16
+    module: lean/Math/NumberTheory/OEISA279609/Intervals.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (exponential_remainder)
+    lean: A279609Intervals.exponential_remainder
+    module: lean/Math/NumberTheory/OEISA279609/Intervals.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (exp_four_squares)
+    lean: A279609Rounding.exp_four_squares
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (offset_bounds)
+    lean: A279609Certificate.offset_bounds
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: (7.2) (normalized_formula)
+    lean: A279609Certificate.normalized_formula
+    module: lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (strict_test)
+    lean: A279609Rounding.strict_test
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Section 7, outward rounding, series bounds and comparison (fallback)
+    lean: A279609Rounding.fallback
+    module: lean/Math/NumberTheory/OEISA279609/Rounding.lean
+    status: proved
+  - source: Sections 7 and 8, prime count and integer margins (sieve_bound)
+    lean: A279609Sieve.sieve_bound
+    module: lean/Math/NumberTheory/OEISA279609/PrimeCount.lean
+    status: proved
+  - source: Sections 7 and 8, prime count and integer margins (prime_count)
+    lean: A279609Sieve.prime_count
+    module: lean/Math/NumberTheory/OEISA279609/PrimeCount.lean
+    status: proved
+  - source: Sections 7 and 8, prime count and integer margins (initial)
+    lean: A279609Table.initial
+    module: lean/Math/NumberTheory/OEISA279609/NumericalTable.lean
+    status: proved
+  - source: Sections 7 and 8, prime count and integer margins (constants)
+    lean: A279609Table.constants
+    module: lean/Math/NumberTheory/OEISA279609/NumericalTable.lean
+    status: proved
+  - source: Sections 7 and 8, prime count and integer margins (terminal)
+    lean: A279609Table.terminal
+    module: lean/Math/NumberTheory/OEISA279609/NumericalTable.lean
+    status: proved
+  - source: Sections 7 and 8, prime count and integer margins (all_rows)
+    lean: A279609Table.all_rows
+    module: lean/Math/NumberTheory/OEISA279609/NumericalTable.lean
+    status: proved
+  - source: Section 1, enumerating all maximizers, shifts and consecutive pairs (isCA_iff)
+    lean: IndexAudit.isCA_iff
+    module: lean/Math/NumberTheory/OEISA279609/Indexed.lean
+    status: proved
+  - source: Section 1, enumerating all maximizers, shifts and consecutive pairs (a_eq)
+    lean: IndexAudit.a_eq
+    module: lean/Math/NumberTheory/OEISA279609/Indexed.lean
+    status: proved
+  - source: Section 1, enumerating all maximizers, shifts and consecutive pairs (start)
+    lean: IndexAudit.start
+    module: lean/Math/NumberTheory/OEISA279609/Indexed.lean
+    status: proved
+  - source: Section 1, enumerating all maximizers, shifts and consecutive pairs (shifted)
+    lean: IndexAudit.shifted
+    module: lean/Math/NumberTheory/OEISA279609/Indexed.lean
+    status: proved
+  - source: Section 1, enumerating all maximizers, shifts and consecutive pairs (consecutive)
+    lean: IndexAudit.consecutive
+    module: lean/Math/NumberTheory/OEISA279609/Indexed.lean
+    status: proved
+  - source: Section 1, enumerating all maximizers, shifts and consecutive pairs (eventual)
+    lean: IndexAudit.eventual
+    module: lean/Math/NumberTheory/OEISA279609/Indexed.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (cross)
+    lean: HarmonicAudit.cross
+    module: lean/Math/NumberTheory/OEISA279609/HarmonicAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (anchor)
+    lean: HarmonicAudit.anchor
+    module: lean/Math/NumberTheory/OEISA279609/HarmonicAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (logInterval)
+    lean: HarmonicAudit.logInterval
+    module: lean/Math/NumberTheory/OEISA279609/LogExpAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (expInterval)
+    lean: HarmonicAudit.expInterval
+    module: lean/Math/NumberTheory/OEISA279609/LogExpAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (relative)
+    lean: HarmonicAudit.relative
+    module: lean/Math/NumberTheory/OEISA279609/LogExpAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (factor)
+    lean: HarmonicAudit.factor
+    module: lean/Math/NumberTheory/OEISA279609/FloorsAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (interval)
+    lean: HarmonicAudit.interval
+    module: lean/Math/NumberTheory/OEISA279609/FloorsAudit.lean
+    status: proved
+  - source: Section 7, rational enclosures used for Theorem 7.1 (integer)
+    lean: HarmonicAudit.integer
+    module: lean/Math/NumberTheory/OEISA279609/FloorsAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term7)
+    lean: HarmonicAudit.term7
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term8)
+    lean: HarmonicAudit.term8
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term9)
+    lean: HarmonicAudit.term9
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term10)
+    lean: HarmonicAudit.term10
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term11)
+    lean: HarmonicAudit.term11
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term12)
+    lean: HarmonicAudit.term12
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term13)
+    lean: HarmonicAudit.term13
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term14)
+    lean: HarmonicAudit.term14
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term15)
+    lean: HarmonicAudit.term15
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term16)
+    lean: HarmonicAudit.term16
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term17)
+    lean: HarmonicAudit.term17
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term18)
+    lean: HarmonicAudit.term18
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term19)
+    lean: HarmonicAudit.term19
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term20)
+    lean: HarmonicAudit.term20
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term21)
+    lean: HarmonicAudit.term21
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Theorem 7.1, table of floors at positions 7 to 22 (term22)
+    lean: HarmonicAudit.term22
+    module: lean/Math/NumberTheory/OEISA279609/TableAudit.lean
+    status: proved
+  - source: Sections 1 and 7, inputs and exact floors at positions 1 to 22 (actualInputs)
+    lean: IndexAudit.actualInputs
+    module: lean/Math/NumberTheory/OEISA279609/OEISAudit.lean
+    status: proved
+  - source: Sections 1 and 7, inputs and exact floors at positions 1 to 22 (rank14)
+    lean: IndexAudit.rank14
+    module: lean/Math/NumberTheory/OEISA279609/OEISAudit.lean
+    status: proved
+  - source: Sections 1 and 7, inputs and exact floors at positions 1 to 22 (termAt14)
+    lean: IndexAudit.termAt14
+    module: lean/Math/NumberTheory/OEISA279609/OEISAudit.lean
+    status: proved
+  - source: Sections 1 and 7, inputs and exact floors at positions 1 to 22 (first22)
+    lean: IndexAudit.first22
+    module: lean/Math/NumberTheory/OEISA279609/OEISAudit.lean
+    status: proved
+  - source: Sections 1 and 7, inputs and exact floors at positions 1 to 22 (entries_get)
+    lean: IndexAudit.entries_get
+    module: lean/Math/NumberTheory/OEISA279609/OEISAudit.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (nextThree)
+    lean: IndexAudit.nextThree
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (bounds23)
+    lean: IndexAudit.bounds23
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (term23)
+    lean: IndexAudit.term23
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (bounds24)
+    lean: IndexAudit.bounds24
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (term24)
+    lean: IndexAudit.term24
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (bounds25)
+    lean: IndexAudit.bounds25
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (term25)
+    lean: IndexAudit.term25
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, last three positions of the table (extra_terms)
+    lean: IndexAudit.extra_terms
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, shortfall, earlier comparisons and first decrease (scaled_deficit)
+    lean: IndexAudit.scaled_deficit
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, shortfall, earlier comparisons and first decrease (doubles_before)
+    lean: IndexAudit.doubles_before
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, shortfall, earlier comparisons and first decrease (scaled_step)
+    lean: IndexAudit.scaled_step
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, shortfall, earlier comparisons and first decrease (first_scaled_drop)
+    lean: IndexAudit.first_scaled_drop
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 7.1, shortfall, earlier comparisons and first decrease (scaled_not_monotone)
+    lean: IndexAudit.scaled_not_monotone
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Corollary 3.3, weak Robin condition (robin_h3)
+    lean: IndexAudit.robin_h3
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Section 1, all pairs and the indexed condition (all_pairs)
+    lean: IndexAudit.all_pairs
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Corollary 1.2, nonnegativity (nonnegative)
+    lean: IndexAudit.nonnegative
+    module: lean/Math/NumberTheory/OEISA279609/Scaled.lean
+    status: proved
+  - source: Theorem 1.1, all three equivalences as one conjunction.
+    lean: A279609Registry.criteria
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Section 1, the all-pairs statement and the sequence indexed in increasing order.
+    lean: A279609Registry.all_pairs
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Section 1, the criterion after deleting an arbitrary finite prefix.
+    lean: A279609Registry.shifted
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Corollary 1.2, nonnegativity at every colossally abundant argument.
+    lean: A279609Registry.nonnegative
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Corollary 3.3, equivalence of the non-strict Robin bound (H3) and RH.
+    lean: A279609Registry.robin_criterion
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Proposition 3.2, negative excursions on colossally abundant integers if RH fails.
+    lean: A279609Registry.excursions
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Proposition 5.2 and (5.3), quantitative growth from bounds at just two endpoints.
+    lean: A279609Registry.growth
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Sections 1 and 6, the unique failure of strict growth of the real gap under RH.
+    lean: A279609Registry.exception
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Theorem 7.1, the inputs at positions 23, 24 and 25.
+    lean: A279609Registry.inputs
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Theorem 7.1, the exact integer parts at those three positions.
+    lean: A279609Registry.values
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Theorem 7.1, the unscaled increase and the exact shortfall from doubling.
+    lean: A279609Registry.deficit
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Theorem 7.1, minimality of the first scaled decrease with an arbitrary exponent offset.
+    lean: A279609Registry.first_scaled_drop
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Theorem 7.1, failure of monotonicity of the scaled sequence for every allowed starting index.
+    lean: A279609Registry.scaled_failure
+    module: lean/Math/NumberTheory/OEISA279609/Main.lean
+    status: proved
+  - source: Figure 1. At slope log(6/5) / log 5 the maximizing integers above 1 are exactly 12 and 60.
+    lean: A279609Figure.contacts
+    module: lean/Math/NumberTheory/OEISA279609/FigureSupport.lean
+    status: proved
+  - source: Figure 1. The score at 12 bounds every score for n at least 2, with both equality cases.
+    lean: A279609Figure.intercept
+    module: lean/Math/NumberTheory/OEISA279609/FigureSupport.lean
+    status: proved
+  - source: Figure 1. Every other integer n at least 2 lies strictly below the supporting line.
+    lean: A279609Figure.strict_below
+    module: lean/Math/NumberTheory/OEISA279609/FigureSupport.lean
+    status: proved
+  - source: Section 8. All 22 signed differences for the fixed data, including precisely which rows agree.
+    lean: A279609History.exact_rows
+    module: lean/Math/NumberTheory/OEISA279609/HistoricalRows.lean
+    status: proved
+  - source: Proposition 6.2. The root of any valid nonempty heap attains the maximum upper numerator.
+    lean: A279609Queue.Heap.root_max
+    module: lean/Math/NumberTheory/OEISA279609/QueueHeap.lean
+    status: proved
+  - source: Proposition 6.2. Linking two valid heaps preserves validity.
+    lean: A279609Queue.Heap.valid_link
+    module: lean/Math/NumberTheory/OEISA279609/QueueHeap.lean
+    status: proved
+  - source: Proposition 6.2. Linking two heaps preserves the combined multiset of entries.
+    lean: A279609Queue.Heap.items_link
+    module: lean/Math/NumberTheory/OEISA279609/QueueHeap.lean
+    status: proved
+  - source: Proposition 6.2. Pairwise merging valid children produces a valid heap.
+    lean: A279609Queue.Heap.valid_pairs
+    module: lean/Math/NumberTheory/OEISA279609/QueueHeap.lean
+    status: proved
+  - source: Proposition 6.2. Pairwise merging preserves the multiset of all child entries.
+    lean: A279609Queue.Heap.items_pairs
+    module: lean/Math/NumberTheory/OEISA279609/QueueHeap.lean
+    status: proved
+  - source: Proposition 6.2. The initial heap represents the product 1 with one slot for each prime at most
+      65536.
+    lean: A279609Queue.initial_represents
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Proposition 6.2. Every representing heap contains exactly 6542 entries.
+    lean: A279609Queue.Represents.size
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Proposition 6.2. At each positive product the prime factor sum in a slot divides the full divisor
+      sum.
+    lean: A279609Queue.slot_divides
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Proposition 6.2. Removing the root leaves a valid heap representing exactly the other primes.
+    lean: A279609Queue.pop_spec
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Proposition 6.2. Reinserting the updated slot restores the representation at the enlarged product.
+    lean: A279609Queue.push_spec
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Proposition 6.2. An upper bound below the lower cutoff for every slot forces a halt.
+    lean: A279609Queue.halt_of_stops
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Proposition 6.2. A separated winner forces the corresponding emission and the correct gap and
+      next state.
+    lean: A279609Queue.emit_of_wins
+    module: lean/Math/NumberTheory/OEISA279609/QueueInvariant.lean
+    status: proved
+  - source: Sections 6 and 7. The integer bounds enclose the rate for every integer base above one and positive
+      sum.
+    lean: A279609Queue.Rates.rate_bounds
+    module: lean/Math/NumberTheory/OEISA279609/QueueRates.lean
+    status: proved
+  - source: Sections 6 and 7. The integer cutoff interval encloses the real threshold.
+    lean: A279609Queue.Rates.cutoff_bounds
+    module: lean/Math/NumberTheory/OEISA279609/QueueRates.lean
+    status: proved
+  - source: Sections 6 and 7. Each prime slot encloses the real next rate.
+    lean: A279609Queue.Rates.slot_bounds
+    module: lean/Math/NumberTheory/OEISA279609/QueueRates.lean
+    status: proved
+  - source: Proposition 6.2. Every non-rejected choice on a representing heap has its stated real-rate meaning.
+    lean: A279609Queue.choose_sound
+    module: lean/Math/NumberTheory/OEISA279609/QueueRates.lean
+    status: proved
+  - source: Proposition 6.2. From any represented positive product and its divisor sum a successful run
+      has an exact path, product and divisor sum.
+    lean: A279609Queue.run_sound
+    module: lean/Math/NumberTheory/OEISA279609/QueueRates.lean
+    status: proved
+  - source: Proposition 6.2. Every successful enumeration from 1 has the same soundness guarantee without
+      a trace hypothesis.
+    lean: A279609Queue.enumerate_sound
+    module: lean/Math/NumberTheory/OEISA279609/QueueRates.lean
+    status: proved
+  - source: Proposition 6.2. Kernel reduction checks valuations, adjacent bounds, cutoff inequalities and
+      the final equality.
+    lean: A279609Queue.Audit.selected_order
+    module: lean/Math/NumberTheory/OEISA279609/QueueOrder.lean
+    status: proved
+  - source: Proposition 6.2. The final upper numerators of all queued primes are below the lower cutoff.
+    lean: A279609Queue.Audit.terminal_stop
+    module: lean/Math/NumberTheory/OEISA279609/QueueOrder.lean
+    status: proved
+  - source: Proposition 6.2. The chain and terminal bound control every candidate by backward induction.
+    lean: A279609Queue.upper_bound
+    module: lean/Math/NumberTheory/OEISA279609/QueueCorrect.lean
+    status: proved
+  - source: Proposition 6.2. The head of each nonempty chain beats all rivals by the required separation.
+    lean: A279609Queue.wins_of_ladder
+    module: lean/Math/NumberTheory/OEISA279609/QueueCorrect.lean
+    status: proved
+  - source: Proposition 6.2. For a checked chain and terminal bound the fuel test determines the full output.
+    lean: A279609Queue.run_spec
+    module: lean/Math/NumberTheory/OEISA279609/QueueCorrect.lean
+    status: proved
+  - source: Proposition 6.2. Every fuel limit below 6664 gives failure and every larger or equal limit gives
+      the stated list, product, sum and minimum.
+    lean: A279609Queue.execution
+    module: lean/Math/NumberTheory/OEISA279609/QueueCorrect.lean
+    status: proved
+  - source: Proposition 6.2. The queue generates all 6664 prefix products in order, maintains the invariant
+      and divisor sum at every step, compares against all primes and reports the exact least gap.
+    lean: A279609Queue.correctness
+    module: lean/Math/NumberTheory/OEISA279609/QueueCorrect.lean
+    status: proved
+acknowledgements: Gene Ward Smith posed the questions. The catalogue statement was contributed by rantech-za.
+  This development adapts Robin1984 and PrimeNumberTheoremAnd. The source headers and porting notes give
+  attribution.

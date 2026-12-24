@@ -1,0 +1,36 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Record indices for congruence classes of lattice triangles},
+  pdfsubject={Geometry of numbers and lattice point enumeration},
+  pdfkeywords={lattice triangles, record indices, Gaussian integers, OEIS A372915, OEIS A372916}}
+\title[Record indices for lattice triangles]{Record indices for congruence classes\\ of lattice triangles}
+\author{Chen Yanxi}
+\date{December 24, 2026\quad Version 1.2.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 11H06. Secondary 11P21, 52C05}
+\keywords{lattice triangle, congruence, record index, Gaussian integer, primitive vector}
+\begin{document}
+\begin{abstract}
+Let $T(n)$ count the congruence classes of triangles of area $n$
+with vertices in $\Z^2\cap[0,n]^2$, allowing reflections. We count
+$0$ as the first strict record index, with $T(0)=0$. We prove two
+conjectures of Felix Huber. The fifth record index, $5$, is the only
+one coprime to six, and every record index from the thirty-third
+onward is divisible by six. In fact, if $n\ge106$ and $6\nmid n$,
+then $T(m)>T(n)$ for some positive multiple $m$ of six below $n$.
+We count primitive directions in lattices of index $2n$ and compare
+the areas of unions of rotated squares. The Lean proof of both conjectures
+includes the full finite comparison through $5\,000\,000$. We also prove that for $0<\theta<2/3$ every
+sufficiently large record index $n$ is divisible by all positive
+integers up to $(\log n)^\theta$.
+\end{abstract}
+\maketitle
+\input{sections/01-records}
+\input{sections/02-directions}
+\input{sections/03-rotations}
+\input{sections/04-estimate}
+\input{sections/05-comparison}
+\input{sections/06-finite}
+\input{sections/07-divisibility}
+\input{sections/07-verification}
+\input{references}
+\end{document}

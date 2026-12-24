@@ -1,0 +1,21 @@
+{
+  "slug": "signed-product-configurations",
+  "title": "Point sets with signed products of differences",
+  "short_title": "Point sets with signed products of differences",
+  "area": "Geometry",
+  "authors": [],
+  "status": "research",
+  "kind": "Restricted result",
+  "scope": "partial",
+  "summary": "If every pair of distinct points has coordinate differences with product ±1, there are at most 3ⁿ points in dimension n over any field. The linear bound remains open.",
+  "summary_zh": "若每对相异点的坐标差之积为正负一，则在任意域的 n 维空间中给出 3ⁿ 上界，并研究取等、补全和二维精确值。",
+  "coverage": "文中按底域分别给出界。一般问题要求的线性上界仍未取得。",
+  "references": {
+    "problem": "MO 496608"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/signed-product-configurations/notes/01.md",
+    "materials": "preprints/signed-product-configurations/materials.json"
+  }
+}

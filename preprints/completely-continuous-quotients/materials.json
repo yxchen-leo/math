@@ -1,0 +1,49 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "MO391112 的实 Banach 空间反例",
+      "bytes": 4681,
+      "sha256": "82008a103f1f5e24980b69fa38728b936047286f88b34a0226b616c9890edf42"
+    },
+    {
+      "file": "02.md",
+      "title": "Separating Räbiger's property (V₁) from Pełczyński's property (V)",
+      "bytes": 7128,
+      "sha256": "08afaf67c6d65e05f805e0f8c271892ca097fb0ba00527cbb9f77950a05985a5"
+    }
+  ],
+  "index": "a436a016b03ecf3b8cd37159a1af05d5e9bbacb8dac841fc42d470b323f7ddd7",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "c6379b13dea9a65750e0eeea72a431311b43ecea112f1e595ec0ce859b76be26",
+    "lean": 10,
+    "module_headers": 0,
+    "bytes": 55780,
+    "imports": [
+      "OMAStatements.S_mo_391112"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "5f9b0e9122962db9d06eefd356e2af805a8a90812e1001d269c5ae9dcd2dfc8e",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/RabiBox.lean": "39544f19d4dfd7f4e2dd117168f655dc47b1ea4c387b74665ed41605dc42ec5a",
+      "lean/RabiEnergy.lean": "ed3ecd2aef8edac5993e8bdce557907b52db143366a6155d7e2c79b093953aa3",
+      "lean/RabiExtension.lean": "3a98e74012da6824e4aa791949d38a250829160ccb566893d04be80a62088990",
+      "lean/RabiNotWeak.lean": "183de0f27251356780a14d0f316037f77e4bf1d3e36381d7602553d64687eb68",
+      "lean/RabiPhillips.lean": "86733b908c3c319b8092e60b835c0d4d2efc11acfbfde31c01cc67857acb4993",
+      "lean/RabiStage.lean": "e55d081b3efcda688be7d871222b6562e24783a151819b4119fbefcaf53dd0eb",
+      "lean/RabiUC.lean": "4d81c549d0a1ea6c1dd74de2d70a3f313f9bf11fed7df47ec3a6d848449b7291",
+      "lean/RabiVone.lean": "486465e7f0a647c7c52d4ca20a4fb365c9c02cdf24bba073746651641f5da124",
+      "lean/RabiWeak.lean": "9b1d379d19985947ad5bc10fe8a4f0800cf348e8028cfc86cd78482a9d25d864",
+      "submission/proofs/mo-391112.lean": "4a0dae49efa6ad684374cb5b3333fe7e9ebaf617101fe5ca0b4b9e267fea924d"
+    }
+  },
+  "guide": "d8a1ee7a77743ea82698bc15c3b9d991a5c12e400c2b4923cbb211dac19ede87"
+}

@@ -1,0 +1,28 @@
+A finite covering proof of Pollock's octahedral number conjecture
+Copyright 2026 Chen Yanxi
+
+The original Lean code, C and Python programs, verification scripts,
+software documentation and build files are licensed under the Apache
+License, Version 2.0 (LICENSE). To the extent rights attach to the
+original verification outputs and input lists, the same license applies.
+
+The manuscript, its TeX sources in paper/, the PDF in output/pdf/ and the
+paper-source archive are copyright 2026 Chen Yanxi. All rights reserved.
+The software license does not cover those works.
+
+Pollock posed the seven-term problem. Brady's symmetric-pair construction
+and the regular forms in Table I of Jones and Pall are used in the proof.
+OEIS A282349 and the Pollock comment on A131280 record the conjecture.
+The paper and docs/contributions.md identify prior arguments, related
+submissions, the author's own work and AI assistance. The data list
+mathematical coefficients. No scans or text of the cited papers are
+distributed here.
+
+The publication scripts, replay driver and type comparator adapt code by
+Chen Yanxi from the following Apache-2.0 projects.
+https://github.com/yxchen-leo/constant-margin-matrix-inequality/tree/v1.0.1
+https://github.com/yxchen-leo/record-lattice-triangles/tree/v1.0.1
+https://github.com/yxchen-leo/planar-cosine-sums
+https://github.com/yxchen-leo/powers-of-two-traces
+
+Lean, Mathlib and other external tools retain their respective licenses.

@@ -1,0 +1,195 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A380494 的一对逆序素数，64153 先于 64151",
+      "bytes": 26897,
+      "sha256": "492a35c499e44d6645a1e8e717be73b433850de47077fda0590bf1f36883fd93"
+    },
+    {
+      "file": "02.md",
+      "title": "A380494 · 遍历性与素数顺序",
+      "bytes": 979,
+      "sha256": "5162f0fd31903685ea6e067eded731d088271d6ea7cc22c846d8a3240bcb12de"
+    },
+    {
+      "file": "03.md",
+      "title": "A380494 中 107 与 109 的出现顺序",
+      "bytes": 16469,
+      "sha256": "4ecdb5635d8715dc14fa22656d2293e36baddc6c12f97de6ba5cbbb8a2f71255"
+    },
+    {
+      "file": "04.md",
+      "title": "A380494　107 在 109 之前出现",
+      "bytes": 9013,
+      "sha256": "8ad16309d1c56613e5a10352295de70aedcb14e54823b1c0dc04a816eaa8fd87"
+    },
+    {
+      "file": "05.md",
+      "title": "A380494 中 107 与 109 的顺序",
+      "bytes": 15972,
+      "sha256": "767280b28cc717928bf50addec794e79d66426de4021072c46cff5f7bdd27b40"
+    },
+    {
+      "file": "06.md",
+      "title": "A380494 中 107 和 109 的出现顺序",
+      "bytes": 16622,
+      "sha256": "6073ce86bcf4dc2bc72af20b8f818700193766993d10b6dd748d6f5ab778047f"
+    },
+    {
+      "file": "07.md",
+      "title": "A380494 中的 107 与 109",
+      "bytes": 14692,
+      "sha256": "53c773255eaa7ca296a6f4c0c58309f6183711492425a102474ad68329456f7c"
+    },
+    {
+      "file": "08.md",
+      "title": "A380494 中素数 107 与 109 的出现顺序",
+      "bytes": 10067,
+      "sha256": "d17ce706d9dc1af8799eacf8a323e003d07180f4131b328ba672d25ddeb4ac5b"
+    },
+    {
+      "file": "09.md",
+      "title": "A380494　遍历性和素数顺序",
+      "bytes": 8683,
+      "sha256": "433f51f8d3bcd3e31b0aa03b520f836d98ed52d4b6b77be6611c8ef91890cb76"
+    },
+    {
+      "file": "10.md",
+      "title": "7128 位整数，任意前缀进度下的数位和",
+      "bytes": 7364,
+      "sha256": "303c8281737ca9d6998e5be49f53e87155521e15b4ccaead3308495b00c24258"
+    },
+    {
+      "file": "11.md",
+      "title": "用另一组整数不等式核验 64151 与 64153",
+      "bytes": 5196,
+      "sha256": "df8e1206eacd38af04e1da811ba3a9d6b65583d8625cb69ee4303079d66f7a6f"
+    },
+    {
+      "file": "12.md",
+      "title": "只减一个 10 的幂，适用于几乎所有数位和",
+      "bytes": 7909,
+      "sha256": "621eeddfce7d98a311ecdcbbe37aee3c438dca4507e63e37adad7af6a8c9d463"
+    },
+    {
+      "file": "13.md",
+      "title": "A380494 的间距二，例外集的幂次估计",
+      "bytes": 21345,
+      "sha256": "31ea661d226ce4a557bc7e747c17b29df1eef01828e9e1a5c1a158a5c2d360da"
+    },
+    {
+      "file": "14.md",
+      "title": "A380494 的首次出现时间，间距至少六",
+      "bytes": 12941,
+      "sha256": "fd743421809521d9328e8e3b46d65be8d14d7412c524ec74cea4a8c444c50e81"
+    },
+    {
+      "file": "15.md",
+      "title": "间距至少四时，例外至多为四分之三次幂再加任意小指数",
+      "bytes": 9482,
+      "sha256": "9f4bc2160b0ab77fe139598af56c0b88d53b1be2169e1311d56b45608ed57903"
+    },
+    {
+      "file": "16.md",
+      "title": "A380494 的首次数位和与有界素数差",
+      "bytes": 20726,
+      "sha256": "e363f7dbefb744a12bf8635efe89d3447e0efe9cee73ca60d3d60e5bfbf23c6d"
+    }
+  ],
+  "index": "d70f896c1833ce0521b1e9292ba223ebd958ff08dde1b5c08e4058b4e364d43c",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "8f9ee32cf310a1293998adfd8949c1618e49e0dff1e940f9cd51dcee346d88a7",
+    "lean": 19,
+    "module_headers": 0,
+    "bytes": 95658,
+    "imports": [
+      "A380494_disproof",
+      "A380494_residue_certificate",
+      "A380494_rough_supply",
+      "A380494_wheel_prec_results",
+      "OMAReductions.R_oeis_a380494_R1_H2_R1",
+      "OMAStatements.S_oeis_a380494"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [],
+    "files": {
+      "107_109/A380494Driver66Standalone.lean": "189e112a34553f23c68502a8b1b68d0ab9496b6f880ba90c3b33a85cc344dd2e",
+      "107_109/直接核验/A380494Pair.lean": "de9105502ad9d8917eb2d2b6b7833d11d21835fa42c93a7e6587099ca63e0754",
+      "107_109/直接核验/PairStandalone.lean": "b8f1c574bcf2d9703c38e337f2c27c27f4218ddfa1a4d51426c7927aca57a880",
+      "A380494Bounds64151.lean": "709723da652d9376113ff938ca2d62ff53410b9e3ea8478755ff7f64e7d37938",
+      "A380494Driver54.lean": "1da3a458149b654a085751c8f71cbffc8916ddfeb37a71122b92e4ba97a55280",
+      "A380494Driver66.lean": "83af7809f478baac8112eaa32ae994a3ae46e063c1a62b2b207a3530d1624667",
+      "A380494GapCertificates.lean": "e7b7119bd11eda1d694d1fd849100a42851898c37eb7bc3f1e1eff36db672cf6",
+      "A380494Pair64151.lean": "35986998c2e0d1e399ae3ba94be9d4ebddf0d10670a3e28aa430a71c0315d00a",
+      "A380494PrimeDrivers.lean": "1975dae603b00ad32875d2b90fa3d958cd238ec87712942e466620f6a4947bfc",
+      "A380494SuccessorCoverage.lean": "44bda2e3e8eec5222a9639509136c0c6cca395bfaff9240fe047ca91b38c1690",
+      "A380494WeightedPrefixes.lean": "3c8bef41ffde1fb53d41321be22e3197e49b6a2d8d6305c80095f68872e5e993",
+      "ALIASES.txt": "11fcb419027a2c56ab2c6a0a2ae981438af4c26e255a95af7171be98d2aa6213",
+      "ATTRIBUTION.txt": "d37f22c633f24621c75b461a1ab29cedb724aea92f1445df2a71190ddc872cb0",
+      "H2_R1_H2/64151/BranchConclusions.lean": "6775809c20463bf0091e1155f4e2c82e52fb038a7f937027e1398aa5af9fbb36",
+      "H2_R1_H2/64151/BranchLogic.lean": "3242b8e9b7d1e95c144788b1e21c445a2c9d67b9000841f0fc22214ad0e6e4d5",
+      "H2_R1_H2/64151/DelaySupply.lean": "6a0d45d2b3ff93fb1ce9c426bddaa995ae33322233fcdbcc9cb1a3b5b57636e6",
+      "H2_R1_H2/64151/Driver32077.lean": "746645d9ad19b85990510a6773b5994d9c6f82ca7eada865ce12bffa0dac590a",
+      "H2_R1_H2/64151/RootRefutation.lean": "b65ba21481a86e7739b935a7943649a5a38b62cd52fbc40e9ea89fc841debe3d",
+      "H2_R1_H2/64151/Standalone64151.lean": "eba54f7284066be1258cec3d389fee5e206f23e55502618875bd3989a3e7718e",
+      "INDEX.txt": "1feb86f3b3559a1001773605e38317b9a4ff2a886fa626342e9e6148862e57d6",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "oeis-a380494.R1.H2.R1.H2.R1.lean": "8b927d84b3f7912836c6cab5a9cf94277e6b536c9c15540dd07f205a0767defe",
+      "整题证否提交_2448391/RootRefutation.lean": "b65ba21481a86e7739b935a7943649a5a38b62cd52fbc40e9ea89fc841debe3d"
+    }
+  },
+  "computation": {
+    "files": {
+      "107_109/check_54_six.py": "fd5fbd747f7347b914ed8eb7e9120226743bba0c3604d7f89b511127f3e23384",
+      "107_109/verify_107_109.py": "e680f8659ccb058657ce40c8b0848a07ab40c22c29481124f2620e356b55f35f",
+      "107_109/verify_54.py": "98d18ab11baf6ba9e8a8cdc591302913da4cdba9f494591ed105de99c606d7f9",
+      "107_109/verify_63_layers.py": "2eb8d38ccf13ac5623c424c68db5314b5f101e724be638c23be0020160d3725a",
+      "107_109/verify_63_times.py": "9cc3625805c27e9502618cb6011344197f2d8afa57f9299c87715144eee02151",
+      "107_109/verify_63_weight.py": "9a25d650eec4575f19d80aa65658aa6da9c0295f523cf4f6d10e3a2371da2fa5",
+      "107_109/verify_66.py": "f987f77881cb54b75498d276899f2ede4ac3a8d0a0909a620d3bbc44f0f359d7",
+      "107_109/verify_positions.py": "5e4c726630d69579ad9e24c4d03be5c62affe2cd17a54c6c91f71bb2e1603613",
+      "107_109/verify_window.py": "015381c7a094c3e35e0bef70be6d52cbf64c9b15204cc750472ad681c2c69f92",
+      "107_109/直接核验/count_again.py": "66006c1af730ba4f27c872309de1d477104ceb1d46f181e1a9633d0dee565b46",
+      "107_109/直接核验/milestones.py": "4513201182de1351426a15e753fcb303a022446eae49285ec2dbd0c87dbf8e7f",
+      "107_109/直接核验/timing.py": "32860113b85f50195c049ef93981f7960968b9515bb2c55f919c2871ab89e323",
+      "H2_R1_H2/compare_minima.py": "8080e4d5941d9af624a175f569993fc03dbf7bf34a8a610e1322ddc71b860c23",
+      "H2_R1_H2/first_sums.py": "dadc4054a47dfc7c1860f4ec325810c084f1c18c4caebabfe480c10f6cea4b12",
+      "H2_R1_H2/test_condition.py": "7a32902459e5c5ca9fe31182b3a81a271ab6f675f16db0ea2fc8a3117f9bf676",
+      "H2_R1_H2/64151/digits.py": "97c4d56d6c28d84183aa3c4932ee636d1bce2bd930caa1b30edc48bb20d76675",
+      "H2_R1_H2/64151/estimate.py": "7331268c84cff8a28abe74170b6a8ed4afa80a154fa963c11a2ce39825784381",
+      "H2_R1_H2/64151/layers.py": "551bc5a6a0040485f44e2d49a658d19d044d222471a109a6e104201603c93471",
+      "H2_R1_H2/64151/prototype.py": "83bcbf08b6310e2660fcd2f20739d5a7ada60ac615938b4dd71b435f10dd5306",
+      "H2_R1_H2/64151/second_check.py": "3b8b529959d1328ef7f3d66ed303f3e32593e461efbead5a8fb4b3c871e426a7",
+      "107_109/check_66_five.c": "4e08b3e75e72d5caff8a0b578bc51b6599afefa58afc3eb41b6920b00e237238",
+      "107_109/check_five.c": "e9f900fd525ea6784e93aac78d771ca575074fbbab8b894f890e9ee7d817e025",
+      "107_109/layers54.c": "dcf4ce86c7d93ecff2852d9a2e14d277c1839beb20bc438505c5a4fc879337e1",
+      "107_109/progression_counts.c": "3ced1f05f6c829d32eb77b7d23d5fa844110d8ee4b6cb752d7488c7b7a73162c",
+      "107_109/直接核验/after107.c": "04b5bdb18033d1f76628d75cfbf5f44eade5d7c29c1ef21dd4d656c4b9271e2e",
+      "107_109/直接核验/audit.c": "5cacffc66d36767a5cfab8673fb0eeb99fbcd6f0b899dce65f5497be3fb0249d",
+      "107_109/直接核验/generate.c": "bbb6bf0ab70272011366ea8b13054a8f42bf3de94ce7b61c885f7912cbb3d452",
+      "107_109/直接核验/record.c": "54ac7d28017b4bc936315c1df50cd9301106cc272e89b00a31860fac0f06f0e6",
+      "H2_R1_H2/check_pattern.c": "a5dda9ed5861c7fe5f027e26ea8f571d16c0e4ff5eae0e463d954c5d846e3727",
+      "H2_R1_H2/two_digits.c": "dcb74d65d896058387572b6281e1bc3510c80be0436d2655afea3afa692eca70",
+      "H2_R1_H2/64151/bounds.c": "e996526bfbc007ce616da79bfcacb9a6ac6dfe65e6e86551ca16db8923ba3440",
+      "107_109/bounds.tsv": "1f7ac18b3fde16e193e0323515770017f33c94603387f6bebd3e11b99bf92bbf",
+      "107_109/cuts_39.tsv": "94fdf17ac72abdf7e657b258c2133cbb46acf973ef5a749df7c921bfc48ee12e",
+      "107_109/depth_37_63.json": "8aa10fd3da3d54eae655b9f846dbc278d50f09dbacf74739ef71abd48aca6509",
+      "107_109/直接核验/109前逐项核对.tsv": "ad7cc9038a02257a2afd7d284ab837e57e11d480ec8a4fb5c7ec7aad2420d106",
+      "107_109/直接核验/分段复核.tsv": "f7810df358dee7a36a650ac89d8471021833caf36d8b7a8159d18cddb275979a",
+      "107_109/直接核验/延长段复核.tsv": "7bc81e68bae16cc9fd644da63c94b80a84edcab128e87268a0563706c642f6c7",
+      "107_109/直接核验/末段逐项核对.tsv": "a0e62955565eb81f437612b843a7e8059691acc00d8d46596a510d29e88ab1e2",
+      "107_109/直接核验/素数位置.tsv": "a51380f39f1ef6cae555d5a0d2775ab4ec83acd505a4360f5748e536c164705f",
+      "107_109/直接核验/除数61与63.tsv": "ed235a163c9df39767dac2215c1b82f3b7aea97cb6c26ef8c3fbcc785f11b8a4",
+      "H2_R1_H2/compare_hits.tsv": "1e790bd34b785472a936a198bccde00353f3778bfc77efcd9590e1f54ebfe080",
+      "H2_R1_H2/first_sums.tsv": "686054faded65826171afe5f5c6c8dd8b0b732a6271ed4c4960e513317a9a1bb",
+      "H2_R1_H2/two_digits_misses.tsv": "969f463b1cdd26bc6478e42294790bb4e5d1647bf2542d1e41f3f03b3a0180d6"
+    },
+    "packed": {}
+  },
+  "guide": "913aac82017c5e50bf320e9c464e6500c99dc48a73828e229358661924c54b06"
+}

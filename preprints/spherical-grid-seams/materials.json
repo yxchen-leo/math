@@ -1,0 +1,24 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A seam estimate for the spherical grid problem",
+      "bytes": 15259,
+      "sha256": "31cd72d276a92237c305566d906c0fdbff4301f08730983432a0f79aa47a4e8f"
+    },
+    {
+      "file": "02.md",
+      "title": "MO391508 球面网格的接缝情形",
+      "bytes": 2130,
+      "sha256": "f74d734d49efd43761e9fd53d058e336102c23d354939a2aa0e293ca9a14c3da"
+    }
+  ],
+  "index": "0b75dc2215e8de45a72615bfc7f9cbc0fbdb70dabf53134a99106c5f07a30d3c",
+  "computation": {
+    "files": {
+      "scripts/verify.py": "c21de61537fc5bf881d2230e22e1bd95693710245dabcfdec5a1f62511ccc086"
+    },
+    "packed": {}
+  },
+  "guide": "0f7bcafea17ea2f6ed20508d9e23599b3ea5143d658d813c6273027d929991e8"
+}

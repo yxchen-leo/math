@@ -1,0 +1,256 @@
+\section{Trace tests for countable monoids}\label{sec:tests}
+
+The obstruction in Example~\ref{ex:nolift} concerns the lifting of a
+symmetry. There is a direct way to decide the trace question for this
+example, even if we change the group of units. We first give tests
+which apply without finite generation.
+
+Throughout this section $D$ is a countable multiplicative submonoid
+of $\C$ containing $1$. We specify when $0\notin D$ is needed.
+By \emph{internal} we mean definable without parameters in $D_{\rm gr}$.
+Write $\mathcal P(D)$ for the stronger trace property allowing arbitrary
+complex parameters in the ambient formula. Each formula uses only
+finitely many of them.
+
+\begin{prop}[Sums and parameters]\label{prop:sums}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\mathcal C(D)$ holds.
+\item For each $r,s\geq 0$, the relation
+$\sum_{i=1}^r x_i=\sum_{j=1}^s y_j$ on $D^{r+s}$ is internal.
+\item For every nonempty finite set of positions and fixed signs,
+there is an internal relation containing all minimal signed zero
+sums on those positions and contained in the signed zero sums.
+\end{enumerate}
+Moreover, $\mathcal P(D)$ holds exactly when $\mathcal C(D)$ holds
+and every singleton of $D$ is internal.
+\end{prop}
+
+\begin{proof}
+We allow repeated values and call a zero sum minimal if no proper
+nonempty subsum vanishes. The relations in (2) are ambient definable.
+Given (2), test the signed equality and exclude the finitely many
+proper nonempty subsums. Conversely, a nonempty signed sum vanishes
+exactly when its positions admit a partition into blocks satisfying
+the relations from (3). For necessity take minimal blocks successively.
+For sufficiency add the zero sums of the blocks. The empty sum
+vanishes unconditionally.
+
+Given (2), we can test an integer polynomial equality by listing
+monomials on the two sides, using multiplicity for the coefficients.
+Monomial values lie in $D$, even when partial sums do not. Products
+are expressed by $M$, and $1$ is the unique multiplicative identity.
+Lemma~\ref{lem:bounded} now gives (1), since Boolean operations and
+quantification over $D$ preserve internal definability.
+
+Allowing parameters gives every singleton by equality. Conversely,
+suppose that (2) holds and each element is individually definable.
+After boundedness, expand each polynomial's finitely many complex
+coefficients in a basis of their span over $\Q(D)$. Test the
+vanishing of each coordinate separately. Clear denominators in
+$\Q(D)$ to get integer polynomial tests in the variables and finitely
+many elements of $D$. Quantify these elements using their singleton
+definitions and apply (2).
+\end{proof}
+
+\begin{thm}[A single sequence test]\label{th:sequence}
+Fix a nonprincipal ultrafilter $\mathcal U$ on $\N$. Then
+$\mathcal C(D)$ holds if and only if the following test succeeds
+in every finite arity. Suppose two sequences of tuples in $D$
+agree on each internal formula on a set in $\mathcal U$, where
+the set may depend on the formula. The two tuples in
+$\C^{\N}/\mathcal U$ then generate isomorphic subfields, with
+a unique isomorphism matching the coordinates in order.
+If $\mathcal C(D)$ holds, the same conclusion holds for every
+index set and ultrafilter.
+\end{thm}
+
+\begin{proof}
+Under $\mathcal C(D)$ every rational polynomial equality on the
+coordinates has an internal test. The tuples in the ultrapower
+therefore have the same ideal of polynomial relations over $\Q$.
+Passing from the two evaluation images to their fraction fields gives
+the required isomorphism, uniquely. This works for every ultrafilter.
+
+Conversely, suppose one of the sum equalities of
+Proposition~\ref{prop:sums} has no internal definition. Enumerate the
+formulas in that arity. For each $n$, two tuples agree on the first
+$n$ formulas but disagree on the equality. Otherwise a union of
+finitely many truth patterns would define it. Put the tuple satisfying
+the equality first in each pair. The resulting sequences agree
+eventually on each fixed formula, but the equality holds for just
+the first tuple in the ultrapower. A coordinate-preserving field
+isomorphism is impossible.
+\end{proof}
+
+\subsection{Ratios and finite orbits}
+Assume now that $0\notin D$. Fix a finite nonempty set of positions
+$I$, signs $\epsilon_i\in\{1,-1\}$ and $j\in I$. Write
+$\rho_j(x)=(x_i/x_j)_{i\in I}$. The \emph{finite-ratio hypothesis}
+says that the minimal solutions of $\sum_{i\in I}\epsilon_i x_i=0$
+give only finitely many such tuples for each choice of $I,\epsilon,j$.
+It follows from the Mann property of $D/D$. Indeed, divide by
+$-\epsilon_j x_j$ and apply finiteness of nondegenerate solutions
+of the resulting unit equation with nonzero coefficients. When
+$D$ is finitely generated the input is supplied by
+\cite[Theorem~1.1]{ESS}, as in Section~\ref{sec:ratios}.
+
+An internal test is \emph{projective} if it is constant on tuples
+with equal $\rho_j$. Call $x$ \emph{projectively algebraic} if
+it lies in a projective internal set on which $\rho_j$ has finite
+image. This definition concerns formulas in the graphs.
+
+\begin{prop}[Projective types]\label{prop:projective}
+Under the finite-ratio hypothesis, $\mathcal C(D)$ holds exactly
+when both statements below hold for all choices of the positions
+and distinguished coordinate.
+\begin{enumerate}
+\item Every minimal signed zero sum is projectively algebraic.
+\item If $x$ is projectively algebraic and $y$ agrees with $x$
+on every projective internal test, there is a unique isomorphism
+$\Q(\rho_j(x))\to\Q(\rho_j(y))$ matching their coordinates.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Under $\mathcal C(D)$, minimality itself is an internal projective
+test. Rational polynomial tests on ratios are also projective and
+internal, by clearing powers of the distinguished coordinate.
+The field argument of Theorem~\ref{th:sequence} gives the second
+assertion.
+
+For the converse choose one minimal solution $x$ per possible
+normalized tuple, for fixed signs. Take a witnessing projective
+set for $x$. For each of its finitely many ratio tuples that
+disagrees with $x$ on some projective internal test, intersect
+with one such test or its complement so as to retain $x$. Every
+remaining tuple agrees with $x$ on all tests. The isomorphism in
+(2) transfers the normalized signed equality to it. The finite
+union over the chosen representatives gives exactly the kind of
+cover required by Proposition~\ref{prop:sums}.
+\end{proof}
+
+\begin{cor}[Finite units and rigidity]\label{cor:rigidity}
+Suppose $D$ is finitely generated with finitely many units. Under
+the finite-ratio hypothesis, $\mathcal C(D)$ is equivalent to
+extendibility of every graph automorphism to $\Q(D)$, and
+$\mathcal P(D)$ is equivalent to rigidity of $D_{\rm gr}$.
+For finite $D$ the ratio hypothesis holds automatically.
+\end{cor}
+
+\begin{proof}
+The units and the irreducible nonunits form a finite internal
+generating set. Indeed, an irreducible is a generator times a unit
+in any fixed finite generating system. To see generation, express
+an element as a unit times a word in the nonunit generators.
+There are finitely many possible exponent vectors for that element.
+Two strictly comparable vectors would make a nonempty product of
+nonunits a unit, and an antichain in $\N^k$ is finite. A word of
+maximal length therefore uses only irreducibles.
+
+The orbit of an enumeration of the set is internal. There are
+finitely many permutations to consider, and each permutation
+which fails to give a graph automorphism fails a test on words
+for equality or one of the graphs. Use the finitely many separating
+tests, including negations where necessary. Evaluating words now
+defines the orbit of any finite tuple. In particular rigidity
+is equivalent to individual definability of all elements.
+
+Under $\mathcal C(D)$ an automorphism preserves all rational
+polynomial relations and hence extends uniquely. In the reverse
+direction choose one minimal solution per ratio tuple as above.
+For each representative take its internal orbit and all tuples
+proportional to members of the orbit, using cross multiplication.
+Extendibility preserves the signed equality on the orbit, and
+proportionality preserves it on the enlarged set. This proves
+the cover condition. Finally the identity extends, so rigidity
+implies $\mathcal C(D)$ and the singleton condition. Apply
+Proposition~\ref{prop:sums} in both directions.
+\end{proof}
+
+For a countable $D\subseteq\C^\times$ with finite ratios, individual
+definability alone already implies $\mathcal P(D)$. In the last
+proof use the singleton of each representative in place of its orbit.
+This argument needs no finite generating set.
+
+\subsection{Dyadic directions}
+Call a set dissociated if distinct finite subsets have distinct sums.
+
+\begin{thm}[A boundary subgroup]\label{th:boundary}
+Let $t$ be transcendental over $\Q$. Every submonoid of
+$\{2^a t^b:a,b\in\Z\}$ containing $2$ has $\mathcal C(D)$.
+For each subgroup $J\leq\Z$, the monoid
+\[
+ D_J=\{2^m t^b:m\in\N,\ b\in\Z,\ m>0\ \text{or}\ b\in J\}
+\]
+has $\mathcal C(D_J)$ and fails $\mathcal P(D_J)$.
+In contrast, every submonoid of $2^\Z$ containing $2$ has
+$\mathcal P(D)$.
+\end{thm}
+
+\begin{proof}
+If $2\in D$ and $D$ is dissociated, the carry argument in
+Theorem~\ref{th:dyadic} applies to both sides of each sum equality.
+Each replacement of equal entries $x,x$ by $2x$ uses $A$ and
+shortens a list. Once both lists have distinct entries they have
+equal sums exactly when their underlying sets agree. For fixed
+lengths only finitely many carry patterns occur, so the test is
+internal. Apply Proposition~\ref{prop:sums}.
+
+More generally, a union of sets $2^\Z b_i$ is dissociated when
+the $b_i$ are linearly independent over $\Q$. A finite equality
+splits into one binary equality for each direction. Clear a
+common power of two and use uniqueness of binary expansions.
+The directions $t^b$, $b\in\Z$, are independent since a finite
+rational relation becomes a polynomial relation after multiplying
+by a power of $t$. This proves the first assertion.
+
+In $D_J$ the second exponent can be reversed. Transcendence
+gives unique exponents, and $J=-J$, so this is a multiplicative
+involution fixing $2$. Every additive triple in this monoid has
+the form $(x,x,2x)$ by dissociation. Thus the involution preserves
+both graphs, but it moves $2t$. The singleton of $2t$ cannot be
+internal. Finally, in a submonoid of $2^\Z$ containing $2$ every
+nonnegative power is individually definable from $1$ by doubling.
+A negative power present in the monoid is defined by its product
+with the corresponding positive power being $1$. This proves the
+last assertion.
+\end{proof}
+
+Examples~\ref{ex:mixed} and~\ref{ex:nolift} correspond to $J=\Z$
+and $J=5\Z$. The choice $J=\{0\}$ gives an infinitely generated
+example. Indeed, its only element with first exponent zero is $1$,
+so every $2t^b$ must occur in any generating set.
+
+\section{Scope of the Lean proofs}\label{sec:formal}
+The formal question associated with \cite{MO} asks whether for some
+$n\ge0$ an ambient formula without parameters has a trace on
+$(2^\N)^n$ that no parameter-free formula in the two graphs defines.
+Both languages use equality and ternary graphs. Only the ambient
+language has a predicate for the powers of two. The Lean theorem
+\texttt{OMA.disproof} negates this existence assertion using
+\texttt{DyadicTrace.internalize}.
+
+The formal proof of Lemma~\ref{lem:bounded} uses the graph language
+and represents boundedness by closure under polynomial tests, Boolean
+operations and quantification over the given countable set.
+For Theorem~\ref{th:dyadic}, \texttt{DyadicTrace.with\_parameters}
+treats arbitrary complex parameters as a tuple of additional free
+variables. The internal formula has only the original $n$ free
+variables. Taking the additional tuple empty recovers the negation
+of the formal question, including when $n=0$.
+
+Lean also checks the calculation of $x^a+x^b=1$ for real $x\ge2$
+and integer exponents, and the exponent maps in
+Example~\ref{ex:nolift}, including the index and obstruction to
+lifting.
+Section~\ref{sec:tests} gives the hypotheses for the further Lean
+results. In particular the equivalence in Theorem~\ref{th:finite}
+is checked with the finite-ratio or Mann hypothesis explicit.
+Lean proves the implication from the latter to the former.
+The application of \cite{ESS} to arbitrary finitely generated
+groups is external. The proof of Theorem~\ref{th:main} by compatible
+pairs, including the embedding and lifting arguments for infinitely
+many units, remains a paper proof. Theorem~\ref{th:boundary}
+and the sequence test use neither that classification nor the
+unit equation theorem.

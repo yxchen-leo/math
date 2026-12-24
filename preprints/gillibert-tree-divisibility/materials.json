@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "一个换边对合与 Gillibert 的生成树整除猜想",
+      "bytes": 3878,
+      "sha256": "3c998f340634284b545d9f4bf9a6d1d74872fed09a6be93cf51cd83e8a226e40"
+    },
+    {
+      "file": "02.md",
+      "title": "Gillibert 生成树整除猜想",
+      "bytes": 3889,
+      "sha256": "0662ec9a5559678f9c8e95b23eb1a6da86966ee31f1bca954b93021e71046071"
+    }
+  ],
+  "index": "8d1b4da083dad59d20748cd48f19bd10e799ea7dc3c8c4f32697f4b88aae1bb2",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "3c2e5a6166c681bcbb0b4e42974ba8454e2b8a75cfe6574812a308343c9deecc",
+    "lean": 3,
+    "module_headers": 2,
+    "bytes": 14374,
+    "imports": [
+      "OMAStatements.S_gillibert_tree_divisibility"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "34335c00ae0fdd436f81d913436828aff94aa9e419f3527f37684d08664c7c9e",
+      "lean/CheckTreeParity.lean": "cf1e054d33227f537d168874e8fa2d48061ddca435c6684bea58f6c7956a5a3a",
+      "lean/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "lean/Math/Library/Combinatorics/TreeParity.lean": "d4505d93ff012c881e098a0d3a311b127ac316184a14e231ae2072cc425695f8",
+      "lean/NOTICE": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/proofs/gillibert-tree-divisibility.lean": "e939ad5f584959e1bb2d2db8bf99b02bfbfac2889785dc2c0f4669afeb307416"
+    }
+  },
+  "guide": "ab85e59e42b9fbf9c10c24daa225a1e898a52b2b3f2a0742b52ab249779b7837"
+}

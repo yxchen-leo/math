@@ -1,0 +1,89 @@
+\section{Forcing the linear part of the coordinate change}
+
+Take a local diffeomorphism $\phi$ fixing zero, and suppose
+$v=f\circ u\circ\phi$ solves \eqref{eq:yam}. At zero its first
+and second derivatives vanish. Thus $v(0)-v(0)^5=0$, forcing
+$f(1)=1$ by positivity. In this and the next section suppose
+\[
+              a=f'(1)\ne0,\qquad \beta=\frac{f''(1)}{2a}.
+\]
+The case $a=0$ is considered in Section~\ref{sec:suff}.
+
+With $A=d\phi_0$ the leading nonconstant term of $v$ is $aP(Ax)$.
+It must be harmonic. By the chain rule and invertibility of $A$,
+\[
+             \sum_{i,j}(AA^{\mathsf T})_{ij}P_{ij}=0 .
+\]
+The Hessian test in Lemma~\ref{lem:ranks} forces $AA^{\mathsf T}
+=\lambda^2 I$ with $\lambda>0$. Precomposition by an orthogonal
+map preserves \eqref{eq:yam}. We may therefore take
+\[
+ \phi(x)=\lambda(x+F_2+F_3+\cdots),\qquad F_d\in H_d^3,
+ \qquad T=\frac{v-1}{a\lambda^k}.
+\]
+All expansions of smooth germs stand for finite Taylor expansions.
+By the equation for $v$ we have
+\begin{equation}\label{eq:TPDE}
+ T_k=P,\qquad \LL T=-ca\lambda^k\Omega^2 T^2+O_{3k}.
+\end{equation}
+In particular $T_{k+1}=\lambda Q+\nabla P\cdot F_2$ is harmonic.
+Consequently $F_2=B_w$ for a vector $w$ as in Lemma~\ref{lem:ranks}.
+
+\begin{lemma}\label{lem:low}
+One has $\lambda=1$ and $F_2=F_3=F_4=0$.
+\end{lemma}
+\begin{proof}
+The first nonlinear contribution of the scalar function $f$ to $T$
+has degree at least $2k$. Thus at degree $k+2$ the Taylor polynomial
+of $T$ has term
+\[
+ \lambda^2 R+\lambda\nabla Q\cdot B_w+\nabla P\cdot F_3
+       +\tfrac12P''[B_w,B_w].
+\]
+Apply $\Delta$, using $\Delta T_{k+2}=b_kP$ from
+\eqref{eq:TPDE}, to get
+\begin{equation}\label{eq:d3}
+ L_3 F_3+\tfrac12\Delta(P''[B_w,B_w])
+ +\lambda\Delta(\nabla Q\cdot B_w)+(\lambda^2-1)b_kP=0.
+\end{equation}
+
+We reduce this identity modulo $\im L_3$. First
+$L_3(r^2x)=k(4k+6)P$. Put $\ell=w\cdot x$ and
+$\partial_w=w\cdot\nabla$. Differentiating Euler's identity gives
+\[
+ P''[B_w,B_w]=r^4\partial_w^2P-2\theta(k-1)r^2\ell\partial_wP
+                         +\theta^2 k(k-1)\ell^2 P.
+\]
+The last two terms belong to $\im J_3$. Both their Laplacians
+therefore belong to $\im L_3$. The identities
+\begin{align*}
+ \Delta(\ell^2P)&=4\ell\partial_wP+2|w|^2P,\\
+ \Delta(r^2\ell\partial_wP)&=(4k+6)\ell\partial_wP
+                                      +2r^2\partial_w^2P
+\end{align*}
+show successively that $\ell\partial_wP$ and $r^2\partial_w^2P$
+belong to $\im L_3$. Hence
+$\Delta(r^4\partial_w^2P)=(8k+4)r^2\partial_w^2P$ does as well.
+On the other hand, as $Q$ is harmonic of degree $k+1$,
+\[
+ \Delta(\nabla Q\cdot B_w)
+    =(4k+6-2\theta(k+1))\partial_wQ=-\tfrac2k\partial_wQ .
+\]
+Equation~\eqref{eq:d3} and the independence of the three partials
+of $Q$ modulo $\im L_3$ give $w=0$. Since $L_3$ is injective,
+\[
+ F_2=0,\qquad F_3=\gamma r^2 x,\qquad
+ \gamma=\frac{(1-\lambda^2)b_k}{k(4k+6)} .
+\]
+
+Next $T_{k+3}=\lambda^3 S+\lambda\nabla Q\cdot F_3
++\nabla P\cdot F_4$ and $\Delta T_{k+3}=\lambda b_{k+1}Q$.
+Using $\Delta(r^2 Q)=(4k+10)Q$ gives
+\[
+ L_4 F_4+\lambda(1-\lambda^2)
+ \left(\frac{b_k(k+1)(4k+10)}{k(4k+6)}-b_{k+1}\right)Q=0 .
+\]
+The quantity in parentheses is $33/172$. Since $Q\notin\im L_4$,
+we have $\lambda=1$. This gives $\gamma=0$, and injectivity
+of $L_4$ gives $F_4=0$.
+\end{proof}

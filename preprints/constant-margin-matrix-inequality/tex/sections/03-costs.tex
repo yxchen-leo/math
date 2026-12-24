@@ -1,0 +1,155 @@
+\section{Splitting an edge and keeping a constraint}\label{sec:costs}
+
+To treat edges of size greater than one outside a forest we compare
+two ways of matching a group. One requires equal counts and has
+weight $K_e$. In the other we fix a bijection between the two sets
+of positions and multiply the binary weights of
+Lemma~\ref{lem:binary}, using weight zero for mismatched selections.
+Denote that product by $J_e$. At common count $s$, the correction
+from the conditional mean of $J_e$ to $K_e$ is
+\begin{equation}\label{eq:w}
+ w_b(s)=\frac{Cp^s q^{b-s}}{\binom{N-b}{m-s}} .
+\end{equation}
+Here $0\le b\le N$ and $s$ belongs to the support of $h_b$.
+We interpolate $\log w_b(s)$ linearly between consecutive integers
+and write $\log\rho_b$ for the value at $pb$. Thus
+$\rho_0=\rho_1=1$ and $\rho_N=g$. A full edge, of size $N$, is an
+isolated component. We may include it in the forest, but we also
+need $\rho_N$ when we set a row aside.
+
+The next comparison allows extra conditions on the group counts.
+We will use it both for a single edge and for an entire row.
+
+\begin{lem}\label{lem:split}
+Let $L$ be a forest and $F$ a set of edges disjoint from $L$.
+They may share vertices. There are numbers $t_b>0$ depending
+only on $b,m,N$ such that for every nonnegative function $U$
+of the group counts,
+\[
+ \EE\left[U\prod_{e\in L}K_e\prod_{f\in F}K_f\right]\ge
+ \left(\prod_{f\in F}\rho_{b_f}\right)
+ \EE\left[U\prod_{e\in L}K_e
+ \prod_{f\in F} t_{b_f}^{s_f-pb_f}J_f\right],
+\]
+where $s_f$ is the count at the row endpoint of $f$.
+The factors $t_{b_f}^{s_f-pb_f}$ can be introduced into $G_L$
+without changing its capacity or stability.
+\end{lem}
+\begin{proof}
+Consider an edge $e$ of size $b$. Conditionally on all vertex group counts, the internal
+orderings in the different groups are independent and uniform.
+Different counts give zero under either type of matching. At equal
+counts $s$, the probability of matching every position is
+$1/\binom bs$. The mean weight of the binary matches is therefore
+$1/(\binom bs p^s q^{b-s})$. The desired weight $1/h_b(s)$ is
+$w_b(s)$ times this mean. This comparison can be multiplied over $F$,
+also in the presence of any further nonnegative function of the counts.
+
+The binomial coefficients are log-concave, so the interpolated
+$\log w_b$ is convex. A supporting line at $pb$ gives some $t_b>0$
+for which
+\begin{equation}\label{eq:tilt}
+        w_b(s)\ge \rho_b\, t_b^{s-pb}.
+\end{equation}
+The factor after $\rho_b$ is implemented by multiplying the $b$ row
+variables by $t_b$ and the polynomial by $t_b^{-pb}$. This preserves
+both stability and capacity. All rescalings may be done before any
+binary contractions, so Lemma~\ref{lem:binary} applies successively to the rescaled
+$G_L$. The comparison with $U$ used only conditioning. We need
+no stability property of $U$.
+\end{proof}
+
+Once all but one edge have matching counts, the total number of
+selections determines the last count.
+
+\begin{prop}\label{prop:edge}
+Suppose that after deleting a set $F$ and one more edge $e$ the
+positive edges form a forest. Then
+\begin{equation}\label{eq:edge}
+ Z(B,m)\ge H_{b_e}^{-1}\prod_{f\in F}\rho_{b_f}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $L$ consist of the other edges. In Lemma~\ref{lem:split}
+take $U=K_e$. Whenever the product of the other weights is
+nonzero, both sides have $km$ selections and the counts on every
+other edge agree. The counts on $e$ therefore agree as well, and
+$K_e\ge 1/H_{b_e}$. After this replacement the expectation on
+the right is at least $1/H_{b_e}$, by Lemmas~\ref{lem:tree}
+and~\ref{lem:binary} and evaluation at all ones.
+\end{proof}
+
+If we set aside a row, conservation determines only the sum of
+the remaining counts. We can then average over the missing sample.
+
+\begin{prop}\label{prop:row}
+Remove a row $r$. Let $L$ be any forest in the remaining graph, and
+let $F$ consist of the positive edges in the remaining graph outside
+$L$. Then
+\begin{equation}\label{eq:row}
+ Z(B,m)\ge \frac{1}{g}
+   \left(\prod_j\rho_{b_{rj}}\right)\prod_{f\in F}\rho_{b_f}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Retain the corresponding positions at the columns, initially leaving
+out the random sample at $r$. In configurations matching all edges
+outside $r$, the open column counts $s_j$ satisfy $\sum_j s_j=m$ by
+conservation. Averaging the missing row over its uniform law gives
+the factor
+\[
+ \frac1C\prod_j\frac{\binom{b_{rj}}{s_j}}{h_{b_{rj}}(s_j)}
+   =\frac1g \prod_j w_{b_{rj}}(s_j).
+\]
+Apply~\eqref{eq:tilt} also to these groups. The column variables
+record nonselections, so the rescaling is now $1/t_b$ with compensating
+factor $t_b^{qb}$. We apply the rescalings
+before the binary matches. Configurations that fail to match
+outside the row have weight zero. If $G$ is the remaining polynomial
+and $\alpha$ its remaining capacity index, Lemmas~\ref{lem:tree}
+and~\ref{lem:binary} give $G(\mathbf{1})\ge\capA_\alpha G\ge1$.
+Together with the factors in Lemma~\ref{lem:split} and those from
+the missing row, this proves~\eqref{eq:row}.
+\end{proof}
+
+\subsection*{A bound independent of the rounding of $pb$}
+To bound the products in \eqref{eq:edge} and \eqref{eq:row}
+we need a lower bound for $\rho_b$ and an upper bound for $g$.
+For real $x>0$ put
+\[
+ g(x)=\frac{\Gamma(x+1)}{\Gamma(px+1)\Gamma(qx+1)}p^{px}q^{qx},
+ \qquad g(N)=g.
+\]
+The function
+\[
+ R(x)=\log\Gamma(x+1)-(x+\tfrac12)\log x+x-\tfrac12\log(2\pi)
+\]
+satisfies Binet's formula~\cite[Eq.~5.9.10]{DLMF}, after using
+$\Gamma(x+1)=x\Gamma(x)$,
+\begin{equation}\label{eq:binet}
+ R(x)=2\int_0^\infty\frac{\arctan(t/x)}{\exp(2\pi t)-1}\dd t.
+\end{equation}
+In particular $R$ is positive and decreasing, with strictly increasing
+derivative. Differentiation under the integral on compact positive
+intervals follows by domination, using
+$\partial_x\arctan(t/x)=-t/(x^2+t^2)$.
+
+\begin{lem}\label{lem:rho}
+For $0<b<N$ one has $\rho_b>\sqrt{1-b/N}$.
+Also $g<(2\pi Npq)^{-1/2}$.
+\end{lem}
+\begin{proof}
+Extending the binomial coefficient by gamma functions gives a convex
+extension of $\log w_b$ by convexity of $\log\Gamma$. It lies below
+its linear interpolation. Evaluating at $pb$ gives
+$\rho_b\ge g(N)/g(N-b)$. Moreover
+\begin{equation}\label{eq:gamma}
+ \log\big(\sqrt{2\pi pqx}\,g(x)\big)=R(x)-R(px)-R(qx).
+\end{equation}
+The right side is negative and its derivative
+$R'(x)-pR'(px)-qR'(qx)$ is positive since $R'$ is strictly increasing.
+At $x=N$ the sign in~\eqref{eq:gamma} gives
+$g<(2\pi Npq)^{-1/2}$. Comparing $x=N$ with $x=N-b$ gives
+$\sqrt N\,g(N)>\sqrt{N-b}\,g(N-b)$, hence
+$\rho_b>\sqrt{1-b/N}$.
+\end{proof}

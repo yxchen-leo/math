@@ -1,0 +1,735 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.11in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{21,68,113}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
+\hypersetup{pdftitle={A five-variable obstruction to square Laurent factorization},pdfsubject={An explicit positive unimodular Hermitian Laurent matrix with no square factor even after stabilization}}
+\setlength{\emergencystretch}{1.4em}
+\DeclareMathSizes{9}{10}{7}{6}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title[An obstruction to square Laurent factors]{A five-variable obstruction to square Laurent factorization}
+\date{Manuscript for independent review, 23 December 2026}
+
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\ad}{^{\dagger}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\triv}{\varepsilon}
+\begin{abstract}
+We construct a $16\times16$ Hermitian Laurent matrix in five variables
+with positive values on the torus, determinant one and coefficients
+in $\mathbb Z[i,1/2]$. It has no square Laurent spectral factor,
+even with complex coefficients and after adjoining any number of
+identity entries. A square factor would realize a specified line
+bundle, up to trivial summands, as the negative bundle of a
+unimodular Hermitian Laurent matrix in four variables. We prove a
+parity restriction on such bundles using finite boundary data, then
+compute an odd winding for the specified line. The matrix itself
+is given by finite tensor and block operations. A variant yields
+counterexamples in every size at least eight.
+\end{abstract}
+\maketitle
+
+\section{Question and result}
+
+Let $R_d=\CC[x_1^{\pm1},\ldots,x_d^{\pm1}]$, with $*$ conjugating
+coefficients and inverting each variable. Write $M\ad$ for transpose
+followed by $*$. Evaluating at points of the torus $\TT^d=(S^1)^d$
+turns $\dagger$ into ordinary conjugate transpose.
+A square matrix is called unimodular if it is invertible over its
+Laurent ring.
+
+\begin{theorem}\label{thm:main}
+The matrix $G$ of \eqref{eq:G} with the data of Section~\ref{sec:example}
+is Hermitian of size $16$ over $R_5$, is positive definite at every
+point of $\TT^5$, and satisfies $\det G=1$. For every $j\ge0$ there
+is no matrix $C$ of size $16+j$ over $R_5$ such that
+\[
+                 G\oplus I_j=C\ad C .
+\]
+\end{theorem}
+
+This gives a negative answer to the universal question in
+\href{https://mathoverflow.net/questions/514693}{MathOverflow 514693}.
+The same examples work in all dimensions $d\ge5$ by ignoring extra
+variables and specializing them to one in any putative factor.
+Corollary~\ref{cor:size} reduces the size to eight by choosing a
+basis of a projective module. No minimality is asserted.
+
+Here is the mechanism. Take $p$ positive and $q$ negative coordinates,
+put $J=\diag(I_p,-I_q)$ and choose a Laurent matrix
+\[
+ V=\binom{B}{A}, \qquad V\ad JV=-I_q,\qquad A\ \text{of size }q .
+\]
+The example will use $p=12$, $q=4$. Change the sign of the form on
+the span of these negative columns by putting
+\begin{equation}\label{eq:G}
+                 G=J+2JVV\ad J .
+\end{equation}
+Any square factor would supply a Laurent orthonormal frame for the
+positive complement after stabilization, and so a Laurent isometry
+of an indefinite form with prescribed negative block $A$.
+We successively use the last two circles of the torus.
+The first yields a finite unimodular form whose negative bundle is
+determined by $A$. The second yields an integer on $\TT^3$ which
+must be even for this bundle. The choice of $A$ makes it odd.
+
+The passage from Laurent isometries to finite forms and from forms
+to boundary data was inspired by the descent constructions in
+\cite[Section~5]{Haah}. We give the arguments over the ring with
+complex conjugation here. We use no classification of Witt groups.
+
+\section{Two elementary preliminaries}\label{sec:integer}
+
+\subsection{Stabilizing modules}
+We use that a finite projective $R_d$-module becomes free on adding a
+finite free summand. Indeed, clear monomial denominators in a finite
+presentation to exhibit it as a localization of a finitely generated
+module over a polynomial ring over $\CC$. The latter module has a
+finite free resolution by Hilbert's syzygy theorem. One can use the
+graded version by homogenizing the columns of a presentation with a
+new variable $w$. On the graded cokernel, $w-1$ is injective by
+looking at the lowest nonzero homogeneous component. Consequently
+specializing a graded free resolution at $w=1$ preserves exactness,
+as is also seen using the two-term resolution of the quotient by
+$w-1$. Localize the resulting finite free resolution. It splits in
+successive short exact sequences starting from the given projective
+module. Taking alternating direct sums gives the assertion.
+
+\subsection{The integer in degree three}
+Set $X=\TT^3$, with a fixed orientation. For a continuous
+$F:X\to\GL_n(\CC)$ let $\nu(F)$ be the value on $[X]$ of the
+pullback of the integral generator in degree three, taking zero for
+$n=1$. Use compatible generators restricting to a fixed generator
+on $\SU(2)\simeq S^3$. In particular on $\SU(2)$ this integer is
+the ordinary degree, up to orientation. We recall why the definition
+and the rules
+\begin{equation}\label{eq:rules}
+ \nu(FH)=\nu(F)+\nu(H),\qquad
+ \nu(F\oplus H)=\nu(F)+\nu(H)
+\end{equation}
+hold. Polar decomposition retracts the general linear group to the
+unitary group. As a space $U(2)$ is $S^1\times\SU(2)$ by the determinant
+and its diagonal section. The bundles
+$U(n)\to U(n+1)\to S^{2n+1}$ for $n\ge2$ induce isomorphisms
+by restriction in cohomological degrees up to three, by the
+cohomology spectral sequence (the base sphere has dimension at least
+five). In these degrees cohomology is free and $H^2=0$. By the
+K\"unneth formula, a degree-three class on the product is therefore
+determined by restriction to the two factors. Apply this to
+multiplication and block sum. The integer is invariant under
+homotopy, under stabilization by identity blocks and under conjugation.
+It vanishes on diagonal maps by additivity.
+
+\begin{lemma}\label{lem:vanish}
+If $F\in\GL_n(R_3)$, then $\nu(F|_X)=0$.
+\end{lemma}
+\begin{proof}
+Permute rows by a constant permutation so all leading principal
+minors are nonzero as Laurent polynomials. This is ordinary pivoting
+over the fraction field. Choose a real weight vector $w$ separating
+the exponents in the support of each of the finitely many minors.
+Replace $x_i$ by $t^{w_i}x_i$, $1\le t<\infty$. The matrix stays
+invertible since its Laurent inverse can be evaluated at the same
+points. For large finite $t$ the largest-weight term dominates the
+others uniformly on $X$ in each minor. Continuous Gaussian elimination
+now gives a factorization into unit triangular matrices and an
+invertible diagonal one. The former contract to the identity and the
+latter has zero integer.
+\end{proof}
+
+We will also write $\nu$ for an invertible family $I+K$ on a fixed
+separable complex Hilbert space with $K$ norm-continuous and compact
+operator valued. Compress $K$ to sufficiently large finite coordinate
+spaces and use the preceding definition for the identity plus the
+compression. The compressions extended by zero converge in norm
+uniformly on compact parameter spaces, first for a single compact
+operator by finite-rank approximation and then by finite nets.
+The inverses of the original family are uniformly bounded, so any
+sufficiently close approximations are joined by an invertible straight
+line after enlarging the common finite space. This proves independence,
+including independence of the chosen coordinates, homotopy invariance
+and \eqref{eq:rules} by simultaneous approximation.
+
+\section{Parity for a unimodular form in four variables}\label{sec:parity}
+
+Write $\TT^4=X\times S^1$ with last coordinate $y$.
+For a continuous matrix function $h(x,y)$, let $T_h(x)$ be the
+compression of multiplication by $h(x,\cdot)$ to the nonnegative
+Fourier modes. For $n$ columns the Hardy space is
+$\Hh_n=\ell^2(\NN_0,\CC^n)$, with $\NN_0=\{0,1,\ldots\}$.
+We write $\Pi_+$ and $\Pi_-$ for the nonnegative and strictly
+negative mode projections.
+
+We have $T_h^*=T_{h^*}$, with $h^*$ here denoting the pointwise
+adjoint, and $T_hT_g-T_{hg}$ is compact. Indeed for trigonometric
+polynomials the lost intermediate negative modes lie in a fixed
+finite interval, and the general case follows by uniform
+approximation. All families are norm-continuous in $x$.
+Consequently for self-adjoint $h$, continuous functional calculus
+satisfies
+\[
+                  f(T_h)-T_{f(h)}\quad\text{compact}
+\]
+for $f$ continuous on a common closed interval containing the spectra.
+This follows by polynomial approximation as well.
+
+For an orthogonal projection $Q$ varying continuously over
+$\TT^4$ put
+\[
+             \partial(Q)=\nu\big(\exp(2\pi i\,T_Q)\big).
+\]
+The exponential differs from the identity by compact operators.
+This integer depends only on the isomorphism class of the image
+bundle. For a fiberwise unitary isomorphism $D:\im Q\to\im Q'$,
+the images of the isometries
+$v\mapsto(\cos(t)v,\sin(t)Dv)$, $0\le t\le\pi/2$, give a path
+of projections from $Q\oplus0$ to $0\oplus Q'$. Any bundle
+isomorphism can be made unitary by polar decomposition. The
+integer is additive and vanishes on trivial bundles by taking
+constant projections.
+
+\begin{proposition}\label{prop:parity}
+Let $H=H\ad\in\GL_n(R_4)$. If $Q$ is its negative spectral
+projection on $\TT^4$, then $\partial(Q)$ is even.
+\end{proposition}
+
+\begin{proof}
+Write $T=T_H$. Let $N\ge1$ bound the absolute $y$-exponents of both
+$H$ and $H^{-1}$, and let $P$ project onto modes $0,\ldots,N-1$.
+We first prove the parity of a finite boundary matrix.
+
+\smallskip
+\noindent\emph{Algebraic boundary data.}
+On the polynomial columns $M=R_3[y]^n$ let
+\[
+ L=\ker\big((1-P)T:M\longrightarrow y^N M\big).
+\]
+Here $T$ means multiplication followed by deletion of negative
+powers, all over $R_3$. The map to $y^N M$ has a right inverse
+given by multiplication by $H^{-1}$ there. Thus $L$ is a direct
+summand of $M$. For $u\in L$ put $tu=Tu$, $pu=Pu$, both taking
+values in the first $N$ modes, identified with $R_3^m$, $m=Nn$.
+Then
+\begin{equation}\label{eq:reconstruct}
+             Hu=tu+\Pi_-(Hpu).
+\end{equation}
+Indeed $H(1-P)u$ has no negative modes. Thus $u$ has degree at
+most $2N-1$, by multiplication by $H^{-1}$. It follows that $L$
+is finite projective, since the projection onto $L$ restricts to
+a projection on the first $2N$ modes.
+Moreover $(t,p)$ is a split injection. Given its two outputs,
+apply \eqref{eq:reconstruct}, multiply by $H^{-1}$, delete negative
+powers and project onto $L$.
+
+The coefficient pairing is the constant term in $y$ of $u\ad v$.
+Self-adjointness of $T$ for this pairing gives
+$(tu)\ad pv=(pu)\ad tv$ for $u,v\in L$. Put
+\[
+                   a=t+ip,\qquad b=t-ip .
+\]
+Then the stacked map $\binom a b$ is split injective and
+$a\ad a=b\ad b$ as forms on $L$.
+
+\smallskip
+\noindent\emph{Fiber dimensions and the integer.}
+For each $x\in X$, the kernel of $(1-P)T$ on $\Hh_n$ is the
+specialized $L$. Indeed the same reconstruction formula bounds
+every solution by the first $2N$ modes, and the splitting used
+above specializes to a projection onto the polynomial solutions.
+Both $T+iP$ and $T-iP$ are invertible on the Hardy space.
+They are Fredholm by the parametrix $T_{H^{-1}}$ modulo compacts.
+A kernel vector has $Pu=0$ by taking imaginary parts of its
+quadratic form, hence $Tu=0$ as well. Formula~\eqref{eq:reconstruct}
+forces $u=0$. The two operators are adjoints, proving surjectivity.
+Their inverse images of the first $N$ modes are precisely the
+specialized $L$. Thus $a,b$ give isomorphisms from that fiber to
+$\CC^m$.
+
+After adding free coordinates to $L$ and the same number to the
+target of each map, using $t=I,p=0$ on the added summands, choose
+a free basis by Section~\ref{sec:integer}. Continue to write $a,b$
+for the resulting square matrices. They are invertible on $X$.
+The split injection $F=\binom a b$ has a Laurent left inverse $D$.
+With $J_0=\diag(I,-I)$ put $Y=J_0D\ad$. Then
+\[
+      [F\ Y]\ad J_0[F\ Y]=
+             \begin{pmatrix}0&I\\ I&Y\ad J_0Y\end{pmatrix}.
+\]
+The right side is unimodular, so $[F\ Y]$ is Laurent invertible
+by determinants. Its integer is zero by Lemma~\ref{lem:vanish}.
+On $X$ deform $Y$ linearly to
+\[
+               Y_0=\tfrac12\binom a{-b}(a\ad a)^{-1}.
+\]
+The identity $F\ad J_0Y=I$ is preserved, so all matrices remain
+invertible. Factoring $\diag(a,b)$ on the left of $[F\ Y_0]$
+leaves a matrix homotopic to a constant, since $(a\ad a)^{-1}$
+is positive definite. This proves $\nu(a)+\nu(b)=0$, so
+$\nu(ba^{-1})$ is even.
+
+The family
+\[
+              C_0=(T-iP)(T+iP)^{-1}
+\]
+differs from the identity by a map into the first $N$ modes. Its
+restriction to those modes, with identity blocks added if necessary,
+is $ba^{-1}$ by the description of the inverse images. In the
+upper triangular block form one can contract the off-diagonal block
+to zero. Hence $\nu(C_0)$ is even.
+
+\smallskip
+\noindent\emph{Connecting the two definitions.}
+For $s\in[0,1]$ put $D_s=(1-s)P+sI$ and
+$C_s=(T-iD_s)(T+iD_s)^{-1}$. For $s>0$ both factors before
+inversion have norm bounded below on unit vectors by $s$, by the
+imaginary part argument. They are adjoints, so both are invertible.
+The family is continuous also at zero by the preceding step.
+
+Choose $\delta>0$ so that the spectra of all $H(x,y)$ miss
+$(-\delta,\delta)$. For $|\lambda|\ge\delta$ and $s>0$ use
+\[
+        \theta_s(\lambda)=-\pi+2\arctan(\lambda/s).
+\]
+At $s=0$ its limiting values are $0$ for positive $\lambda$
+and $-2\pi$ for negative $\lambda$. Extend these
+values continuously to the gap, keeping the same arctangent
+formula on the whole line at $s=1$. For example, on the gap use
+the linear interpolation $l_s$ of the two endpoint values plus
+$s(-\pi+2\arctan\lambda-l_1(\lambda))$. On the symbol spectra
+\[
+          e^{i\theta_s(\lambda)}
+                =(\lambda-is)(\lambda+is)^{-1}.
+\]
+Modulo compact operators $D_s=sI$ and $T\pm iD_s$ have symbols
+$H\pm isI$. In particular $T_{(H+isI)^{-1}}$ is an inverse
+modulo compacts even at $s=0$. It follows that
+\[
+                   C_s\exp(-i\theta_s(T))
+\]
+is a homotopy through invertibles differing from the identity by
+compact operators. At $s=1$ it equals the identity exactly, since
+$D_1=I$ and the scalar formula for $\theta_1$ holds on all of
+$\RR$.
+
+At $s=0$, $\theta_0(T)$ differs from $-2\pi T_Q$ by a compact
+operator, since $\theta_0(H)=-2\pi Q$. Straight line interpolation
+of these exponents, followed by exponentiation with $-i$, preserves
+the identity modulo compacts. Thus
+\[
+                      0=\nu(C_0)+\partial(Q),
+\]
+which proves the parity assertion.
+\end{proof}
+
+\section{A line with odd boundary integer}\label{sec:odd}
+
+Use coordinates $(u_1,y_1,u_2,y_2)$ on $\TT^4$, writing
+$u_j=e^{ir_j}$, $0\le r_j\le2\pi$. In the preceding section
+$y=y_2$ and $X$ has coordinates $(u_1,y_1,u_2)$.
+Let $P(r,y)$ be the rank-one orthogonal projection onto the span
+of the unit column
+\[
+ \begin{cases}
+   (\cos(r/2),\,\sin(r/2)y)^{\mathsf T},&0\le r\le\pi,\\
+   (\cos(r/2),\,\sin(r/2))^{\mathsf T},&\pi\le r\le2\pi .
+ \end{cases}
+\]
+The projections agree at the joins even though the columns need not.
+Set $P_j=P(r_j,y_j)$.
+
+\begin{lemma}\label{lem:odd}
+For $Q=P_1\otimes P_2$ one has $\abs{\partial(Q)}=1$.
+\end{lemma}
+\begin{proof}
+On the first half of the second circle parameter $r_2$, put
+$c=\cos(r_2/2)$, $s=\sin(r_2/2)$. Let $S$ be the unilateral
+shift in $y_2$ and let $D$ project onto its constant mode.
+The compression of $P_2$ is
+\[
+  T_{P_2}=
+  \begin{pmatrix}c^2 I&cs S^*\\cs S&s^2 I\end{pmatrix}
+  = \binom{cI}{sS}\begin{pmatrix}cI&sS^*\end{pmatrix}
+       +s^2\begin{pmatrix}0&0\\0&D\end{pmatrix}.
+\]
+The first term is an orthogonal projection and the two summands
+have orthogonal ranges. On the second half $T_{P_2}$ is a projection.
+Since $T_Q=P_1\otimes T_{P_2}$, its exponential with factor $2\pi i$
+is the identity except on the fixed two-dimensional corner from the
+second component at the constant mode. On this corner it is
+\[
+ W=I+(\eta-1)P_1,\qquad
+ \eta(r_2)=
+ \begin{cases}
+   \exp(2\pi i\sin^2(r_2/2)),&0\le r_2\le\pi,\\
+   1,&\pi\le r_2\le2\pi .
+ \end{cases}
+\]
+
+Choose a constant rank-one projection $P_0$ with nonreal slope,
+for instance onto $(1,i)^{\mathsf T}$. The map
+\[
+        F=W\bigl(I+(\eta^{-1}-1)P_0\bigr):X\longrightarrow\SU(2)
+\]
+has the same integer as $W$, since the second factor is conjugate
+to a diagonal map. We compute its degree locally.
+The equation $F=-I$ implies
+$I+(\eta-1)P_1=-I-(\eta-1)P_0$.
+Taking traces gives $\eta=-1$, and then $P_1=I-P_0$.
+Conversely these conditions suffice. There is one such point.
+Indeed $r_2=\pi/2$, with nonzero derivative of the phase, and the
+first-half slope $y_1\tan(r_1/2)$ covers each nonzero nonreal slope
+once, in local polar coordinates. All second-half slopes lie in the
+real projective line.
+
+This inverse image has local degree of absolute value one. In the
+basis with $P_0=\diag(1,0)$, variations of $P_1$ at
+$\diag(0,1)$ give the two real off-diagonal directions of the
+tangent space of $\SU(2)$ at $-I$, since the derivative in those
+directions is $-2\,\dd P_1\diag(-1,1)$. Variation of the phase
+gives the remaining diagonal direction by differentiating
+$\diag(\eta^{-1},\eta)$. The map is smooth near this single
+inverse image, which suffices for the degree computation by
+excision. Thus $\nu(W)=\pm1$.
+\end{proof}
+
+\section{How a square factor would produce a four-variable form}
+\label{sec:defect}
+
+We now distinguish the fifth circle $z$ and use nonnegative
+powers of $z$. Write
+\[
+                 c_z=(1+z)/2,\qquad d_z=(z-1)/2 .
+\]
+
+\begin{proposition}\label{prop:reduce}
+Suppose $V=\binom B A$ and $J$ satisfy the conditions preceding
+\eqref{eq:G}, over $R_5$. Assume that for a nonzero complex
+constant $\alpha$ and some Hermitian Laurent matrix $K$ over $R_4$,
+\[
+             A=\alpha(c_z I_q+d_z K)
+\]
+and that $K$ is pointwise invertible on $\TT^4$. If
+$G\oplus I_j=C\ad C$ for any square Laurent matrix $C$, then
+the positive spectral projection $Q_K$ of $K$ satisfies
+$\partial(Q_K)\in 2\ZZ$.
+\end{proposition}
+
+\begin{proof}
+\emph{Completion with an indefinite metric.}
+Let $P=I+VV\ad J$. This is the projection along $\im V$ onto
+$\ker(V\ad J)$, self-adjoint for $J$. At every point of $\TT^5$
+the $q$ columns of $V$ span a maximal negative definite subspace
+with Gram matrix $-I$. Its orthogonal complement for $J$ is positive
+definite. The sign change in \eqref{eq:G} therefore makes $G$
+positive definite. In fact
+\[
+   G=J(2P-I),\quad G^{-1}=JGJ,\quad
+   \det G=\det J\,\det(I_q+2V\ad JV)=1
+\]
+by the rectangular determinant identity. Thus the proposed $C$
+is invertible over $R_5$.
+
+First take $j=0$. The following two column blocks, in the metric
+$J\oplus I_q$, give a square isometry from the metric
+$I_{p+q}\oplus(-I_q)$:
+\begin{equation}\label{eq:completion}
+       W_+=\binom{P}{-V\ad J}C^{-1},\qquad
+       W_-=\binom{V}{0}.
+\end{equation}
+Indeed the cross term vanishes, the negative block has Gram
+matrix $-I_q$, and $P\ad JP+JVV\ad J=G$. For $j>0$ append
+$j$ positive coordinates to $J$ and $j$ zero rows to $V$ before
+using \eqref{eq:completion}, reordering coordinates as necessary.
+In all cases, with positive coordinates first in source and target,
+there is a square Laurent matrix $W$ satisfying
+\[
+     W\ad J'W=J',\qquad J'=\diag(I_l,-I_q),\qquad W_{--}=A
+\]
+for $l=p+q+j$. Its Laurent inverse is $J'W\ad J'$.
+
+\smallskip
+\noindent\emph{Finite orthogonal complement.}
+Choose $m\ge0$ so $U=z^mW$ is polynomial in $z$. It is still
+an isometry for $J'$. On $M=R_4[z]^{l+q}$ use the constant term in
+$z$ of $v\ad J'w$ as the $R_4$-valued pairing. Multiplication
+by $U$ is an isometry with adjoint
+$L=\Pi_+ U^{-1}$ on this space. The identities
+$LU=I$ and $(UL)^2=UL$ show that
+\[
+                  M= UM\ \perp\ \mathcal F,\qquad
+                  \mathcal F=\im(I-UL).
+\]
+Choose $b\ge1$ so $z^b U^{-1}$ is polynomial. Then $UM$ contains
+$z^bM$, hence $\mathcal F$ lies in the first $b$ modes by
+orthogonality. Restrict $I-UL$ to those modes. It is a self-adjoint
+projection for a finite unimodular pairing with Gram matrix a direct
+sum of copies of $J'$. Thus $\mathcal F$ is finite projective and
+its restricted pairing is unimodular. Explicitly, this finite
+ambient module is the orthogonal direct sum of the projection's
+image and kernel, and the isomorphism to its conjugate dual is
+block diagonal.
+
+Add a finite free positive identity summand to $\mathcal F$ to
+make it free using Section~\ref{sec:integer}. Choose a free basis
+and call the resulting Hermitian Gram matrix $H\in\GL_n(R_4)$.
+If necessary add a further positive entry to ensure $n>0$.
+The negative bundle of $H$ identifies, up to bundle isomorphism,
+with the negative bundle of $\mathcal F$. Indeed in any two
+positive-negative decompositions of a nondegenerate Hermitian
+bundle, projection from either negative bundle to the other along
+the latter's positive complement is injective and the ranks agree.
+We can take continuous decompositions by spectral projections with
+respect to any positive background metric.
+
+\smallskip
+\noindent\emph{Reading the negative bundle from $A$.}
+Fix a point of $\TT^4$ and pass to the Hardy spaces in $z$ with
+the indefinite pairing given by $J'$. The same splitting holds:
+the multiplication operator $U$ has bounded left inverse $L$, and
+the complementary projection is supported on the first $b$ modes
+as above. Write $\mathcal F=\mathcal F^+\perp\mathcal F^-$ in
+these fibers, with signs as indicated. Let $\mathcal R$ be the
+range of multiplication by $z^m A$ in the negative-coordinate
+Hardy space $\Hh_q$. This range is closed since $A\ad A=I+B\ad B$
+on the circle. Consider
+\[
+   \mathcal F^-\longrightarrow\mathcal R^\perp,\qquad
+      v\longmapsto \operatorname{proj}_{\mathcal R^\perp}(v_-)
+\]
+using the usual Hilbert orthogonal complement in $\Hh_q$.
+This is an isomorphism. If $v_-=z^m A h$, then $v-U(0,h)$
+has zero negative component. Yet its indefinite squared length is
+$[v,v]-\norm h^2$, strictly negative unless $v=h=0$. For
+surjectivity, if $k\in\mathcal R^\perp$ is orthogonal to the
+image, then $(0,k)$ is $J'$-orthogonal to both $\mathcal F^-$
+and $U(0,\Hh_q)$. It belongs to the positive sum of $\mathcal F^+$
+and $U(\Hh_l,0)$, forcing $k=0$. The image is finite dimensional,
+so it is closed. All these maps are continuous in the parameters.
+For instance, the range projection of the multiplication operator
+$D$ by $z^m A$ is $D(D^*D)^{-1}D^*$.
+
+The first $m$ modes in $\mathcal R^\perp$ give a trivial summand
+of rank $mq$, leaving the shifted orthogonal complement for $A$.
+For a real eigenvalue $\lambda$ of $K$ the scalar multiplier,
+up to $\alpha/2$, is
+\[
+                    1-\lambda+(1+\lambda)z.
+\]
+On its eigenspace the equation for the adjoint kernel on sequences
+is $(1-\lambda)v_a+(1+\lambda)v_{a+1}=0$ for $a\ge0$.
+For $\lambda<0$ the only square-summable solution is zero,
+including when $\lambda=-1$. For $\lambda>0$ every initial value
+works since $\abs{(\lambda-1)/(\lambda+1)}<1$.
+Evaluation at the initial coefficient therefore identifies the
+remaining bundle with $\im Q_K$. The inverse is continuous by
+functional calculus on the positive spectral subbundle, where
+the ratios are uniformly bounded in absolute value by a constant
+less than one. In particular there is no need to choose continuous
+individual eigenvectors.
+
+We have identified the negative bundle of $H$ with
+$\triv^{mq}\oplus\im Q_K$. Proposition~\ref{prop:parity} and
+additivity now give the assertion.
+\end{proof}
+
+\section{Explicit Laurent data}\label{sec:example}
+
+Take $\alpha=1+i$, $\beta=\alpha^{-1}=(1-i)/2$. For a pair
+$(u,y)\in(S^1)^2$, $u=e^{ir}$, use the Laurent polynomials
+\[
+ s=\frac{u-u^{-1}}{2i},\qquad c=\frac{u+u^{-1}}{2},\qquad
+ h=\frac{s}{2}\big((1-s)+(1+s)y\big),\qquad
+ k=\frac{sc}{2}(1-y).
+\]
+Set
+\[
+ v=\begin{pmatrix}c&h^*\\ h&-c\end{pmatrix},\quad
+ a=k^*k,\qquad
+ b=\beta(1-u),\qquad
+ T=\begin{pmatrix} b&-h^*/b^*\\0&k/b\end{pmatrix}.
+\]
+The quotients are Laurent polynomials since
+$s/b=\alpha i(1+u^{-1})/2$. Directly,
+\[
+ h^*h=s^2-a,\quad b^*b=1-c,\quad
+ v^2=(1-a)I_2,\quad T\ad T=I_2-v .
+\]
+For example the squared norm of the second column of $T$ is
+$(h^*h+a)/(1-c)=1+c$ in the fraction field.
+Use also $f=c^2-s^2$ and $g=sc(1+y)$, so
+$f^2+g^*g=1-4a$.
+
+Apply these definitions to $(u_1,y_1)$ and $(u_2,y_2)$ with
+subscripts $1,2$. Put
+\begin{align*}
+ K&=v_1\otimes I_2+I_2\otimes v_2-I_4,&
+ D&=2T_1\otimes T_2,\\
+ U_0&=\begin{pmatrix}f_1+if_2&g_1\\-g_1^*&f_1-if_2\end{pmatrix},&
+ E&=\beta\begin{pmatrix}U_0&g_2 I_2\\-g_2^* I_2&U_0\ad\end{pmatrix}.
+\end{align*}
+Since $U_0\ad U_0=U_0 U_0\ad=(f_1^2+f_2^2+g_1^*g_1)I_2$, we have
+\begin{align*}
+ E\ad E&=(1-2a_1-2a_2)I_4,\\
+ K^2&=(1-a_1-a_2)I_4+2(I_2-v_1)\otimes(I_2-v_2),\\
+ 2K^2&=I_4+E\ad E+D\ad D .
+\end{align*}
+We can now give all columns of \eqref{eq:G}:
+\begin{equation}\label{eq:V}
+ A=\alpha(c_z I_4+d_z K),\qquad
+ B=\begin{pmatrix}c_z I_4\\ d_z E\\ d_z D\end{pmatrix},
+ \qquad V=\binom BA,\qquad J=\diag(I_{12},-I_4).
+\end{equation}
+The identities $c_z^*c_z+d_z^*d_z=1$ and
+$c_z^*d_z+d_z^*c_z=0$ give
+\[
+    A\ad A=2(c_z^*c_z I_4+d_z^*d_z K^2)=I_4+B\ad B .
+\]
+Thus $V\ad JV=-I_4$. Only Gaussian dyadic coefficients were used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The positivity, Hermitian symmetry and determinant were verified
+for every such $V$ in Proposition~\ref{prop:reduce} and its proof.
+We check that the positive projection of $K$ has odd boundary integer.
+
+In the definition of $h$ write
+\[
+                   h=\tfrac12\big(s(1+y)+s^2(y-1)\big)
+\]
+and deform the coefficient $s^2$ linearly to $|s|$, keeping the
+other term unchanged. This is a continuous deformation on the torus.
+For any intermediate value $t$ with $s^2\le t\le|s|$, the
+squared eigenvalues of the traceless matrix $v$ become
+\[
+ c^2+\tfrac14\abs{s(1+y)+t(y-1)}^2
+       =1-(s^2-t^2)\abs{1-y}^2/4\ \in [3/4,1],
+\]
+since $s^2-t^2\le s^2(1-s^2)\le1/4$. At the endpoint
+$v=2P(r,y)-I_2$ by the two halves of the definition of $P$.
+During the deformation of both factors, the eigenvalues of $K$
+have the form $\pm\rho_1\pm\rho_2-1$ with
+$\sqrt{3}/2\le\rho_j\le1$. Only the two plus signs give a
+positive number, and none give zero. Thus $Q_K$ is homotopic to
+$P_1\otimes P_2$. Lemma~\ref{lem:odd} gives
+$\abs{\partial(Q_K)}=1$. This contradicts Proposition~\ref{prop:reduce}
+for every proposed square factor, including after stabilization.
+\end{proof}
+
+The accompanying Python file \texttt{example.py} constructs $G$
+using integer arithmetic with powers of two as denominators.
+It checks the finite identities in this section and can export
+the coefficient table with the flag \texttt{-{}-csv}. The preceding
+proof of nonfactorization is independent of that computation.
+
+\section{A reduction in matrix size}\label{sec:size}
+
+\begin{corollary}\label{cor:size}
+For every $d\ge5$ and $n\ge8$ there exists a positive definite
+unimodular Hermitian matrix of size $n$ over $R_d$ which does not
+have a square Laurent factor even after adding identity summands.
+\end{corollary}
+\begin{proof}
+Use the same $D,E,K$ as in Section~\ref{sec:example}, and put
+\[
+ V'=\begin{pmatrix}d_z E\\ d_z D\\ c_z I_4+\sqrt2\,d_zK\end{pmatrix},
+ \qquad J'=\diag(I_8,-I_4).
+\]
+Since $E\ad E+D\ad D=2K^2-I_4$, one has $(V')\ad J'V'=-I_4$.
+The associated sign change
+$G'=J'+2J'V'(V')\ad J'$ of size $12$ has no square factor even
+after stabilization, by Proposition~\ref{prop:reduce} with
+$\alpha=1$ and $\sqrt2 K$ in place of $K$. The positive spectral
+projection is unchanged.
+
+The $J'$-orthogonal complement $M$ of the columns of $V'$ satisfies
+$M\oplus R_5^4\simeq R_5^{12}$. We give the short cancellation
+argument in this range of ranks. If $N\oplus R_5\simeq R_5^{r+1}$
+with $r>5$, the last summand gives a column $w$ with a left inverse.
+The map $(\CC^\times)^5\to\mathbb P^r$ given by its entries misses
+a point, since its image has dimension at most five. Make that
+point the last coordinate line by a constant change of basis. The
+first $r$ entries then have no common zero on the complex torus and
+generate the unit ideal by the Nullstellensatz. Add a combination
+of these entries to the last entry to make it one, and use that
+entry to clear the others. The quotient by $R_5w$ is therefore
+free. Four applications give a free basis of $M$.
+
+Write $Y$ for its matrix of columns. Congruence of $G'$ by the
+invertible matrix $[Y\ V']$ gives
+\[
+             [Y\ V']\ad G'[Y\ V']=(Y\ad J'Y)\oplus I_4.
+\]
+Thus $Y\ad J'Y$ is positive and unimodular of size eight. A
+stabilized square factor of it would give one for $G'$ by adding
+four more identity entries and undoing the congruence. Adjoin
+identity entries and unused variables to get the stated ranges.
+\end{proof}
+
+\section{Rectangular factors and Hermitian idempotents}
+
+By compactness, $G$ has a uniformly positive lower bound on the torus.
+The strict-positive multivariable factorization theorem
+\cite[Theorem~5.1]{DR} gives a rectangular polynomial matrix $R$
+with $G=R\ad R$ by stacking the factors. Equality on the torus is
+equality of Laurent polynomials by uniqueness of Fourier coefficients.
+Thus even an invertible rectangular Gram matrix need not compress to
+a square factor. This refutes H2 of the reduction proposed in
+\href{https://github.com/lefttosolve2/open-math-agents/pull/256347}{\#256347}
+for \href{https://lefttosolve.com/p/mo-514693}{mo-514693}.
+
+We also obtain a Hermitian Laurent idempotent
+$P_R=R G^{-1}R\ad$ of rank $16$. Indeed $G^{-1}R\ad$ is a left
+inverse of $R$, and $P_RR=R$. If $P_R=UU\ad$ for $16$ orthonormal
+Laurent columns $U$, then $C=U\ad R$ would give
+$C\ad C=R\ad P_R R=G$, a contradiction.
+
+There are two different stabilization questions here.
+Our obstruction concerns adding positive identity entries. It is
+compatible with an elementary isometry after adding \emph{negative}
+entries. In fact \eqref{eq:completion} before multiplication by
+$C^{-1}$ gives
+\[
+ \begin{pmatrix}P&V\\-V\ad J&0\end{pmatrix}^{\!\dagger}
+ (J\oplus I_q)
+ \begin{pmatrix}P&V\\-V\ad J&0\end{pmatrix}
+       =G\oplus(-I_q).
+\]
+The change of basis is invertible by determinants. Thus the
+usual cancellation in a Witt group would lose the obstruction.
+Likewise, $G$ has a continuous positive square root on the torus.
+The Laurent condition enters twice, through the finite support of
+the inverse in the boundary constructions and through the vanishing
+in Lemma~\ref{lem:vanish}.
+
+\begin{thebibliography}{9}
+\bibitem{DR}
+M.~A. Dritschel and J. Rovnyak,
+\emph{The operator Fej\'er--Riesz theorem},
+\href{https://arxiv.org/abs/0903.3639}{arXiv:0903.3639}.
+\bibitem{Haah}
+J. Haah, \emph{Topological phases of unitary dynamics:
+Classification in Clifford category},
+\href{https://arxiv.org/abs/2205.09141}{arXiv:2205.09141}.
+\end{thebibliography}
+\end{document}

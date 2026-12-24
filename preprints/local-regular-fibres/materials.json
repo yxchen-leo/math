@@ -1,0 +1,34 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Local graphs for split regular fibers",
+      "bytes": 1483,
+      "sha256": "e77d40dd78cb424fc509185282de4f264ab127a4d347de6811a10d5770f49a2b"
+    }
+  ],
+  "index": "03ece75768404c79fb777b51b6f021dbf7a4a2f7f5e66e3faebb018e90e59384",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "5ab9e2d73179176b180d79b264b83377f70e19a2a32083973f794afa4b169147",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 11511,
+    "imports": [
+      "OMAStatements.S_mo_165929"
+    ],
+    "tooling": [
+      "Mathlib"
+    ],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "7a25bf4cce8bfce083b95610a43f9cfb6e94d9f2ae43c95847b900ccb5d44ef1",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "submission/proofs/mo-165929.lean": "baa51d58370b05258743827455ba6c7f5263e177ff635087a8be5d8cfb1c1ec4"
+    }
+  },
+  "guide": "7d0a9e96065574212b7e3f9c5943871d3a8d74ab661582dfc2924045ec528335"
+}

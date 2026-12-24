@@ -1,0 +1,45 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Stern 数列的幂和增长率不能表示为有限符号测度的矩",
+      "bytes": 7985,
+      "sha256": "3b2e35cd303caa6f7896c3f6671f8da8ab620d38477bb82eca37f0fc8853bf69"
+    },
+    {
+      "file": "02.md",
+      "title": "任意初值、任意等差尾列和任意有界支撑",
+      "bytes": 5370,
+      "sha256": "7c6bed14f52dbc07e1faab3ff9466a56e97ede374e47ad3e4ae13c1c1b63ba14"
+    }
+  ],
+  "index": "baf58b5d88ac71052afa8cb3355c489d4953937dc64847597d2ec33352451ed2",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "417a86013b95c87686051d7e6d8d670ce93b67f616eefd02294fded89b09ad4a",
+    "lean": 1,
+    "module_headers": 0,
+    "bytes": 20113,
+    "imports": [
+      "OMAStatements.S_stern_diatomic_moments_moment_problem"
+    ],
+    "tooling": [],
+    "credits": [
+      "yxchen-leo"
+    ],
+    "files": {
+      "INDEX.txt": "67b7d4db4ca7855d5bf12fa5a3c8380d63f1d32ec38697500bfbdb115eac8273",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+      "lean/ReadyStern.lean": "6ffbcd70ab440f09e0d44056990568c7af550ca6070aaf900206bea679bab096"
+    }
+  },
+  "computation": {
+    "files": {
+      "checks/bounds.csv": "13592ca0a09224c35643bf74a258d7ba148e9a1c7fa0f261f20a581c7e258df2",
+      "checks/compare.py": "de9af37d3291b956471eaa9870fbe20407632b0ff94d9667a0b3a2102cb1da99"
+    },
+    "packed": {}
+  },
+  "guide": "7218948bc7fcc0655b0eb128bdbc181fa8f2aa3e35ca08977d9bbe7ce0dad761"
+}
