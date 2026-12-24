@@ -25,6 +25,29 @@ Paper SHA-256 · `13e71f4bef56ac4dbd90bac414c8a82a3cdda859099481c2cd8a346e548b26
 
 [Original claim](https://github.com/yxchen-leo/record-lattice-triangles/blob/83683e7df64af412d6ef00c9f7e4d7dc617d508d/lean/Challenge.lean) · [Proof entry point](https://github.com/yxchen-leo/record-lattice-triangles/blob/83683e7df64af412d6ef00c9f7e4d7dc617d508d/lean/Solution.lean) · [Comparator](https://github.com/yxchen-leo/record-lattice-triangles/blob/83683e7df64af412d6ef00c9f7e4d7dc617d508d/lean/comparator.json) · [Metadata](https://github.com/yxchen-leo/record-lattice-triangles/blob/83683e7df64af412d6ef00c9f7e4d7dc617d508d/formalization.yaml)
 
+## Standalone registration
+
+[PALOMAR-2026-12-24-000316 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000316&version=1) covers 18 targets in [a17e5ed0dc4a](https://github.com/yxchen-leo/record-lattice-triangles/tree/a17e5ed0dc4a43bb3f30fb1c60c96c175e22a7be). Its verification belongs to that exact source.
+
+- `LatticeTriangles.strict_comparison`
+- `LatticeTriangles.record_conjectures`
+- `LatticeTriangles.record_tail`
+- `LatticeTriangles.indexed_records`
+- `LatticeTriangles.count_lower`
+- `LatticeTriangles.records_infinite`
+- `LatticeTriangles.nth_strictMono`
+- `LatticeTriangles.nth_record`
+- `LatticeTriangles.nth_rank`
+- `LatticeTriangles.nth_inverse`
+- `LatticeTriangles.indexed_iff`
+- `OMA.R_oeis_a372916_R1.grid_records`
+- `OMA.R_oeis_a372916_R1.grid_rank`
+- `OMA.R_oeis_a372916_R1.fifth`
+- `OMA.R_oeis_a372916_R1.thirty_second`
+- `OMA.R_oeis_a372916_R1.past_prefix`
+- `OMA.R_oeis_a372916_R1.tail_iff`
+- `RecordTriangleClaim.isoscelesFormula`
+
 Standalone toolchain · Lean 4.35.0
 
 ## Lean in this collection

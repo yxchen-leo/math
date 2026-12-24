@@ -272,11 +272,14 @@ Links identify specific verified versions. An earlier record may cover fewer sta
 | [Dyadic product series](preprints/dyadic-series/README.md) | Standalone | [PALOMAR-2026-12-19-000033 v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000033&version=2) | 27 |
 | [Planar cosine sums](preprints/planar-cosine-sums/README.md) | Standalone | [PALOMAR-2026-12-19-000034 v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000034&version=2) | 10 |
 | [Finite skew Hilbert matrices](preprints/skew-hilbert-norm/README.md) | Standalone | [PALOMAR-2026-12-18-000182 v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000182&version=2) | 45 |
+| [Dyadic four-cycle obstructions](preprints/dyadic-four-cycles/README.md) | Standalone | [PALOMAR-2026-12-24-000315 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000315&version=1) | 49 |
 | [Permutations avoiding 1234 and 1324](preprints/permutation-non-d-finiteness/README.md) | Standalone | [PALOMAR-2026-12-19-000035 v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000035&version=2) | 12 |
 | [Triangles in polynomial lobes](preprints/polynomial-lobe-triangles/README.md) | Standalone | [PALOMAR-2026-12-19-000036 v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000036&version=2) | 42 |
+| [Strict records of lattice triangles](preprints/record-lattice-triangles/README.md) | Standalone | [PALOMAR-2026-12-24-000316 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000316&version=1) | 18 |
 | [Partial circulant products and entropy](preprints/circulant-entropy/README.md) | Standalone | [PALOMAR-2026-12-18-000181 v3](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000181&version=3) | 25 |
 | [Grouping smooth Rényi entropy](preprints/smooth-renyi-grouping/README.md) | Standalone | [PALOMAR-2026-12-24-000015 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000015&version=1) | 26 |
 | [Bethe permanents and finite covers](preprints/constant-margin-matrix-inequality/README.md) | Standalone | [PALOMAR-2026-12-24-000085 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000085&version=1) | 5 |
+| [Parameter-free traces](preprints/powers-of-two-traces/README.md) | Standalone | [PALOMAR-2026-12-24-000314 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000314&version=1) | 8 |
 | [OEIS A279609 and the Riemann hypothesis](preprints/oeis-a279609-rh/README.md) | Standalone | [PALOMAR-2026-12-14-000023 v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000023&version=2) | 13 |
 
 [Lean catalogue](lean/CATALOGUE.md) · [History](history.md) · [中文导读](README.zh-CN.md)

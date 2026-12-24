@@ -27,6 +27,60 @@ Paper SHA-256 · `6d24f414b33e84a0510b820cce17b79a79a1605a79edbd89eeb503750d785f
 
 [Original claim](https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/lean/Challenge.lean) · [Proof entry point](https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/lean/Solution.lean) · [Comparator](https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/lean/comparator.json) · [Metadata](https://github.com/yxchen-leo/dyadic-four-cycles/blob/20f5622eb59f25bdf92cb2930bebfc88a6930ec8/formalization.yaml)
 
+## Standalone registration
+
+[PALOMAR-2026-12-24-000315 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000315&version=1) covers 49 targets in [6b8000d34776](https://github.com/yxchen-leo/dyadic-four-cycles/tree/6b8000d34776e069db02e704ecd5b014b7123611). Its verification belongs to that exact source.
+
+- `FourCyclesClaim.equivalence`
+- `FourCyclesClaim.lowerBound`
+- `FourCyclesClaim.rate`
+- `CycleComparison.exists_digits`
+- `CycleComparison.pieces`
+- `CycleComparison.size_loss`
+- `CycleComparison.Diamond.gap`
+- `CycleComparison.Diamond.no_resolves`
+- `CycleComparison.Diamond.two_fifths`
+- `CycleComparison.Diamond.real_rate`
+- `CycleComparison.Fixed.rank_half`
+- `CycleComparison.Fixed.construct`
+- `CycleComparison.Fixed.optimal`
+- `CycleComparison.Fixed.packed`
+- `CycleComparison.Fixed.single`
+- `CycleComparison.Optimum.width_lower`
+- `CycleComparison.Optimum.width_symmetric`
+- `CycleComparison.Optimum.sharp_geometry`
+- `CycleComparison.Optimum.first_line`
+- `CycleComparison.Optimum.second_line`
+- `CycleComparison.Optimum.square`
+- `CycleComparison.Optimum.all_splits`
+- `CycleComparison.Optimum.fixed_split`
+- `CycleComparison.Line.path_bound`
+- `CycleComparison.Line.find_crossing`
+- `CycleComparison.Line.grid_le`
+- `CycleComparison.Line.folded_value`
+- `CycleComparison.Line.width_eq_range`
+- `CycleComparison.Line.line_geometry`
+- `CycleComparison.Line.line_error`
+- `CycleComparison.Line.line_table`
+- `CycleComparison.Line.line_rounded`
+- `CycleComparison.Line.eighteen`
+- `CycleComparison.Polygon.polygon_table`
+- `CycleComparison.Polygon.polygon_bounds`
+- `CycleComparison.Polygon.polygon_wins`
+- `CycleComparison.Polygon.polygon_tie`
+- `CycleComparison.Polygon.line_wins`
+- `CycleComparison.Polygon.first_line_advantage`
+- `CycleComparison.Polygon.coefficient_ne_rat`
+- `CycleComparison.Polygon.separation_increases`
+- `CycleComparison.Polygon.threshold`
+- `CycleComparison.Fixed.wide_optimal`
+- `CycleComparison.Fixed.wide_packed`
+- `CycleComparison.Polygon.projection_variation`
+- `CycleComparison.Polygon.width_formula`
+- `CycleComparison.Polygon.normalized_objective`
+- `CycleComparison.Polygon.geometric_eq`
+- `CycleComparison.Polygon.placement_threshold`
+
 Standalone toolchain · Lean 4.35.0
 
 ## Lean in this collection

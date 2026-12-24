@@ -141,6 +141,31 @@
     "rights_sha256": {
       "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "NOTICE.txt": "2e96ac358ca449664d70c74e1ee1c1e0be75ae0dd6c749c143a51c3652103d25"
+    },
+    "registration": {
+      "id": "PALOMAR-2026-12-24-000316",
+      "version": 1,
+      "commit": "a17e5ed0dc4a43bb3f30fb1c60c96c175e22a7be",
+      "targets": [
+        "LatticeTriangles.strict_comparison",
+        "LatticeTriangles.record_conjectures",
+        "LatticeTriangles.record_tail",
+        "LatticeTriangles.indexed_records",
+        "LatticeTriangles.count_lower",
+        "LatticeTriangles.records_infinite",
+        "LatticeTriangles.nth_strictMono",
+        "LatticeTriangles.nth_record",
+        "LatticeTriangles.nth_rank",
+        "LatticeTriangles.nth_inverse",
+        "LatticeTriangles.indexed_iff",
+        "OMA.R_oeis_a372916_R1.grid_records",
+        "OMA.R_oeis_a372916_R1.grid_rank",
+        "OMA.R_oeis_a372916_R1.fifth",
+        "OMA.R_oeis_a372916_R1.thirty_second",
+        "OMA.R_oeis_a372916_R1.past_prefix",
+        "OMA.R_oeis_a372916_R1.tail_iff",
+        "RecordTriangleClaim.isoscelesFormula"
+      ]
     }
   },
   "summary_zh": "把 0 算作第一个纪录。5 是第 5 个纪录，也是唯一与 6 互素的纪录。从第 33 个纪录起全部被 6 整除。Lean 无条件证明这两条猜想，且证明纪录有无穷多个。",

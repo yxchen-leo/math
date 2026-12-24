@@ -25,6 +25,19 @@ Paper SHA-256 · `e7726b20a8c8fe0f1d185da3554aedb7718f58c30f9743cace32aae15af8aa
 
 [Original claim](https://github.com/yxchen-leo/powers-of-two-traces/blob/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3/lean/Challenge.lean) · [Proof entry point](https://github.com/yxchen-leo/powers-of-two-traces/blob/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3/lean/Solution.lean) · [Comparator](https://github.com/yxchen-leo/powers-of-two-traces/blob/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3/lean/comparator.json) · [Metadata](https://github.com/yxchen-leo/powers-of-two-traces/blob/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3/formalization.yaml)
 
+## Standalone registration
+
+[PALOMAR-2026-12-24-000314 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000314&version=1) covers 8 targets in [085615e4dd09](https://github.com/yxchen-leo/powers-of-two-traces/tree/085615e4dd09794c29075f5b861566c45d4f4b6c). Its verification belongs to that exact source.
+
+- `PowersOfTwoClaim.conservative`
+- `PowersOfTwoClaim.withParameters`
+- `PowersOfTwoClaim.countablePredicate`
+- `MonoidTrace.trace_iff_sequences`
+- `MonoidTrace.parameters_iff`
+- `MonoidTrace.mann_finite_units`
+- `MonoidTrace.mann_criterion`
+- `MonoidTrace.boundary_separation`
+
 Standalone toolchain · Lean 4.35.0
 
 ## Lean in this collection
