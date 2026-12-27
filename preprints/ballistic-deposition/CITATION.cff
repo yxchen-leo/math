@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite the research manuscript for the mathematics and the exact Git commit for the verification programs. See rights/NOTICE.txt for license scope."
+title: "Nonuniqueness of stationary laws for pinned ballistic deposition"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+version: "1.0.0"
+repository-code: "https://github.com/yxchen-leo/math"
+url: "https://github.com/yxchen-leo/math/tree/main/preprints/ballistic-deposition"
+keywords:
+  - ballistic deposition
+  - invariant measures
+  - computer-assisted proof
+preferred-citation:
+  type: unpublished
+  title: "Nonuniqueness of stationary laws for pinned ballistic deposition"
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/yxchen-leo/math/blob/main/preprints/ballistic-deposition/paper.pdf"

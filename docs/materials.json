@@ -56,8 +56,8 @@
   "ballistic-deposition": {
     "notes": 10,
     "lean": 0,
-    "computation": 14,
-    "sha256": "d4249f64892619e8d0ddf60ae814b8c4e53e9f09dd116da3d038c721d73edafd"
+    "computation": 28,
+    "sha256": "41a075964207afbcffd62aa6e6bdd14333450ea4cea660f709b711df89d5b65e"
   },
   "oeis-a307804-graph-recurrences": {
     "notes": 3,

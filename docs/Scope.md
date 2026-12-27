@@ -22,7 +22,9 @@ The [material inventory](materials.json) covers 803 notes, 105 source archives c
 
 Selected computation checks in this edition include the [maximal code](../preprints/commutative-equivalence-maximal-codes/sources.md), [Stern moments](../preprints/stern-diatomic-growth-moments/sources.md), [Gegenbauer positivity](../preprints/gegenbauer-turan-positivity/sources.md), [optimal shifts](../preprints/gegenbauer-turan-optimal-shifts/sources.md) and [five-bit Sahi inequalities](../preprints/sahi-five-bit-inequality/sources.md). The [tree spectra](../preprints/tree-spectra-and-heights/sources.md), [tensor examples](../preprints/two-errors-in-tensor-conversion/sources.md) and [recurrence bound](../preprints/linear-bound-arithmetic-marks/sources.md) include independent Lean checks. The four files were compiled and replayed under the specified toolchains. The 53 axiom queries cover the named statements. Each record distinguishes those checks from the paper arguments.
 
-The 16 source repositories retain their original history. Public Palomar entries refer only to the fixed versions linked from the individual records. The collection has no collective Palomar review. The [Pollock record](../preprints/pollock-octahedral-conjecture/README.md) retains its nine historical statements with their original hypotheses. The central project imports none of that development.
+Fifteen independent repositories retain their own histories. The [pinned ballistic deposition record](../preprints/ballistic-deposition/README.md) now includes the [programs and logs](../preprints/ballistic-deposition/sources.md) for nine groups of finite inequalities. The stochastic arguments and the estimates from dimension 1024 onward are in the paper. The full theorem has no Lean proof in this collection.
+
+Public Palomar entries refer only to the fixed versions linked from the individual records. The collection has no collective Palomar review. The [Pollock record](../preprints/pollock-octahedral-conjecture/README.md) retains its nine historical statements with their original hypotheses. The central project imports none of that development.
 
 ## Credit and earlier versions
 

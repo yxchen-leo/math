@@ -62,7 +62,7 @@ Let $a=\max_l(F_1(l)-b(l))$ on the reset range $n+1\le l\le n+K$. If $a>0$, the 
 
 \subsection{Reproduction and scope}\label{sec:twolayers:3}
 
-The C99 implementation (\texttt{two\_layers.c}) computes the integers $10^{13}a$ at 23 values of $d$. The Python check (\texttt{two\_layers.py}) compares them to its table, then checks the exact exponential inequalities. Run from the \texttt{computations} directory, with the executable suffix appropriate to the system.
+The C99 implementation (\texttt{two\_layers.c}) computes the integers $10^{13}a$ at 23 values of $d$. The Python check (\texttt{two\_layers.py}) compares them to its table, then checks the exact exponential inequalities. Run from the \programs{} directory, with the executable suffix appropriate to the system.
 
 \begin{verbatim}
 cc -std=c99 -O2 -ftrapv two_layers.c -o two_layers

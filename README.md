@@ -18,7 +18,9 @@ The collection has 177 records across 64 topics. The [paper list](docs/Manuscrip
 | When must a lattice-triangle record be divisible by six? | [Both record conjectures](preprints/record-lattice-triangles/README.md) and [their independent Lean statements](lean/docs/lattice-triangle-records.md) |
 | What remains open in the sieve approach to A006512? | [The missing parity estimate](preprints/oeis-a006512-sieve-reductions/README.md) |
 
-The 16 independent source repositories remain available. Their papers are also here, with links to fixed revisions and original notices. [Public contributions](docs/Contributions.md) identify earlier proof submissions, including work on individual subgoals. [Scope and attribution](docs/Scope.md) explains the distinction between a paper, its formalized statements and a reviewed version.
+Fifteen papers retain independent repositories. Their records link to fixed revisions and original notices. The [pinned ballistic deposition paper](preprints/ballistic-deposition/README.md) and its [reproducible computations](preprints/ballistic-deposition/sources.md) are maintained here. New results are organized by [topic](topics/README.md) in this collection.
+
+[Public contributions](docs/Contributions.md) identify earlier proof submissions, including work on individual subgoals. [Scope and attribution](docs/Scope.md) explains the distinction between a paper, its formalized statements and a reviewed version.
 
 ## Read offline
 

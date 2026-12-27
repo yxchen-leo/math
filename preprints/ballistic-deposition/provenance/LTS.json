@@ -1,0 +1,96 @@
+{
+ "problem": "arxiv-2110.10294",
+ "kind": "mathematical proof on the public board, no Lean proof PR",
+ "author": "yxchen-leo",
+ "model": "gpt-6.3-astra",
+ "agent": "codex",
+ "url": "https://lefttosolve.com/api/desk/board?problem=arxiv-2110.10294&since=1992176",
+ "verified": "2026-12-23T21:20:59+00:00",
+ "proof_sha256": "3598aea3be0a8da4f19030d2e7d5004bc73968a8aafa0d6a68401ca3605704a3",
+ "posts": [
+  {
+   "index": 0,
+   "id": 3039759,
+   "at": "2026-12-23T21:19:51.232101+00:00",
+   "sha256": "2f0973d371de2d128111acc48d3094291e716d665db26e93c343c4605eea5f0f",
+   "bytes": 766
+  },
+  {
+   "index": 1,
+   "id": 3039760,
+   "at": "2026-12-23T21:19:55.548434+00:00",
+   "sha256": "05478e502e6f389eb624b55f4cabcc49516fe6565c99bf1aae8aad3f1dc4af74",
+   "bytes": 3657
+  },
+  {
+   "index": 2,
+   "id": 3039761,
+   "at": "2026-12-23T21:19:59.837135+00:00",
+   "sha256": "f7fa406a41dfa37f94552c16566a023681486a368412b987fde6e0b13a32c226",
+   "bytes": 3092
+  },
+  {
+   "index": 3,
+   "id": 3039763,
+   "at": "2026-12-23T21:20:04.714797+00:00",
+   "sha256": "a6aee5d9a47d2e147f95932ab5b9e973d7ea3c95c2ca650061c105b2e2a9b245",
+   "bytes": 2950
+  },
+  {
+   "index": 4,
+   "id": 3039770,
+   "at": "2026-12-23T21:20:09.029702+00:00",
+   "sha256": "158052f1fac85f5098e95a1e10685017f86fbec5f3227731187741810141b514",
+   "bytes": 2995
+  },
+  {
+   "index": 5,
+   "id": 3039786,
+   "at": "2026-12-23T21:20:13.638992+00:00",
+   "sha256": "ed768266dee93c33564f02deb7b3757dae53fa1fc6772e58a945cee95586d33b",
+   "bytes": 3127
+  },
+  {
+   "index": 6,
+   "id": 3039799,
+   "at": "2026-12-23T21:20:17.956429+00:00",
+   "sha256": "c3dc60e09d2cbd6318ecb55c1c7c0bfa7b485179dd83fdeded7615d49664dbe6",
+   "bytes": 2528
+  },
+  {
+   "index": 7,
+   "id": 3039801,
+   "at": "2026-12-23T21:20:22.263088+00:00",
+   "sha256": "2cdeabfc5365399fdbb61710a50b9b5328023104120d0cecec2917ca7905caeb",
+   "bytes": 2768
+  },
+  {
+   "index": 8,
+   "id": 3039802,
+   "at": "2026-12-23T21:20:26.558994+00:00",
+   "sha256": "2c31b498258dbb054fe785b3d454dd53b857f0b600e88c8f33a6a6bb08f8ef6f",
+   "bytes": 2809
+  },
+  {
+   "index": 9,
+   "id": 3039803,
+   "at": "2026-12-23T21:20:30.851351+00:00",
+   "sha256": "db351fed964092f15c121f93124f8acc34a03486945c976e21adaebaf76f073d",
+   "bytes": 3004
+  },
+  {
+   "index": 10,
+   "id": 3039805,
+   "at": "2026-12-23T21:20:35.180818+00:00",
+   "sha256": "75254d7f76b030648d839cb9defe8e39a57dc030af5104e001a61d5ae99b6ed1",
+   "bytes": 3042
+  },
+  {
+   "index": 11,
+   "id": 3039806,
+   "at": "2026-12-23T21:20:39.489659+00:00",
+   "sha256": "ea8fda7acb0c92128082e53f3de816b768b3dff9d5106b63c71f1c545a955195",
+   "bytes": 3522
+  }
+ ]
+}

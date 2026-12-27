@@ -20,7 +20,9 @@
 | 如何计算三价树上的张量谱？ | [树谱与高度](preprints/tree-spectra-and-heights/notes/01.md)按边秩说明四份公式、算例和仍需核验的步骤 |
 | 哪些问题还差关键步骤？ | [A006512 的奇偶性障碍](preprints/oeis-a006512-sieve-reductions/README.md)、[卷积论证的更正](preprints/peng-cubic-convolution/README.md)和[完整分类说明](docs/Scope.md) |
 
-16 个独立来源的原仓库均保留。各成果页提供论文副本、固定提交、原始许可和相关版本。[公开贡献](docs/Contributions.md)逐项列出已有 PR 与研究分支。PR、GitHub Release 与 Palomar 版本各自记录。
+15 项成果保留独立仓库，各成果页列出论文副本、固定提交、原始许可和相关版本。[弹道沉积论文](preprints/ballistic-deposition/README.md)和[复算材料](preprints/ballistic-deposition/sources.md)已集中到本库。今后的成果按[专题](topics/README.md)收录，每项成果单独列明证明和核验范围。
+
+[公开贡献](docs/Contributions.md)逐项列出已有 PR 与研究分支。PR、GitHub Release 与 Palomar 版本各自记录。
 
 ## 离线检索
 

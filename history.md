@@ -1,9 +1,14 @@
 # History
 
+## 2026-12-28 · Pinned ballistic deposition
+
+- Collected the [paper, source files and proof notes](preprints/ballistic-deposition/README.md) with all 23 program and header files. The [reproduction guide](preprints/ballistic-deposition/sources.md) links each range of dimensions to its checks and records.
+- Updated the manuscript links and commands for this directory. The [source and credit record](preprints/ballistic-deposition/credits.md) distinguishes the original publication, the proof posted on the problem board and the current edition. Fifteen other works retain independent repositories.
+
 ## 2026-12-24 · First collected edition
 
 - Organized 177 records into 64 topics with separate [paper](docs/Manuscripts.md), [note](docs/Research.md) and [public contribution](docs/Contributions.md) indexes. Multiple records can address the same problem.
-- Collected 79 PDFs with their sources. Rebuilt 78 and kept the earlier Pollock PDF as a snapshot. The original repositories and version histories remain available.
+- Collected 79 PDFs with their sources. Rebuilt 78 and kept the earlier Pollock PDF as a snapshot. All 16 original repositories were available at the time.
 - Added source inventories for 803 notes, 105 working Lean archives and 109 collections of computation files. These historical archives are separate from the 14 integrated proof developments.
 - Added a distinction between a dated manuscript link and the source comparison revision, and between an unsigned source and a verified byline.
 

@@ -1,0 +1,68 @@
+Checking line_bounds
+flat states 5161 minimum drift surplus 3559/1000000
+tilted states 1642 minimum surplus 2176714882083/1250000000000000
+strict separation 1/log(101/72) < 1 + 49/25
+Passed line_bounds
+Checking verify_two
+width=14 depth=4 states=511958
+100 [1980377635,2009765982] / 1000000000
+200 [2004335461,2005019786] / 1000000000
+240 [2004784958,2004934778] / 1000000000
+d=2 level rows=13985174 cost=36752091066 scale=100000000000
+d=2 R=3 depth=2 sites=24 sym=2 explored=1631344 selected=350000 time=3364
+transitions=4185709 dropped=2957583 of 4533701 time=7858
+Verified 350000 strict rows, smallest integer surplus 39552339632000 at 198609
+q=2.080000 p=2.080000 lambda=3.45959762 range=3.45959744..3.45959760 time=10079
+Lower bound on the margin 5096872433592524861531747243178342336693/5284732955009754831783945683357671250000000
+Dimension 2 integer comparisons passed.
+Passed verify_two
+Checking verify_three
+d=2 level rows=24795930 cost=36471284042 scale=100000000000
+d=3 level rows=179334210 cost=28124030228 scale=100000000000
+d=3 R=3 depth=2 sites=62 sym=8 explored=3319522 selected=400000 time=11434
+total 7290685, approx 6784013
+0 -6.909090909 .. 18.250000000 time 43530
+50 6.343118429 .. 6.376574439 time 62936
+100 6.363770217 .. 6.364006970 time 81601
+150 6.363916968 .. 6.363918637 time 100705
+179 6.363917951 .. 6.363918046 time 112057
+Verified 1796163 positive step weights on 400000 configurations. Smallest integer surplus 25171499549 at (347006,6)
+Lower bound on the margin 215622319930542690239153134470361809432199933466688749633/38375267072433454294101573901249493511214611053466796875000
+Dimension 3 integer comparisons passed.
+Passed verify_three
+Checking verify_four
+d=3 level rows=179334210 cost=28327148457 scale=100000000000
+d=4 level rows=147115806 cost=23326996046 scale=100000000000
+d=4 R=2 depth=2 sites=40 sym=48 explored=847085 selected=120000 time=10480
+transitions=2825102 dropped=2108847 of 2756016 time=40490
+Verified 120000 strict rows, smallest integer surplus 2261470823091500 at 110732
+q=3.550000 p=3.550000 lambda=9.88259136 range=9.88259136..9.88259136 time=42085
+Lower bound on the margin 189351064392554956412012991333846035885175515199015148347434432738152148047427214193091924/11979202978225902724345569050589506775749970376519091748617334802439834093560528346056523875
+Dimension 4 integer comparisons passed.
+Passed verify_four
+Checking cross_edges
+Both cross-edge C99 recurrences passed.
+rows 1761 nonzero 27401
+lambda 32919/2500 minimum surplus 36921824473186458901011/100000000000000000000000000
+Passed cross_edges
+Checking refined_layers
+All three refined C99 recurrences passed.
+dimension 6 rows 157 minimum surplus 170133546204054082143/200000000000000000000000
+dimension 7 rows 211 minimum surplus 6414936189917123485547/500000000000000000000000
+Passed refined_layers
+Checking three_layers
+C99 recurrence verified for all 17 dimensions
+23 comparisons and all full matrix rows passed
+minimum scaled surplus at dimension 8 >= 63693/50000000
+Passed three_layers
+Checking two_layers
+C99 recurrence verified for all 23 dimensions
+139 comparisons passed, least surplus at dimension 31 >= 56589/625000
+Python replication passed for dimension 30
+Python replication passed for dimension 31
+Passed two_layers
+Checking high_bounds
+dimensions 170..1023, all 854 tests passed
+minimum surplus at d = 170 >= 352629/10000000
+Passed high_bounds
+All finite checks passed. For d >= 1024 see the analytic argument in the text.

@@ -10,11 +10,11 @@ The problem recorded by Left to Solve \cite{Problem} formulates invariance by co
 
 \subsection{Reproducibility and scope}
 
-The companion files in \texttt{computations/} implement the finite recurrences and row tests. Run the following command at the repository root with assertions enabled, using Python~3 and Clang with a signed 128-bit integer type.
+The programs implement the finite recurrences and row tests. In \project, open the directory \texttt{preprints/ballistic-deposition/} and run the following command with assertions enabled, using Python~3.10 or later and Clang with a signed 128-bit integer type.
 \begin{verbatim}
-python -B computations/verify_all.py --cc clang
+python -B computation/verification/verify_all.py --cc clang
 \end{verbatim}
-For the Windows compiler bundled with Lean, append \texttt{--lean-bundled}. The checked numerical margins, source hashes and execution records are in \texttt{verification/}. The computations verify finite inequalities only. The measure-theoretic steps, validity of the comparisons and the argument for $d\ge1024$ are mathematical arguments in the text. The theorem has not been verified in Lean in this project.
+For the Windows compiler bundled with Lean, append \texttt{--lean-bundled}. The checked numerical margins, source hashes and execution records are in \texttt{computation/records/}. The computations verify finite inequalities only. The measure-theoretic steps, validity of the comparisons and the argument for $d\ge1024$ are mathematical arguments in the text. The theorem has not been verified in Lean in this project.
 
 \subsection*{Contributions and disclosure}
 Chen Yanxi directed the project and authorized publication of the proof and accompanying computations. OpenAI Codex (\texttt{gpt-6.3-astra}) was used extensively to develop the argument, write the manuscript and programs, and conduct the local checks. The source of the conjecture is \cite{Chatterjee}. The two reductions \cite{ReductionOne,ReductionTwo} informed the strategy. This research manuscript is released for scrutiny. No claim of independent peer review or priority is made.

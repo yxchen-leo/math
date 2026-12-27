@@ -3,83 +3,107 @@
     {
       "file": "01.md",
       "title": "Nonuniqueness of stationary laws for pinned ballistic deposition",
-      "bytes": 5983,
-      "sha256": "88f2caa0be31ae920ada1970dd37820257ff78bc5951ee1c3c01c1ec6eb07091"
+      "bytes": 6773,
+      "sha256": "00e1a5cb374e2fa3cc0f7ed6aed88f00e68d19f0a305e161ece733d1c0be547a"
     },
     {
       "file": "02.md",
       "title": "任意正整数维数下弹道沉积的平稳分布不唯一",
-      "bytes": 5360,
-      "sha256": "d39f9d1b0524e6bd32bf77ccac4440d9e733ae4b6e97583e325ec81595fa9d94"
+      "bytes": 5865,
+      "sha256": "af2a91167d502260dbecad333a2abd289187764f7a8ca4b7649c2a104f39ecf3"
     },
     {
       "file": "03.md",
       "title": "Dimension five",
-      "bytes": 9688,
-      "sha256": "ca7fbf3c1617882bce2fe57e95ab73a18633e6fc992977da96add3e9c381780b"
+      "bytes": 9887,
+      "sha256": "76e2edf9b8ea9570704a96be95c7b920e83ffb9799faed10ce047f80bbcd4edc"
     },
     {
       "file": "04.md",
       "title": "The three-dimensional comparison",
-      "bytes": 18163,
-      "sha256": "16286b59ee883396ccd52643ee55434a1fa4387e1618edc847b24cc346144c01"
+      "bytes": 18274,
+      "sha256": "b53eeffdf9314f371566c2cf5ff9fd75aff2b790a01a55ed8b13238313e08f05"
     },
     {
       "file": "05.md",
       "title": "Four levels, local clock comparisons and dimensions two and four",
-      "bytes": 19588,
-      "sha256": "5a3bbe4f318f7ee55ae08a0d818c06016b44237b50ae504b45e7d633f0820152"
+      "bytes": 19872,
+      "sha256": "29cc8605c9c25a67ef22a90b91d6e6c2e5d800bfd5bfc1313d9d0701c5140320"
     },
     {
       "file": "06.md",
       "title": "Dimensions six and seven",
-      "bytes": 9200,
-      "sha256": "6b5a5d7d2d0bbfa92f6f530074a464225dbfcfd2c1a3b845f992c93bcc62294e"
+      "bytes": 9462,
+      "sha256": "4c9081e8977ccf284587d254fb475ffc36141c46f48773c90be14075cfb5efd0"
     },
     {
       "file": "07.md",
       "title": "Exponential estimates and the dimension tests",
-      "bytes": 7311,
-      "sha256": "890183b6cd7363ce157e5339457192579d3255814ec89d71c2c531ee65f4ebd1"
+      "bytes": 7327,
+      "sha256": "ce0126ddab11acdc9008a18ae4d51312d5530277ed0cbce9f6676406e2afbdb1"
     },
     {
       "file": "08.md",
       "title": "Separation by propagation and deposition speeds",
-      "bytes": 10881,
-      "sha256": "2da5ae678094211ad3d75ae56742f880af643e02a7078c3c9c86e619d27e0840"
+      "bytes": 11337,
+      "sha256": "e8884a90de90edd91b47b7a67521a76485e5958f9627ee3c7c341f9a1f6c1b35"
     },
     {
       "file": "09.md",
       "title": "Three score layers and short competing paths",
-      "bytes": 12311,
-      "sha256": "26403e6efb4a19d71a18067699a990b839f34aa2a2c2090d69e7c2d8e6c865f8"
+      "bytes": 12774,
+      "sha256": "c7b8edf95bc25c1dd9bf4a63a299ba0a96d5c120c0e427f55e46800283ff597e"
     },
     {
       "file": "10.md",
       "title": "Two layers of the dual process",
-      "bytes": 6444,
-      "sha256": "b2db74f24347f9f6845d422bf4086fb9c42b6c203f899637858e13459ab703ec"
+      "bytes": 6655,
+      "sha256": "c61393a85eb1d7c27ef9428f8dce4e3a65a1fa3821e032f6e70cad0795cfcbda"
     }
   ],
   "index": "b7857ab645a35ed3005be9a058f7abceb2d4d3f4f730a64d2aafded225bc0602",
   "computation": {
     "files": {
-      "verification/high_bounds.py": "192d8d3d904bde40290b34a7443078eefde66aad0eb9955cfb45283a69efa533",
-      "verification/line_bounds.py": "fb75f838ba43cdacba6132bf8e3b53e26074926df58fd5634ebadeeeebf0668d",
+      "records/checked.json": "0a972901983f974f87b53508500d96049c6a90d00bc712505ec670d51f8b7a87",
+      "records/math-run.json": "42e52b867f07a20a2309a247e3b8e028399324aa165209abb01b6f3dc03b805b",
+      "records/math-run.txt": "d4099cf448e8257000b78bf56f436f1f38b44d5f8190b38500d7449598d43ddb",
+      "records/reproduction.json": "e3ea6784a885bfd1f7689f492ac04af8a63c5cc678ea7436699045ed5d61333f",
+      "records/reproduction.txt": "cf1d8f77f61d925bb143657f25185234b11f73c9c71aba824c81719df0a9423f",
       "verification/cross_edges.c": "2f17e2b3a255c2c45dcad3155b8f01acfe63722f4ee96ab5b280a98f79f25789",
+      "verification/cross_edges.py": "bc31f47ea14d97f636057ed70c9b6c63646c467e6efc8b034b79119f78d78232",
       "verification/cycle14.c": "afabf07497f4c12ed2013d71329e9ad847bdb0df0a8cff2408e75c08a8bf41f5",
       "verification/far_clocks.c": "0f4faf4695294ba20e22eb809b615c9e852b2ff81390a5c9af71f123c5bb9350",
       "verification/four_levels.c": "b7ae6c3ffd48a107e0fb65d79f3b2be17558a6c824ecd97ec626424fcb6d0399",
+      "verification/grid_bounds.h": "953f3ca8b546e20a93c0b5a0b3b1a8fa138b504d733192da5f42a4d1c75b6a48",
+      "verification/high_bounds.py": "192d8d3d904bde40290b34a7443078eefde66aad0eb9955cfb45283a69efa533",
+      "verification/line_bounds.py": "fb75f838ba43cdacba6132bf8e3b53e26074926df58fd5634ebadeeeebf0668d",
       "verification/near_clocks.c": "f49ccb0bb7aeec57fbd7aafa5fa2181f9516ef2d073b0cfc179e0b1cd00c179b",
       "verification/new_four.c": "238de982f8ed1097b97375319ddd441f27c066bdd78fb561a081b70ed679460e",
       "verification/refined_layers.c": "007f2035dc3995f23e42e6fb526c544d565025454daa1a3f8a34e15efdfd06ab",
+      "verification/refined_layers.py": "fafc981b46cd31696f756f47172e7e5abcc7bd8925f45f3992a29710b300a1a7",
       "verification/split_clocks.c": "b9762dff3a22b7cbe101f7fafdf6f91a3643f0fa2f96ee3db5e63e75e48d9724",
       "verification/three_drift.c": "e97c8a5faf1e6875cd0fc9b1c5a313f784f0998448f0e75d7b75e4c9d1f7214e",
       "verification/three_layers.c": "a0d97ccbaeb2a0c6cec6075681439ef1e219d91e5c729be5911e5b0ba4e49e5c",
+      "verification/three_layers.py": "f9b94363c99b7c7d5282682f44f4ddcc8eb0506bea1992af8e7ef559e52123e4",
       "verification/three_lower.c": "85dc1319381dbf0595bc748759ae65c5b7b8a025989478366010a0e52d2408f0",
-      "verification/two_layers.c": "1b019cf7c82da8b28d09b101587b1a41154111afd7dfaf9ac487861cb7b9c535"
+      "verification/two_layers.c": "1b019cf7c82da8b28d09b101587b1a41154111afd7dfaf9ac487861cb7b9c535",
+      "verification/two_layers.py": "85514b7c8d915e5515653955aebb037cb76c759d9e0f1d27e800db76f7f93bc4",
+      "verification/verify_all.py": "3de6c455a85a374dc5623e087210e057a45d9136cbcd6861e6f594dc3fe824b1",
+      "verification/verify_four.py": "052a25162fc129440a131d17a5b48bf858bc06a1e81489f14e87f4b04b05e99c",
+      "verification/verify_three.py": "31c65dc18a8e9ae3dedb0ff109d514a0300bcdbf8d15d6cd927afdbdd2bb17dd",
+      "verification/verify_two.py": "02aa81e5cce0593d8a86032fc38ab221e7af441feca6de0ba0110ad9dc0220cb"
     },
     "packed": {}
   },
-  "guide": "07aaa34f356a56fd25872fb52de528b37bd0f7384377e79f664081baaa5491e2"
+  "guide": "957418498543ffb5a2d0dcf0745d7d80fd20adcae4ff993feae945e2a8334365",
+  "support": {
+    "CITATION.cff": "a0a17a5501b64f728b92b3fc2d4d744046377f076346e38a6e32a8508cb08a4d",
+    "citation.bib": "15f1bc7b50674fedcbdfa86e78870d3a44ba184d653d81e58ce2c03bd83975fa",
+    "credits.md": "8fbe1aff90df4b393bde9e88ccc9c4062fcb263dd34737e6859f7ccb861b477a",
+    "formalization.yaml": "c47aa6dffb983e0ebd5ee7328dd0cae39a5aab0935616b6563763dec0199e255",
+    "provenance/board-proof.txt": "3598aea3be0a8da4f19030d2e7d5004bc73968a8aafa0d6a68401ca3605704a3",
+    "provenance/LTS.json": "b7126d32c57a14cfcb68bb06470147e5d6d28e834723701b53b802c24ca1c6ef",
+    "provenance/layout.json": "5b2abec439449314227d179364c8293d58704e1dcadbe6986f52f20e3850d2cb",
+    "verify.py": "8f2de4b81c137ec107c6e100d4b48cf11970726d5d564f50116f172b1df8f8d6"
+  }
 }

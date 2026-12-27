@@ -13,13 +13,13 @@ In every positive dimension, the pinned process has at least two invariant proba
 
 ## Scope of verification
 
-分维数的书面论证调用九组有限计算。独立仓库提供程序和复算步骤，本文没有整题 Lean 证明。
+九组程序已复算第 1 至 1023 维所需的有限不等式。随机过程的论证和第 1024 维起的估计见正文。原定理尚未在 Lean 中形式化。
 
 ## Sources and related work
 
-[Original repository](https://github.com/yxchen-leo/ballistic-deposition/tree/a6aed9290b5c8215230da6a13ca3b8c918929c4b) · [Upstream PDF](https://github.com/yxchen-leo/ballistic-deposition/blob/a6aed9290b5c8215230da6a13ca3b8c918929c4b/output/ballistic-deposition.pdf) · [License and credit](../../preprints/ballistic-deposition/rights/)
+[License and credit](../../preprints/ballistic-deposition/rights/) · [Left to Solve](https://lefttosolve.com/p/arxiv-2110.10294) · [Proof by dimension](notes/01.md) · [中文说明](notes/02.md) · [Verification programs](computation/verification/) · [Run log](computation/records/math-run.txt) · [Target correspondence](formalization.yaml) · [Sources and credits](credits.md) · [BibTeX](citation.bib) · [CFF](CITATION.cff)
 
-Paper SHA-256 · `d1975b53be3705167260320badce598b4d74cbae096d53ed9f7f0bd898942b1a`
+Paper SHA-256 · `1198792940774ca4292d8abcfc1e6b28abf2677776aba053de4260862937aa57`
 
 [File inventory](materials.json)
 

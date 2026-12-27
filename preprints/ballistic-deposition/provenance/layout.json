@@ -1,0 +1,355 @@
+{
+  "name": "paper.pdf",
+  "sha256": "1198792940774ca4292d8abcfc1e6b28abf2677776aba053de4260862937aa57",
+  "bytes": 256448,
+  "pages": 33,
+  "units": "pt, glyph bounds (left, right, top, bottom)",
+  "external_urls": [
+    "https://github.com/yxchen-leo/math/tree/main/preprints/ballistic-deposition/computation/verification",
+    "https://github.com/yxchen-leo/math/tree/main/preprints/ballistic-deposition",
+    "https://doi.org/10.1002/rsa.21116",
+    "https://arxiv.org/abs/2110.10294v3",
+    "https://github.com/lefttosolve2/open-math-agents/pull/277452",
+    "https://github.com/lefttosolve2/open-math-agents/pull/337490",
+    "https://lefttosolve.com/p/arxiv-2110.10294",
+    "https://github.com/lefttosolve2/open-math-agents/blob/c7ff787aab14d45d3daea4f7bb9f2e9d1522b597/statements/arxiv-2110.10294.lean"
+  ],
+  "margins_min": [
+    87.28,
+    86.42,
+    82.4,
+    73.33
+  ],
+  "page_info": [
+    {
+      "page": 1,
+      "chars": 1759,
+      "margins": [
+        87.85,
+        86.44,
+        139.81,
+        73.33
+      ]
+    },
+    {
+      "page": 2,
+      "chars": 2309,
+      "margins": [
+        88.17,
+        86.75,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 3,
+      "chars": 2915,
+      "margins": [
+        87.28,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 4,
+      "chars": 2664,
+      "margins": [
+        88.17,
+        86.75,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 5,
+      "chars": 2233,
+      "margins": [
+        88.56,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 6,
+      "chars": 1820,
+      "margins": [
+        87.28,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 7,
+      "chars": 2201,
+      "margins": [
+        88.16,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 8,
+      "chars": 1947,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 9,
+      "chars": 2096,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 10,
+      "chars": 2444,
+      "margins": [
+        88.17,
+        86.42,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 11,
+      "chars": 2538,
+      "margins": [
+        87.28,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 12,
+      "chars": 1851,
+      "margins": [
+        88.0,
+        86.42,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 13,
+      "chars": 2654,
+      "margins": [
+        88.17,
+        86.42,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 14,
+      "chars": 2629,
+      "margins": [
+        88.56,
+        86.42,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 15,
+      "chars": 2417,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        93.35
+      ]
+    },
+    {
+      "page": 16,
+      "chars": 2390,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 17,
+      "chars": 2417,
+      "margins": [
+        87.28,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 18,
+      "chars": 2279,
+      "margins": [
+        88.16,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 19,
+      "chars": 2411,
+      "margins": [
+        88.0,
+        86.42,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 20,
+      "chars": 2418,
+      "margins": [
+        88.01,
+        86.42,
+        82.4,
+        92.43
+      ]
+    },
+    {
+      "page": 21,
+      "chars": 2719,
+      "margins": [
+        88.01,
+        86.42,
+        82.4,
+        91.64
+      ]
+    },
+    {
+      "page": 22,
+      "chars": 2636,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 23,
+      "chars": 2818,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 24,
+      "chars": 2869,
+      "margins": [
+        88.16,
+        86.43,
+        82.4,
+        90.27
+      ]
+    },
+    {
+      "page": 25,
+      "chars": 2359,
+      "margins": [
+        88.0,
+        86.42,
+        82.4,
+        92.43
+      ]
+    },
+    {
+      "page": 26,
+      "chars": 2132,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        91.64
+      ]
+    },
+    {
+      "page": 27,
+      "chars": 2246,
+      "margins": [
+        88.16,
+        86.43,
+        82.4,
+        91.86
+      ]
+    },
+    {
+      "page": 28,
+      "chars": 1604,
+      "margins": [
+        88.0,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 29,
+      "chars": 2395,
+      "margins": [
+        88.0,
+        86.43,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 30,
+      "chars": 2411,
+      "margins": [
+        87.28,
+        86.42,
+        82.4,
+        93.68
+      ]
+    },
+    {
+      "page": 31,
+      "chars": 2809,
+      "margins": [
+        88.17,
+        86.43,
+        82.4,
+        92.48
+      ]
+    },
+    {
+      "page": 32,
+      "chars": 2585,
+      "margins": [
+        87.28,
+        87.03,
+        82.4,
+        93.38
+      ]
+    },
+    {
+      "page": 33,
+      "chars": 1235,
+      "margins": [
+        88.56,
+        86.75,
+        82.4,
+        424.9
+      ]
+    }
+  ]
+}

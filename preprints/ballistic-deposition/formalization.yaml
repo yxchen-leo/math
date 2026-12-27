@@ -1,0 +1,22 @@
+version: "1.0.0"
+paper: "tex/main.tex"
+result: "Theorem 1.1"
+proof_status: "mathematical argument with computer-assisted inequalities"
+lean_status: "Theorem 1.1 has no Lean proof in this collection"
+lean_declarations_proved: []
+external_target:
+  name: OMA.S_arxiv_2110_10294.main
+  id: arxiv-2110.10294
+  repository: lefttosolve2/open-math-agents
+  revision: c7ff787aab14d45d3daea4f7bb9f2e9d1522b597
+  file: statements/arxiv-2110.10294.lean
+  sha256: 3a8145d40c79e46685cb994dff71fe64288a80a38bc1c42a051cdef66d659e2f
+correspondence:
+  - "Section 2 constructs the process and the invariant subsequential limits."
+  - "Sections 3 to 9 separate the two families of limits."
+  - "Section 10.1 identifies invariance with the finite-box cylinder formulation."
+  - "The disjointness of the two families of occupation limits strengthens the requested existence statement."
+computation:
+  command: "python -B computation/verification/verify_all.py --cc clang"
+  scope: "finite inequalities in dimensions 1 to 1023"
+  log: "computation/records/math-run.txt"

@@ -11,7 +11,7 @@
 
 在每个正整数维数，固定原点高度的弹道沉积过程都有至少两个平稳概率测度。平面初值和第一坐标方向单位斜率初值的时间平均律，各自的弱极限点集非空且互不相交。
 
-**核验范围**　分维数的书面论证调用九组有限计算。独立仓库提供程序和复算步骤，本文没有整题 Lean 证明。
+**核验范围**　九组程序已复算第 1 至 1023 维所需的有限不等式。随机过程的论证和第 1024 维起的估计见正文。原定理尚未在 Lean 中形式化。
 
 [PDF](../../preprints/ballistic-deposition/paper.pdf) · [TeX](../../preprints/ballistic-deposition/tex/main.tex) · [Notes](../../preprints/ballistic-deposition/notes.md) · [Code & data](../../preprints/ballistic-deposition/sources.md)
 

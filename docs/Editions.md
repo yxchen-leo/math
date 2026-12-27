@@ -2,7 +2,9 @@
 
 [Papers](Manuscripts.md) · [All results](../CONTENTS.md) · [Source manifest](manuscripts.json) · [Proof scope](Verification.md)
 
-The [paper catalogue](Manuscripts.md) lists 79 reading copies. Open the linked record for the exact claim and its provenance. The 16 manuscripts from independent repositories have fixed source revisions. Their PDFs, licenses and original notices are preserved in each result directory. A source snapshot can postdate the release. The snapshot for Pollock is retained for reference only.
+The [paper catalogue](Manuscripts.md) lists 79 reading copies. Open the linked record for the exact claim and its provenance. Fifteen manuscripts have independent repositories with fixed source revisions. Their PDFs, licenses and original notices are preserved in each result directory. A source snapshot can postdate the release. The snapshot for Pollock is retained for reference only.
+
+The [ballistic deposition manuscript](../preprints/ballistic-deposition/paper.pdf) now links directly to the [programs and execution records](../preprints/ballistic-deposition/sources.md) in this collection. Its [edition history](../preprints/ballistic-deposition/credits.md) identifies the original revision and PDF digest.
 
 ## Rebuilding a paper
 

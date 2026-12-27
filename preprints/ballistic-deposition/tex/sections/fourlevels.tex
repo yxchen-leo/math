@@ -117,7 +117,7 @@ The finite lower bound
 \]
 comes from the positive Taylor series of the inverse hyperbolic tangent. The product of this bound with the sum of the two rational lower bounds in this note exceeds $173/50$ by more than $9/10000$. This is the strict comparison required in Section~\ref{sec:speedcomparison:2}.
 
-From \texttt{computations} use a C99 compiler with 128-bit integers and trailing-zero intrinsics, such as GCC or Clang, and Python 3. No network or nonstandard Python packages are needed.
+From \programs{} use a C99 compiler with 128-bit integers and trailing-zero intrinsics, such as GCC or Clang, and Python 3. No network or nonstandard Python packages are needed.
 
 \begin{verbatim}
 python verify_two.py
@@ -154,4 +154,4 @@ In this case $c_4\ge u_3$. Setting $x=51/91$, the rational comparison is
 \]
 Since $x=(q-1)/(q+1)$, this proves $v_4<u_4+c_4$ and separates the two occupation limits in dimension four. The lower bound for $u_3$ alone does not establish separation in dimension three.
 
-Run \texttt{python verify\_four.py} in \texttt{computations/}. The compiler requirements are given in Section~\ref{sec:fourlevels:4}.
+Run \texttt{python verify\_four.py} in \programs/. The compiler requirements are given in Section~\ref{sec:fourlevels:4}.
