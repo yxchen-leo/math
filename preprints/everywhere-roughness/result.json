@@ -1,0 +1,36 @@
+{
+  "slug": "everywhere-roughness",
+  "title": "Everywhere maximal roughness under simultaneous perturbations",
+  "short_title": "Everywhere maximal roughness",
+  "area": "Analysis",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "research",
+  "kind": "Strengthening",
+  "scope": "full",
+  "summary": "A residual set of continuous slopes produces maximal roughness at every interior point under all perturbations from any prescribed sigma-compact family of slopes.",
+  "summary_zh": "在任意预先指定的 σ 紧斜率扰动族下，稠密 Gδ 集中的每个斜率均给出处处最大粗糙度。",
+  "coverage": "原命题和剩余集、逐点速率与同时扰动的加强结论已经 Lean 核验。已有存在性证明出自 @jaykobdetar，有限波部分复用其大量引理。另有有补子空间的书面证明。",
+  "references": {
+    "problem": "MO 350221",
+    "left_to_solve": "https://lefttosolve.com/p/mo-350221",
+    "pull_requests": [
+      413957
+    ],
+    "prior_work": [
+      264626
+    ],
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "3aa2dcfac42d03ea571116184b1a92349b4406a0",
+        "branch": "oma/mo-350221"
+      }
+    ]
+  },
+  "source": {
+    "local_paper": "preprints/everywhere-roughness/notes/01.md",
+    "materials": "preprints/everywhere-roughness/materials.json"
+  }
+}

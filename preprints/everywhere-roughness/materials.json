@@ -1,0 +1,48 @@
+{
+  "problem": "mo-350221",
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Everywhere maximal roughness with a continuous derivative",
+      "bytes": 21712,
+      "sha256": "22be027511560ac244a211bb94df3b62f04bbcc7e5626a845a086ffdcf4aa9b1"
+    },
+    {
+      "file": "02.md",
+      "title": "处处达到最大粗糙度，并允许同时扰动",
+      "bytes": 4614,
+      "sha256": "4efbdedc419de01798cfd7481c563ffcb9b9ccad34a4b80c41aabeea68d4354b"
+    }
+  ],
+  "index": "a7f1fcc2be42c144b8a003221f375856a76a2e811705f2c84e0e7cd8af52c4b0",
+  "lean": {
+    "file": "Full.lean",
+    "sha256": "98d03fe58200a9a580e4709b2ba77b75abf1ff2711359b389e11c5f75f3a8515",
+    "versions": [
+      "4.33.1",
+      "4.35.0"
+    ],
+    "audited": [
+      "Rough.uniformPacket",
+      "Rough.smallPacket",
+      "Rough.err_stability",
+      "Rough.dense_protected",
+      "Rough.generic_protected",
+      "Rough.residual_perturbations",
+      "Rough.universal_C1_example",
+      "Rough.problem_350221",
+      "Rough.modulus_limit",
+      "Rough.rate_of_compact",
+      "Rough.sigmaCompact_perturbations",
+      "Rough.segment_generic",
+      "Rough.segment_sigmaCompact",
+      "Rough.segment_residual"
+    ]
+  },
+  "submission": {
+    "sha256": "943a85af12aae646ee952e90fe2a8aeb84001277567cdd5cfb95518c4865fca0",
+    "commit": "3aa2dcfac42d03ea571116184b1a92349b4406a0",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/413957",
+    "statement": "616835194d9d566431a8819e25aa8e5785011edb54e797f74dfd9711982bb749"
+  }
+}
