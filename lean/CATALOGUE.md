@@ -32,6 +32,8 @@
 - [十点八边禁形三元系的有限上界与缺失点对](Math/Library/Combinatorics/TripleDeficit.lean) · `Math.Library.Combinatorics.TripleDeficit`
 - [整数格路与六条外框边的分离](Math/Library/Geometry/PocketFrame.lean) · `Math.Library.Geometry.PocketFrame`
 - [二元线性型的幂与齐次多项式展开](Math/Library/LinearAlgebra/BinaryPowers.lean) · `Math.Library.LinearAlgebra.BinaryPowers`
+- [Uniform bounds for powers of the divisor function](Math/Library/NumberTheory/DivisorPower.lean) · `Math.Library.NumberTheory.DivisorPower`
+- [Weighted primes in arithmetic progressions](Math/Library/NumberTheory/PrimeClassWeights.lean) · `Math.Library.NumberTheory.PrimeClassWeights`
 - [有限系数列的进位与借位检验](Math/Library/NumberTheory/RadixComparison.lean) · `Math.Library.NumberTheory.RadixComparison`
 - [有界整数的带符号二进制展开](Math/Library/NumberTheory/SignedDigits.lean) · `Math.Library.NumberTheory.SignedDigits`
 - [Stern 矩增长率的指数展开与等差子列上的不可表示性](Math/Library/NumberTheory/SternPressure.lean) · `Math.Library.NumberTheory.SternPressure`
@@ -60,6 +62,7 @@ Each row has a separate independent statement, source module, configuration and 
 | [A trace inequality and its remainder](../preprints/trace-tilting-inequality/README.md) | `Math.LinearAlgebra.TraceTilting.Main` | [28](../lean/docs/trace-inequalities.md) | [Claim](../lean/ComparatorChallenges/TraceTilting.lean) · [Proof](../lean/Math/LinearAlgebra/TraceTilting/Main.lean) · [Config](../lean/ComparatorChallenges/TraceTilting.json) · [Metadata](../lean/Palomar/TraceTilting/formalization.yaml) |
 | [Parameter-free traces](../preprints/powers-of-two-traces/README.md) | `Math.Logic.PowersOfTwo.Main` | [29](../lean/docs/dyadic-traces.md) | [Claim](../lean/ComparatorChallenges/PowersOfTwo.lean) · [Proof](../lean/Math/Logic/PowersOfTwo/Main.lean) · [Config](../lean/ComparatorChallenges/PowersOfTwo.json) · [Metadata](../lean/Palomar/PowersOfTwo/formalization.yaml) |
 | [OEIS A279609 and the Riemann hypothesis](../preprints/oeis-a279609-rh/README.md) | `Math.NumberTheory.OEISA279609.Main` | [13](../lean/docs/oeis-a279609.md) | [Claim](../lean/ComparatorChallenges/OEISA279609.lean) · [Proof](../lean/Math/NumberTheory/OEISA279609/Main.lean) · [Config](../lean/ComparatorChallenges/OEISA279609.json) · [Metadata](../lean/Palomar/OEISA279609/formalization.yaml) |
+| [Missing primes at division steps](../preprints/oeis-a396785-missing-primes/README.md) | `Math.NumberTheory.OEISA396785.Main` | [12](../lean/docs/arithmetic-orbits.md) | [Claim](../lean/ComparatorChallenges/OEISA396785.lean) · [Proof](../lean/Math/NumberTheory/OEISA396785/Main.lean) · [Config](../lean/ComparatorChallenges/OEISA396785.json) · [Metadata](../lean/Palomar/OEISA396785/formalization.yaml) |
 
 ## Intermediate results
 

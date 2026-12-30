@@ -3,7 +3,7 @@
 
 [Papers](docs/Manuscripts.md) · [Notes](docs/Research.md) · [Topics](topics/README.md) · [Public contributions](docs/Contributions.md) · [Proof scope](docs/Verification.md)
 
-65 topics · 179 records · 15 integrated proof developments · 464 comparison targets · 2 intermediate modules
+65 topics · 180 records · 16 integrated proof developments · 476 comparison targets · 2 intermediate modules
 
 [公共 Lean 库](lean/Math/Library/README.md) · [论文定理](lean/CATALOGUE.md) · [阶段性成果](lean/Math/Progress/README.md) · [组织方式](docs/Structure.md)
 
@@ -34,7 +34,7 @@ Each topic records the conclusions and their assumptions. Follow the proof links
 | [Hermite 矩级数的延拓](topics/analytic-continuation/README.md) | MO 507347 | 1 |
 | [临界带内的有限高度问题](topics/analytic-number-theory/README.md) | MO 393231 | 1 |
 | [三角波的最佳控制多项式](topics/approximation-theory/README.md) | MO 417353 | 1 |
-| [整数递推与轨道相遇](topics/arithmetic-orbits/README.md) | OEIS A177356 · OEIS A262922 · OEIS A269304 · OEIS A351871 · OEIS A377027 · OEIS A399492 · OEIS A361897 · OEIS A364969 · OEIS A276770 · OEIS A248035 · Weighted recurrence · application to OEIS A351871 | 11 |
+| [整数递推与轨道相遇](topics/arithmetic-orbits/README.md) | OEIS A177356 · OEIS A262922 · OEIS A269304 · OEIS A351871 · OEIS A377027 · OEIS A396785 and OEIS A381466 · OEIS A399492 · OEIS A361897 · OEIS A364969 · OEIS A276770 · OEIS A248035 · Weighted recurrence · application to OEIS A351871 | 12 |
 | [Banach 空间、张量与局部纤维](topics/banach-spaces/README.md) | MO 346877 · MO 391112 · MO 463904 · MO 165929 | 4 |
 | [反常规则下的八进制博弈](topics/combinatorial-games/README.md) | Octal games 0.552, 0.553, 0.734 and 0.735 | 1 |
 | [连续整数与素因子重数](topics/consecutive-products/README.md) | Erdős 137 · multiple factors · Erdős 366 · MO 507228 · OEIS A076427 | 4 |
@@ -222,6 +222,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | NumberTheory | [A uniform bound for prefix counts](preprints/oeis-a364969-prefix-counts/README.md) · [Read](preprints/oeis-a364969-prefix-counts/notes/01.md) | OEIS A364969 | Restricted scope | — |
 | NumberTheory | [Arbitrarily large finite multiplicities](preprints/oeis-a377027-multiplicity/README.md) · [Read](preprints/oeis-a377027-multiplicity/notes/01.md) | OEIS A377027 | Restricted scope | — |
 | NumberTheory | [Prime order and traversal](preprints/oeis-a380494-prime-order/README.md) · [Read](preprints/oeis-a380494-prime-order/notes/01.md) | OEIS A380494 | Restricted scope | — |
+| NumberTheory | [Missing primes at division steps](preprints/oeis-a396785-missing-primes/README.md) · [Read](preprints/oeis-a396785-missing-primes/notes/01.md) | OEIS A396785 and OEIS A381466 | Result as stated | [12 targets](lean/docs/arithmetic-orbits.md) |
 | NumberTheory | [Successors and frequency tails](preprints/oeis-a399492-frequency-tails/README.md) · [Read](preprints/oeis-a399492-frequency-tails/notes/01.md) | OEIS A399492 | Conditional | — |
 | NumberTheory | [Partitions that are not perfect powers](preprints/partition-powers-31-100/README.md) · [Read](preprints/partition-powers-31-100/notes/01.md) | MO 315828 | Restricted scope | [Library modules](preprints/partition-powers-31-100/README.md) |
 | NumberTheory | [Pollock’s octahedral numbers](preprints/pollock-octahedral-conjecture/README.md) · [PDF](preprints/pollock-octahedral-conjecture/paper.pdf) | OEIS A282349 · OEIS A131280 | Computer-assisted | [Standalone](preprints/pollock-octahedral-conjecture/README.md) |

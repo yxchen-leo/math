@@ -1,0 +1,26 @@
+{
+  "slug": "oeis-a396785-missing-primes",
+  "title": "Primes missing from the division steps of A381466",
+  "short_title": "Missing primes at division steps",
+  "area": "NumberTheory",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "research",
+  "scope": "full",
+  "kind": "Infinitude and an effective enumeration",
+  "summary": "Infinitely many primes p satisfy b(kp) ≠ p for every integer k > 1 in the recurrence A381466. An exact membership test and a total least-successor function enumerate all of A396785. The sum of the inverse s-th powers of these primes converges exactly for s > 1.",
+  "coverage": "The proof starts at b(0) = 4. The finite tests concern individual inputs and a bounded predecessor tree. A uniform estimate over all larger multipliers proves infinitude. The additional results include divergence of the reciprocal sum in a fixed reduced residue class and infinitely many odd semiprime addition steps. No natural density or practical bound for the gap to the next member is asserted.",
+  "references": {
+    "problem": "OEIS A396785 and OEIS A381466"
+  },
+  "source": {
+    "local_paper": "preprints/oeis-a396785-missing-primes/notes/01.md",
+    "materials": "preprints/oeis-a396785-missing-primes/materials.json"
+  },
+  "lean": {
+    "config": "lean/ComparatorChallenges/OEISA396785.json",
+    "metadata": "lean/Palomar/OEISA396785/formalization.yaml",
+    "project": "lean"
+  }
+}

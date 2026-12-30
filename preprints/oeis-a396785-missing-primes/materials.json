@@ -1,0 +1,42 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Infinitely many primes missing at division steps",
+      "bytes": 27584,
+      "sha256": "87c57fbba8fa5ea66c499e88f6afde81ffedf6eb2d46fd15bc9665b839caddbe"
+    },
+    {
+      "file": "02.md",
+      "title": "Equivalence with the original statement and boundary cases",
+      "bytes": 3170,
+      "sha256": "c27562486471e3107d482dc7438f4b6c1ffcd0836be188ee594618149358add5"
+    }
+  ],
+  "index": "8cdaf0dd5ddd202e8963b7275cf58ba0aec6d73e92da46c3b36de5ac21cd27f5",
+  "lean": {
+    "file": "lean-sources.zip",
+    "sha256": "63be947a38289341fec4362b0b28a0a1f21a9c523f3965deb157e7954bd4a7a3",
+    "lean": 3,
+    "bytes": 78727,
+    "files": {
+      "INDEX.txt": "ecb7e89c53846a498844ef9fdaec76ee497e488c92be282820e6a01567250c95",
+      "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "UPSTREAM-NOTICE.txt": "138a1d7917ce7c1a1502fa7df352ca21a28a60e68d0159730684025a5be2bf2e",
+      "MissingPrimes.lean": "3aa427cfe87e63113c663aab0f61a8abbc65117104590e50130dac97e7e1564d",
+      "Consequences.lean": "816db973b187d54360daa743d3f522c3b325e0397bddfb6490e596440106db6f",
+      "proofs/oeis-a396785.lean": "c235e037491e0daed4a03c4992b4810cb257c15ca6968f23f85810e1913e7174"
+    }
+  },
+  "computation": {
+    "files": {
+      "finite_checks.py": "221479b9df372c2f82da5289914c12424fe568a5ca7a54f595cb479918725931",
+      "finite_checks.txt": "b46e30fd89f9fc2a5da9b6f51883409d31c14a595651e7328e64c70bf75a2af2",
+      "Next.lean": "4ff51ca8fcea9f4c31db173638da0cf9e11170aea292985092d39aa6893881eb",
+      "next.txt": "2e3954e37b57583493b51d5888a6b03598fcb3ac4edfdcb8b4c87d2bf604703e",
+      "replay.txt": "2f640df30ec9b1267aae4e4946a2d923a2736eeafaf16c9b8594c349401a6271",
+      "test.txt": "8bae11cca05620194130f2773822ef342a7ede4d5ec04f11264c30d64e77b7e6"
+    }
+  },
+  "guide": "113764ba069c681b5dce938b8ec5da6528eaea2a0ad6464c1db228990566da4f"
+}

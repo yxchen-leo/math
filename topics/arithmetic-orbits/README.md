@@ -5,6 +5,8 @@
 
 [全部专题](../../CONTENTS.md) · [论文](../../docs/Manuscripts.md) · [研究笔记](../../docs/Research.md)
 
+[逐条查看题面、证明与前提](../../lean/docs/arithmetic-orbits.md)
+
 ## [Binary rumor orbits](../../preprints/oeis-a177356-rumor-orbits/README.md)
 
 [OEIS A177356](https://oeis.org/A177356) · Restricted scope
@@ -54,6 +56,16 @@
 **核验范围**　这里的 k 先固定。未证明某个固定值出现无穷多次，无穷重置问题仍开放。
 
 [Read](../../preprints/oeis-a377027-multiplicity/notes/01.md) · [Notes](../../preprints/oeis-a377027-multiplicity/notes.md) · [Code & data](../../preprints/oeis-a377027-multiplicity/sources.md)
+
+## [Missing primes at division steps](../../preprints/oeis-a396785-missing-primes/README.md)
+
+[OEIS A396785](https://oeis.org/A396785) and [OEIS A381466](https://oeis.org/A381466) · Result as stated · Chen Yanxi
+
+Infinitely many primes p satisfy b(kp) ≠ p for every integer k > 1 in the recurrence A381466. An exact membership test and a total least-successor function enumerate all of A396785. The sum of the inverse s-th powers of these primes converges exactly for s > 1.
+
+**核验范围**　The proof starts at b(0) = 4. The finite tests concern individual inputs and a bounded predecessor tree. A uniform estimate over all larger multipliers proves infinitude. The additional results include divergence of the reciprocal sum in a fixed reduced residue class and infinitely many odd semiprime addition steps. No natural density or practical bound for the gap to the next member is asserted.
+
+[Read](../../preprints/oeis-a396785-missing-primes/notes/01.md) · [Notes](../../preprints/oeis-a396785-missing-primes/notes.md) · [Code & data](../../preprints/oeis-a396785-missing-primes/sources.md)
 
 ## [Successors and frequency tails](../../preprints/oeis-a399492-frequency-tails/README.md)
 

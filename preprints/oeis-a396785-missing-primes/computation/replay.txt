@@ -1,0 +1,7 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking OEISA396785 (12 targets, 32 supporting declarations)
+Lake.Check matched 12 statements and checked 44 theorem dependencies.
+Lean default kernel accepts the solution
+Running con-ron on OEISA396785
+con-ron: accepted 67113 declarations (--verified)
+PASS OEISA396785

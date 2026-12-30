@@ -1,5 +1,11 @@
 # History
 
+## 2026-12-30 · Missing primes at division steps
+
+- Added a [proof of the infinitude of A396785](preprints/oeis-a396785-missing-primes/notes/01.md). [Left to Solve PR #416684](https://github.com/lefttosolve2/open-math-agents/pull/416684) was merged with the original infinitude target.
+- The [Lean 4.35.0 development](lean/Math/NumberTheory/OEISA396785/Main.lean) also computes the least member above any natural number, enumerates the whole set, determines exactly when the inverse power series converges and gives infinitely many odd semiprime addition steps. The [verification guide](preprints/oeis-a396785-missing-primes/sources.md) separates the 12 comparison targets from the upstream result and links the Lean 4.33.1 sources.
+- Extracted [bounds for powers of the divisor count](lean/Math/Library/NumberTheory/DivisorPower.lean) and [weights in residue classes](lean/Math/Library/NumberTheory/PrimeClassWeights.lean) as independent imports.
+
 ## 2026-12-28 · Pinned ballistic deposition
 
 - Collected the [paper, source files and proof notes](preprints/ballistic-deposition/README.md) with all 23 program and header files. The [reproduction guide](preprints/ballistic-deposition/sources.md) links each range of dimensions to its checks and records.

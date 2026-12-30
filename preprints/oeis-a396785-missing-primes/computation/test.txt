@@ -1,0 +1,10 @@
+0  false
+1  false
+2  false
+4  false
+13  false
+17  true
+37  false
+103  true
+211  true
+499  true

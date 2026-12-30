@@ -175,6 +175,7 @@
 | [A uniform bound for prefix counts](../preprints/oeis-a364969-prefix-counts/README.md) | OEIS A364969 | Restricted scope | [1 篇](../preprints/oeis-a364969-prefix-counts/notes.md) |
 | [Arbitrarily large finite multiplicities](../preprints/oeis-a377027-multiplicity/README.md) | OEIS A377027 | Restricted scope | [1 篇](../preprints/oeis-a377027-multiplicity/notes.md) |
 | [Prime order and traversal](../preprints/oeis-a380494-prime-order/README.md) | OEIS A380494 | Restricted scope | [16 篇](../preprints/oeis-a380494-prime-order/notes.md) |
+| [Missing primes at division steps](../preprints/oeis-a396785-missing-primes/README.md) | OEIS A396785 and OEIS A381466 | Result as stated | [2 篇](../preprints/oeis-a396785-missing-primes/notes.md) |
 | [Successors and frequency tails](../preprints/oeis-a399492-frequency-tails/README.md) | OEIS A399492 | Conditional | [21 篇](../preprints/oeis-a399492-frequency-tails/notes.md) |
 | [Partitions that are not perfect powers](../preprints/partition-powers-31-100/README.md) | MO 315828 | Restricted scope | [2 篇](../preprints/partition-powers-31-100/notes.md) |
 | [Powers of prime logarithms](../preprints/powers-of-prime-logarithms/README.md) | MO 83435 | Conditional | [2 篇](../preprints/powers-of-prime-logarithms/notes.md) |

@@ -1275,6 +1275,33 @@
       "BinaryPowers.expand": "特征零时对所有取值同时成立的幂和展开"
     }
   },
+  "Math.Library.NumberTheory.DivisorPower": {
+    "title": "Uniform bounds for powers of the divisor function",
+    "summary": "For every natural exponent R there is a constant A such that the R-th power of the number of divisors of n is at most A n for every positive n.",
+    "declarations": {
+      "DivisorPower.polynomial_power": "Exponential majorant for a fixed polynomial power",
+      "DivisorPower.prime_power": "A factorwise estimate with a loss only for small primes",
+      "DivisorPower.tau_power": "Uniform linear bound for each fixed power of the divisor function"
+    }
+  },
+  "Math.Library.NumberTheory.PrimeClassWeights": {
+    "title": "Weighted primes in arithmetic progressions",
+    "summary": "A finite set of primes in a fixed reduced residue class captures any prescribed fraction below the limiting weight near s = 1. A complementary bound for arbitrary moduli controls the contribution from integers above the modulus.",
+    "declarations": {
+      "PrimeClassWeights.wt": "The inverse power weight",
+      "PrimeClassWeights.pm": "The von Mangoldt weight divided by an s-th power",
+      "PrimeClassWeights.Z": "The real Dirichlet series with unit coefficients",
+      "PrimeClassWeights.Mang": "The von Mangoldt Dirichlet series",
+      "PrimeClassWeights.class_limit": "Right limit of the scaled von Mangoldt series in a reduced residue class",
+      "PrimeClassWeights.near_bounds": "Simultaneous bounds for the two scaled Dirichlet series near one",
+      "PrimeClassWeights.plentiful": "A finite set of primes beyond any cutoff with a lower weight bound",
+      "PrimeClassWeights.class_weight_above": "Finite prime sums approaching the fixed-class leading coefficient",
+      "PrimeClassWeights.log_progression": "A logarithmic sum over one residue class above a cutoff",
+      "PrimeClassWeights.sum_cover": "An upper bound for a finite nonnegative sum from a covering family",
+      "PrimeClassWeights.nonunits": "A uniform bound on the contribution of prime powers sharing factors with the modulus",
+      "PrimeClassWeights.progression_bound": "A finite-sum estimate uniform in the modulus and residue class"
+    }
+  },
   "Math.Library.NumberTheory.RadixComparison": {
     "title": "有限系数列的进位与借位检验",
     "summary": "用 2^(b+1) 进制与每位的最高标志位比较两个自然数系数族。下标可以稀疏，只要位置不冲突且两边系数的总和均小于 2^b。",

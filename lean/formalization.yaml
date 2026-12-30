@@ -143,6 +143,15 @@
       "id": "https://github.com/yxchen-leo/A279609-RH/blob/3d02388e5425b7304b047733e0febdd7c00f11d2/output/A279609.pdf",
       "type": "paper",
       "relationship": "formalizes"
+    },
+    {
+      "title": "Primes missing from the division steps of A381466",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "../preprints/oeis-a396785-missing-primes/notes/01.md",
+      "type": "paper",
+      "relationship": "formalizes"
     }
   ],
   "status": {
@@ -2466,6 +2475,66 @@
         "declaration": "A279609Registry.scaled_failure",
         "file": "Math/NumberTheory/OEISA279609/Main.lean",
         "comparator_config": "ComparatorChallenges/OEISA279609.json"
+      },
+      {
+        "declaration": "OEISA396785.infinite",
+        "file": "Math/NumberTheory/OEISA396785/Infinitude.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.strictly_more",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.least_greater",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.member_correct",
+        "file": "Math/NumberTheory/OEISA396785/Recurrence.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.membership_iff",
+        "file": "Math/NumberTheory/OEISA396785/Recurrence.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.membership_square",
+        "file": "Math/NumberTheory/OEISA396785/Recurrence.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.cube_d",
+        "file": "Math/NumberTheory/OEISA396785/Recurrence.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.enumeration",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.reciprocal_tail",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.reciprocal_not_summable",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.product_addition",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
+      },
+      {
+        "declaration": "OEISA396785.many_odd_semiprimes",
+        "file": "Math/NumberTheory/OEISA396785/Main.lean",
+        "comparator_config": "ComparatorChallenges/OEISA396785.json"
       }
     ]
   },

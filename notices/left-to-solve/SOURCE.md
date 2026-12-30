@@ -3,6 +3,21 @@
 The [upstream notice](NOTICE) accompanies Apache-2.0 Lean code from
 [Left to Solve](https://github.com/lefttosolve2/open-math-agents).
 
+- [OEIS A396785](../../preprints/oeis-a396785-missing-primes/README.md) adapts
+  [Sudharsan Rajendiran’s statement](https://github.com/lefttosolve2/open-math-agents/blob/b2cf4b7c1c159aa7f17e7a892832dfd81b4f7642/statements/oeis-a396785.lean)
+  of [Sam Chapman’s question](https://oeis.org/A396785) and
+  [the merged proof by @yxchen-leo](https://github.com/lefttosolve2/open-math-agents/blob/b2cf4b7c1c159aa7f17e7a892832dfd81b4f7642/proofs/oeis-a396785.lean).
+  The [proof modules](../../lean/Math/NumberTheory/OEISA396785/Main.lean) and
+  [comparison statements](../../lean/ComparatorChallenges/OEISA396785.lean)
+  preserve the recurrence and membership condition in a new namespace.
+  The port separates the [divisor bound](../../lean/Math/Library/NumberTheory/DivisorPower.lean)
+  and [prime weight estimates](../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean)
+  from the argument for the sequence. The extension adds an executable successor,
+  enumeration and convergence theorems, and a semiprime consequence.
+  The [archive](../../preprints/oeis-a396785-missing-primes/lean-sources.zip)
+  includes the unmodified Lean 4.33.1 submission, the standalone adaptation,
+  the license and the notice from the cited revision.
+
 - [SharpMeans](../../lean/Math/Library/Analysis/SharpMeans.lean) adapts the matrix and
   selection definitions of [@cenyejinxi, PR 345829](https://github.com/lefttosolve2/open-math-agents/pull/345829).
   The proof uses degree bounds and coordinate inequalities. The ambient length

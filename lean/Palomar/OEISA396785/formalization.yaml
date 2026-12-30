@@ -1,0 +1,341 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Primes missing from the division steps of A381466
+  description: Infinitely many primes p satisfy b(kp) ≠ p for every integer k > 1 in the recurrence A381466.
+    An exact membership test and a total least-successor function enumerate all of A396785. The sum of the
+    inverse s-th powers of these primes converges exactly for s > 1.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+  role: substantive-development
+sources:
+- title: Primes that do not appear at division steps of A381466
+  authors:
+  - Sam Chapman
+  type: web discussion
+  relationship: independently-proves
+  id: https://oeis.org/A396785
+  location: Comments on infinitude, the finite search cutoff and products of terms
+  note: The quantified target is the infinitude conjecture. The inverse power series criterion is additional.
+- title: OEIS A381466
+  type: web discussion
+  relationship: background
+  id: https://oeis.org/A381466
+  note: The recurrence starts with b(0) = 4 and takes the gcd of the previous output and the new index.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/blob/b2cf4b7c1c159aa7f17e7a892832dfd81b4f7642/statements/oeis-a396785.lean
+  relationship: adapts
+  note: Original statement by Sudharsan Rajendiran. The recurrence, initial value, indexing and membership
+    predicate are retained.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/b2cf4b7c1c159aa7f17e7a892832dfd81b4f7642/proofs/oeis-a396785.lean
+  relationship: adapts
+  note: 'The proof of PR #416684 by yxchen-leo is ported from Lean 4.33.1, modularized and extended here. See
+    notices/left-to-solve/SOURCE.md. The merged file addresses infinitude.'
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B37
+  - 11N13
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    tool_setup: Lean 4.33.1 for development and the upstream proof. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+      for this repository. Python for independent checks.
+  notes: Chen Yanxi directed the research and asked for a construction starting above any given member. OpenAI
+    Codex (gpt-6.3-astra, persistent) contributed substantially to the mathematical argument, Lean implementation,
+    checks and exposition.
+status:
+  scope: Twelve independent comparison statements for A396785. The statement-only comparison file uses one
+    placeholder per target. Its declarations are excluded from the solution dependency graph. The proof files
+    have no placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: OEISA396785.infinite
+    file: lean/Math/NumberTheory/OEISA396785/Infinitude.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.strictly_more
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.least_greater
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.member_correct
+    file: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.membership_iff
+    file: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.membership_square
+    file: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.cube_d
+    file: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.enumeration
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.reciprocal_tail
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.reciprocal_not_summable
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.product_addition
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: OEISA396785.many_odd_semiprimes
+    file: lean/Math/NumberTheory/OEISA396785/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: The natural numbers include 0. Membership requires primality and exclusion of b(kp) = p for
+    every k > 1. The increasing enumeration is indexed from 0. The infinite set and the least-successor property
+    use the original domain. The formal tail estimate and series criterion add quantitative conclusions to
+    the original conjecture.
+review:
+  status: unchecked
+  notes: 'The upstream infinitude theorem was accepted by the Left to Solve checker in PR #416684. Independent
+    review of the extensions is not claimed.'
+alignment:
+  challenge: lean/ComparatorChallenges/OEISA396785.lean
+  solution: lean/Math/NumberTheory/OEISA396785/Main.lean
+  comparator: lean/ComparatorChallenges/OEISA396785.json
+  statements:
+  - source: Main theorem, infinitude of A396785
+    lean: OEISA396785.infinite
+    module: lean/Math/NumberTheory/OEISA396785/Infinitude.lean
+    status: proved
+  - source: Section 11, a larger member for each member
+    lean: OEISA396785.strictly_more
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, a least member above every natural bound
+    lean: OEISA396785.least_greater
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 1, exact executable membership test for every input
+    lean: OEISA396785.member_correct
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 1, multiplier bound 6p − 2
+    lean: OEISA396785.membership_iff
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 2, the quadratic restriction on a possible multiplier
+    lean: OEISA396785.membership_square
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 2, inequality (2) at positive indices with output greater than one
+    lean: OEISA396785.cube_d
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 11, strictly increasing enumeration with exact abscissa of convergence
+    lean: OEISA396785.enumeration
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, a uniform lower bound on finite reciprocal sums beyond any cutoff
+    lean: OEISA396785.reciprocal_tail
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, divergence for the indicator of the sequence
+    lean: OEISA396785.reciprocal_not_summable
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, products of two members are addition indices, including squares
+    lean: OEISA396785.product_addition
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, infinitely many addition indices with two distinct odd prime factors
+    lean: OEISA396785.many_odd_semiprimes
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 1, spacings of consecutive division steps
+    lean: OEISA396785.prev
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 1, multiplier divisibility (1)
+    lean: OEISA396785.Link.divisor
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 1, linear inequality for the multiplier
+    lean: OEISA396785.linear_bound
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 1, no output equals one
+    lean: OEISA396785.above
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 1, an explicit first example checked by the kernel
+    lean: OEISA396785.omitted_seventeen
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 2, transfer between consecutive divisions
+    lean: OEISA396785.Link.transfer
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 2, cancellation behind (3)
+    lean: OEISA396785.Link.cancel
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 2, excluding multipliers beyond the square bound
+    lean: OEISA396785.square_window
+    module: lean/Math/NumberTheory/OEISA396785/Recurrence.lean
+    status: proved
+  - source: Section 3, evaluation of a gcd by the two residues
+    lean: OEISA396785.Class.virtual
+    module: lean/Math/NumberTheory/OEISA396785/Predecessors.lean
+    status: proved
+  - source: Section 4, finite exclusion for multipliers greater than 100
+    lean: OEISA396785.no_wide
+    module: lean/Math/NumberTheory/OEISA396785/Predecessors.lean
+    status: proved
+  - source: Section 4, the exact tests for preceding steps
+    lean: OEISA396785.Context.test
+    module: lean/Math/NumberTheory/OEISA396785/Predecessors.lean
+    status: proved
+  - source: Section 4, exhaustion of the depth-18 tree
+    lean: OEISA396785.sweep_all
+    module: lean/Math/NumberTheory/OEISA396785/Predecessors.lean
+    status: proved
+  - source: Section 3 and 4, large multiplier within the last 72 indices
+    lean: OEISA396785.Context.escape
+    module: lean/Math/NumberTheory/OEISA396785/Predecessors.lean
+    status: proved
+  - source: Section 5, selection of 64 successive transitions
+    lean: OEISA396785.Spot.select
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 5, scale and prime size bounds
+    lean: OEISA396785.Spot.scale_bounds
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 6, cardinality estimate (9)
+    lean: OEISA396785.count_table
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 7, the residual factors for a pair of adjacent divisions
+    lean: OEISA396785.Class.pair_bound
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 7, product bound for disjoint groups of four
+    lean: OEISA396785.run_cost
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 7, lower bound on the new modulus
+    lean: OEISA396785.spread
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 7, common residue (10)
+    lean: OEISA396785.align
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 5–7, coverage of every prime hit
+    lean: OEISA396785.cover
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 3, the choice of the base residue
+    lean: OEISA396785.base_exists
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 3, logarithmic bound on the base modulus
+    lean: OEISA396785.base_log
+    module: lean/Math/NumberTheory/OEISA396785/Records.lean
+    status: proved
+  - source: Section 9, weight of one residue cluster
+    lean: OEISA396785.cluster_bound
+    module: lean/Math/NumberTheory/OEISA396785/Infinitude.lean
+    status: proved
+  - source: Section 9, aggregate weight at one scale
+    lean: OEISA396785.for_band
+    module: lean/Math/NumberTheory/OEISA396785/Infinitude.lean
+    status: proved
+  - source: Section 9, estimate (12) for all hits
+    lean: OEISA396785.upper
+    module: lean/Math/NumberTheory/OEISA396785/Infinitude.lean
+    status: proved
+  - source: Section 10, unbounded missing primes in one reduced arithmetic progression
+    lean: OEISA396785.concentrated
+    module: lean/Math/NumberTheory/OEISA396785/Infinitude.lean
+    status: proved
+  - source: Section 11, correctness and minimality of the executable successor
+    lean: OEISA396785.nextMember_spec
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, every member occurs at exactly one index
+    lean: OEISA396785.term_all
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, range of the increasing enumeration
+    lean: OEISA396785.term_range
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 10, surviving weight in (14)
+    lean: OEISA396785.abundant
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+  - source: Section 11, convergence criterion for the concrete enumeration
+    lean: OEISA396785.term_summable_iff
+    module: lean/Math/NumberTheory/OEISA396785/Main.lean
+    status: proved
+acknowledgements: Sam Chapman posed the infinitude conjecture. Sudharsan Rajendiran formalized the statement.
+  The earlier reduction by stjordanis and notes by survexman and perturbedmuffin are credited in the accompanying
+  proof. Neither reduction hypothesis is assumed.

@@ -6,7 +6,7 @@ Each record concerns the proposition it states. A complete result can be a count
 
 | Scope | Records | How to read it |
 | --- | ---: | --- |
-| `full` | 81 | The stated question or version has a written or formal argument. Check the statement and any cited results. |
+| `full` | 84 | The stated question or version has a written or formal argument. Check the statement and any cited results. |
 | `partial` | 72 | A restricted family, reduction, comparison with literature or check of a known example. |
 | `conditional` | 16 | The conclusion depends on specified inputs. The record identifies which ones are external or remain open. |
 | `progress` | 3 | Intermediate research with a remaining gap. |
@@ -16,9 +16,9 @@ Each record concerns the proposition it states. A complete result can be a count
 
 ## What has been checked
 
-The [Lean catalogue](../lean/CATALOGUE.md) identifies the central proof interfaces. The count of 4,806 mapped declarations includes the 464 named comparison targets. The [public modules](../lean/Math/Library/README.md) and [intermediate steps](../lean/Math/Progress/README.md) also support other records. A link to a reusable module does not imply formalization of an entire paper.
+The [Lean catalogue](../lean/CATALOGUE.md) identifies the central proof interfaces. The count of 4,850 mapped declarations includes the 476 named comparison targets. The [public modules](../lean/Math/Library/README.md) and [intermediate steps](../lean/Math/Progress/README.md) also support other records. A link to a reusable module does not imply formalization of an entire paper.
 
-The [material inventory](materials.json) covers 803 notes, 106 source archives containing 1,716 Lean files, and 109 sets of computation files. A single result can supply all three. Source archives may include older versions, common dependencies and imported statements. The [audit](Verification.md) verifies their file digests. An individual record specifies any stronger checks. The separate [edition comparison](Editions.md) concerns the rendered paper.
+The [material inventory](materials.json) covers 805 notes, 107 source archives containing 1,719 Lean files, and 110 sets of computation files. A single result can supply all three. Source archives may include older versions, common dependencies and imported statements. The [audit](Verification.md) verifies their file digests. An individual record specifies any stronger checks. The separate [edition comparison](Editions.md) concerns the rendered paper.
 
 Selected computation checks in this edition include the [maximal code](../preprints/commutative-equivalence-maximal-codes/sources.md), [Stern moments](../preprints/stern-diatomic-growth-moments/sources.md), [Gegenbauer positivity](../preprints/gegenbauer-turan-positivity/sources.md), [optimal shifts](../preprints/gegenbauer-turan-optimal-shifts/sources.md) and [five-bit Sahi inequalities](../preprints/sahi-five-bit-inequality/sources.md). The [tree spectra](../preprints/tree-spectra-and-heights/sources.md), [tensor examples](../preprints/two-errors-in-tensor-conversion/sources.md) and [recurrence bound](../preprints/linear-bound-arithmetic-marks/sources.md) include independent Lean checks. The four files were compiled and replayed under the specified toolchains. The 53 axiom queries cover the named statements. Each record distinguishes those checks from the paper arguments.
 

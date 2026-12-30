@@ -4,12 +4,13 @@ Mathematical papers, proofs and research notes collected by Chen Yanxi (陈彦�
 
 [中文导读](README.zh-CN.md) · [All results](CONTENTS.md) · [Papers](docs/Manuscripts.md) · [Topics](topics/README.md) · [Notes](docs/Research.md) · [Lean](lean/CATALOGUE.md)
 
-The collection has 179 records across 65 topics. The [paper list](docs/Manuscripts.md) links directly to 81 PDFs and their sources. The [notes](docs/Research.md) include partial results, unsuccessful approaches, corrections and comparisons with prior work. Each record states its exact scope, credits and available checks. Related drafts and extensions may address the same question.
+The collection has 180 records across 65 topics. The [paper list](docs/Manuscripts.md) links directly to 81 PDFs and their sources. The [notes](docs/Research.md) include partial results, unsuccessful approaches, corrections and comparisons with prior work. Each record states its exact scope, credits and available checks. Related drafts and extensions may address the same question.
 
 ## Start with a question
 
 | Question | What to read |
 | --- | --- |
+| Given a prime that never occurs as a division result in A381466, how can we find the next one? | [Proof and enumeration of A396785](preprints/oeis-a396785-missing-primes/notes/01.md) and [executable Lean code](preprints/oeis-a396785-missing-primes/sources.md) |
 | Can every finite maximal code be rearranged into a prefix code? | [A 324-word counterexample](preprints/commutative-equivalence-maximal-codes/paper.pdf) and [the 88-word obstruction](preprints/commutative-equivalence-maximal-codes/README.md) |
 | Which shifts preserve coefficientwise Turán bounds? | [Original positivity theorem and optimal shifts](topics/gegenbauer-turan/README.md) |
 | Is there a moment representation for growth rates on the Stern tree? | [Nonrepresentability along arithmetic progressions](preprints/stern-diatomic-growth-moments/README.md) |
@@ -35,7 +36,7 @@ Open `build/index.html` to search by problem number, PR, topic or theorem. The b
 
 ## Reuse a proof
 
-The [Lean 4.35.0 project](lean/README.md) contains 15 integrated developments and 31 shared library modules. Its 464 comparison targets are included in 4,806 mapped declarations. Archived source packages preserve separate working versions and dependencies. They make no contribution to these counts.
+The [Lean 4.35.0 project](lean/README.md) contains 16 integrated developments and 33 shared library modules. Its 476 comparison targets are included in 4,850 mapped declarations. Archived source packages preserve separate working versions and dependencies. They make no contribution to these counts.
 
 ```lean
 import Math.Library.Analysis.RectMean

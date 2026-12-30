@@ -1000,5 +1000,11 @@
     "lean": 17,
     "computation": 0,
     "sha256": "c374b8508c8faaf62084aa30a52130e87d3944701ee5566533f8fde3276edfd0"
+  },
+  "oeis-a396785-missing-primes": {
+    "notes": 2,
+    "lean": 3,
+    "computation": 6,
+    "sha256": "690c526906b35890a53d4aa13ad750c8c0f1f6e399844424d22984954d62da4f"
   }
 }

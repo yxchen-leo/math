@@ -1,0 +1,24 @@
+{
+  "challenge_module": "ComparatorChallenges.OEISA396785",
+  "solution_module": "Math.NumberTheory.OEISA396785.Main",
+  "theorem_names": [
+    "OEISA396785.infinite",
+    "OEISA396785.strictly_more",
+    "OEISA396785.least_greater",
+    "OEISA396785.member_correct",
+    "OEISA396785.membership_iff",
+    "OEISA396785.membership_square",
+    "OEISA396785.cube_d",
+    "OEISA396785.enumeration",
+    "OEISA396785.reciprocal_tail",
+    "OEISA396785.reciprocal_not_summable",
+    "OEISA396785.product_addition",
+    "OEISA396785.many_odd_semiprimes"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

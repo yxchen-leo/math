@@ -1470,6 +1470,47 @@ import Math.Library.LinearAlgebra.BinaryPowers
 | [`BinaryPowers.existsUnique`](../../../lean/Math/Library/LinearAlgebra/BinaryPowers.lean#L73) | theorem | 特征零时给定系数向量的唯一展开 |
 | [`BinaryPowers.expand`](../../../lean/Math/Library/LinearAlgebra/BinaryPowers.lean#L84) | theorem | 特征零时对所有取值同时成立的幂和展开 |
 
+## Uniform bounds for powers of the divisor function
+
+For every natural exponent R there is a constant A such that the R-th power of the number of divisors of n is at most A n for every positive n.
+
+```lean
+import Math.Library.NumberTheory.DivisorPower
+```
+
+[源码](../../../lean/Math/Library/NumberTheory/DivisorPower.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`DivisorPower.polynomial_power`](../../../lean/Math/Library/NumberTheory/DivisorPower.lean#L34) | theorem | Exponential majorant for a fixed polynomial power |
+| [`DivisorPower.prime_power`](../../../lean/Math/Library/NumberTheory/DivisorPower.lean#L49) | theorem | A factorwise estimate with a loss only for small primes |
+| [`DivisorPower.tau_power`](../../../lean/Math/Library/NumberTheory/DivisorPower.lean#L61) | theorem | Uniform linear bound for each fixed power of the divisor function |
+
+## Weighted primes in arithmetic progressions
+
+A finite set of primes in a fixed reduced residue class captures any prescribed fraction below the limiting weight near s = 1. A complementary bound for arbitrary moduli controls the contribution from integers above the modulus.
+
+```lean
+import Math.Library.NumberTheory.PrimeClassWeights
+```
+
+[源码](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`PrimeClassWeights.wt`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L42) | def | The inverse power weight |
+| [`PrimeClassWeights.pm`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L43) | def | The von Mangoldt weight divided by an s-th power |
+| [`PrimeClassWeights.Z`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L45) | def | The real Dirichlet series with unit coefficients |
+| [`PrimeClassWeights.Mang`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L46) | def | The von Mangoldt Dirichlet series |
+| [`PrimeClassWeights.class_limit`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L121) | theorem | Right limit of the scaled von Mangoldt series in a reduced residue class |
+| [`PrimeClassWeights.near_bounds`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L143) | theorem | Simultaneous bounds for the two scaled Dirichlet series near one |
+| [`PrimeClassWeights.plentiful`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L215) | theorem | A finite set of primes beyond any cutoff with a lower weight bound |
+| [`PrimeClassWeights.class_weight_above`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L249) | theorem | Finite prime sums approaching the fixed-class leading coefficient |
+| [`PrimeClassWeights.log_progression`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L365) | theorem | A logarithmic sum over one residue class above a cutoff |
+| [`PrimeClassWeights.sum_cover`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L504) | theorem | An upper bound for a finite nonnegative sum from a covering family |
+| [`PrimeClassWeights.nonunits`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L557) | theorem | A uniform bound on the contribution of prime powers sharing factors with the modulus |
+| [`PrimeClassWeights.progression_bound`](../../../lean/Math/Library/NumberTheory/PrimeClassWeights.lean#L613) | theorem | A finite-sum estimate uniform in the modulus and residue class |
+
 ## 有限系数列的进位与借位检验
 
 用 2^(b+1) 进制与每位的最高标志位比较两个自然数系数族。下标可以稀疏，只要位置不冲突且两边系数的总和均小于 2^b。
