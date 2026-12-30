@@ -1,0 +1,34 @@
+{
+  "problem": "mo-239470",
+  "files": [
+    "notes/01.md",
+    "FlowReturn.lean"
+  ],
+  "lean": {
+    "file": "FlowReturn.lean",
+    "sha256": "575611e4f25f47b317d774213e613984737129b5d3d5ebbeb6c7ba59d83176f8",
+    "versions": [
+      "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    ],
+    "axioms": {
+      "FlowReturn.shift_integral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FlowReturn.averaged_displacement_deriv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "FlowReturn.phase_gap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "scope": "Two analytic steps and one metric lemma only. The main counterexample is proved in writing."
+  }
+}
+

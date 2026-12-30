@@ -1,0 +1,23 @@
+{
+  "slug": "k3-flow-obstruction",
+  "title": "A periodic flow separated at one time from all differentiable flows",
+  "short_title": "A single-time obstruction for flows",
+  "area": "Dynamics",
+  "authors": [],
+  "status": "research",
+  "kind": "Result as stated",
+  "scope": "full",
+  "summary": "The suspension of an involution of a topological K3 surface admits a smooth total space. Its half-time map has positive uniform distance from all positive-time maps of jointly C¹ flows, even though the topological section is smoothable.",
+  "summary_zh": "在闭光滑五维流形上构造周期为 2 的连续流，其半单位时间映射同任意联合 C¹ 流的任意正时间映射均有统一正距离。截面同胚于 K3 曲面。",
+  "coverage": "完整书面反例。题目的否定答案已有 @bravehon8690 的早期记录。本稿另用可光滑化截面上的单值变换，并加强为单个时刻的分离。Lean 只核验积分公式和度量推论。",
+  "references": {
+    "problem": "MO 239470",
+    "branches": []
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/k3-flow-obstruction/notes/01.md",
+    "materials": "preprints/k3-flow-obstruction/materials.json"
+  }
+}
+
