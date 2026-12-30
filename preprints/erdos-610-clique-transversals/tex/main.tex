@@ -1,0 +1,315 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,microtype,xcolor}
+\definecolor{sea}{RGB}{3,99,104}
+\definecolor{ink}{RGB}{27,49,74}
+\definecolor{rust}{RGB}{167,68,27}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\org}{\par\noindent\textbf{Organization.} }
+\newcommand{\conv}{\par\noindent\textbf{Conventions and notation.} }
+\author{Chen Yanxi}
+\date{December 2026}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\title[Counting sets that avoid maximal cliques]{Counting sets that avoid maximal cliques}
+\subjclass[2020]{05C69, 05C35}
+\keywords{Clique transversal, maximal clique, extremal graph theory}
+\begin{document}
+\begin{abstract}
+A clique transversal meets every maximal clique of size at least two. We prove that for every positive integer
+$q$, every simple graph on $n\ge 2^{256q^4}$ vertices has a clique
+transversal of size at most $n-q\sqrt n$. This answers the first
+question in Erd\H{o}s Problem 610. We count sets containing no such
+clique by fixing their intersection with the complement of a closed
+neighbourhood. The key observation is that certain neighbours which
+individually prevent the addition of the centre can all be added
+together.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a finite simple graph $G$, let $\tau(G)$ be the minimum size of
+a clique transversal. As in Erd\H{o}s, Gallai and Tuza~\cite[pp.~279--280]{egt},
+we require a transversal to meet every inclusion-maximal clique of
+size at least two. Isolated vertices impose no condition. The first
+question in Erd\H{o}s Problem~610~\cite{problem} asks whether
+\[
+  \min_{|V(G)|=n}\frac{n-\tau(G)}{\sqrt n}\longrightarrow\infty.
+\]
+We give a finite estimate in which the threshold depends only on
+the desired multiple of $\sqrt n$.
+
+\begin{theorem}\label{thm:main}
+Let $q\ge1$ be an integer. Every simple graph $G$ on $n\ge 2^{256q^4}$
+vertices satisfies
+\[
+                 \tau(G)\le n-q\sqrt n.
+\]
+\end{theorem}
+
+For $n\ge 2^{256}$ we may take
+$q=\lfloor(\log_2 n)^{1/4}/4\rfloor$.
+In particular the saving over $n$ is at least a constant times
+$\sqrt n\,(\log n)^{1/4}$ for all sufficiently large $n$.
+The second question in~\cite{problem} asks for a saving of order
+$\sqrt{n\log n}$. We do not obtain this stronger estimate.
+
+A clique colouring partitions the vertices into classes each of
+which contains no maximal clique of size at least two. If there are
+$k$ classes, the complement of a largest class is a transversal of
+size at most $n-n/k$. McDiarmid, Mitsche and Pra\l at discuss this
+inequality in~\cite[pp.~17--18]{mmp}. Chojecki~\cite[p.~2]{cho}
+applies it to the bound $k=O(\sqrt{n/\log n})$ stated by
+Joret, Micek, Reed and Smid~\cite[Corollary~2]{jmrs}. That bound
+would imply both estimates in~\cite{problem}. A companion
+note~\cite{rook} gives a counterexample to the running time estimate
+in~\cite[Lemma~8]{jmrs}, leaving the stated colouring bound undecided
+by that example.
+
+We count all vertex sets that can occur as one colour class.
+Fix a vertex $v$ and prescribe the chosen vertices outside its closed
+neighbourhood. If there are many choices inside the neighbourhood,
+the average number of chosen neighbours is large. Otherwise we bound the number of sets with few neighbours in terms
+of the number of sets to which $v$ can be added. The reason is that two neighbours which present the
+same obstruction to adding $v$ cannot be adjacent.
+
+\org In Section~\ref{sec:local} we bound the number of sets with
+few chosen neighbours. In Section~\ref{sec:global} we sum over the
+centres and obtain an estimate in terms of the maximum degree.
+In Section~\ref{sec:params} we eliminate the degree and prove
+Theorem~\ref{thm:main} and a strict inequality for all positive orders.
+
+\conv We write $V=V(G)$, $n=|V|$, $N(v)$ for the open neighbourhood
+of $v$, $d(v)=|N(v)|$ and $\Delta=\max_v d(v)$ for $n\ge1$.
+All tests of maximality are in $G$, including those for cliques
+contained in a subset of $V$.
+
+\section{Counting near a vertex}\label{sec:local}
+Taking complements converts the minimization problem into a
+maximization problem over a family closed under taking subsets.
+
+\begin{definition}
+A set $I\subseteq V$ is \emph{free} if it contains no maximal clique
+of $G$ of size at least two. Write $\A$ for the family of free sets
+and $s=\max_{I\in\A}|I|$.
+\end{definition}
+
+A set $I$ is free precisely when $V\setminus I$ is a transversal.
+Moreover $N(v)$ is free, since adjoining $v$ enlarges every clique
+in $N(v)$. Thus, for $n\ge1$,
+\begin{equation}\label{eq:degree}
+              s=n-\tau(G),\qquad \Delta\le s.
+\end{equation}
+Fix $v\in V$ and write $N=N(v)$. For each
+$W\subseteq V\setminus(N\cup\{v\})$ let
+\begin{align*}
+  \F &=\{I\in\A : v\notin I,\ I\setminus N=W\},\\
+  \D &=\{J\in\F : J\cup\{v\}\in\A\}.
+\end{align*}
+Whenever $\F$ is nonempty, $W$ is free and $W\in\D$, since $v$
+has no neighbour in $W$.
+
+For $J\in\D$ consider the possible additions to $J$ that prevent us
+from also adding $v$. Put
+\[
+ X(J)=\{x\in N\setminus J : J\cup\{x\}\in\A,\
+                              J\cup\{v,x\}\notin\A\}.
+\]
+For $x\in X(J)$ put $Q_x=N(x)\cap J\cap N$. We first bound the
+number of vertices that give the same set $Q_x$.
+
+\begin{lemma}\label{lem:class}
+Let $J\in\D$ and $Q\subseteq J\cap N$. Then
+$B=\{x\in X(J):Q_x=Q\}$ is independent, and
+$J\cup U\in\F$ for every $U\subseteq B$. In particular
+$2^{|B|}\le|\F|$.
+\end{lemma}
+\begin{proof}
+Take distinct $x,y\in B$. Some maximal clique $K$ of size at least
+two lies in $J\cup\{v,x\}$. Both $v$ and $x$ lie in $K$ since
+$J\cup\{x\}$ and $J\cup\{v\}$ are free. Thus
+$K\setminus\{v,x\}\subseteq Q_x=Q_y$. Also $y\notin K$ and $y$ is
+adjacent to $v$. If $x$ and $y$ were adjacent, $K\cup\{y\}$ would
+be a larger clique, a contradiction.
+
+Consequently a clique in $J\cup U$ uses at most one vertex of $U$.
+The sets $J$ and $J\cup\{x\}$ for $x\in U$ are all free, so $J\cup U$
+is free. Since $B\subseteq N\setminus J$, these unions are distinct
+members of $\F$.
+\end{proof}
+
+For an integer $t\ge1$ let $\F_{\le t}=\{I\in\F:|I\cap N|\le t\}$.
+An $a$-element set has at most $(a+1)^t$ subsets of size at most $t$.
+Indeed, list the elements of a subset in a fixed order and pad the list
+to length $t$ with a new symbol. As $I\cap N$ determines $I$ in $\F$,
+\begin{equation}\label{eq:small}
+                  |\F_{\le t}|\le(d(v)+1)^t.
+\end{equation}
+When $|\F|$ is small, we can instead compare $|\F_{\le t}|$ with
+the number of sets to which $v$ can be added.
+
+\begin{lemma}\label{lem:encode}
+For integers $t,L\ge1$, if $|\F|<2^L$, then
+\[
+                 |\F_{\le t}|\le(2^t L+1)^t|\D|.
+\]
+\end{lemma}
+\begin{proof}
+For $J\in\D$ with $|J\cap N|\le t$ there are at most $2^t$
+possibilities for $Q_x$. By Lemma~\ref{lem:class} each occurs fewer
+than $L$ times, so $|X(J)|\le 2^tL$.
+
+For each $I\in\F_{\le t}$ choose an inclusion-maximal $J\in\D$
+with $W\subseteq J\subseteq I$. Such a $J$ exists since $W\in\D$.
+If $x\in I\setminus J$, then $x\in N$ and $J\cup\{x\}$ is free
+as a subset of $I$. By maximality of $J$, the set $J\cup\{x,v\}$
+is not free. Hence $I\setminus J\subseteq X(J)$.
+The pair $(J,I\setminus J)$ determines $I$, and $|I\setminus J|\le t$.
+For each $J$ the second component therefore has at most
+$(2^tL+1)^t$ possibilities.
+\end{proof}
+
+\section{A bound in terms of the maximum degree}\label{sec:global}
+We now count the neighbours in a free set in two ways. At each
+vertex the contribution from sets with few neighbours is controlled
+either by~\eqref{eq:small} or by Lemma~\ref{lem:encode}.
+
+\begin{proposition}\label{prop:count}
+Let $D\ge\Delta$ be an integer. Suppose $m,L$ are positive integers,
+$t=2m$, $2(D+1)^t\le2^L$ and $C=(2^t L+1)^t$. Then
+\begin{equation}\label{eq:total}
+                nm\le \bigl(D+m(C+1)\bigr)s .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each $v,W$ as in Section~\ref{sec:local} we claim that
+\begin{equation}\label{eq:fiber}
+   m|\F|\le\sum_{I\in\F}|I\cap N(v)|+mC|\D|.
+\end{equation}
+If $|\F|\ge 2^L$, then by~\eqref{eq:small} at most half of $\F$
+lies in $\F_{\le t}$. Each other member contributes more than $2m$
+to the sum. If $|\F|<2^L$, Lemma~\ref{lem:encode} gives
+$m|\F_{\le t}|\le mC|\D|$, and again every member outside
+$\F_{\le t}$ contributes more than $2m$. This proves~\eqref{eq:fiber}.
+
+Write $\A_v=\{I\in\A:v\in I\}$. As $W$ varies, the families $\F$
+partition $\A\setminus\A_v$. The map $J\mapsto J\cup\{v\}$ is a
+bijection from the disjoint union of the families $\D$ onto $\A_v$,
+with inverse $I\mapsto I\setminus\{v\}$. Summing~\eqref{eq:fiber}
+over $W$, adding $m|\A_v|$ on both sides and extending the sum of
+nonnegative terms gives
+\[
+ m|\A|\le \sum_{I\in\A}|I\cap N(v)|+m(C+1)|\A_v|.
+\]
+For fixed $I$, we have $\sum_v|I\cap N(v)|=\sum_{x\in I}d(x)$.
+Thus
+\[
+ nm|\A|\le \sum_{I\in\A}\left(\sum_{x\in I}d(x)+m(C+1)|I|\right)
+          \le |\A|\bigl(D+m(C+1)\bigr)s .
+\]
+Since $\varnothing\in\A$, division by $|\A|$ proves~\eqref{eq:total}.
+\end{proof}
+
+\section{The choice of parameters}\label{sec:params}
+In~\eqref{eq:total} we want $m$ large while keeping the second
+coefficient $m(C+1)$ at most $D$. The following estimate allows
+$D$ to exceed the actual maximum degree.
+
+\begin{lemma}\label{lem:band}
+If $m\ge1$ and $D\ge\max\{\Delta,2^{32m^2}\}$ are integers,
+then $nm\le2Ds$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the largest positive integer with $2^{32p^2}\le D$.
+Then $p\ge m$ and $D+1\le2^{32(p+1)^2}$. We apply
+Proposition~\ref{prop:count} with $p$ in place of $m$, taking
+\[
+ t=2p,\qquad L=32(p+1)^2(2p)+1,\qquad C=(2^{2p}L+1)^{2p}.
+\]
+Indeed $2(D+1)^t\le 2^L$. Since $p+1\le2^p$ and $p\ge1$,
+\[
+ L\le 2^7(p+1)^3\le2^{10p},\qquad
+ 2^{2p}L+1\le2^{13p},\qquad C\le2^{26p^2}.
+\]
+Consequently $p(C+1)\le2^{p+26p^2+1}\le 2^{32p^2}\le D$.
+By~\eqref{eq:total}, $nm\le np\le 2Ds$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $m=2q^2$, $B=2^{32m^2}$ and $D=\max\{B,s\}$. By~\eqref{eq:degree},
+$D\ge\Delta$. We have $B^2=2^{256q^4}\le n$. If $s<B$,
+Lemma~\ref{lem:band} gives
+\[
+       2n\le nm\le 2Bs<2B^2\le 2n,
+\]
+a contradiction. Hence $D=s$, and Lemma~\ref{lem:band} now gives
+$2q^2n\le2s^2$. Thus $n-\tau(G)=s\ge q\sqrt n$.
+\end{proof}
+
+We finish with the strict form of the question in~\cite{ucsd}.
+The multiplier can be chosen positive even at small orders.
+
+\begin{corollary}\label{cor:strict}
+There is a positive nondecreasing function $g$ on the positive
+integers, tending to infinity, such that every simple graph on
+$n\ge1$ vertices satisfies $\tau(G)<n-g(n)\sqrt n$.
+\end{corollary}
+\begin{proof}
+Put $B=2^{256}$. Let $\omega(n)$ be the largest integer $q$ with
+$1\le q\le n$ and $2^{256q^4}\le n$, or zero if there is none.
+The function $\omega$ is nondecreasing. For each fixed $q\ge1$,
+$\omega(n)\ge q$ for $n\ge\max\{q,2^{256q^4}\}$. Set
+\[
+ g(n)=\begin{cases}
+      1/(B+1)& n<B,\\
+      \omega(n)/2& n\ge B.
+      \end{cases}
+\]
+Since $\omega(B)\ge1$, this function has the required monotonicity
+and limit. For $1\le n<B$, omitting one vertex gives a transversal,
+so $\tau(G)\le n-1<n-g(n)\sqrt n$. For $n\ge B$, apply
+Theorem~\ref{thm:main} with $q=\omega(n)>0$.
+\end{proof}
+
+\section*{Formalization and acknowledgements}
+The accompanying Lean proof includes the finite inequality, the
+uniform limit and Corollary~\ref{cor:strict}. It compares the finite-set
+and set formulations of the transversal number from the Formal
+Conjectures project. OpenAI Codex (\texttt{gpt-6.3-astra}, reasoning
+efforts \texttt{persistent} and \texttt{max}) contributed substantially
+to the research, proofs, formalization and writing.
+
+\begin{thebibliography}{9}
+\bibitem{cho}
+P.~Chojecki, \href{https://www.ulam.ai/research/erdos610.pdf}{\emph{A note
+on the clique-transversal number}}, 21 April 2026.
+\bibitem{rook}
+Y.~Chen, \emph{Nontermination of a clique colouring algorithm on rook
+graphs}, companion note, 2026.
+\bibitem{egt}
+P.~Erd\H{o}s, T.~Gallai and Zs.~Tuza, \emph{Covering the cliques of
+a graph with vertices}, Discrete Math. \textbf{108} (1992), 279--289.
+\href{https://doi.org/10.1016/0012-365X(92)90681-5}{doi:10.1016/0012-365X(92)90681-5}.
+\bibitem{jmrs}
+G.~Joret, P.~Micek, B.~Reed and M.~Smid,
+\emph{Tight bounds on the clique chromatic number},
+Electron. J. Combin. \textbf{28} (2021), no.~3, P3.51.
+\href{https://doi.org/10.37236/9659}{doi:10.37236/9659}.
+\bibitem{mmp}
+C.~McDiarmid, D.~Mitsche and P.~Pra\l at,
+\emph{Clique colourings of geometric graphs},
+\href{https://arxiv.org/abs/1701.02693v2}{arXiv:1701.02693v2}, 2018.
+\bibitem{problem}
+T.~Bloom (ed.), \href{https://www.erdosproblems.com/610}{\emph{Erd\H{o}s
+Problems}, Problem 610}.
+\bibitem{ucsd}
+\href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/CliqueTransversalUpperBound.html}{\emph{Upper bound on clique transversal number}},
+Erd\H{o}s problems archive, University of California, San Diego.
+\end{thebibliography}
+\end{document}

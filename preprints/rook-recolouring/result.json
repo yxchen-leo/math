@@ -1,0 +1,28 @@
+{
+  "slug": "rook-recolouring",
+  "title": "Nontermination of a clique colouring algorithm on rook graphs",
+  "area": "Combinatorics",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "preprint",
+  "scope": "full",
+  "short_title": "Recolouring on rook graphs",
+  "kind": "Counterexample to JMRS Lemma 8",
+  "summary": "On the r by r rook graph for every r ≥ 649, the first call of JMRS Algorithm 1 from the all-blank state at ε = 1/2 cannot return. At least (r − q)² blank cells have flaws after every finite sequence of steps.",
+  "summary_zh": "对每个 r ≥ 649，JMRS 算法 1 取 ε = 1/2，在 r 阶方形车图的全空白初态上永不返回。每次有限重染后，仍有至少 (r − q)² 个带故障的空白格。",
+  "coverage": "反例针对 Joret、Micek、Reed 和 Smid 论文引理 8 的尾概率上界。车图本身可以用两种颜色作团染色，反例不能否定该文定理 1、推论 2 或 Erdős 610 第二问。附独立的 Lean 4.33.1 源码及检查脚本。",
+  "references": {
+    "problem": "JMRS Lemma 8, related to Erdős 610"
+  },
+  "source": {
+    "local_paper": "preprints/rook-recolouring/paper.pdf",
+    "local_source": "preprints/rook-recolouring/tex/main.tex",
+    "pages": 4,
+    "paper_sha256": "5d672f3e8f2b0c57f19944f3d98b827b6c0350b349415932ffad1f6d440b8174",
+    "materials": "preprints/rook-recolouring/materials.json"
+  },
+  "related": [
+    "erdos-610-clique-transversals"
+  ]
+}

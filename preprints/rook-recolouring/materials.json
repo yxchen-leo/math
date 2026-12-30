@@ -1,0 +1,36 @@
+{
+  "notes": [],
+  "guide": "ca68f2489b003ecd1843f2cf3e1f9890ba0d1ae1fce95d4f43af1cd81bac07df",
+  "lean": {
+    "lean": 17,
+    "sha256": "e425990c7c404b60da0543823b5e4f65e7320e181dee3356f892fa4c44cf6901",
+    "bytes": 31664,
+    "files": {
+      "INDEX.txt": "c492a9bc4d70eaeead41020fe96cafcdb37ce16cf81752bbb2f60de77cc36752",
+      "LICENSE": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "NOTICE": "6b596913ae75461314bef7e2621fc10b40d55ad5833fa53dc2d8de022aad560a",
+      "RookAny.lean": "69452187092b46e184451e4ef1170f3d0b0fca8d6622d4a3a1bb168472294608",
+      "RookAsymptotic.lean": "cdec5a730b7e7158af22317fab7e8cc090294c98465fcefcc39d545132ec3da6",
+      "RookAudit.lean": "f45febd31c1eb0f2252194c767627261df9129ae638b3ff82bb1a23c9f05b732",
+      "RookBasic.lean": "d315652f45c265a75b8cb71fbe647e5629fee56d8258c95b407a01544676ba2d",
+      "RookCount.lean": "c88267e278e8e0f53327cf00fb68b0f731e3792f22e0baf819cfbf28eb50312c",
+      "RookDirect.lean": "57be6a8474d08b158a26ee535a165ecca090387eaad5a20a1559bd6399b76426",
+      "RookExample.lean": "f0e4a0601fbaf68496db63c5b0e3bc299dcbb87e7239f4209b77b7f0e9025527",
+      "RookFill.lean": "5ffae0f43a0b3768a064bf3274053521dad0c0137c16335ca7c87470f9d9a4f0",
+      "RookHall.lean": "a6e54704a0918a62698e4c02da10ab968b0ae0e276339ec61025dcda639d2091",
+      "RookLight.lean": "2ad668159e435acf11d7b7bd0fc7a8801a2337a000bc3e3db3ff5aeebed38599",
+      "RookPeel.lean": "44fe81155f5932d8fbdf2f5f85c38a528a6558e01d60c203c65310619e822303",
+      "RookRectangle.lean": "763313ab643f66b050a239171a584930354b72aa6bce56a468eb7c72d77645f8",
+      "RookRun.lean": "b8ed961194bd9ac8e6bf2d0b04a72833a1179633f1465b51a70f1857934d6ccc",
+      "RookScale.lean": "5714e6b1260e385b0a08268a0b61f985ac2a70c6bd357ee7d7444cd28d4cea57",
+      "RookStep.lean": "302f34f3b9d22c061be1d5a1a93eb940c9c59c32c88d34c079c748f58562ecb9",
+      "RookTail.lean": "60f716054b35e5dce3eba2595575c0595737a11672b7bbcf6f36ccad905c9cf8",
+      "RookValid.lean": "4d275048306dac5b41d48277f909341c09e8bf04b4db383bdae4367c2cdd84bf",
+      "axioms-4.33.1.txt": "fd6b598bb9249a7a714cdb7c2c48e93c029ab3b5b81a9a8cc0740bdef9982101",
+      "check.py": "59df008e02fad3db0be0cc4ec35e8804f5612f7db726a7416766c7ec7f36b978",
+      "lake-manifest.json": "880e1c286ad411e4671400a0cbfd4683e555c3e522f519029a18f0fb5f9c476a",
+      "lakefile.toml": "bbd08a5a5641c1c917de082bb30d3da8e95e997c4676e629f60f0f6d2c1007a6",
+      "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+    }
+  }
+}

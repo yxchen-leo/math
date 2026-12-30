@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+\usepackage{tikz}
+\usepackage{amssymb,microtype,xcolor}
+\definecolor{sea}{RGB}{3,99,104}
+\definecolor{ink}{RGB}{27,49,74}
+\definecolor{rust}{RGB}{167,68,27}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\org}{\par\noindent\textbf{Organization.} }
+\newcommand{\conv}{\par\noindent\textbf{Conventions and notation.} }
+\author{Chen Yanxi}
+\date{December 2026}
+\newcommand{\fix}{\mathrm{FIX}}
+\newcommand{\blank}{\bot}
+\title[Recolouring on rook graphs]{Nontermination of a clique colouring algorithm on rook graphs}
+\subjclass[2020]{05C15, 05C85}
+\keywords{Clique colouring, rook graph, randomized algorithm}
+\begin{document}
+\begin{abstract}
+We give a counterexample to the running time estimate in Lemma~8
+of Joret, Micek, Reed and Smid on clique colouring. For the square
+rook graph with $r\ge649$ rows, at their parameter $\varepsilon=1/2$,
+the first recursive call from the all-blank state never returns.
+This holds for every legal sequence of random choices.
+After every finite sequence of recolourings, at least $(r-q)^2$
+blank cells still have flaws, where $q$ is the number of available
+colours. The graph itself admits a clique colouring with two colours.
+\end{abstract}
+\maketitle
+
+\section{The running time estimate}
+A clique colouring assigns colours to the vertices of a graph so
+that no inclusion-maximal clique with at least two vertices is
+monochromatic. In their proof of a bound on the number of colours,
+Joret, Micek, Reed and Smid~\cite[Algorithm~1, p.~5]{jmrs}
+recolour the open neighbourhood of a vertex and call the same
+procedure recursively to repair nearby flaws. For an $n$-vertex
+graph of maximum degree $\Delta$, they assert in~\cite[Lemma~8,
+p.~7]{jmrs} that any call at a flaw of a partial clique colouring
+performs at least $2n$ recolourings with probability at most
+$\Delta^{-n/2}$. One recolouring is one execution of the entire
+loop in lines~2 and~3 of the algorithm.
+
+Consider the rook graph $R_r$ on $[r]\times[r]$, with two distinct
+cells adjacent if they share a row or a column. We show that the
+probability in question can be one for arbitrarily large $\Delta$.
+
+\begin{theorem}\label{thm:failure}
+For each integer $r\ge649$, take $G=R_r$ and the parameters
+of~\cite[pp.~3--4]{jmrs} at $\varepsilon=1/2$, namely
+\[
+ n=r^2,\qquad \Delta=2(r-1),\qquad
+ q=\left\lfloor\frac{3\Delta}{2\log\Delta}\right\rfloor,\qquad
+ L=\Delta^{1/4}.
+\]
+Starting with all cells blank, the first root call of $\fix$ at
+any initial flaw never returns. This holds for every order of
+the flaws and every legal sequence of draws.
+\end{theorem}
+
+For $r\ge2$ the nontrivial maximal cliques of $R_r$ are its rows
+and columns. Indeed, every common neighbour of two cells in the
+same row lies in that row, and likewise for columns. Colour the
+diagonal with one colour and its complement with another. Every
+row and column sees both colours. Theorem~\ref{thm:failure} thus
+refutes the estimate in Lemma~8 while leaving the colouring bounds
+in Theorem~1 and Corollary~2 of~\cite{jmrs} undecided. An earlier
+objection attributed to Ivan Melnyk in~\cite{review} concerns
+reconstruction from the log in Lemma~7. Here we study the states
+reached by the algorithm itself.
+
+\org In Section~\ref{sec:step} we show that every subrectangle
+retains a row or column with no repeated colour among its coloured
+cells. In Section~\ref{sec:count} we use the two flaw tests to count
+the blank cells on such a line that still require repair. We then
+deduce nontermination from the diameter of $R_r$.
+
+\conv We write $[r]=\{1,\ldots,r\}$, use natural logarithms and
+write $N(x)$ for the open neighbourhood of $x$ in the whole graph.
+We use $q$ ordinary colours and denote Blank by $\blank$.
+A state $\sigma$ assigns to each cell a member of $[q]\cup\{\blank\}$.
+A partial clique colouring permits a monochromatic nontrivial maximal
+clique only when it is entirely blank.
+
+\section{Rectangles after a recolouring}\label{sec:step}
+We first analyse which colours can cross the boundary of the
+recoloured set. A step at $v$ redraws the entries of $N(v)$ and leaves every other
+entry fixed. By~\cite[pp.~4--5]{jmrs}, the new value at $u\in N(v)$
+is chosen uniformly from
+\begin{equation}\label{eq:list}
+ L^v_u=\{\blank\}\cup
+ \bigl([q]\setminus\{\sigma(w):w\in N(u)\setminus N(v)\}\bigr).
+\end{equation}
+The entries used to compute this list remain fixed during the step.
+By~\eqref{eq:list} no edge from $N(v)$ to its complement can have
+both endpoints in the same ordinary colour after the step.
+A newly monochromatic maximal clique in an ordinary colour would
+therefore lie in $N(v)$ and could be enlarged by $v$. Thus the step
+preserves partial clique colourings.
+
+For example, three cells forming a corner as in Figure~\ref{fig:rook}
+can never all receive the same ordinary colour. At the first such
+occurrence they would have to lie in $N(v)$, since the corner is
+connected. But the two components of $N(v)$ each lie on one line.
+For the quantitative estimate we need the following stronger property.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+\foreach \dx in {0,10,20}{
+  \begin{scope}[shift={(\dx,0)}]
+  \ifnum\dx=0
+    \fill[sea!18] (0,2) rectangle (5,3);
+    \fill[sea!18] (2,0) rectangle (3,5);
+    \fill[white] (2,2) rectangle (3,3);
+  \fi
+  \foreach \k in {0,...,5}{
+    \draw[ink!55,thin] (\k,0) -- (\k,5);
+    \draw[ink!55,thin] (0,\k) -- (5,\k);}
+  \ifnum\dx=0
+    \node[ink] at (2.5,2.5) {$v$};
+    \foreach \k in {0.5,1.5,3.5,4.5}{
+       \fill[sea] (2.5,\k) circle (0.095);
+       \fill[sea] (\k,2.5) circle (0.095);}
+    \node[ink,font=\footnotesize] at (2.5,-0.9) {Open neighbourhood};
+  \fi
+  \ifnum\dx=10
+    \draw[rust,line width=1pt] (0.5,3.5) -- (3.5,3.5) -- (3.5,0.5);
+    \foreach \u/\v in {0.5/3.5,3.5/3.5,3.5/0.5}{
+       \fill[rust] (\u,\v) circle (0.19);}
+    \node[ink,font=\footnotesize] at (2.5,-0.9) {Forbidden corner};
+  \fi
+  \ifnum\dx=20
+    \foreach \u in {0,...,4}
+      \foreach \v in {0,...,4}{
+        \ifnum\u=\v
+          \fill[sea] (\u+0.5,\v+0.5) circle (0.19);
+        \else
+          \fill[rust] (\u+0.37,\v+0.37) rectangle (\u+0.63,\v+0.63);
+        \fi}
+    \node[ink,font=\footnotesize] at (2.5,-0.9) {A clique colouring};
+  \fi
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{A step at $v$, a monochromatic corner and a clique colouring.}
+\label{fig:rook}
+\end{figure}
+
+\begin{definition}
+A rectangle is $A\times B$ for nonempty $A,B\subseteq[r]$. Its
+lines are its rows and columns restricted to the rectangle.
+A line is \emph{rainbow} if no ordinary colour occurs on it twice.
+\end{definition}
+
+A step at $(i,j)$ affects only row $i$ and column $j$. Omitting
+these two indices allows us to use a line from the preceding state.
+
+\begin{lemma}\label{lem:rainbow}
+After any finite sequence of steps from the all-blank state,
+every rectangle has a rainbow line.
+\end{lemma}
+\begin{proof}
+Initially all lines are rainbow. Suppose the property holds before
+a step at $(i,j)$. Fix a rectangle $A\times B$. If $|A|=1$ or
+$|B|=1$, it has a one-cell line. Otherwise
+$(A\setminus\{i\})\times(B\setminus\{j\})$ is nonempty and untouched.
+By induction it has a rainbow line. Extending this line to the whole
+rectangle adds at most one cell. If there is such a cell, it lies in
+$N((i,j))$ and every other cell on the line lies outside this
+neighbourhood. By~\eqref{eq:list} its new value cannot repeat any
+ordinary colour on the line.
+\end{proof}
+
+\section{Counting blank cells with flaws}\label{sec:count}
+We next bound how many cells on a rainbow line can be coloured
+or blank without a flaw. In the notation of~\cite[pp.~3--4]{jmrs}
+let $P_x$ be the ordinary colours absent from $N(x)$, let
+$L_x=P_x\cup\{\blank\}$ and put
+\[
+ T_{x,c}=\{y\in N(x):\sigma(y)=\blank,\ c\in P_y\}
+ \quad(c\in[q]),\qquad T_{x,\blank}=\varnothing.
+\]
+The two flaws at $x$ are
+\[
+ B_x:\quad |L_x|<L,\qquad
+ Z_x:\quad \sum_{c\in P_x}|T_{x,c}|>\frac L{10}|L_x|.
+\]
+Call $x$ clear if neither flaw holds. Throughout the argument
+we evaluate both tests in the full state, even when counting
+cells in a smaller rectangle.
+
+\begin{lemma}\label{lem:line}
+Suppose $L\ge6$. On a rainbow line of any rectangle, the number
+of coloured cells plus the number of clear blank cells is at most $q$.
+\end{lemma}
+\begin{proof}
+Let $U$ be the clear blanks of the line. For $x\in U$, write
+$a_x=|P_x|$ and retain the set
+$S_x=\{c\in P_x:|T_{x,c}|\le L/3\}$.
+Since $Z_x$ fails, at most $3(a_x+1)/10$ colours are discarded.
+Since $B_x$ fails, $a_x\ge L-1$. Consequently
+\[
+ |S_x|\ge a_x-\tfrac{3}{10}(a_x+1)
+           \ge \tfrac{7}{10}L-1\ge 1+L/3 .
+\]
+For a colour $c$ retained at $x$, every other $y\in U$ retaining
+$c$ belongs to $T_{x,c}$. Each colour thus occurs in at most
+$1+L/3$ of the sets $S_x$. Counting incidences gives
+\[
+ (1+L/3)|U|\le\sum_{x\in U}|S_x|
+       \le (1+L/3)\left|\bigcup_{x\in U} S_x\right|.
+\]
+All colours in this union are absent from the line, whose coloured
+cells have distinct colours. The result follows.
+\end{proof}
+
+We can apply Lemma~\ref{lem:line} repeatedly because
+Lemma~\ref{lem:rainbow} holds for arbitrary subsets of row and
+column indices. Write $t_+=\max\{t,0\}$.
+
+\begin{proposition}\label{prop:rect}
+If $L\ge6$, then after any finite sequence of steps from the
+all-blank state, every $a$ by $b$ rectangle contains at least
+$(a-q)_+(b-q)_+$ blank cells with flaws.
+\end{proposition}
+\begin{proof}
+We induct on $a+b$. The assertion is immediate if $a\le q$ or
+$b\le q$. Otherwise choose a rainbow line by Lemma~\ref{lem:rainbow}.
+If it is a row, at least $b-q$ of its cells are blank with flaws by
+Lemma~\ref{lem:line}. Omit the row and apply induction to the
+remaining rectangle. The total is at least
+\[
+ (b-q)+(a-1-q)(b-q)=(a-q)(b-q).
+\]
+If the line is a column, interchange $a$ and $b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:failure}]
+We have $\Delta\ge1296=6^4$ and $\log\Delta\ge6$ since $e<3$.
+Thus $L\ge6$ and $1\le q\le\Delta/4=(r-1)/2$.
+Proposition~\ref{prop:rect} applied to the full board gives at
+least $(r-q)^2>0$ blank cells with flaws, initially and after
+every step.
+
+The graph has diameter two, since cells in different rows and
+columns have a common neighbour at a cross intersection. In line~4
+of Algorithm~1, a call centred at $v$ tests for flaws $B_x$ within
+distance two of $v$ and flaws $Z_x$ within distance three. Hence
+every flaw is visible. Every list in~\eqref{eq:list} contains
+$\blank$, so each call can complete its recolouring. It must then
+invoke a further call before it can return. A first return is
+impossible. In particular the probability of at least $2n$ steps
+is $1>\Delta^{-n/2}$.
+\end{proof}
+
+\section*{Formalization and acknowledgements}
+The accompanying Lean development proves the rectangle bound and
+nontermination and computes the probability of each finite tail
+event for the recursive procedure. OpenAI Codex
+(\texttt{gpt-6.3-astra}, reasoning efforts \texttt{persistent} and
+\texttt{max}) contributed substantially to the construction, proofs,
+formalization and writing.
+
+\begin{thebibliography}{9}
+\bibitem{jmrs}
+G.~Joret, P.~Micek, B.~Reed and M.~Smid,
+\emph{Tight bounds on the clique chromatic number},
+Electron. J. Combin. \textbf{28} (2021), no.~3, P3.51.
+\href{https://doi.org/10.37236/9659}{doi:10.37236/9659}.
+\bibitem{review}
+\href{https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0610}{\emph{Erd\H{o}s Problems}, research notes on Problem~610},
+discussion of the gap in the proof of Theorem~1, accessed 30 December 2026.
+\end{thebibliography}
+\end{document}

@@ -994,5 +994,11 @@
     "lean": 1,
     "computation": 2,
     "sha256": "efec9a28453414c2576c07cb727b7e2ff7c48c25b6d3ddc356755665c695a3eb"
+  },
+  "rook-recolouring": {
+    "notes": 0,
+    "lean": 17,
+    "computation": 0,
+    "sha256": "c374b8508c8faaf62084aa30a52130e87d3944701ee5566533f8fde3276edfd0"
   }
 }

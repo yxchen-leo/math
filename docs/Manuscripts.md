@@ -3,7 +3,7 @@
 
 [All results](../CONTENTS.md) · [Papers](Manuscripts.md) · [Research notes](Research.md) · [Lean](../lean/CATALOGUE.md)
 
-79 manuscripts · 1,042 pages
+81 manuscripts · 1,051 pages
 
 Each row links to a manuscript, its source and a statement of what has been checked. The scope refers to the question on that row. Read the record for assumptions, attribution and any limitations.
 
@@ -53,11 +53,13 @@ Each row links to a manuscript, its source and a statement of what has been chec
 | --- | ---: | --- | --- |
 | [A finite maximal code without a prefix rearrangement](../preprints/commutative-equivalence-maximal-codes/README.md) | 7 | [PDF](../preprints/commutative-equivalence-maximal-codes/paper.pdf) · [TeX](../preprints/commutative-equivalence-maximal-codes/tex/main.tex) | Result as stated |
 | [Dyadic four-cycle obstructions](../preprints/dyadic-four-cycles/README.md) | 18 | [PDF](../preprints/dyadic-four-cycles/paper.pdf) · [TeX](../preprints/dyadic-four-cycles/tex/main.tex) | Restricted scope |
+| [Clique transversals and free sets](../preprints/erdos-610-clique-transversals/README.md) | 5 | [PDF](../preprints/erdos-610-clique-transversals/paper.pdf) · [TeX](../preprints/erdos-610-clique-transversals/tex/main.tex) | Result as stated |
 | [Four-cycle comparisons · early draft](../preprints/four-cycle-comparison-note/README.md) | 10 | [PDF](../preprints/four-cycle-comparison-note/paper.pdf) · [TeX](../preprints/four-cycle-comparison-note/tex/CycleComparison.tex) | Restricted scope |
 | [Four misère octal games](../preprints/misere-octal-outcomes/README.md) | 8 | [PDF](../preprints/misere-octal-outcomes/paper.pdf) · [TeX](../preprints/misere-octal-outcomes/tex/main.tex) | Result as stated |
 | [The first contact of two growing corners](../preprints/oeis-a194697-dyadic-rows/README.md) | 11 | [PDF](../preprints/oeis-a194697-dyadic-rows/paper.pdf) · [TeX](../preprints/oeis-a194697-dyadic-rows/tex/main.tex) | Result as stated |
 | [Two graph recurrences](../preprints/oeis-a307804-graph-recurrences/README.md) | 4 | [PDF](../preprints/oeis-a307804-graph-recurrences/paper.pdf) · [Renderer](../preprints/oeis-a307804-graph-recurrences/renderer/make.py) | Result as stated |
 | [Permutations avoiding 1234 and 1324](../preprints/permutation-non-d-finiteness/README.md) | 18 | [PDF](../preprints/permutation-non-d-finiteness/paper.pdf) · [TeX](../preprints/permutation-non-d-finiteness/tex/main.tex) | Result as stated |
+| [Recolouring on rook graphs](../preprints/rook-recolouring/README.md) | 4 | [PDF](../preprints/rook-recolouring/paper.pdf) · [TeX](../preprints/rook-recolouring/tex/main.tex) | Result as stated |
 | [Separation within cycles](../preprints/separated-permutation-cycles/README.md) | 13 | [PDF](../preprints/separated-permutation-cycles/paper.pdf) · [TeX](../preprints/separated-permutation-cycles/tex/main.tex) | Result as stated |
 | [Balanced diagonal hooks](../preprints/young-diagonal-hooks/README.md) | 4 | [PDF](../preprints/young-diagonal-hooks/paper.pdf) · [TeX](../preprints/young-diagonal-hooks/tex/main.tex) | Result as stated |
 | [Two candidates for extension counts](../preprints/young-extension-counts/README.md) | 20 | [PDF](../preprints/young-extension-counts/paper.pdf) · [TeX](../preprints/young-extension-counts/tex/main.tex) | Restricted scope |

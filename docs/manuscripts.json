@@ -1084,5 +1084,23 @@
       "tex/words.tex": "3e209937103b877f056aa855aa4ba8061c8f50298c3978df93a74a7b0e951f52"
     },
     "check": "recompiled"
+  },
+  "erdos-610-clique-transversals": {
+    "pages": 5,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "1594950a9e878b6b47e75110125b5464c2769c62568e8fa5abb31c2c42a454b0",
+      "tex/main.tex": "e298f93494418b7f12b3adfa365655168f2f6044e6190cfbb35e284936d8900a"
+    },
+    "check": "recompiled"
+  },
+  "rook-recolouring": {
+    "pages": 4,
+    "entry": "tex/main.tex",
+    "files": {
+      "paper.pdf": "5d672f3e8f2b0c57f19944f3d98b827b6c0350b349415932ffad1f6d440b8174",
+      "tex/main.tex": "d3abe240ffc3100246fe31bb1b605e5b4ce32c142ceac507b67965fadaf7083d"
+    },
+    "check": "recompiled"
   }
 }

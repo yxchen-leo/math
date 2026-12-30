@@ -3,7 +3,7 @@
 
 [Papers](docs/Manuscripts.md) · [Notes](docs/Research.md) · [Topics](topics/README.md) · [Public contributions](docs/Contributions.md) · [Proof scope](docs/Verification.md)
 
-64 topics · 177 records · 14 integrated proof developments · 459 comparison targets · 2 intermediate modules
+65 topics · 179 records · 14 integrated proof developments · 459 comparison targets · 2 intermediate modules
 
 [公共 Lean 库](lean/Math/Library/README.md) · [论文定理](lean/CATALOGUE.md) · [阶段性成果](lean/Math/Progress/README.md) · [组织方式](docs/Structure.md)
 
@@ -77,6 +77,7 @@ Each topic records the conclusions and their assumptions. Follow the proof links
 | [有限极大码的交换等价](topics/word-codes/README.md) | Schützenberger’s commutative equivalence conjecture | 1 |
 | [Young 图、维数与标准基](topics/young-diagrams/README.md) | arXiv 2311.15199 §3 · arXiv 2006.10183 · MO 444983 · MO 86067 | 4 |
 | [算术张量几何与树谱](topics/arithmetic-tensor-geometry/README.md) | Tree spectra and arithmetic height · Arithmetic tensor geometry · worked examples | 2 |
+| [极大团横截集与团染色](topics/clique-transversals/README.md) | Erdős 610 (i) · JMRS Lemma 8, related to Erdős 610 | 2 |
 
 ## Results by subject
 
@@ -133,6 +134,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | Combinatorics | [Dyadic four-cycle obstructions](preprints/dyadic-four-cycles/README.md) · [PDF](preprints/dyadic-four-cycles/paper.pdf) | MO 519718 (local problem) | Restricted scope | [49 targets](lean/docs/dyadic-four-cycles.md) |
 | Combinatorics | [Eight triples on at least eleven points](preprints/eight-triples-eleven-points/README.md) · [Read](preprints/eight-triples-eleven-points/notes/01.md) | arXiv 2506.01739 | Restricted scope | [Library modules](preprints/eight-triples-eleven-points/README.md) |
 | Combinatorics | [Clique transversals of K₄-free graphs](preprints/erdos-151-clique-transversals/README.md) · [Read](preprints/erdos-151-clique-transversals/notes/01.md) | Erdős 151 · K₄-free variant | Restricted scope | — |
+| Combinatorics | [Clique transversals and free sets](preprints/erdos-610-clique-transversals/README.md) · [PDF](preprints/erdos-610-clique-transversals/paper.pdf) | Erdős 610 (i) | Result as stated | — |
 | Combinatorics | [Four-cycle comparisons · early draft](preprints/four-cycle-comparison-note/README.md) · [PDF](preprints/four-cycle-comparison-note/paper.pdf) | MO 519718 · local comparison | Restricted scope | [Library modules](preprints/four-cycle-comparison-note/README.md) |
 | Combinatorics | [An edge involution for spanning-tree divisibility](preprints/gillibert-tree-divisibility/README.md) · [Read](preprints/gillibert-tree-divisibility/notes/01.md) | Gillibert · spanning trees | Result as stated | [Library modules](preprints/gillibert-tree-divisibility/README.md) |
 | Combinatorics | [Four misère octal games](preprints/misere-octal-outcomes/README.md) · [PDF](preprints/misere-octal-outcomes/paper.pdf) | Octal games 0.552, 0.553, 0.734 and 0.735 | Result as stated | — |
@@ -144,6 +146,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | Combinatorics | [Polynomials and punctured Johnson colorings](preprints/punctured-johnson-colouring/README.md) · [Read](preprints/punctured-johnson-colouring/notes/01.md) | Erdős 835 | Restricted scope | — |
 | Combinatorics | [Rank-three neighborhoods and optimal path covers](preprints/rank-three-path-covers/README.md) · [Read](preprints/rank-three-path-covers/notes/01.md) | arXiv 2310.05248 | Restricted scope | [Library modules](preprints/rank-three-path-covers/README.md) |
 | Combinatorics | [Kempe changes on regular graphs](preprints/regular-kempe-changes/README.md) · [Read](preprints/regular-kempe-changes/notes/01.md) | arXiv 2502.10147 | Restricted scope | [Library modules](preprints/regular-kempe-changes/README.md) |
+| Combinatorics | [Recolouring on rook graphs](preprints/rook-recolouring/README.md) · [PDF](preprints/rook-recolouring/paper.pdf) | JMRS Lemma 8, related to Erdős 610 | Result as stated | — |
 | Combinatorics | [Separation within cycles](preprints/separated-permutation-cycles/README.md) · [PDF](preprints/separated-permutation-cycles/paper.pdf) | MO 168885 | Result as stated | — |
 | Combinatorics | [Balanced diagonal hooks](preprints/young-diagonal-hooks/README.md) · [PDF](preprints/young-diagonal-hooks/paper.pdf) | arXiv 2311.15199 §3 | Result as stated | — |
 | Combinatorics | [Two candidates for extension counts](preprints/young-extension-counts/README.md) · [PDF](preprints/young-extension-counts/paper.pdf) | MO 444983 | Restricted scope | — |

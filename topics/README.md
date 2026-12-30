@@ -386,3 +386,9 @@ Laurent 环上的二元型如何用于四维流形的分类与浸入？
 展平秩相同的张量有何区别？边秩至多二的三价树上，四份投影如何给出谱值并控制特化损失？
 
 [Four-copy spectra and height bounds on trivalent trees](../preprints/tree-spectra-and-heights/README.md) · [Equal flattening ranks and two errors in tensor conversion](../preprints/two-errors-in-tensor-conversion/README.md)
+
+## [极大团横截集与团染色](clique-transversals/README.md)
+
+任意 n 点图能从顶点全集中去掉多少点，同时保留一个极大团横截集？团染色算法在车图上能否终止？
+
+[Clique transversals and free sets](../preprints/erdos-610-clique-transversals/README.md) · [Recolouring on rook graphs](../preprints/rook-recolouring/README.md)

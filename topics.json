@@ -619,5 +619,13 @@
       "tree-spectra-and-heights",
       "two-errors-in-tensor-conversion"
     ]
+  },
+  "clique-transversals": {
+    "title": "极大团横截集与团染色",
+    "question": "任意 n 点图能从顶点全集中去掉多少点，同时保留一个极大团横截集？团染色算法在车图上能否终止？",
+    "records": [
+      "erdos-610-clique-transversals",
+      "rook-recolouring"
+    ]
   }
 }
