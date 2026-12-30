@@ -4,7 +4,7 @@ Mathematical papers, proofs and research notes collected by Chen Yanxi (陈彦�
 
 [中文导读](README.zh-CN.md) · [All results](CONTENTS.md) · [Papers](docs/Manuscripts.md) · [Topics](topics/README.md) · [Notes](docs/Research.md) · [Lean](lean/CATALOGUE.md)
 
-The collection has 177 records across 64 topics. The [paper list](docs/Manuscripts.md) links directly to 79 PDFs and their sources. The [notes](docs/Research.md) include partial results, unsuccessful approaches, corrections and comparisons with prior work. Each record states its exact scope, credits and available checks. Related drafts and extensions may address the same question.
+The collection has 179 records across 65 topics. The [paper list](docs/Manuscripts.md) links directly to 81 PDFs and their sources. The [notes](docs/Research.md) include partial results, unsuccessful approaches, corrections and comparisons with prior work. Each record states its exact scope, credits and available checks. Related drafts and extensions may address the same question.
 
 ## Start with a question
 
@@ -35,7 +35,7 @@ Open `build/index.html` to search by problem number, PR, topic or theorem. The b
 
 ## Reuse a proof
 
-The [Lean 4.35.0 project](lean/README.md) contains 14 integrated developments and 31 shared library modules. Its 459 comparison targets are included in 4,793 mapped declarations. Archived source packages preserve separate working versions and dependencies. They make no contribution to these counts.
+The [Lean 4.35.0 project](lean/README.md) contains 15 integrated developments and 31 shared library modules. Its 464 comparison targets are included in 4,806 mapped declarations. Archived source packages preserve separate working versions and dependencies. They make no contribution to these counts.
 
 ```lean
 import Math.Library.Analysis.RectMean

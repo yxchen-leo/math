@@ -19,7 +19,7 @@
     "local_paper": "preprints/erdos-610-clique-transversals/paper.pdf",
     "local_source": "preprints/erdos-610-clique-transversals/tex/main.tex",
     "pages": 5,
-    "paper_sha256": "1594950a9e878b6b47e75110125b5464c2769c62568e8fa5abb31c2c42a454b0"
+    "paper_sha256": "c5d3f87730db2d732f640ea5663d5c7868316c6a27ee0557c6fe2ca2639be4f8"
   },
   "related": [
     "rook-recolouring"

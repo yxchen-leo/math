@@ -1,24 +1,41 @@
-\documentclass[11pt]{amsart}
-\usepackage{amssymb,microtype,xcolor}
-\definecolor{sea}{RGB}{3,99,104}
-\definecolor{ink}{RGB}{27,49,74}
-\definecolor{rust}{RGB}{167,68,27}
-\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
 \newcommand{\org}{\par\noindent\textbf{Organization.} }
 \newcommand{\conv}{\par\noindent\textbf{Conventions and notation.} }
 \author{Chen Yanxi}
-\date{December 2026}
+\date{December 31, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved for this edition}
+\hypersetup{pdfauthor={Chen Yanxi},pdftitle={Counting sets that avoid maximal cliques},
+  pdfsubject={Erdos Problem 610, first question},
+  pdfkeywords={clique transversal, maximal clique, extremal graph theory}}
 \newcommand{\A}{\mathcal A}
 \newcommand{\F}{\mathcal F}
 \newcommand{\D}{\mathcal D}
 \title[Counting sets that avoid maximal cliques]{Counting sets that avoid maximal cliques}
-\subjclass[2020]{05C69, 05C35}
+\subjclass[2020]{Primary 05C69. Secondary 05C35}
 \keywords{Clique transversal, maximal clique, extremal graph theory}
 \begin{document}
 \begin{abstract}
@@ -76,8 +93,11 @@ We count all vertex sets that can occur as one colour class.
 Fix a vertex $v$ and prescribe the chosen vertices outside its closed
 neighbourhood. If there are many choices inside the neighbourhood,
 the average number of chosen neighbours is large. Otherwise we bound the number of sets with few neighbours in terms
-of the number of sets to which $v$ can be added. The reason is that two neighbours which present the
-same obstruction to adding $v$ cannot be adjacent.
+of the number of sets to which $v$ can be added. For a set $J$ to which $v$ can be added,
+we group the neighbours $x$ that can be added separately but prevent
+the addition of $v$. Two such vertices with the same neighbours in
+$J\cap N(v)$ cannot be adjacent. Every subset of such a group can
+therefore be added to $J$.
 
 \org In Section~\ref{sec:local} we bound the number of sets with
 few chosen neighbours. In Section~\ref{sec:global} we sum over the
@@ -278,10 +298,13 @@ Theorem~\ref{thm:main} with $q=\omega(n)>0$.
 \end{proof}
 
 \section*{Formalization and acknowledgements}
-The accompanying Lean proof includes the finite inequality, the
-uniform limit and Corollary~\ref{cor:strict}. It compares the finite-set
-and set formulations of the transversal number from the Formal
-Conjectures project. OpenAI Codex (\texttt{gpt-6.3-astra}, reasoning
+The \href{https://github.com/yxchen-leo/math/blob/b41d4828d270145548c4a2f0a432f34def424bac/lean/Math/Combinatorics/Erdos610/Main.lean}{accompanying Lean proof}
+establishes the finite inequality, the uniform limit and
+Corollary~\ref{cor:strict}. It also proves equality of the two
+transversal numbers defined using finite sets and arbitrary subsets
+of the finite vertex set. The definitions come from the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean}{Formal Conjectures project}
+and \href{https://github.com/google-deepmind/formal-conjectures/pull/7140}{AItoBit's proposed statement}. OpenAI Codex (\texttt{gpt-6.3-astra}, reasoning
 efforts \texttt{persistent} and \texttt{max}) contributed substantially
 to the research, proofs, formalization and writing.
 

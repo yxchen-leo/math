@@ -2,7 +2,7 @@
 
 [Papers](Manuscripts.md) · [All results](../CONTENTS.md) · [Source manifest](manuscripts.json) · [Proof scope](Verification.md)
 
-The [paper catalogue](Manuscripts.md) lists 79 reading copies. Open the linked record for the exact claim and its provenance. Fifteen manuscripts have independent repositories with fixed source revisions. Their PDFs, licenses and original notices are preserved in each result directory. A source snapshot can postdate the release. The snapshot for Pollock is retained for reference only.
+The [paper catalogue](Manuscripts.md) lists 81 reading copies. Open the linked record for the exact claim and its provenance. Fifteen manuscripts have independent repositories with fixed source revisions. Their PDFs, licenses and original notices are preserved in each result directory. A source snapshot can postdate the release. The snapshot for Pollock is retained for reference only.
 
 The [ballistic deposition manuscript](../preprints/ballistic-deposition/paper.pdf) now links directly to the [programs and execution records](../preprints/ballistic-deposition/sources.md) in this collection. Its [edition history](../preprints/ballistic-deposition/credits.md) identifies the original revision and PDF digest.
 
@@ -35,4 +35,4 @@ An edition check concerns the text and appearance of the listed pages. The proof
 
 [论文目录](Manuscripts.md)中的标题进入成果页，可以查看原题、署名、论文和核验边界。每篇论文的文件清单都写在 [manuscripts.json](manuscripts.json)。`entry` 是编译入口，`after` 是书签或页眉处理步骤。两份 A000009 阅读版同时保留原 TeX 文件。
 
-在根目录运行 `python tools/papers.py 成果目录名`，程序在临时目录排版，逐页比较文本和渲染。带 `--all` 的命令处理全部 79 份，其中 78 份可重建，共 1,027 页。Pollock 的 15 页只核对存档。复建结果与数学证明、Lean 核验、外部登记分别记录。
+在根目录运行 `python tools/papers.py 成果目录名`，程序在临时目录排版，逐页比较文本和渲染。带 `--all` 的命令处理全部 81 份，其中 80 份可重建，共 1,036 页。Pollock 的 15 页只核对存档。复建结果与数学证明、Lean 核验、外部登记分别记录。

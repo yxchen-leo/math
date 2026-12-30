@@ -4,7 +4,7 @@
 
 [成果总表](CONTENTS.md)　·　[专题导读](topics/README.md)　·　[论文与源文件](docs/Manuscripts.md)　·　[研究笔记](docs/Research.md)　·　[Lean 证明](lean/CATALOGUE.md)　·　[English](README.md)
 
-本库以 **64 个专题**组织 **177 条成果记录**，包括 **79 篇论文**和 **803 篇研究笔记**。同一问题可以有早期稿、完整证明、加强结果和后续更正。每条记录都区分题面、已得结论、尚缺的步骤和已核验的范围。条目数不代表解决了同样多的开放问题。
+本库以 **65 个专题**组织 **179 条成果记录**，包括 **81 篇论文**和 **803 篇研究笔记**。同一问题可以有早期稿、完整证明、加强结果和后续更正。每条记录都区分题面、已得结论、尚缺的步骤和已核验的范围。条目数不代表解决了同样多的开放问题。
 
 ## 选一个问题开始
 
@@ -37,7 +37,7 @@ python tools/explore.py
 
 ## 核验与复用
 
-中央工程固定 Lean 4.35.0，汇集 14 组证明和 31 个公共模块。4,793 条声明映射中包含 459 个独立对照目标。可单独导入[公共库](lean/Math/Library/README.md)、[论文结果](lean/CATALOGUE.md)和[分步证明](lean/Math/Progress/README.md)。早期独立源码包保持原有版本，另行说明依赖。
+中央工程固定 Lean 4.35.0，汇集 15 组证明和 31 个公共模块。4,806 条声明映射中包含 464 个独立对照目标。可单独导入[公共库](lean/Math/Library/README.md)、[论文结果](lean/CATALOGUE.md)和[分步证明](lean/Math/Progress/README.md)。早期独立源码包保持原有版本，另行说明依赖。
 
 ```lean
 import Math.Analysis.PlanarCosineSums.Main

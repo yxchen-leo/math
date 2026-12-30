@@ -1,31 +1,50 @@
-\documentclass[11pt]{amsart}
-\usepackage{tikz}
-\usepackage{amssymb,microtype,xcolor}
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[letterpaper,textwidth=6.04in,top=1.04in,bottom=1.04in,
+            includeheadfoot,footskip=21pt,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor,pict2e}
 \definecolor{sea}{RGB}{3,99,104}
 \definecolor{ink}{RGB}{27,49,74}
 \definecolor{rust}{RGB}{167,68,27}
-\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\definecolor{links}{RGB}{15,64,105}
+\usepackage[unicode,colorlinks=true,linkcolor=links,citecolor=links,urlcolor=links]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\renewcommand{\Small}{\small}
+\renewcommand{\scriptsize}{\small}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\bibliofont}{\small\raggedright}
+\AddToHook{env/thebibliography/before}{\filbreak}
+\AddToHook{cmd/@setkeywords/before}{\raggedright}
 \newcommand{\org}{\par\noindent\textbf{Organization.} }
 \newcommand{\conv}{\par\noindent\textbf{Conventions and notation.} }
 \author{Chen Yanxi}
-\date{December 2026}
+\date{December 31, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved for this edition}
+\hypersetup{pdfauthor={Chen Yanxi},pdftitle={Nontermination of a clique colouring algorithm on rook graphs},
+  pdfsubject={The running time of the JMRS recolouring procedure},
+  pdfkeywords={clique colouring, rook graph, randomized algorithm}}
 \newcommand{\fix}{\mathrm{FIX}}
 \newcommand{\blank}{\bot}
 \title[Recolouring on rook graphs]{Nontermination of a clique colouring algorithm on rook graphs}
-\subjclass[2020]{05C15, 05C85}
+\subjclass[2020]{Primary 05C15. Secondary 05C85}
 \keywords{Clique colouring, rook graph, randomized algorithm}
 \begin{document}
 \begin{abstract}
 We give a counterexample to the running time estimate in Lemma~8
 of Joret, Micek, Reed and Smid on clique colouring. For the square
 rook graph with $r\ge649$ rows, at their parameter $\varepsilon=1/2$,
-the first recursive call from the all-blank state never returns.
+the first root call from the all-blank state never returns.
 This holds for every legal sequence of random choices.
 After every finite sequence of recolourings, at least $(r-q)^2$
 blank cells still have flaws, where $q$ is the number of available
@@ -111,43 +130,52 @@ For the quantitative estimate we need the following stronger property.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.42cm,y=0.42cm]
-\foreach \dx in {0,10,20}{
-  \begin{scope}[shift={(\dx,0)}]
-  \ifnum\dx=0
-    \fill[sea!18] (0,2) rectangle (5,3);
-    \fill[sea!18] (2,0) rectangle (3,5);
-    \fill[white] (2,2) rectangle (3,3);
-  \fi
-  \foreach \k in {0,...,5}{
-    \draw[ink!55,thin] (\k,0) -- (\k,5);
-    \draw[ink!55,thin] (0,\k) -- (5,\k);}
-  \ifnum\dx=0
-    \node[ink] at (2.5,2.5) {$v$};
-    \foreach \k in {0.5,1.5,3.5,4.5}{
-       \fill[sea] (2.5,\k) circle (0.095);
-       \fill[sea] (\k,2.5) circle (0.095);}
-    \node[ink,font=\footnotesize] at (2.5,-0.9) {Open neighbourhood};
-  \fi
-  \ifnum\dx=10
-    \draw[rust,line width=1pt] (0.5,3.5) -- (3.5,3.5) -- (3.5,0.5);
-    \foreach \u/\v in {0.5/3.5,3.5/3.5,3.5/0.5}{
-       \fill[rust] (\u,\v) circle (0.19);}
-    \node[ink,font=\footnotesize] at (2.5,-0.9) {Forbidden corner};
-  \fi
-  \ifnum\dx=20
-    \foreach \u in {0,...,4}
-      \foreach \v in {0,...,4}{
-        \ifnum\u=\v
-          \fill[sea] (\u+0.5,\v+0.5) circle (0.19);
-        \else
-          \fill[rust] (\u+0.37,\v+0.37) rectangle (\u+0.63,\v+0.63);
-        \fi}
-    \node[ink,font=\footnotesize] at (2.5,-0.9) {A clique colouring};
-  \fi
-  \end{scope}
-}
-\end{tikzpicture}
+{\setlength{\unitlength}{1pt}
+\newcommand{\rookgrid}{%
+  \begingroup\color{ink!65}\linethickness{0.35pt}%
+  \multiput(0,0)(14,0){6}{\line(0,1){70}}%
+  \multiput(0,0)(0,14){6}{\line(1,0){70}}%
+  \endgroup}
+\begin{picture}(378,91)
+\put(24,20){\begin{picture}(70,70)
+  \put(0,28){\color{sea!14}\rule{70pt}{14pt}}
+  \put(28,0){\color{sea!14}\rule{14pt}{70pt}}
+  \put(28,28){\color{white}\rule{14pt}{14pt}}
+  \rookgrid
+  \put(35,35){\makebox(0,0){$v$}}
+  \color{sea}
+  \multiput(7,35)(14,0){2}{\circle*{3}}
+  \multiput(49,35)(14,0){2}{\circle*{3}}
+  \multiput(35,7)(0,14){2}{\circle*{3}}
+  \multiput(35,49)(0,14){2}{\circle*{3}}
+\end{picture}}
+\put(154,20){\begin{picture}(70,70)
+  \rookgrid
+  \color{rust}\linethickness{1pt}
+  \put(7,49){\line(1,0){42}}
+  \put(49,7){\line(0,1){42}}
+  \put(7,49){\circle*{5}}
+  \put(49,49){\circle*{5}}
+  \put(49,7){\circle*{5}}
+\end{picture}}
+\put(284,20){\begin{picture}(70,70)
+  \rookgrid
+  \color{sea}
+  \multiput(7,7)(14,14){5}{\circle*{5}}
+  \color{rust}
+  \multiput(19,5)(14,0){4}{\rule{4pt}{4pt}}
+  \multiput(5,19)(14,0){1}{\rule{4pt}{4pt}}
+  \multiput(33,19)(14,0){3}{\rule{4pt}{4pt}}
+  \multiput(5,33)(14,0){2}{\rule{4pt}{4pt}}
+  \multiput(47,33)(14,0){2}{\rule{4pt}{4pt}}
+  \multiput(5,47)(14,0){3}{\rule{4pt}{4pt}}
+  \multiput(61,47)(14,0){1}{\rule{4pt}{4pt}}
+  \multiput(5,61)(14,0){4}{\rule{4pt}{4pt}}
+\end{picture}}
+\put(59,6){\makebox(0,0){\small Open neighbourhood}}
+\put(189,6){\makebox(0,0){\small Forbidden corner}}
+\put(319,6){\makebox(0,0){\small A clique colouring}}
+\end{picture}}
 \caption{A step at $v$, a monochromatic corner and a clique colouring.}
 \label{fig:rook}
 \end{figure}
@@ -260,9 +288,11 @@ is $1>\Delta^{-n/2}$.
 \end{proof}
 
 \section*{Formalization and acknowledgements}
-The accompanying Lean development proves the rectangle bound and
-nontermination and computes the probability of each finite tail
-event for the recursive procedure. OpenAI Codex
+The \href{https://github.com/yxchen-leo/math/blob/b41d4828d270145548c4a2f0a432f34def424bac/preprints/rook-recolouring/sources.md}{accompanying Lean development}
+proves the rectangle bound and rules out a finite return for every
+legal sequence of choices. For each policy that chooses the next
+flaw from the current position, it also evaluates the probability
+of reaching any given finite step threshold. OpenAI Codex
 (\texttt{gpt-6.3-astra}, reasoning efforts \texttt{persistent} and
 \texttt{max}) contributed substantially to the construction, proofs,
 formalization and writing.

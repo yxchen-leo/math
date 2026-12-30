@@ -17,7 +17,7 @@ On the r by r rook graph for every r ≥ 649, the first call of JMRS Algorithm 1
 
 Related results · [Clique transversals and free sets](../erdos-610-clique-transversals/README.md)
 
-Paper SHA-256 · `5d672f3e8f2b0c57f19944f3d98b827b6c0350b349415932ffad1f6d440b8174`
+Paper SHA-256 · `b7e8a2a46e16c87de196002e619ca6915eae0f8ad6de85a63eb9e11f3e7b9670`
 
 [File inventory](materials.json)
 

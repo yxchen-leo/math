@@ -17,7 +17,7 @@ For every positive integer q, every graph on n ≥ 2^(256 q^4) vertices has a tr
 
 Related results · [Recolouring on rook graphs](../rook-recolouring/README.md)
 
-Paper SHA-256 · `1594950a9e878b6b47e75110125b5464c2769c62568e8fa5abb31c2c42a454b0`
+Paper SHA-256 · `c5d3f87730db2d732f640ea5663d5c7868316c6a27ee0557c6fe2ca2639be4f8`
 
 ## Lean in this collection
 
