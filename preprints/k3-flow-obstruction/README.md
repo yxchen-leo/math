@@ -8,7 +8,8 @@ The suspension of an involution of a topological K3 surface admits a smooth tota
 
 ## Verification
 
-[FlowReturn.lean](FlowReturn.lean) verifies the derivative of a moving integral, the displacement cocycle formula and the metric separation lemma in Lean 4.33.1 and 4.35.0. See [the local check record](materials.json) for the source digest, versions and axioms. The construction, smoothing and gauge theory are written arguments.
+[Lean proof guide](notes/02.md) · [PhaseObstruction.lean](PhaseObstruction.lean) · [FlowReturn.lean](FlowReturn.lean) · [Verification record](materials.json)
 
-完整书面反例。题目的否定答案已有 @bravehon8690 的早期记录。本稿另用可光滑化截面上的单值变换，并加强为单个时刻的分离。Lean 只核验积分公式和度量推论。
+The written counterexample uses published topology theorems. The first Lean file proves the single-time implication and compares all possible smooth return maps up to homotopy. Its last theorem is conditional on a smooth structure, a bundle principle and an obstruction to smooth realization. The second file verifies three auxiliary formulas in the integral proof.
 
+完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验悬挂流、单时刻分离的条件定理、纤维同伦等价和返回映射比较。具体四维流形的构造、五维悬挂的光滑结构、光滑纤维丛原理和规范理论障碍仍由书面论证提供。

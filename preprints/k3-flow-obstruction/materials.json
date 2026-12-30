@@ -2,7 +2,9 @@
   "problem": "mo-239470",
   "files": [
     "notes/01.md",
-    "FlowReturn.lean"
+    "FlowReturn.lean",
+    "notes/02.md",
+    "PhaseObstruction.lean"
   ],
   "lean": {
     "file": "FlowReturn.lean",
@@ -29,6 +31,356 @@
       ]
     },
     "scope": "Two analytic steps and one metric lemma only. The main counterexample is proved in writing."
+  },
+  "phase": {
+    "file": "PhaseObstruction.lean",
+    "sha256": "450c90f2e751ffa74197c0bfdc5fa299c7eed78407e2d99b4b317737223d0f34",
+    "versions": [
+      "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    ],
+    "axioms": {
+      "PhaseObstruction.time_deriv_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.has_time_deriv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.positive_mesh": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.shifted_increment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.positive_correction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.phase_separation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.local_weights": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.smooth_increment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.near_orbit_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.change_phase": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.separation_of_motion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.coe_liftShort": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.liftShort_norm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.liftShort_coe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.circle_separation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.refutes_approximation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.continuous_twist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.half_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.twice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.proj_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.onto": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.quotient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.open_projection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.hausdorff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.metrizable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.advance_proj": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.phase_proj": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.phase_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.continuous_advance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.phase_translate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.periodic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.return_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.nonzero_mesh": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.mesh_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.telescope_circle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.small_times": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.smooth_development": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.lift_germ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.development_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.corrected_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.phase_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.phase_return_at": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.away_from_time_maps": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.isolated_half_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.singular_scalar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.singular_along": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_continuousAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.NoSubmersion.critical": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.refutation_of_noSubmersion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.liftShort_continuousAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.homotopy_lift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.continuous_transfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.inverse_homotopy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.monodromy_homotopy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.change_of_homotopy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.related": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Related.conjugate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.half_nonzero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.twice_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.section_bijective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.section_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.monodromy_related": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.no_submersion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.separation_from_all_times": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.refutation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "scope": "Conditional reduction. The concrete topology, smoothing, bundle theorem and gauge theory are outside the formalization."
   }
 }
-
