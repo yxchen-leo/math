@@ -1470,6 +1470,32 @@ import Math.Library.LinearAlgebra.BinaryPowers
 | [`BinaryPowers.existsUnique`](../../../lean/Math/Library/LinearAlgebra/BinaryPowers.lean#L73) | theorem | 特征零时给定系数向量的唯一展开 |
 | [`BinaryPowers.expand`](../../../lean/Math/Library/LinearAlgebra/BinaryPowers.lean#L84) | theorem | 特征零时对所有取值同时成立的幂和展开 |
 
+## 张量幂和的内积与逼近误差
+
+把任意阶张量内积化为交叉 Gram 矩阵的逐项幂和。在收缩条件下由二阶最优性推出正交归一性，再用严格列范数界定量改进高阶误差。
+
+```lean
+import Math.Library.LinearAlgebra.SymmetricPowerSums
+```
+
+[源码](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`SymmetricPowerSums.tensorSum`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L26) | def | 各列的 h 阶张量幂之和 |
+| [`SymmetricPowerSums.frobDist`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L30) | def | 两个张量幂和之间的 Frobenius 距离 |
+| [`SymmetricPowerSums.IsMinimizer`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L35) | def | 在同列数的满列秩矩阵中达到最小距离 |
+| [`SymmetricPowerSums.A`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L43) | abbrev | 实矩阵的有限指标记号 |
+| [`SymmetricPowerSums.overlap`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L46) | def | 用交叉 Gram 矩阵计算的张量内积 |
+| [`SymmetricPowerSums.Frame`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L50) | def | 列向量构成正交归一组 |
+| [`SymmetricPowerSums.dot`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L53) | lemma | 张量坐标求和等于交叉 Gram 矩阵逐项幂的总和 |
+| [`SymmetricPowerSums.frame_norm`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L63) | lemma | 正阶下正交归一组的张量平方范数等于列数 |
+| [`SymmetricPowerSums.energy`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L67) | lemma | Frobenius 平方距离的三项展开 |
+| [`SymmetricPowerSums.scale`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L73) | lemma | 按同一系数缩放全部列时的内积与平方范数 |
+| [`SymmetricPowerSums.frame_rank`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L78) | theorem | 正交归一组给出满列秩矩阵 |
+| [`SymmetricPowerSums.quadratic`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L82) | lemma | 收缩达到上界时的二阶最优性，以及所有最优解的正交归一性 |
+| [`SymmetricPowerSums.improve`](../../../lean/Math/Library/LinearAlgebra/SymmetricPowerSums.lean#L108) | theorem | 严格列范数界下高阶平方误差的定量改进 |
+
 ## 有限系数列的进位与借位检验
 
 用 2^(b+1) 进制与每位的最高标志位比较两个自然数系数族。下标可以稀疏，只要位置不冲突且两边系数的总和均小于 2^b。

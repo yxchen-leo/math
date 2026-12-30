@@ -109,6 +109,15 @@
       "relationship": "formalizes"
     },
     {
+      "title": "One centering projection separates quadratic and higher tensor approximation",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "../preprints/symmetric-tensor-approximation/notes/01.md",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
       "title": "A trace inequality for positive matrices and a commutator remainder",
       "authors": [
         "Chen Yanxi"
@@ -2082,6 +2091,16 @@
         "declaration": "Margin.Cross.evaluation_of_double",
         "file": "Math/LinearAlgebra/ConstantMargins/CrossEquality.lean",
         "comparator_config": "ComparatorChallenges/ConstantMargins.json"
+      },
+      {
+        "declaration": "SymmetricTensorClaim.uniform",
+        "file": "Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean",
+        "comparator_config": "ComparatorChallenges/SymmetricTensorApproximation.json"
+      },
+      {
+        "declaration": "SymmetricTensorClaim.counterexample",
+        "file": "Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean",
+        "comparator_config": "ComparatorChallenges/SymmetricTensorApproximation.json"
       },
       {
         "declaration": "TraceTiltingClaim.log_gap",

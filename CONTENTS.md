@@ -3,7 +3,7 @@
 
 [Papers](docs/Manuscripts.md) · [Notes](docs/Research.md) · [Topics](topics/README.md) · [Public contributions](docs/Contributions.md) · [Proof scope](docs/Verification.md)
 
-64 topics · 177 records · 14 integrated proof developments · 459 comparison targets · 2 intermediate modules
+65 topics · 178 records · 15 integrated proof developments · 461 comparison targets · 2 intermediate modules
 
 [公共 Lean 库](lean/Math/Library/README.md) · [论文定理](lean/CATALOGUE.md) · [阶段性成果](lean/Math/Progress/README.md) · [组织方式](docs/Structure.md)
 
@@ -77,6 +77,7 @@ Each topic records the conclusions and their assumptions. Follow the proof links
 | [有限极大码的交换等价](topics/word-codes/README.md) | Schützenberger’s commutative equivalence conjecture | 1 |
 | [Young 图、维数与标准基](topics/young-diagrams/README.md) | arXiv 2311.15199 §3 · arXiv 2006.10183 · MO 444983 · MO 86067 | 4 |
 | [算术张量几何与树谱](topics/arithmetic-tensor-geometry/README.md) | Tree spectra and arithmetic height · Arithmetic tensor geometry · worked examples | 2 |
+| [Symmetric tensor approximation](topics/symmetric-tensor-approximation/README.md) | MO 256897-C2 | 1 |
 
 ## Results by subject
 
@@ -184,6 +185,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | LinearAlgebra | [Small integral tangent generators for three-way tensors](preprints/friedland-small-coordinates/README.md) · [Read](preprints/friedland-small-coordinates/notes/01.md) | Friedland 5.1 | Restricted scope | — |
 | LinearAlgebra | [Rational zero blocks in logarithm matrices](preprints/logarithm-matrix-structural-rank/README.md) · [Read](preprints/logarithm-matrix-structural-rank/notes/01.md) | arXiv 2408.08178 · Conjectures 1.1 and 1.2 | Conditional | — |
 | LinearAlgebra | [Sharp trace inequality · early note](preprints/positive-trace-early-note/README.md) · [PDF](preprints/positive-trace-early-note/paper.pdf) | MO 431996 | Result as stated | — |
+| LinearAlgebra | [Symmetric tensor approximation](preprints/symmetric-tensor-approximation/README.md) · [Read](preprints/symmetric-tensor-approximation/notes/01.md) | MO 256897-C2 | Result as stated | [2 targets](lean/docs/symmetric-tensor-approximation.md) |
 | LinearAlgebra | [A trace inequality and its remainder](preprints/trace-tilting-inequality/README.md) · [PDF](preprints/trace-tilting-inequality/paper.pdf) | MO 431996 | Result as stated | [28 targets](lean/docs/trace-inequalities.md) |
 | LinearAlgebra | [Four-copy spectra and height bounds on trivalent trees](preprints/tree-spectra-and-heights/README.md) · [Read](preprints/tree-spectra-and-heights/notes/01.md) | Tree spectra and arithmetic height | Restricted scope | — |
 | LinearAlgebra | [Equal flattening ranks and two errors in tensor conversion](preprints/two-errors-in-tensor-conversion/README.md) · [Read](preprints/two-errors-in-tensor-conversion/notes/01.md) | Arithmetic tensor geometry · worked examples | Restricted scope | — |

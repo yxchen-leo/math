@@ -1,0 +1,17 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "One centering projection separates quadratic and higher tensor approximation",
+      "bytes": 4599,
+      "sha256": "7b8a1134d5ab6aad9ba6f284de733b0c31303f7f0a3a50c5bd28fe39818a132f"
+    },
+    {
+      "file": "02.md",
+      "title": "同一个投影怎样同时排除所有高阶最优解",
+      "bytes": 3141,
+      "sha256": "ea4f122f7ea249c95ccfeb3e354832a31e9bd752043a2e0fbb1c2a61fd8442ce"
+    }
+  ],
+  "index": "cc85305659acf961dd3530b1673116a13b5db11d198fec116768c21669b0d9ce"
+}

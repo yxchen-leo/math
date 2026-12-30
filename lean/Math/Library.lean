@@ -27,6 +27,7 @@ public import Math.Library.Combinatorics.TreeParity
 public import Math.Library.Combinatorics.TripleDeficit
 public import Math.Library.Geometry.PocketFrame
 public import Math.Library.LinearAlgebra.BinaryPowers
+public import Math.Library.LinearAlgebra.SymmetricPowerSums
 public import Math.Library.NumberTheory.RadixComparison
 public import Math.Library.NumberTheory.SignedDigits
 public import Math.Library.NumberTheory.SternPressure

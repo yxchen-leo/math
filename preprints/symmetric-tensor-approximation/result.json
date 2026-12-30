@@ -1,0 +1,41 @@
+{
+  "slug": "symmetric-tensor-approximation",
+  "title": "One centering projection separates quadratic and higher tensor approximation",
+  "short_title": "Symmetric tensor approximation",
+  "area": "LinearAlgebra",
+  "authors": [
+    "Chen Yanxi"
+  ],
+  "status": "research",
+  "kind": "Quantitative counterexample",
+  "scope": "full",
+  "summary": "For each 1 < k < n a single full-column-rank matrix works for all 1 ≤ l < k. Every order-two minimizer is an orthonormal frame. At every integer order h > 2 one can lower its squared Frobenius error by at least l/(4n²) while retaining rank l.",
+  "summary_zh": "固定 1 < k < n，取一个满列秩矩阵，同时覆盖全部 1 ≤ ℓ < k。每个二阶最优解都是正交归一组。对任意整数 h > 2，可在保持秩 ℓ 的条件下将其 h 阶平方误差至少降低 ℓ/(4n²)。",
+  "coverage": "原题已有首解。普通 PR #413205 给出另一种更短的完整证明。库内另证同一矩阵适用于所有目标秩，并给出高阶平方误差的显式改进量。仅讨论实矩阵及正整数目标秩。",
+  "references": {
+    "problem": "MO 256897-C2",
+    "pull_requests": [
+      413205
+    ],
+    "left_to_solve": "https://lefttosolve.com/p/mo-256897-c2",
+    "branches": [
+      {
+        "repository": "yxchen-leo/open-math-agents",
+        "revision": "5ef9bb2a8aadf86c82e0f1bf175ed48da00490f0",
+        "branch": "oma/mo-256897-c2"
+      }
+    ]
+  },
+  "source": {
+    "local_paper": "preprints/symmetric-tensor-approximation/notes/01.md",
+    "materials": "preprints/symmetric-tensor-approximation/materials.json"
+  },
+  "library": [
+    "Math.Library.LinearAlgebra.SymmetricPowerSums"
+  ],
+  "lean": {
+    "project": "lean",
+    "config": "lean/ComparatorChallenges/SymmetricTensorApproximation.json",
+    "metadata": "lean/Palomar/SymmetricTensorApproximation/formalization.yaml"
+  }
+}

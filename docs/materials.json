@@ -994,5 +994,11 @@
     "lean": 1,
     "computation": 2,
     "sha256": "efec9a28453414c2576c07cb727b7e2ff7c48c25b6d3ddc356755665c695a3eb"
+  },
+  "symmetric-tensor-approximation": {
+    "notes": 2,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "082a26fbeee24facfb28620a5b50c016d4f3778a2d43e5a9e876e9ce130759c1"
   }
 }

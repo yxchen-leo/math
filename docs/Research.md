@@ -132,6 +132,7 @@
 | [Small integral tangent generators for three-way tensors](../preprints/friedland-small-coordinates/README.md) | Friedland 5.1 | Restricted scope | [1 篇](../preprints/friedland-small-coordinates/notes.md) |
 | [Rational zero blocks in logarithm matrices](../preprints/logarithm-matrix-structural-rank/README.md) | arXiv 2408.08178 · Conjectures 1.1 and 1.2 | Conditional | [3 篇](../preprints/logarithm-matrix-structural-rank/notes.md) |
 | [Sharp trace inequality · early note](../preprints/positive-trace-early-note/README.md) | MO 431996 | Result as stated | [3 篇](../preprints/positive-trace-early-note/notes.md) |
+| [Symmetric tensor approximation](../preprints/symmetric-tensor-approximation/README.md) | MO 256897-C2 | Result as stated | [2 篇](../preprints/symmetric-tensor-approximation/notes.md) |
 | [Four-copy spectra and height bounds on trivalent trees](../preprints/tree-spectra-and-heights/README.md) | Tree spectra and arithmetic height | Restricted scope | [29 篇](../preprints/tree-spectra-and-heights/notes.md) |
 | [Equal flattening ranks and two errors in tensor conversion](../preprints/two-errors-in-tensor-conversion/README.md) | Arithmetic tensor geometry · worked examples | Restricted scope | [8 篇](../preprints/two-errors-in-tensor-conversion/notes.md) |
 | [Matrix compression with output size two](../preprints/two-output-matrix-compression/README.md) | MO 486106 | Result as stated | [1 篇](../preprints/two-output-matrix-compression/notes.md) |

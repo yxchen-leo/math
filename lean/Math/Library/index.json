@@ -1275,6 +1275,25 @@
       "BinaryPowers.expand": "特征零时对所有取值同时成立的幂和展开"
     }
   },
+  "Math.Library.LinearAlgebra.SymmetricPowerSums": {
+    "title": "张量幂和的内积与逼近误差",
+    "summary": "把任意阶张量内积化为交叉 Gram 矩阵的逐项幂和。在收缩条件下由二阶最优性推出正交归一性，再用严格列范数界定量改进高阶误差。",
+    "declarations": {
+      "SymmetricPowerSums.tensorSum": "各列的 h 阶张量幂之和",
+      "SymmetricPowerSums.frobDist": "两个张量幂和之间的 Frobenius 距离",
+      "SymmetricPowerSums.IsMinimizer": "在同列数的满列秩矩阵中达到最小距离",
+      "SymmetricPowerSums.A": "实矩阵的有限指标记号",
+      "SymmetricPowerSums.overlap": "用交叉 Gram 矩阵计算的张量内积",
+      "SymmetricPowerSums.Frame": "列向量构成正交归一组",
+      "SymmetricPowerSums.dot": "张量坐标求和等于交叉 Gram 矩阵逐项幂的总和",
+      "SymmetricPowerSums.frame_norm": "正阶下正交归一组的张量平方范数等于列数",
+      "SymmetricPowerSums.energy": "Frobenius 平方距离的三项展开",
+      "SymmetricPowerSums.scale": "按同一系数缩放全部列时的内积与平方范数",
+      "SymmetricPowerSums.frame_rank": "正交归一组给出满列秩矩阵",
+      "SymmetricPowerSums.quadratic": "收缩达到上界时的二阶最优性，以及所有最优解的正交归一性",
+      "SymmetricPowerSums.improve": "严格列范数界下高阶平方误差的定量改进"
+    }
+  },
   "Math.Library.NumberTheory.RadixComparison": {
     "title": "有限系数列的进位与借位检验",
     "summary": "用 2^(b+1) 进制与每位的最高标志位比较两个自然数系数族。下标可以稀疏，只要位置不冲突且两边系数的总和均小于 2^b。",

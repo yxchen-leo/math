@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.SymmetricTensorApproximation",
+  "solution_module": "Math.LinearAlgebra.SymmetricTensorApproximation.Main",
+  "theorem_names": [
+    "SymmetricTensorClaim.uniform",
+    "SymmetricTensorClaim.counterexample"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

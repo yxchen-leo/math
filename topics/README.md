@@ -386,3 +386,9 @@ Laurent 环上的二元型如何用于四维流形的分类与浸入？
 展平秩相同的张量有何区别？边秩至多二的三价树上，四份投影如何给出谱值并控制特化损失？
 
 [Four-copy spectra and height bounds on trivalent trees](../preprints/tree-spectra-and-heights/README.md) · [Equal flattening ranks and two errors in tensor conversion](../preprints/two-errors-in-tensor-conversion/README.md)
+
+## [Symmetric tensor approximation](symmetric-tensor-approximation/README.md)
+
+
+
+[Symmetric tensor approximation](../preprints/symmetric-tensor-approximation/README.md)

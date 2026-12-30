@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: One centering projection separates quadratic and higher tensor approximation
+  description: A single matrix and an explicit improvement margin for all smaller target ranks and all higher integer orders.
+  authors: [Chen Yanxi]
+  license: Apache-2.0
+  responsible_maintainers: [Chen Yanxi]
+sources:
+- title: One centering projection separates quadratic and higher tensor approximation
+  authors: [Chen Yanxi]
+  id: ../../../preprints/symmetric-tensor-approximation/notes/01.md
+  type: paper
+  relationship: formalizes
+  location: Sections 1 to 4
+- title: Doubt on the best low rank approximation of a symmetric tensor
+  id: https://mathoverflow.net/questions/256897
+  authors: [Ulderique Demoitre]
+  type: web discussion
+  relationship: adapts
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/blob/82fe047b11eeaa71bcddf2bf1b203f11097d865b/statements/mo-256897-c2.lean
+  relationship: adapts
+  note: Corrected statement by @yhay81, including the conventions for tensor sums and minimizers.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/413205
+  relationship: builds-on
+  note: One-file shortening proof for the corrected problem. The library version isolates an estimate and strengthens the quantifiers.
+classification:
+  arxiv: [math.NA, math.RA]
+  msc2020: [15A69, 41A50]
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models: [gpt-6.3-astra]
+    tool_setup: Lean 4.35.0, pinned Mathlib and Python.
+  notes: OpenAI Codex assisted with the construction, proofs, formalization, checks and writing.
+status:
+  scope: Uniform quantitative separation and the full corrected claim. The challenge is independent of the solution closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: SymmetricTensorClaim.uniform
+    file: lean/Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+  - declaration: SymmetricTensorClaim.counterexample
+    file: lean/Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: Real unweighted tensor power sums with full column rank, as in the corrected statement. The library adds a uniform choice and a quantitative bound. No assertion about optimality of the bound.
+review:
+  status: unchecked
+  notes: No independent editorial review is claimed.
+alignment:
+  challenge: lean/ComparatorChallenges/SymmetricTensorApproximation.lean
+  solution: lean/Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean
+  comparator: lean/ComparatorChallenges/SymmetricTensorApproximation.json
+  statements:
+  - source: Uniform matrix and squared-error improvement
+    lean: SymmetricTensorClaim.uniform
+    module: lean/Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean
+    status: proved
+  - source: Corrected MathOverflow 256897 problem
+    lean: SymmetricTensorClaim.counterexample
+    module: lean/Math/LinearAlgebra/SymmetricTensorApproximation/Main.lean
+    status: proved
+acknowledgements: Ulderique Demoitre asked the question. The corrected statement is by @yhay81. The first solution on Left to Solve predates this alternative proof.
