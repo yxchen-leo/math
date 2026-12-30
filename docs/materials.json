@@ -1000,5 +1000,17 @@
     "lean": 0,
     "computation": 0,
     "sha256": "082a26fbeee24facfb28620a5b50c016d4f3778a2d43e5a9e876e9ce130759c1"
+  },
+  "everywhere-roughness": {
+    "notes": 4,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "75f3d3eb661bcb222404e1d489693784d5aafa4c80e7046cfca183c2686e95d9"
+  },
+  "k3-flow-obstruction": {
+    "notes": 4,
+    "lean": 0,
+    "computation": 0,
+    "sha256": "9955c2ee711e58e86a3fc496f75e1c9babea1b69beebd1bcdb5163e97f343d13"
   }
 }

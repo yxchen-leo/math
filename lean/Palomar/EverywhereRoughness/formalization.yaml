@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Prescribing derivative values and retaining maximal roughness
+  description: A residual theorem, exact interpolation with almost optimal derivative bound and almost isometric complemented linear families.
+  authors: [Chen Yanxi]
+  license: Apache-2.0
+  responsible_maintainers: [Chen Yanxi]
+sources:
+- title: Prescribing the derivative without lowering maximal roughness
+  authors: [Chen Yanxi]
+  id: ../../../preprints/everywhere-roughness/notes/03.md
+  type: paper
+  relationship: formalizes
+  location: Sections 1 through 5
+- title: Everywhere maximal roughness with a continuous derivative
+  authors: [Chen Yanxi]
+  id: ../../../preprints/everywhere-roughness/notes/01.md
+  type: paper
+  relationship: formalizes
+  location: Existence and the residual and simultaneous perturbation theorems
+- title: Roughness of a differentiable function
+  authors: [James Baxter]
+  id: https://mathoverflow.net/questions/350221
+  type: web discussion
+  relationship: adapts
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/blob/5543e595150ead0b0d9d78099ee050f895c9d307/statements/mo-350221.lean
+  relationship: adapts
+  note: Original definitions and formal target by @deepqntm.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/de2e5d38d2bd96a6e72475eb857df43918d6b2b3/proofs/mo-350221.lean
+  relationship: builds-on
+  note: Substantial parts of the first-crossing criterion and finite construction are due to @jaykobdetar. Adapted under Apache-2.0.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/413957
+  relationship: builds-on
+  note: The residual construction for a prescribed family of derivative perturbations. The interpolation and projection results are subsequent additions.
+classification:
+  arxiv: [math.CA, math.FA]
+  msc2020: [26A24, 46B20, 54E52]
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models: [gpt-6.3-astra]
+    tool_setup: Lean 4.35.0, pinned Mathlib and Python.
+  notes: OpenAI Codex assisted with construction, formalization, checks and writing.
+status:
+  scope: The original target, a residual theorem and simultaneous interpolation and projection results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+  - declaration: Rough.problem_350221
+    file: lean/Math/Analysis/EverywhereRoughness/Generic.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+  - declaration: Rough.segment_sigmaCompact
+    file: lean/Math/Analysis/EverywhereRoughness/Generic.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+  - declaration: Rough.Interpolate.samples_iff
+    file: lean/Math/Analysis/EverywhereRoughness/Main.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+  - declaration: Rough.Interpolate.complemented_samples
+    file: lean/Math/Analysis/EverywhereRoughness/Main.lean
+    sorry_count: 0
+    axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: Real functions on the line, tested at interior points of the segment. The formal construction uses multiscale dips. The first written note uses a different finite wave. No attainment of the derivative norm infimum is claimed.
+review:
+  status: unchecked
+  notes: No independent editorial acceptance of the interpolation theorem is claimed.
+alignment:
+  challenge: lean/ComparatorChallenges/EverywhereRoughness.lean
+  solution: lean/Math/Analysis/EverywhereRoughness/Main.lean
+  comparator: lean/ComparatorChallenges/EverywhereRoughness.json
+  statements:
+  - source: Original differentiable existence question
+    lean: Rough.problem_350221
+    module: lean/Math/Analysis/EverywhereRoughness/Generic.lean
+    status: proved
+  - source: Residuality for simultaneous compact-family perturbations
+    lean: Rough.segment_sigmaCompact
+    module: lean/Math/Analysis/EverywhereRoughness/Generic.lean
+    status: proved
+  - source: Exact derivative interpolation with an arbitrary positive slack
+    lean: Rough.Interpolate.samples_iff
+    module: lean/Math/Analysis/EverywhereRoughness/Main.lean
+    status: proved
+  - source: A complemented copy of c₀ with uniform projection and sample bounds
+    lean: Rough.Interpolate.complemented_samples
+    module: lean/Math/Analysis/EverywhereRoughness/Main.lean
+    status: proved
+acknowledgements: Question by James Baxter, statement by @deepqntm and prior existence proof by @jaykobdetar. The latter proof supplies many lemmas of the finite construction.

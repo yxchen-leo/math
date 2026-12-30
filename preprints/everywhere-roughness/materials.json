@@ -1,0 +1,29 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "Everywhere maximal roughness with a continuous derivative",
+      "bytes": 21984,
+      "sha256": "814d93df26fb1d8757debcc53a73d95d85f03d2c2b120690c687045232c0be55"
+    },
+    {
+      "file": "02.md",
+      "title": "处处达到最大粗糙度，并允许同时扰动",
+      "bytes": 4766,
+      "sha256": "c62f72471f6c9a3ab8a94873008b71aea470f866a7d67b8f522fef2e4dabc92d"
+    },
+    {
+      "file": "03.md",
+      "title": "Prescribing the derivative without lowering maximal roughness",
+      "bytes": 9832,
+      "sha256": "a4ae80340a93217c1af1caf0d42dbb181b0759d26879b7bb1938c0db8adca022"
+    },
+    {
+      "file": "04.md",
+      "title": "指定一列导数值，同时保持处处最大粗糙度",
+      "bytes": 7189,
+      "sha256": "97bb68d2cf7e11e2059e5df9f46f6b9b93471fd2058a82763c48c177ddd11daf"
+    }
+  ],
+  "index": "238b8a2c39c17b216c72543f079488f62e0ecd086ec68c85ff56c6084684a5c8"
+}

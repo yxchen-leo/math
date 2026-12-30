@@ -387,6 +387,18 @@ Laurent 环上的二元型如何用于四维流形的分类与浸入？
 
 [Four-copy spectra and height bounds on trivalent trees](../preprints/tree-spectra-and-heights/README.md) · [Equal flattening ranks and two errors in tensor conversion](../preprints/two-errors-in-tensor-conversion/README.md)
 
+## [最大粗糙度与导数插值](roughness-and-interpolation/README.md)
+
+给定趋向左端点的一列导数值，还能在每个内点达到最大粗糙度吗？
+
+[Maximal roughness with prescribed samples](../preprints/everywhere-roughness/README.md)
+
+## [连续流的光滑逼近与截面](circle-return-and-smoothing/README.md)
+
+一个时刻的逼近为什么会强迫四维截面具有特定返回映射？
+
+[A single-time obstruction for flows](../preprints/k3-flow-obstruction/README.md)
+
 ## [Symmetric tensor approximation](symmetric-tensor-approximation/README.md)
 
 

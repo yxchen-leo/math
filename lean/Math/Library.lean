@@ -6,6 +6,7 @@ public import Math.Library.Algebra.SignedPolynomial
 public import Math.Library.Algebra.WordPolynomial
 public import Math.Library.Algebra.WordSeries
 public import Math.Library.Analysis.CentralBinomial
+public import Math.Library.Analysis.DyadicSampling
 public import Math.Library.Analysis.MomentSeparation
 public import Math.Library.Analysis.PowerBrackets
 public import Math.Library.Analysis.RectMean
@@ -32,5 +33,6 @@ public import Math.Library.NumberTheory.RadixComparison
 public import Math.Library.NumberTheory.SignedDigits
 public import Math.Library.NumberTheory.SternPressure
 public import Math.Library.NumberTheory.SternTree
+public import Math.Library.Topology.CubicalDegreeTwo
 
 /-! Reusable results with no dependency on a paper or a challenge. -/

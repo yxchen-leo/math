@@ -28,6 +28,15 @@
       "relationship": "formalizes"
     },
     {
+      "title": "Prescribing derivative values and retaining maximal roughness",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "../preprints/everywhere-roughness/notes/03.md",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
       "title": "The optimal infimum of a planar cosine sum",
       "authors": [
         "Chen Yanxi"
@@ -361,6 +370,26 @@
         "declaration": "MO94143.Dyadic.Correction.binomial_model",
         "file": "Math/Analysis/DyadicSeries/DyLaws.lean",
         "comparator_config": "ComparatorChallenges/DyadicSeries.json"
+      },
+      {
+        "declaration": "Rough.problem_350221",
+        "file": "Math/Analysis/EverywhereRoughness/Generic.lean",
+        "comparator_config": "ComparatorChallenges/EverywhereRoughness.json"
+      },
+      {
+        "declaration": "Rough.segment_sigmaCompact",
+        "file": "Math/Analysis/EverywhereRoughness/Generic.lean",
+        "comparator_config": "ComparatorChallenges/EverywhereRoughness.json"
+      },
+      {
+        "declaration": "Rough.Interpolate.samples_iff",
+        "file": "Math/Analysis/EverywhereRoughness/Main.lean",
+        "comparator_config": "ComparatorChallenges/EverywhereRoughness.json"
+      },
+      {
+        "declaration": "Rough.Interpolate.complemented_samples",
+        "file": "Math/Analysis/EverywhereRoughness/Main.lean",
+        "comparator_config": "ComparatorChallenges/EverywhereRoughness.json"
       },
       {
         "declaration": "PlanarCosineSumsClaim.optimum",

@@ -11,6 +11,7 @@
 - [二元词上的非交换整系数多项式](Math/Library/Algebra/WordPolynomial.lean) · `Math.Library.Algebra.WordPolynomial`
 - [非交换二元形式级数的有限次计算](Math/Library/Algebra/WordSeries.lean) · `Math.Library.Algebra.WordSeries`
 - [归一化中心二项式系数的加权和](Math/Library/Analysis/CentralBinomial.lean) · `Math.Library.Analysis.CentralBinomial`
+- [收敛数列的取样和插值](Math/Library/Analysis/DyadicSampling.lean) · `Math.Library.Analysis.DyadicSampling`
 - [矩序列中有限组指数项的分离](Math/Library/Analysis/MomentSeparation.lean) · `Math.Library.Analysis.MomentSeparation`
 - [用乘法上下界确定指数增长率](Math/Library/Analysis/PowerBrackets.lean) · `Math.Library.Analysis.PowerBrackets`
 - [正方形上的空间平均](Math/Library/Analysis/RectMean.lean) · `Math.Library.Analysis.RectMean`
@@ -37,6 +38,7 @@
 - [有界整数的带符号二进制展开](Math/Library/NumberTheory/SignedDigits.lean) · `Math.Library.NumberTheory.SignedDigits`
 - [Stern 矩增长率的指数展开与等差子列上的不可表示性](Math/Library/NumberTheory/SternPressure.lean) · `Math.Library.NumberTheory.SternPressure`
 - [Stern 树从非负初值出发的共同指数增长率](Math/Library/NumberTheory/SternTree.lean) · `Math.Library.NumberTheory.SternTree`
+- [整系数二阶立方上同调与四维配对](Math/Library/Topology/CubicalDegreeTwo.lean) · `Math.Library.Topology.CubicalDegreeTwo`
 
 ## Paper interfaces
 
@@ -48,6 +50,7 @@ Each row has a separate independent statement, source module, configuration and 
 | --- | --- | ---: | --- |
 | [Completed group rings](../preprints/completed-group-ring-torsion/README.md) | `Math.Algebra.GroupRingTorsion.Main` | [16](../lean/docs/completed-group-rings.md) | [Claim](../lean/ComparatorChallenges/GroupRingTorsion.lean) · [Proof](../lean/Math/Algebra/GroupRingTorsion/Main.lean) · [Config](../lean/ComparatorChallenges/GroupRingTorsion.json) · [Metadata](../lean/Palomar/GroupRingTorsion/formalization.yaml) |
 | [Dyadic product series](../preprints/dyadic-series/README.md) | `Math.Analysis.DyadicSeries.Main` | [27](../lean/docs/dyadic-products.md) | [Claim](../lean/ComparatorChallenges/DyadicSeries.lean) · [Proof](../lean/Math/Analysis/DyadicSeries/Main.lean) · [Config](../lean/ComparatorChallenges/DyadicSeries.json) · [Metadata](../lean/Palomar/DyadicSeries/formalization.yaml) |
+| [Maximal roughness with prescribed samples](../preprints/everywhere-roughness/README.md) | `Math.Analysis.EverywhereRoughness.Main` | [4](../lean/docs/roughness-and-interpolation.md) | [Claim](../lean/ComparatorChallenges/EverywhereRoughness.lean) · [Proof](../lean/Math/Analysis/EverywhereRoughness/Main.lean) · [Config](../lean/ComparatorChallenges/EverywhereRoughness.json) · [Metadata](../lean/Palomar/EverywhereRoughness/formalization.yaml) |
 | [Planar cosine sums](../preprints/planar-cosine-sums/README.md) | `Math.Analysis.PlanarCosineSums.Main` | [10](../lean/docs/planar-cosine-sums.md) | [Claim](../lean/ComparatorChallenges/PlanarCosineSums.lean) · [Proof](../lean/Math/Analysis/PlanarCosineSums/Main.lean) · [Config](../lean/ComparatorChallenges/PlanarCosineSums.json) · [Metadata](../lean/Palomar/PlanarCosineSums/formalization.yaml) |
 | [Finite skew Hilbert matrices](../preprints/skew-hilbert-norm/README.md) | `Math.Analysis.SkewHilbert.Main` | [45](../lean/docs/skew-hilbert.md) | [Claim](../lean/ComparatorChallenges/SkewHilbert.lean) · [Proof](../lean/Math/Analysis/SkewHilbert/Main.lean) · [Config](../lean/ComparatorChallenges/SkewHilbert.json) · [Metadata](../lean/Palomar/SkewHilbert/formalization.yaml) |
 | [Dyadic four-cycle obstructions](../preprints/dyadic-four-cycles/README.md) | `Math.Combinatorics.DyadicFourCycles.Main` | [49](../lean/docs/dyadic-four-cycles.md) | [Claim](../lean/ComparatorChallenges/DyadicFourCycles.lean) · [Proof](../lean/Math/Combinatorics/DyadicFourCycles/Main.lean) · [Config](../lean/ComparatorChallenges/DyadicFourCycles.json) · [Metadata](../lean/Palomar/DyadicFourCycles/formalization.yaml) |
@@ -68,5 +71,6 @@ Each row has a separate independent statement, source module, configuration and 
 
 - [Dyadic four-cycle obstructions](Math/Progress/Combinatorics/DyadicFourCycles.lean) · proved-step · `Math.Progress.Combinatorics.DyadicFourCycles`
 - [OEIS A279609 and the Riemann hypothesis](Math/Progress/NumberTheory/OEISA279609/RobinReduction.lean) · proved-step, conditional · `Math.Progress.NumberTheory.OEISA279609.RobinReduction`
+- [A single-time obstruction for flows](Math/Progress/Topology/K3FlowObstruction.lean) · proved-step, conditional · `Math.Progress.Topology.K3FlowObstruction`
 
 [Shared library](Math/Library.lean) · [All records](../CONTENTS.md) · [Verification](../docs/Palomar.md)

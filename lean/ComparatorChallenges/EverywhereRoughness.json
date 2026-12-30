@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ComparatorChallenges.EverywhereRoughness",
+  "solution_module": "Math.Analysis.EverywhereRoughness.Main",
+  "theorem_names": [
+    "Rough.problem_350221",
+    "Rough.segment_sigmaCompact",
+    "Rough.Interpolate.samples_iff",
+    "Rough.Interpolate.complemented_samples"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

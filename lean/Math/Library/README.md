@@ -241,6 +241,62 @@ import Math.Library.Analysis.CentralBinomial
 | [`CentralBinomial.tsum_le`](../../../lean/Math/Library/Analysis/CentralBinomial.lean#L102) | lemma | 从 m=0 开始的无穷和至多为 2/√a |
 | [`CentralBinomial.tsum_tail_le`](../../../lean/Math/Library/Analysis/CentralBinomial.lean#L106) | lemma | 从 m=1 开始的无穷和至多为 (2√a−1)/a |
 
+## 收敛数列的取样和插值
+
+在趋向 0 的二进节点上取样，减去端点值后得到趋零数列。用支集不交的分段线性函数构造保范延拓，给出内点附近的 Lipschitz 界与有界投影。
+
+```lean
+import Math.Library.Analysis.DyadicSampling
+```
+
+[源码](../../../lean/Math/Library/Analysis/DyadicSampling.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`Rough.SegmentSlope`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L32) | abbrev | 闭单位区间上的实值连续函数空间 |
+| [`Rough.Interpolate.I01`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L36) | abbrev | 闭单位区间的点 |
+| [`Rough.Interpolate.NullSpace`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L38) | abbrev | 实数域上的 c₀ 空间 |
+| [`Rough.Interpolate.knot`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L40) | def | 严格递减到 0 的二进取样点 |
+| [`Rough.Interpolate.node`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L42) | def | 作为区间元素的取样点 |
+| [`Rough.Interpolate.origin`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L45) | def | 区间左端点 |
+| [`Rough.Interpolate.tent`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L47) | def | 以取样点为中心的三角形帽函数 |
+| [`Rough.Interpolate.slot`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L49) | def | 选出给定点上唯一可能非零的帽函数 |
+| [`Rough.Interpolate.interpolate`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L53) | def | 对趋零数列的逐点插值 |
+| [`Rough.Interpolate.coeff_le`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L56) | theorem | 坐标绝对值不超过上确界范数 |
+| [`Rough.Interpolate.coeff_limit`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L59) | theorem | c₀ 中的数列趋于零 |
+| [`Rough.Interpolate.coordinate`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L62) | def | 第 n 个取值泛函 |
+| [`Rough.Interpolate.coordinates_separate`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L69) | theorem | 可数个取值泛函分离非零向量 |
+| [`Rough.Interpolate.knot_pos`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L73) | theorem | 取样点为正 |
+| [`Rough.Interpolate.knot_anti`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L75) | theorem | 取样点随下标反单调 |
+| [`Rough.Interpolate.knot_limit`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L78) | theorem | 取样点趋于零 |
+| [`Rough.Interpolate.knot_gap`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L83) | theorem | 后面的取样点至多为前一项的一半 |
+| [`Rough.Interpolate.tent_bounds`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L89) | theorem | 每个帽函数的值在零和一之间 |
+| [`Rough.Interpolate.tent_support`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L93) | theorem | 非零集位于以相应取样点为中心的开区间 |
+| [`Rough.Interpolate.slot_spec`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L99) | theorem | 非零帽函数的下标唯一 |
+| [`Rough.Interpolate.interpolate_knot`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L111) | theorem | 插值精确命中各坐标 |
+| [`Rough.Interpolate.interpolate_zero`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L116) | theorem | 趋零数据的插值在零点消失 |
+| [`Rough.Interpolate.interpolate_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L121) | theorem | 插值的点值上界 |
+| [`Rough.Interpolate.tent_lip`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L126) | theorem | 单个帽函数的 Lipschitz 常数 |
+| [`Rough.Interpolate.active_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L135) | theorem | 活跃项对两个点之差的贡献界 |
+| [`Rough.Interpolate.single_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L144) | theorem | 另一点取值为零时单个插值项的界 |
+| [`Rough.Interpolate.interpolate_lip`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L153) | theorem | 离开左端点的局部 Lipschitz 界 |
+| [`Rough.Interpolate.continuous_interpolate`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L176) | theorem | 包括左端点在内的插值连续性 |
+| [`Rough.Interpolate.extend`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L205) | def | c₀ 到闭区间连续函数空间的有界线性延拓 |
+| [`Rough.Interpolate.nodes_limit`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L224) | theorem | 取样点在区间拓扑下趋于左端点 |
+| [`Rough.Interpolate.sample`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L228) | def | 各节点的函数值减去端点值得到趋零数列 |
+| [`Rough.Interpolate.sample_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L233) | theorem | 取样后的范数不超过原范数的两倍 |
+| [`Rough.Interpolate.sampling`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L240) | def | 有界线性取样算子 |
+| [`Rough.Interpolate.sampling_extend`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L251) | theorem | 先延拓再取样等于恒等映射 |
+| [`Rough.Interpolate.extend_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L256) | theorem | 延拓不增大范数 |
+| [`Rough.Interpolate.lower_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L263) | theorem | 节点值给出上确界范数的下界 |
+| [`Rough.Interpolate.sampling_bound`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L271) | theorem | 取样算子的范数至多为二 |
+| [`Rough.Interpolate.retract`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L275) | def | 由取样算子与指定右逆合成的算子 |
+| [`Rough.Interpolate.projection`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L278) | theorem | 右逆给出闭嵌入和有界投影 |
+| [`Rough.Interpolate.data`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L297) | def | 减去极限得到趋零数据 |
+| [`Rough.Interpolate.bridge`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L302) | def | 给定收敛数据的连续插值 |
+| [`Rough.Interpolate.bridge_values`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L305) | theorem | 端点和节点处的插值等式 |
+| [`Rough.Interpolate.bridge_norm`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L314) | theorem | 整个插值的范数保持数据的上界 |
+
 ## 矩序列中有限组指数项的分离
 
 在单位区间上，用有界多项式分离底数高于余项指数率的有限组矩项。允许系数带符号，系数之和的绝对值不超过表示测度的总变差。
@@ -1731,3 +1787,69 @@ import Math.Library.NumberTheory.SternTree
 | [`SternTree.positive_compare`](../../../lean/Math/Library/NumberTheory/SternTree.lean#L219) | lemma | 相对误差控制符号和比值 |
 | [`SternTree.growth_comparison`](../../../lean/Math/Library/NumberTheory/SternTree.lean#L228) | lemma | 渐近等价推出带正常数的最终双侧界 |
 | [`SternTree.rate_eq`](../../../lean/Math/Library/NumberTheory/SternTree.lean#L253) | theorem | 任意允许初值的渐近等价增长率等于共同增长率 |
+
+## 整系数二阶立方上同调与四维配对
+
+定义归一化立方余链、二阶上同调商模及四维循环上的配对。棱柱公式证明同伦不变性，两个乘积求导公式保证配对可下降到商模。
+
+```lean
+import Math.Library.Topology.CubicalDegreeTwo
+```
+
+[源码](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`PhaseObstruction.Cubical.Edge`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L31) | abbrev | 连续奇异边 |
+| [`PhaseObstruction.Cubical.Square`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L32) | abbrev | 连续奇异方形 |
+| [`PhaseObstruction.Cubical.Box3`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L33) | abbrev | 三维奇异立方体 |
+| [`PhaseObstruction.Cubical.Box4`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L34) | abbrev | 四维奇异立方体 |
+| [`PhaseObstruction.Cubical.d1`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L36) | def | 从一次到二次余链的余边界 |
+| [`PhaseObstruction.Cubical.d2`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L40) | def | 从二次到三次余链的余边界 |
+| [`PhaseObstruction.Cubical.N1`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L45) | def | 在常值边上为零的一次余链 |
+| [`PhaseObstruction.Cubical.r1`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L51) | def | 沿第一坐标拉回的退化方形 |
+| [`PhaseObstruction.Cubical.r2`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L52) | def | 沿第二坐标拉回的退化方形 |
+| [`PhaseObstruction.Cubical.d2_add`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L54) | theorem | 二次余边界保持加法 |
+| [`PhaseObstruction.Cubical.d2_smul`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L59) | theorem | 二次余边界保持整数倍 |
+| [`PhaseObstruction.Cubical.Z2`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L64) | def | 归一化二次闭余链 |
+| [`PhaseObstruction.Cubical.d2_d1`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L74) | theorem | 相邻两次余边界的复合为零 |
+| [`PhaseObstruction.Cubical.d1_mem`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L78) | theorem | 归一化一次余链的余边界属于闭余链子模 |
+| [`PhaseObstruction.Cubical.delta`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L89) | def | 到二次闭余链的余边界线性映射 |
+| [`PhaseObstruction.Cubical.H2`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L104) | abbrev | 归一化二阶立方上同调商模 |
+| [`PhaseObstruction.Cubical.cls`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L106) | def | 闭余链的上同调类 |
+| [`PhaseObstruction.Cubical.pullZ`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L108) | def | 连续映射对闭余链的拉回 |
+| [`PhaseObstruction.Cubical.pullN`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L115) | def | 连续映射对一次余链的拉回 |
+| [`PhaseObstruction.Cubical.pull`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L118) | def | 上同调类的拉回线性映射 |
+| [`PhaseObstruction.Cubical.pull_cls`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L123) | theorem | 在代表元上计算拉回 |
+| [`PhaseObstruction.Cubical.cls_surjective`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L125) | theorem | 每个类具有闭余链代表元 |
+| [`PhaseObstruction.Cubical.pull_comp`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L128) | theorem | 拉回与复合的反变相容性 |
+| [`PhaseObstruction.Cubical.pull_id`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L132) | theorem | 恒等映射的拉回 |
+| [`PhaseObstruction.Cubical.prism`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L135) | def | 同伦给出的一次余链 |
+| [`PhaseObstruction.Cubical.atTime`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L139) | def | 固定同伦参数得到的连续映射 |
+| [`PhaseObstruction.Cubical.prism_formula`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L142) | theorem | 端点拉回之差是棱柱余链的余边界 |
+| [`PhaseObstruction.Cubical.pull_homotopic`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L151) | theorem | 同伦映射给出相同的拉回 |
+| [`PhaseObstruction.Cubical.pullEquiv`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L162) | def | 同伦等价诱导二阶上同调同构 |
+| [`PhaseObstruction.Cubical.of_path`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L171) | theorem | 将实参数连续路径限制成单位区间同伦 |
+| [`PhaseObstruction.Cubical.d3`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L178) | def | 从三次到四次余链的余边界 |
+| [`PhaseObstruction.Cubical.Normal3`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L184) | def | 在三个方向的退化立方体上为零 |
+| [`PhaseObstruction.Cubical.Cycle.eval`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L195) | def | 在消去归一化余边界的有限加权四维链上计算余链 |
+| [`PhaseObstruction.Cubical.Cycle.push`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L198) | def | 连续映射下推四维循环 |
+| [`PhaseObstruction.Cubical.cup22`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L204) | def | 两个二次余链的六项乘积 |
+| [`PhaseObstruction.Cubical.cup12`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L212) | def | 一次和二次余链的乘积 |
+| [`PhaseObstruction.Cubical.cup21`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L217) | def | 二次和一次余链的乘积 |
+| [`PhaseObstruction.Cubical.cup13`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L222) | def | 一次和三次余链的乘积 |
+| [`PhaseObstruction.Cubical.cup31`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L228) | def | 三次和一次余链的乘积 |
+| [`PhaseObstruction.Cubical.leibniz12`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L235) | theorem | 次数一和二的乘积余边界公式 |
+| [`PhaseObstruction.Cubical.leibniz21`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L241) | theorem | 次数二和一的乘积余边界公式 |
+| [`PhaseObstruction.Cubical.cup12_normal`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L246) | theorem | 一次与二次归一化余链乘积的退化消去 |
+| [`PhaseObstruction.Cubical.cup21_normal`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L259) | theorem | 二次与一次归一化余链乘积的退化消去 |
+| [`PhaseObstruction.Cubical.pairing`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L272) | def | 在四维循环上对两个闭余链配对 |
+| [`PhaseObstruction.Cubical.pairing_push`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L274) | theorem | 配对与循环下推相容 |
+| [`PhaseObstruction.Cubical.pairing_bound_left`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L277) | theorem | 配对在左侧余边界上消失 |
+| [`PhaseObstruction.Cubical.pairing_bound_right`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L287) | theorem | 配对在右侧余边界上消失 |
+| [`PhaseObstruction.Cubical.pairing_sub_left`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L297) | theorem | 配对保持左变量的差 |
+| [`PhaseObstruction.Cubical.pairing_sub_right`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L305) | theorem | 配对保持右变量的差 |
+| [`PhaseObstruction.Cubical.pairing_congr`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L313) | theorem | 配对不依赖同一个类的代表元 |
+| [`PhaseObstruction.Cubical.intersect`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L323) | def | 四维循环上的二阶上同调交叉配对 |
+| [`PhaseObstruction.Cubical.intersect_cls`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L326) | theorem | 在代表元上计算交叉配对 |
+| [`PhaseObstruction.Cubical.intersect_push`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L330) | theorem | 循环下推和类拉回的配对等式 |

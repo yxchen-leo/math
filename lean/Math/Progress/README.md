@@ -41,3 +41,32 @@ import Math.Progress.NumberTheory.OEISA279609.RobinReduction
 若对每个整数 n > 5040 都有 σ(n) < exp(γ) n log log n，则原序列单调不减。此处严格界是前提，RH 的真值仍未确定。
 
 - [`A279609FromRobin.monotone`](../../../lean/Math/Support/NumberTheory/OEISA279609/RobinReduction.lean#L2409)
+
+## A single-time obstruction for flows
+
+[MO 239470](../../docs/circle-return-and-smoothing.md) · [导入入口](../../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+```lean
+import Math.Progress.Topology.K3FlowObstruction
+```
+
+### 已证步骤
+
+已证明单个移相时间给出 C¹ 返回映射、截面与单值作用的同伦比较、立方上同调交叉配对的转移及格上的正负定号。
+
+- [`PhaseObstruction.motion_of_time_map`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1505)
+- [`PhaseObstruction.CircleMotion.COne.return_map`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1492)
+- [`PhaseObstruction.CircleMotion.Change.related`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L621)
+- [`PhaseObstruction.Involution.section_return`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L723)
+- [`PhaseObstruction.Cubical.Carries.transfer`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1614)
+- [`PhaseObstruction.Cubical.lattice_odd_action`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1749)
+
+### 条件推导
+
+最终反证仍依赖 Realization 与 FamiliesBound。前者要求给定作用的拓扑实现与悬挂的光滑结构，后者需要四维流形族不等式、光滑化及上同调比较。
+
+- [`PhaseObstruction.Involution.separation_of_obstruction`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1536)
+- [`PhaseObstruction.Involution.refutation_direct`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1560)
+- [`PhaseObstruction.Cubical.bound_of_related`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1763)
+- [`PhaseObstruction.Cubical.no_return`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1772)
+- [`PhaseObstruction.Cubical.refutation`](../../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1788)

@@ -3,7 +3,7 @@
 
 [Papers](docs/Manuscripts.md) · [Notes](docs/Research.md) · [Topics](topics/README.md) · [Public contributions](docs/Contributions.md) · [Proof scope](docs/Verification.md)
 
-65 topics · 178 records · 15 integrated proof developments · 461 comparison targets · 2 intermediate modules
+67 topics · 180 records · 16 integrated proof developments · 465 comparison targets · 3 intermediate modules
 
 [公共 Lean 库](lean/Math/Library/README.md) · [论文定理](lean/CATALOGUE.md) · [阶段性成果](lean/Math/Progress/README.md) · [组织方式](docs/Structure.md)
 
@@ -77,6 +77,8 @@ Each topic records the conclusions and their assumptions. Follow the proof links
 | [有限极大码的交换等价](topics/word-codes/README.md) | Schützenberger’s commutative equivalence conjecture | 1 |
 | [Young 图、维数与标准基](topics/young-diagrams/README.md) | arXiv 2311.15199 §3 · arXiv 2006.10183 · MO 444983 · MO 86067 | 4 |
 | [算术张量几何与树谱](topics/arithmetic-tensor-geometry/README.md) | Tree spectra and arithmetic height · Arithmetic tensor geometry · worked examples | 2 |
+| [最大粗糙度与导数插值](topics/roughness-and-interpolation/README.md) | MO 350221 | 1 |
+| [连续流的光滑逼近与截面](topics/circle-return-and-smoothing/README.md) | MO 239470 | 1 |
 | [Symmetric tensor approximation](topics/symmetric-tensor-approximation/README.md) | MO 256897-C2 | 1 |
 
 ## Results by subject
@@ -114,6 +116,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | Analysis | [Continuous factors with a common cut](preprints/continuous-factors-with-a-common-cut/README.md) · [PDF](preprints/continuous-factors-with-a-common-cut/paper.pdf) | MO 88611 | Result as stated | — |
 | Analysis | [Positive edge expansions and free energy](preprints/diagonal-sign-free-energy/README.md) · [Read](preprints/diagonal-sign-free-energy/notes/01.md) | MO 460013 | Restricted scope | — |
 | Analysis | [Dyadic product series](preprints/dyadic-series/README.md) · [PDF](preprints/dyadic-series/paper.pdf) | MO 94143 | Result as stated | [27 targets](lean/docs/dyadic-products.md) |
+| Analysis | [Maximal roughness with prescribed samples](preprints/everywhere-roughness/README.md) · [Read](preprints/everywhere-roughness/notes/03.md) | MO 350221 | Result as stated | [4 targets](lean/docs/roughness-and-interpolation.md) |
 | Analysis | [Optimal shifts in coefficientwise bounds for the Gegenbauer Turán determinant](preprints/gegenbauer-turan-optimal-shifts/README.md) · [Read](preprints/gegenbauer-turan-optimal-shifts/notes/02.md) | Extending Ding, Newton and Zeng, Conjecture 11.4 (arXiv:2612.09362) | Result as stated | [Library modules](preprints/gegenbauer-turan-optimal-shifts/README.md) |
 | Analysis | [Coefficient positivity for the shifted Gegenbauer Turán polynomial](preprints/gegenbauer-turan-positivity/README.md) · [Read](preprints/gegenbauer-turan-positivity/notes/01.md) | Ding, Newton and Zeng, Conjecture 11.4, arXiv:2612.09362 | Result as stated | [Library modules](preprints/gegenbauer-turan-positivity/README.md) |
 | Analysis | [Positivity of the Hermite moment series](preprints/hermite-moment-continuation/README.md) · [PDF](preprints/hermite-moment-continuation/paper.pdf) | MO 507347 | Result as stated | — |
@@ -253,6 +256,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | Probability | [Two restricted forms of a signed cycle inequality](preprints/sahi-five-bit-inequality/README.md) · [Read](preprints/sahi-five-bit-inequality/notes/01.md) | Sahi · multivariate FKG | Restricted scope | — |
 | Topology | [Hermitian forms and four-manifolds](preprints/binary-hermitian-forms-and-immersions/README.md) · [PDF](preprints/binary-hermitian-forms-and-immersions/paper.pdf) | MO 500675 | Restricted scope | — |
 | Topology | [Components of two groups of diffeomorphisms](preprints/disk-diffeomorphism-components/README.md) · [Read](preprints/disk-diffeomorphism-components/notes/01.md) | MO 265667 | Result as stated | — |
+| Topology | [A single-time obstruction for flows](preprints/k3-flow-obstruction/README.md) · [Read](preprints/k3-flow-obstruction/notes/01.md) | MO 239470 | Conditional | [Step only](lean/Math/Progress/Topology/K3FlowObstruction.lean) |
 | Topology | [The second embedding in Klee's trick](preprints/klee-second-embedding/README.md) · [PDF](preprints/klee-second-embedding/paper.pdf) | MO 181158 | Result as stated | — |
 | Topology | [One multiple value on CW complexes](preprints/locally-injective-cw-maps/README.md) · [PDF](preprints/locally-injective-cw-maps/paper.pdf) | MO 413326 | Result as stated | — |
 | Topology | [The singular subspace of a topological three-orbifold](preprints/orbifold-singular-subspace/README.md) · [Read](preprints/orbifold-singular-subspace/notes/01.md) | MO 420360 | Restricted scope | — |

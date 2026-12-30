@@ -44,6 +44,7 @@
 | [Continuous factors with a common cut](../preprints/continuous-factors-with-a-common-cut/README.md) | MO 88611 | Result as stated | [1 篇](../preprints/continuous-factors-with-a-common-cut/notes.md) |
 | [Positive edge expansions and free energy](../preprints/diagonal-sign-free-energy/README.md) | MO 460013 | Restricted scope | [2 篇](../preprints/diagonal-sign-free-energy/notes.md) |
 | [Dyadic product series](../preprints/dyadic-series/README.md) | MO 94143 | Result as stated | [4 篇](../preprints/dyadic-series/notes.md) |
+| [Maximal roughness with prescribed samples](../preprints/everywhere-roughness/README.md) | MO 350221 | Result as stated | [4 篇](../preprints/everywhere-roughness/notes.md) |
 | [Optimal shifts in coefficientwise bounds for the Gegenbauer Turán determinant](../preprints/gegenbauer-turan-optimal-shifts/README.md) | Extending Ding, Newton and Zeng, Conjecture 11.4 (arXiv:2612.09362) | Result as stated | [2 篇](../preprints/gegenbauer-turan-optimal-shifts/notes.md) |
 | [Coefficient positivity for the shifted Gegenbauer Turán polynomial](../preprints/gegenbauer-turan-positivity/README.md) | Ding, Newton and Zeng, Conjecture 11.4, arXiv:2612.09362 | Result as stated | [1 篇](../preprints/gegenbauer-turan-positivity/notes.md) |
 | [Positivity of the Hermite moment series](../preprints/hermite-moment-continuation/README.md) | MO 507347 | Result as stated | [3 篇](../preprints/hermite-moment-continuation/notes.md) |
@@ -217,6 +218,7 @@
 | --- | --- | --- | ---: |
 | [Hermitian forms and four-manifolds](../preprints/binary-hermitian-forms-and-immersions/README.md) | MO 500675 | Restricted scope | [1 篇](../preprints/binary-hermitian-forms-and-immersions/notes.md) |
 | [Components of two groups of diffeomorphisms](../preprints/disk-diffeomorphism-components/README.md) | MO 265667 | Result as stated | [1 篇](../preprints/disk-diffeomorphism-components/notes.md) |
+| [A single-time obstruction for flows](../preprints/k3-flow-obstruction/README.md) | MO 239470 | Conditional | [4 篇](../preprints/k3-flow-obstruction/notes.md) |
 | [The second embedding in Klee's trick](../preprints/klee-second-embedding/README.md) | MO 181158 | Result as stated | [3 篇](../preprints/klee-second-embedding/notes.md) |
 | [One multiple value on CW complexes](../preprints/locally-injective-cw-maps/README.md) | MO 413326 | Result as stated | [1 篇](../preprints/locally-injective-cw-maps/notes.md) |
 | [The singular subspace of a topological three-orbifold](../preprints/orbifold-singular-subspace/README.md) | MO 420360 | Restricted scope | [1 篇](../preprints/orbifold-singular-subspace/notes.md) |

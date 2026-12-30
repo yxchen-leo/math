@@ -619,5 +619,23 @@
       "tree-spectra-and-heights",
       "two-errors-in-tensor-conversion"
     ]
+  },
+  "roughness-and-interpolation": {
+    "title": "最大粗糙度与导数插值",
+    "question": "给定趋向左端点的一列导数值，还能在每个内点达到最大粗糙度吗？",
+    "records": [
+      "everywhere-roughness"
+    ],
+    "highlights": {
+      "Rough.Interpolate.samples_iff": "收敛到端点导数是唯一的相容条件，任意正的范数余量都足够。",
+      "Rough.Interpolate.complemented_samples": "趋零数据给出一个有补闭子空间。每个非零方向都同时抵抗预先指定的 σ 紧扰动族。"
+    }
+  },
+  "circle-return-and-smoothing": {
+    "title": "连续流的光滑逼近与截面",
+    "question": "一个时刻的逼近为什么会强迫四维截面具有特定返回映射？",
+    "records": [
+      "k3-flow-obstruction"
+    ]
   }
 }

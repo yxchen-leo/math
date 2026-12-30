@@ -1,0 +1,59 @@
+{
+  "slug": "k3-flow-obstruction",
+  "title": "A periodic flow separated at one time from all differentiable flows",
+  "short_title": "A single-time obstruction for flows",
+  "area": "Topology",
+  "authors": [],
+  "status": "research",
+  "kind": "Written counterexample and conditional Lean reduction",
+  "scope": "conditional",
+  "summary": "The suspension of an involution of a topological K3 surface admits a smooth total space. Its half-time map has positive uniform distance from all positive-time maps of jointly C¹ flows, even though the topological section is smoothable.",
+  "summary_zh": "在闭光滑五维流形上构造周期为 2 的连续流，其半单位时间映射同任意联合 C¹ 流的任意正时间映射均有统一正距离。截面同胚于 K3 曲面。",
+  "coverage": "完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验返回微分同胚的直接构造、截面同伦比较、二阶整系数上同调、交叉配对转移和格上的计算。具体对合及其悬挂的光滑化、四维流形族不等式及所需比较定理尚未形式化。最后一条定理为条件反证。",
+  "references": {
+    "problem": "MO 239470",
+    "branches": [],
+    "left_to_solve": "https://lefttosolve.com/p/mo-239470"
+  },
+  "byline": "unlisted",
+  "source": {
+    "local_paper": "preprints/k3-flow-obstruction/notes/01.md",
+    "materials": "preprints/k3-flow-obstruction/materials.json"
+  },
+  "library": [
+    "Math.Library.Topology.CubicalDegreeTwo"
+  ],
+  "progress": [
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction",
+      "kind": "proved-step",
+      "declarations": [
+        "PhaseObstruction.motion_of_time_map",
+        "PhaseObstruction.CircleMotion.COne.return_map",
+        "PhaseObstruction.CircleMotion.Change.related",
+        "PhaseObstruction.Involution.section_return",
+        "PhaseObstruction.Cubical.Carries.transfer",
+        "PhaseObstruction.Cubical.lattice_odd_action"
+      ],
+      "claim": "A single time moving the circle phase produces a C¹ return. Related monodromies transfer the integral pairing and action. The marked lattice has the stated definiteness and parity.",
+      "boundary": "These statements apply under their individual hypotheses. No gauge theory or topology of a specific K3 involution follows from them.",
+      "summary_zh": "已证明单个移相时间给出 C¹ 返回映射、截面与单值作用的同伦比较、立方上同调交叉配对的转移及格上的正负定号。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction",
+      "kind": "conditional",
+      "declarations": [
+        "PhaseObstruction.Involution.separation_of_obstruction",
+        "PhaseObstruction.Involution.refutation_direct",
+        "PhaseObstruction.Cubical.bound_of_related",
+        "PhaseObstruction.Cubical.no_return",
+        "PhaseObstruction.Cubical.refutation"
+      ],
+      "claim": "The two remaining hypotheses imply the negation of the uniform approximation assertion.",
+      "boundary": "The marked geometric realization and the families bound remain unproved in Lean. The written proof uses external results.",
+      "summary_zh": "最终反证仍依赖 Realization 与 FamiliesBound。前者要求给定作用的拓扑实现与悬挂的光滑结构，后者需要四维流形族不等式、光滑化及上同调比较。"
+    }
+  ]
+}

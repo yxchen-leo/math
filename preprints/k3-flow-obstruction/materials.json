@@ -1,0 +1,29 @@
+{
+  "notes": [
+    {
+      "file": "01.md",
+      "title": "A periodic flow separated at one time from all differentiable flows",
+      "bytes": 10910,
+      "sha256": "d373e229596f84d9e495f181df8ff6a2ab2b7642378e240ab8de9b41f8bbd2c5"
+    },
+    {
+      "file": "02.md",
+      "title": "Circle phases, a finite averaging proof and explicit fiber comparisons",
+      "bytes": 8168,
+      "sha256": "7b1fbc176f47b8b134000d3e732816c0585de7d8ea849251b0b6e14b4fe546e5"
+    },
+    {
+      "file": "03.md",
+      "title": "From one time map to the integral intersection form",
+      "bytes": 7401,
+      "sha256": "3eebf1ddc56fed9a9be90bb0876e8b74e95b628d7671845a4f411c1ac1bb290b"
+    },
+    {
+      "file": "04.md",
+      "title": "从单个时刻的相位差到四维截面的交叉型",
+      "bytes": 5938,
+      "sha256": "6f2eeb20dadeb56ff561409f1a05405cea9f38efaf7802413503c6386e15b1fd"
+    }
+  ],
+  "index": "620286040c3b90c559bef0785c41d292f95718b101093097a8bc50ab5074db0f"
+}
