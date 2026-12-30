@@ -15,7 +15,7 @@ sources:
 - title: Counting sets that avoid maximal cliques
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/math/blob/1b2904f38868ed0ddd2c9e6f4c92ba5a46839a8f/preprints/erdos-610-clique-transversals/paper.pdf
+  id: https://github.com/yxchen-leo/math/blob/0e0724567851d64c4ea1302cc4d4a41c76ec86f0/preprints/erdos-610-clique-transversals/paper.pdf
   type: paper
   relationship: formalizes
   location: Theorem 1.1 and Corollary 4.2, with the uniform limit in Section 1
