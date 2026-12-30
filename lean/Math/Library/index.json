@@ -193,6 +193,30 @@
       "CentralBinomial.tsum_tail_le": "从 m=1 开始的无穷和至多为 (2√a−1)/a"
     }
   },
+  "Math.Library.Analysis.ChiralHeat": {
+    "title": "四维旋量扭曲的分次迹",
+    "summary": "在显式四阶 Clifford 矩阵模型上计算扭曲前后的分次迹之比，并从径向输运方程推导这一关系。",
+    "declarations": {
+      "ChiralHeat.pauli_gram": "三个二阶矩阵的迹配对",
+      "ChiralHeat.gen_gram": "六个有向指标对的迹配对",
+      "ChiralHeat.pairs": "双指标生成元的 Clifford 乘积分解",
+      "ChiralHeat.exchange": "由曲率矩阵对称性交换张量因子",
+      "ChiralHeat.twist_square": "扭曲项平方的分次迹",
+      "ChiralHeat.twist_trace": "扭曲项的分次迹为零",
+      "ChiralHeat.curvature_square": "张量积联络的曲率平方",
+      "ChiralHeat.shift_square": "标量平移后的平方项",
+      "ChiralHeat.coefficient_trace": "热系数中含标量的项消失",
+      "ChiralHeat.simple_eq": "未扭曲系数的表达式",
+      "ChiralHeat.local_ratio": "两个四维局部表达式的负八倍关系",
+      "ChiralHeat.Jet.radial": "径向微分表达式在中心的二阶导数",
+      "ChiralHeat.HasSlope.prod": "两个在中心消失的矩阵函数乘积的二阶导数",
+      "ChiralHeat.line_trace": "沿射线的度量收缩和分次迹",
+      "ChiralHeat.connection_square": "有向曲率求和化为六项",
+      "ChiralHeat.Transport.laplacian": "第一个输运系数在中心的二阶导数之和",
+      "ChiralHeat.Transport.value": "中心第二个输运系数的分次迹",
+      "ChiralHeat.transport_ratio": "从径向方程和中心数据推出负八倍关系"
+    }
+  },
   "Math.Library.Analysis.DyadicSampling": {
     "title": "收敛数列的取样和插值",
     "summary": "在趋向 0 的二进节点上取样，减去端点值后得到趋零数列。用支集不交的分段线性函数构造保范延拓，给出内点附近的 Lipschitz 界与有界投影。",
@@ -240,6 +264,73 @@
       "Rough.Interpolate.bridge": "给定收敛数据的连续插值",
       "Rough.Interpolate.bridge_values": "端点和节点处的插值等式",
       "Rough.Interpolate.bridge_norm": "整个插值的范数保持数据的上界"
+    }
+  },
+  "Math.Library.Analysis.FamilyInverse": {
+    "title": "紧流形上经过恒等映射的光滑映射族",
+    "summary": "用保持参数的逆函数定理分别给出局部单射和局部右逆。由紧性得到一致的参数区间。",
+    "declarations": {
+      "PhaseObstruction.SmoothSection.smooth_inverse": "在目标点邻域中保持光滑的局部逆",
+      "PhaseObstruction.SmoothSection.near_chart": "光滑图卡的局部正反映射",
+      "PhaseObstruction.SmoothSection.family_derivative": "保持时间的映射族在初始点的导数",
+      "PhaseObstruction.SmoothSection.model_inverse": "模型空间中的局部逆",
+      "PhaseObstruction.SmoothSection.local_inverse": "流形上的局部逆",
+      "PhaseObstruction.SmoothSection.uniformize": "紧切片附近的统一时间区间",
+      "PhaseObstruction.SmoothSection.family_injective": "由点对空间的紧性得到一致单射性",
+      "PhaseObstruction.SmoothSection.family_diffeomorph": "经过恒等映射的光滑族在小时间内是微分同胚"
+    }
+  },
+  "Math.Library.Analysis.FlowApproximation": {
+    "title": "沿给定流同时逼近函数和导数",
+    "summary": "对紧光滑流形上的联合 C¹ 流，光滑函数可在全空间上一致逼近 C¹ 函数及其沿流的导数。",
+    "declarations": {
+      "PhaseObstruction.SmoothSection.euclidean": "用同一个核同时逼近紧支撑函数及其导数",
+      "PhaseObstruction.SmoothSection.along_at": "沿流导数的存在",
+      "PhaseObstruction.SmoothSection.along_continuousAt": "沿流导数的连续性",
+      "PhaseObstruction.SmoothSection.chart_extension": "在坐标中作紧支撑零延拓",
+      "PhaseObstruction.SmoothSection.chart_product": "与支撑在坐标域内的权重相乘",
+      "PhaseObstruction.SmoothSection.along_product": "沿流导数的乘法公式",
+      "PhaseObstruction.SmoothSection.weighted_bound": "加权局部误差的上界",
+      "PhaseObstruction.SmoothSection.chart_approx": "单个坐标片中的逼近",
+      "PhaseObstruction.SmoothSection.approx_sum": "有限和保持可逼近性",
+      "PhaseObstruction.SmoothSection.approx_weighted": "带权局部逼近",
+      "PhaseObstruction.SmoothSection.partition": "有限光滑单位分解",
+      "PhaseObstruction.SmoothSection.smooth_along": "同时逼近函数值和沿流的导数"
+    }
+  },
+  "Math.Library.Analysis.FrameDivergence": {
+    "title": "可测标架中的散度积分",
+    "summary": "以推前测度表示体积，按坐标计算向量密度的散度，利用紧支撑分部积分和单位分解得到全局公式。",
+    "declarations": {
+      "RelativeSphere.Energy.Charts.correction_trace": "无挠条件下联络修正的迹消失",
+      "RelativeSphere.Energy.Charts.coordinate_trace": "共轭变换不改变迹",
+      "RelativeSphere.Energy.Charts.directional_zero": "有限维实赋范空间上紧支撑函数的方向导数积分",
+      "RelativeSphere.Energy.Charts.coordinate_zero": "四维坐标中紧支撑向量场的散度积分",
+      "RelativeSphere.Energy.Charts.density_rule": "向量密度的乘法求导法则",
+      "RelativeSphere.Energy.Charts.density_trace": "局部散度与体积密度的关系",
+      "RelativeSphere.Energy.Charts.Patch.change": "用测度推前进行局部积分换元",
+      "RelativeSphere.Energy.Charts.Patch.integrable": "从坐标积分推出原空间上的可积性",
+      "RelativeSphere.Energy.Charts.Patch.integral": "单个带截断函数的坐标块的积分为零",
+      "RelativeSphere.Energy.Charts.Cover.sum": "单位分解与一阶导数求和",
+      "RelativeSphere.Energy.Charts.Cover.stokes": "全局散度积分为零"
+    }
+  },
+  "Math.Library.Analysis.HeatIndex": {
+    "title": "热迹比较、周期映射与实指标",
+    "summary": "结合径向输运和近似热核得到两组核维数的整数等式，再由定号周期映射及调和代表条件推出实指标严格为正。",
+    "declarations": {
+      "ChiralHeat.trace_expansion": "消去小时间展开中的负次幂",
+      "ChiralHeat.HeatData.index": "由局部对角线展开计算两个核的维数差",
+      "ChiralHeat.Comparison.index": "旋量与形式零模维数差的负八倍关系",
+      "ChiralHeat.Comparison.balance": "实零模维数的自然数等式",
+      "ChiralHeat.Comparison.positive": "从扭曲一侧的严格不等式转到旋量一侧",
+      "ChiralHeat.sat_add": "加性像的有理饱和对加法封闭",
+      "ChiralHeat.sat_rat": "有理饱和对有理数伸缩封闭",
+      "ChiralHeat.sat_dense": "由实线性张成推出有理饱和稠密",
+      "ChiralHeat.Periods.vanish": "从整点上正定推出一个实分量为零",
+      "ChiralHeat.Periods.nonzero": "另一个实分量非平凡",
+      "ChiralHeat.Harmonic.index": "从核中的线性单射和模值域的满射推出指标不等式",
+      "ChiralHeat.Hodge.index": "由周期映射、调和代表和热核比较条件推出实指标严格为正"
     }
   },
   "Math.Library.Analysis.MomentSeparation": {
@@ -302,6 +393,28 @@
       "RectMean.mean_ray": "平面余弦平均的乘积公式",
       "RectMean.plain": "非零频率的平均为零",
       "RectMean.pair": "若两频率不互为相反向量，且同频时同相，则乘积平均在同频时为 1/2，异频时为零"
+    }
+  },
+  "Math.Library.Analysis.RelativeFredholm": {
+    "title": "紧扰动的球面零点与指标界",
+    "summary": "用正交投影或奇对称的距离加权近似下降到有限维。在一般实赋范空间中，从有限维亏格和紧性得到精确零点。",
+    "declarations": {
+      "RelativeSphere.Fredholm.finite_preimage": "有限维子空间的 Fredholm 原像仍为有限维",
+      "RelativeSphere.Fredholm.preimage_rank": "原像维数的分解",
+      "RelativeSphere.Fredholm.index_gap": "正指标给出的严格维数差",
+      "RelativeSphere.Fredholm.defect_compact": "有限秩误差作用在有界集上的相对紧性",
+      "RelativeSphere.Fredholm.closed_image": "闭有界集上利用紧余项证明像闭",
+      "RelativeSphere.Fredholm.projected_zero": "正交投影后在有限维球面上取得零点",
+      "RelativeSphere.Fredholm.sphere": "内积目标空间的零点定理",
+      "RelativeSphere.Fredholm.average_close": "有限距离权给出的近似误差",
+      "RelativeSphere.Fredholm.odd_approx": "任意实赋范空间中的有限维奇近似",
+      "RelativeSphere.Fredholm.finite_approximation": "只在给定球面上使用紧余项的有限维近似",
+      "RelativeSphere.Fredholm.sphere_normed": "一般实赋范目标空间的球面零点定理",
+      "RelativeSphere.Fredholm.rank_bound": "零点集有界蕴含实指标非正",
+      "RelativeSphere.Fredholm.linear_estimate": "第二个观测量在核上单射时的线性估计",
+      "RelativeSphere.Fredholm.system_compact": "二次系统余项的紧性",
+      "RelativeSphere.Fredholm.system_bounded": "从第一分量的观测界推出整个零点集有界",
+      "RelativeSphere.Fredholm.system_rank": "两个紧嵌入与双线性耦合下的指标界"
     }
   },
   "Math.Library.Analysis.SharpMeans": {
@@ -369,6 +482,72 @@
       "SharpMeans.odd_max": "各选 2d−5 项时的精确最大值",
       "SharpMeans.odd_top_sum": "任意 m ≥ 0 且 n ≥ m+1 时各取 2m+1 项的精确最大值",
       "SharpMeans.odd_top_equality": "各取 2m+1 项时的全部极值向量"
+    }
+  },
+  "Math.Library.Analysis.SpinEnergy": {
+    "title": "旋量的六次积分界与实指标",
+    "summary": "从自对偶交换关系与散度公式导出积分恒等式，经极化、三次测试和连续配对推广到弱解。",
+    "declarations": {
+      "RelativeSphere.Energy.clifford": "Clifford 反对易关系",
+      "RelativeSphere.Energy.hopf_lift": "作用在自身的矩映射给出三次旋量",
+      "RelativeSphere.Energy.power_positive": "三次测试导数的正性",
+      "RelativeSphere.Energy.norm_estimate": "由负曲率部分的三次积分估计六次范数",
+      "RelativeSphere.Energy.derivative_power": "三次测试的方向导数",
+      "RelativeSphere.Energy.cubic_bound": "用三次测试方程得到解的范数界",
+      "RelativeSphere.Energy.Data.index": "从能量恒等式和紧嵌入推出非正指标",
+      "RelativeSphere.Energy.residual_cont": "弱测试中各积分配对的连续性",
+      "RelativeSphere.Energy.cubic_of_dense": "在稠密子空间上验证测试等式即可",
+      "RelativeSphere.Energy.test_covariance": "三次测试与联络变化的相容性",
+      "RelativeSphere.Energy.polarize": "从对角恒等式得到混合配对",
+      "RelativeSphere.Energy.Core.index": "从未加权二次恒等式推出实指标非正",
+      "RelativeSphere.Energy.curvature_trace": "实配对仅依赖曲率块的迹",
+      "RelativeSphere.Energy.twist_moment": "一形式曲率的耦合系数",
+      "RelativeSphere.Energy.local_identity": "逐点能量差等于四倍散度",
+      "RelativeSphere.Energy.twisted_plus": "扭曲联络二阶导数的自对偶交替部分",
+      "RelativeSphere.Energy.Jets.core": "利用交换关系和散度积分公式推出二次恒等式"
+    }
+  },
+  "Math.Library.Analysis.SpinModel": {
+    "title": "Hopf 映射、局部正规轨道与有向延拓",
+    "summary": "从四元数对称的二阶展开得到局部模型，用隐函数消去横向变量。用紧空间上的有向弧证明端点的带符号计数守恒。",
+    "declarations": {
+      "PinModel.hopf_orbit": "Hopf 映射的纤维恰为相位轨道",
+      "PinModel.pin_iff_factor": "二次型具有指定对称性当且仅当经 Hopf 映射分解",
+      "PinModel.lin_lift": "线性化与显式提升的复合公式",
+      "PinModel.quotient_estimate": "比较轨道距离与 Hopf 坐标",
+      "PinModel.Remainder.strict": "余项下降到商空间后的严格可微性",
+      "PinModel.Germ.local_perturb": "二阶连续可微芽在任意小扰动下的局部模型",
+      "PinModel.Reduction.Transverse.graph_exists": "Banach 空间上的横向隐函数",
+      "PinModel.Reduction.Solves.regular_lift": "约化后的正则性提升到原方程",
+      "PinModel.Reduction.Split.local_perturb": "核与余核分裂下的局部扰动",
+      "PinModel.Reduction.RegularFibre.card": "正则纤维的等价类计数",
+      "OrientedArcs.Oriented.cuts": "紧性给出的有限切分",
+      "OrientedArcs.Cuts.segment_balance": "弧段两端的关联计数",
+      "OrientedArcs.continuation": "两端带符号计数的延拓",
+      "PinModel.Count.Pairing.even_total": "自由配对给出偶数贡献",
+      "PinModel.Count.orientation": "由局部轨道与有向延拓推出定向乘子为正"
+    }
+  },
+  "Math.Library.Analysis.TraceBalance": {
+    "title": "近似热核的有限谱和与对角线",
+    "summary": "从余项的有限加权和估计推出统一误差。点态核分解给出可积对角线及谱和公式，配对谱的公共项在有限截断时相消。",
+    "declarations": {
+      "TraceBalance.propagate": "用指数权将余项界传到解的有限和",
+      "TraceBalance.test_rank_one": "秩一算子的有限加权和估计",
+      "TraceBalance.IntegralFamily.estimate": "积分族的有限加权和估计",
+      "TraceBalance.IntegralFamily.parseval": "用 Parseval 公式计算基上的求和",
+      "TraceBalance.Factors.sum": "分解给出的谱和极限",
+      "TraceBalance.Approx.error": "单组谱的统一截断误差",
+      "TraceBalance.trunc_tendsto": "保留有限零模后的截断极限",
+      "TraceBalance.compare": "相同谱尾的两组近似迹之差",
+      "TraceBalance.identify": "由小时间极限识别零模维数差",
+      "TraceBalance.Resolution.cost": "用逐点上界估计分解的积分",
+      "TraceBalance.Resolution.diagonal": "分解的内积积分等于实际对角线积分",
+      "TraceBalance.Resolution.exchange": "对角矩阵元的换序积分",
+      "TraceBalance.Resolved.factors": "由核分解得到 Hilbert 空间上的估计",
+      "TraceBalance.Parametrix.toApprox": "从核与余项获得近似谱数据",
+      "TraceBalance.fiber_trace": "有限维纤维上的对角迹积分",
+      "TraceBalance.diagonal_formula": "从对角线展开推出实维数差的积分公式"
     }
   },
   "Math.Library.Combinatorics.AlphabetLift": {
@@ -1324,6 +1503,23 @@
       "BinaryPowers.expand": "特征零时对所有取值同时成立的幂和展开"
     }
   },
+  "Math.Library.LinearAlgebra.PositiveFrames": {
+    "title": "变化正标架与交叉型的定向",
+    "summary": "以双曲平面上的和坐标投影比较正标架，计算含两个负 E₈ 块的实型的正负指标。",
+    "declarations": {
+      "PositiveFrames.Positive.injective": "正子空间在和坐标上的投影是单射",
+      "PositiveFrames.Positive.dim_le": "正子空间的维数上界",
+      "PositiveFrames.Moving.same_side": "连续标架路径保持投影行列式的符号",
+      "PositiveFrames.Moving.reverses": "奇数个正方向反转时的行列式符号",
+      "PositiveFrames.root_identity": "E₈ 型的平方和分解",
+      "PositiveFrames.pos_rank": "正指标恰等于双曲块数",
+      "PositiveFrames.neg_rank": "负指标比正指标多十六",
+      "PositiveFrames.embed_spans": "整点张成整个实向量空间",
+      "PositiveFrames.action_unique": "整点上的相等决定实线性作用",
+      "PositiveFrames.determinant_of_integral": "由整作用求端点标架的过渡行列式符号",
+      "PositiveFrames.pairing_unique": "整点上的配对决定实双线性型"
+    }
+  },
   "Math.Library.LinearAlgebra.SymmetricPowerSums": {
     "title": "张量幂和的内积与逼近误差",
     "summary": "把任意阶张量内积化为交叉 Gram 矩阵的逐项幂和。在收缩条件下由二阶最优性推出正交归一性，再用严格列范数界定量改进高阶误差。",
@@ -1608,6 +1804,25 @@
       "PhaseObstruction.Cubical.intersect": "四维循环上的二阶上同调交叉配对",
       "PhaseObstruction.Cubical.intersect_cls": "在代表元上计算交叉配对",
       "PhaseObstruction.Cubical.intersect_push": "循环下推和类拉回的配对等式"
+    }
+  },
+  "Math.Library.Topology.RelativeSphere": {
+    "title": "有固定子空间的相对 Borsuk–Ulam 定理",
+    "summary": "用模二余链在固定子球面上处理对径映射，再逐个加入变号方向。目标的变号维数严格较小且固定维数相等，就有零点。",
+    "declarations": {
+      "RelativeSphere.prism_add": "棱柱算子对余链的加性",
+      "RelativeSphere.prism_identity": "棱柱算子的余链恒等式",
+      "RelativeSphere.sweep_identity": "分段推进时的望远镜恒等式",
+      "RelativeSphere.cone_identity": "加锥点及细分后的恒等式",
+      "RelativeSphere.cone_support": "锥形细分的支集控制",
+      "RelativeSphere.eval_cycle": "球面配对在余边界上消失",
+      "RelativeSphere.chooseHalf_sum": "按标号的有限集划分自由轨道",
+      "RelativeSphere.tower_eval": "对称余链在逐层加锥上的求值",
+      "RelativeSphere.relative_obstruction": "固定方向和变号方向的联合标号障碍",
+      "RelativeSphere.mesh_small": "选取一致的细分精度",
+      "RelativeSphere.pieces_clean": "足够细的单形不含冲突标号",
+      "RelativeSphere.sphere_zero": "给定分离方向时的球面零点定理",
+      "RelativeSphere.finite_zero": "任意有限维实赋范乘积空间的相对零点定理"
     }
   }
 }

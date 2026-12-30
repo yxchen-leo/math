@@ -241,6 +241,37 @@ import Math.Library.Analysis.CentralBinomial
 | [`CentralBinomial.tsum_le`](../../../lean/Math/Library/Analysis/CentralBinomial.lean#L102) | lemma | 从 m=0 开始的无穷和至多为 2/√a |
 | [`CentralBinomial.tsum_tail_le`](../../../lean/Math/Library/Analysis/CentralBinomial.lean#L106) | lemma | 从 m=1 开始的无穷和至多为 (2√a−1)/a |
 
+## 四维旋量扭曲的分次迹
+
+在显式四阶 Clifford 矩阵模型上计算扭曲前后的分次迹之比，并从径向输运方程推导这一关系。
+
+```lean
+import Math.Library.Analysis.ChiralHeat
+```
+
+[源码](../../../lean/Math/Library/Analysis/ChiralHeat.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`ChiralHeat.pauli_gram`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L67) | theorem | 三个二阶矩阵的迹配对 |
+| [`ChiralHeat.gen_gram`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L72) | theorem | 六个有向指标对的迹配对 |
+| [`ChiralHeat.pairs`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L96) | theorem | 双指标生成元的 Clifford 乘积分解 |
+| [`ChiralHeat.exchange`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L146) | theorem | 由曲率矩阵对称性交换张量因子 |
+| [`ChiralHeat.twist_square`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L152) | theorem | 扭曲项平方的分次迹 |
+| [`ChiralHeat.twist_trace`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L161) | theorem | 扭曲项的分次迹为零 |
+| [`ChiralHeat.curvature_square`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L168) | theorem | 张量积联络的曲率平方 |
+| [`ChiralHeat.shift_square`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L187) | theorem | 标量平移后的平方项 |
+| [`ChiralHeat.coefficient_trace`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L201) | theorem | 热系数中含标量的项消失 |
+| [`ChiralHeat.simple_eq`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L228) | theorem | 未扭曲系数的表达式 |
+| [`ChiralHeat.local_ratio`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L235) | theorem | 两个四维局部表达式的负八倍关系 |
+| [`ChiralHeat.Jet.radial`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L305) | theorem | 径向微分表达式在中心的二阶导数 |
+| [`ChiralHeat.HasSlope.prod`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L327) | theorem | 两个在中心消失的矩阵函数乘积的二阶导数 |
+| [`ChiralHeat.line_trace`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L355) | theorem | 沿射线的度量收缩和分次迹 |
+| [`ChiralHeat.connection_square`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L377) | theorem | 有向曲率求和化为六项 |
+| [`ChiralHeat.Transport.laplacian`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L409) | theorem | 第一个输运系数在中心的二阶导数之和 |
+| [`ChiralHeat.Transport.value`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L417) | theorem | 中心第二个输运系数的分次迹 |
+| [`ChiralHeat.transport_ratio`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L446) | theorem | 从径向方程和中心数据推出负八倍关系 |
+
 ## 收敛数列的取样和插值
 
 在趋向 0 的二进节点上取样，减去端点值后得到趋零数列。用支集不交的分段线性函数构造保范延拓，给出内点附近的 Lipschitz 界与有界投影。
@@ -296,6 +327,101 @@ import Math.Library.Analysis.DyadicSampling
 | [`Rough.Interpolate.bridge`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L302) | def | 给定收敛数据的连续插值 |
 | [`Rough.Interpolate.bridge_values`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L305) | theorem | 端点和节点处的插值等式 |
 | [`Rough.Interpolate.bridge_norm`](../../../lean/Math/Library/Analysis/DyadicSampling.lean#L314) | theorem | 整个插值的范数保持数据的上界 |
+
+## 紧流形上经过恒等映射的光滑映射族
+
+用保持参数的逆函数定理分别给出局部单射和局部右逆。由紧性得到一致的参数区间。
+
+```lean
+import Math.Library.Analysis.FamilyInverse
+```
+
+[源码](../../../lean/Math/Library/Analysis/FamilyInverse.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`PhaseObstruction.SmoothSection.smooth_inverse`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L27) | theorem | 在目标点邻域中保持光滑的局部逆 |
+| [`PhaseObstruction.SmoothSection.near_chart`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L51) | theorem | 光滑图卡的局部正反映射 |
+| [`PhaseObstruction.SmoothSection.family_derivative`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L74) | theorem | 保持时间的映射族在初始点的导数 |
+| [`PhaseObstruction.SmoothSection.model_inverse`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L98) | theorem | 模型空间中的局部逆 |
+| [`PhaseObstruction.SmoothSection.local_inverse`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L137) | theorem | 流形上的局部逆 |
+| [`PhaseObstruction.SmoothSection.uniformize`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L201) | theorem | 紧切片附近的统一时间区间 |
+| [`PhaseObstruction.SmoothSection.family_injective`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L224) | theorem | 由点对空间的紧性得到一致单射性 |
+| [`PhaseObstruction.SmoothSection.family_diffeomorph`](../../../lean/Math/Library/Analysis/FamilyInverse.lean#L249) | theorem | 经过恒等映射的光滑族在小时间内是微分同胚 |
+
+## 沿给定流同时逼近函数和导数
+
+对紧光滑流形上的联合 C¹ 流，光滑函数可在全空间上一致逼近 C¹ 函数及其沿流的导数。
+
+```lean
+import Math.Library.Analysis.FlowApproximation
+```
+
+[源码](../../../lean/Math/Library/Analysis/FlowApproximation.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`PhaseObstruction.SmoothSection.euclidean`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L50) | theorem | 用同一个核同时逼近紧支撑函数及其导数 |
+| [`PhaseObstruction.SmoothSection.along_at`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L94) | theorem | 沿流导数的存在 |
+| [`PhaseObstruction.SmoothSection.along_continuousAt`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L102) | theorem | 沿流导数的连续性 |
+| [`PhaseObstruction.SmoothSection.chart_extension`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L129) | theorem | 在坐标中作紧支撑零延拓 |
+| [`PhaseObstruction.SmoothSection.chart_product`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L172) | theorem | 与支撑在坐标域内的权重相乘 |
+| [`PhaseObstruction.SmoothSection.along_product`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L188) | theorem | 沿流导数的乘法公式 |
+| [`PhaseObstruction.SmoothSection.weighted_bound`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L215) | theorem | 加权局部误差的上界 |
+| [`PhaseObstruction.SmoothSection.chart_approx`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L245) | theorem | 单个坐标片中的逼近 |
+| [`PhaseObstruction.SmoothSection.approx_sum`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L298) | theorem | 有限和保持可逼近性 |
+| [`PhaseObstruction.SmoothSection.approx_weighted`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L332) | theorem | 带权局部逼近 |
+| [`PhaseObstruction.SmoothSection.partition`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L345) | theorem | 有限光滑单位分解 |
+| [`PhaseObstruction.SmoothSection.smooth_along`](../../../lean/Math/Library/Analysis/FlowApproximation.lean#L370) | theorem | 同时逼近函数值和沿流的导数 |
+
+## 可测标架中的散度积分
+
+以推前测度表示体积，按坐标计算向量密度的散度，利用紧支撑分部积分和单位分解得到全局公式。
+
+```lean
+import Math.Library.Analysis.FrameDivergence
+```
+
+[源码](../../../lean/Math/Library/Analysis/FrameDivergence.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`RelativeSphere.Energy.Charts.correction_trace`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L51) | theorem | 无挠条件下联络修正的迹消失 |
+| [`RelativeSphere.Energy.Charts.coordinate_trace`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L57) | theorem | 共轭变换不改变迹 |
+| [`RelativeSphere.Energy.Charts.directional_zero`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L81) | theorem | 有限维实赋范空间上紧支撑函数的方向导数积分 |
+| [`RelativeSphere.Energy.Charts.coordinate_zero`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L101) | theorem | 四维坐标中紧支撑向量场的散度积分 |
+| [`RelativeSphere.Energy.Charts.density_rule`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L137) | theorem | 向量密度的乘法求导法则 |
+| [`RelativeSphere.Energy.Charts.density_trace`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L160) | theorem | 局部散度与体积密度的关系 |
+| [`RelativeSphere.Energy.Charts.Patch.change`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L205) | theorem | 用测度推前进行局部积分换元 |
+| [`RelativeSphere.Energy.Charts.Patch.integrable`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L214) | theorem | 从坐标积分推出原空间上的可积性 |
+| [`RelativeSphere.Energy.Charts.Patch.integral`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L239) | theorem | 单个带截断函数的坐标块的积分为零 |
+| [`RelativeSphere.Energy.Charts.Cover.sum`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L273) | theorem | 单位分解与一阶导数求和 |
+| [`RelativeSphere.Energy.Charts.Cover.stokes`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L285) | theorem | 全局散度积分为零 |
+
+## 热迹比较、周期映射与实指标
+
+结合径向输运和近似热核得到两组核维数的整数等式，再由定号周期映射及调和代表条件推出实指标严格为正。
+
+```lean
+import Math.Library.Analysis.HeatIndex
+```
+
+[源码](../../../lean/Math/Library/Analysis/HeatIndex.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`ChiralHeat.trace_expansion`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L35) | theorem | 消去小时间展开中的负次幂 |
+| [`ChiralHeat.HeatData.index`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L60) | theorem | 由局部对角线展开计算两个核的维数差 |
+| [`ChiralHeat.Comparison.index`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L89) | theorem | 旋量与形式零模维数差的负八倍关系 |
+| [`ChiralHeat.Comparison.balance`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L102) | theorem | 实零模维数的自然数等式 |
+| [`ChiralHeat.Comparison.positive`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L108) | theorem | 从扭曲一侧的严格不等式转到旋量一侧 |
+| [`ChiralHeat.sat_add`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L122) | theorem | 加性像的有理饱和对加法封闭 |
+| [`ChiralHeat.sat_rat`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L129) | theorem | 有理饱和对有理数伸缩封闭 |
+| [`ChiralHeat.sat_dense`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L138) | theorem | 由实线性张成推出有理饱和稠密 |
+| [`ChiralHeat.Periods.vanish`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L174) | theorem | 从整点上正定推出一个实分量为零 |
+| [`ChiralHeat.Periods.nonzero`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L197) | theorem | 另一个实分量非平凡 |
+| [`ChiralHeat.Harmonic.index`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L222) | theorem | 从核中的线性单射和模值域的满射推出指标不等式 |
+| [`ChiralHeat.Hodge.index`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L264) | theorem | 由周期映射、调和代表和热核比较条件推出实指标严格为正 |
 
 ## 矩序列中有限组指数项的分离
 
@@ -380,6 +506,35 @@ import Math.Library.Analysis.RectMean
 | [`RectMean.plain`](../../../lean/Math/Library/Analysis/RectMean.lean#L112) | lemma | 非零频率的平均为零 |
 | [`RectMean.pair`](../../../lean/Math/Library/Analysis/RectMean.lean#L123) | lemma | 若两频率不互为相反向量，且同频时同相，则乘积平均在同频时为 1/2，异频时为零 |
 
+## 紧扰动的球面零点与指标界
+
+用正交投影或奇对称的距离加权近似下降到有限维。在一般实赋范空间中，从有限维亏格和紧性得到精确零点。
+
+```lean
+import Math.Library.Analysis.RelativeFredholm
+```
+
+[源码](../../../lean/Math/Library/Analysis/RelativeFredholm.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`RelativeSphere.Fredholm.finite_preimage`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L47) | theorem | 有限维子空间的 Fredholm 原像仍为有限维 |
+| [`RelativeSphere.Fredholm.preimage_rank`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L63) | theorem | 原像维数的分解 |
+| [`RelativeSphere.Fredholm.index_gap`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L83) | theorem | 正指标给出的严格维数差 |
+| [`RelativeSphere.Fredholm.defect_compact`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L154) | theorem | 有限秩误差作用在有界集上的相对紧性 |
+| [`RelativeSphere.Fredholm.closed_image`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L182) | theorem | 闭有界集上利用紧余项证明像闭 |
+| [`RelativeSphere.Fredholm.projected_zero`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L262) | theorem | 正交投影后在有限维球面上取得零点 |
+| [`RelativeSphere.Fredholm.sphere`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L335) | theorem | 内积目标空间的零点定理 |
+| [`RelativeSphere.Fredholm.average_close`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L387) | theorem | 有限距离权给出的近似误差 |
+| [`RelativeSphere.Fredholm.odd_approx`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L424) | theorem | 任意实赋范空间中的有限维奇近似 |
+| [`RelativeSphere.Fredholm.finite_approximation`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L475) | theorem | 只在给定球面上使用紧余项的有限维近似 |
+| [`RelativeSphere.Fredholm.sphere_normed`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L545) | theorem | 一般实赋范目标空间的球面零点定理 |
+| [`RelativeSphere.Fredholm.rank_bound`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L565) | theorem | 零点集有界蕴含实指标非正 |
+| [`RelativeSphere.Fredholm.linear_estimate`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L587) | theorem | 第二个观测量在核上单射时的线性估计 |
+| [`RelativeSphere.Fredholm.system_compact`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L648) | theorem | 二次系统余项的紧性 |
+| [`RelativeSphere.Fredholm.system_bounded`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L685) | theorem | 从第一分量的观测界推出整个零点集有界 |
+| [`RelativeSphere.Fredholm.system_rank`](../../../lean/Math/Library/Analysis/RelativeFredholm.lean#L698) | theorem | 两个紧嵌入与双线性耦合下的指标界 |
+
 ## 算术平均与几何平均矩阵的奇数项极值
 
 给定长度 n 的概率向量，在两矩阵中各自选取最大的 2m+1 项。对每个 m ≥ 0 及 n ≥ m+1，确定两项和相加的精确最大值与全部等号条件。
@@ -453,6 +608,93 @@ import Math.Library.Analysis.SharpMeans
 | [`SharpMeans.odd_max`](../../../lean/Math/Library/Analysis/SharpMeans.lean#L994) | theorem | 各选 2d−5 项时的精确最大值 |
 | [`SharpMeans.odd_top_sum`](../../../lean/Math/Library/Analysis/SharpMeans.lean#L1011) | theorem | 任意 m ≥ 0 且 n ≥ m+1 时各取 2m+1 项的精确最大值 |
 | [`SharpMeans.odd_top_equality`](../../../lean/Math/Library/Analysis/SharpMeans.lean#L1021) | theorem | 各取 2m+1 项时的全部极值向量 |
+
+## 旋量的六次积分界与实指标
+
+从自对偶交换关系与散度公式导出积分恒等式，经极化、三次测试和连续配对推广到弱解。
+
+```lean
+import Math.Library.Analysis.SpinEnergy
+```
+
+[源码](../../../lean/Math/Library/Analysis/SpinEnergy.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`RelativeSphere.Energy.clifford`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L90) | theorem | Clifford 反对易关系 |
+| [`RelativeSphere.Energy.hopf_lift`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L66) | theorem | 作用在自身的矩映射给出三次旋量 |
+| [`RelativeSphere.Energy.power_positive`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L61) | theorem | 三次测试导数的正性 |
+| [`RelativeSphere.Energy.norm_estimate`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L237) | theorem | 由负曲率部分的三次积分估计六次范数 |
+| [`RelativeSphere.Energy.derivative_power`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L257) | theorem | 三次测试的方向导数 |
+| [`RelativeSphere.Energy.cubic_bound`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L313) | theorem | 用三次测试方程得到解的范数界 |
+| [`RelativeSphere.Energy.Data.index`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L362) | theorem | 从能量恒等式和紧嵌入推出非正指标 |
+| [`RelativeSphere.Energy.residual_cont`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L608) | theorem | 弱测试中各积分配对的连续性 |
+| [`RelativeSphere.Energy.cubic_of_dense`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L618) | theorem | 在稠密子空间上验证测试等式即可 |
+| [`RelativeSphere.Energy.test_covariance`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L667) | theorem | 三次测试与联络变化的相容性 |
+| [`RelativeSphere.Energy.polarize`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L820) | theorem | 从对角恒等式得到混合配对 |
+| [`RelativeSphere.Energy.Core.index`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L904) | theorem | 从未加权二次恒等式推出实指标非正 |
+| [`RelativeSphere.Energy.curvature_trace`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L978) | theorem | 实配对仅依赖曲率块的迹 |
+| [`RelativeSphere.Energy.twist_moment`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L983) | theorem | 一形式曲率的耦合系数 |
+| [`RelativeSphere.Energy.local_identity`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L990) | theorem | 逐点能量差等于四倍散度 |
+| [`RelativeSphere.Energy.twisted_plus`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L1009) | theorem | 扭曲联络二阶导数的自对偶交替部分 |
+| [`RelativeSphere.Energy.Jets.core`](../../../lean/Math/Library/Analysis/SpinEnergy.lean#L1085) | theorem | 利用交换关系和散度积分公式推出二次恒等式 |
+
+## Hopf 映射、局部正规轨道与有向延拓
+
+从四元数对称的二阶展开得到局部模型，用隐函数消去横向变量。用紧空间上的有向弧证明端点的带符号计数守恒。
+
+```lean
+import Math.Library.Analysis.SpinModel
+```
+
+[源码](../../../lean/Math/Library/Analysis/SpinModel.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`PinModel.hopf_orbit`](../../../lean/Math/Library/Analysis/SpinModel.lean#L131) | theorem | Hopf 映射的纤维恰为相位轨道 |
+| [`PinModel.pin_iff_factor`](../../../lean/Math/Library/Analysis/SpinModel.lean#L267) | theorem | 二次型具有指定对称性当且仅当经 Hopf 映射分解 |
+| [`PinModel.lin_lift`](../../../lean/Math/Library/Analysis/SpinModel.lean#L326) | theorem | 线性化与显式提升的复合公式 |
+| [`PinModel.quotient_estimate`](../../../lean/Math/Library/Analysis/SpinModel.lean#L459) | theorem | 比较轨道距离与 Hopf 坐标 |
+| [`PinModel.Remainder.strict`](../../../lean/Math/Library/Analysis/SpinModel.lean#L532) | theorem | 余项下降到商空间后的严格可微性 |
+| [`PinModel.Germ.local_perturb`](../../../lean/Math/Library/Analysis/SpinModel.lean#L888) | theorem | 二阶连续可微芽在任意小扰动下的局部模型 |
+| [`PinModel.Reduction.Transverse.graph_exists`](../../../lean/Math/Library/Analysis/SpinModel.lean#L964) | theorem | Banach 空间上的横向隐函数 |
+| [`PinModel.Reduction.Solves.regular_lift`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1135) | theorem | 约化后的正则性提升到原方程 |
+| [`PinModel.Reduction.Split.local_perturb`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1411) | theorem | 核与余核分裂下的局部扰动 |
+| [`PinModel.Reduction.RegularFibre.card`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1452) | theorem | 正则纤维的等价类计数 |
+| [`OrientedArcs.Oriented.cuts`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1613) | theorem | 紧性给出的有限切分 |
+| [`OrientedArcs.Cuts.segment_balance`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1682) | theorem | 弧段两端的关联计数 |
+| [`OrientedArcs.continuation`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1733) | theorem | 两端带符号计数的延拓 |
+| [`PinModel.Count.Pairing.even_total`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1827) | theorem | 自由配对给出偶数贡献 |
+| [`PinModel.Count.orientation`](../../../lean/Math/Library/Analysis/SpinModel.lean#L1901) | theorem | 由局部轨道与有向延拓推出定向乘子为正 |
+
+## 近似热核的有限谱和与对角线
+
+从余项的有限加权和估计推出统一误差。点态核分解给出可积对角线及谱和公式，配对谱的公共项在有限截断时相消。
+
+```lean
+import Math.Library.Analysis.TraceBalance
+```
+
+[源码](../../../lean/Math/Library/Analysis/TraceBalance.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.propagate`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L44) | theorem | 用指数权将余项界传到解的有限和 |
+| [`TraceBalance.test_rank_one`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L81) | theorem | 秩一算子的有限加权和估计 |
+| [`TraceBalance.IntegralFamily.estimate`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L124) | theorem | 积分族的有限加权和估计 |
+| [`TraceBalance.IntegralFamily.parseval`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L136) | theorem | 用 Parseval 公式计算基上的求和 |
+| [`TraceBalance.Factors.sum`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L165) | theorem | 分解给出的谱和极限 |
+| [`TraceBalance.Approx.error`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L203) | theorem | 单组谱的统一截断误差 |
+| [`TraceBalance.trunc_tendsto`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L231) | theorem | 保留有限零模后的截断极限 |
+| [`TraceBalance.compare`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L254) | theorem | 相同谱尾的两组近似迹之差 |
+| [`TraceBalance.identify`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L266) | theorem | 由小时间极限识别零模维数差 |
+| [`TraceBalance.Resolution.cost`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L347) | theorem | 用逐点上界估计分解的积分 |
+| [`TraceBalance.Resolution.diagonal`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L353) | theorem | 分解的内积积分等于实际对角线积分 |
+| [`TraceBalance.Resolution.exchange`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L369) | theorem | 对角矩阵元的换序积分 |
+| [`TraceBalance.Resolved.factors`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L416) | theorem | 由核分解得到 Hilbert 空间上的估计 |
+| [`TraceBalance.Parametrix.toApprox`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L471) | def | 从核与余项获得近似谱数据 |
+| [`TraceBalance.fiber_trace`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L512) | theorem | 有限维纤维上的对角迹积分 |
+| [`TraceBalance.diagonal_formula`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L521) | theorem | 从对角线展开推出实维数差的积分公式 |
 
 ## 有限字母表上的码、Kraft 界与逐字母提升
 
@@ -1526,6 +1768,30 @@ import Math.Library.LinearAlgebra.BinaryPowers
 | [`BinaryPowers.existsUnique`](../../../lean/Math/Library/LinearAlgebra/BinaryPowers.lean#L73) | theorem | 特征零时给定系数向量的唯一展开 |
 | [`BinaryPowers.expand`](../../../lean/Math/Library/LinearAlgebra/BinaryPowers.lean#L84) | theorem | 特征零时对所有取值同时成立的幂和展开 |
 
+## 变化正标架与交叉型的定向
+
+以双曲平面上的和坐标投影比较正标架，计算含两个负 E₈ 块的实型的正负指标。
+
+```lean
+import Math.Library.LinearAlgebra.PositiveFrames
+```
+
+[源码](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`PositiveFrames.Positive.injective`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L75) | theorem | 正子空间在和坐标上的投影是单射 |
+| [`PositiveFrames.Positive.dim_le`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L84) | theorem | 正子空间的维数上界 |
+| [`PositiveFrames.Moving.same_side`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L119) | theorem | 连续标架路径保持投影行列式的符号 |
+| [`PositiveFrames.Moving.reverses`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L133) | theorem | 奇数个正方向反转时的行列式符号 |
+| [`PositiveFrames.root_identity`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L167) | theorem | E₈ 型的平方和分解 |
+| [`PositiveFrames.pos_rank`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L233) | theorem | 正指标恰等于双曲块数 |
+| [`PositiveFrames.neg_rank`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L288) | theorem | 负指标比正指标多十六 |
+| [`PositiveFrames.embed_spans`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L345) | theorem | 整点张成整个实向量空间 |
+| [`PositiveFrames.action_unique`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L350) | theorem | 整点上的相等决定实线性作用 |
+| [`PositiveFrames.determinant_of_integral`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L354) | theorem | 由整作用求端点标架的过渡行列式符号 |
+| [`PositiveFrames.pairing_unique`](../../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean#L388) | theorem | 整点上的配对决定实双线性型 |
+
 ## 张量幂和的内积与逼近误差
 
 把任意阶张量内积化为交叉 Gram 矩阵的逐项幂和。在收缩条件下由二阶最优性推出正交归一性，再用严格列范数界定量改进高阶误差。
@@ -1853,3 +2119,29 @@ import Math.Library.Topology.CubicalDegreeTwo
 | [`PhaseObstruction.Cubical.intersect`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L323) | def | 四维循环上的二阶上同调交叉配对 |
 | [`PhaseObstruction.Cubical.intersect_cls`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L326) | theorem | 在代表元上计算交叉配对 |
 | [`PhaseObstruction.Cubical.intersect_push`](../../../lean/Math/Library/Topology/CubicalDegreeTwo.lean#L330) | theorem | 循环下推和类拉回的配对等式 |
+
+## 有固定子空间的相对 Borsuk–Ulam 定理
+
+用模二余链在固定子球面上处理对径映射，再逐个加入变号方向。目标的变号维数严格较小且固定维数相等，就有零点。
+
+```lean
+import Math.Library.Topology.RelativeSphere
+```
+
+[源码](../../../lean/Math/Library/Topology/RelativeSphere.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`RelativeSphere.prism_add`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L120) | theorem | 棱柱算子对余链的加性 |
+| [`RelativeSphere.prism_identity`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L132) | theorem | 棱柱算子的余链恒等式 |
+| [`RelativeSphere.sweep_identity`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L168) | theorem | 分段推进时的望远镜恒等式 |
+| [`RelativeSphere.cone_identity`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L288) | theorem | 加锥点及细分后的恒等式 |
+| [`RelativeSphere.cone_support`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L363) | theorem | 锥形细分的支集控制 |
+| [`RelativeSphere.eval_cycle`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L418) | theorem | 球面配对在余边界上消失 |
+| [`RelativeSphere.chooseHalf_sum`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L589) | theorem | 按标号的有限集划分自由轨道 |
+| [`RelativeSphere.tower_eval`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L702) | theorem | 对称余链在逐层加锥上的求值 |
+| [`RelativeSphere.relative_obstruction`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L741) | theorem | 固定方向和变号方向的联合标号障碍 |
+| [`RelativeSphere.mesh_small`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L1044) | theorem | 选取一致的细分精度 |
+| [`RelativeSphere.pieces_clean`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L1051) | theorem | 足够细的单形不含冲突标号 |
+| [`RelativeSphere.sphere_zero`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L1132) | theorem | 给定分离方向时的球面零点定理 |
+| [`RelativeSphere.finite_zero`](../../../lean/Math/Library/Topology/RelativeSphere.lean#L1280) | theorem | 任意有限维实赋范乘积空间的相对零点定理 |

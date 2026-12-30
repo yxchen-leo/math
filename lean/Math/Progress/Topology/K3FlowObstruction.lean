@@ -1,9 +1,11 @@
 module
 
-public import Math.Support.Topology.K3FlowObstruction
+public import Math.Support.Topology.K3FlowObstruction.HeatApplication
 
 /-!
-The direct C¹ return and the transport of a marked intersection form
-are proved. The obstruction to uniform approximation is conditional
-on PhaseObstruction.Cubical.Realization and PhaseObstruction.Cubical.FamiliesBound.
+A smooth representative of the monodromy has been constructed in Lean.
+The spinor obstruction now has a variant obtained from local transport
+and approximate kernels. It needs no index formula as an extra hypothesis.
+Construction of the topological example and global geometric data on
+the four-manifold remains external.
 -/

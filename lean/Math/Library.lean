@@ -6,11 +6,20 @@ public import Math.Library.Algebra.SignedPolynomial
 public import Math.Library.Algebra.WordPolynomial
 public import Math.Library.Algebra.WordSeries
 public import Math.Library.Analysis.CentralBinomial
+public import Math.Library.Analysis.ChiralHeat
 public import Math.Library.Analysis.DyadicSampling
+public import Math.Library.Analysis.FamilyInverse
+public import Math.Library.Analysis.FlowApproximation
+public import Math.Library.Analysis.FrameDivergence
+public import Math.Library.Analysis.HeatIndex
 public import Math.Library.Analysis.MomentSeparation
 public import Math.Library.Analysis.PowerBrackets
 public import Math.Library.Analysis.RectMean
+public import Math.Library.Analysis.RelativeFredholm
 public import Math.Library.Analysis.SharpMeans
+public import Math.Library.Analysis.SpinEnergy
+public import Math.Library.Analysis.SpinModel
+public import Math.Library.Analysis.TraceBalance
 public import Math.Library.Combinatorics.AlphabetLift
 public import Math.Library.Combinatorics.BergeEnds
 public import Math.Library.Combinatorics.BergeRankThree
@@ -28,11 +37,13 @@ public import Math.Library.Combinatorics.TreeParity
 public import Math.Library.Combinatorics.TripleDeficit
 public import Math.Library.Geometry.PocketFrame
 public import Math.Library.LinearAlgebra.BinaryPowers
+public import Math.Library.LinearAlgebra.PositiveFrames
 public import Math.Library.LinearAlgebra.SymmetricPowerSums
 public import Math.Library.NumberTheory.RadixComparison
 public import Math.Library.NumberTheory.SignedDigits
 public import Math.Library.NumberTheory.SternPressure
 public import Math.Library.NumberTheory.SternTree
 public import Math.Library.Topology.CubicalDegreeTwo
+public import Math.Library.Topology.RelativeSphere
 
 /-! Reusable results with no dependency on a paper or a challenge. -/

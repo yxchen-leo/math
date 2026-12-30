@@ -11,11 +11,20 @@
 - [二元词上的非交换整系数多项式](Math/Library/Algebra/WordPolynomial.lean) · `Math.Library.Algebra.WordPolynomial`
 - [非交换二元形式级数的有限次计算](Math/Library/Algebra/WordSeries.lean) · `Math.Library.Algebra.WordSeries`
 - [归一化中心二项式系数的加权和](Math/Library/Analysis/CentralBinomial.lean) · `Math.Library.Analysis.CentralBinomial`
+- [四维旋量扭曲的分次迹](Math/Library/Analysis/ChiralHeat.lean) · `Math.Library.Analysis.ChiralHeat`
 - [收敛数列的取样和插值](Math/Library/Analysis/DyadicSampling.lean) · `Math.Library.Analysis.DyadicSampling`
+- [紧流形上经过恒等映射的光滑映射族](Math/Library/Analysis/FamilyInverse.lean) · `Math.Library.Analysis.FamilyInverse`
+- [沿给定流同时逼近函数和导数](Math/Library/Analysis/FlowApproximation.lean) · `Math.Library.Analysis.FlowApproximation`
+- [可测标架中的散度积分](Math/Library/Analysis/FrameDivergence.lean) · `Math.Library.Analysis.FrameDivergence`
+- [热迹比较、周期映射与实指标](Math/Library/Analysis/HeatIndex.lean) · `Math.Library.Analysis.HeatIndex`
 - [矩序列中有限组指数项的分离](Math/Library/Analysis/MomentSeparation.lean) · `Math.Library.Analysis.MomentSeparation`
 - [用乘法上下界确定指数增长率](Math/Library/Analysis/PowerBrackets.lean) · `Math.Library.Analysis.PowerBrackets`
 - [正方形上的空间平均](Math/Library/Analysis/RectMean.lean) · `Math.Library.Analysis.RectMean`
+- [紧扰动的球面零点与指标界](Math/Library/Analysis/RelativeFredholm.lean) · `Math.Library.Analysis.RelativeFredholm`
 - [算术平均与几何平均矩阵的奇数项极值](Math/Library/Analysis/SharpMeans.lean) · `Math.Library.Analysis.SharpMeans`
+- [旋量的六次积分界与实指标](Math/Library/Analysis/SpinEnergy.lean) · `Math.Library.Analysis.SpinEnergy`
+- [Hopf 映射、局部正规轨道与有向延拓](Math/Library/Analysis/SpinModel.lean) · `Math.Library.Analysis.SpinModel`
+- [近似热核的有限谱和与对角线](Math/Library/Analysis/TraceBalance.lean) · `Math.Library.Analysis.TraceBalance`
 - [有限字母表上的码、Kraft 界与逐字母提升](Math/Library/Combinatorics/AlphabetLift.lean) · `Math.Library.Combinatorics.AlphabetLift`
 - [带标签集合族的路径覆盖与稀疏端点集](Math/Library/Combinatorics/BergeEnds.lean) · `Math.Library.Combinatorics.BergeEnds`
 - [带标签线性森林的增广与路径覆盖界](Math/Library/Combinatorics/BergeRankThree.lean) · `Math.Library.Combinatorics.BergeRankThree`
@@ -33,12 +42,14 @@
 - [十点八边禁形三元系的有限上界与缺失点对](Math/Library/Combinatorics/TripleDeficit.lean) · `Math.Library.Combinatorics.TripleDeficit`
 - [整数格路与六条外框边的分离](Math/Library/Geometry/PocketFrame.lean) · `Math.Library.Geometry.PocketFrame`
 - [二元线性型的幂与齐次多项式展开](Math/Library/LinearAlgebra/BinaryPowers.lean) · `Math.Library.LinearAlgebra.BinaryPowers`
+- [变化正标架与交叉型的定向](Math/Library/LinearAlgebra/PositiveFrames.lean) · `Math.Library.LinearAlgebra.PositiveFrames`
 - [张量幂和的内积与逼近误差](Math/Library/LinearAlgebra/SymmetricPowerSums.lean) · `Math.Library.LinearAlgebra.SymmetricPowerSums`
 - [有限系数列的进位与借位检验](Math/Library/NumberTheory/RadixComparison.lean) · `Math.Library.NumberTheory.RadixComparison`
 - [有界整数的带符号二进制展开](Math/Library/NumberTheory/SignedDigits.lean) · `Math.Library.NumberTheory.SignedDigits`
 - [Stern 矩增长率的指数展开与等差子列上的不可表示性](Math/Library/NumberTheory/SternPressure.lean) · `Math.Library.NumberTheory.SternPressure`
 - [Stern 树从非负初值出发的共同指数增长率](Math/Library/NumberTheory/SternTree.lean) · `Math.Library.NumberTheory.SternTree`
 - [整系数二阶立方上同调与四维配对](Math/Library/Topology/CubicalDegreeTwo.lean) · `Math.Library.Topology.CubicalDegreeTwo`
+- [有固定子空间的相对 Borsuk–Ulam 定理](Math/Library/Topology/RelativeSphere.lean) · `Math.Library.Topology.RelativeSphere`
 
 ## Paper interfaces
 

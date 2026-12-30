@@ -9,7 +9,7 @@
 
 在闭光滑五维流形上构造周期为 2 的连续流，其半单位时间映射同任意联合 C¹ 流的任意正时间映射均有统一正距离。截面同胚于 K3 曲面。
 
-**核验范围**　完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验返回微分同胚的直接构造、截面同伦比较、二阶整系数上同调、交叉配对转移和格上的计算。具体对合及其悬挂的光滑化、四维流形族不等式及所需比较定理尚未形式化。最后一条定理为条件反证。
+**核验范围**　完整书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面与光滑代表元的构造、整系数配对转移、相对球面零点定理和 Fredholm 指标界。还证明了在各自假设下的能量估计、局部输运和近似热核比较。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线缺给定乘积的光滑化实现及实际流形上的旋结构、椭圆分析和上同调比较等。
 
 ### [阶段性成果](../Math/Progress/README.md)
 
@@ -17,6 +17,30 @@
 
 [单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.motion_of_time_map`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1505) · [`PhaseObstruction.CircleMotion.COne.return_map`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1492) · [`PhaseObstruction.CircleMotion.Change.related`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L621) · [`PhaseObstruction.Involution.section_return`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L723) · [`PhaseObstruction.Cubical.Carries.transfer`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1614) · [`PhaseObstruction.Cubical.lattice_odd_action`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1749)
 
-**条件推导**　最终反证仍依赖 Realization 与 FamiliesBound。前者要求给定作用的拓扑实现与悬挂的光滑结构，后者需要四维流形族不等式、光滑化及上同调比较。
+**条件推导**　这条反证仍依赖 Realization 与 FamiliesBound，需要给定作用的拓扑实现、悬挂的光滑结构及四维流形族不等式。后续已独立构造光滑代表元。
 
 [单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.Involution.separation_of_obstruction`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1536) · [`PhaseObstruction.Involution.refutation_direct`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1560) · [`PhaseObstruction.Cubical.bound_of_related`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1763) · [`PhaseObstruction.Cubical.no_return`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1772) · [`PhaseObstruction.Cubical.refutation`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1788)
+
+**已证步骤**　已证明沿流的一阶光滑逼近，进而构造同伦类不变的光滑相位、光滑纤维和联合 C¹ 的匀速流。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.SmoothSection.near_phase`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L69) · [`PhaseObstruction.SmoothSection.smooth_motion_of_time_map`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L132) · [`PhaseObstruction.SmoothSection.SmoothPhase.level`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L343) · [`PhaseObstruction.SmoothSection.SmoothPhase.return_map`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L375)
+
+**已证步骤**　用原始点的权重拼接局部平移，迭代一整圈得到纤维上的光滑微分同胚，显式同伦保留先前的比较。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.SmoothSection.SmoothPhase.translation`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothRepresentative.lean#L207) · [`PhaseObstruction.SmoothSection.SmoothPhase.full_path`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothRepresentative.lean#L281) · [`PhaseObstruction.SmoothSection.SmoothPhase.representative`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothRepresentative.lean#L375)
+
+**已证步骤**　验证 E₈ 格的整数间隙与临界嵌入，另由标记作用和变化正标架证明给定的有向计数数据会产生矛盾。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.Cubical.Definite.gap`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L201) · [`PhaseObstruction.Cubical.Definite.no_contraction`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L224) · [`PhaseObstruction.Cubical.Definite.stretch_dot`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L253) · [`PhaseObstruction.Cubical.Definite.undetected`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L331) · [`PhaseObstruction.Cubical.Gauge.action_eq`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L74) · [`PhaseObstruction.Cubical.Gauge.impossible`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L114)
+
+**条件推导**　分别以有向计数、奇正定格和偶正定格得到条件反证。尚需构造相应的总空间，另需规范理论输入或对角化。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.Cubical.Gauge.refutation_by_counts`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L149) · [`PhaseObstruction.Cubical.Definite.odd_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L530) · [`PhaseObstruction.Cubical.Definite.even_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L542)
+
+**条件推导**　三条路线都可以把四维障碍限制在光滑对象上。具体的拓扑实现和几何输入仍待证明。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`PhaseObstruction.Cubical.smooth_families_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothApplication.lean#L170) · [`PhaseObstruction.Cubical.Gauge.smooth_refutation_by_counts`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothApplication.lean#L133) · [`RelativeSphere.Energy.Charts.smooth_spin_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothApplication.lean#L79)
+
+**条件推导**　从旋量能量估计和热迹比较得到相反的指标界。未证明 ProductRealization rootForm 和 HeatInput，后者包括构造实际流形上的旋结构、椭圆分析、调和比较与近似热核数据。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`RelativeSphere.Energy.Charts.no_smooth_return_by_heat`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L45) · [`RelativeSphere.Energy.Charts.heat_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L67)

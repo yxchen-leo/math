@@ -13,13 +13,24 @@ The suspension of an involution of a topological K3 surface admits a smooth tota
 
 ## Scope of verification
 
-完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验返回微分同胚的直接构造、截面同伦比较、二阶整系数上同调、交叉配对转移和格上的计算。具体对合及其悬挂的光滑化、四维流形族不等式及所需比较定理尚未形式化。最后一条定理为条件反证。
+完整书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面与光滑代表元的构造、整系数配对转移、相对球面零点定理和 Fredholm 指标界。还证明了在各自假设下的能量估计、局部输运和近似热核比较。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线缺给定乘积的光滑化实现及实际流形上的旋结构、椭圆分析和上同调比较等。
 
 ### Related library modules
 
 These modules can be imported separately. Their individual statements determine the coverage.
 
 - [整系数二阶立方上同调与四维配对](../../lean/Math/Library/Topology/CubicalDegreeTwo.lean) · `Math.Library.Topology.CubicalDegreeTwo`
+- [Hopf 映射、局部正规轨道与有向延拓](../../lean/Math/Library/Analysis/SpinModel.lean) · `Math.Library.Analysis.SpinModel`
+- [变化正标架与交叉型的定向](../../lean/Math/Library/LinearAlgebra/PositiveFrames.lean) · `Math.Library.LinearAlgebra.PositiveFrames`
+- [有固定子空间的相对 Borsuk–Ulam 定理](../../lean/Math/Library/Topology/RelativeSphere.lean) · `Math.Library.Topology.RelativeSphere`
+- [紧扰动的球面零点与指标界](../../lean/Math/Library/Analysis/RelativeFredholm.lean) · `Math.Library.Analysis.RelativeFredholm`
+- [旋量的六次积分界与实指标](../../lean/Math/Library/Analysis/SpinEnergy.lean) · `Math.Library.Analysis.SpinEnergy`
+- [可测标架中的散度积分](../../lean/Math/Library/Analysis/FrameDivergence.lean) · `Math.Library.Analysis.FrameDivergence`
+- [沿给定流同时逼近函数和导数](../../lean/Math/Library/Analysis/FlowApproximation.lean) · `Math.Library.Analysis.FlowApproximation`
+- [紧流形上经过恒等映射的光滑映射族](../../lean/Math/Library/Analysis/FamilyInverse.lean) · `Math.Library.Analysis.FamilyInverse`
+- [四维旋量扭曲的分次迹](../../lean/Math/Library/Analysis/ChiralHeat.lean) · `Math.Library.Analysis.ChiralHeat`
+- [近似热核的有限谱和与对角线](../../lean/Math/Library/Analysis/TraceBalance.lean) · `Math.Library.Analysis.TraceBalance`
+- [热迹比较、周期映射与实指标](../../lean/Math/Library/Analysis/HeatIndex.lean) · `Math.Library.Analysis.HeatIndex`
 
 ## Sources and related work
 
@@ -51,6 +62,69 @@ The marked geometric realization and the families bound remain unproved in Lean.
 - [`PhaseObstruction.Cubical.bound_of_related`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1763)
 - [`PhaseObstruction.Cubical.no_return`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1772)
 - [`PhaseObstruction.Cubical.refutation`](../../lean/Math/Support/Topology/K3FlowObstruction.lean#L1788)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+A single positive time moving every phase yields a smooth phase in the given homotopy class, a smooth fiber and a jointly C¹ unit-speed motion.
+
+The motion itself is only asserted to be C¹. The next construction gives a smooth representative of the return.
+
+- [`PhaseObstruction.SmoothSection.near_phase`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L69)
+- [`PhaseObstruction.SmoothSection.smooth_motion_of_time_map`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L132)
+- [`PhaseObstruction.SmoothSection.SmoothPhase.level`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L343)
+- [`PhaseObstruction.SmoothSection.SmoothPhase.return_map`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothSection.lean#L375)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+Short local translations, weighted at the original point, give a smooth diffeomorphism of the fiber preserving every intertwining comparison up to homotopy.
+
+This constructs a representative. A four-dimensional obstruction to it is still needed.
+
+- [`PhaseObstruction.SmoothSection.SmoothPhase.translation`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothRepresentative.lean#L207)
+- [`PhaseObstruction.SmoothSection.SmoothPhase.full_path`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothRepresentative.lean#L281)
+- [`PhaseObstruction.SmoothSection.SmoothPhase.representative`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothRepresentative.lean#L375)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+The E₈ summand has a sharp integral gap. A comparison of marked actions and moving positive frames is incompatible with the stated oriented count data.
+
+No diagonalization theorem or construction of the gauge moduli space is asserted.
+
+- [`PhaseObstruction.Cubical.Definite.gap`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L201)
+- [`PhaseObstruction.Cubical.Definite.no_contraction`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L224)
+- [`PhaseObstruction.Cubical.Definite.stretch_dot`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L253)
+- [`PhaseObstruction.Cubical.Definite.undetected`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L331)
+- [`PhaseObstruction.Cubical.Gauge.action_eq`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L74)
+- [`PhaseObstruction.Cubical.Gauge.impossible`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L114)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+The families comparison and the two definite product arguments each suffice under their respective geometric hypotheses.
+
+The first requires a geometric realization and gauge input. The latter two require realization of the corresponding products and diagonalization.
+
+- [`PhaseObstruction.Cubical.Gauge.refutation_by_counts`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L149)
+- [`PhaseObstruction.Cubical.Definite.odd_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L530)
+- [`PhaseObstruction.Cubical.Definite.even_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/Definite.lean#L542)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+A smooth-only obstruction suffices in the families, signed count and spinor arguments.
+
+Each application requires its own topological realization and four-dimensional geometric hypothesis.
+
+- [`PhaseObstruction.Cubical.smooth_families_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothApplication.lean#L170)
+- [`PhaseObstruction.Cubical.Gauge.smooth_refutation_by_counts`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothApplication.lean#L133)
+- [`RelativeSphere.Energy.Charts.smooth_spin_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/SmoothApplication.lean#L79)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+For the even definite product a contradiction follows from the spinor energy bound and an index comparison obtained by local transport and spectral tests of approximate heat kernels.
+
+ProductRealization rootForm and HeatInput are open. This requires actual spin, Fredholm, Hodge, spectral, transport and kernel data on the smooth four-manifolds in the hypothesis.
+
+- [`RelativeSphere.Energy.Charts.no_smooth_return_by_heat`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L45)
+- [`RelativeSphere.Energy.Charts.heat_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L67)
 
 [File inventory](materials.json)
 

@@ -9,7 +9,7 @@
   "scope": "conditional",
   "summary": "The suspension of an involution of a topological K3 surface admits a smooth total space. Its half-time map has positive uniform distance from all positive-time maps of jointly C¹ flows, even though the topological section is smoothable.",
   "summary_zh": "在闭光滑五维流形上构造周期为 2 的连续流，其半单位时间映射同任意联合 C¹ 流的任意正时间映射均有统一正距离。截面同胚于 K3 曲面。",
-  "coverage": "完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验返回微分同胚的直接构造、截面同伦比较、二阶整系数上同调、交叉配对转移和格上的计算。具体对合及其悬挂的光滑化、四维流形族不等式及所需比较定理尚未形式化。最后一条定理为条件反证。",
+  "coverage": "完整书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面与光滑代表元的构造、整系数配对转移、相对球面零点定理和 Fredholm 指标界。还证明了在各自假设下的能量估计、局部输运和近似热核比较。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线缺给定乘积的光滑化实现及实际流形上的旋结构、椭圆分析和上同调比较等。",
   "references": {
     "problem": "MO 239470",
     "branches": [],
@@ -21,7 +21,18 @@
     "materials": "preprints/k3-flow-obstruction/materials.json"
   },
   "library": [
-    "Math.Library.Topology.CubicalDegreeTwo"
+    "Math.Library.Topology.CubicalDegreeTwo",
+    "Math.Library.Analysis.SpinModel",
+    "Math.Library.LinearAlgebra.PositiveFrames",
+    "Math.Library.Topology.RelativeSphere",
+    "Math.Library.Analysis.RelativeFredholm",
+    "Math.Library.Analysis.SpinEnergy",
+    "Math.Library.Analysis.FrameDivergence",
+    "Math.Library.Analysis.FlowApproximation",
+    "Math.Library.Analysis.FamilyInverse",
+    "Math.Library.Analysis.ChiralHeat",
+    "Math.Library.Analysis.TraceBalance",
+    "Math.Library.Analysis.HeatIndex"
   ],
   "progress": [
     {
@@ -53,7 +64,88 @@
       ],
       "claim": "The two remaining hypotheses imply the negation of the uniform approximation assertion.",
       "boundary": "The marked geometric realization and the families bound remain unproved in Lean. The written proof uses external results.",
-      "summary_zh": "最终反证仍依赖 Realization 与 FamiliesBound。前者要求给定作用的拓扑实现与悬挂的光滑结构，后者需要四维流形族不等式、光滑化及上同调比较。"
+      "summary_zh": "这条反证仍依赖 Realization 与 FamiliesBound，需要给定作用的拓扑实现、悬挂的光滑结构及四维流形族不等式。后续已独立构造光滑代表元。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction.SmoothSection",
+      "kind": "proved-step",
+      "declarations": [
+        "PhaseObstruction.SmoothSection.near_phase",
+        "PhaseObstruction.SmoothSection.smooth_motion_of_time_map",
+        "PhaseObstruction.SmoothSection.SmoothPhase.level",
+        "PhaseObstruction.SmoothSection.SmoothPhase.return_map"
+      ],
+      "claim": "A single positive time moving every phase yields a smooth phase in the given homotopy class, a smooth fiber and a jointly C¹ unit-speed motion.",
+      "boundary": "The motion itself is only asserted to be C¹. The next construction gives a smooth representative of the return.",
+      "summary_zh": "已证明沿流的一阶光滑逼近，进而构造同伦类不变的光滑相位、光滑纤维和联合 C¹ 的匀速流。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction.SmoothRepresentative",
+      "kind": "proved-step",
+      "declarations": [
+        "PhaseObstruction.SmoothSection.SmoothPhase.translation",
+        "PhaseObstruction.SmoothSection.SmoothPhase.full_path",
+        "PhaseObstruction.SmoothSection.SmoothPhase.representative"
+      ],
+      "claim": "Short local translations, weighted at the original point, give a smooth diffeomorphism of the fiber preserving every intertwining comparison up to homotopy.",
+      "boundary": "This constructs a representative. A four-dimensional obstruction to it is still needed.",
+      "summary_zh": "用原始点的权重拼接局部平移，迭代一整圈得到纤维上的光滑微分同胚，显式同伦保留先前的比较。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction.Definite",
+      "kind": "proved-step",
+      "declarations": [
+        "PhaseObstruction.Cubical.Definite.gap",
+        "PhaseObstruction.Cubical.Definite.no_contraction",
+        "PhaseObstruction.Cubical.Definite.stretch_dot",
+        "PhaseObstruction.Cubical.Definite.undetected",
+        "PhaseObstruction.Cubical.Gauge.action_eq",
+        "PhaseObstruction.Cubical.Gauge.impossible"
+      ],
+      "claim": "The E₈ summand has a sharp integral gap. A comparison of marked actions and moving positive frames is incompatible with the stated oriented count data.",
+      "boundary": "No diagonalization theorem or construction of the gauge moduli space is asserted.",
+      "summary_zh": "验证 E₈ 格的整数间隙与临界嵌入，另由标记作用和变化正标架证明给定的有向计数数据会产生矛盾。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction.Definite",
+      "kind": "conditional",
+      "declarations": [
+        "PhaseObstruction.Cubical.Gauge.refutation_by_counts",
+        "PhaseObstruction.Cubical.Definite.odd_refutation",
+        "PhaseObstruction.Cubical.Definite.even_refutation"
+      ],
+      "claim": "The families comparison and the two definite product arguments each suffice under their respective geometric hypotheses.",
+      "boundary": "The first requires a geometric realization and gauge input. The latter two require realization of the corresponding products and diagonalization.",
+      "summary_zh": "分别以有向计数、奇正定格和偶正定格得到条件反证。尚需构造相应的总空间，另需规范理论输入或对角化。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction.SmoothApplication",
+      "kind": "conditional",
+      "declarations": [
+        "PhaseObstruction.Cubical.smooth_families_refutation",
+        "PhaseObstruction.Cubical.Gauge.smooth_refutation_by_counts",
+        "RelativeSphere.Energy.Charts.smooth_spin_refutation"
+      ],
+      "claim": "A smooth-only obstruction suffices in the families, signed count and spinor arguments.",
+      "boundary": "Each application requires its own topological realization and four-dimensional geometric hypothesis.",
+      "summary_zh": "三条路线都可以把四维障碍限制在光滑对象上。具体的拓扑实现和几何输入仍待证明。"
+    },
+    {
+      "module": "Math.Progress.Topology.K3FlowObstruction",
+      "implementation": "Math.Support.Topology.K3FlowObstruction.HeatApplication",
+      "kind": "conditional",
+      "declarations": [
+        "RelativeSphere.Energy.Charts.no_smooth_return_by_heat",
+        "RelativeSphere.Energy.Charts.heat_refutation"
+      ],
+      "claim": "For the even definite product a contradiction follows from the spinor energy bound and an index comparison obtained by local transport and spectral tests of approximate heat kernels.",
+      "boundary": "ProductRealization rootForm and HeatInput are open. This requires actual spin, Fredholm, Hodge, spectral, transport and kernel data on the smooth four-manifolds in the hypothesis.",
+      "summary_zh": "从旋量能量估计和热迹比较得到相反的指标界。未证明 ProductRealization rootForm 和 HeatInput，后者包括构造实际流形上的旋结构、椭圆分析、调和比较与近似热核数据。"
     }
   ]
 }
