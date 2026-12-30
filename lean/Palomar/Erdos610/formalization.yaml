@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Counting sets that avoid maximal cliques
+  description: Erdős Problem 610 (i). For every positive integer q and every graph on n ≥ 2^(256 q^4) vertices
+    the minimum number meeting all nontrivial maximal cliques is at most n − q√n. A positive nondecreasing
+    multiplier gives a strict inequality at every positive order.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+  role: substantive-development
+sources:
+- title: Counting sets that avoid maximal cliques
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/math/blob/1b2904f38868ed0ddd2c9e6f4c92ba5a46839a8f/preprints/erdos-610-clique-transversals/paper.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorem 1.1 and Corollary 4.2, with the uniform limit in Section 1
+  note: Companion paper with the same counting argument. Only the first question is addressed.
+- title: Erdős Problem 610, first question
+  type: web discussion
+  relationship: independently-proves
+  id: https://www.erdosproblems.com/610
+  note: One multiplier works for all sufficiently large orders and all graphs of each order. The proof avoids
+    clique colouring estimates.
+- title: Covering the cliques of a graph with vertices
+  authors:
+  - Paul Erdős
+  - Tibor Gallai
+  - Zsolt Tuza
+  type: paper
+  id: https://doi.org/10.1016/0012-365X(92)90681-5
+  relationship: background
+  location: Pages 279–280
+- title: A note on the clique-transversal number
+  authors:
+  - Przemek Chojecki
+  id: https://www.ulam.ai/research/erdos610.pdf
+  type: paper
+  relationship: background
+  note: Earlier deduction of a stronger estimate using a clique colouring bound. That bound is not a premise
+    of this proof.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean
+  relationship: adapts
+  note: Three finite-set definitions of the Formal Conjectures authors, reproduced with attribution under Apache-2.0.
+- id: https://github.com/AItoBit/formal-conjectures/blob/1584447424bec3db6589383ce59a2798c2010ce7/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/CliqueTransversal.lean
+  relationship: adapts
+  note: AItoBit proposed the set formulation in Formal Conjectures PR 7140. The predicate has been renamed
+    to coexist with the finite-set definition. This submission proves equality on finite types.
+- id: https://www.ulam.ai/research/erdos610.lean
+  relationship: independent
+  note: The companion file of Chojecki uses an external bound. No declaration is imported from it.
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C69
+  - 05C35
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    tool_setup: Lean 4.33.1 for development, Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+      for this repository. Python for audit scripts.
+  notes: OpenAI Codex (gpt-6.3-astra, reasoning efforts persistent and max) contributed substantially to the
+    research, the counting proof, the Lean implementation, the checks and the exposition. Chen Yanxi directed
+    the project.
+status:
+  scope: Five comparison targets for part (i) and eight supporting declarations in the proof module. The five
+    placeholders in the separate statement module specify obligations and are not dependencies of the solution.
+    No statement of part (ii) or claim about the JMRS algorithm belongs to this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Erdos610.erdos_610.parts.i
+    file: lean/Math/Combinatorics/Erdos610/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Erdos610.strict_all
+    file: lean/Math/Combinatorics/Erdos610/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: Erdos610.uniform_set
+    file: lean/Math/Combinatorics/Erdos610/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: CliqueAvoiding.uniform_multiple
+    file: lean/Math/Combinatorics/Erdos610/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: SimpleGraph.num_eq_number
+    file: lean/Math/Combinatorics/Erdos610/Main.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+fidelity:
+  divergences: Graphs at order n use the labelled vertex type Fin n. Every n-element vertex set is equivalent
+    to this type, and relabelling preserves cliques, inclusion and intersection. The finite theorem squares
+    two nonnegative quantities, using the complement size n − τ. The proof also handles a strict inequality
+    for n > 0, with the multiplier extended at zero. The conclusion is stated directly, without a question
+    wrapper. No uniform positive multiple of √(n log n) is asserted.
+review:
+  status: unchecked
+  notes: 'No independent editorial assessment is claimed. The solution was compiled and its five target declarations
+    were checked with #print axioms.'
+alignment:
+  challenge: lean/ComparatorChallenges/Erdos610.lean
+  solution: lean/Math/Combinatorics/Erdos610/Main.lean
+  comparator: lean/ComparatorChallenges/Erdos610.json
+  statements:
+  - source: Section 1, answer to the first question via Theorem 1.1
+    lean: Erdos610.erdos_610.parts.i
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Corollary 4.2, strict inequality at every positive order, extended at zero
+    lean: Erdos610.strict_all
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Section 1, first question expressed using maximal subsets
+    lean: Erdos610.uniform_set
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Theorem 1.1, squared natural-number form
+    lean: CliqueAvoiding.uniform_multiple
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Section 2, equality of the finite-set and set transversal numbers on finite types
+    lean: SimpleGraph.num_eq_number
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Maximal finite cliques and nontrivial maximal subsets
+    lean: SimpleGraph.big_iff_nontrivial
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Transversal predicates on finite graphs
+    lean: SimpleGraph.set_iff_finset
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Lemma 2.2, a class with one neighbourhood trace
+    lean: CliqueAvoiding.Trace.class_bound
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Lemma 2.3, encoding bounded intersections
+    lean: CliqueAvoiding.Trace.low_by_good
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Proposition 3.1, counting in one outside class
+    lean: CliqueAvoiding.Trace.fiber_inequality
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Proposition 3.1, summation over all centres
+    lean: CliqueAvoiding.Trace.degree_estimate
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Lemma 4.1, the parameter bound
+    lean: CliqueAvoiding.Trace.logarithmic_degree
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+  - source: Corollary 4.2, divergence of the integer multiplier
+    lean: Erdos610.multiple_tendsto
+    module: lean/Math/Combinatorics/Erdos610/Main.lean
+    status: proved
+acknowledgements: Erdős, Gallai and Tuza posed the clique transversal problem. The Formal Conjectures authors
+  and AItoBit supplied the two formulations. Prior conditional work is cited in the paper. No source endorsement
+  is claimed.

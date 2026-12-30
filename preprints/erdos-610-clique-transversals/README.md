@@ -19,4 +19,18 @@ Related results · [Recolouring on rook graphs](../rook-recolouring/README.md)
 
 Paper SHA-256 · `1594950a9e878b6b47e75110125b5464c2769c62568e8fa5abb31c2c42a454b0`
 
+## Lean in this collection
+
+[Challenge](../../lean/ComparatorChallenges/Erdos610.lean) · [Solution](../../lean/Math/Combinatorics/Erdos610/Main.lean) · [Comparator](../../lean/ComparatorChallenges/Erdos610.json) · [Metadata](../../lean/Palomar/Erdos610/formalization.yaml)
+
+Import `Math.Combinatorics.Erdos610.Main` for this result.
+
+- [`Erdos610.erdos_610.parts.i`](../../lean/Math/Combinatorics/Erdos610/Main.lean#L712) · [Claim](../../lean/ComparatorChallenges/Erdos610.lean#L85)
+- [`Erdos610.strict_all`](../../lean/Math/Combinatorics/Erdos610/Main.lean#L743) · [Claim](../../lean/ComparatorChallenges/Erdos610.lean#L90)
+- [`Erdos610.uniform_set`](../../lean/Math/Combinatorics/Erdos610/Main.lean#L736) · [Claim](../../lean/ComparatorChallenges/Erdos610.lean#L96)
+- [`CliqueAvoiding.uniform_multiple`](../../lean/Math/Combinatorics/Erdos610/Main.lean#L644) · [Claim](../../lean/ComparatorChallenges/Erdos610.lean#L101)
+- [`SimpleGraph.num_eq_number`](../../lean/Math/Combinatorics/Erdos610/Main.lean#L120) · [Claim](../../lean/ComparatorChallenges/Erdos610.lean#L106)
+
+The alignment lists 13 proved declarations, including the 5 targets above.
+
 [All results](../../CONTENTS.md) · [Lean catalogue](../../lean/CATALOGUE.md)

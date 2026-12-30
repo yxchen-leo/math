@@ -23,5 +23,10 @@
   },
   "related": [
     "rook-recolouring"
-  ]
+  ],
+  "lean": {
+    "config": "lean/ComparatorChallenges/Erdos610.json",
+    "metadata": "lean/Palomar/Erdos610/formalization.yaml",
+    "project": "lean"
+  }
 }

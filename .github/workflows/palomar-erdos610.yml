@@ -1,0 +1,16 @@
+name: Palomar preflight for Erdős 610 (i)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: erdos610test
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"lean","comparator_config_path":"lean/ComparatorChallenges/Erdos610.json","formalization_metadata_path":"lean/Palomar/Erdos610/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

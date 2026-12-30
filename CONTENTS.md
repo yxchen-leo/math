@@ -3,7 +3,7 @@
 
 [Papers](docs/Manuscripts.md) · [Notes](docs/Research.md) · [Topics](topics/README.md) · [Public contributions](docs/Contributions.md) · [Proof scope](docs/Verification.md)
 
-65 topics · 179 records · 14 integrated proof developments · 459 comparison targets · 2 intermediate modules
+65 topics · 179 records · 15 integrated proof developments · 464 comparison targets · 2 intermediate modules
 
 [公共 Lean 库](lean/Math/Library/README.md) · [论文定理](lean/CATALOGUE.md) · [阶段性成果](lean/Math/Progress/README.md) · [组织方式](docs/Structure.md)
 
@@ -134,7 +134,7 @@ Open a title for the exact claim, manuscript, provenance and any original regist
 | Combinatorics | [Dyadic four-cycle obstructions](preprints/dyadic-four-cycles/README.md) · [PDF](preprints/dyadic-four-cycles/paper.pdf) | MO 519718 (local problem) | Restricted scope | [49 targets](lean/docs/dyadic-four-cycles.md) |
 | Combinatorics | [Eight triples on at least eleven points](preprints/eight-triples-eleven-points/README.md) · [Read](preprints/eight-triples-eleven-points/notes/01.md) | arXiv 2506.01739 | Restricted scope | [Library modules](preprints/eight-triples-eleven-points/README.md) |
 | Combinatorics | [Clique transversals of K₄-free graphs](preprints/erdos-151-clique-transversals/README.md) · [Read](preprints/erdos-151-clique-transversals/notes/01.md) | Erdős 151 · K₄-free variant | Restricted scope | — |
-| Combinatorics | [Clique transversals and free sets](preprints/erdos-610-clique-transversals/README.md) · [PDF](preprints/erdos-610-clique-transversals/paper.pdf) | Erdős 610 (i) | Result as stated | — |
+| Combinatorics | [Clique transversals and free sets](preprints/erdos-610-clique-transversals/README.md) · [PDF](preprints/erdos-610-clique-transversals/paper.pdf) | Erdős 610 (i) | Result as stated | [5 targets](lean/docs/clique-transversals.md) |
 | Combinatorics | [Four-cycle comparisons · early draft](preprints/four-cycle-comparison-note/README.md) · [PDF](preprints/four-cycle-comparison-note/paper.pdf) | MO 519718 · local comparison | Restricted scope | [Library modules](preprints/four-cycle-comparison-note/README.md) |
 | Combinatorics | [An edge involution for spanning-tree divisibility](preprints/gillibert-tree-divisibility/README.md) · [Read](preprints/gillibert-tree-divisibility/notes/01.md) | Gillibert · spanning trees | Result as stated | [Library modules](preprints/gillibert-tree-divisibility/README.md) |
 | Combinatorics | [Four misère octal games](preprints/misere-octal-outcomes/README.md) · [PDF](preprints/misere-octal-outcomes/paper.pdf) | Octal games 0.552, 0.553, 0.734 and 0.735 | Result as stated | — |

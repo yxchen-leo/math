@@ -55,6 +55,15 @@
       "relationship": "formalizes"
     },
     {
+      "title": "Counting sets that avoid maximal cliques",
+      "authors": [
+        "Chen Yanxi"
+      ],
+      "id": "../preprints/erdos-610-clique-transversals/paper.pdf",
+      "type": "paper",
+      "relationship": "formalizes"
+    },
+    {
       "title": "Non-D-finiteness for permutations avoiding 1234 and 1324",
       "authors": [
         "Chen Yanxi"
@@ -872,6 +881,31 @@
         "declaration": "CycleComparison.Polygon.placement_threshold",
         "file": "Math/Combinatorics/DyadicFourCycles/PolygonGeometry.lean",
         "comparator_config": "ComparatorChallenges/DyadicFourCycles.json"
+      },
+      {
+        "declaration": "Erdos610.erdos_610.parts.i",
+        "file": "Math/Combinatorics/Erdos610/Main.lean",
+        "comparator_config": "ComparatorChallenges/Erdos610.json"
+      },
+      {
+        "declaration": "Erdos610.strict_all",
+        "file": "Math/Combinatorics/Erdos610/Main.lean",
+        "comparator_config": "ComparatorChallenges/Erdos610.json"
+      },
+      {
+        "declaration": "Erdos610.uniform_set",
+        "file": "Math/Combinatorics/Erdos610/Main.lean",
+        "comparator_config": "ComparatorChallenges/Erdos610.json"
+      },
+      {
+        "declaration": "CliqueAvoiding.uniform_multiple",
+        "file": "Math/Combinatorics/Erdos610/Main.lean",
+        "comparator_config": "ComparatorChallenges/Erdos610.json"
+      },
+      {
+        "declaration": "SimpleGraph.num_eq_number",
+        "file": "Math/Combinatorics/Erdos610/Main.lean",
+        "comparator_config": "ComparatorChallenges/Erdos610.json"
       },
       {
         "declaration": "PermutationAvoidanceClaim.no_recurrence",

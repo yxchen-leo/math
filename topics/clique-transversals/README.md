@@ -5,6 +5,8 @@
 
 [全部专题](../../CONTENTS.md) · [论文](../../docs/Manuscripts.md) · [研究笔记](../../docs/Research.md)
 
+[逐条查看题面、证明与前提](../../lean/docs/clique-transversals.md)
+
 ## [Clique transversals and free sets](../../preprints/erdos-610-clique-transversals/README.md)
 
 [Erdős 610](https://www.erdosproblems.com/610) (i) · Result as stated · Chen Yanxi

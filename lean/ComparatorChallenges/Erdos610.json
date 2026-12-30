@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ComparatorChallenges.Erdos610",
+  "solution_module": "Math.Combinatorics.Erdos610.Main",
+  "theorem_names": [
+    "Erdos610.erdos_610.parts.i",
+    "Erdos610.strict_all",
+    "Erdos610.uniform_set",
+    "CliqueAvoiding.uniform_multiple",
+    "SimpleGraph.num_eq_number"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
