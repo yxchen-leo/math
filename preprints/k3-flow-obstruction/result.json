@@ -9,7 +9,7 @@
   "scope": "full",
   "summary": "The suspension of an involution of a topological K3 surface admits a smooth total space. Its half-time map has positive uniform distance from all positive-time maps of jointly C¹ flows, even though the topological section is smoothable.",
   "summary_zh": "在闭光滑五维流形上构造周期为 2 的连续流，其半单位时间映射同任意联合 C¹ 流的任意正时间映射均有统一正距离。截面同胚于 K3 曲面。",
-  "coverage": "完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验悬挂流、单时刻分离的条件定理、纤维同伦等价和返回映射比较。具体四维流形的构造、五维悬挂的光滑结构、光滑纤维丛原理和规范理论障碍仍由书面论证提供。",
+  "coverage": "完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验返回微分同胚的直接构造、截面同伦比较、二阶整系数上同调、交叉配对转移和格上的计算。具体对合及其悬挂的光滑化、四维流形族不等式及所需比较定理尚未形式化。最后一条定理为条件反证。",
   "references": {
     "problem": "MO 239470",
     "branches": []

@@ -4,7 +4,10 @@
     "notes/01.md",
     "FlowReturn.lean",
     "notes/02.md",
-    "PhaseObstruction.lean"
+    "PhaseObstruction.lean",
+    "notes/03.md",
+    "notes/04.md",
+    "K3Reduction.lean"
   ],
   "lean": {
     "file": "FlowReturn.lean",
@@ -382,5 +385,603 @@
       ]
     },
     "scope": "Conditional reduction. The concrete topology, smoothing, bundle theorem and gauge theory are outside the formalization."
+  },
+  "reduction": {
+    "file": "K3Reduction.lean",
+    "sha256": "6224b08c502b473ab8aa0502c4f5ea35b68cfb3765893c3dd9e9c0aabaaeb985",
+    "versions": [
+      "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    ],
+    "axioms": {
+      "PhaseObstruction.time_deriv_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.has_time_deriv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.positive_mesh": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.local_weights": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.smooth_increment": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.coe_liftShort": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.liftShort_norm": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.liftShort_coe": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.continuous_twist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.half_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.twice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.proj_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.onto": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.quotient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.open_projection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.hausdorff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.metrizable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.phase_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.continuous_advance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.phase_translate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.periodic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.return_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.nonzero_mesh": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.telescope_circle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_continuousAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.liftShort_continuousAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.homotopy_lift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.continuous_transfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.inverse_homotopy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.monodromy_homotopy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.change_of_homotopy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Change.related": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.Related.conjugate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.half_nonzero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.twice_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.section_bijective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.section_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.monodromy_related": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.orbitLift_of_lift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.orbitLift_nonempty": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.at_time": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.expansion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.line_bijective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.inverse_cont": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.inverse_nonempty": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.Inverse.time_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.lift_local_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.turn_self": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.smooth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.smooth_moved_phase": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.regularize": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.shear_deriv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.shear_inverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.local_time_inverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.OrbitLift.Inverse.smooth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.translate_smooth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.transverse_motion": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.split_scalar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.split_germ": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.transverse_coordinate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.slice_at_of_transverse": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.open_cut": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.chart_of_germs": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.SliceAt.chart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.SliceChart.compatible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.SliceChart.manifold": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.SliceChart.restrict_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.slice_atlas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.COne.level": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.CircleMotion.COne.return_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.motion_of_time_map": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.forced_phase_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.separation_of_obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Involution.refutation_direct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.d2_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.d2_smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.d2_d1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.d1_mem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pull_cls": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.cls_surjective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pull_comp": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pull_id": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.prism_formula": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pull_homotopic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.of_path": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.of_related": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.leibniz12": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.leibniz21": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.cup12_normal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.cup21_normal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pairing_push": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pairing_bound_left": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pairing_bound_right": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pairing_sub_left": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pairing_sub_right": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.pairing_congr": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.intersect_cls": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.intersect_push": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.Carries.transfer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.root_identity": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.sq8_nonpos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.root_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.root_nonneg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.switch_involutive": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.switch_plus": [
+        "propext",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.dot_self_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.lattice_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.lattice_primitive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.lattice_positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.lattice_negative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.lattice_isometry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.lattice_odd_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.bound_of_related": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.no_return": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhaseObstruction.Cubical.refutation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "scope": "Conditional reduction with Realization and FamiliesBound as hypotheses. Includes a C¹ first return construction, cubical pairing and its transport and the lattice computation. No proof of the two external geometric inputs."
   }
 }

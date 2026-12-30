@@ -8,8 +8,8 @@ The suspension of an involution of a topological K3 surface admits a smooth tota
 
 ## Verification
 
-[Lean proof guide](notes/02.md) · [PhaseObstruction.lean](PhaseObstruction.lean) · [FlowReturn.lean](FlowReturn.lean) · [Verification record](materials.json)
+[Lean proof guide](notes/03.md) · [中文说明](notes/04.md) · [K3Reduction.lean](K3Reduction.lean) · [Verification record](materials.json)
 
-The written counterexample uses published topology theorems. The first Lean file proves the single-time implication and compares all possible smooth return maps up to homotopy. Its last theorem is conditional on a smooth structure, a bundle principle and an obstruction to smooth realization. The second file verifies three auxiliary formulas in the integral proof.
+The standalone file proves the return construction, the integral cohomology comparison and the lattice calculations. Its last theorem has two explicit external hypotheses. It was checked separately on Lean 4.33.1 and 4.35.0, with axiom audits of all 118 named theorems. The earlier files are separate snapshots. Compile each independently, since declarations overlap.
 
-完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验悬挂流、单时刻分离的条件定理、纤维同伦等价和返回映射比较。具体四维流形的构造、五维悬挂的光滑结构、光滑纤维丛原理和规范理论障碍仍由书面论证提供。
+完整书面反例。否定答案已有 @bravehon8690 的早期记录。本稿给出截面可光滑化的例子，并加强为单个时刻的分离。Lean 已核验返回微分同胚的直接构造、截面同伦比较、二阶整系数上同调、交叉配对转移和格上的计算。具体对合及其悬挂的光滑化、四维流形族不等式及所需比较定理尚未形式化。最后一条定理为条件反证。
