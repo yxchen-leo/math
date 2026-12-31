@@ -1008,9 +1008,9 @@
     "sha256": "75f3d3eb661bcb222404e1d489693784d5aafa4c80e7046cfca183c2686e95d9"
   },
   "k3-flow-obstruction": {
-    "notes": 10,
+    "notes": 14,
     "lean": 0,
     "computation": 0,
-    "sha256": "ec7f44691fa460ba2216511dbb931978242d4bfab33a1aa09f4ff0f6e267249b"
+    "sha256": "612fe63e873ebe6d8d691aa285acc46f7aa34bb0b6754a0205467c014e66a8fb"
   }
 }

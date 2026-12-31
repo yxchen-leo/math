@@ -1,11 +1,11 @@
 module
 
-public import Math.Support.Topology.K3FlowObstruction.HeatApplication
+public import Math.Support.Topology.K3FlowObstruction.LocalHeatApplication
+public import Math.Support.Topology.K3FlowObstruction.CriticalApplication
 
 /-!
-A smooth representative of the monodromy has been constructed in Lean.
-The spinor obstruction now has a variant obtained from local transport
-and approximate kernels. It needs no index formula as an extra hypothesis.
-Construction of the topological example and global geometric data on
-the four-manifold remains external.
+Two comparisons using heat kernels are included. The last argument
+works on a single L² domain and caps the quadratic curvature field.
+A smoothable marked product and the construction of the required
+geometric data on the four-dimensional fiber remain open in Lean.
 -/

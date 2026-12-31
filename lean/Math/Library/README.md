@@ -215,6 +215,55 @@ import Math.Library.Algebra.WordSeries
 | [`WordSeries.stable`](../../../lean/Math/Library/Algebra/WordSeries.lean#L131) | theorem | 常数项为零时增加一级截断不改变已有低次系数 |
 | [`WordSeries.inverse_through`](../../../lean/Math/Library/Algebra/WordSeries.lean#L143) | theorem | 带符号分解对应的有限几何和覆盖给定长度以内的每个词 |
 
+## 临界指数下的旋量能量与指标
+
+用平方可积的曲率和四次可积的旋量构造奇紧扰动。由标量 Sobolev 估计、积分恒等式和 Fredholm 性控制零点的定义域范数。
+
+```lean
+import Math.Library.Analysis.CappedEnergy
+```
+
+[源码](../../../lean/Math/Library/Analysis/CappedEnergy.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`RelativeSphere.Energy.Capped.cov_symbol`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L66) | theorem | 协变导数的 Dirac 收缩 |
+| [`RelativeSphere.Energy.Capped.cov_slope`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L77) | theorem | 模长平方的弱导数在联络扰动下不变 |
+| [`RelativeSphere.Energy.Capped.density_lower`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L92) | theorem | 由模长平方的二次范数控制四次范数 |
+| [`RelativeSphere.Energy.Capped.scalar_bound`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L105) | theorem | 从标量 Sobolev 估计和能量界得到临界范数界 |
+| [`RelativeSphere.Energy.Capped.controlled`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L169) | theorem | 截断场在耦合方程零点处的积分界 |
+| [`RelativeSphere.Energy.Capped.extend`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L227) | theorem | 将积分恒等式延伸到完整定义域 |
+| [`RelativeSphere.Energy.Capped.compact_perturb`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L251) | theorem | 固定参数下的紧扰动算子 |
+| [`RelativeSphere.Energy.Capped.bounded_of_estimate`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L289) | theorem | 由两个函数范数控制零点的定义域范数 |
+| [`RelativeSphere.Energy.Capped.SmoothData.nonpositive`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L326) | theorem | 球面零点定理给出的非正实指标 |
+| [`RelativeSphere.Energy.Capped.Jets.smooth`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L362) | theorem | 从局部二阶数据和散度积分得到能量恒等式 |
+| [`RelativeSphere.Energy.Capped.exclusion`](../../../lean/Math/Library/Analysis/CappedEnergy.lean#L389) | theorem | 同一定义域上两个相反指标界的矛盾 |
+
+## 截断二次项与紧乘法
+
+给出紧算子族的一致紧性判据及临界 Hölder 乘法的紧性引理。对旋量的有界偶二次项给出强制性估计。
+
+```lean
+import Math.Library.Analysis.CappedSpinor
+```
+
+[源码](../../../lean/Math/Library/Analysis/CappedSpinor.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`RelativeSphere.Energy.Capped.lipschitz`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L54) | theorem | 到单位球的径向截断是二倍 Lipschitz 映射 |
+| [`RelativeSphere.Energy.Capped.lip_quad`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L102) | theorem | 截断后的二次映射的全局 Lipschitz 界 |
+| [`RelativeSphere.Energy.Capped.field_even`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L134) | theorem | 诱导的平方可积场在变号下不变 |
+| [`RelativeSphere.Energy.Capped.field_bound`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L140) | theorem | 有限体积上场的统一范数界 |
+| [`RelativeSphere.Energy.Capped.compact_action`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L159) | theorem | 紧算子的全有界族作用于有界球 |
+| [`RelativeSphere.Energy.Capped.family`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L198) | theorem | 参数取自紧嵌入时的非线性紧性 |
+| [`RelativeSphere.Energy.Capped.index`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L212) | theorem | 一类奇紧扰动零点有界时的非正指标 |
+| [`RelativeSphere.Energy.Capped.fixed`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L258) | theorem | 本质有界系数的乘法通过紧嵌入分解 |
+| [`RelativeSphere.Energy.Capped.compact_multiplication`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L272) | theorem | 用简单函数逼近得到一般有限指数系数的紧乘法 |
+| [`RelativeSphere.Energy.Capped.coercive`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L299) | theorem | 与曲率下界配合的截断势估计 |
+| [`RelativeSphere.Energy.Capped.energy`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L329) | theorem | 同时控制旋量和协变导数的点态不等式 |
+| [`RelativeSphere.Energy.Capped.invariant`](../../../lean/Math/Library/Analysis/CappedSpinor.lean#L337) | theorem | 模长平方的导数与联络变化无关 |
+
 ## 归一化中心二项式系数的加权和
 
 给定正整数 a，用相邻参数对应的和作差，得到 w(m)/(m+a) 的有限和与无穷和上界。这里 w(m) = C(2m,m)/4^m。
@@ -271,6 +320,28 @@ import Math.Library.Analysis.ChiralHeat
 | [`ChiralHeat.Transport.laplacian`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L409) | theorem | 第一个输运系数在中心的二阶导数之和 |
 | [`ChiralHeat.Transport.value`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L417) | theorem | 中心第二个输运系数的分次迹 |
 | [`ChiralHeat.transport_ratio`](../../../lean/Math/Library/Analysis/ChiralHeat.lean#L446) | theorem | 从径向方程和中心数据推出负八倍关系 |
+
+## 同一定义域上的核维数与热核
+
+将紧逆的谱、局部输运、体积计算及测试截面连接到同一个算子。交叉型正定时由周期映射和两套局部数据推出正指标。
+
+```lean
+import Math.Library.Analysis.DirectGreen
+```
+
+[源码](../../../lean/Math/Library/Analysis/DirectGreen.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.ColumnIn.test`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L38) | theorem | 由算子图上的列得到弱方程 |
+| [`TraceBalance.KernelAtlas.off_diagonal`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L83) | theorem | 在公共相位下合并各坐标片 |
+| [`TraceBalance.KernelAtlas.concentration`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L134) | theorem | 由正规测度条件得到近似初值 |
+| [`TraceBalance.LocalHeat.series_support`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L162) | theorem | 热展开支撑包含关系 |
+| [`TraceBalance.KernelAtlas.columns`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L172) | theorem | 光滑紧支撑测试涵盖全部热核列 |
+| [`TraceBalance.NormalCoordinates.toCharts`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L216) | theorem | 由相位、体积和算子图条件获得坐标热数据 |
+| [`TraceBalance.DirectData.index`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L271) | theorem | 从配对的算子直接获得核与余核的维数 |
+| [`TraceBalance.DirectComparison.balance`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L338) | theorem | 两侧零模的整数恒等式 |
+| [`TraceBalance.DirectHodge.index`](../../../lean/Math/Library/Analysis/DirectGreen.lean#L361) | theorem | 正定时的实指标严格为正 |
 
 ## 收敛数列的取样和插值
 
@@ -398,6 +469,103 @@ import Math.Library.Analysis.FrameDivergence
 | [`RelativeSphere.Energy.Charts.Cover.sum`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L273) | theorem | 单位分解与一阶导数求和 |
 | [`RelativeSphere.Energy.Charts.Cover.stokes`](../../../lean/Math/Library/Analysis/FrameDivergence.lean#L285) | theorem | 全局散度积分为零 |
 
+## 从图范数估计到紧逆与正则性
+
+由紧嵌入和先验估计证明闭像及核有限维。在正交补上构造约化逆，借助平滑化交换子估计恢复弱解的定义域。
+
+```lean
+import Math.Library.Analysis.GreenDomain
+```
+
+[源码](../../../lean/Math/Library/Analysis/GreenDomain.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`GreenPair.Domain.bijective`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L96) | theorem | 限制在横截子空间上的双射 |
+| [`GreenPair.Domain.green_compact`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L141) | theorem | 约化逆的紧性 |
+| [`GreenPair.Domain.adjoint_zero`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L178) | theorem | 伴随算子的零空间恰为调和子空间 |
+| [`GreenPair.Domain.spectrum`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L260) | theorem | 带两种零模的共同正谱 |
+| [`GreenPair.Estimate.finite`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L292) | theorem | 由图范数估计和紧嵌入得核有限维 |
+| [`GreenPair.Estimate.closed_image`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L304) | theorem | 闭单位球中闭集的像是闭集 |
+| [`GreenPair.Estimate.anti`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L321) | theorem | 在与核无交的闭子空间上的下界 |
+| [`GreenPair.Estimate.closed_range`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L347) | theorem | 通过闭补空间证明值域闭 |
+| [`GreenPair.Estimate.fredholm`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L367) | theorem | 余核有限维时的 Fredholm 性 |
+| [`GreenPair.Core.kernel`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L429) | theorem | 弱零空间与反向算子核的识别 |
+| [`GreenPair.Smoothing.converges`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L491) | theorem | 用交换子界和稠密性推广导数收敛 |
+| [`GreenPair.Smoothing.regularity`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L519) | theorem | 形式伴随图中的弱解属于反向定义域 |
+| [`GreenPair.EllipticData.spectrum`](../../../lean/Math/Library/Analysis/GreenDomain.lean#L562) | theorem | 用两个原始核的维数标记配对谱 |
+
+## 紧算子的两组配对谱
+
+在两个实 Hilbert 空间上由单个紧算子构造配对的正谱和各自的零模基。正谱指标集的可数性由紧性推出。
+
+```lean
+import Math.Library.Analysis.GreenPair
+```
+
+[源码](../../../lean/Math/Library/Analysis/GreenPair.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`GreenPair.symmetric`](../../../lean/Math/Library/Analysis/GreenPair.lean#L50) | theorem | 复合算子的对称性 |
+| [`GreenPair.null_iff`](../../../lean/Math/Library/Analysis/GreenPair.lean#L58) | theorem | 与原算子相同的零空间 |
+| [`GreenPair.strict`](../../../lean/Math/Library/Analysis/GreenPair.lean#L67) | theorem | 正模对应的特征值严格为正 |
+| [`GreenPair.exhaustive`](../../../lean/Math/Library/Analysis/GreenPair.lean#L92) | theorem | 正特征空间与零空间张成全空间 |
+| [`GreenPair.Modes.adjoint`](../../../lean/Math/Library/Analysis/GreenPair.lean#L155) | theorem | 归一化像的伴随关系 |
+| [`GreenPair.Modes.partner_orth`](../../../lean/Math/Library/Analysis/GreenPair.lean#L171) | theorem | 另一侧归一化像的正交归一性 |
+| [`GreenPair.Modes.partner_full`](../../../lean/Math/Library/Analysis/GreenPair.lean#L181) | theorem | 另一侧在零空间正交补中的完备性 |
+| [`GreenPair.Modes.join_total`](../../../lean/Math/Library/Analysis/GreenPair.lean#L241) | theorem | 添入零模基后稠密 |
+| [`GreenPair.compact_range`](../../../lean/Math/Library/Analysis/GreenPair.lean#L259) | theorem | 紧算子值域的可分性 |
+| [`GreenPair.Modes.countable`](../../../lean/Math/Library/Analysis/GreenPair.lean#L275) | theorem | 正模式的可数性 |
+| [`GreenPair.Modes.test`](../../../lean/Math/Library/Analysis/GreenPair.lean#L329) | theorem | 在复合算子图上测试谱关系 |
+| [`GreenPair.ParametrixMap.bases`](../../../lean/Math/Library/Analysis/GreenPair.lean#L351) | theorem | 具有公共正谱的两组基 |
+
+## 四维对角展开与零模
+
+从局部高斯表达式推出对角展开，控制二阶以后的积分误差，再比较两个手征算子的核维数。
+
+```lean
+import Math.Library.Analysis.HeatDiagonal
+```
+
+[源码](../../../lean/Math/Library/Analysis/HeatDiagonal.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.UpTo.expansion`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L51) | theorem | 沿纤维求和后的有限阶展开 |
+| [`TraceBalance.tail_control`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L71) | theorem | 前两阶相消后的线性误差界 |
+| [`TraceBalance.UpTo.heat`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L115) | theorem | 由对角系数识别指标所需的热数据 |
+| [`TraceBalance.KernelAtlas.integrable_coeff`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L154) | theorem | 局部系数的可积性 |
+| [`TraceBalance.KernelAtlas.diagonal`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L170) | theorem | 在相位为零处计算对角线 |
+| [`TraceBalance.KernelAtlas.all_orders`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L201) | theorem | 从列条件和局部初值获得各阶展开 |
+| [`TraceBalance.InCharts.promote`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L240) | theorem | 四维坐标条件给出可积展开 |
+| [`TraceBalance.LocalData.heat`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L255) | theorem | 从前三个系数比较得到热迹输入 |
+| [`TraceBalance.LocalComparison.balance`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L293) | theorem | 两组实零模维数的等式 |
+| [`TraceBalance.LocalHodge.promote`](../../../lean/Math/Library/Analysis/HeatDiagonal.lean#L315) | theorem | 将局部假设传到调和比较 |
+
+## 截断热展开与余项
+
+对有限热展开逐项作用微分算子，从程函条件和局部输运方程推出余项在小时间的一致估计。
+
+```lean
+import Math.Library.Analysis.HeatExpansion
+```
+
+[源码](../../../lean/Math/Library/Analysis/HeatExpansion.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.weight_time`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L59) | theorem | 时间幂次的导数 |
+| [`TraceBalance.layer_time`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L75) | theorem | 一项高斯展开的时间导数 |
+| [`TraceBalance.PairOp.heat_layer`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L94) | theorem | 程函条件下的单阶热方程 |
+| [`TraceBalance.PairOp.telescope`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L138) | theorem | 相邻阶之间的消项 |
+| [`TraceBalance.PairOp.heat_series`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L152) | theorem | 截断展开的精确余项 |
+| [`TraceBalance.PairOp.error_support`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L171) | theorem | 各阶输运误差的闭支撑 |
+| [`TraceBalance.LocalHeat.off`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L201) | theorem | 输运误差远离相位零集 |
+| [`TraceBalance.LocalHeat.residual_small`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L240) | theorem | 余项满足小时间导数界 |
+| [`TraceBalance.LocalHeat.evolution`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L270) | theorem | 局部参数解满足的演化等式 |
+| [`TraceBalance.LocalHeat.remainder_bound`](../../../lean/Math/Library/Analysis/HeatExpansion.lean#L288) | theorem | 局部余项的统一控制 |
+
 ## 热迹比较、周期映射与实指标
 
 结合径向输运和近似热核得到两组核维数的整数等式，再由定号周期映射及调和代表条件推出实指标严格为正。
@@ -422,6 +590,98 @@ import Math.Library.Analysis.HeatIndex
 | [`ChiralHeat.Periods.nonzero`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L197) | theorem | 另一个实分量非平凡 |
 | [`ChiralHeat.Harmonic.index`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L222) | theorem | 从核中的线性单射和模值域的满射推出指标不等式 |
 | [`ChiralHeat.Hodge.index`](../../../lean/Math/Library/Analysis/HeatIndex.lean#L264) | theorem | 由周期映射、调和代表和热核比较条件推出实指标严格为正 |
+
+## 一阶算子的复合与相位共轭
+
+从一阶算子的零阶系数和主符号定义二阶复合，计算指数共轭后的一阶和二阶相位项。
+
+```lean
+import Math.Library.Analysis.HeatOperator
+```
+
+[源码](../../../lean/Math/Library/Analysis/HeatOperator.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.FirstOrder.regular`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L50) | theorem | 光滑性在一阶算子作用下保持 |
+| [`TraceBalance.FirstOrder.exponential`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L85) | theorem | 对指数因子应用乘积公式 |
+| [`TraceBalance.FirstOrder.plus_symbol`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L98) | theorem | 符号关于相位的加法公式 |
+| [`TraceBalance.PairOp.exponential`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L138) | theorem | 两个一阶算子复合的指数共轭公式 |
+| [`TraceBalance.PairOp.sum`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L156) | theorem | 二阶复合与有限和交换 |
+| [`TraceBalance.PairOp.transport_smooth`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L166) | theorem | 输运项的光滑性 |
+| [`TraceBalance.FirstOrder.support`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L180) | theorem | 微分不扩大闭支撑 |
+| [`TraceBalance.PairOp.support_cross`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L202) | theorem | 混合项的支撑控制 |
+| [`TraceBalance.PairOp.Eikonal.square_eq`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L218) | theorem | 程函方程给出的二阶相位项 |
+| [`TraceBalance.PairOp.Eikonal.of_symbol`](../../../lean/Math/Library/Analysis/HeatOperator.lean#L225) | theorem | 由主符号恒等式推出程函条件 |
+
+## 局部高斯项及其高阶导数
+
+控制带时间幂次的高斯项，分别估计相位接近零和远离零的区域。对有限和给出一致余项界。
+
+```lean
+import Math.Library.Analysis.HeatPulse
+```
+
+[源码](../../../lean/Math/Library/Analysis/HeatPulse.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.bell_bound`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L41) | theorem | 指数因子的高阶空间导数估计 |
+| [`TraceBalance.bell_mul_bound`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L68) | theorem | 指数与系数乘积的导数界 |
+| [`TraceBalance.exp_near`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L100) | theorem | 相位接近零时的估计 |
+| [`TraceBalance.exp_far`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L109) | theorem | 远离零时指数衰减控制任意固定负幂 |
+| [`TraceBalance.uniform_jets`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L122) | theorem | 紧支撑条件下的统一导数控制 |
+| [`TraceBalance.Pulse.uniform`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L178) | theorem | 单个时间项的统一估计 |
+| [`TraceBalance.packet_uniform`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L230) | theorem | 将估计传递到有限和 |
+| [`TraceBalance.KernelAtlas.localized_regular`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L259) | theorem | 局部化核满足所需的边界条件 |
+| [`TraceBalance.packet_family`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L267) | theorem | 有限族所需的公共控制常数 |
+| [`TraceBalance.KernelAtlas.construct`](../../../lean/Math/Library/Analysis/HeatPulse.lean#L277) | theorem | 由坐标核的余项和测试数据构造近似基本解 |
+
+## 高斯集中与平方可积初值
+
+用 Schur 估计和连续函数的稠密性，把行质量和尾部条件转化为所有平方可积函数的弱初值。
+
+```lean
+import Math.Library.Analysis.InitialHeat
+```
+
+[源码](../../../lean/Math/Library/Analysis/InitialHeat.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.Schur.bound`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L159) | theorem | 两侧绝对积分界给出的双线性估计 |
+| [`TraceBalance.Schur.difference`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L171) | theorem | 两组测试函数之间的误差 |
+| [`TraceBalance.Schur.split_bound`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L196) | theorem | 分开估计邻域内外的积分 |
+| [`TraceBalance.Concentrates.continuous_test`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L265) | theorem | 连续测试函数的点态极限 |
+| [`TraceBalance.Concentrates.mixed_continuous`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L305) | theorem | 含连续因子的混合矩阵元极限 |
+| [`TraceBalance.Concentrates.limit`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L348) | theorem | 由稠密性推广到任意平方可积函数 |
+| [`TraceBalance.Concentrates.initial`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L375) | theorem | 归一化向量上的弱初值 |
+| [`TraceBalance.WeakColumn.test`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L393) | theorem | 由列条件得到对角测试 |
+| [`TraceBalance.KernelAtlas.from_columns`](../../../lean/Math/Library/Analysis/InitialHeat.lean#L425) | theorem | 弱列关系和初值给出所需的核 |
+
+## 用逐坐标积分分解核
+
+对下边界为零的函数反复使用微积分基本定理，把核表示成可控的秩一积分。紧支撑给出一致的混合导数界。
+
+```lean
+import Math.Library.Analysis.KernelBox
+```
+
+[源码](../../../lean/Math/Library/Analysis/KernelBox.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.measurable_by_basis`](../../../lean/Math/Library/Analysis/KernelBox.lean#L40) | theorem | 由可数正交基坐标判定可测性 |
+| [`TraceBalance.resolved_of_bounded`](../../../lean/Math/Library/Analysis/KernelBox.lean#L73) | theorem | 有界的分离变量积分给出带估计的核分解 |
+| [`TraceBalance.Box.start`](../../../lean/Math/Library/Analysis/KernelBox.lean#L102) | theorem | 在无坐标时初始化积分 |
+| [`TraceBalance.Box.step`](../../../lean/Math/Library/Analysis/KernelBox.lean#L140) | theorem | 添入一个积分变量 |
+| [`TraceBalance.Box.sum`](../../../lean/Math/Library/Analysis/KernelBox.lean#L208) | theorem | 有限个矩形分解的求和 |
+| [`TraceBalance.directional_regular`](../../../lean/Math/Library/Analysis/KernelBox.lean#L225) | theorem | 方向导数的正则性 |
+| [`TraceBalance.line_derivative`](../../../lean/Math/Library/Analysis/KernelBox.lean#L243) | theorem | 沿坐标直线求导 |
+| [`TraceBalance.zero_direction`](../../../lean/Math/Library/Analysis/KernelBox.lean#L250) | theorem | 切向微分保持另一边界上的零值 |
+| [`TraceBalance.Box.coordinates`](../../../lean/Math/Library/Analysis/KernelBox.lean#L308) | theorem | 由下边界条件恢复所有坐标 |
+| [`TraceBalance.KernelAtlas.resolve`](../../../lean/Math/Library/Analysis/KernelBox.lean#L391) | theorem | 由混合导数界分解坐标核 |
+| [`TraceBalance.KernelAtlas.compact`](../../../lean/Math/Library/Analysis/KernelBox.lean#L416) | theorem | 用紧支撑得到导数界与可积对角线 |
 
 ## 矩序列中有限组指数项的分离
 
@@ -457,6 +717,80 @@ import Math.Library.Analysis.MomentSeparation
 | [`MomentSeparation.eval_bound`](../../../lean/Math/Library/Analysis/MomentSeparation.lean#L231) | lemma | 测试多项式的积分绝对值不超过总变差 |
 | [`MomentSeparation.signed_bound`](../../../lean/Math/Library/Analysis/MomentSeparation.lean#L252) | theorem | 有限符号测度的高阶矩展开中系数和的绝对值不超过总变差 |
 
+## 局部热展开的坐标和标架变换
+
+在固定坐标中允许使用随核中心而变的正规坐标和标架。只要求支撑邻域内的一阶算子系数满足变换公式。
+
+```lean
+import Math.Library.Analysis.MovingFrames
+```
+
+[源码](../../../lean/Math/Library/Analysis/MovingFrames.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.FrameLaw.act`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L44) | theorem | 用链式法则和乘法法则变换一阶算子 |
+| [`TraceBalance.FrameLaw.symbol`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L58) | theorem | 主符号的坐标与标架变换 |
+| [`TraceBalance.Moving.lap`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L109) | theorem | 变换复合算子 |
+| [`TraceBalance.Moving.cross`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L114) | theorem | 变换一阶混合项 |
+| [`TraceBalance.Moving.eikonal`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L129) | theorem | 将程函方程传回原坐标 |
+| [`TraceBalance.Moving.error`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L146) | theorem | 传递每个阶数的输运误差 |
+| [`TraceBalance.Moving.support`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L155) | theorem | 变换后的支撑控制 |
+| [`TraceBalance.LocalHeat.transfer_transport`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L175) | theorem | 相位零集附近的输运等式 |
+| [`TraceBalance.LocalHeat.transfer_series`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L195) | theorem | 有限热展开的变换公式 |
+| [`TraceBalance.MovingChart.leading`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L254) | theorem | 移动坐标中的首项 |
+| [`TraceBalance.MovingChart.next`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L262) | theorem | 变换后的对角递推 |
+| [`TraceBalance.MovingChart.uniform`](../../../lean/Math/Library/Analysis/MovingFrames.lean#L275) | theorem | 固定坐标中的余项界 |
+
+## 正规坐标中的热核输运递推
+
+由主符号的极化和零阶项计算径向输运，构造每一阶光滑系数。证明截断在相位零集附近保持递推。
+
+```lean
+import Math.Library.Analysis.NormalChart
+```
+
+[源码](../../../lean/Math/Library/Analysis/NormalChart.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.PairOp.cross_jet`](../../../lean/Math/Library/Analysis/NormalChart.lean#L76) | theorem | 混合项只依赖一阶数据 |
+| [`TraceBalance.PairOp.polar`](../../../lean/Math/Library/Analysis/NormalChart.lean#L86) | theorem | 主符号的极化 |
+| [`TraceBalance.PairOp.principal_span`](../../../lean/Math/Library/Analysis/NormalChart.lean#L108) | theorem | 从秩一映射推广到一般导数 |
+| [`TraceBalance.NormalSymbol.principal`](../../../lean/Math/Library/Analysis/NormalChart.lean#L138) | theorem | 径向向量场给出的主部 |
+| [`TraceBalance.NormalSymbol.transport`](../../../lean/Math/Library/Analysis/NormalChart.lean#L149) | theorem | 完整的径向输运式 |
+| [`TraceBalance.PairOp.Passive.error`](../../../lean/Math/Library/Analysis/NormalChart.lean#L216) | theorem | 满足符号条件的截断保持输运误差 |
+| [`TraceBalance.NormalChart.smooth`](../../../lean/Math/Library/Analysis/NormalChart.lean#L261) | theorem | 递推系数的光滑性 |
+| [`TraceBalance.NormalChart.raw_eq`](../../../lean/Math/Library/Analysis/NormalChart.lean#L273) | theorem | 未截断的递推方程 |
+| [`TraceBalance.NormalChart.local_eq`](../../../lean/Math/Library/Analysis/NormalChart.lean#L295) | theorem | 相位零集附近的截断方程 |
+| [`TraceBalance.NormalChart.leading`](../../../lean/Math/Library/Analysis/NormalChart.lean#L316) | theorem | 对角线上首项的值 |
+| [`TraceBalance.NormalChart.next`](../../../lean/Math/Library/Analysis/NormalChart.lean#L322) | theorem | 对角线上的相邻阶关系 |
+| [`TraceBalance.NormalChart.uniform`](../../../lean/Math/Library/Analysis/NormalChart.lean#L336) | theorem | 从正规坐标的条件推出统一余项界 |
+
+## 高斯伸缩与局部测度
+
+将有限片参数化上的高斯核伸缩到固定尺度。从系数在原点的归一化、连续性和可积控制推出行列估计与集中。
+
+```lean
+import Math.Library.Analysis.NormalMeasure
+```
+
+[源码](../../../lean/Math/Library/Analysis/NormalMeasure.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.gauss_mass`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L50) | theorem | 归一化高斯的总质量 |
+| [`TraceBalance.gauss_zoom`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L81) | theorem | 伸缩后固定尺度的积分表达式 |
+| [`TraceBalance.gauss_limit`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L103) | theorem | 连续点处的高斯极限 |
+| [`TraceBalance.profile_bound`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L140) | theorem | 截断展开的可积控制 |
+| [`TraceBalance.profile_limit`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L149) | theorem | 高阶时间项在极限中消失 |
+| [`TraceBalance.NormalVolume.mass`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L190) | theorem | 从中心值计算局部质量极限 |
+| [`TraceBalance.NormalVolume.absolute`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L205) | theorem | 绝对积分的一致上界 |
+| [`TraceBalance.NormalVolume.tails`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L272) | theorem | 中心邻域以外的质量趋于零 |
+| [`TraceBalance.VolumeData.concentrates`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L318) | theorem | 由行列的局部体积公式推出集中 |
+| [`TraceBalance.Sheets.factor`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L378) | theorem | 按半径分解核与密度的乘积 |
+| [`TraceBalance.NormalMeasure.concentrates`](../../../lean/Math/Library/Analysis/NormalMeasure.lean#L460) | theorem | 从静态坐标条件得到全部初值估计 |
+
 ## 用乘法上下界确定指数增长率
 
 比较正数列在共同倍数处的上下界，证明超乘与次乘数列之间存在一个对每一项都成立的正底数幂界。若乘法误差为有界因子，则得到带同一常数的双侧估计和增长率唯一性。
@@ -477,6 +811,29 @@ import Math.Library.Analysis.PowerBrackets
 | [`PowerBrackets.bounded_defect`](../../../lean/Math/Library/Analysis/PowerBrackets.lean#L92) | theorem | 用固定乘法误差给出全序列双侧指数界 |
 | [`PowerBrackets.pow_order`](../../../lean/Math/Library/Analysis/PowerBrackets.lean#L107) | lemma | 最终成立的带系数幂不等式蕴含底数比较 |
 | [`PowerBrackets.unique`](../../../lean/Math/Library/Analysis/PowerBrackets.lean#L117) | theorem | 同一正数列的两个最终指数界具有相同底数 |
+
+## 带标量漂移的径向输运
+
+由区间积分构造欧拉算子加正常数的双侧逆。在中心消失的光滑漂移项可通过径向原函数和指数共轭消去。
+
+```lean
+import Math.Library.Analysis.RadialTransport
+```
+
+[源码](../../../lean/Math/Library/Analysis/RadialTransport.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.integrate_smooth`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L77) | theorem | 光滑被积函数在固定紧区间上的带参数积分 |
+| [`TraceBalance.Radial.action`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L119) | theorem | 径向伸缩的乘法作用 |
+| [`TraceBalance.Radial.solve_smooth`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L144) | theorem | 加权射线积分保持光滑性 |
+| [`TraceBalance.Radial.right_inverse`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L172) | theorem | 加权积分给出欧拉算子的右逆 |
+| [`TraceBalance.Radial.left_inverse`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L198) | theorem | 由微积分基本定理得到左逆 |
+| [`TraceBalance.Radial.primitive_smooth`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L243) | theorem | 径向原函数的光滑性 |
+| [`TraceBalance.Radial.primitive_diag`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L247) | theorem | 原函数在中心为零 |
+| [`TraceBalance.Radial.primitive_deriv`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L251) | theorem | 径向导数恢复函数减去中心值 |
+| [`TraceBalance.Radial.euler_dress`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L295) | theorem | 指数共轭消去零阶漂移 |
+| [`TraceBalance.Radial.inverse_eq`](../../../lean/Math/Library/Analysis/RadialTransport.lean#L334) | theorem | 带漂移输运方程的解 |
 
 ## 正方形上的空间平均
 
@@ -695,6 +1052,29 @@ import Math.Library.Analysis.TraceBalance
 | [`TraceBalance.Parametrix.toApprox`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L471) | def | 从核与余项获得近似谱数据 |
 | [`TraceBalance.fiber_trace`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L512) | theorem | 有限维纤维上的对角迹积分 |
 | [`TraceBalance.diagonal_formula`](../../../lean/Math/Library/Analysis/TraceBalance.lean#L521) | theorem | 从对角线展开推出实维数差的积分公式 |
+
+## 核的弱热方程
+
+在固定正时间附近支配核及其导数，允许在矩阵元积分内求导，从列上的算子关系得到谱测试方程。
+
+```lean
+import Math.Library.Analysis.WeakHeat
+```
+
+[源码](../../../lean/Math/Library/Analysis/WeakHeat.lean)
+
+| 声明 | 类型 | 用途 |
+| --- | --- | --- |
+| [`TraceBalance.Controlled.test`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L49) | theorem | 矩阵元被积函数的可积性 |
+| [`TraceBalance.Controlled.derivative`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L56) | theorem | 在矩阵元中对时间求导 |
+| [`TraceBalance.Controlled.evolve`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L80) | theorem | 弱热方程的标量形式 |
+| [`TraceBalance.Slab.bounded`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L114) | theorem | 正时间附近的一致界 |
+| [`TraceBalance.Pulse.time`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L150) | theorem | 单个高斯项的时间导数 |
+| [`TraceBalance.KernelAtlas.controlled`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L200) | theorem | 有限个坐标片上的统一可测性和界 |
+| [`TraceBalance.KernelAtlas.time`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L228) | theorem | 局部核的时间微分公式 |
+| [`TraceBalance.KernelAtlas.equation`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L256) | theorem | 逐点演化等式 |
+| [`TraceBalance.KernelAtlas.weak_equation`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L268) | theorem | 在基向量上测试演化 |
+| [`TraceBalance.KernelAtlas.from_transport`](../../../lean/Math/Library/Analysis/WeakHeat.lean#L277) | theorem | 从输运数据构造近似基本解 |
 
 ## 有限字母表上的码、Kraft 界与逐字母提升
 

@@ -174,6 +174,41 @@
       "WordSeries.inverse_through": "带符号分解对应的有限几何和覆盖给定长度以内的每个词"
     }
   },
+  "Math.Library.Analysis.CappedEnergy": {
+    "title": "临界指数下的旋量能量与指标",
+    "summary": "用平方可积的曲率和四次可积的旋量构造奇紧扰动。由标量 Sobolev 估计、积分恒等式和 Fredholm 性控制零点的定义域范数。",
+    "declarations": {
+      "RelativeSphere.Energy.Capped.cov_symbol": "协变导数的 Dirac 收缩",
+      "RelativeSphere.Energy.Capped.cov_slope": "模长平方的弱导数在联络扰动下不变",
+      "RelativeSphere.Energy.Capped.density_lower": "由模长平方的二次范数控制四次范数",
+      "RelativeSphere.Energy.Capped.scalar_bound": "从标量 Sobolev 估计和能量界得到临界范数界",
+      "RelativeSphere.Energy.Capped.controlled": "截断场在耦合方程零点处的积分界",
+      "RelativeSphere.Energy.Capped.extend": "将积分恒等式延伸到完整定义域",
+      "RelativeSphere.Energy.Capped.compact_perturb": "固定参数下的紧扰动算子",
+      "RelativeSphere.Energy.Capped.bounded_of_estimate": "由两个函数范数控制零点的定义域范数",
+      "RelativeSphere.Energy.Capped.SmoothData.nonpositive": "球面零点定理给出的非正实指标",
+      "RelativeSphere.Energy.Capped.Jets.smooth": "从局部二阶数据和散度积分得到能量恒等式",
+      "RelativeSphere.Energy.Capped.exclusion": "同一定义域上两个相反指标界的矛盾"
+    }
+  },
+  "Math.Library.Analysis.CappedSpinor": {
+    "title": "截断二次项与紧乘法",
+    "summary": "给出紧算子族的一致紧性判据及临界 Hölder 乘法的紧性引理。对旋量的有界偶二次项给出强制性估计。",
+    "declarations": {
+      "RelativeSphere.Energy.Capped.lipschitz": "到单位球的径向截断是二倍 Lipschitz 映射",
+      "RelativeSphere.Energy.Capped.lip_quad": "截断后的二次映射的全局 Lipschitz 界",
+      "RelativeSphere.Energy.Capped.field_even": "诱导的平方可积场在变号下不变",
+      "RelativeSphere.Energy.Capped.field_bound": "有限体积上场的统一范数界",
+      "RelativeSphere.Energy.Capped.compact_action": "紧算子的全有界族作用于有界球",
+      "RelativeSphere.Energy.Capped.family": "参数取自紧嵌入时的非线性紧性",
+      "RelativeSphere.Energy.Capped.index": "一类奇紧扰动零点有界时的非正指标",
+      "RelativeSphere.Energy.Capped.fixed": "本质有界系数的乘法通过紧嵌入分解",
+      "RelativeSphere.Energy.Capped.compact_multiplication": "用简单函数逼近得到一般有限指数系数的紧乘法",
+      "RelativeSphere.Energy.Capped.coercive": "与曲率下界配合的截断势估计",
+      "RelativeSphere.Energy.Capped.energy": "同时控制旋量和协变导数的点态不等式",
+      "RelativeSphere.Energy.Capped.invariant": "模长平方的导数与联络变化无关"
+    }
+  },
   "Math.Library.Analysis.CentralBinomial": {
     "title": "归一化中心二项式系数的加权和",
     "summary": "给定正整数 a，用相邻参数对应的和作差，得到 w(m)/(m+a) 的有限和与无穷和上界。这里 w(m) = C(2m,m)/4^m。",
@@ -215,6 +250,21 @@
       "ChiralHeat.Transport.laplacian": "第一个输运系数在中心的二阶导数之和",
       "ChiralHeat.Transport.value": "中心第二个输运系数的分次迹",
       "ChiralHeat.transport_ratio": "从径向方程和中心数据推出负八倍关系"
+    }
+  },
+  "Math.Library.Analysis.DirectGreen": {
+    "title": "同一定义域上的核维数与热核",
+    "summary": "将紧逆的谱、局部输运、体积计算及测试截面连接到同一个算子。交叉型正定时由周期映射和两套局部数据推出正指标。",
+    "declarations": {
+      "TraceBalance.ColumnIn.test": "由算子图上的列得到弱方程",
+      "TraceBalance.KernelAtlas.off_diagonal": "在公共相位下合并各坐标片",
+      "TraceBalance.KernelAtlas.concentration": "由正规测度条件得到近似初值",
+      "TraceBalance.LocalHeat.series_support": "热展开支撑包含关系",
+      "TraceBalance.KernelAtlas.columns": "光滑紧支撑测试涵盖全部热核列",
+      "TraceBalance.NormalCoordinates.toCharts": "由相位、体积和算子图条件获得坐标热数据",
+      "TraceBalance.DirectData.index": "从配对的算子直接获得核与余核的维数",
+      "TraceBalance.DirectComparison.balance": "两侧零模的整数恒等式",
+      "TraceBalance.DirectHodge.index": "正定时的实指标严格为正"
     }
   },
   "Math.Library.Analysis.DyadicSampling": {
@@ -315,6 +365,75 @@
       "RelativeSphere.Energy.Charts.Cover.stokes": "全局散度积分为零"
     }
   },
+  "Math.Library.Analysis.GreenDomain": {
+    "title": "从图范数估计到紧逆与正则性",
+    "summary": "由紧嵌入和先验估计证明闭像及核有限维。在正交补上构造约化逆，借助平滑化交换子估计恢复弱解的定义域。",
+    "declarations": {
+      "GreenPair.Domain.bijective": "限制在横截子空间上的双射",
+      "GreenPair.Domain.green_compact": "约化逆的紧性",
+      "GreenPair.Domain.adjoint_zero": "伴随算子的零空间恰为调和子空间",
+      "GreenPair.Domain.spectrum": "带两种零模的共同正谱",
+      "GreenPair.Estimate.finite": "由图范数估计和紧嵌入得核有限维",
+      "GreenPair.Estimate.closed_image": "闭单位球中闭集的像是闭集",
+      "GreenPair.Estimate.anti": "在与核无交的闭子空间上的下界",
+      "GreenPair.Estimate.closed_range": "通过闭补空间证明值域闭",
+      "GreenPair.Estimate.fredholm": "余核有限维时的 Fredholm 性",
+      "GreenPair.Core.kernel": "弱零空间与反向算子核的识别",
+      "GreenPair.Smoothing.converges": "用交换子界和稠密性推广导数收敛",
+      "GreenPair.Smoothing.regularity": "形式伴随图中的弱解属于反向定义域",
+      "GreenPair.EllipticData.spectrum": "用两个原始核的维数标记配对谱"
+    }
+  },
+  "Math.Library.Analysis.GreenPair": {
+    "title": "紧算子的两组配对谱",
+    "summary": "在两个实 Hilbert 空间上由单个紧算子构造配对的正谱和各自的零模基。正谱指标集的可数性由紧性推出。",
+    "declarations": {
+      "GreenPair.symmetric": "复合算子的对称性",
+      "GreenPair.null_iff": "与原算子相同的零空间",
+      "GreenPair.strict": "正模对应的特征值严格为正",
+      "GreenPair.exhaustive": "正特征空间与零空间张成全空间",
+      "GreenPair.Modes.adjoint": "归一化像的伴随关系",
+      "GreenPair.Modes.partner_orth": "另一侧归一化像的正交归一性",
+      "GreenPair.Modes.partner_full": "另一侧在零空间正交补中的完备性",
+      "GreenPair.Modes.join_total": "添入零模基后稠密",
+      "GreenPair.compact_range": "紧算子值域的可分性",
+      "GreenPair.Modes.countable": "正模式的可数性",
+      "GreenPair.Modes.test": "在复合算子图上测试谱关系",
+      "GreenPair.ParametrixMap.bases": "具有公共正谱的两组基"
+    }
+  },
+  "Math.Library.Analysis.HeatDiagonal": {
+    "title": "四维对角展开与零模",
+    "summary": "从局部高斯表达式推出对角展开，控制二阶以后的积分误差，再比较两个手征算子的核维数。",
+    "declarations": {
+      "TraceBalance.UpTo.expansion": "沿纤维求和后的有限阶展开",
+      "TraceBalance.tail_control": "前两阶相消后的线性误差界",
+      "TraceBalance.UpTo.heat": "由对角系数识别指标所需的热数据",
+      "TraceBalance.KernelAtlas.integrable_coeff": "局部系数的可积性",
+      "TraceBalance.KernelAtlas.diagonal": "在相位为零处计算对角线",
+      "TraceBalance.KernelAtlas.all_orders": "从列条件和局部初值获得各阶展开",
+      "TraceBalance.InCharts.promote": "四维坐标条件给出可积展开",
+      "TraceBalance.LocalData.heat": "从前三个系数比较得到热迹输入",
+      "TraceBalance.LocalComparison.balance": "两组实零模维数的等式",
+      "TraceBalance.LocalHodge.promote": "将局部假设传到调和比较"
+    }
+  },
+  "Math.Library.Analysis.HeatExpansion": {
+    "title": "截断热展开与余项",
+    "summary": "对有限热展开逐项作用微分算子，从程函条件和局部输运方程推出余项在小时间的一致估计。",
+    "declarations": {
+      "TraceBalance.weight_time": "时间幂次的导数",
+      "TraceBalance.layer_time": "一项高斯展开的时间导数",
+      "TraceBalance.PairOp.heat_layer": "程函条件下的单阶热方程",
+      "TraceBalance.PairOp.telescope": "相邻阶之间的消项",
+      "TraceBalance.PairOp.heat_series": "截断展开的精确余项",
+      "TraceBalance.PairOp.error_support": "各阶输运误差的闭支撑",
+      "TraceBalance.LocalHeat.off": "输运误差远离相位零集",
+      "TraceBalance.LocalHeat.residual_small": "余项满足小时间导数界",
+      "TraceBalance.LocalHeat.evolution": "局部参数解满足的演化等式",
+      "TraceBalance.LocalHeat.remainder_bound": "局部余项的统一控制"
+    }
+  },
   "Math.Library.Analysis.HeatIndex": {
     "title": "热迹比较、周期映射与实指标",
     "summary": "结合径向输运和近似热核得到两组核维数的整数等式，再由定号周期映射及调和代表条件推出实指标严格为正。",
@@ -331,6 +450,70 @@
       "ChiralHeat.Periods.nonzero": "另一个实分量非平凡",
       "ChiralHeat.Harmonic.index": "从核中的线性单射和模值域的满射推出指标不等式",
       "ChiralHeat.Hodge.index": "由周期映射、调和代表和热核比较条件推出实指标严格为正"
+    }
+  },
+  "Math.Library.Analysis.HeatOperator": {
+    "title": "一阶算子的复合与相位共轭",
+    "summary": "从一阶算子的零阶系数和主符号定义二阶复合，计算指数共轭后的一阶和二阶相位项。",
+    "declarations": {
+      "TraceBalance.FirstOrder.regular": "光滑性在一阶算子作用下保持",
+      "TraceBalance.FirstOrder.exponential": "对指数因子应用乘积公式",
+      "TraceBalance.FirstOrder.plus_symbol": "符号关于相位的加法公式",
+      "TraceBalance.PairOp.exponential": "两个一阶算子复合的指数共轭公式",
+      "TraceBalance.PairOp.sum": "二阶复合与有限和交换",
+      "TraceBalance.PairOp.transport_smooth": "输运项的光滑性",
+      "TraceBalance.FirstOrder.support": "微分不扩大闭支撑",
+      "TraceBalance.PairOp.support_cross": "混合项的支撑控制",
+      "TraceBalance.PairOp.Eikonal.square_eq": "程函方程给出的二阶相位项",
+      "TraceBalance.PairOp.Eikonal.of_symbol": "由主符号恒等式推出程函条件"
+    }
+  },
+  "Math.Library.Analysis.HeatPulse": {
+    "title": "局部高斯项及其高阶导数",
+    "summary": "控制带时间幂次的高斯项，分别估计相位接近零和远离零的区域。对有限和给出一致余项界。",
+    "declarations": {
+      "TraceBalance.bell_bound": "指数因子的高阶空间导数估计",
+      "TraceBalance.bell_mul_bound": "指数与系数乘积的导数界",
+      "TraceBalance.exp_near": "相位接近零时的估计",
+      "TraceBalance.exp_far": "远离零时指数衰减控制任意固定负幂",
+      "TraceBalance.uniform_jets": "紧支撑条件下的统一导数控制",
+      "TraceBalance.Pulse.uniform": "单个时间项的统一估计",
+      "TraceBalance.packet_uniform": "将估计传递到有限和",
+      "TraceBalance.KernelAtlas.localized_regular": "局部化核满足所需的边界条件",
+      "TraceBalance.packet_family": "有限族所需的公共控制常数",
+      "TraceBalance.KernelAtlas.construct": "由坐标核的余项和测试数据构造近似基本解"
+    }
+  },
+  "Math.Library.Analysis.InitialHeat": {
+    "title": "高斯集中与平方可积初值",
+    "summary": "用 Schur 估计和连续函数的稠密性，把行质量和尾部条件转化为所有平方可积函数的弱初值。",
+    "declarations": {
+      "TraceBalance.Schur.bound": "两侧绝对积分界给出的双线性估计",
+      "TraceBalance.Schur.difference": "两组测试函数之间的误差",
+      "TraceBalance.Schur.split_bound": "分开估计邻域内外的积分",
+      "TraceBalance.Concentrates.continuous_test": "连续测试函数的点态极限",
+      "TraceBalance.Concentrates.mixed_continuous": "含连续因子的混合矩阵元极限",
+      "TraceBalance.Concentrates.limit": "由稠密性推广到任意平方可积函数",
+      "TraceBalance.Concentrates.initial": "归一化向量上的弱初值",
+      "TraceBalance.WeakColumn.test": "由列条件得到对角测试",
+      "TraceBalance.KernelAtlas.from_columns": "弱列关系和初值给出所需的核"
+    }
+  },
+  "Math.Library.Analysis.KernelBox": {
+    "title": "用逐坐标积分分解核",
+    "summary": "对下边界为零的函数反复使用微积分基本定理，把核表示成可控的秩一积分。紧支撑给出一致的混合导数界。",
+    "declarations": {
+      "TraceBalance.measurable_by_basis": "由可数正交基坐标判定可测性",
+      "TraceBalance.resolved_of_bounded": "有界的分离变量积分给出带估计的核分解",
+      "TraceBalance.Box.start": "在无坐标时初始化积分",
+      "TraceBalance.Box.step": "添入一个积分变量",
+      "TraceBalance.Box.sum": "有限个矩形分解的求和",
+      "TraceBalance.directional_regular": "方向导数的正则性",
+      "TraceBalance.line_derivative": "沿坐标直线求导",
+      "TraceBalance.zero_direction": "切向微分保持另一边界上的零值",
+      "TraceBalance.Box.coordinates": "由下边界条件恢复所有坐标",
+      "TraceBalance.KernelAtlas.resolve": "由混合导数界分解坐标核",
+      "TraceBalance.KernelAtlas.compact": "用紧支撑得到导数界与可积对角线"
     }
   },
   "Math.Library.Analysis.MomentSeparation": {
@@ -360,6 +543,59 @@
       "MomentSeparation.signed_bound": "有限符号测度的高阶矩展开中系数和的绝对值不超过总变差"
     }
   },
+  "Math.Library.Analysis.MovingFrames": {
+    "title": "局部热展开的坐标和标架变换",
+    "summary": "在固定坐标中允许使用随核中心而变的正规坐标和标架。只要求支撑邻域内的一阶算子系数满足变换公式。",
+    "declarations": {
+      "TraceBalance.FrameLaw.act": "用链式法则和乘法法则变换一阶算子",
+      "TraceBalance.FrameLaw.symbol": "主符号的坐标与标架变换",
+      "TraceBalance.Moving.lap": "变换复合算子",
+      "TraceBalance.Moving.cross": "变换一阶混合项",
+      "TraceBalance.Moving.eikonal": "将程函方程传回原坐标",
+      "TraceBalance.Moving.error": "传递每个阶数的输运误差",
+      "TraceBalance.Moving.support": "变换后的支撑控制",
+      "TraceBalance.LocalHeat.transfer_transport": "相位零集附近的输运等式",
+      "TraceBalance.LocalHeat.transfer_series": "有限热展开的变换公式",
+      "TraceBalance.MovingChart.leading": "移动坐标中的首项",
+      "TraceBalance.MovingChart.next": "变换后的对角递推",
+      "TraceBalance.MovingChart.uniform": "固定坐标中的余项界"
+    }
+  },
+  "Math.Library.Analysis.NormalChart": {
+    "title": "正规坐标中的热核输运递推",
+    "summary": "由主符号的极化和零阶项计算径向输运，构造每一阶光滑系数。证明截断在相位零集附近保持递推。",
+    "declarations": {
+      "TraceBalance.PairOp.cross_jet": "混合项只依赖一阶数据",
+      "TraceBalance.PairOp.polar": "主符号的极化",
+      "TraceBalance.PairOp.principal_span": "从秩一映射推广到一般导数",
+      "TraceBalance.NormalSymbol.principal": "径向向量场给出的主部",
+      "TraceBalance.NormalSymbol.transport": "完整的径向输运式",
+      "TraceBalance.PairOp.Passive.error": "满足符号条件的截断保持输运误差",
+      "TraceBalance.NormalChart.smooth": "递推系数的光滑性",
+      "TraceBalance.NormalChart.raw_eq": "未截断的递推方程",
+      "TraceBalance.NormalChart.local_eq": "相位零集附近的截断方程",
+      "TraceBalance.NormalChart.leading": "对角线上首项的值",
+      "TraceBalance.NormalChart.next": "对角线上的相邻阶关系",
+      "TraceBalance.NormalChart.uniform": "从正规坐标的条件推出统一余项界"
+    }
+  },
+  "Math.Library.Analysis.NormalMeasure": {
+    "title": "高斯伸缩与局部测度",
+    "summary": "将有限片参数化上的高斯核伸缩到固定尺度。从系数在原点的归一化、连续性和可积控制推出行列估计与集中。",
+    "declarations": {
+      "TraceBalance.gauss_mass": "归一化高斯的总质量",
+      "TraceBalance.gauss_zoom": "伸缩后固定尺度的积分表达式",
+      "TraceBalance.gauss_limit": "连续点处的高斯极限",
+      "TraceBalance.profile_bound": "截断展开的可积控制",
+      "TraceBalance.profile_limit": "高阶时间项在极限中消失",
+      "TraceBalance.NormalVolume.mass": "从中心值计算局部质量极限",
+      "TraceBalance.NormalVolume.absolute": "绝对积分的一致上界",
+      "TraceBalance.NormalVolume.tails": "中心邻域以外的质量趋于零",
+      "TraceBalance.VolumeData.concentrates": "由行列的局部体积公式推出集中",
+      "TraceBalance.Sheets.factor": "按半径分解核与密度的乘积",
+      "TraceBalance.NormalMeasure.concentrates": "从静态坐标条件得到全部初值估计"
+    }
+  },
   "Math.Library.Analysis.PowerBrackets": {
     "title": "用乘法上下界确定指数增长率",
     "summary": "比较正数列在共同倍数处的上下界，证明超乘与次乘数列之间存在一个对每一项都成立的正底数幂界。若乘法误差为有界因子，则得到带同一常数的双侧估计和增长率唯一性。",
@@ -372,6 +608,22 @@
       "PowerBrackets.bounded_defect": "用固定乘法误差给出全序列双侧指数界",
       "PowerBrackets.pow_order": "最终成立的带系数幂不等式蕴含底数比较",
       "PowerBrackets.unique": "同一正数列的两个最终指数界具有相同底数"
+    }
+  },
+  "Math.Library.Analysis.RadialTransport": {
+    "title": "带标量漂移的径向输运",
+    "summary": "由区间积分构造欧拉算子加正常数的双侧逆。在中心消失的光滑漂移项可通过径向原函数和指数共轭消去。",
+    "declarations": {
+      "TraceBalance.integrate_smooth": "光滑被积函数在固定紧区间上的带参数积分",
+      "TraceBalance.Radial.action": "径向伸缩的乘法作用",
+      "TraceBalance.Radial.solve_smooth": "加权射线积分保持光滑性",
+      "TraceBalance.Radial.right_inverse": "加权积分给出欧拉算子的右逆",
+      "TraceBalance.Radial.left_inverse": "由微积分基本定理得到左逆",
+      "TraceBalance.Radial.primitive_smooth": "径向原函数的光滑性",
+      "TraceBalance.Radial.primitive_diag": "原函数在中心为零",
+      "TraceBalance.Radial.primitive_deriv": "径向导数恢复函数减去中心值",
+      "TraceBalance.Radial.euler_dress": "指数共轭消去零阶漂移",
+      "TraceBalance.Radial.inverse_eq": "带漂移输运方程的解"
     }
   },
   "Math.Library.Analysis.RectMean": {
@@ -548,6 +800,22 @@
       "TraceBalance.Parametrix.toApprox": "从核与余项获得近似谱数据",
       "TraceBalance.fiber_trace": "有限维纤维上的对角迹积分",
       "TraceBalance.diagonal_formula": "从对角线展开推出实维数差的积分公式"
+    }
+  },
+  "Math.Library.Analysis.WeakHeat": {
+    "title": "核的弱热方程",
+    "summary": "在固定正时间附近支配核及其导数，允许在矩阵元积分内求导，从列上的算子关系得到谱测试方程。",
+    "declarations": {
+      "TraceBalance.Controlled.test": "矩阵元被积函数的可积性",
+      "TraceBalance.Controlled.derivative": "在矩阵元中对时间求导",
+      "TraceBalance.Controlled.evolve": "弱热方程的标量形式",
+      "TraceBalance.Slab.bounded": "正时间附近的一致界",
+      "TraceBalance.Pulse.time": "单个高斯项的时间导数",
+      "TraceBalance.KernelAtlas.controlled": "有限个坐标片上的统一可测性和界",
+      "TraceBalance.KernelAtlas.time": "局部核的时间微分公式",
+      "TraceBalance.KernelAtlas.equation": "逐点演化等式",
+      "TraceBalance.KernelAtlas.weak_equation": "在基向量上测试演化",
+      "TraceBalance.KernelAtlas.from_transport": "从输运数据构造近似基本解"
     }
   },
   "Math.Library.Combinatorics.AlphabetLift": {

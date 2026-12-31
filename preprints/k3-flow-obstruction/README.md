@@ -13,7 +13,7 @@ The suspension of an involution of a topological K3 surface admits a smooth tota
 
 ## Scope of verification
 
-完整书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面与光滑代表元的构造、整系数配对转移、相对球面零点定理和 Fredholm 指标界。还证明了在各自假设下的能量估计、局部输运和近似热核比较。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线缺给定乘积的光滑化实现及实际流形上的旋结构、椭圆分析和上同调比较等。
+书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面及光滑代表元的构造、整系数配对转移、相对球面零点定理，以及在明确假设下的热核比较、Green 算子谱配对和有界曲率方程的指标界。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线尚需 ProductRealization rootForm 和 CriticalInput 给出的乘积光滑化与实际四维几何构造。
 
 ### Related library modules
 
@@ -31,6 +31,22 @@ These modules can be imported separately. Their individual statements determine 
 - [四维旋量扭曲的分次迹](../../lean/Math/Library/Analysis/ChiralHeat.lean) · `Math.Library.Analysis.ChiralHeat`
 - [近似热核的有限谱和与对角线](../../lean/Math/Library/Analysis/TraceBalance.lean) · `Math.Library.Analysis.TraceBalance`
 - [热迹比较、周期映射与实指标](../../lean/Math/Library/Analysis/HeatIndex.lean) · `Math.Library.Analysis.HeatIndex`
+- [用逐坐标积分分解核](../../lean/Math/Library/Analysis/KernelBox.lean) · `Math.Library.Analysis.KernelBox`
+- [局部高斯项及其高阶导数](../../lean/Math/Library/Analysis/HeatPulse.lean) · `Math.Library.Analysis.HeatPulse`
+- [一阶算子的复合与相位共轭](../../lean/Math/Library/Analysis/HeatOperator.lean) · `Math.Library.Analysis.HeatOperator`
+- [截断热展开与余项](../../lean/Math/Library/Analysis/HeatExpansion.lean) · `Math.Library.Analysis.HeatExpansion`
+- [核的弱热方程](../../lean/Math/Library/Analysis/WeakHeat.lean) · `Math.Library.Analysis.WeakHeat`
+- [高斯集中与平方可积初值](../../lean/Math/Library/Analysis/InitialHeat.lean) · `Math.Library.Analysis.InitialHeat`
+- [四维对角展开与零模](../../lean/Math/Library/Analysis/HeatDiagonal.lean) · `Math.Library.Analysis.HeatDiagonal`
+- [带标量漂移的径向输运](../../lean/Math/Library/Analysis/RadialTransport.lean) · `Math.Library.Analysis.RadialTransport`
+- [正规坐标中的热核输运递推](../../lean/Math/Library/Analysis/NormalChart.lean) · `Math.Library.Analysis.NormalChart`
+- [局部热展开的坐标和标架变换](../../lean/Math/Library/Analysis/MovingFrames.lean) · `Math.Library.Analysis.MovingFrames`
+- [高斯伸缩与局部测度](../../lean/Math/Library/Analysis/NormalMeasure.lean) · `Math.Library.Analysis.NormalMeasure`
+- [紧算子的两组配对谱](../../lean/Math/Library/Analysis/GreenPair.lean) · `Math.Library.Analysis.GreenPair`
+- [从图范数估计到紧逆与正则性](../../lean/Math/Library/Analysis/GreenDomain.lean) · `Math.Library.Analysis.GreenDomain`
+- [同一定义域上的核维数与热核](../../lean/Math/Library/Analysis/DirectGreen.lean) · `Math.Library.Analysis.DirectGreen`
+- [截断二次项与紧乘法](../../lean/Math/Library/Analysis/CappedSpinor.lean) · `Math.Library.Analysis.CappedSpinor`
+- [临界指数下的旋量能量与指标](../../lean/Math/Library/Analysis/CappedEnergy.lean) · `Math.Library.Analysis.CappedEnergy`
 
 ## Sources and related work
 
@@ -125,6 +141,23 @@ ProductRealization rootForm and HeatInput are open. This requires actual spin, F
 
 - [`RelativeSphere.Energy.Charts.no_smooth_return_by_heat`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L45)
 - [`RelativeSphere.Energy.Charts.heat_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L67)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+Local kernel estimates and coefficient tests suffice for the heat comparison on a marked product.
+
+ProductRealization rootForm and ChartHeatInput are hypotheses. Compatible chart, test and spectral data on actual manifolds are required.
+
+- [`RelativeSphere.Energy.Charts.local_heat_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/LocalHeatApplication.lean#L51)
+
+[Math.Progress.Topology.K3FlowObstruction](../../lean/Math/Progress/Topology/K3FlowObstruction.lean)
+
+A single Hilbert realization and an odd equation with a bounded quadratic field give opposite index bounds on the same operator.
+
+ProductRealization rootForm and CriticalInput are hypotheses. The latter includes the geometric jets, curvature solver, scalar Sobolev bound, regularization, periods, charts, graph tests and local coefficients.
+
+- [`RelativeSphere.Energy.Charts.no_smooth_return_by_critical`](../../lean/Math/Support/Topology/K3FlowObstruction/CriticalApplication.lean#L45)
+- [`RelativeSphere.Energy.Charts.critical_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/CriticalApplication.lean#L66)
 
 [File inventory](materials.json)
 

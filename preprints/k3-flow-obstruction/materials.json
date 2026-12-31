@@ -59,7 +59,31 @@
       "title": "用近似热核比较旋量和微分形式的迹",
       "bytes": 7474,
       "sha256": "059ad7182fe59434195a2bf37143da96721ec2c0c4bed2d93ee8db006e3ed800"
+    },
+    {
+      "file": "11.md",
+      "title": "Local heat kernels with a moving centre",
+      "bytes": 8385,
+      "sha256": "6453cdd129dfa88891b1bc7e446307b92c9794eb8ff32f8039f69fbc1a0030d7"
+    },
+    {
+      "file": "12.md",
+      "title": "随核中心变化的正规坐标与局部热核",
+      "bytes": 7165,
+      "sha256": "9c3bb05022c4f821f44589073d3230a86db5f348b7b9f2a9ebf4b668d74f2d0a"
+    },
+    {
+      "file": "13.md",
+      "title": "One domain for the index and an equation with bounded curvature",
+      "bytes": 6548,
+      "sha256": "16bf932ff675ae70b55b6e46db43c1cb47290877cc48829442b90796cabad4e2"
+    },
+    {
+      "file": "14.md",
+      "title": "同一算子定义域上的指标比较与有界曲率方程",
+      "bytes": 5995,
+      "sha256": "6d27e5c7bd4e193d3e774e16cec259407cd49c30748a5114a402963c517c235a"
     }
   ],
-  "index": "3b1f56f211271bd4f9478f5fca115a5bd87eccc46bf10f8da46db6d66937f962"
+  "index": "5037a2ca4dbacaa9a8cad200cfd458c473c53f478cd32b8911b08046ef8185eb"
 }

@@ -121,3 +121,16 @@ import Math.Progress.Topology.K3FlowObstruction
 
 - [`RelativeSphere.Energy.Charts.no_smooth_return_by_heat`](../../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L45)
 - [`RelativeSphere.Energy.Charts.heat_refutation`](../../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L67)
+
+### 条件推导
+
+通过局部核估计和系数测试得到热迹比较。尚需相应的乘积实现及实际流形上的坐标、算子和谱数据。
+
+- [`RelativeSphere.Energy.Charts.local_heat_refutation`](../../../lean/Math/Support/Topology/K3FlowObstruction/LocalHeatApplication.lean#L51)
+
+### 条件推导
+
+在同一算子定义域上，通过约化逆的谱配对与有界曲率方程得到相反的指标界。尚需乘积光滑化、实际流形的旋量数据、曲率求解算子、标量 Sobolev 界、正则化、周期比较及局部热核数据。
+
+- [`RelativeSphere.Energy.Charts.no_smooth_return_by_critical`](../../../lean/Math/Support/Topology/K3FlowObstruction/CriticalApplication.lean#L45)
+- [`RelativeSphere.Energy.Charts.critical_refutation`](../../../lean/Math/Support/Topology/K3FlowObstruction/CriticalApplication.lean#L66)

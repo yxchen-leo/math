@@ -9,7 +9,7 @@
 
 在闭光滑五维流形上构造周期为 2 的连续流，其半单位时间映射同任意联合 C¹ 流的任意正时间映射均有统一正距离。截面同胚于 K3 曲面。
 
-**核验范围**　完整书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面与光滑代表元的构造、整系数配对转移、相对球面零点定理和 Fredholm 指标界。还证明了在各自假设下的能量估计、局部输运和近似热核比较。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线缺给定乘积的光滑化实现及实际流形上的旋结构、椭圆分析和上同调比较等。
+**核验范围**　书面反例使用外部定理。否定答案已有 @bravehon8690 的早期记录，本稿给出截面可光滑化的例子及单个时刻的分离。Lean 已证明光滑截面及光滑代表元的构造、整系数配对转移、相对球面零点定理，以及在明确假设下的热核比较、Green 算子谱配对和有界曲率方程的指标界。整题仍为条件反证。K3 路线缺拓扑实现及四维流形族障碍，正定旋量路线尚需 ProductRealization rootForm 和 CriticalInput 给出的乘积光滑化与实际四维几何构造。
 
 ### [阶段性成果](../Math/Progress/README.md)
 
@@ -44,3 +44,11 @@
 **条件推导**　从旋量能量估计和热迹比较得到相反的指标界。未证明 ProductRealization rootForm 和 HeatInput，后者包括构造实际流形上的旋结构、椭圆分析、调和比较与近似热核数据。
 
 [单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`RelativeSphere.Energy.Charts.no_smooth_return_by_heat`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L45) · [`RelativeSphere.Energy.Charts.heat_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/HeatApplication.lean#L67)
+
+**条件推导**　通过局部核估计和系数测试得到热迹比较。尚需相应的乘积实现及实际流形上的坐标、算子和谱数据。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`RelativeSphere.Energy.Charts.local_heat_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/LocalHeatApplication.lean#L51)
+
+**条件推导**　在同一算子定义域上，通过约化逆的谱配对与有界曲率方程得到相反的指标界。尚需乘积光滑化、实际流形的旋量数据、曲率求解算子、标量 Sobolev 界、正则化、周期比较及局部热核数据。
+
+[单独导入](../../lean/Math/Progress/Topology/K3FlowObstruction.lean) · [`RelativeSphere.Energy.Charts.no_smooth_return_by_critical`](../../lean/Math/Support/Topology/K3FlowObstruction/CriticalApplication.lean#L45) · [`RelativeSphere.Energy.Charts.critical_refutation`](../../lean/Math/Support/Topology/K3FlowObstruction/CriticalApplication.lean#L66)
